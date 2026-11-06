@@ -10,6 +10,11 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ### Fixed
 - PDF pages no longer stay blurred after a sharp render arrives: textures are keyed by the pixels they hold, so a low-resolution sidebar thumbnail shown while the page renders can no longer be reused for the full-size page at another zoom or fit mode (BUG-0010).
 
+### Added
+- Application files live under `~/.local/share/studyfrog/` (`config/`, `logs/`, `models/`, `run/`); `STUDYFROG_HOME` overrides the folder. On start-up, settings missing from that folder are copied from the old `~/.config/studyfrog`, and `secrets.toml` is set to `0600` (STORY-0122).
+- Every notice shown in the window is written to `logs/studyfrog.log` and `logs/console.jsonl`, each rotating at 5 MB with three older files kept (STORY-0122).
+- `studyfrog --print-paths` lists the application folders; `studyfrog logs [--tail N]` prints the console log (STORY-0122).
+
 ### Changed
 - The PDF viewer keeps thumbnails and full-size page pictures in separate budgets (150 thumbnails, 16 pages). When a budget is full, the picture furthest from the page being read is dropped, so scrolling the sidebar never evicts the page being read (STORY-0085).
 - Developer: `render_20_pages` in the `studyfrog-pdf` benchmarks measures one shared `hayro::RenderCache` against a fresh cache per page (about 147 ms against 141 ms on the benchmark document), so the viewer keeps a fresh cache per page (STORY-0085).

@@ -2,7 +2,7 @@
 id: STORY-0122
 type: story
 title: StudyFrog application files in ~/.local/ with logs and configurations
-status: backlog
+status: review
 epic: EPIC-038
 parents: [EPIC-038]
 estimate: 5

@@ -13,7 +13,7 @@ const SETTLE: f64 = 1.0;
 /// The saved appearance of the current profile, or the defaults when it cannot be read: used before the application's
 /// own start-up has read the settings, so the first frame already has the right look and the window the right size.
 pub fn saved_appearance() -> Appearance {
-    let Some(root) = crate::runtime::config_dir() else {
+    let Some(root) = crate::runtime::settings_dir() else {
         return Appearance::default();
     };
     let profiles = read_profiles(&root).unwrap_or_default();

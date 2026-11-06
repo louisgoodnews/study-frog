@@ -89,7 +89,7 @@ Details in [docs/roadmap/M12-models-and-extensibility.md](docs/roadmap/M12-model
 
 **Wave 1: PDF legibility & performance, application files (`~/.local/`), and CLI control protocol**
 - [x] 1. [BUG-0010](docs/issues/bugs/BUG-0010-pdf-pages-are-illegible-depending-on-zoom-or-page-fit-mode.md) PDF pages are illegible depending on zoom or page fit mode (done); [STORY-0085](docs/issues/stories/STORY-0085-performance-optimization-in-studyfrog-pdf-viewer.md) PDF viewer 60 fps performance optimization (in review: the 60 fps check in a real window is the owner's)
-- [ ] 2. [STORY-0122](docs/issues/stories/STORY-0122-studyfrog-application-files-in-local-with-logs-and-configurations.md) StudyFrog application files in `~/.local/` with rotating logs and configurations
+- [ ] 2. [STORY-0122](docs/issues/stories/STORY-0122-studyfrog-application-files-in-local-with-logs-and-configurations.md) StudyFrog application files in `~/.local/` with rotating logs and configurations (in review: worker events are not logged yet)
 - [ ] 3. [EPIC-038](docs/issues/epics/EPIC-038-cli-control-protocol-for-interactive-ai-agent-application-operation.md) / [STORY-0124](docs/issues/stories/STORY-0124-interactive-cli-control-protocol-and-console-log-streaming-for-ai-agents.md) Interactive CLI control protocol and console log streaming for AI agents
 
 **Wave 2: Item keys, colorization, Exam run mode, and UI psychophysics**

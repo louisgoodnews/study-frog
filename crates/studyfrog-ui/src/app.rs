@@ -17,6 +17,10 @@ pub struct StudyFrogApp {
     pub smoke_frames: Option<u32>,
     /// When set, take a picture of a screen and exit (`--screenshot`).
     pub shot: Option<crate::app_shot::Shot>,
+    /// Where notices are logged; `None` in tests and smoke runs.
+    pub logs: Option<studyfrog_config::home::LogFiles>,
+    /// The text of the notice last logged.
+    pub last_notice: Option<String>,
 }
 
 /// How the window is opened.
@@ -58,6 +62,8 @@ pub fn app_new_with(ctx: egui::Context, options: RunOptions, host: Host) -> Stud
         runtime,
         smoke_frames: options.smoke_frames,
         shot: options.shot,
+        logs: None,
+        last_notice: None,
     }
 }
 
@@ -66,6 +72,10 @@ pub fn app_ui(app: &mut StudyFrogApp, ui: &mut egui::Ui) {
     let mut effects: Vec<Effect> = Vec::new();
     while let Ok(msg) = app.runtime.msgs.try_recv() {
         effects.extend(apply(&mut app.model, msg));
+    }
+    if let Some(files) = &app.logs {
+        let shown = app.model.state.notice.as_ref();
+        crate::app_log::log_if_new(files, shown, &mut app.last_notice);
     }
     effects.extend(frame(&mut app.model, ui));
     if let Some(shot) = app.shot.as_mut() {
@@ -118,7 +128,12 @@ pub fn run_with(options: RunOptions, host: Host) -> eframe::Result {
     eframe::run_native(
         "StudyFrog",
         native,
-        Box::new(move |cc| Ok(Box::new(app_new_with(cc.egui_ctx.clone(), options, host)))),
+        Box::new(move |cc| {
+            let mut app = app_new_with(cc.egui_ctx.clone(), options, host);
+            app.logs = crate::runtime::home_layout_from_env()
+                .map(|l| studyfrog_config::home::log_files(&l));
+            Ok(Box::new(app))
+        }),
     )
 }
 
