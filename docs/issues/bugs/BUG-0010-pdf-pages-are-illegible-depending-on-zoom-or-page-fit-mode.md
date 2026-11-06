@@ -2,7 +2,7 @@
 id: BUG-0010
 type: bug
 title: PDF pages are illegible depending on zoom or page fit mode
-status: backlog
+status: done
 epic: EPIC-028
 parents: []
 estimate: 3
@@ -28,9 +28,9 @@ Steps to reproduce:
 4. Notice the displayed page content is permanently rendered from the upscaled low-resolution thumbnail, appearing severely blurred and illegible.
 
 ## Acceptance Criteria
-- [ ] PDF pages render sharp and legible text across all zoom levels and page fit modes (fit width, fit height, original size)
-- [ ] Fallback pictures for in-flight renders do not overwrite or poison the texture handle of the target high-resolution scale
-- [ ] Resizing the window or changing fit modes reliably updates textures to the correct physical pixel density
+- [x] PDF pages render sharp and legible text across all zoom levels and page fit modes (fit width, fit height, original size)
+- [x] Fallback pictures for in-flight renders do not overwrite or poison the texture handle of the target high-resolution scale
+- [x] Resizing the window or changing fit modes reliably updates textures to the correct physical pixel density
 
 ## Design Notes
 Crate touchpoints:

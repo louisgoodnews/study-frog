@@ -7,6 +7,10 @@ use std::hint::black_box;
 use std::sync::Arc;
 
 use criterion::{Criterion, criterion_group, criterion_main};
+use hayro::hayro_interpret::InterpreterSettings;
+use hayro::hayro_syntax::Pdf;
+use hayro::vello_cpu::color::palette::css::WHITE;
+use hayro::{PixmapSettings, RenderCache, RenderSettings, render};
 use lopdf::{Dictionary, Document, Object, Stream, dictionary};
 use studyfrog_pdf::PdfBytes;
 use studyfrog_pdf::doc::pdf_info;
@@ -52,8 +56,56 @@ fn big_pdf() -> PdfBytes {
     Arc::new(out)
 }
 
+fn settings() -> PixmapSettings {
+    PixmapSettings {
+        x_scale: 1.0,
+        y_scale: 1.0,
+        bg_color: WHITE,
+    }
+}
+
+/// Draw 20 pages of one document, each with a fresh cache (today) and with one shared cache.
+fn render_run(c: &mut Criterion, pdf: &PdfBytes) {
+    let mut group = c.benchmark_group("render_20_pages");
+    group.sample_size(10);
+    group.bench_function("fresh_cache_per_page", |b| {
+        b.iter(|| {
+            let doc = Pdf::new(pdf.clone()).unwrap();
+            let pages = doc.pages();
+            for p in pages.iter().take(20) {
+                let cache = RenderCache::new();
+                black_box(render(
+                    p,
+                    &cache,
+                    &InterpreterSettings::default(),
+                    &RenderSettings::default(),
+                    &settings(),
+                ));
+            }
+        })
+    });
+    group.bench_function("shared_cache", |b| {
+        b.iter(|| {
+            let doc = Pdf::new(pdf.clone()).unwrap();
+            let pages = doc.pages();
+            let cache = RenderCache::new();
+            for p in pages.iter().take(20) {
+                black_box(render(
+                    p,
+                    &cache,
+                    &InterpreterSettings::default(),
+                    &RenderSettings::default(),
+                    &settings(),
+                ));
+            }
+        })
+    });
+    group.finish();
+}
+
 fn benches(c: &mut Criterion) {
     let pdf = big_pdf();
+    render_run(c, &pdf);
     let mut group = c.benchmark_group("pdf_500_pages");
     group.sample_size(10);
     group.bench_function("info", |b| b.iter(|| black_box(pdf_info(&pdf).unwrap())));

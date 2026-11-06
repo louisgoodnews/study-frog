@@ -2,7 +2,7 @@
 id: STORY-0085
 type: story
 title: Performance optimization in StudyFrog pdf-viewer
-status: backlog
+status: review
 epic: EPIC-028
 parents: [EPIC-028]
 estimate: 5

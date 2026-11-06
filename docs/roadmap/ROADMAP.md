@@ -296,6 +296,8 @@ See [M11-diary](M11-diary.md): EPIC-024 (STORY-0068, STORY-0073) and EPIC-026 (S
 
 ## M12 External models, analytics & forecasting, exam mode, UI psychophysics, MCP, and CLI control protocol (0.5.0)
 
+**Progress (0.5.0):** BUG-0010 done; STORY-0085 in review (decisions and measurements in the changelog).
+
 External model integrations, high-performance legible PDF reading, Python modding API, exam run mode, behavioral learning analytics & FSRS workload forecasting, rich active-recall formats, evidence-based UI/UX refinement, Model Context Protocol (MCP) server/client, and interactive CLI control protocol with `~/.local/` application files and logs.
 
 See [M12-models-and-extensibility](M12-models-and-extensibility.md).

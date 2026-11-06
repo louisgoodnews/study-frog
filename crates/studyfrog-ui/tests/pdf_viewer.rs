@@ -12,7 +12,7 @@ use studyfrog_ui::effect::Effect;
 use studyfrog_ui::exec::{Worker, worker_new};
 use studyfrog_ui::model::{Model, apply};
 use studyfrog_ui::msg::Msg;
-use studyfrog_ui::pdf_types::{MAX_CACHED, PageKey, PdfEffect, PdfMsg, Zoom};
+use studyfrog_ui::pdf_types::{MAX_PAGE_PICTURES, PageKey, PdfEffect, PdfMsg, Zoom};
 use studyfrog_ui::state::Screen;
 
 fn open_with_pdf(label: &str) -> (common::TempDir, Model, Worker) {
@@ -109,14 +109,14 @@ fn a_page_is_drawn_once_per_scale_and_the_cache_stays_bounded() {
         apply(&mut model, Msg::Pdf(PdfMsg::Need(key))).is_empty(),
         "already drawn"
     );
-    for i in 0..MAX_CACHED + 5 {
+    for i in 0..MAX_PAGE_PICTURES + 5 {
         let k = PageKey {
             page: 1,
             scale_milli: 400 + i as u32,
         };
         send(&mut model, &mut worker, PdfMsg::Need(k));
     }
-    assert!(model.state.pdf.as_ref().unwrap().pictures.len() <= MAX_CACHED);
+    assert!(model.state.pdf.as_ref().unwrap().pictures.len() <= MAX_PAGE_PICTURES);
 }
 
 #[test]

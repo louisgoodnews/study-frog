@@ -8,8 +8,10 @@ use studyfrog_pdf::doc::PdfInfo;
 use studyfrog_pdf::render::Pixels;
 use studyfrog_pdf::text::PageText;
 
-/// Most page pictures kept (thumbnails included); the oldest go first.
-pub const MAX_CACHED: usize = 40;
+/// Most full-size page pictures kept. When there are more, the one furthest from the page shown goes.
+pub const MAX_PAGE_PICTURES: usize = 16;
+/// Most thumbnails kept, in their own budget so that scrolling the sidebar never evicts the page read.
+pub const MAX_THUMBNAILS: usize = 150;
 /// Pictures drawn at or below this scale (thousandths) are thumbnails.
 pub const THUMB_SCALE_MILLI: u32 = 300;
 /// The zoom steps of the + and - buttons, in percent.

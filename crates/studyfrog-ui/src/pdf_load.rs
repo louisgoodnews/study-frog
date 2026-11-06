@@ -3,9 +3,12 @@
 use std::sync::Arc;
 
 use crate::effect::Effect;
-use crate::pdf_types::{MAX_CACHED, PageKey, PdfEffect, PdfView, THUMB_SCALE_MILLI};
+use crate::pdf_types::{
+    MAX_PAGE_PICTURES, MAX_THUMBNAILS, PageKey, PdfEffect, PdfView, THUMB_SCALE_MILLI,
+};
 use crate::pdf_ui::{fail, go_to, with};
 use crate::state::State;
+use studyfrog_pdf::render::Pixels;
 
 pub(crate) fn need(state: State, key: PageKey) -> (State, Vec<Effect>) {
     let Some(mut view) = state.pdf.clone() else {
@@ -25,15 +28,34 @@ pub(crate) fn need(state: State, key: PageKey) -> (State, Vec<Effect>) {
     (with(state, view), vec![ask])
 }
 
-/// Drop pictures beyond the limit: thumbnails first, then the oldest.
-fn trim(pictures: &mut Vec<(PageKey, Arc<studyfrog_pdf::render::Pixels>)>) {
-    while pictures.len() > MAX_CACHED {
-        let at = pictures
-            .iter()
-            .position(|(k, _)| k.scale_milli <= THUMB_SCALE_MILLI)
-            .unwrap_or(0);
-        pictures.remove(at);
-    }
+/// Whether a picture is a thumbnail (drawn at or below the thumbnail scale).
+fn is_thumb(key: PageKey) -> bool {
+    key.scale_milli <= THUMB_SCALE_MILLI
+}
+
+/// Remove, from the pictures of one class, the one whose page is furthest from `current`; ties go to
+/// the one delivered first. Returns `false` when the class is empty.
+fn evict_furthest(
+    pictures: &mut Vec<(PageKey, Arc<Pixels>)>,
+    thumbs: bool,
+    current: usize,
+) -> bool {
+    let victim = pictures
+        .iter()
+        .enumerate()
+        .filter(|(_, (k, _))| is_thumb(*k) == thumbs)
+        .max_by_key(|(i, (k, _))| (k.page.abs_diff(current), std::cmp::Reverse(*i)))
+        .map(|(i, _)| i);
+    victim.map(|i| pictures.remove(i)).is_some()
+}
+
+/// Keep each class within its own budget. The page being read is the last to go.
+pub(crate) fn trim(pictures: &mut Vec<(PageKey, Arc<Pixels>)>, current: usize) {
+    let count = |thumbs: bool, v: &[(PageKey, Arc<Pixels>)]| {
+        v.iter().filter(|(k, _)| is_thumb(*k) == thumbs).count()
+    };
+    while count(true, pictures) > MAX_THUMBNAILS && evict_furthest(pictures, true, current) {}
+    while count(false, pictures) > MAX_PAGE_PICTURES && evict_furthest(pictures, false, current) {}
 }
 
 pub(crate) fn rendered(
@@ -50,7 +72,7 @@ pub(crate) fn rendered(
         Ok(px) => {
             view.pictures.retain(|(k, _)| *k != key);
             view.pictures.push((key, px));
-            trim(&mut view.pictures);
+            trim(&mut view.pictures, view.page);
             (with(state, view), Vec::new())
         }
         Err(e) => {
@@ -173,4 +195,39 @@ pub(crate) fn hit(state: State, forward: bool) -> (State, Vec<Effect>) {
             .or(view.found.last().copied())
     };
     target.map_or((state.clone(), Vec::new()), |p| go_to(state, p))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn pic(page: usize, scale_milli: u32) -> (PageKey, Arc<Pixels>) {
+        let px = Pixels {
+            width: 1,
+            height: 1,
+            rgba: vec![0; 4],
+        };
+        (PageKey { page, scale_milli }, Arc::new(px))
+    }
+
+    #[test]
+    fn page_pictures_evict_the_one_furthest_from_the_page_read() {
+        let mut v: Vec<_> = (0..MAX_PAGE_PICTURES + 1).map(|p| pic(p, 1000)).collect();
+        trim(&mut v, 0);
+        assert_eq!(v.len(), MAX_PAGE_PICTURES);
+        assert!(v.iter().any(|(k, _)| k.page == 0), "the page read is kept");
+        assert!(!v.iter().any(|(k, _)| k.page == MAX_PAGE_PICTURES));
+    }
+
+    #[test]
+    fn thumbnails_never_evict_page_pictures() {
+        let mut v = vec![pic(5, 1000)];
+        v.extend((0..MAX_THUMBNAILS + 10).map(|p| pic(p, 250)));
+        trim(&mut v, 5);
+        assert_eq!(
+            v.iter().filter(|(k, _)| is_thumb(*k)).count(),
+            MAX_THUMBNAILS
+        );
+        assert!(v.iter().any(|(k, _)| k.page == 5 && !is_thumb(*k)));
+    }
 }
