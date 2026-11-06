@@ -68,6 +68,16 @@ fn state_dir() -> Option<std::path::PathBuf> {
     Some(base.join("studyfrog"))
 }
 
+/// A worker for a run without a window: the same folders and models as the window uses.
+pub fn headless_worker(host: Host) -> crate::exec::Worker {
+    let models = {
+        let xdg = std::env::var("XDG_DATA_HOME").ok();
+        let home = std::env::var("HOME").ok();
+        models_dir(xdg.as_deref(), home.as_deref())
+    };
+    crate::exec::worker_with_host(settings_dir(), models, host)
+}
+
 /// Start the worker. It repaints the window whenever it has produced messages.
 pub fn spawn(ctx: egui::Context, host: Host) -> Runtime {
     let (effects, effect_rx) = channel::<Effect>();

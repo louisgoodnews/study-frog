@@ -17,6 +17,8 @@ pub mod backup_ui;
 pub mod browse;
 pub mod chrome;
 pub mod cli_logs;
+pub mod control;
+pub mod control_run;
 pub mod deadline_ui;
 pub mod diary_filter;
 pub mod diary_msg;

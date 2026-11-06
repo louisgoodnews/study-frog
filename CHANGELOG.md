@@ -15,6 +15,8 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Every notice shown in the window is written to `logs/studyfrog.log` and `logs/console.jsonl`, each rotating at 5 MB with three older files kept (STORY-0122).
 - `studyfrog --print-paths` lists the application folders; `studyfrog logs [--tail N]` prints the console log (STORY-0122).
 
+- `studyfrog --control-stdio` runs StudyFrog headless and reads JSON commands from standard input: `open` a vault, `nav` to a screen, `state`, `logs` and `quit`, replying with one JSON line each (STORY-0124). See `docs/specs/control-protocol.md`; the `ctl` command, the live socket and the remaining commands are not done.
+
 ### Changed
 - The PDF viewer keeps thumbnails and full-size page pictures in separate budgets (150 thumbnails, 16 pages). When a budget is full, the picture furthest from the page being read is dropped, so scrolling the sidebar never evicts the page being read (STORY-0085).
 - Developer: `render_20_pages` in the `studyfrog-pdf` benchmarks measures one shared `hayro::RenderCache` against a fresh cache per page (about 147 ms against 141 ms on the benchmark document), so the viewer keeps a fresh cache per page (STORY-0085).

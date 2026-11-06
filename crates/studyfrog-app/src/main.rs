@@ -40,6 +40,21 @@ fn main() -> ExitCode {
     if let Some(code) = studyfrog_ui::cli_logs::run(&args) {
         return code;
     }
+    if args.iter().any(|a| a == "--control-stdio") {
+        let stdin = std::io::stdin();
+        let result = studyfrog_ui::control_run::run_headless(
+            stdin.lock(),
+            std::io::stdout().lock(),
+            studyfrog_app::host(),
+        );
+        return match result {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(e) => {
+                eprintln!("studyfrog: control stream failed: {e}");
+                ExitCode::FAILURE
+            }
+        };
+    }
     match studyfrog_ui::run_with(options(&args), studyfrog_app::host()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {

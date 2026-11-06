@@ -2,7 +2,7 @@
 id: EPIC-038
 type: epic
 title: CLI control protocol for interactive AI agent application operation
-status: backlog
+status: in_progress
 parents: []
 labels: [m12, core, service, ui, app]
 acceptance_criteria:

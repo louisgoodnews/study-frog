@@ -2,7 +2,7 @@
 id: STORY-0124
 type: story
 title: Interactive CLI control protocol and console log streaming for AI agents
-status: backlog
+status: in_progress
 epic: EPIC-038
 parents: [EPIC-038]
 estimate: 8
