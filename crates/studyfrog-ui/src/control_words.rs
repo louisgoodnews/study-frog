@@ -120,6 +120,7 @@ fn rehearse(words: &[String]) -> Result<RehearseCmd, String> {
         "leave" => RehearseCmd::Leave,
         "type" => RehearseCmd::Type(words[1..].join(" ")),
         "submit" => RehearseCmd::Submit,
+        "choose" => RehearseCmd::Choose(crate::setup::case::run::numbers(&words[1..].join(","))?),
         "finish" => RehearseCmd::Finish,
         other => return Err(format!("unknown rehearse step {other:?}")),
     })

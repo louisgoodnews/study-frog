@@ -190,8 +190,10 @@ pub enum RehearseCmd {
     Leave,
     /// Write the answer field without submitting it.
     Type(String),
-    /// Submit (and in an exam lock) what the answer field holds.
+    /// Submit (and in an exam lock) what the answer field holds; a case in an exam locks its choice too.
     Submit,
+    /// Tick exactly these options of the case on screen (1-based).
+    Choose(Vec<usize>),
     /// Leave a finished exam's result for the setup; refused while the exam is running.
     Finish,
 }

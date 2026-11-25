@@ -135,6 +135,11 @@ pub const COMMANDS: &[Row] = &[
         "write",
     ),
     (
+        "rehearse choose <n[,n]>",
+        "Setup::Case RunPick(i, on) for each option of the case; in an exam its choice is locked by rehearse submit",
+        "write",
+    ),
+    (
         "rehearse finish",
         "Msg::LeaveRun once the exam is over (state: rehearse.run.exam.result)",
         "read",

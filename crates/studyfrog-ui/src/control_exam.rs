@@ -10,6 +10,7 @@ use crate::control_state::ulid;
 use crate::exam_ui::{answers, is_exam};
 use crate::run_state::RunView;
 use crate::run_update::is_over;
+use crate::setup::case::run::{case_of, submit_text};
 use crate::state::State;
 
 /// Why `cmd` is refused in the exam on screen, if it is.
@@ -28,9 +29,14 @@ pub fn check(state: &State, cmd: &RehearseCmd) -> Result<(), String> {
         RehearseCmd::Answer(t) if blank(t) => {
             Err("write an answer before submitting it".to_owned())
         }
-        RehearseCmd::Submit if blank(&run.answer) => {
-            Err("the answer is empty: rehearse type <text> first".to_owned())
-        }
+        RehearseCmd::Answer(_) if case_of(run).is_some() => Err(
+            "a case takes its choice first: rehearse choose <n>, then rehearse type <text> and submit"
+                .to_owned(),
+        ),
+        RehearseCmd::Submit if submit_text(run).trim().is_empty() => Err(
+            "the answer is empty: rehearse type <text> first (a case: rehearse choose <n> first)"
+                .to_owned(),
+        ),
         RehearseCmd::Finish if !is_over(run) => Err(
             "the exam is not over: answer every item (or rehearse stop, which is not graded)"
                 .to_owned(),

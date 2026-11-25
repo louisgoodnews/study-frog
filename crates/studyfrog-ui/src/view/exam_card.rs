@@ -9,6 +9,8 @@ use crate::exam_ui::answers;
 use crate::msg::Msg;
 use crate::run_state::RunView;
 use crate::run_update::awaiting_reveal;
+use crate::setup::case::CaseMsg;
+use crate::setup::case::run::{case_of, submit_text};
 use crate::view::kit;
 use crate::view::widgets::text_field;
 
@@ -28,31 +30,39 @@ pub fn case_lines(case: &CaseStudyItem) -> Vec<String> {
     lines
 }
 
-/// The decision and the options of a case study, above its answer field.
-pub fn case_question(case: &CaseStudyItem, ui: &mut egui::Ui) {
+/// The decision of a case study and its options, above the answer: each option is ticked, not read. The
+/// how-to line is the last line of `case_lines`.
+pub fn case_question(run: &RunView, case: &CaseStudyItem, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let lines = case_lines(case);
-    let Some((decision, rest)) = lines.split_first() else {
+    let (Some(decision), Some(how)) = (lines.first(), lines.last()) else {
         return;
     };
     ui.label(RichText::new(decision.as_str()).strong());
-    if let Some((how, options)) = rest.split_last() {
-        for line in options {
-            ui.label(line.as_str());
+    for (i, option) in case.options.iter().enumerate() {
+        let mut on = run.case_run.picks.get(i).copied().unwrap_or(false);
+        if ui.checkbox(&mut on, option).changed() {
+            out.push(Msg::Case(CaseMsg::RunPick(i, on)));
         }
-        ui.weak(how.as_str());
     }
+    ui.weak(how.as_str());
     ui.add_space(6.0);
 }
 
-/// The answer field and the submit button.
+/// The answer field and the submit button. A case's answer is its justification: the choice is ticked above.
 pub fn controls(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if !awaiting_reveal(run) {
         return;
     }
-    if let Some(text) = text_field(ui, "Your answer", &run.answer, "write your answer", 4) {
+    let (label, hint) = if case_of(run).is_some() {
+        ("Your justification", "explain why this choice")
+    } else {
+        ("Your answer", "write your answer")
+    };
+    if let Some(text) = text_field(ui, label, &run.answer, hint, 4) {
         out.push(Msg::AnswerEdited(text));
     }
-    let ready = !run.answer.trim().is_empty();
+    let locked = submit_text(run);
+    let ready = !locked.trim().is_empty();
     ui.add_space(4.0);
     ui.horizontal(|ui| {
         let submit = ui
@@ -61,7 +71,7 @@ pub fn controls(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             })
             .inner;
         if submit.clicked() {
-            out.push(Msg::RunAction(Action::SubmitAnswer(run.answer.clone())));
+            out.push(Msg::RunAction(Action::SubmitAnswer(locked)));
         }
         let done = answers(run).len();
         ui.weak(format!("{done} of {} answered", run.session.queue.len()));

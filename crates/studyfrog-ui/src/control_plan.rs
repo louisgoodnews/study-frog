@@ -183,15 +183,15 @@ fn rehearse(state: &State, cmd: &RehearseCmd) -> Result<Plan, String> {
         RehearseCmd::Stop => act(Action::Abort),
         RehearseCmd::Leave | RehearseCmd::Finish => vec![vec![Msg::LeaveRun]],
         RehearseCmd::Type(text) => vec![vec![Msg::AnswerEdited(text.clone())]],
-        RehearseCmd::Submit => {
-            let text = state
+        RehearseCmd::Choose(chosen) => vec![crate::setup::case::run::pick_msgs(state, chosen)?],
+        RehearseCmd::Submit => act(Action::SubmitAnswer(
+            state
                 .rehearse
                 .run
                 .as_ref()
-                .map(|r| r.answer.clone())
-                .unwrap_or_default();
-            act(Action::SubmitAnswer(text))
-        }
+                .map(crate::setup::case::run::submit_text)
+                .unwrap_or_default(),
+        )),
     })
 }
 
