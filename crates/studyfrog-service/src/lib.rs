@@ -18,6 +18,7 @@ pub mod bulk;
 pub mod calibration_report;
 pub mod case_codec;
 pub mod case_items;
+pub mod choice;
 pub mod cognitive_curves;
 pub mod cognitive_items;
 pub mod cognitive_report;
