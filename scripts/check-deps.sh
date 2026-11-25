@@ -24,7 +24,7 @@ declare -A allowed=(
   [ext]=""
   [script]="core"
   [service]="core md config calendar board store srs rehearsal slm achieve report ext agent pdf script"
-  [ui]="core md config graph store srs rehearsal slm report achieve board calendar service ext agent pdf script"
+  [ui]="core md config graph store srs rehearsal slm report achieve board calendar service ext agent pdf script log debug"
   [app]="ui slm candle ext agent net"
 )
 
