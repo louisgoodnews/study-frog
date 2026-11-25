@@ -1,9 +1,7 @@
 //! Everything that can happen: user input and results of effects.
 
-use crate::chrome::ChromeMsg;
-use crate::home_ui::HomeMsg;
-use crate::import_ui::ImportOutcome;
-use crate::kanban::BoardMsg;
+use crate::{chrome::ChromeMsg, home_ui::HomeMsg};
+use crate::{import_ui::ImportOutcome, kanban::BoardMsg};
 use crate::modal::ModalMsg;
 use crate::planner::PlanMsg;
 use crate::reading_test::ReadingTestMsg;
@@ -136,6 +134,8 @@ pub enum Msg {
     RunReady(Result<Run, String>),
     /// The user did something in the run (key press or button).
     RunAction(Action),
+    /// A choice item's options were picked or submitted (STORY-0222).
+    RunChoice(crate::run_update::choice::ChoiceMsg),
     /// The answer field changed.
     AnswerEdited(String),
     /// An item's content was loaded.

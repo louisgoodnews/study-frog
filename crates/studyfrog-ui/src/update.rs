@@ -144,6 +144,7 @@ fn step(state: State, msg: Msg) -> (State, Vec<Effect>) {
         Msg::RehearsalEdit(m) => crate::rehearsal_edit::update(state, m),
         Msg::Canvas(m) => crate::canvas_ui::update(state, m),
         Msg::Match(m) => crate::match_ui::update(state, m),
+        Msg::RunChoice(m) => crate::run_update::choice::update(state, m),
         run @ (Msg::StartRunClicked
         | Msg::RunReady(_)
         | Msg::RunAction(_)

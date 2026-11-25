@@ -1,6 +1,7 @@
 //! Update logic of a rehearsal run. The pure engine (`step`) is called right here; the shell only
 //! supplies the time (`State::now`) and executes the effects that save progress.
 
+pub(crate) mod choice;
 mod timing;
 
 use studyfrog_core::run::{Run, RunState};
@@ -201,6 +202,7 @@ fn item_loaded(
     if let Some(run) = &mut state.rehearse.run {
         run.blocks
             .insert(uid, crate::run_state::blocks_of(&content));
+        choice::note_item(run, uid, &content);
         run.content.insert(uid, content);
     }
     (state, Vec::new())
