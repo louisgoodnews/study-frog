@@ -35,7 +35,7 @@ license = "MIT OR Apache-2.0"
 authors = ["louisgoodnews"]
 
 # Shared third-party dependencies. Crates opt in with `dep.workspace = true`.
-# Nothing is consumed yet (M0 is scaffolding only); versions are pinned at first use.
+# Versions are pinned at first use by each crate that consumes them.
 [workspace.dependencies]
 # internal crates
 studyfrog-core = { path = "crates/studyfrog-core" }

@@ -1,11 +1,11 @@
 # Priority list
 
-The order in which Claude works on the planned items of phase M10 (0.3.0), kept by hand next to the generated
-[BOARD.md](BOARD.md). The reasons and the dependencies are in
-[docs/roadmap/M10-usability-and-insight.md](docs/roadmap/M10-usability-and-insight.md). Tick an item when it is done and
-verified (`scripts/check.sh` passes), and report it to the owner. The owner may reorder the list at any time.
+The order in which Claude works on the planned items, from phase M10 (0.3.0) through M14 and the v1.0.0 milestones,
+kept by hand next to the generated [BOARD.md](BOARD.md). The reasons and the dependencies are in each phase's roadmap
+document under [docs/roadmap/](docs/roadmap/) and in [docs/v1.0.0-roadmap.md](docs/v1.0.0-roadmap.md). Tick an item when
+it is done and verified (`scripts/check.sh` passes), and report it to the owner. The owner may reorder the list at any time.
 
-Last updated: 2026-11-27 (660 issues done per BOARD.md; 2 in progress (EPIC-070, EPIC-030); EPIC-067 ready with 2 blocked stories; 1.4.0 released 2026-11-26).
+Last updated: 2026-11-28 (660 issues done per BOARD.md; 2 in progress (EPIC-070, EPIC-030); EPIC-067 ready with 2 blocked stories; 1.4.0 released 2026-11-26).
 
 ## Wave 1: start now
 - [x] 1. [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Names with commas cannot be used
