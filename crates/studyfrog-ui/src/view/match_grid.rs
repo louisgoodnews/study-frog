@@ -181,7 +181,7 @@ fn draw_tile_grid(
 
 /// Draws the full match mode screen: headline, scope/filter controls, HUD, and tile grid or empty/victory state.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let Some(match_state) = state.match_state.as_ref() else {
+    let Some(match_state) = state.match_state.as_deref() else {
         out.push(Msg::Match(MatchMsg::StartFromVault));
         return;
     };
@@ -207,7 +207,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(12.0);
 
     if session.completed {
-        match_victory::draw(session, match_state.high_score, ui, out, &pal);
+        match_victory::draw(match_state, ui, out, &pal);
     } else {
         egui::ScrollArea::vertical()
             .auto_shrink([false, false])

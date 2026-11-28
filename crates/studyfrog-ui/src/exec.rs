@@ -174,22 +174,43 @@ fn search(w: &Worker, query: String) -> Msg {
 }
 
 fn run_match(w: &Worker, effect: crate::match_ui::MatchEffect, now_ns: i64) -> Msg {
-    let crate::match_ui::MatchEffect::LoadPairs {
-        stack_folder,
-        filter,
-    } = effect;
-    let res = match &w.session {
-        Some(session) => studyfrog_service::match_pairs::load_match_pairs(
-            session,
-            &studyfrog_service::match_pairs::MatchPairRequest {
+    let now = UnixMs(now_ns / 1_000_000);
+    match effect {
+        crate::match_ui::MatchEffect::LoadPairs {
+            stack_folder,
+            filter,
+        } => {
+            let req = studyfrog_service::match_pairs::MatchPairRequest {
                 stack_folder,
                 filter,
-                now: UnixMs(now_ns / 1_000_000),
-            },
-        )
-        .map(|pool| pool.pairs)
-        .map_err(|e| e.to_string()),
-        None => Ok(Vec::new()),
-    };
-    Msg::Match(crate::match_ui::MatchMsg::PairsLoaded(res))
+                now,
+            };
+            let res = match &w.session {
+                Some(session) => studyfrog_service::match_pairs::load_match_pairs(session, &req)
+                    .map(|pool| pool.pairs)
+                    .map_err(|e| e.to_string()),
+                None => Ok(Vec::new()),
+            };
+            Msg::Match(crate::match_ui::MatchMsg::PairsLoaded(res))
+        }
+        crate::match_ui::MatchEffect::LoadEntries {
+            stack_folder,
+            filter,
+        } => {
+            let req = studyfrog_service::match_pairs::MatchPairRequest {
+                stack_folder,
+                filter,
+                now,
+            };
+            let res = match &w.session {
+                Some(session) => {
+                    studyfrog_service::match_entries::load_match_entries(session, &req)
+                        .map(|pool| pool.entries)
+                        .map_err(|e| e.to_string())
+                }
+                None => Ok(Vec::new()),
+            };
+            Msg::Match(crate::match_ui::MatchMsg::EntriesLoaded(res))
+        }
+    }
 }

@@ -24,6 +24,7 @@ pub mod learn_graph;
 pub mod learn_interp;
 pub mod learn_path;
 pub mod learn_refusal;
+pub mod match_debrief;
 pub mod match_mode;
 pub mod memory;
 pub mod memory_deck;

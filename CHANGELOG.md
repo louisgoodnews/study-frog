@@ -7,13 +7,15 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Added
+- **Match Mode serious-game loop upgrade (`studyfrog-rehearsal::match_debrief`, `studyfrog-service::match_entries`, `studyfrog-ui::match_ui`)**: added stealth mismatch/confusion logging and mastery-first structured debriefing (`MatchDebrief`, `first_try_accuracy_pct`, normalized `ConfusionSummary`), `Uid`/due/familiarity vault entry loading (`MatchPairEntry`, `MatchEntryPool`), `MatchFilter::DueFirst` default for vault Match sessions with mastered-only anti-farming nudges, calm `view/match_victory.rs` debrief layout, and 1-click `"Drill missed items (N)"` launch into a `PracticeOnly` `RunMode::Flip` active-recall drill.
+
 ### Changed
-- **Issue status reconciled (`STORY-0221`, `STORY-0225`, `EPIC-030`)**: the criteria of STORY-0221 and STORY-0225 are ticked after each was checked, and EPIC-030 is reopened while its child STORY-0254 is in backlog.
 - **Classroom UI files under the line limit (`studyfrog-ui`)**: the saved-session types move from `classroom_types` to `classroom_types/saved_types`, and the selection helpers from `classroom_ui` to `classroom_ui/selection`. Import paths are unchanged (re-exported); no behaviour change.
 - **UI and UX research and strategy (`docs/research/ui-ux-learning-evidence-report.md`, `docs/design/ui-strategy.md`)**: evidence on cognitive load, retrieval feedback, motion, dashboards, touch targets and display mode, with a UI strategy and local HTML mockups in `docs/design/mockups/`. Effect sizes are secondary-sourced until the primary texts are read.
 - **Serious-games research report (`docs/research/serious-games-report.md`)**: effectiveness of serious games from secondary summaries, a StudyFrog mapping and a strategy. Effect sizes are unverified until the primary texts are read.
 - **Zapechelnyuk credit is 1/k (`STORY-0231`)**: as published, a choice with several options earns 1/k when at least one chosen option is correct. The 2026-11-25 full-credit override is removed on the owner's choice, and the story is marked `done`.
-- **Rails on Settings, Graph and Classroom (`STORY-0227`, `STORY-0230`)**: the Settings tabs, the Graph (map or list) and the Classroom (set up or saved sessions) use a shared navigation rail with hover text. The Classroom saved browser is behind its rail button; the Graph's accessible item list stays under the map.
+- **Rails on Settings, Graph and Classroom (`STORY-0227`, `STORY-0230`)**: the Settings tabs, the Graph (map or list) and the Classroom (set up or saved sessions) use a shared navigation rail with hover text. Graph and Classroom gain a section state; the Classroom saved browser is behind its rail button.
 - **Reference-run script closed (`TASK-0278`)**: repeated invocations, medians and the spread rule are verified against all acceptance criteria and marked `done`. The rest of the `EPIC-067` chain is unchanged.
 - **Review items closed (`STORY-0221`, `STORY-0225`)**: choice grading and recording in rehearsal, and the file split with the merged rehearsal code fix, verified against their acceptance criteria and marked `done`.
 - **Decisions recorded from the review pass**: `TASK-0283` criterion names the `--frame-times FILE` flag; `STORY-0212` accepts Ollama's own pull check for the suggested model; `TASK-0286` moved to backlog until a profile can be recorded; `TASK-0284`: `scripts/bench-frame-time.sh` generates the 10k vault when its folder is missing or empty.

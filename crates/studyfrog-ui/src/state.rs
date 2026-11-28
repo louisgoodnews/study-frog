@@ -200,7 +200,7 @@ pub struct State {
     /// Split-screen PDF navigation and highlight overlay (EPIC-051).
     pub split_pdf: crate::pdf_types::SplitPdfView,
     /// Match Mode tile pairing recall drill (EPIC-053).
-    pub match_state: Option<crate::match_ui::MatchUiState>,
+    pub match_state: Option<Box<crate::match_ui::MatchUiState>>,
     /// The Classroom screen: the session form and the lecture chat.
     pub classroom: crate::classroom_types::ClassroomState,
     /// The first-run setup wizard: open or not, its step and what its MiniLM step has read (STORY-0212).

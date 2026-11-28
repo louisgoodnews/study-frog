@@ -9,11 +9,13 @@ use studyfrog_core::plan::ItemKind;
 use studyfrog_core::time::UnixMs;
 use studyfrog_md::doc::Doc;
 
-use crate::content::{load_doc, unescape_newlines};
+use crate::content::load_doc;
 use crate::library_rows::{LibraryItem, load_library_rows};
 use crate::session::{ServiceError, VaultSession};
 
-const DAY_MS: i64 = 86_400_000;
+pub use crate::match_text::strip_markdown;
+
+pub(crate) const DAY_MS: i64 = 86_400_000;
 
 /// How Match mode prioritizes cards and questions from the selected scope.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -47,7 +49,7 @@ pub struct MatchPairPool {
     pub total_candidates: usize,
 }
 
-fn next_xorshift64(state: &mut u64) -> u64 {
+pub(crate) fn next_xorshift64(state: &mut u64) -> u64 {
     let mut x = if *state == 0 {
         0x853c_49e6_748f_ea9b
     } else {
@@ -60,82 +62,7 @@ fn next_xorshift64(state: &mut u64) -> u64 {
     x
 }
 
-fn replace_wikilinks(input: &str) -> String {
-    let mut out = String::with_capacity(input.len());
-    let mut rest = input;
-    while let Some(start) = rest.find("[[") {
-        out.push_str(&rest[..start]);
-        let after = &rest[start + 2..];
-        if let Some(end) = after.find("]]") {
-            let inner = &after[..end];
-            let shown = inner.split_once('|').map_or(inner, |(_, alias)| alias);
-            out.push_str(shown.trim());
-            rest = &after[end + 2..];
-        } else {
-            out.push_str("[[");
-            rest = after;
-        }
-    }
-    out.push_str(rest);
-    out
-}
-
-fn replace_md_links(input: &str) -> String {
-    let mut out = String::with_capacity(input.len());
-    let bytes = input.as_bytes();
-    let mut i = 0;
-    while i < bytes.len() {
-        let is_img = bytes[i] == b'!' && i + 1 < bytes.len() && bytes[i + 1] == b'[';
-        let open = if is_img { i + 1 } else { i };
-        if bytes[open] == b'['
-            && let Some(close_rel) = input[open + 1..].find("](")
-        {
-            let label_end = open + 1 + close_rel;
-            let url_start = label_end + 2;
-            if let Some(paren_rel) = input[url_start..].find(')') {
-                out.push_str(&input[open + 1..label_end]);
-                i = url_start + paren_rel + 1;
-                continue;
-            }
-        }
-        let ch = input[i..].chars().next().unwrap_or(' ');
-        out.push(ch);
-        i += ch.len_utf8();
-    }
-    out
-}
-
-/// Strip common Markdown syntax into clean, single-spaced plain text suitable for Match tiles.
-pub fn strip_markdown(text: &str) -> String {
-    let unescaped = unescape_newlines(text);
-    let no_wiki = replace_wikilinks(&unescaped);
-    let no_links = replace_md_links(&no_wiki);
-    let mut cleaned = String::with_capacity(no_links.len());
-    for raw_line in no_links.lines() {
-        let mut line = raw_line.trim();
-        if line.starts_with("```") {
-            continue;
-        }
-        line = line.trim_start_matches(['#', '>', ' ']);
-        if let Some(rest) = line.strip_prefix("- ").or_else(|| line.strip_prefix("* ")) {
-            line = rest.trim_start();
-        }
-        if line.is_empty() {
-            continue;
-        }
-        if !cleaned.is_empty() {
-            cleaned.push(' ');
-        }
-        for ch in line.chars() {
-            if !matches!(ch, '*' | '_' | '`' | '~') {
-                cleaned.push(ch);
-            }
-        }
-    }
-    cleaned.split_whitespace().collect::<Vec<_>>().join(" ")
-}
-
-fn doc_pair(doc: &Doc) -> Option<(String, String)> {
+pub(crate) fn doc_pair(doc: &Doc) -> Option<(String, String)> {
     let (raw_p, raw_a) = match doc {
         Doc::Card(c) => (c.front.as_str(), c.back.as_str()),
         Doc::Question(q) => (q.prompt.as_str(), q.reference.as_str()),
@@ -149,7 +76,7 @@ fn doc_pair(doc: &Doc) -> Option<(String, String)> {
     Some((prompt, answer))
 }
 
-fn in_scope(item: &LibraryItem, stack_folder: Option<&str>) -> bool {
+pub(crate) fn in_scope(item: &LibraryItem, stack_folder: Option<&str>) -> bool {
     if !matches!(item.row.kind, ItemKind::Card | ItemKind::Question) {
         return false;
     }
@@ -162,7 +89,12 @@ fn in_scope(item: &LibraryItem, stack_folder: Option<&str>) -> bool {
     item.row.stacks.iter().any(|s| s == folder)
 }
 
-fn cmp_items(a: &LibraryItem, b: &LibraryItem, filter: MatchFilter, today: i64) -> Ordering {
+pub(crate) fn cmp_items(
+    a: &LibraryItem,
+    b: &LibraryItem,
+    filter: MatchFilter,
+    today: i64,
+) -> Ordering {
     match filter {
         MatchFilter::All => a.row.path.cmp(&b.row.path),
         MatchFilter::DueFirst => {
@@ -228,7 +160,9 @@ pub fn sample_match_round(
     }
     let window = match filter {
         MatchFilter::All => pool.len(),
-        MatchFilter::DueFirst | MatchFilter::LeastFamiliar => (count * 2).min(pool.len()),
+        MatchFilter::DueFirst | MatchFilter::LeastFamiliar => {
+            count.saturating_mul(2).min(pool.len())
+        }
     };
     let mut indices: Vec<usize> = (0..window).collect();
     let mut rng = seed;
