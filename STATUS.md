@@ -16,7 +16,7 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
 
 ## Active work (2026-11-27)
 - **Active task:** EPIC-070 (UI redesign, gradient dashboard style), the only item in progress.
-- **Board** ([BOARD.md](BOARD.md), as last generated): Done 660, In progress 2 (EPIC-070, EPIC-030), Ready 1 (EPIC-067), Review 29, Blocked 2, Backlog 15. Regenerated with `scripts/board.sh` on 2026-11-27; rerun it before quoting these again.
+- **Board** ([BOARD.md](BOARD.md), as last generated): Done 661, In progress 1 (EPIC-070), Ready 1 (EPIC-067), Review 29, Blocked 2, Backlog 8. Regenerated with `scripts/board.sh` on 2026-11-27; rerun it before quoting these again.
 - **Performance benchmarking (EPIC-067, ready):**
   - In review: STORY-0202 (regression rule, `bench-compare`), STORY-0204 (frame time in the running window), TASK-0279 (interleaved paired runs), TASK-0282 (release check), TASK-0283 and TASK-0284 (frame-time capture and scripted screens).
   - Blocked: STORY-0201 and STORY-0203, until the owner runs the reference benchmarks on the reference machine.
