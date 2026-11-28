@@ -5,7 +5,7 @@ kept by hand next to the generated [BOARD.md](BOARD.md). The reasons and the dep
 document under [docs/roadmap/](docs/roadmap/) and in [docs/v1.0.0-roadmap.md](docs/v1.0.0-roadmap.md). Tick an item when
 it is done and verified (`scripts/check.sh` passes), and report it to the owner. The owner may reorder the list at any time.
 
-Last updated: 2026-11-28 (661 issues done per BOARD.md; 2 in progress (EPIC-070, EPIC-030); EPIC-067 ready with 2 blocked stories; 1.4.0 released 2026-11-26).
+Last updated: 2026-11-28 (663 issues done per BOARD.md; 1 in progress (EPIC-070); EPIC-067 ready with 2 blocked stories; 1.4.0 released 2026-11-26).
 
 ## Wave 1: start now
 - [x] 1. [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Names with commas cannot be used

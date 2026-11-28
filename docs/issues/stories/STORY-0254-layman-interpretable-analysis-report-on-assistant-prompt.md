@@ -2,7 +2,7 @@
 id: STORY-0254
 type: story
 title: "Generate a layman-interpretable analysis report from an Assistant prompt"
-status: review
+status: done
 epic: EPIC-030
 parents: ['EPIC-030']
 estimate: 5

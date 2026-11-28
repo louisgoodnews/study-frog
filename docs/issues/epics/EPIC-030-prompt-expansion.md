@@ -2,7 +2,7 @@
 id: EPIC-030
 type: epic
 title: "Prompt expansion"
-status: in_progress
+status: done
 parents: []
 labels: [m12, agent, docs, ui]
 acceptance_criteria:
