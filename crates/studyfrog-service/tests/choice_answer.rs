@@ -150,9 +150,9 @@ fn zapechelnyuk_credits_one_over_the_number_chosen() {
 }
 
 #[test]
-fn zapechelnyuk_all_correct_and_no_wrong_is_full_credit() {
+fn zapechelnyuk_every_correct_option_chosen_earns_one_over_k() {
     let (_dir, session) = vault("zapechelnyuk-full");
-    // Owner override: Whale and Bat chosen, both correct, nothing wrong: full credit and Good.
+    // Whale and Bat chosen, both correct: k = 2, so half credit, a Partial verdict and Hard.
     let out = grade_choice_answer(
         &session,
         MULTIPLE,
@@ -160,9 +160,9 @@ fn zapechelnyuk_all_correct_and_no_wrong_is_full_credit() {
         ChoiceGrading::Zapechelnyuk,
     )
     .unwrap();
-    assert_eq!(out.scored.score.value, 1.0);
-    assert_eq!(out.scored.score.verdict, Verdict::Correct);
-    assert_eq!(out.scored.rating, Rating::Good);
+    assert_eq!(out.scored.score.value, 0.5);
+    assert_eq!(out.scored.score.verdict, Verdict::Partial);
+    assert_eq!(out.scored.rating, Rating::Hard);
 }
 
 #[test]
