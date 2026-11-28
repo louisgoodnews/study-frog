@@ -47,6 +47,9 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
         return;
     }
+    if super::games::draw_active(state, ui, out) {
+        return;
+    }
     let step = state.rehearse.step;
     egui::Panel::bottom("setup-nav")
         .show_separator_line(false)

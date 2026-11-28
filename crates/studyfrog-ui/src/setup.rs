@@ -9,6 +9,8 @@ use crate::run_state::RunView;
 use crate::state::State;
 
 pub mod case;
+pub mod games;
+pub mod games_load;
 pub mod math;
 pub mod memory;
 pub mod memory_deck;
@@ -74,6 +76,8 @@ pub struct Rehearse {
     pub memory_timer: studyfrog_rehearsal::memory_summary::MemoryTimer,
     /// Last confirmed mock-exam item format mix remembered for this session (STORY-0207).
     pub mock_format_prefs: studyfrog_rehearsal::exam_format::ExamFormatMix,
+    /// Active Phase 2 serious-game / Initial Learning session (`EPIC-079`, `EPIC-080`).
+    pub phase2: Option<Box<games::Phase2Session>>,
 }
 
 /// Ask for a fresh count (or show why the form is invalid).

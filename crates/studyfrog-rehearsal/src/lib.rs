@@ -1,5 +1,6 @@
 //! Rehearsal run engine: event stream, per-item latency capture and outcomes, as pure state transitions.
 
+pub mod blitz_gate;
 pub mod case_study;
 pub mod choice_grade;
 pub mod choice_scheme;
@@ -10,6 +11,7 @@ pub mod curriculum_choices;
 mod curriculum_gaps;
 pub mod curriculum_templates;
 pub mod distractor;
+pub mod encode_gate;
 pub mod exam;
 pub mod exam_answer;
 mod exam_answer_grade;
@@ -35,8 +37,11 @@ pub mod mock_timer;
 pub mod pacing;
 pub mod psychometric;
 pub mod queue;
+pub mod quiz_grid;
 pub mod reading;
 pub mod rng;
+pub mod sequence;
 pub mod session;
 pub mod step;
+pub mod survival;
 pub mod typed_sample;

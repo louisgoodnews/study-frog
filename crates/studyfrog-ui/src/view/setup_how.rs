@@ -83,6 +83,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             out.push(Msg::Match(crate::match_ui::MatchMsg::StartFromVault));
         }
     });
+    crate::view::games::draw_setup_buttons(ui, out);
     if form.mode == RunMode::Exam {
         ui.weak(EXAM_RULES);
     }

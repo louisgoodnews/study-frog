@@ -214,10 +214,10 @@ Before any serious-game feature ships, its Serious Game Mechanic (SGM) must trac
   - `EPIC-079`: New pure FSM modules (`<= 250` LOC each) in `studyfrog-rehearsal` (`survival.rs`, `sequence.rs`, `quiz_grid.rs`), generalizing `match_entries` into a `Uid`-carrying vault item loader in `studyfrog-service`, and gating timed `Blitz` exclusively to `StateFilter::Learned` / non-`New` items (**G2**).
 - **Dependencies & Migration Notes:** Depends on Phase 1 debrief and `Uid`-entry pattern; uses `V31` `learn_run` / `learn_step` (`practice_only`) and existing `RunPlan`. Any optional high-score or personal-best persistence deferred until mastery-weighted metrics (`SG-RISK-05`) are co-stored via additive migration (`V36+`, no `run.mode` CHECK change).
 - **Exit Criteria:**
-  - [ ] `Encode` scaffolds support `Card`, `Question`, and `Note` items without extra authoring burden and never write scaffolded cues into FSRS `review` / `mem_state`.
-  - [ ] Learner can skip, exit, or switch between `Encode`, `Active Recall`, and game modes freely (`SG-EMP-01`).
-  - [ ] `Survival`, `Sequence`, and `Quiz Grid` default to `DueFirst`/`LeastFamiliar`, emit structured `Debrief` screens, and wire `"Drill missed items"` to `start_drill`.
-  - [ ] `Blitz` refuses or warns on `New` unseen items unless pretrained (**G2**).
+  - [x] `Encode` scaffolds support `Card`, `Question`, and `Note` items without extra authoring burden and never write scaffolded cues into FSRS `review` / `mem_state`.
+  - [x] Learner can skip, exit, or switch between `Encode`, `Active Recall`, and game modes freely (`SG-EMP-01`).
+  - [x] `Survival`, `Sequence`, and `Quiz Grid` default to `DueFirst`/`LeastFamiliar`, emit structured `Debrief` screens, and wire `"Drill missed items"` to `start_drill`.
+  - [x] `Blitz` refuses or warns on `New` unseen items unless pretrained (**G2**).
 - **KPIs:** Post-encoding unassisted recall accuracy, % of game items drawn from due/weak buckets (target `>= 70%` when pool allows), calibration bias (`report::calibration`), `PracticeOnly` vs. FSRS isolation test (`BUILTIN_RUNS`).
 
 #### Phase 3: Calm Vector Companion & Informational Milestones (`EPIC-081` & `STORY-0255`)

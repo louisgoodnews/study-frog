@@ -64,6 +64,7 @@ fn step(state: State, msg: Msg) -> (State, Vec<Effect>) {
             Vec::new(),
         ),
         Msg::Memory(m) => crate::setup::memory::update(state, m),
+        Msg::Phase2(m) => crate::setup::games::update(state, m),
         Msg::Srs(m) => crate::app_settings_ui::srs(state, m),
         Msg::Case(m) => crate::setup::case::update(state, m),
         Msg::Math(m) => crate::setup::math::update(state, m),

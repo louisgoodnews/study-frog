@@ -66,6 +66,7 @@ mod areas;
 mod classroom;
 mod classroom_saved;
 mod exam_sched;
+mod games;
 mod mock;
 mod wizard;
 

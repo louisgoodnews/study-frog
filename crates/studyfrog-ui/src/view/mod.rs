@@ -55,6 +55,7 @@ mod explorer_charts;
 pub mod extract_panel;
 pub mod focus_bar;
 pub mod folders;
+mod games;
 mod grade_line;
 mod gradient_panel;
 mod graph;

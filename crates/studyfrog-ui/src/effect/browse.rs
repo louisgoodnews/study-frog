@@ -17,4 +17,8 @@ pub enum EffectBrowse {
     LoadBacklinks(studyfrog_core::uid::Uid, String),
     /// Find items whose title contains this text (the global search).
     SearchItems(String),
+    /// Load items for a Phase 2 serious-game or Initial Learning session.
+    LoadPhase2(crate::setup::games::Phase2Kind, Option<String>),
+    /// Check Guardrail G2 `Blitz` eligibility on the current scope.
+    CheckBlitz(Option<String>),
 }

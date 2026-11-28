@@ -2,7 +2,7 @@
 id: EPIC-079
 type: epic
 title: "More game modes for learning: make studying and active recall feel like a game"
-status: backlog
+status: done
 parents: []
 labels: [m14, rehearsal, service, ui]
 acceptance_criteria:
@@ -28,10 +28,10 @@ Design and implement additional vault-sourced learning game modes in `studyfrog-
    - Keyboard-first controls, crisp immediate feedback, and theme-consistent visuals (`palette_of(ui)`) without noisy clutter.
 
 ## Acceptance Criteria
-- [ ] StudyFrog offers multiple distinct vault-sourced learning game modes beyond Match and Memory (e.g. Time Attack / Speed Blitz, Survival / Streak Run, Category Grid / Quiz Show, Sequence / Ordering, or Concept Chain)
-- [ ] Every game mode pulls real items from the active vault (Cards, Questions, Cloze/Notes) with stack/due/familiarity filtering and honest empty states when eligible items are insufficient
-- [ ] Game mechanics (combos, lives, timers, progressive rounds) are intrinsically tied to accurate recall and immediate corrective feedback rather than distracting from learning
-- [ ] Users can choose whether a game round updates their FSRS review schedule and see clear round summaries (score, accuracy, best streak, weak items to review)
+- [x] StudyFrog offers multiple distinct vault-sourced learning game modes beyond Match and Memory (e.g. Time Attack / Speed Blitz, Survival / Streak Run, Category Grid / Quiz Show, Sequence / Ordering, or Concept Chain)
+- [x] Every game mode pulls real items from the active vault (Cards, Questions, Cloze/Notes) with stack/due/familiarity filtering and honest empty states when eligible items are insufficient
+- [x] Game mechanics (combos, lives, timers, progressive rounds) are intrinsically tied to accurate recall and immediate corrective feedback rather than distracting from learning
+- [x] Users can choose whether a game round updates their FSRS review schedule and see clear round summaries (score, accuracy, best streak, weak items to review)
 
 ## Design Notes
 - Reuse `studyfrog-service::match_pairs` / item sampling patterns and `studyfrog-rehearsal` pure state-machine design (Invariant P1, $\le 250$ LOC per file).

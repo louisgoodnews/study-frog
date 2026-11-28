@@ -2,7 +2,7 @@
 id: EPIC-080
 type: epic
 title: "Rehearsal modes: initial learning (encoding) vs. active recall grounded in serious-games science"
-status: backlog
+status: done
 parents: []
 labels: [m14, rehearsal, srs, service, ui]
 acceptance_criteria:
@@ -35,10 +35,10 @@ Introduce distinct, science-grounded rehearsal modes for **Initial Learning** vs
    - Show clear rationale tooltips explaining *when* to pick Initial Learning vs. Active Recall.
 
 ## Acceptance Criteria
-- [ ] Rehearsal explicitly distinguishes Initial Learning (encoding/scaffolding for unseen or low-familiarity items) from Active Recall (effortful retrieval practice for consolidating items)
-- [ ] Initial Learning mode provides structured encoding scaffolds (worked examples, elaborative prompts, chunked concept preview, guided self-explanation) and transitions into micro-retrievals to prevent the illusion of competence
-- [ ] Active Recall mode enforces effortful generation without passive cues (free recall, typed/cloze/hypothesis checks) with immediate formative corrective feedback and spaced retrieval intervals
-- [ ] Rehearsal setup and adaptive queue selection can target Initial Learning only, Active Recall only, or a two-phase Serious-Game progression (`encode -> retrieval gate`)
+- [x] Rehearsal explicitly distinguishes Initial Learning (encoding/scaffolding for unseen or low-familiarity items) from Active Recall (effortful retrieval practice for consolidating items)
+- [x] Initial Learning mode provides structured encoding scaffolds (worked examples, elaborative prompts, chunked concept preview, guided self-explanation) and transitions into micro-retrievals to prevent the illusion of competence
+- [x] Active Recall mode enforces effortful generation without passive cues (free recall, typed/cloze/hypothesis checks) with immediate formative corrective feedback and spaced retrieval intervals
+- [x] Rehearsal setup and adaptive queue selection can target Initial Learning only, Active Recall only, or a two-phase Serious-Game progression (`encode -> retrieval gate`)
 
 ## Design Notes
 - Grounded in serious-games & cognitive science principles:

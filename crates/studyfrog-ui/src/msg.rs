@@ -61,6 +61,8 @@ pub enum Msg {
     Srs(crate::app_settings_ui::SrsMsg),
     /// A message of the memory game.
     Memory(crate::setup::memory::MemoryMsg),
+    /// Phase 2 serious-game and Initial Learning messages (`EPIC-079`, `EPIC-080`).
+    Phase2(crate::setup::games::Phase2Msg),
     /// Run setup and rehearsal messages.
     Rehearsal(MsgRehearsal),
     /// Editing an item during rehearsal.

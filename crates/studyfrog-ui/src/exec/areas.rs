@@ -111,6 +111,8 @@ pub fn browse(w: &mut Worker, e: EffectBrowse, now_ns: i64) -> Vec<Msg> {
         EffectBrowse::LoadCases(folder) => crate::exec_library::load_cases(w, folder),
         EffectBrowse::MemoryDeck(folder) => crate::exec_items::memory_deck(w, folder),
         EffectBrowse::SearchItems(query) => search(w, query),
+        EffectBrowse::LoadPhase2(kind, stack) => super::games::load_phase2(w, kind, stack, now_ns),
+        EffectBrowse::CheckBlitz(stack) => super::games::check_blitz(w, stack, now_ns),
         EffectBrowse::LoadBacklinks(uid, title) => {
             return exec_doc::item_extras(w, uid, &title, now_ns);
         }
