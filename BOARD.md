@@ -4,7 +4,7 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (15) | Ready (1) | In progress (2/3) | Review (29) | Blocked (2) | Done (660) |
+| Backlog (15) | Ready (1) | In progress (2/3) | Review (29) | Blocked (2) | Done (661) |
 | --- | --- | --- | --- | --- | --- |
 | [TASK-0286](docs/issues/tasks/TASK-0286-profile-the-slowest-screen-and-record-it.md) Profile the slowest screen and record the profile (1) |  |  | [TASK-0279](docs/issues/tasks/TASK-0279-interleaved-paired-runs-of-two-builds.md) Interleaved paired runs of two builds (baseline and new, alternating) (2) |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
 |  |  |  | [TASK-0282](docs/issues/tasks/TASK-0282-release-check-compares-the-reference-run-with-the-saved-baseline.md) Release check: compare the reference run with the saved baseline before tagging (1) |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
@@ -371,6 +371,7 @@
 |  |  |  |  |  | [TASK-0313](docs/issues/tasks/TASK-0313-full-width-text-wrapping-in-preview-and-rehearse.md) Remove narrow reading-measure wrap cap in preview, Rehearse cards, and editors so text uses full available width (2) |
 |  |  |  |  |  | [TASK-0314](docs/issues/tasks/TASK-0314-prevent-diary-rating-pills-crushing-on-right-edge.md) Prevent rating pills and chips from crushing vertically at the right edge of wrapped rows (Diary & kit::pill) (1) |
 |  |  |  |  |  | [TASK-0315](docs/issues/tasks/TASK-0315-highlight-rehearse-preset-and-enforced-item-limit.md) Highlight active Rehearse setup preset and add ergonomic, enforced run item-limit controls (2) |
+|  |  |  |  |  | [TASK-0316](docs/issues/tasks/TASK-0316-match-mode-debrief-and-missed-item-drill.md) Match Mode serious-game loop: stealth mismatch logging, mastery-first debrief, due-first vault pool and missed-item drill (3) |
 
 ## Stories
 
@@ -532,7 +533,7 @@
 | [STORY-0155](docs/issues/stories/STORY-0155-pdf-visual-bounding-box-cropping.md) PDF Visual Bounding Box Cropping (5) | done | 2/2 |
 | [STORY-0156](docs/issues/stories/STORY-0156-split-screen-pdf-source-navigation.md) Split-Screen PDF Source Navigation (5) | done | 2/2 |
 | [STORY-0157](docs/issues/stories/STORY-0157-continuous-priority-queue-and-slicing.md) Continuous Priority Queue and Anti-Paralysis Slicing (5) | done | 2/2 |
-| [STORY-0158](docs/issues/stories/STORY-0158-interactive-match-mode-tile-pairing.md) Interactive Match Mode Tile Pairing Drill (5) | done | 2/2 |
+| [STORY-0158](docs/issues/stories/STORY-0158-interactive-match-mode-tile-pairing.md) Interactive Match Mode Tile Pairing Drill (5) | done | 3/3 |
 | [STORY-0159](docs/issues/stories/STORY-0159-embedding-distractor-exam-generator.md) Embedding-Powered Distractor Generator for Multiple-Choice Exams (5) | done | 2/2 |
 | [STORY-0160](docs/issues/stories/STORY-0160-fsrs-parameter-optimization-engine.md) Local FSRS-6 Parameter Optimization Engine (5) | done | 2/2 |
 | [STORY-0161](docs/issues/stories/STORY-0161-inline-card-syntax-scanner.md) Markdown Inline Card Syntax Scanner (5) | done | 2/2 |
