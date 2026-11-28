@@ -41,4 +41,6 @@ pub enum EffectAssistant {
     },
     /// Record exam verdicts as reviews.
     RecordExam(Vec<studyfrog_agent::exam::ExamResult>),
+    /// Build the plain-language progress prompt from the open vault's measured numbers (STORY-0254).
+    BuildProgress,
 }

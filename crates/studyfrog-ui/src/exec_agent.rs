@@ -11,6 +11,8 @@ use studyfrog_service::agent::{Ask, ask, load_connections, save_providers, set_k
 use studyfrog_service::agent_pdf::wiki_context_with_pdf;
 use studyfrog_service::agent_vault::{apply_changes, exam_items, record_exam};
 use studyfrog_service::create::fresh_id_source;
+use studyfrog_service::progress_prompt;
+use studyfrog_service::progress_report::progress_metrics;
 use studyfrog_service::session::vault_info;
 
 use crate::agent_types::{AgentMsg, ChatPurpose};
@@ -118,6 +120,7 @@ pub fn chat(
         ChatPurpose::Chat => agent(AgentMsg::ChatReplied(reply)),
         ChatPurpose::Exam => agent(AgentMsg::ExamReplied(reply)),
         ChatPurpose::Case => Msg::Case(crate::setup::case::CaseMsg::ModelReplied(reply)),
+        ChatPurpose::Progress => agent(AgentMsg::ProgressReplied(reply)),
         ChatPurpose::Prompt => Msg::Prompts(crate::prompts_ui::PromptsMsg::Run(
             crate::prompt_run::PromptRunMsg::Replied(reply),
         )),
@@ -190,6 +193,17 @@ pub fn record(w: &mut Worker, results: &[ExamResult], now_ns: i64) -> Msg {
     agent(AgentMsg::ExamRecorded(result))
 }
 
+/// The plain-language progress prompt, from the measured numbers of the open vault.
+pub fn progress(w: &Worker, now_ns: i64) -> Msg {
+    let result = match &w.session {
+        Some(s) => progress_metrics(s, UnixMs(now_ns / 1_000_000))
+            .map(|m| progress_prompt::prompt_of(&m))
+            .map_err(|e| e.to_string()),
+        None => Err("no vault is open".to_owned()),
+    };
+    agent(AgentMsg::ProgressBuilt(result))
+}
+
 /// Perform one of the assistant's effects.
 pub fn run(w: &mut Worker, effect: Effect, now_ns: i64) -> Msg {
     match effect {
@@ -211,6 +225,7 @@ pub fn run(w: &mut Worker, effect: Effect, now_ns: i64) -> Msg {
             prepare_exam(w, &folders, count)
         }
         Effect::Assistant(EffectAssistant::RecordExam(results)) => record(w, &results, now_ns),
+        Effect::Assistant(EffectAssistant::BuildProgress) => progress(w, now_ns),
         other => agent(AgentMsg::Saved(Err(format!(
             "not an assistant effect: {other:?}"
         )))),

@@ -4,7 +4,7 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (15) | Ready (1) | In progress (2/3) | Review (29) | Blocked (2) | Done (661) |
+| Backlog (14) | Ready (1) | In progress (2/3) | Review (30) | Blocked (2) | Done (661) |
 | --- | --- | --- | --- | --- | --- |
 | [TASK-0286](docs/issues/tasks/TASK-0286-profile-the-slowest-screen-and-record-it.md) Profile the slowest screen and record the profile (1) |  |  | [TASK-0279](docs/issues/tasks/TASK-0279-interleaved-paired-runs-of-two-builds.md) Interleaved paired runs of two builds (baseline and new, alternating) (2) |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
 |  |  |  | [TASK-0282](docs/issues/tasks/TASK-0282-release-check-compares-the-reference-run-with-the-saved-baseline.md) Release check: compare the reference run with the saved baseline before tagging (1) |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
@@ -629,7 +629,7 @@
 | [STORY-0251](docs/issues/stories/STORY-0251-rehearse-setup-preset-highlight-and-item-limit.md) Highlight active Rehearse setup preset and streamline run item-limit selection (2) | done | 1/1 |
 | [STORY-0252](docs/issues/stories/STORY-0252-warn-when-wip-item-exceeds-user-retention-complexity.md) Warn via toast or modal when a WIP new item exceeds the complexity the user usually retains (5) | done | 0/0 |
 | [STORY-0253](docs/issues/stories/STORY-0253-mid-or-post-run-bio-check-in-prompts.md) Prompt for bio check-in (eat, drink, sleep) mid-run or post-run during rehearsal (5) | backlog | 0/0 |
-| [STORY-0254](docs/issues/stories/STORY-0254-layman-interpretable-analysis-report-on-assistant-prompt.md) Generate a layman-interpretable analysis report from an Assistant prompt (5) | backlog | 0/0 |
+| [STORY-0254](docs/issues/stories/STORY-0254-layman-interpretable-analysis-report-on-assistant-prompt.md) Generate a layman-interpretable analysis report from an Assistant prompt (5) | review | 0/0 |
 | [STORY-0255](docs/issues/stories/STORY-0255-achievement-unlocked-animation.md) Animate newly unlocked achievements (and companion rewards) with a celebratory reveal (3) | backlog | 0/0 |
 
 ## Epics

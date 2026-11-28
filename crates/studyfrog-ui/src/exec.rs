@@ -103,7 +103,8 @@ pub fn execute(w: &mut Worker, effect: Effect, now_ns: i64) -> Vec<Msg> {
         | Effect::Assistant(EffectAssistant::AgentChat { .. })
         | Effect::Assistant(EffectAssistant::ApplyChanges(_))
         | Effect::Assistant(EffectAssistant::PrepareExam { .. })
-        | Effect::Assistant(EffectAssistant::RecordExam(_))) => exec_agent::run(w, e, now_ns),
+        | Effect::Assistant(EffectAssistant::RecordExam(_))
+        | Effect::Assistant(EffectAssistant::BuildProgress)) => exec_agent::run(w, e, now_ns),
         Effect::Pdf(e) => exec_pdf::run(w, e, now_ns),
         Effect::RehearsalEdit(crate::rehearsal_edit::RehearsalEditEffect::Load(uid)) => {
             exec_doc::load_rehearsal_doc_msg(w, uid)

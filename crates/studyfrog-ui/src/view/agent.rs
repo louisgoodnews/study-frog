@@ -41,6 +41,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 AgentTab::Connections => connections(state, ui, out),
                 AgentTab::Wiki => agent_wiki::wiki(state, ui, out),
                 AgentTab::Exam => crate::view::agent_exam::exam(state, ui, out),
+                AgentTab::Progress => crate::view::agent_progress::draw(state, ui, out),
                 AgentTab::Prompts => crate::view::agent_prompts::moved_link(ui, out),
             });
         });
@@ -69,6 +70,7 @@ fn tab_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             (AgentTab::Connections, "Connections"),
             (AgentTab::Wiki, "Work the vault"),
             (AgentTab::Exam, "Exam me"),
+            (AgentTab::Progress, "My progress"),
             (AgentTab::Prompts, "Prompts"),
         ] {
             let selected = *current == tab;

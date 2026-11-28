@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- **Plain-language progress analysis (`STORY-0254`, `studyfrog-service::progress_report`, `studyfrog-service::progress_prompt`, `studyfrog-ui::agent_progress`, `view/agent_progress.rs`)**: a new "My progress" tab in the Assistant with an "Explain my progress" action. It reads the open vault's reports and home summary (reviews, streak, due and new items, recall, next week's expected reviews, calibration, stubborn items, weak spots, busy stacks), writes them as plain sentences and asks the connected model for a headed, jargon-free report. With no model, or when sending is not allowed, the grounded prompt is offered to copy instead.
 - **Match Mode serious-game loop upgrade (`studyfrog-rehearsal::match_debrief`, `studyfrog-service::match_entries`, `studyfrog-ui::match_ui`)**: added stealth mismatch/confusion logging and mastery-first structured debriefing (`MatchDebrief`, `first_try_accuracy_pct`, normalized `ConfusionSummary`), `Uid`/due/familiarity vault entry loading (`MatchPairEntry`, `MatchEntryPool`), `MatchFilter::DueFirst` default for vault Match sessions with mastered-only anti-farming nudges, calm `view/match_victory.rs` debrief layout, and 1-click `"Drill missed items (N)"` launch into a `PracticeOnly` `RunMode::Flip` active-recall drill.
 
 ### Changed

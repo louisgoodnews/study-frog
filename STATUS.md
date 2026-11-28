@@ -24,6 +24,8 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
 - **Uncommitted work** (34 entries in `git status`): Match-mode debrief and stealth-logging code (`match_debrief`, `match_entries`, `match_ui/`), epics EPIC-078 to EPIC-081, stories STORY-0253 to STORY-0255, and the serious-games and UI research docs. The CHANGELOG `[Unreleased]` section describes it. Nothing is committed or on the board yet.
 - **Status conflicts to resolve:** EPIC-073 (whole-app redesign) is `backlog` in its file, but CHANGELOG 1.1.0 records its stories as shipped. EPIC-069 (first-run wizard) is `backlog`, while TASK-0299 (wizard screens) is in review.
 
+- **STORY-0254 (EPIC-030, in progress):** "My progress" tab in the Assistant, grounded in the vault's measured numbers. Open flags: no "Save as Note" yet; no button on the Reports header; no offline template summary when no model is connected (the copyable prompt is the fallback); retention target is not quoted.
+
 ## Latest
 - **1.4.0 released (2026-11-26):** exam scheduler with an adaptive preparation window (EPIC-076) and WIP complexity warnings in the Create dialog (EPIC-077). See `docs/RELEASE_NOTES_1.4.0.md`.
 - **1.3.0 released (2026-11-26):** vault-sourced Match mode (EPIC-075), full-width text wrapping and the Rehearse preset highlight with item-limit chips (STORY-0250, STORY-0251), question and answer-type import fixes (STORY-0249), and BUG-0058 to BUG-0060. See `docs/RELEASE_NOTES_1.3.0.md`.

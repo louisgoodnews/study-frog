@@ -7,6 +7,7 @@ mod agent_conn_test;
 mod agent_describe;
 mod agent_exam;
 mod agent_mcp;
+pub mod agent_progress;
 mod agent_prompt_run;
 mod agent_prompts;
 mod agent_servers;

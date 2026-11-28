@@ -229,6 +229,9 @@ pub fn update(state: State, msg: AgentMsg) -> (State, Vec<Effect>) {
         }),
         AgentMsg::ChatSend => crate::agent_chat::send_chat_message(state),
         AgentMsg::ChatReplied(r) => crate::agent_chat::chat_replied(state, r),
+        AgentMsg::ProgressRequest => crate::agent_types::progress::request(state),
+        AgentMsg::ProgressBuilt(r) => crate::agent_types::progress::built(state, r),
+        AgentMsg::ProgressReplied(r) => crate::agent_types::progress::replied(state, r),
         AgentMsg::ChatClear => with(state, |a| AgentState {
             chat_messages: Vec::new(),
             ..a

@@ -1,6 +1,7 @@
 //! The state and messages of the assistant screen (ADR 0009).
 
 pub mod ollama;
+pub mod progress;
 use studyfrog_agent::exam::ExamItem;
 use studyfrog_agent::provider::{Message, Protocol};
 use studyfrog_agent::wiki::{ContextItem, Proposal};
@@ -21,6 +22,8 @@ pub enum AgentTab {
     Wiki,
     /// Being examined.
     Exam,
+    /// The plain-language progress analysis (STORY-0254).
+    Progress,
     /// Ready-made prompts for an AI.
     Prompts,
 }
@@ -94,6 +97,8 @@ pub struct AgentState {
     pub chat_input: String,
     /// Chat busy waiting for response.
     pub chat_busy: bool,
+    /// The plain-language progress analysis.
+    pub progress: progress::ProgressUi,
 }
 
 impl Default for AgentState {
@@ -126,6 +131,7 @@ impl Default for AgentState {
             chat_messages: Vec::new(),
             chat_input: String::new(),
             chat_busy: false,
+            progress: progress::ProgressUi::default(),
         }
     }
 }
@@ -205,6 +211,12 @@ pub enum AgentMsg {
     ChatReplied(Result<String, String>),
     /// Clear chat messages.
     ChatClear,
+    /// Build the plain-language progress analysis (STORY-0254).
+    ProgressRequest,
+    /// The grounded progress prompt is ready, or why it could not be built.
+    ProgressBuilt(Result<String, String>),
+    /// The model's progress report, or why it failed.
+    ProgressReplied(Result<String, String>),
 }
 
 pub use crate::agent_conn::{accepted_changes, selected_provider};
@@ -222,4 +234,6 @@ pub enum ChatPurpose {
     Prompt,
     /// The local model's check of a case-study justification.
     Case,
+    /// The plain-language progress report.
+    Progress,
 }
