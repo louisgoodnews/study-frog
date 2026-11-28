@@ -110,6 +110,8 @@ pub mod pdf_pictures;
 pub mod pdfs;
 pub mod planning;
 pub mod priority_queue;
+pub mod progress_prompt;
+pub mod progress_report;
 pub mod prompts;
 pub mod prompts_meta;
 pub mod queue;
