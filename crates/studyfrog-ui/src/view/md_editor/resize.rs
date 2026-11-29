@@ -17,7 +17,7 @@ pub(super) fn resize_grip(ui: &mut egui::Ui, (name, id): (&str, Id), height: f32
         rect.center(),
         egui::Align2::CENTER_CENTER,
         "....",
-        egui::FontId::monospace(10.0),
+        crate::typo::painter_font(ui.painter(), crate::typo::Tier::Caption),
         color,
     );
     let label = format!("Resize {name}");

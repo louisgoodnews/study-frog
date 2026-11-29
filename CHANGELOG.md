@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- **Item editor resize grip uses the type scale (`STORY-0234`, `EPIC-073`, `view/md_editor/resize.rs`)**: the grip's "...." label takes the caption size of the theme instead of a literal 10 pt monospace font. The rest of the item editor was already in the redesign style; its screenshot check is still open.
 - **Issue checker ignores code examples (`tools/repo-lint`, `EPIC-072`)**: a `- [ ]` line inside a fenced code block is no longer counted as an unchecked acceptance criterion, so the choice-question syntax sample in EPIC-072 does not block closing it. Closed `EPIC-072` and accepted `STORY-0222` (the owner waived its screenshot check on 2026-11-29; the waiver is recorded in the story).
 
 ### Added
