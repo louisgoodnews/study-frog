@@ -228,9 +228,9 @@ Before any serious-game feature ships, its Serious Game Mechanic (SGM) must trac
   - `studyfrog-ui`: Refactor `view/navbar_logo.rs` hardcoded `Color32::from_rgb` onto `palette_of(ui)` (`tests/no_hardcoded_colours.rs`), draw vector companion skins via `egui::Painter` (zero emoji), and render `STORY-0255` unlock reveals strictly on post-run summary (`summary.rs`, `match_victory.rs`) or Home/Achievements with `reduced_motion` support and bounded `egui_kittest` animation loops.
 - **Dependencies & Migration Notes:** Depends on Phase 1–2 mastery milestones; zero dependency on `EPIC-078` bio-logging.
 - **Exit Criteria:**
-  - [ ] `navbar_logo.rs` and all companion skins pass `tests/no_hardcoded_colours.rs` and `tests/appearance_apca.rs` with zero emoji glyphs.
-  - [ ] Companion enters calm `Resting` state on idle days with zero score/health loss; settings toggle can hide companion surfaces.
-  - [ ] `STORY-0255` never fires during active retrieval (`zen_in_runs`), queues multiple unlocks cleanly, and renders statically when `reduced_motion = true`.
+  - [x] `navbar_logo.rs` and all companion skins pass `tests/no_hardcoded_colours.rs` and `tests/appearance_apca.rs` with zero emoji glyphs.
+  - [x] Companion enters calm `Resting` state on idle days with zero score/health loss; settings toggle can hide companion surfaces.
+  - [x] `STORY-0255` never fires during active retrieval (`zen_in_runs`), queues multiple unlocks cleanly, and renders statically when `reduced_motion = true`.
 - **KPIs:** Zero mid-run Zen interruptions, 100% APCA/no-hardcoded-colour pass rate, voluntary non-streak return rate without easy-item grinding spikes.
 
 #### Phase 4: Controlled Empirical Delayed-Retention Validation (`SG-RISK-04`)

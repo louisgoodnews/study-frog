@@ -45,6 +45,8 @@ struct RawApp {
     appearance: Option<crate::app_appearance::RawAppearance>,
     #[serde(default)]
     memory_best: Vec<RawMemoryBest>,
+    companion_off: Option<bool>,
+    companion_skin: Option<String>,
 }
 
 /// `value` if it is inside `range`, else an error naming the key and its line.
@@ -137,6 +139,8 @@ pub fn parse_app_settings(text: &str) -> Result<AppSettings, ConfigError> {
                 best_ms: b.best_ms,
             })
             .collect(),
+        companion_off: raw.companion_off == Some(true),
+        companion_skin: raw.companion_skin,
     })
 }
 
@@ -147,6 +151,18 @@ fn choice_grading_line(g: ChoiceGrading) -> String {
     } else {
         format!("choice_grading = \"{}\"\n", choice_grading_name(g))
     }
+}
+
+/// Render companion settings lines for `app.toml`.
+fn companion_lines(s: &AppSettings) -> String {
+    let mut out = String::new();
+    if s.companion_off {
+        out.push_str("companion_off = true\n");
+    }
+    if let Some(skin) = &s.companion_skin {
+        out.push_str(&format!("companion_skin = {}\n", toml_string(skin)));
+    }
+    out
 }
 
 /// Render settings as `app.toml`.
@@ -194,6 +210,7 @@ pub fn render_app_settings(s: &AppSettings) -> String {
     if s.slow_answer_notice_off {
         out.push_str("slow_answer_notice = false\n");
     }
+    out.push_str(&companion_lines(s));
     if let Some(columns) = &s.library_columns {
         out.push_str(&format!("library_columns = {}\n", toml_string(columns)));
     }

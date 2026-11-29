@@ -134,6 +134,10 @@ pub struct AppSettings {
     /// True only at a real first start: no settings file existed when the app started. Not saved; it makes the setup
     /// wizard start after the first vault is chosen (STORY-0212), and is cleared when a vault opens.
     pub first_run: bool,
+    /// Hide the StudyFrog companion surfaces (`EPIC-081`).
+    pub companion_off: bool,
+    /// Equipped companion skin or accessory identifier (`EPIC-081`).
+    pub companion_skin: Option<String>,
 }
 
 /// The most memory-game records kept.

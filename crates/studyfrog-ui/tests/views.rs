@@ -34,6 +34,8 @@ fn the_vault_dialog_opens_a_typed_path_and_the_welcome_page_lists_recent_vaults(
         stack_tabs: Vec::new(),
         tutorial_offered: false,
         appearance: Default::default(),
+        companion_off: false,
+        companion_skin: None,
     };
     let mut h = harness(model);
     h.run();

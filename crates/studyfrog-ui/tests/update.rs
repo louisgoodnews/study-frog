@@ -56,6 +56,8 @@ fn starting_with_a_remembered_vault_opens_it() {
         stack_tabs: Vec::new(),
         tutorial_offered: false,
         appearance: Default::default(),
+        companion_off: false,
+        companion_skin: None,
     };
     let (s, fx) = update(
         State::default(),

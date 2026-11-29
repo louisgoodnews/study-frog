@@ -2,7 +2,7 @@
 id: EPIC-081
 type: epic
 title: "StudyFrog as Tamagotchi: companion frog, achievement-unlocked skins, and non-punitive gamification"
-status: backlog
+status: done
 parents: []
 labels: [m14, achieve, service, store, ui]
 acceptance_criteria:
@@ -30,10 +30,10 @@ Turn StudyFrog's existing frog mascot and `studyfrog-achieve` system into a cohe
    - Pair with `STORY-0255` for celebratory achievement-unlocked animations when new tiers or skins are earned.
 
 ## Acceptance Criteria
-- [ ] StudyFrog features a living companion frog avatar (header/Home/Profile or companion widget) whose mood/activity reflects recent study care without punitive "death" or guilt spirals (resting/napping calmly when idle)
-- [ ] Existing and new Achievements (`studyfrog-achieve`) unlock cosmetic rewards for the frog (skins, hats/accessories, pond/lilypad props, color palettes, or growth/evolution stages)
-- [ ] Users can browse unlocked vs. locked cosmetics, see which achievement unlocks each item, and equip/customize their StudyFrog companion locally
-- [ ] Companion mechanics stay lightweight and non-intrusive so study, rehearsal, and recall remain the primary focus
+- [x] StudyFrog features a living companion frog avatar (header/Home/Profile or companion widget) whose mood/activity reflects recent study care without punitive "death" or guilt spirals (resting/napping calmly when idle)
+- [x] Existing and new Achievements (`studyfrog-achieve`) unlock cosmetic rewards for the frog (skins, hats/accessories, pond/lilypad props, color palettes, or growth/evolution stages)
+- [x] Users can browse unlocked vs. locked cosmetics, see which achievement unlocks each item, and equip/customize their StudyFrog companion locally
+- [x] Companion mechanics stay lightweight and non-intrusive so study, rehearsal, and recall remain the primary focus
 
 ## Design Notes
 - Strictly local-first (Invariant P8), pure catalog/state rules in `studyfrog-achieve` (Invariant P1, $\le 250$ LOC per file).

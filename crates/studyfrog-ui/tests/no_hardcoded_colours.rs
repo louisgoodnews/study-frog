@@ -6,13 +6,12 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// Files that may name colours, and why.
-const ALLOWED: [(&str, &str); 8] = [
+const ALLOWED: [(&str, &str); 7] = [
     ("theme.rs", "the palettes themselves"),
     (
         "color_science.rs",
         "colours computed from OKLCH coordinates",
     ),
-    ("view/navbar_logo.rs", "the frog logo has its own green"),
     (
         "view/window_frame.rs",
         "the red close button looks the same in every theme",

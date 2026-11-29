@@ -110,6 +110,8 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(8.0);
     egui::ScrollArea::vertical().show(ui, |ui| {
         kit::column(ui, kit::READING_WIDTH, |ui| {
+            super::games::draw_unlock_reveal(state, ui, out);
+            super::games::draw_companion_card(state, ui, out);
             let shown = visible(&report.entries, &state.achievements_filter);
             if shown.is_empty() {
                 ui.weak("No achievements match this filter.");

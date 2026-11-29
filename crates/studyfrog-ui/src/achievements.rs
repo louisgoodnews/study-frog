@@ -1,11 +1,36 @@
 //! The achievements screen's update logic. Pure.
-use crate::effect::EffectReports;
+use crate::effect::{Effect, EffectReports, EffectVault};
 
+use studyfrog_achieve::companion::cosmetic_for_rule;
 use studyfrog_core::achievement::Metric;
+use studyfrog_core::settings::AppSettings;
 use studyfrog_service::achievements::{AchievementReport, Entry};
 
-use crate::effect::Effect;
 use crate::state::{Notice, NoticeKind, State};
+
+/// One queued celebratory achievement unlock reveal (`STORY-0255`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UnlockReveal {
+    /// Rule identifier.
+    pub rule: String,
+    /// Achievement title.
+    pub title: String,
+    /// Achievement description / stack context.
+    pub detail: String,
+    /// Optional companion skin/accessory unlocked by this achievement.
+    pub cosmetic_id: Option<&'static str>,
+    /// Optional companion skin/accessory display name.
+    pub cosmetic_name: Option<&'static str>,
+}
+
+/// Queue of post-run / non-run achievement unlock reveals (`STORY-0255`).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct UnlockQueue {
+    /// Queued reveals waiting behind `active`.
+    pub pending: Vec<UnlockReveal>,
+    /// Currently visible celebratory reveal, if any.
+    pub active: Option<UnlockReveal>,
+}
 
 /// Which achievements the screen lists.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -26,6 +51,12 @@ pub enum AchievementsMsg {
     Filter(Filter),
     /// A view needs the report (the stack page shows a summary); measure it once.
     Wanted,
+    /// Equip a companion skin or accessory (`EPIC-081`).
+    EquipSkin(Option<String>),
+    /// Show or hide the companion frog surfaces (`EPIC-081`, Guardrail G1).
+    ToggleCompanion(bool),
+    /// Dismiss the active celebratory unlock reveal and promote the next queued one (`STORY-0255`).
+    DismissUnlock,
 }
 
 /// Handle the achievements messages.
@@ -46,6 +77,37 @@ pub fn update(state: State, msg: AchievementsMsg) -> (State, Vec<Effect>) {
             vec![Effect::Reports(EffectReports::CheckAchievements)],
         ),
         AchievementsMsg::Wanted => (state, Vec::new()),
+        AchievementsMsg::EquipSkin(skin) => {
+            let app = AppSettings {
+                companion_skin: skin,
+                ..state.app.clone()
+            };
+            let fx = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
+            (State { app, ..state }, fx)
+        }
+        AchievementsMsg::ToggleCompanion(on) => {
+            let app = AppSettings {
+                companion_off: !on,
+                ..state.app.clone()
+            };
+            let fx = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
+            (State { app, ..state }, fx)
+        }
+        AchievementsMsg::DismissUnlock => {
+            let mut unlock_queue = state.unlock_queue.clone();
+            unlock_queue.active = if unlock_queue.pending.is_empty() {
+                None
+            } else {
+                Some(unlock_queue.pending.remove(0))
+            };
+            (
+                State {
+                    unlock_queue,
+                    ..state
+                },
+                Vec::new(),
+            )
+        }
     }
 }
 
@@ -136,6 +198,26 @@ pub fn unlock_text(report: &AchievementReport) -> Option<String> {
 pub fn checked(state: State, result: Result<AchievementReport, String>) -> (State, Vec<Effect>) {
     match result {
         Ok(report) => {
+            let mut unlock_queue = state.unlock_queue.clone();
+            for entry in &report.new {
+                let detail = match &entry.stack {
+                    Some(stack) => format!("{} ({stack})", entry.description),
+                    None => entry.description.clone(),
+                };
+                let cosmetic = cosmetic_for_rule(&entry.rule);
+                let reveal = UnlockReveal {
+                    rule: entry.rule.clone(),
+                    title: entry.title.clone(),
+                    detail,
+                    cosmetic_id: cosmetic.map(|c| c.id),
+                    cosmetic_name: cosmetic.map(|c| c.name),
+                };
+                if unlock_queue.active.is_none() {
+                    unlock_queue.active = Some(reveal);
+                } else {
+                    unlock_queue.pending.push(reveal);
+                }
+            }
             let notice = unlock_text(&report)
                 .map(|text| Notice {
                     kind: NoticeKind::Info,
@@ -145,6 +227,7 @@ pub fn checked(state: State, result: Result<AchievementReport, String>) -> (Stat
             (
                 State {
                     achievements: Some(report),
+                    unlock_queue,
                     notice,
                     ..state
                 },

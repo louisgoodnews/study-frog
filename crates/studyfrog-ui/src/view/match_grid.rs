@@ -207,7 +207,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(12.0);
 
     if session.completed {
-        match_victory::draw(match_state, ui, out, &pal);
+        match_victory::draw(state, match_state, ui, out, &pal);
     } else {
         egui::ScrollArea::vertical()
             .auto_shrink([false, false])

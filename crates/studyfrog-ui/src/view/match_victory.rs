@@ -10,11 +10,18 @@ use studyfrog_service::match_pairs::MatchFilter;
 use crate::match_ui::debrief::{build_round_debrief, has_due_or_weak_in_pool, missed_drill_uids};
 use crate::match_ui::{MatchMsg, MatchUiState};
 use crate::msg::Msg;
+use crate::state::State;
 use crate::theme::Palette;
 use crate::view::{home_hero, kit};
 
 /// Draws the completed Match debrief: mastery card, anti-farming nudge, confusions, and actions.
-pub(super) fn draw(ms: &MatchUiState, ui: &mut egui::Ui, out: &mut Vec<Msg>, p: &Palette) {
+pub(super) fn draw(
+    state: &State,
+    ms: &MatchUiState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+    p: &Palette,
+) {
     let debrief = ms
         .debrief
         .clone()
@@ -33,6 +40,7 @@ pub(super) fn draw(ms: &MatchUiState, ui: &mut egui::Ui, out: &mut Vec<Msg>, p: 
                         .strong(),
                 );
                 ui.add_space(8.0);
+                super::games::draw_unlock_reveal(state, ui, out);
                 result_card(ms, &debrief, p, ui);
                 nudge_banner(ms, &debrief, has_due_in_pool, p, ui, out);
                 ui.add_space(12.0);

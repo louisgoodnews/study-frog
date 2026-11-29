@@ -208,4 +208,6 @@ pub struct State {
     /// Personalized retained-complexity baseline for WIP authoring hints (EPIC-077, STORY-0252).
     pub complexity_profile:
         Option<studyfrog_report::complexity_baseline::RetentionComplexityProfile>,
+    /// Queued celebratory achievement unlock reveals (`STORY-0255`).
+    pub unlock_queue: crate::achievements::UnlockQueue,
 }

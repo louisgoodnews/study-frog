@@ -155,6 +155,7 @@ pub fn draw(state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>)
                     });
             }
             ui.add_space(4.0);
+            crate::view::games::draw_unlock_reveal(state, ui, out);
             crate::view::run_diary_prompt::draw(state, run, ui, out);
         });
 }

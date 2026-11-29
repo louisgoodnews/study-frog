@@ -2,7 +2,7 @@
 id: STORY-0255
 type: story
 title: "Animate newly unlocked achievements (and companion rewards) with a celebratory reveal"
-status: backlog
+status: done
 epic: EPIC-081
 parents: ['EPIC-081']
 estimate: 3
@@ -28,10 +28,10 @@ Build a smooth, non-intrusive achievement-unlock celebration component in `study
    - Auto-dismiss after a few seconds (pausing on hover), dismiss immediately on click/`Dismiss`, and provide an instant static reveal when reduced motion is enabled.
 
 ## Acceptance Criteria
-- [ ] When one or more achievements (or companion skins/tiers) unlock after a review, run, exam, or import, StudyFrog displays a celebratory unlocked animation/banner instead of a plain text notice
-- [ ] The animation highlights the achievement badge, title, tier, and any unlocked companion reward/skin, and queues cleanly if multiple achievements unlock at once
-- [ ] The reveal is non-blocking (or cleanly dismissible with click/Escape), auto-settles after a short duration, and respects accessibility/reduced-motion preferences
-- [ ] Headless UI tests verify unlock queue ordering, animation/toast rendering, dismissal, and accessible widget names
+- [x] When one or more achievements (or companion skins/tiers) unlock after a review, run, exam, or import, StudyFrog displays a celebratory unlocked animation/banner instead of a plain text notice
+- [x] The animation highlights the achievement badge, title, tier, and any unlocked companion reward/skin, and queues cleanly if multiple achievements unlock at once
+- [x] The reveal is non-blocking (or cleanly dismissible with click/Escape), auto-settles after a short duration, and respects accessibility/reduced-motion preferences
+- [x] Headless UI tests verify unlock queue ordering, animation/toast rendering, dismissal, and accessible widget names
 
 ## Design Notes
 - Use `egui::Painter` shapes/rings with `palette_of(ui)` accent/success tokens and bounded animation duration (`~0.6s` entrance + `~4s` hold) so it never loops infinitely in `egui_kittest`.
