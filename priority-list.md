@@ -5,7 +5,7 @@ kept by hand next to the generated [BOARD.md](BOARD.md). The reasons and the dep
 document under [docs/roadmap/](docs/roadmap/) and in [docs/v1.0.0-roadmap.md](docs/v1.0.0-roadmap.md). Tick an item when
 it is done and verified (`scripts/check.sh` passes), and report it to the owner. The owner may reorder the list at any time.
 
-Last updated: 2026-11-29 (677 issues done per BOARD.md; 0 in progress (EPIC-070 done); EPIC-067 ready with STORY-0201 and STORY-0204 done, STORY-0203 blocked; 1.4.0 released 2026-11-26).
+Last updated: 2026-11-29 (EPIC-069 first-run wizard done; 677 issues done per BOARD.md before this; 0 in progress; EPIC-067 ready with STORY-0201 and STORY-0204 done, STORY-0203 blocked; 1.4.0 released 2026-11-26).
 
 ## Wave 1: start now
 - [x] 1. [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Names with commas cannot be used
@@ -256,8 +256,8 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
 - [x] [STORY-0254](docs/issues/stories/STORY-0254-layman-interpretable-analysis-report-on-assistant-prompt.md) Generate a layman-interpretable analysis report from an Assistant prompt
 - [x] [EPIC-081](docs/issues/epics/EPIC-081-studyfrog-tamagotchi-companion-skins-and-gamification.md) StudyFrog as Tamagotchi: companion frog, achievement-unlocked skins, and non-punitive gamification
   - [x] [STORY-0255](docs/issues/stories/STORY-0255-achievement-unlocked-animation.md) Animate newly unlocked achievements (and companion rewards) with a celebratory reveal
-- [ ] [EPIC-069](docs/issues/epics/EPIC-069-first-run-setup-wizard.md) First-run setup wizard: vault, local model (Ollama), remote provider and the MiniLM model
-  - [ ] [STORY-0212](docs/issues/stories/STORY-0212-first-run-wizard-optional-model-setup.md) First-run wizard: optional model setup after the vault, with confirmed downloads
+- [x] [EPIC-069](docs/issues/epics/EPIC-069-first-run-setup-wizard.md) First-run setup wizard: vault, local model (Ollama), remote provider and the MiniLM model
+  - [x] [STORY-0212](docs/issues/stories/STORY-0212-first-run-wizard-optional-model-setup.md) First-run wizard: optional model setup after the vault, with confirmed downloads
 - [ ] [EPIC-072](docs/issues/epics/EPIC-072-choice-questions-single-and-multiple-select.md) Choice questions in rehearsal: single choice and multiple select
   - [x] [STORY-0220](docs/issues/stories/STORY-0220-choice-item-syntax-and-parsing.md) Choice item syntax: options in Markdown, parsed into single-choice or multiple-select items
   - [x] [STORY-0221](docs/issues/stories/STORY-0221-choice-grading-and-recording-in-rehearsal.md) Choice grading in rehearsal: reuse the mock exam rules and record the result like a typed answer
