@@ -23,7 +23,7 @@ P7: no allocation in render loops, and profile before optimising. BENCHMARKING.m
 - The slowest screen gets a profile (`perf` or `cargo flamegraph`), which is not installed in this container.
 
 ## Acceptance Criteria
-- [ ] Each render loop of the interactive screens has a dhat test or a recorded allocation count per frame (TASK-0285)
+- [x] Each render loop of the interactive screens has a dhat test or a recorded allocation count per frame (TASK-0285; verified `alloc_console` 881.4/frame, `alloc_rehearsal_card` 946.1/frame, `alloc_reports` 1294.4/frame under `RUST_MIN_STACK=16777216`)
 - [x] The graph layout, projection and picking loop asserts zero allocations over 50 frames (existing: crates/studyfrog-graph/tests/allocs.rs)
 - [ ] The slowest screen has a profile recorded in its task (TASK-0286)
 

@@ -5,7 +5,7 @@ kept by hand next to the generated [BOARD.md](BOARD.md). The reasons and the dep
 document under [docs/roadmap/](docs/roadmap/) and in [docs/v1.0.0-roadmap.md](docs/v1.0.0-roadmap.md). Tick an item when
 it is done and verified (`scripts/check.sh` passes), and report it to the owner. The owner may reorder the list at any time.
 
-Last updated: 2026-11-28 (663 issues done per BOARD.md; 1 in progress (EPIC-070); EPIC-067 ready with 2 blocked stories; 1.4.0 released 2026-11-26).
+Last updated: 2026-11-29 (674 issues done per BOARD.md; 1 in progress (EPIC-070); EPIC-067 ready with STORY-0201 and STORY-0204 done, STORY-0203 blocked; 1.4.0 released 2026-11-26).
 
 ## Wave 1: start now
 - [x] 1. [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Names with commas cannot be used
@@ -207,12 +207,12 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
 ## Next: Performance Benchmarking (`EPIC-067`) & Classroom Simulation (`EPIC-068`)
 
 **Performance benchmarking & continuous improvement**
-- [ ] [EPIC-067](docs/issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement (`ready`; STORY-0201 and STORY-0203 blocked on the owner's reference machine)
-  - [ ] [STORY-0201](docs/issues/stories/STORY-0201-reference-runs-on-the-owners-machine-with-identity-recorded.md) Reference runs on the owner's machine (`blocked`; `TASK-0278` done, `TASK-0279` in review)
-  - [ ] [STORY-0202](docs/issues/stories/STORY-0202-regression-rule-compare-two-runs-flag-only-real-large-changes.md) Regression rule (`review`; `TASK-0282` release check in review)
-  - [ ] [STORY-0203](docs/issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines (`blocked`)
-  - [ ] [STORY-0204](docs/issues/stories/STORY-0204-frame-time-measured-in-the-running-window.md) Frame time measured in the running window (`review`; `TASK-0283`, `TASK-0284` in review)
-  - [ ] [STORY-0205](docs/issues/stories/STORY-0205-allocations-in-render-loops-with-dhat-and-a-profile-of-the-slowest-screen.md) Render-loop allocations with `dhat` and slowest-screen profile (`backlog`; `TASK-0285` done, `TASK-0286` backlog)
+- [ ] [EPIC-067](docs/issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement (`ready`; `STORY-0201` and `STORY-0204` done; `STORY-0202` in review, `STORY-0203` blocked, `STORY-0205` in backlog)
+  - [x] [STORY-0201](docs/issues/stories/STORY-0201-reference-runs-on-the-owners-machine-with-identity-recorded.md) Reference runs on the owner's machine (`done`; `TASK-0278` and `TASK-0279` done on `homebox-ref`)
+  - [ ] [STORY-0202](docs/issues/stories/STORY-0202-regression-rule-compare-two-runs-flag-only-real-large-changes.md) Regression rule (`review`; `TASK-0282` release check in review awaiting written owner sign-off)
+  - [ ] [STORY-0203](docs/issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines (`blocked` on controlled root CPU/thermal hygiene idle-spread run and owner budget decisions)
+  - [x] [STORY-0204](docs/issues/stories/STORY-0204-frame-time-measured-in-the-running-window.md) Frame time measured in the running window (`done`; `TASK-0283` and `TASK-0284` done on `homebox-ref`, `DISPLAY=:0`)
+  - [ ] [STORY-0205](docs/issues/stories/STORY-0205-allocations-in-render-loops-with-dhat-and-a-profile-of-the-slowest-screen.md) Render-loop allocations with `dhat` and slowest-screen profile (`backlog`; `TASK-0285` done and AC #1 verified, `TASK-0286` backlog — `perf`/`cargo-flamegraph` not installed)
 
 **Classroom simulation**
 - [x] [EPIC-068](docs/issues/epics/EPIC-068-classroom-simulation-with-ai-teacher-and-students.md) Classroom simulation: AI-driven lectures, simulated students, group tasks, and graded submissions (`done`)

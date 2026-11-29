@@ -2,7 +2,7 @@
 id: STORY-0201
 type: story
 title: "Reference runs on the owner's machine, with the machine's identity recorded"
-status: blocked
+status: done
 epic: EPIC-067
 parents: ['EPIC-067']
 estimate: 5
@@ -30,7 +30,7 @@ between machines with no code change, so a result without its machine is not com
 - [x] Each budgeted benchmark runs at least 5 times on the reference machine (ADR 0014), and every median is saved (28 of 28, `docs/benchmarks/reference-1.0.0/`)
 - [x] Every saved result carries the machine identity, the commit and the hygiene state of its run (TASK-0277)
 - [x] A case whose 5 medians spread more than 5% is repeated to 10 runs (TASK-0278)
-- [ ] Two builds run interleaved, so the comparison is paired (TASK-0279)
+- [x] Two builds run interleaved, so the comparison is paired (TASK-0279)
 
 ## Design Notes
 - The script runs on the same machine as the baseline only. It never compares across machines.
@@ -40,12 +40,10 @@ between machines with no code change, so a result without its machine is not com
   A test run there spread 9.8% over 5 runs and was extended to 10 (see TASK-0278).
 
 ## Dependencies
-- Blocked 2026-11-25: TASK-0279 (paired runs) is written in code but untested; the owner's test comes first. Parked to free a WIP slot for EPIC-072.
+- Verified 2026-11-29: `TASK-0279` (`scripts/bench-paired.sh` + `scripts/bench-compare.sh`) executed cleanly on the `ADR 0014` reference machine `homebox-ref`, unblocking and completing `STORY-0201`. (Supersedes the 2026-11-25 parking note.)
+- Unblocked by ADR 0014 (2026-11-24): this machine is the reference.
 
-Unblocked by ADR 0014 (2026-11-24): this machine is the reference. The reference run is done; TASK-0279 remains.
-
-TASK-0277, TASK-0278, TASK-0279. The owner's machine for the reference runs (the blocker for the first and last
-acceptance criteria). STORY-0202 uses the output.
+TASK-0277, TASK-0278, TASK-0279. STORY-0202 uses the output.
 
 ## Open Questions
-- The idle run-to-run spread of the owner's machine (EPIC-067 Open Questions) is not measured yet.
+- The idle run-to-run spread under controlled root hygiene (`EPIC-067` Open Questions) is not measured yet and transfers to `STORY-0203`.

@@ -1,0 +1,3 @@
+warning: CPU governor is 'powersave', not 'performance'
+warning: turbo boost is 'enabled', not disabled
+warning: 5 processes use more than 10% CPU

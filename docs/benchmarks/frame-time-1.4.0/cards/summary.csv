@@ -1,0 +1,16 @@
+machine,cpu_model,commit,tree_dirty_files,governor,boost,kernel,rustc,pass,screen,frames,median_us,p95_us,p95_rank,worst_us
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),1,console,12,1021,5328,12,5328
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),1,home,253,649,1677,241,4548
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),1,rehearse,340,1995,2875,323,4558
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),1,reports,2287,863,1852,2173,4797
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),1,welcome,64,436,1019,61,2771
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),2,console,12,862,7423,12,7423
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),2,home,238,607,1512,227,4623
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),2,rehearse,350,2236,3637,333,6400
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),2,reports,2273,871,1800,2160,5572
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),2,welcome,54,428,898,52,2920
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),3,console,13,971,9684,13,9684
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),3,home,273,684,1304,260,8356
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),3,rehearse,349,1860,2917,332,6955
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),3,reports,2253,880,1912,2141,3881
+homebox-ref,Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz,c48dd40d,0,powersave,enabled,7.3.5-arch1-1,rustc 1.99.1 (58cf8f9c3 2026-10-13),3,welcome,55,468,1286,53,3026

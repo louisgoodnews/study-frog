@@ -37,7 +37,7 @@ Make performance a routine check instead of an occasional one:
 
 ## Dependencies
 
-Unblocked 2026-11-26 by the owner: EPIC-067 is ready again. The owner's local machine is the reference (ADR 0014); its reference runs and baselines are tracked in STORY-0201 and STORY-0203, which stay blocked until TASK-0279 is tested.
+Updated 2026-11-29: `STORY-0201` (`TASK-0279`) and `STORY-0204` (`TASK-0283`, `TASK-0284`) are `done` on `homebox-ref` (`ADR 0014`). `EPIC-067` remains `ready` until the remaining open stories close: `STORY-0202`/`TASK-0282` (written owner acceptance of release comparison), `STORY-0203` (controlled-hygiene 10-run idle spread via root CPU/thermal hygiene + owner budget replacement decisions), and `STORY-0205`/`TASK-0286` (slowest-screen `perf`/`cargo-flamegraph` profile; `perf` not installed).
 
 The existing benchmarks in the eight crates that have them (`studyfrog-srs`, `studyfrog-store`, `studyfrog-graph`, `studyfrog-rehearsal`, `studyfrog-report`, `studyfrog-slm`, `studyfrog-pdf`). The owner's local machine, on a schedule (see Decisions).
 

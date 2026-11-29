@@ -1,6 +1,6 @@
 # Roadmap
 
-Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0` through `v1.4.0` (plus `[Unreleased]` post-1.4.0 work on `main`), tracked across 84 epics (`EPIC-001`–`EPIC-084`) and 710 issue files in [`docs/issues/`](../issues/README.md) (`669` `done`, `41` open). Live work and execution order are tracked in [`BOARD.md`](../../BOARD.md) and [`priority-list.md`](../../priority-list.md); release history and current status live in [`CHANGELOG.md`](../../CHANGELOG.md) and [`STATUS.md`](../../STATUS.md).
+Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0` through `v1.4.0` (plus `[Unreleased]` post-1.4.0 work on `main`), tracked across 84 epics (`EPIC-001`–`EPIC-084`) and 710 issue files in [`docs/issues/`](../issues/README.md) (`674` `done`, `36` open). Live work and execution order are tracked in [`BOARD.md`](../../BOARD.md) and [`priority-list.md`](../../priority-list.md); release history and current status live in [`CHANGELOG.md`](../../CHANGELOG.md) and [`STATUS.md`](../../STATUS.md).
 
 | Phase / Release | Name | Epics | Status | Detail |
 |---|---|---|---|---|
@@ -26,20 +26,20 @@ Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0
 | `v1.3.0` | Vault-sourced Match mode, wrapping/preset/import polish (`STORY-0243`, `0249`–`0251`, `BUG-0058`–`0060`) | EPIC-075 | Done | [RELEASE_NOTES_1.3.0](../RELEASE_NOTES_1.3.0.md) |
 | `v1.4.0` | Exam scheduler with adaptive prep window & personalized authoring guardrails | EPIC-076, EPIC-077 | Done | [RELEASE_NOTES_1.4.0](../RELEASE_NOTES_1.4.0.md) |
 | `[Unreleased]` | Post-1.4.0 serious-games phases, bio recording, companion frog & progress analysis (`STORY-0254`) | EPIC-078 to EPIC-081 | Done on `main` | [serious-games-strategy](serious-games-strategy.md) |
-| Active & Open | Benchmarking, UI redesign closure, setup wizard, choice rehearsal, theme verification & future research/touch | EPIC-067, EPIC-070, EPIC-069, EPIC-072, EPIC-073, EPIC-082 to EPIC-084 | Open (41 issues) | [Current Phase Status](#current-phase-status--open-items) |
+| Active & Open | Benchmarking, UI redesign closure, setup wizard, choice rehearsal, theme verification & future research/touch | EPIC-067, EPIC-070, EPIC-069, EPIC-072, EPIC-073, EPIC-082 to EPIC-084 | Open (36 issues) | [Current Phase Status](#current-phase-status--open-items) |
 
 ## Current Phase Status & Open Items
 
 - **Latest release:** `v1.4.0` (2026-11-26), followed by `[Unreleased]` work merged on `main` (`EPIC-078`–`EPIC-081`, `STORY-0254` under `EPIC-030`, and `Match` debrief improvements).
-- **Issue inventory (`docs/issues/` & [`BOARD.md`](../../BOARD.md)):** `710` total issues — `669` `done`, `1` `in_progress`, `1` `ready`, `29` `review`, `2` `blocked`, `8` `backlog` (**`41` non-`done` issues** across `8` open epics, `27` open stories, and `6` open tasks).
+- **Issue inventory (`docs/issues/` & [`BOARD.md`](../../BOARD.md)):** `710` total issues — `674` `done`, `1` `in_progress`, `1` `ready`, `25` `review`, `1` `blocked`, `8` `backlog` (**`36` non-`done` issues** across `8` open epics, `25` open stories, and `3` open tasks).
 - **Execution order:** [`priority-list.md`](../../priority-list.md).
 
 1. **`EPIC-067` (`ready`) — Performance benchmarking and continuous improvement**
-   - `STORY-0201` (`blocked` — reference runs on the owner's machine; `TASK-0278` `done`, `TASK-0279` `review` interleaved paired runs)
-   - `STORY-0202` (`review` — regression rule; `TASK-0280`–`0281` `done`, `TASK-0282` `review` release check awaiting owner sign-off)
-   - `STORY-0203` (`blocked` — provisional budgets replaced by measured baselines on the owner's machine)
-   - `STORY-0204` (`review` — running-window frame time; `TASK-0283` `review` `--frame-times` capture, `TASK-0284` `review` scripted 10k-vault visit)
-   - `STORY-0205` (`backlog` — render-loop `dhat` allocations & slowest-screen profile; `TASK-0285` `done`, `TASK-0286` `backlog` profile blocked on `perf`/display run)
+   - `STORY-0201` (`done` — reference runs on `homebox-ref`, `ADR 0014`; `TASK-0277`, `TASK-0278`, and `TASK-0279` interleaved paired runs all `done`)
+   - `STORY-0202` (`review` — regression rule; `TASK-0280`–`0281` `done`, `TASK-0282` `review` release check awaiting written owner sign-off)
+   - `STORY-0203` (`blocked` — provisional budgets replaced by measured baselines on the owner's machine; blocked on controlled root CPU/thermal hygiene 10-run idle spread and owner budget decisions)
+   - `STORY-0204` (`done` — running-window frame time measured on `homebox-ref`, `DISPLAY=:0`; `TASK-0283` `--frame-times` capture and `TASK-0284` scripted 10k-vault visit both `done`, baselines in `docs/benchmarks/frame-time-1.4.0/`)
+   - `STORY-0205` (`backlog` — render-loop `dhat` allocations & slowest-screen profile; `TASK-0285` `done` and AC #1 verified under `RUST_MIN_STACK=16777216`, `TASK-0286` `backlog` blocked on missing `perf` / `cargo-flamegraph`)
 2. **`EPIC-070` (`in_progress`) — UI redesign in the style of the owner's reference dashboards** (`STORY-0213`–`0216` `done`)
    - `STORY-0217` (`review` — rehearsal setup, card view and result; populated screenshots and answer-contrast verification open)
    - `STORY-0218` (`review` — reports charts and figure cards; `1280x800` light/dark verification open)

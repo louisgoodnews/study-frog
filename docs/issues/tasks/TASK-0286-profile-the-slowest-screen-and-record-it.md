@@ -26,6 +26,10 @@ Profile on the owner's machine. `perf` is not installed in this container, so no
 - `perf` is not installed on the reference machine (`which perf` is empty). No system package was installed.
   The task stays in `backlog`.
 
+## Attempt (2026-11-29)
+- `STORY-0204` is now `done` and identified `rehearse` as the slowest interactive screen by median frame time (1.83–2.24 ms median on `homebox-ref`, `docs/benchmarks/frame-time-1.4.0/`).
+- Re-checked profiler availability on `homebox-ref`: `which perf` is still missing, `cargo flamegraph --help` is unavailable, and `/proc/sys/kernel/perf_event_paranoid` is `2`. Remains blocked in `backlog` until `perf` or `cargo-flamegraph` is installed by the owner.
+
 ## Design Notes
 - Profile before optimising (BENCHMARKING.md).
 

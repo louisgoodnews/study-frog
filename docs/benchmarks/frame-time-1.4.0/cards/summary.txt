@@ -1,0 +1,53 @@
+StudyFrog frame time: CPU time of the UI thread per frame, as the app measures it (microseconds)
+label: homebox-ref
+
+Machine identity (scripts/bench-machine.sh):
+  machine=homebox-ref
+  cpu_model=Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz
+  logical_cpus=8
+  kernel=7.3.5-arch1-1
+  rustc=rustc 1.99.1 (58cf8f9c3 2026-10-13)
+  commit=c48dd40d
+  tree_dirty_files=0
+  governor=powersave
+  boost=enabled
+  smt=on
+  load_1m=1.50
+  busy_processes_over_10pct=5
+  utc=2026-11-29T03:26:12Z
+
+Statistics rule (the app's frame_times::summary):
+  median: sorted frame times; odd n: the middle one; even n: the two middle ones, added and halved (rounded down).
+  p95: nearest rank, rank = ceil(n * 95 / 100) counted from 1 in sorted order; p95 is the value at that rank.
+  worst: the largest frame time.
+  Every frame drawn while the screen showed counts, idle repaints included.
+  Each row can be checked from frames-<pass>.csv by filtering on the screen and sorting frame_us.
+
+Per pass and screen:
+  pass screen        frames   median_us    p95_us    rank   worst_us
+  1    console           12        1021      5328      12       5328
+  1    home             253         649      1677     241       4548
+  1    rehearse         340        1995      2875     323       4558
+  1    reports         2287         863      1852    2173       4797
+  1    welcome           64         436      1019      61       2771
+  2    console           12         862      7423      12       7423
+  2    home             238         607      1512     227       4623
+  2    rehearse         350        2236      3637     333       6400
+  2    reports         2273         871      1800    2160       5572
+  2    welcome           54         428       898      52       2920
+  3    console           13         971      9684      13       9684
+  3    home             273         684      1304     260       8356
+  3    rehearse         349        1860      2917     332       6955
+  3    reports         2253         880      1912    2141       3881
+  3    welcome           55         468      1286      53       3026
+
+Coverage:
+  pass 1: rehearse, reports and console measured
+  pass 2: rehearse, reports and console measured
+  pass 3: rehearse, reports and console measured
+
+Steps the app refused (steps.csv; the visit went on):
+  none
+
+Not measured by this run: GPU time, compositor and display latency, input latency.
+The frame budget is not set here (STORY-0204): it comes from the owner's baseline.

@@ -252,5 +252,35 @@ runs once when the Reports screen is built, so a loaded machine makes the report
 
 
 ## Paired runs and screen timing (EPIC-067, TASK-0279, TASK-0284)
-- `scripts/bench-paired.sh` runs one case of two builds alternately (A, B, A, B, ...) so machine drift hits both equally. Its header gives the arguments and the result folder. Its `<slug>-A.ns` and `<slug>-B.ns` files feed `scripts/bench-compare.sh`.
-- `scripts/gen-vault-10k.sh` writes a seeded 10,000-note scratch vault, and `scripts/bench-screens.sh` times a scripted visit of the rehearsal card, the reports screen and the console through `studyfrog ctl`. Both screen steps need a running window; the header of `bench-screens.sh` says what the numbers do and do not include.
+- `scripts/bench-paired.sh` runs one case of two builds alternately (A, B, A, B, ...) so machine drift hits both equally. Its header gives the arguments and the result folder. Its `<slug>-A.ns` and `<slug>-B.ns` files feed `scripts/bench-compare.sh`. Note: when `/tmp` is on a separate filesystem (`tmpfs`) from the repository, set `TMPDIR` on the repository's filesystem when passing git refs (for `git clone --local` hardlinks), or pass pre-built executable paths directly.
+- `scripts/gen-vault-10k.sh` writes a seeded 10,000-note scratch vault, and `scripts/bench-screens.sh` / `scripts/bench-frame-time.sh` time a scripted visit of the rehearsal card, the reports screen and the console through `studyfrog ctl`. Both screen steps need a running window; the header of each script says what the numbers do and do not include.
+
+## Frame-time baseline (1.4.0, STORY-0204, TASK-0284)
+Measured on the `ADR 0014` reference machine (`homebox-ref`, Intel Core i5-10210U @ 1.60 GHz, 8 logical CPUs, kernel `7.3.5-arch1-1`, `rustc 1.99.1`, commit `c48dd40d`, `tree_dirty_files=0`) in the live release window (`target/release/studyfrog --frame-times`) on `DISPLAY=:0` via `scripts/bench-frame-time.sh` (3 separate-process passes per run, pre-warmed `app.toml` so `first_run=false`, clean exit via `ctl ui click "Exit StudyFrog"`, `dropped=0` in every pass).
+
+Machine hygiene warnings recorded in `machine-warnings.txt`: CPU governor `powersave` (not `performance`), turbo boost `enabled` (not disabled), 5 processes above 10% CPU (`smt=on`).
+
+### Run 1 — Unmodified 10k-note vault (`docs/benchmarks/frame-time-1.4.0/`)
+10,000 notes across 100 stacks, 0 flashcards (`scripts/gen-vault-10k.sh`). All `steps.csv` commands succeeded (`ok=1`, 0 refused steps; `rehearse` queued notes directly).
+
+| Screen | Pass 1 (frames / med / p95 / worst) | Pass 2 (frames / med / p95 / worst) | Pass 3 (frames / med / p95 / worst) |
+|---|---|---|---|
+| `rehearse` | 354 / 1921 us / 2911 us / 8942 us | 352 / 1858 us / 3006 us / 4511 us | 350 / 1829 us / 2646 us / 4139 us |
+| `reports` | 2308 / 864 us / 1891 us / 3617 us | 2301 / 879 us / 1761 us / 5144 us | 2220 / 848 us / 1817 us / 3780 us |
+| `console` | 15 / 954 us / 8994 us / 8994 us | 14 / 993 us / 7544 us / 7544 us | 15 / 939 us / 11312 us / 11312 us |
+| `home` (setup/nav) | 234 / 581 us / 1165 us / 5257 us | 235 / 580 us / 1419 us / 6080 us | 238 / 630 us / 1450 us / 4885 us |
+| `welcome` (startup) | 47 / 448 us / 999 us / 2658 us | 57 / 399 us / 1033 us / 4494 us | 56 / 391 us / 1069 us / 2858 us |
+
+### Run 2 — 10k-note vault + 5 seeded flashcards (`docs/benchmarks/frame-time-1.4.0/cards/`)
+Same 10,000-note vault plus 5 flashcards in `stack000` so active rehearsal-card rendering (`setup`, `start`, `flip`, `rate`, `stop`, all `ok=1`) is measured across all 3 passes.
+
+| Screen | Pass 1 (frames / med / p95 / worst) | Pass 2 (frames / med / p95 / worst) | Pass 3 (frames / med / p95 / worst) |
+|---|---|---|---|
+| `rehearse` | 340 / 1995 us / 2875 us / 4558 us | 350 / 2236 us / 3637 us / 6400 us | 349 / 1860 us / 2917 us / 6955 us |
+| `reports` | 2287 / 863 us / 1852 us / 4797 us | 2273 / 871 us / 1800 us / 5572 us | 2253 / 880 us / 1912 us / 3881 us |
+| `console` | 12 / 1021 us / 5328 us / 5328 us | 12 / 862 us / 7423 us / 7423 us | 13 / 971 us / 9684 us / 9684 us |
+| `home` (setup/nav) | 253 / 649 us / 1677 us / 4548 us | 238 / 607 us / 1512 us / 4623 us | 273 / 684 us / 1304 us / 8356 us |
+| `welcome` (startup) | 64 / 436 us / 1019 us / 2771 us | 54 / 428 us / 898 us / 2920 us | 55 / 468 us / 1286 us / 3026 us |
+
+- **Slowest screen (by median):** `rehearse` (1.83–2.24 ms median, 2.65–3.64 ms p95; `console` has a small-sample transient worst/p95 spike of 5.33–11.31 ms over 12–15 frames).
+- **What this does NOT cover:** GPU time, compositor and display latency, and input latency. Only UI-thread CPU frame time as observed by `app_ui` is recorded. The frame budget is deferred to the owner's baseline decision (`STORY-0204`).
