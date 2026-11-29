@@ -2,7 +2,7 @@
 //! Everything else in the file (unknown front-matter keys, ids, timestamps) is carried over by
 //! cloning the original document, so editing can never drop it. Pure.
 
-use crate::view::choice_body::{AnswerType, answer_type_name, stated_type};
+use crate::view::choice_body::{AnswerType, answer_type_name, body_refusal, stated_type};
 use studyfrog_core::event::{Difficulty, difficulty_from_name, difficulty_name};
 use studyfrog_core::item_color::{COLOR_FIELD, color_front_matter, normalize_color};
 use studyfrog_core::priority::{Priority, priority_from_name, priority_name};
@@ -180,6 +180,12 @@ pub fn apply_form(doc: &Doc, form: &EditForm) -> Result<Doc, String> {
     }
     single_line("the title", &form.title)?;
     let tags = tags_of(&form.tags)?;
+    if matches!(doc, Doc::Question(_)) {
+        // STORY-0224: a choice question whose options disagree with its answer type is not saved silently.
+        if let Some(reason) = body_refusal(form.answer_type, &text(form, 0)) {
+            return Err(reason);
+        }
+    }
     let mut out = doc.clone();
     match &mut out {
         Doc::Note(d) => {

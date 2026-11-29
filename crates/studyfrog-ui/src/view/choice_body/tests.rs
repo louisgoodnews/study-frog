@@ -95,6 +95,39 @@ fn open_text_body_drops_the_option_markers() {
 }
 
 #[test]
+fn a_body_that_agrees_with_its_type_can_be_saved() {
+    assert_eq!(
+        body_refusal(AnswerType::Single, "Q\n\n- [ ] a\n- [x] b"),
+        None
+    );
+    assert_eq!(
+        body_refusal(AnswerType::Multiple, "Q\n\n- [x] a\n- [x] b"),
+        None
+    );
+    assert_eq!(body_refusal(AnswerType::Open, "Q\n\n- [x] a"), None);
+}
+
+#[test]
+fn a_body_with_no_correct_option_is_refused_for_a_choice_type() {
+    let single = body_refusal(AnswerType::Single, "Q\n\n- [ ] a\n- [ ] b");
+    assert_eq!(single.as_deref(), Some(refusal(AnswerType::Single)));
+    let multiple = body_refusal(AnswerType::Multiple, "Q\n\n- [x] a\n- [ ] b");
+    assert_eq!(multiple.as_deref(), Some(refusal(AnswerType::Multiple)));
+}
+
+#[test]
+fn an_option_without_text_is_refused_not_saved() {
+    let why = body_refusal(AnswerType::Single, "Q\n\n- [ ] \n- [x] b").expect("refused");
+    assert!(why.contains("an option has no text"), "{why}");
+}
+
+#[test]
+fn a_body_without_a_prompt_is_refused_for_a_choice_type() {
+    let why = body_refusal(AnswerType::Single, "- [ ] a\n- [x] b").expect("refused");
+    assert!(why.contains("there is no prompt text"), "{why}");
+}
+
+#[test]
 fn answer_type_names_round_trip() {
     for t in [AnswerType::Open, AnswerType::Single, AnswerType::Multiple] {
         assert_eq!(answer_type_named(answer_type_name(t)), Some(t));

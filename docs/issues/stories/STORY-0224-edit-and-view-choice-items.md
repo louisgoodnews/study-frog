@@ -2,7 +2,7 @@
 id: STORY-0224
 type: story
 title: "Edit and view choice items: options and correct answers in the editor and the item viewer"
-status: review
+status: done
 epic: EPIC-072
 parents: ['EPIC-072']
 estimate: 5
@@ -22,10 +22,10 @@ as choices. The owner reported that choice items cannot be edited or viewed.
 Show choice items as options in the editor and the viewer, and keep the Markdown as the stored form.
 
 ## Acceptance Criteria
-- [ ] Option list editing with correct/wrong switch, writing Markdown
-- [ ] Viewer and Details show the options and the correct ones
-- [ ] No silent save with zero correct options
-- [ ] Confirmation before a choice item becomes open text
+- [x] Option list editing with correct/wrong switch, writing Markdown
+- [x] Viewer and Details show the options and the correct ones
+- [x] No silent save with zero correct options
+- [x] Confirmation before a choice item becomes open text
 
 ## Design Notes
 The Markdown stays the source of truth; the option list is a view of the same text. Reuse the editor's existing save path.

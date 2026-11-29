@@ -8,7 +8,7 @@ use crate::editor::Editor;
 use crate::msg::{EditAction, Msg, MsgEditor};
 use crate::theme::palette_of;
 use crate::view::choice_body::{
-    AnswerType, Row, agrees, answer_type_label, block_of, open_text_body, render, rows_of,
+    AnswerType, Row, agrees, answer_type_label, block_of, open_text_body, refusal, render, rows_of,
 };
 
 /// One change the user made to the list this frame.
@@ -26,17 +26,6 @@ fn edit(out: &mut Vec<Msg>, action: EditAction) {
 /// The egui memory key for one of the panel's states, per item.
 fn key(e: &Editor, what: &str) -> egui::Id {
     egui::Id::unique(("choice-editor", e.path.as_str(), what))
-}
-
-/// What a refused change says, for the answer type it would break.
-fn refusal(t: AnswerType) -> &'static str {
-    match t {
-        AnswerType::Open => "Open text has no options. Choose the answer type first.",
-        AnswerType::Single => "Single choice needs exactly one correct option. Nothing was saved.",
-        AnswerType::Multiple => {
-            "Multiple select needs two or more correct options. Nothing was saved."
-        }
-    }
 }
 
 /// The answer type buttons: switching to open text asks first, because it removes the option lines.
@@ -166,8 +155,9 @@ fn apply(
                 }
             }
             Act::Add => {
+                // A placeholder, not an empty option: an option without text is not a choice the parser reads.
                 next.push(Row {
-                    text: String::new(),
+                    text: format!("Option {}", next.len() + 1),
                     correct: false,
                 });
                 counts_changed = true;
