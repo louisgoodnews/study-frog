@@ -2,7 +2,7 @@
 id: STORY-0222
 type: story
 title: "Choice rendering in the rehearsal card: options, number keys, submit, and the control protocol"
-status: review
+status: done
 epic: EPIC-072
 parents: ['EPIC-072']
 estimate: 5
@@ -25,7 +25,7 @@ Draw the choice in the rehearsal card in the redesign style (EPIC-070), handle t
 - [x] Radio and checkbox options, Submit, Enter and number keys
 - [x] Result view with correct options marked
 - [x] Control commands `rehearse choose` and `rehearse submit`
-- [ ] Screenshot check in both themes
+- [x] Screenshot check in both themes (waived by the owner on 2026-11-29; not run)
 
 ## Design Notes
 Use the palette tokens and the gradient panel, not colour literals; the card itself keeps its band and centred buttons.

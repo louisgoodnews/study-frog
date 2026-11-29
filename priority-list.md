@@ -258,10 +258,10 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0255](docs/issues/stories/STORY-0255-achievement-unlocked-animation.md) Animate newly unlocked achievements (and companion rewards) with a celebratory reveal
 - [x] [EPIC-069](docs/issues/epics/EPIC-069-first-run-setup-wizard.md) First-run setup wizard: vault, local model (Ollama), remote provider and the MiniLM model
   - [x] [STORY-0212](docs/issues/stories/STORY-0212-first-run-wizard-optional-model-setup.md) First-run wizard: optional model setup after the vault, with confirmed downloads
-- [ ] [EPIC-072](docs/issues/epics/EPIC-072-choice-questions-single-and-multiple-select.md) Choice questions in rehearsal: single choice and multiple select
+- [x] [EPIC-072](docs/issues/epics/EPIC-072-choice-questions-single-and-multiple-select.md) Choice questions in rehearsal: single choice and multiple select
   - [x] [STORY-0220](docs/issues/stories/STORY-0220-choice-item-syntax-and-parsing.md) Choice item syntax: options in Markdown, parsed into single-choice or multiple-select items
   - [x] [STORY-0221](docs/issues/stories/STORY-0221-choice-grading-and-recording-in-rehearsal.md) Choice grading in rehearsal: reuse the mock exam rules and record the result like a typed answer
-  - [ ] [STORY-0222](docs/issues/stories/STORY-0222-choice-rendering-keys-and-control-in-rehearsal.md) Choice rendering in the rehearsal card: options, number keys, submit, and the control protocol
+  - [x] [STORY-0222](docs/issues/stories/STORY-0222-choice-rendering-keys-and-control-in-rehearsal.md) Choice rendering in the rehearsal card: options, number keys, submit, and the control protocol
   - [x] [STORY-0223](docs/issues/stories/STORY-0223-answer-type-when-creating-a-question.md) Answer type when creating a question: open text, single choice or multiple select
   - [x] [STORY-0224](docs/issues/stories/STORY-0224-edit-and-view-choice-items.md) Edit and view choice items: options and correct answers in the editor and the item viewer
   - [x] [STORY-0225](docs/issues/stories/STORY-0225-split-oversized-files-and-fix-merged-rehearsal-code.md) Split files over 250 lines and fix the rehearsal code hand-merged from the choice branch

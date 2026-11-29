@@ -2,7 +2,7 @@
 id: EPIC-072
 type: epic
 title: "Choice questions in rehearsal: single choice and multiple select"
-status: backlog
+status: done
 parents: []
 labels: [m14, rehearsal, md, ui]
 acceptance_criteria:
@@ -21,10 +21,10 @@ Make a choice item an ordinary rehearsal item: a Markdown list of options with `
 studyfrog-md, graded by the rehearsal engine with the mock exam's rules, and shown by the rehearsal card.
 
 ## Acceptance Criteria
-- [ ] Options in Markdown; one `[x]` gives single choice, more gives multiple select
-- [ ] Rehearsal shows, grades and records the choice; the correct options are shown afterwards
-- [ ] Mouse, number keys and the control protocol all answer the choice
-- [ ] The mock exam's grading is reused
+- [x] Options in Markdown; one `[x]` gives single choice, more gives multiple select
+- [x] Rehearsal shows, grades and records the choice; the correct options are shown afterwards
+- [x] Mouse, number keys and the control protocol all answer the choice
+- [x] The mock exam's grading is reused
 
 ## Design Notes
 - Answer type (decided 2026-11-25): stored in the item front matter as `answer_type: open | single | multiple`; the body

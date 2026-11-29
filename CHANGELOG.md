@@ -7,6 +7,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Changed
+- **Issue checker ignores code examples (`tools/repo-lint`, `EPIC-072`)**: a `- [ ]` line inside a fenced code block is no longer counted as an unchecked acceptance criterion, so the choice-question syntax sample in EPIC-072 does not block closing it. Closed `EPIC-072` and accepted `STORY-0222` (the owner waived its screenshot check on 2026-11-29; the waiver is recorded in the story).
+
 ### Added
 - **Answer type when creating a question (`STORY-0223`, `EPIC-072`, `studyfrog-ui::view::choice_body`, `studyfrog-service::create_choice`)**: the Create dialog offers Open text, Single choice and Multiple select for a question, and `item create question --answer-type open|single|multiple` takes the same choice. A choice question starts with an option template whose options have placeholder text (`Option 1`, `Option 2`), so the new item parses as a choice from the start; the option lines must agree with the stated answer type on create.
 - **Plain-language progress analysis (`STORY-0254`, `studyfrog-service::progress_report`, `studyfrog-service::progress_prompt`, `studyfrog-ui::agent_progress`, `view/agent_progress.rs`)**: a new "My progress" tab in the Assistant with an "Explain my progress" action. It reads the open vault's reports and home summary (reviews, streak, due and new items, recall, next week's expected reviews, calibration, stubborn items, weak spots, busy stacks), writes them as plain sentences and asks the connected model for a headed, jargon-free report. With no model, or when sending is not allowed, the grounded prompt is offered to copy instead.

@@ -187,17 +187,27 @@ fn check_sections(issue: &Issue) -> Vec<String> {
         .collect()
 }
 
+/// True when the body has an unchecked `- [ ]` item outside a fenced code block. Examples inside
+/// fences (such as a choice-question syntax sample) are not acceptance criteria.
+fn has_open_criterion(body: &str) -> bool {
+    let mut in_fence = false;
+    for line in body.lines() {
+        let t = line.trim_start();
+        if t.starts_with("```") || t.starts_with("~~~") {
+            in_fence = !in_fence;
+        } else if !in_fence && t.starts_with("- [ ]") {
+            return true;
+        }
+    }
+    false
+}
+
 /// Status must agree with the hierarchy: a parent is done exactly when all its children are, and a
 /// done item has no unchecked acceptance criteria.
 fn check_status(issue: &Issue, all: &[Issue]) -> Vec<String> {
     let mut out = Vec::new();
     let done = issue.front.status == "done";
-    if done
-        && issue
-            .body
-            .lines()
-            .any(|l| l.trim_start().starts_with("- [ ]"))
-    {
+    if done && has_open_criterion(&issue.body) {
         out.push(err(issue, "is done but has unchecked acceptance criteria"));
     }
     let children: Vec<&Issue> = all
