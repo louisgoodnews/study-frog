@@ -2,7 +2,7 @@
 id: STORY-0202
 type: story
 title: "Regression rule: compare two runs and flag only real, large changes"
-status: review
+status: done
 epic: EPIC-067
 parents: ['EPIC-067']
 estimate: 5
@@ -29,7 +29,7 @@ run either hides a real slowdown or raises a false alarm on every run.
 - [x] The comparison implements the rule in EPIC-067 Decisions (TASK-0280)
 - [x] Unit tests on synthetic runs with a known outcome pass (TASK-0280)
 - [x] The verdict prints on one line; exit code 1 only for a regression (TASK-0281)
-- [ ] The release check compares the reference run with the saved baseline (TASK-0282)
+- [x] The release check compares the reference run with the saved baseline (TASK-0282; owner accepted the rule on 2026-11-29)
 
 ## Design Notes
 - The floor uses the baseline's spread, so a noisy baseline needs a larger change to be flagged. A test

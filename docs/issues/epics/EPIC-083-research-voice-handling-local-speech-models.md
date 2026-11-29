@@ -58,5 +58,5 @@ StudyFrog has a local model path (the assistant and the classroom run on Ollama-
      remote-provider consent switch if a remote speech service is ever added.
 
 ## Open Questions
-- Which languages must be supported first?
+- Resolved 2026-11-29 by the owner: German, then English.
 - Is an always-listening mode in scope, or only push-to-talk?

@@ -46,5 +46,9 @@ budget or the baseline table in BENCHMARKING.md, and record the machine identity
 - Decided 2026-11-25 by the owner: the cost is accepted. The analytics CMRR case (71 to 85 ms) stays over its 50 ms budget and the budget is not raised. This clears that blocker only; the reference runs of STORY-0201 still block this story.
 Blocked on the owner's machine hygiene and decisions: `STORY-0201` (`TASK-0278`, `TASK-0279`) is now `done`, leaving the controlled-hygiene 10-run idle-spread measurement (`scripts/bench-spread.sh` with root `performance` governor, boost disabled, SMT off, idle load; `EPIC-067` Open Questions) and owner approval before updating provisional budgets. Unblocks when those owner-hygiene runs and decisions exist.
 
+- Decided 2026-11-29 by the owner: a per-case regression floor from each case's measured spread replaces the single 5%
+  floor. Still open: the 10-run idle-spread measurement on the owner's machine (root governor, boost off, SMT off), which sets
+  each case's floor. The story stays `blocked` until those runs exist.
+
 ## Open Questions
 - Whether the owner's machine should be the only reference, or whether a second machine gets its own baseline table.

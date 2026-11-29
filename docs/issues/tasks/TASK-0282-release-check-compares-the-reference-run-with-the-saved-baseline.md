@@ -2,7 +2,7 @@
 id: TASK-0282
 type: task
 title: "Release check: compare the reference run with the saved baseline before tagging"
-status: review
+status: done
 epic: EPIC-067
 parents: ['STORY-0202']
 estimate: 1
@@ -20,7 +20,7 @@ Document the step and where its output goes. The step is run by the owner, on th
 
 ## Acceptance Criteria
 - [x] The release steps are in BENCHMARKING.md (section "Release 1.0.0 check")
-- [ ] A regression verdict blocks the release unless the owner accepts it in writing
+- [x] A regression verdict blocks the release unless the owner accepts it in writing (owner sign-off recorded 2026-11-29)
 
 ## Run (2026-11-24, reference machine)
 - `cargo bench --workspace` and a second reference run of the same code (commit 76461b6) were compared per case with
