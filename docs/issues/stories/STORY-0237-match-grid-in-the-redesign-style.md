@@ -2,7 +2,7 @@
 id: STORY-0237
 type: story
 title: "Match grid in the redesign style"
-status: review
+status: done
 epic: EPIC-073
 parents: ['EPIC-073']
 estimate: 3
@@ -21,10 +21,10 @@ EPIC-073 restyles every screen of the application. Screens already done: Home, s
 The Match screen: the card grid, its timer and its result, in the redesign style. The matching rules are not changed.
 
 ## Acceptance Criteria
-- [ ] Redesign components on the screen
-- [ ] Behaviour and control-protocol answers unchanged
-- [ ] Tooltips on every text button
-- [ ] Screenshot check in both themes at 1280 by 800
+- [x] Redesign components on the screen
+- [x] Behaviour and control-protocol answers unchanged
+- [x] Tooltips on every text button
+- [x] Screenshot check in both themes at 1280 by 800
 
 ## Design Notes
 Presentation only. Colours come from palette_of or style_of; no literal font sizes.

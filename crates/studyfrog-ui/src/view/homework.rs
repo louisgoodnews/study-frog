@@ -184,17 +184,25 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if ui.available_width() >= SIDE_BY_SIDE_MIN_WIDTH {
         ui.columns(2, |cols| {
             list(state, &items, now, &mut cols[0], out);
-            timetable_panel(state, &mut cols[1]);
+            timetable_card(state, &mut cols[1]);
         });
     } else {
         egui::ScrollArea::vertical()
             .id_salt("homework-timetable")
             .max_height(200.0)
             .auto_shrink([false, true])
-            .show(ui, |ui| timetable_panel(state, ui));
+            .show(ui, |ui| timetable_card(state, ui));
         ui.add_space(8.0);
         list(state, &items, now, ui, out);
     }
+}
+
+/// The timetable of the lessons, on a card of its own beside the list (its layout is the Calendar's).
+fn timetable_card(state: &State, ui: &mut egui::Ui) {
+    home_hero::card(ui, |ui| {
+        ui.set_width(ui.available_width());
+        timetable_panel(state, ui);
+    });
 }
 
 /// The filtered items, with the urgency and the lessons on each due date.
@@ -206,7 +214,10 @@ fn list(
     out: &mut Vec<Msg>,
 ) {
     if items.is_empty() {
-        ui.label("Nothing here yet.");
+        home_hero::card(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.label("Nothing here yet.");
+        });
         return;
     }
     egui::ScrollArea::vertical()

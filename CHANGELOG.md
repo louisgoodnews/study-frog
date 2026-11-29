@@ -7,8 +7,21 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Fixed
+- **Screenshots honour `--size` (`EPIC-073`, `STORY-0240`, `studyfrog-ui::app_shot`)**: the desktop maximised the new window, so a `--size 1280x800` picture showed a layout of about 1536 by 832 points (1920 by 1040 pixels). The first frames now un-maximise the window and restore the asked size, so the picture is 1280 by 800 points (1600 by 1000 pixels at 125 % scale).
+- **Canvas drawing area visible (`STORY-0240`, `view/canvas_header.rs`)**: the zoom row's right-to-left layout took all the height below it, which pushed the drawing area off the screen. The row now sits in a horizontal line, and the zoom buttons read `+` and `-` (the full-width signs had no glyph in the font).
+
+### Added
+- **Screenshot names for the redesign check (`studyfrog-ui::app_shot`)**: `--screen wizard` opens the first-run setup wizard as Settings does, `homework-new` opens the homework create dialog, and `canvas:<stack>` loads a stack's `_canvas.toml` into the Canvas screen (screenshots only: the app does not load canvases yet).
+
 ### Changed
 - **Item editor resize grip uses the type scale (`STORY-0234`, `EPIC-073`, `view/md_editor/resize.rs`)**: the grip's "...." label takes the caption size of the theme instead of a literal 10 pt monospace font. The rest of the item editor was already in the redesign style; its screenshot check is still open.
+- **PDF viewer, Prompts, Console and Canvas in the redesign style (`STORY-0235`, `STORY-0238`, `STORY-0239`, `STORY-0240`)**: gradient headline and cards already in place; checked in light and dark at 1280 by 800, and tooltip test passes. Canvas: see the fixed entry above.
+- **Homework in the redesign style (`STORY-0236`, `view/homework.rs`, `view/homework_form_view.rs`)**: the timetable and the empty list sit on cards, and the first card of the create and edit dialog fills the width like the second.
+- **Match grid in the redesign style (`STORY-0237`)**: checked in light and dark at 1280 by 800; no change needed.
+- **Mock exam result in the redesign style (`STORY-0241`, `view/mock_exam_view/result.rs`)**: "By format" and "By topic" are cards (`kit::group`) with the same rows and colours as before.
+- **First-run wizard in the redesign style (`STORY-0242`)**: checked in light and dark at 1280 by 800; no change needed.
+
 - **Issue checker ignores code examples (`tools/repo-lint`, `EPIC-072`)**: a `- [ ]` line inside a fenced code block is no longer counted as an unchecked acceptance criterion, so the choice-question syntax sample in EPIC-072 does not block closing it. Closed `EPIC-072` and accepted `STORY-0222` (the owner waived its screenshot check on 2026-11-29; the waiver is recorded in the story).
 
 ### Added

@@ -276,14 +276,14 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0232](docs/issues/stories/STORY-0232-welcome-vault-chooser-in-the-redesign-style.md) Welcome (vault chooser) in the redesign style
   - [x] [STORY-0233](docs/issues/stories/STORY-0233-folders-in-the-redesign-style.md) Folders in the redesign style
   - [ ] [STORY-0234](docs/issues/stories/STORY-0234-item-editor-in-the-redesign-style.md) Item editor (Editor screen) in the redesign style
-  - [ ] [STORY-0235](docs/issues/stories/STORY-0235-pdf-viewer-in-the-redesign-style.md) PDF viewer in the redesign style
-  - [ ] [STORY-0236](docs/issues/stories/STORY-0236-homework-planner-in-the-redesign-style.md) Homework planner in the redesign style
-  - [ ] [STORY-0237](docs/issues/stories/STORY-0237-match-grid-in-the-redesign-style.md) Match grid in the redesign style
-  - [ ] [STORY-0238](docs/issues/stories/STORY-0238-prompt-library-in-the-redesign-style.md) Prompt library in the redesign style
-  - [ ] [STORY-0239](docs/issues/stories/STORY-0239-console-in-the-redesign-style.md) Console in the redesign style
-  - [ ] [STORY-0240](docs/issues/stories/STORY-0240-canvas-in-the-redesign-style.md) Canvas in the redesign style
-  - [ ] [STORY-0241](docs/issues/stories/STORY-0241-mock-exam-screens-in-the-redesign-style.md) Mock exam screens (setup, exam view, result) in the redesign style
-  - [ ] [STORY-0242](docs/issues/stories/STORY-0242-first-run-wizard-in-the-redesign-style.md) First-run wizard screens in the redesign style
+  - [x] [STORY-0235](docs/issues/stories/STORY-0235-pdf-viewer-in-the-redesign-style.md) PDF viewer in the redesign style
+  - [x] [STORY-0236](docs/issues/stories/STORY-0236-homework-planner-in-the-redesign-style.md) Homework planner in the redesign style
+  - [x] [STORY-0237](docs/issues/stories/STORY-0237-match-grid-in-the-redesign-style.md) Match grid in the redesign style
+  - [x] [STORY-0238](docs/issues/stories/STORY-0238-prompt-library-in-the-redesign-style.md) Prompt library in the redesign style
+  - [x] [STORY-0239](docs/issues/stories/STORY-0239-console-in-the-redesign-style.md) Console in the redesign style
+  - [x] [STORY-0240](docs/issues/stories/STORY-0240-canvas-in-the-redesign-style.md) Canvas in the redesign style
+  - [x] [STORY-0241](docs/issues/stories/STORY-0241-mock-exam-screens-in-the-redesign-style.md) Mock exam screens (setup, exam view, result) in the redesign style
+  - [x] [STORY-0242](docs/issues/stories/STORY-0242-first-run-wizard-in-the-redesign-style.md) First-run wizard screens in the redesign style
   - [x] [STORY-0243](docs/issues/stories/STORY-0243-horizontal-scrollability-and-responsive-sizing-for-constrained-widgets.md) Horizontal scrollability and responsive sizing for constrained widgets across views
   - [x] [STORY-0250](docs/issues/stories/STORY-0250-expand-text-wrapping-to-full-width.md) Expand prose and card text wrapping to full available container width
   - [x] [STORY-0251](docs/issues/stories/STORY-0251-rehearse-setup-preset-highlight-and-item-limit.md) Highlight active Rehearse setup preset and streamline run item-limit selection

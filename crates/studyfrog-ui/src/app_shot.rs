@@ -1,8 +1,10 @@
 //! `--screenshot FILE [--screen NAME] [--size WxH]`: open the window, go to a screen, save a picture of it as a
 //! PNG and exit. For looking at the real rendering without a person at the keyboard.
+pub mod canvas;
 pub mod exam;
 pub mod pdf;
 pub mod recall;
+mod window;
 use crate::msg::MsgBrowse;
 use crate::msg::MsgRehearsal;
 use crate::msg::MsgVault;
@@ -40,6 +42,8 @@ pub struct Shot {
     pub waited: u32,
     /// The theme to take the picture in, whatever the saved settings say (nothing is saved).
     pub theme: Option<studyfrog_core::appearance::ThemeChoice>,
+    /// The window's size in points asked for with `--size`, restored when the desktop maximises the new window.
+    pub size: Option<(u32, u32)>,
 }
 
 /// The theme named on the command line: `dark`, `light` or `system`.
@@ -137,6 +141,9 @@ fn go(model: &mut Model, name: &str) -> Vec<crate::effect::Effect> {
         fx.extend(apply(model, Msg::Achievements(m)));
         return fx;
     }
+    if let Some(stack) = name.strip_prefix("canvas:") {
+        return self::canvas::setup(model, stack);
+    }
     if let Some(folder) = name.strip_prefix("stack:") {
         let mut fx = apply(model, Msg::Vault(MsgVault::Navigate(Screen::Library)));
         fx.extend(apply(
@@ -168,6 +175,22 @@ fn go(model: &mut Model, name: &str) -> Vec<crate::effect::Effect> {
     if name == "create" {
         return apply(model, Msg::Modal(crate::modal_types::ModalMsg::OpenCreate));
     }
+    if name == "homework-new" {
+        // The homework screen with its create dialog open.
+        let mut fx = apply(model, Msg::Vault(MsgVault::Navigate(Screen::Homework)));
+        fx.extend(apply(
+            model,
+            Msg::Homework(crate::homework_msg::HomeworkMsg::New),
+        ));
+        return fx;
+    }
+    if name == "wizard" {
+        // The first-run setup wizard, opened as Settings opens it ("Run the setup again").
+        return apply(
+            model,
+            Msg::Wizard(crate::view::wizard::types::WizardMsg::Start),
+        );
+    }
     screen_named(name).map_or_else(Vec::new, |s| {
         apply(model, Msg::Vault(MsgVault::Navigate(s)))
     })
@@ -189,6 +212,7 @@ pub fn step(shot: &mut Shot, model: &mut Model, ui: &egui::Ui) -> Vec<crate::eff
     }
     let ctx = ui.ctx();
     ctx.request_repaint();
+    self::window::fit_window(shot, ctx);
     let mut effects = Vec::new();
     if let (SETTLE, Some(name)) = (shot.frames, shot.screen.clone()) {
         effects = go(model, &name);

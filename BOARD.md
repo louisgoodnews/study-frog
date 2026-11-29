@@ -4,7 +4,7 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (4) | Ready (1) | In progress (1/3) | Review (11) | Blocked (1) | Done (692) |
+| Backlog (4) | Ready (1) | In progress (1/3) | Review (3) | Blocked (1) | Done (700) |
 | --- | --- | --- | --- | --- | --- |
 | [TASK-0286](docs/issues/tasks/TASK-0286-profile-the-slowest-screen-and-record-it.md) Profile the slowest screen and record the profile (1) |  |  | [TASK-0282](docs/issues/tasks/TASK-0282-release-check-compares-the-reference-run-with-the-saved-baseline.md) Release check: compare the reference run with the saved baseline before tagging (1) |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
 |  |  |  |  |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
@@ -614,14 +614,14 @@
 | [STORY-0232](docs/issues/stories/STORY-0232-welcome-vault-chooser-in-the-redesign-style.md) Welcome (vault chooser) in the redesign style (3) | done | 0/0 |
 | [STORY-0233](docs/issues/stories/STORY-0233-folders-in-the-redesign-style.md) Folders in the redesign style (3) | done | 0/0 |
 | [STORY-0234](docs/issues/stories/STORY-0234-item-editor-in-the-redesign-style.md) Item editor (Editor screen) in the redesign style (5) | review | 0/0 |
-| [STORY-0235](docs/issues/stories/STORY-0235-pdf-viewer-in-the-redesign-style.md) PDF viewer in the redesign style (3) | review | 0/0 |
-| [STORY-0236](docs/issues/stories/STORY-0236-homework-planner-in-the-redesign-style.md) Homework planner in the redesign style (3) | review | 0/0 |
-| [STORY-0237](docs/issues/stories/STORY-0237-match-grid-in-the-redesign-style.md) Match grid in the redesign style (3) | review | 0/0 |
-| [STORY-0238](docs/issues/stories/STORY-0238-prompt-library-in-the-redesign-style.md) Prompt library in the redesign style (3) | review | 0/0 |
-| [STORY-0239](docs/issues/stories/STORY-0239-console-in-the-redesign-style.md) Console in the redesign style (3) | review | 0/0 |
-| [STORY-0240](docs/issues/stories/STORY-0240-canvas-in-the-redesign-style.md) Canvas in the redesign style (3) | review | 0/0 |
-| [STORY-0241](docs/issues/stories/STORY-0241-mock-exam-screens-in-the-redesign-style.md) Mock exam screens (setup, exam view, result) in the redesign style (5) | review | 0/0 |
-| [STORY-0242](docs/issues/stories/STORY-0242-first-run-wizard-in-the-redesign-style.md) First-run wizard screens in the redesign style (3) | review | 0/0 |
+| [STORY-0235](docs/issues/stories/STORY-0235-pdf-viewer-in-the-redesign-style.md) PDF viewer in the redesign style (3) | done | 0/0 |
+| [STORY-0236](docs/issues/stories/STORY-0236-homework-planner-in-the-redesign-style.md) Homework planner in the redesign style (3) | done | 0/0 |
+| [STORY-0237](docs/issues/stories/STORY-0237-match-grid-in-the-redesign-style.md) Match grid in the redesign style (3) | done | 0/0 |
+| [STORY-0238](docs/issues/stories/STORY-0238-prompt-library-in-the-redesign-style.md) Prompt library in the redesign style (3) | done | 0/0 |
+| [STORY-0239](docs/issues/stories/STORY-0239-console-in-the-redesign-style.md) Console in the redesign style (3) | done | 0/0 |
+| [STORY-0240](docs/issues/stories/STORY-0240-canvas-in-the-redesign-style.md) Canvas in the redesign style (3) | done | 0/0 |
+| [STORY-0241](docs/issues/stories/STORY-0241-mock-exam-screens-in-the-redesign-style.md) Mock exam screens (setup, exam view, result) in the redesign style (5) | done | 0/0 |
+| [STORY-0242](docs/issues/stories/STORY-0242-first-run-wizard-in-the-redesign-style.md) First-run wizard screens in the redesign style (3) | done | 0/0 |
 | [STORY-0243](docs/issues/stories/STORY-0243-horizontal-scrollability-and-responsive-sizing-for-constrained-widgets.md) Horizontal scrollability and responsive sizing for constrained widgets across views (3) | done | 0/0 |
 | [STORY-0244](docs/issues/stories/STORY-0244-load-real-vault-pairs-for-match-mode.md) Load real front/back pairs from vault flashcards and questions for Match mode (5) | done | 2/2 |
 | [STORY-0245](docs/issues/stories/STORY-0245-match-mode-scope-picker-responsive-grid-and-empty-state.md) Match mode scope picker, playable responsive tile grid, and empty state (5) | done | 3/3 |
@@ -712,7 +712,7 @@
 | [EPIC-070](docs/issues/epics/EPIC-070-ui-redesign-gradient-dashboard-style.md) UI redesign in the style of the owner's reference dashboards (gradients, card grids, stat rings, light and dark) | done | 6/6 |
 | [EPIC-071](docs/issues/epics/EPIC-071-in-house-logging-and-debugging.md) In-house logging and debugging: studyfrog-log and studyfrog-debug, written without external crates | done | 1/1 |
 | [EPIC-072](docs/issues/epics/EPIC-072-choice-questions-single-and-multiple-select.md) Choice questions in rehearsal: single choice and multiple select | done | 8/8 |
-| [EPIC-073](docs/issues/epics/EPIC-073-whole-app-redesign-with-a-new-theme.md) Whole-app redesign with a new theme: a new palette, applied to every screen | backlog | 10/19 |
+| [EPIC-073](docs/issues/epics/EPIC-073-whole-app-redesign-with-a-new-theme.md) Whole-app redesign with a new theme: a new palette, applied to every screen | backlog | 18/19 |
 | [EPIC-074](docs/issues/epics/EPIC-074-nautilus-style-folders-view-redesign.md) Folders view redesign: Nautilus/Thunar-style file manager with view switcher, icon grid, detailed list, and sorting | done | 0/0 |
 | [EPIC-075](docs/issues/epics/EPIC-075-usable-match-mode-sourced-from-vault-flashcards.md) Make Match mode usable: source real front/back pairs from vault flashcards and questions with stack selection and playable tile layout | done | 2/2 |
 | [EPIC-076](docs/issues/epics/EPIC-076-exam-scheduler-with-adaptive-preparation-window.md) Exam scheduler: automatically schedule exam-linked stacks and items within a user-set or stats-proposed week window | done | 3/3 |

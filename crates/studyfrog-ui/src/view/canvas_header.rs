@@ -52,7 +52,14 @@ fn counts_text(canvas: &CanvasState) -> String {
 
 /// The zoom controls, aligned to the right of the card, with the zoom readout last.
 fn zoom_row(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.set_width(ui.available_width());
+    // A row of its own: a right-to-left layout directly in the card would take all the height left below it.
+    ui.horizontal(|ui| {
+        ui.set_width(ui.available_width());
+        zoom_buttons(canvas, ui, out);
+    });
+}
+
+fn zoom_buttons(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
         if ui
             .button("Reset View")
@@ -61,10 +68,10 @@ fn zoom_row(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         {
             out.push(Msg::Canvas(CanvasMsg::ResetView));
         }
-        if ui.button("－").on_hover_text("Zooms out.").clicked() {
+        if ui.button("-").on_hover_text("Zooms out.").clicked() {
             out.push(Msg::Canvas(CanvasMsg::Zoom(0.8)));
         }
-        if ui.button("＋").on_hover_text("Zooms in.").clicked() {
+        if ui.button("+").on_hover_text("Zooms in.").clicked() {
             out.push(Msg::Canvas(CanvasMsg::Zoom(1.25)));
         }
         ui.label(format!("{:.0}%", canvas.transform.zoom * 100.0));

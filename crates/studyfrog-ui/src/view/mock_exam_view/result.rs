@@ -122,43 +122,37 @@ pub fn draw(ui: &mut egui::Ui, graded: &[Graded], pass_mark: f32, out: &mut Vec<
 }
 
 fn draw_breakdowns(ui: &mut egui::Ui, graded: &[Graded], pass_mark: f32) {
-    let pal = palette_of(ui);
     ui.add_space(8.0);
-    ui.label(RichText::new("By format").strong());
-    for (fmt, earned, possible) in breakdown_by_format(graded) {
-        let share = if possible == 0 {
-            0.0
-        } else {
-            earned as f32 / possible as f32
-        };
-        let c = if share * 100.0 >= pass_mark {
-            pal.success
-        } else {
-            pal.danger
-        };
-        ui.horizontal(|ui| {
-            ui.label(format!("{}: {earned} / {possible}", format_label(fmt)));
-            ui.colored_label(c, format!("{:.0} %", share * 100.0));
-        });
-    }
-    ui.add_space(6.0);
-    ui.label(RichText::new("By topic").strong());
-    for (topic, earned, possible) in breakdown(graded) {
-        let share = if possible == 0 {
-            0.0
-        } else {
-            earned as f32 / possible as f32
-        };
-        let c = if share * 100.0 >= pass_mark {
-            pal.success
-        } else {
-            pal.danger
-        };
-        ui.horizontal(|ui| {
-            ui.label(format!("{topic}: {earned} / {possible}"));
-            ui.colored_label(c, format!("{:.0} %", share * 100.0));
-        });
-    }
+    let by_format: Vec<(String, u32, u32)> = breakdown_by_format(graded)
+        .into_iter()
+        .map(|(fmt, earned, possible)| (format_label(fmt).to_owned(), earned, possible))
+        .collect();
+    breakdown_card(ui, "By format", &by_format, pass_mark);
+    let by_topic: Vec<(String, u32, u32)> = breakdown(graded);
+    breakdown_card(ui, "By topic", &by_topic, pass_mark);
+}
+
+/// One card with a row per format or topic: its points, and its share in the colour of pass or fail.
+fn breakdown_card(ui: &mut egui::Ui, title: &str, rows: &[(String, u32, u32)], pass_mark: f32) {
+    let pal = palette_of(ui);
+    kit::group(ui, title, |ui| {
+        for (name, earned, possible) in rows {
+            let share = if *possible == 0 {
+                0.0
+            } else {
+                *earned as f32 / *possible as f32
+            };
+            let c = if share * 100.0 >= pass_mark {
+                pal.success
+            } else {
+                pal.danger
+            };
+            ui.horizontal(|ui| {
+                ui.label(format!("{name}: {earned} / {possible}"));
+                ui.colored_label(c, format!("{:.0} %", share * 100.0));
+            });
+        }
+    });
 }
 
 fn draw_question_review(ui: &mut egui::Ui, i: usize, g: &Graded) {

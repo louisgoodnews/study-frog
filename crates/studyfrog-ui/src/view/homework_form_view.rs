@@ -24,6 +24,7 @@ fn priority_name(p: HomeworkPriority) -> &'static str {
 /// Draw the dialog for `form`.
 pub fn draw(state: &State, form: &HomeworkForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     home_hero::card(ui, |ui| {
+        ui.set_width(ui.available_width());
         let heading = if form.existing.is_some() {
             "Edit homework"
         } else {
@@ -120,6 +121,7 @@ pub fn draw(state: &State, form: &HomeworkForm, ui: &mut egui::Ui, out: &mut Vec
         });
     });
     home_hero::card(ui, |ui| {
+        ui.set_width(ui.available_width());
         ui.label("Checklist (one step per line)");
         let mut steps = form.checklist.clone();
         if ui

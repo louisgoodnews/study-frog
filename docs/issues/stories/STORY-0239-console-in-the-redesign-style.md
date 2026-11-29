@@ -2,7 +2,7 @@
 id: STORY-0239
 type: story
 title: "Console in the redesign style"
-status: review
+status: done
 epic: EPIC-073
 parents: ['EPIC-073']
 estimate: 3
@@ -21,10 +21,10 @@ EPIC-073 restyles every screen of the application. Screens already done: Home, s
 The Console screen: the script editor, the output and the run actions, in the redesign style. The script engine is not changed.
 
 ## Acceptance Criteria
-- [ ] Redesign components on the screen
-- [ ] Behaviour and control-protocol answers unchanged
-- [ ] Tooltips on every text button
-- [ ] Screenshot check in both themes at 1280 by 800
+- [x] Redesign components on the screen
+- [x] Behaviour and control-protocol answers unchanged
+- [x] Tooltips on every text button
+- [x] Screenshot check in both themes at 1280 by 800
 
 ## Design Notes
 Presentation only. Colours come from palette_of or style_of; no literal font sizes.

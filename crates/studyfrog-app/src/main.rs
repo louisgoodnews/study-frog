@@ -42,6 +42,7 @@ fn options(args: &[String]) -> RunOptions {
             frames: 0,
             waited: 0,
             theme: value(args, "--theme").and_then(studyfrog_ui::app_shot::theme_arg),
+            size: size(args).map(|(w, h)| (w as u32, h as u32)),
         }),
         size: size(args),
         control: control_policy(args),
