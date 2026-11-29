@@ -1,26 +1,61 @@
 # Roadmap
 
-Phases M0 to M12. Each phase has entry criteria, an epic breakdown (every epic has at least one story, every story at least one task) and **exit criteria**: what must be demonstrably working. Issue files for a phase are created when it becomes next (M0 seeded now); until then the tree below is the plan of record.
+Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0` through `v1.4.0` (plus `[Unreleased]` post-1.4.0 work on `main`), tracked across 84 epics (`EPIC-001`–`EPIC-084`) and 710 issue files in [`docs/issues/`](../issues/README.md) (`669` `done`, `41` open). Live work and execution order are tracked in [`BOARD.md`](../../BOARD.md) and [`priority-list.md`](../../priority-list.md); release history and current status live in [`CHANGELOG.md`](../../CHANGELOG.md) and [`STATUS.md`](../../STATUS.md).
 
-| Phase | Name | Epics | Detail |
-|---|---|---|---|
-| M0 | Bootstrap | EPIC-001, EPIC-002 | [M0-bootstrap](M0-bootstrap.md) |
-| M1 | Core domain | EPIC-003, EPIC-004 | [M1-core-domain](M1-core-domain.md) |
-| M2 | Markdown and storage | EPIC-005, EPIC-006 | [M2-markdown-and-storage](M2-markdown-and-storage.md) |
-| M3 | Rehearsal engine | EPIC-007 | [M3-rehearsal-engine](M3-rehearsal-engine.md) |
-| M4 | UI shell | EPIC-008, EPIC-009 | [M4-ui-shell](M4-ui-shell.md) |
-| M5 | Calendar and board | EPIC-010, EPIC-011 | [M5-calendar-and-board](M5-calendar-and-board.md) |
-| M6 | SLM comparison | EPIC-012, EPIC-013 | [M6-slm-comparison](M6-slm-comparison.md) |
-| M7 | Achievements and reporting | EPIC-014, EPIC-015 | [M7-achievements-and-reporting](M7-achievements-and-reporting.md) |
-| M8 | Extensibility and plugin boundaries | EPIC-016, EPIC-017 | [M8-extensibility-and-plugin-boundaries](M8-extensibility-and-plugin-boundaries.md) |
-| M9 | Documents (PDF) | EPIC-022 | [M9-documents](M9-documents.md) |
-| M10 | Usability and insight (0.3.0, released 2026-11-03) | EPIC-023 | [M10-usability-and-insight](M10-usability-and-insight.md) (priority order inside) |
-| M10 | 0.3.1 fixes | EPIC-025 | [M10](M10-usability-and-insight.md), last paragraph |
-| M11 | Diary, a calmer UI, writing, prompts and appearance (0.4.0) | EPIC-024, EPIC-026, EPIC-027 | [M11-diary](M11-diary.md) |
-| M11 | 0.4.1–0.4.3 Details notebook tabs, create workflow, vault switcher, stack moving, item deletion, and CSV import | EPIC-031 | [M11-diary](M11-diary.md) |
-| M12 | External models, PDF optimization, Python API, achievements, prompts, item keys & colorization, exam mode, behavioral analytics & forecasting, active-recall formats, UI psychophysics, MCP, and CLI control protocol (0.5.0 and 0.6.0) | EPIC-028 to EPIC-030, EPIC-032 to EPIC-038 | [M12-models-and-extensibility](M12-models-and-extensibility.md) |
-| M13 | Universal item linking (stacks, cards, questions, answers, notes), graph and hover previews | EPIC-039 | [ROADMAP](ROADMAP.md) |
-| M14 | Academic workstation (v1.0.0): homework, import hub, wiki, memory mode, telemetry, cases, formulas, Altklausur lab (`EPIC-063` done) | EPIC-056 to EPIC-063 | [v1.0.0-roadmap](../v1.0.0-roadmap.md) |
+| Phase / Release | Name | Epics | Status | Detail |
+|---|---|---|---|---|
+| M0 (`v0.1.0`) | Bootstrap | EPIC-001, EPIC-002 | Done | [M0-bootstrap](M0-bootstrap.md) |
+| M1 (`v0.1.0`) | Core domain | EPIC-003, EPIC-004 | Done | [M1-core-domain](M1-core-domain.md) |
+| M2 (`v0.1.0`) | Markdown and storage | EPIC-005, EPIC-006 | Done | [M2-markdown-and-storage](M2-markdown-and-storage.md) |
+| M3 (`v0.1.0`) | Rehearsal engine | EPIC-007, EPIC-018 | Done | [M3-rehearsal-engine](M3-rehearsal-engine.md) |
+| M4 (`v0.1.0`) | UI shell | EPIC-008, EPIC-009 | Done | [M4-ui-shell](M4-ui-shell.md) |
+| M5 (`v0.1.0`) | Calendar and board | EPIC-010, EPIC-011 | Done | [M5-calendar-and-board](M5-calendar-and-board.md) |
+| M6 (`v0.1.0`) | SLM comparison & rehearsal insights | EPIC-012, EPIC-013, EPIC-019 | Done | [M6-slm-comparison](M6-slm-comparison.md) |
+| M7 (`v0.1.0`) | Achievements and reporting | EPIC-014, EPIC-015 | Done | [M7-achievements-and-reporting](M7-achievements-and-reporting.md) |
+| M8 (`v0.1.0`) | Extensibility, UI rework & knowledge workspace | EPIC-016, EPIC-017, EPIC-020, EPIC-021 | Done | [M8-extensibility-and-plugin-boundaries](M8-extensibility-and-plugin-boundaries.md) |
+| M9 (`v0.2.0`) | Documents (PDF) | EPIC-022 | Done | [M9-documents](M9-documents.md) |
+| M10 (`0.3.0`, `0.3.1`) | Usability and insight (2026-11-03) | EPIC-023, EPIC-025 | Done | [M10-usability-and-insight](M10-usability-and-insight.md) |
+| M11 (`0.4.0`–`0.4.3`) | Diary, calmer UI, writing, prompts, appearance, tabs & CSV import | EPIC-024, EPIC-026, EPIC-027, EPIC-031 | Done | [M11-diary](M11-diary.md) |
+| M12 (`0.5.0`, `0.6.0`) | External models, PDF optimization, Python API, achievements, prompts, item keys & colour, exam mode, analytics & forecasting, active-recall formats, UI psychophysics, MCP & CLI control | EPIC-028 to EPIC-030, EPIC-032 to EPIC-038 | Done | [M12-models-and-extensibility](M12-models-and-extensibility.md) |
+| M13 (`0.6.1`, `0.7.0`) | Universal item linking, typed recall sampling, modularity, guided prompts, nav/file UX, timetable, macros, lists, mascot & scriptrunner | EPIC-039 to EPIC-048 | Done | [priority-list](../../priority-list.md) |
+| `0.7.1`–`0.8.0` | ScriptStudio & FrogScript DSL, job scheduling, execution logging | EPIC-049 | Done | [RELEASE_NOTES_0.8.0](../RELEASE_NOTES_0.8.0.md) |
+| `0.9.0` | FrogCanvas, PDF crop/split, priority queue, match mode, FSRS auto-tuning & offline SLM assistant | EPIC-050 to EPIC-055 | Done | [RELEASE_NOTES_0.9.0](../RELEASE_NOTES_0.9.0.md) |
+| M14 (`v1.0.0`) | Academic workstation, CLI control coverage, rehearsal polish, learn-mode platform & classroom simulation | EPIC-056 to EPIC-066, EPIC-068 | Done | [v1.0.0-roadmap](../v1.0.0-roadmap.md) |
+| `v1.1.0`–`v1.1.1` | In-house logging/debugging (`EPIC-071` done), visual redesign & wizard/choice rollout | EPIC-071 (done); EPIC-069, EPIC-070, EPIC-072, EPIC-073 (open) | Partial | [RELEASE_NOTES_1.1.0](../RELEASE_NOTES_1.1.0.md) |
+| `v1.2.0` | Nautilus-style Folders view redesign & Home three-column fix (`BUG-0057`) | EPIC-074 | Done | [RELEASE_NOTES_1.2.0](../RELEASE_NOTES_1.2.0.md) |
+| `v1.3.0` | Vault-sourced Match mode, wrapping/preset/import polish (`STORY-0243`, `0249`–`0251`, `BUG-0058`–`0060`) | EPIC-075 | Done | [RELEASE_NOTES_1.3.0](../RELEASE_NOTES_1.3.0.md) |
+| `v1.4.0` | Exam scheduler with adaptive prep window & personalized authoring guardrails | EPIC-076, EPIC-077 | Done | [RELEASE_NOTES_1.4.0](../RELEASE_NOTES_1.4.0.md) |
+| `[Unreleased]` | Post-1.4.0 serious-games phases, bio recording, companion frog & progress analysis (`STORY-0254`) | EPIC-078 to EPIC-081 | Done on `main` | [serious-games-strategy](serious-games-strategy.md) |
+| Active & Open | Benchmarking, UI redesign closure, setup wizard, choice rehearsal, theme verification & future research/touch | EPIC-067, EPIC-070, EPIC-069, EPIC-072, EPIC-073, EPIC-082 to EPIC-084 | Open (41 issues) | [Current Phase Status](#current-phase-status--open-items) |
+
+## Current Phase Status & Open Items
+
+- **Latest release:** `v1.4.0` (2026-11-26), followed by `[Unreleased]` work merged on `main` (`EPIC-078`–`EPIC-081`, `STORY-0254` under `EPIC-030`, and `Match` debrief improvements).
+- **Issue inventory (`docs/issues/` & [`BOARD.md`](../../BOARD.md)):** `710` total issues — `669` `done`, `1` `in_progress`, `1` `ready`, `29` `review`, `2` `blocked`, `8` `backlog` (**`41` non-`done` issues** across `8` open epics, `27` open stories, and `6` open tasks).
+- **Execution order:** [`priority-list.md`](../../priority-list.md).
+
+1. **`EPIC-067` (`ready`) — Performance benchmarking and continuous improvement**
+   - `STORY-0201` (`blocked` — reference runs on the owner's machine; `TASK-0278` `done`, `TASK-0279` `review` interleaved paired runs)
+   - `STORY-0202` (`review` — regression rule; `TASK-0280`–`0281` `done`, `TASK-0282` `review` release check awaiting owner sign-off)
+   - `STORY-0203` (`blocked` — provisional budgets replaced by measured baselines on the owner's machine)
+   - `STORY-0204` (`review` — running-window frame time; `TASK-0283` `review` `--frame-times` capture, `TASK-0284` `review` scripted 10k-vault visit)
+   - `STORY-0205` (`backlog` — render-loop `dhat` allocations & slowest-screen profile; `TASK-0285` `done`, `TASK-0286` `backlog` profile blocked on `perf`/display run)
+2. **`EPIC-070` (`in_progress`) — UI redesign in the style of the owner's reference dashboards** (`STORY-0213`–`0216` `done`)
+   - `STORY-0217` (`review` — rehearsal setup, card view and result; populated screenshots and answer-contrast verification open)
+   - `STORY-0218` (`review` — reports charts and figure cards; `1280x800` light/dark verification open)
+3. **`EPIC-069` (`backlog`) — First-run setup wizard: vault, local model (Ollama), remote provider and the MiniLM model** (`TASK-0297`–`0298` `done`)
+   - `STORY-0212` (`review` — optional model setup with confirmed downloads) -> `TASK-0299` (`review` — wizard screens, Settings reopen, and `wizard` control commands; needs UI/control tests and live verification)
+4. **`EPIC-072` (`backlog`) — Choice questions in rehearsal: single choice and multiple select** (`STORY-0220`, `0221`, `0225`, `0231`, `0249` `done`)
+   - `STORY-0222` (`review` — choice rendering, number keys, submit, and control protocol)
+   - `STORY-0223` (`review` — answer type when creating a question: open text, single choice or multiple select)
+   - `STORY-0224` (`review` — edit and view choice items in the editor and item viewer)
+5. **`EPIC-073` (`backlog`) — Whole-app redesign with a new theme: a new palette, applied to every screen** (`STORY-0243`, `0250`, `0251` `done`; code merged in `v1.1.0`, remaining stories await APCA/tooltip/screenshot verification)
+   - `STORY-0226` (`review` — violet-to-pink palette tokens)
+   - `STORY-0227` (`review` — Settings and Help), `STORY-0228` (`review` — Calendar and Board), `STORY-0229` (`review` — Diary and Achievements), `STORY-0230` (`review` — Graph, Assistant and Classroom)
+   - `STORY-0232` (`review` — Welcome), `STORY-0233` (`review` — Folders), `STORY-0234` (`review` — Item editor), `STORY-0235` (`review` — PDF viewer), `STORY-0236` (`review` — Homework planner), `STORY-0237` (`review` — Match grid), `STORY-0238` (`review` — Prompt library), `STORY-0239` (`review` — Console), `STORY-0240` (`review` — Canvas), `STORY-0241` (`review` — Mock exam screens), `STORY-0242` (`review` — First-run wizard screens)
+6. **`EPIC-082` (`backlog`) — Research into learner types (auditory, visual and others) and how StudyFrog could support them**
+7. **`EPIC-083` (`backlog`) — Research into voice handling: local models for speech comprehension and emission**
+8. **`EPIC-084` (`backlog`) — PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes**
 
 ## M0 Bootstrap
 
@@ -233,6 +268,8 @@ Local SLM scoring of free-text answers.
   - **STORY-0025** UI integration
     - TASK-0054 Answer input in rehearsal
     - TASK-0055 SLM benchmark
+- **EPIC-019** Rehearsal insights (added during M6; `STORY-0035`)
+  - Marks (`easy`, `medium`, `difficult`), reading-speed rating suggestions, post-run review, stored answer scores, word-matching mode, and native folder dialog (`TASK-0081`–`TASK-0092`)
 
 ## M7 Achievements and reporting
 
@@ -284,6 +321,10 @@ Explicit extension points and release readiness.
   - **STORY-0032** Performance and packaging
     - TASK-0066 Profiling pass
     - TASK-0067 Linux packaging
+- **EPIC-020** UI rework (added during M8; `STORY-0036`–`STORY-0037`)
+  - Top bar, sidebar and menus, global search, notification list, nested stacks, and Create dialog (`TASK-0093`–`TASK-0099`)
+- **EPIC-021** Knowledge workspace (added during M8; `STORY-0040`–`STORY-0053`)
+  - Item page and Markdown editor, pictures, priority/difficulty, subjects/teachers, performance explorer, backups, profiles, and AI assistant
 
 ## M9 Documents (PDF)
 See [M9-documents](M9-documents.md): EPIC-022, STORY-0054 and TASK-0109 to TASK-0122.
@@ -296,7 +337,7 @@ The diary (STORY-0068, TASK-0170 to TASK-0174) moved to M11 on 2026-11-03.
 See [M11-diary](M11-diary.md): EPIC-024 (STORY-0068, STORY-0073) and EPIC-026 (STORY-0074 to STORY-0079, BUG-0007, BUG-0008, TASK-0197 to TASK-0220) and EPIC-027 (STORY-0080, STORY-0081, TASK-0221 to TASK-0227). STORY-0082 (PDF export, TASK-0228 to TASK-0232) was added to EPIC-026 on 2026-11-04.
 0.4.1–0.4.3 adds EPIC-031: STORY-0093 (details view notebook overhaul), STORY-0094 (create menu due date and priority), STORY-0095 (note creation modal expansion and write view), STORY-0099 (simplify vault switcher menu), STORY-0100 (move stack between parent stack and standalone), STORY-0101 (delete item from viewer and editor), and BUG-0011 to BUG-0015 (CSV/TSV importer auto-detection, multiline/comma recovery, escaped newlines, card title length, and rehearsal wrapping/scrolling).
 
-## M12 External models, analytics & forecasting, exam mode, UI psychophysics, MCP, and CLI control protocol (0.5.0)
+## M12 External models, analytics & forecasting, exam mode, UI psychophysics, MCP, and CLI control protocol (0.5.0 – 0.6.0)
 
 External model integrations, high-performance legible PDF reading, Python modding API, exam run mode, behavioral learning analytics & FSRS workload forecasting, rich active-recall formats, evidence-based UI/UX refinement, Model Context Protocol (MCP) server/client, and interactive CLI control protocol with `~/.local/` application files and logs.
 
@@ -331,6 +372,7 @@ See [M12-models-and-extensibility](M12-models-and-extensibility.md).
   - **STORY-0091** Concept mapping and prerequisite analysis prompt
   - **STORY-0092** Prompt library categorization and parameterized execution UI
     - TASK-0233 Move prompt library to standalone left sidebar navigation
+  - **STORY-0254** Generate a layman-interpretable analysis report from an Assistant prompt (added post-`1.4.0`, `done`)
 - **EPIC-032** Item keys, colorization, and reporting export
   - **STORY-0096** Item keys for querying
   - **STORY-0097** Item colorization with color picker and viewer background styling
@@ -364,10 +406,76 @@ See [M12-models-and-extensibility](M12-models-and-extensibility.md).
 - **EPIC-038** CLI control protocol for interactive AI agent application operation
   - **STORY-0122** StudyFrog application files in ~/.local/ with logs and configurations
   - **STORY-0124** Interactive CLI control protocol and console log streaming for AI agents
-- **EPIC-039** Universal item linking between stacks, cards, questions, answers, and notes
 
-## M14 Academic Workstation (v1.0.0)
+## M13 Linking, recall sampling, UX overhaul, timetable & scriptrunner (`0.6.1` – `0.7.0`)
 
-See [docs/v1.0.0-roadmap.md](../v1.0.0-roadmap.md) for the full `EPIC-056`–`EPIC-063` breakdown.
-- **EPIC-063** Altklausur Lab & Mock Exam Simulation (`done` 2026-11-23: `STORY-0185`, `STORY-0186`, `STORY-0187`, `STORY-0207`)
+Shipped across `v0.6.1` (`EPIC-039`–`EPIC-042`, 2026-11-10) and `v0.7.0` (`EPIC-043`–`EPIC-048`, 2026-11-10). Resolves the earlier M12/M13 placement of `EPIC-039`: `EPIC-039` was labelled `m12` when seeded, then shipped as Wave 1 of M13 (`0.6.1`).
+
+- **EPIC-039** (`done`) Universal item linking between stacks, cards, questions, answers, and notes (`STORY-0135` item comments)
+- **EPIC-040** (`done`) Intermittent typed active recall and flexible rehearsal presentation (`STORY-0136`)
+- **EPIC-041** (`done`) Modularity: system-driven application architecture and decoupled background services
+- **EPIC-042** (`done`) Interactive AI content generation and parameter-guided prompt workflows (`STORY-0137`)
+- **EPIC-043** (`done`) Navigation, profile, and file management UX overhaul (`STORY-0138`–`STORY-0140`)
+- **EPIC-044** (`done`) Timetable schedule planner and daily/weekly calendar views (`STORY-0141`, `STORY-0142`)
+- **EPIC-045** (`done`) Macro library expansion and escaping syntax (`STORY-0143`, `STORY-0144`)
+- **EPIC-046** (`done`) Markdown viewer list syntax enhancements (`STORY-0145`)
+- **EPIC-047** (`done`) Brand mascot icon and consolidated navigation UX (`STORY-0146`, `STORY-0147`)
+- **EPIC-048** (`done`) Scriptrunner environment and internal application automation API (`STORY-0148`)
+
+## `0.7.1` – `0.8.0` Scripting & FrogScript
+
+- **EPIC-049** (`done`, `v0.7.1` & `v0.8.0`, 2026-11-11) Expanded scripting environment, DSL, job scheduling, and execution logging (`STORY-0149`–`STORY-0152`: ScriptStudio & FrogScript DSL, ad-hoc/cron/event-driven jobs, stdout/stderr execution logging).
+
+## `0.9.0` Spatial Canvas, Priority Queue, Match & Offline SLM
+
+Shipped in `v0.9.0` (2026-11-16; [RELEASE_NOTES_0.9.0](../RELEASE_NOTES_0.9.0.md)):
+- **EPIC-050** (`done`) FrogCanvas: 2D Spatial Mind-Map and Concept Board
+- **EPIC-051** (`done`) PDF Precision Area Cropping and 1-Click Split Navigation
+- **EPIC-052** (`done`) Continuous Priority Queue and Anti-Paralysis Slicing
+- **EPIC-053** (`done`) Gamified and Multi-Modal Active Recall
+- **EPIC-054** (`done`) FSRS Auto-Tuning and Inline Card Capture
+- **EPIC-055** (`done`) Offline Local SLM Internal Assistant (`STORY-0206` Ollama setup assistant added in `1.0.0`)
+
+## M14 Academic Workstation (`v1.0.0`)
+
+Tagged `v1.0.0` (2026-11-25; [v1.0.0-roadmap](../v1.0.0-roadmap.md), [RELEASE_NOTES_1.0.0](../RELEASE_NOTES_1.0.0.md)).
+- **EPIC-056** (`done`) Homework and Assignment Planner: Due Dates, Reminders, and Timetable Integration (`STORY-0165`–`0167`)
+- **EPIC-057** (`done`) UI/UX Streamlining, Universal Import Hub, and Cognitive De-Cluttering (`STORY-0168`–`0170`, `0188`–`0189`)
+- **EPIC-058** (`done`) In-GUI FrogScript Wiki and Interactive Documentation (`STORY-0171`, `0172`)
+- **EPIC-059** (`done`) Memory Mode Rehearsal: Card-Flipping Pair Concentration Drill Against Time (`STORY-0173`–`0175`)
+- **EPIC-060** (`done`) Persistent Cognitive Profiling, Interaction Telemetry, and User Modeling (`STORY-0176`–`0178`)
+- **EPIC-061** (`done`) Scenario-Based Case Studies, Diagnostic Decision Matrices, and Semantic Verification (`STORY-0179`–`0181`, `0199`–`0200`)
+- **EPIC-062** (`done`) Psychometric Formula Engine, Step-by-Step Calculation Drills, and Math Gamification (`STORY-0182`–`0184`)
+- **EPIC-063** (`done`) Altklausur Lab: Simulated Mock Exams, Slide Extraction, and University Grade Scale (`STORY-0185`–`0187`, `STORY-0207`)
+- **EPIC-064** (`done`) CLI control protocol coverage for the new features
+- **EPIC-065** (`done`) Rehearsal view: item size, previous ratings and item colour
+- **EPIC-066** (`done`) Learn-mode research platform: visual node-based technique editor (`STORY-0198`)
+- **EPIC-068** (`done`) Classroom simulation: AI-driven lectures, simulated students, group tasks, and graded submissions (`STORY-0208`–`0211`)
+
+## `v1.1.0` – `v1.4.0` Releases
+
+- **`v1.1.0` & `v1.1.1` (2026-11-26):**
+  - **EPIC-071** (`done`) In-house logging and debugging: `studyfrog-log` and `studyfrog-debug`, written without external crates (`STORY-0219`)
+  - Initial implementation rollout for `EPIC-069` (first-run wizard), `EPIC-070` (dashboard redesign), `EPIC-072` (choice questions), and `EPIC-073` (violet-to-pink whole-app redesign); see [Current Phase Status & Open Items](#current-phase-status--open-items) for the remaining verification and defect-fix items. `v1.1.1` fixed the CI test linker configuration.
+- **`v1.2.0` (2026-11-26):**
+  - **EPIC-074** (`done`) Folders view redesign: Nautilus/Thunar-style file manager with view switcher, icon grid, detailed list, and sorting (`BUG-0057` Home three-column overflow fix)
+- **`v1.3.0` (2026-11-26):**
+  - **EPIC-075** (`done`) Make Match mode usable: source real front/back pairs from vault flashcards and questions with stack selection and playable tile layout (`STORY-0244`, `STORY-0245`), alongside `STORY-0243`, `STORY-0249`–`0251`, and `BUG-0058`–`0060`
+- **`v1.4.0` (2026-11-26):**
+  - **EPIC-076** (`done`) Exam scheduler: automatically schedule exam-linked stacks and items within a user-set or stats-proposed week window (`STORY-0246`–`0248`)
+  - **EPIC-077** (`done`) Personalized item-complexity guardrails during authoring based on user retention history (`STORY-0252`)
+
+## Post-1.4.0 (`[Unreleased]` Completed on `main`) & Future Epics
+
+Shipped on `main` after `v1.4.0` (see [`CHANGELOG.md`](../../CHANGELOG.md) under `[Unreleased]` and [serious-games-strategy](serious-games-strategy.md)):
+- **EPIC-078** (`done`) Bio recording: log when the user eats, drinks, or sleeps and report on it (`STORY-0253`)
+- **EPIC-079** (`done`) More game modes for learning: make studying and active recall feel like a game
+- **EPIC-080** (`done`) Rehearsal modes: initial learning (encoding) vs. active recall grounded in serious-games science (`ADR-0015`)
+- **EPIC-081** (`done`) StudyFrog as Tamagotchi: companion frog, achievement-unlocked skins, and non-punitive gamification (`STORY-0255`)
+- **EPIC-030 / `STORY-0254`** (`done`) Plain-language "My progress" analysis tab in the Assistant
+
+Future / Research & Touch backlog epics (tracked in [Current Phase Status & Open Items](#current-phase-status--open-items)):
+- **EPIC-082** (`backlog`) Research into learner types (auditory, visual and others) and how StudyFrog could support them
+- **EPIC-083** (`backlog`) Research into voice handling: local models for speech comprehension and emission
+- **EPIC-084** (`backlog`) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes
 
