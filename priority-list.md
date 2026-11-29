@@ -267,7 +267,7 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0225](docs/issues/stories/STORY-0225-split-oversized-files-and-fix-merged-rehearsal-code.md) Split files over 250 lines and fix the rehearsal code hand-merged from the choice branch
   - [x] [STORY-0231](docs/issues/stories/STORY-0231-swappable-grading-for-choice-questions.md) Swappable grading for multiple choice and multiple select: all-or-nothing, Zapechelnyuk, or count-based partial credit
   - [x] [STORY-0249](docs/issues/stories/STORY-0249-question-and-answer-type-import-verification.md) Verify and preserve Question items and answer types across all import formats
-- [ ] [EPIC-073](docs/issues/epics/EPIC-073-whole-app-redesign-with-a-new-theme.md) Whole-app redesign with a new theme: a new palette, applied to every screen
+- [x] [EPIC-073](docs/issues/epics/EPIC-073-whole-app-redesign-with-a-new-theme.md) Whole-app redesign with a new theme: a new palette, applied to every screen
   - [x] [STORY-0226](docs/issues/stories/STORY-0226-violet-pink-palette-tokens.md) Violet to pink palette tokens for light and dark, all six accents kept
   - [x] [STORY-0227](docs/issues/stories/STORY-0227-settings-and-help-in-the-redesign-style.md) Settings and Help in the redesign style
   - [x] [STORY-0228](docs/issues/stories/STORY-0228-calendar-and-board-in-the-redesign-style.md) Calendar and Board in the redesign style
@@ -275,7 +275,7 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0230](docs/issues/stories/STORY-0230-graph-assistant-and-classroom-in-the-redesign-style.md) Graph, Assistant and Classroom in the redesign style
   - [x] [STORY-0232](docs/issues/stories/STORY-0232-welcome-vault-chooser-in-the-redesign-style.md) Welcome (vault chooser) in the redesign style
   - [x] [STORY-0233](docs/issues/stories/STORY-0233-folders-in-the-redesign-style.md) Folders in the redesign style
-  - [ ] [STORY-0234](docs/issues/stories/STORY-0234-item-editor-in-the-redesign-style.md) Item editor (Editor screen) in the redesign style
+  - [x] [STORY-0234](docs/issues/stories/STORY-0234-item-editor-in-the-redesign-style.md) Item editor (Editor screen) in the redesign style
   - [x] [STORY-0235](docs/issues/stories/STORY-0235-pdf-viewer-in-the-redesign-style.md) PDF viewer in the redesign style
   - [x] [STORY-0236](docs/issues/stories/STORY-0236-homework-planner-in-the-redesign-style.md) Homework planner in the redesign style
   - [x] [STORY-0237](docs/issues/stories/STORY-0237-match-grid-in-the-redesign-style.md) Match grid in the redesign style

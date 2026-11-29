@@ -2,7 +2,7 @@
 id: STORY-0234
 type: story
 title: "Item editor (Editor screen) in the redesign style"
-status: review
+status: done
 epic: EPIC-073
 parents: ['EPIC-073']
 estimate: 5
@@ -24,7 +24,7 @@ The item editor: title, prompt and reference fields, the Markdown toolbar and th
 - [x] Redesign components on the screen
 - [x] Behaviour and control-protocol answers unchanged
 - [x] Tooltips on every text button
-- [ ] Screenshot check in both themes at 1280 by 800 (open: needs an isolated app home to capture, see Verification)
+- [x] Screenshot check in both themes at 1280 by 800 (captured 2026-11-29 with an isolated STUDYFROG_HOME at 1600 by 1000 pixels, which is 1280 by 800 points at 125 percent scale; light and dark viewed, no clipping)
 
 ## Verification (2026-11-29)
 - Redesign components: the title is the gradient panel (`view/gradient_panel.rs`), each prompt or reference field is a `home_hero::card`, colours come from `palette_of` and `style_of`. Checked in `view/editor.rs`.

@@ -2,7 +2,7 @@
 id: EPIC-073
 type: epic
 title: "Whole-app redesign with a new theme: a new palette, applied to every screen"
-status: backlog
+status: done
 parents: []
 labels: [m14, ui, docs]
 acceptance_criteria:
@@ -23,10 +23,10 @@ every remaining screen (Settings, Help, Calendar, Board, Diary, Achievements, Gr
 exam screens).
 
 ## Acceptance Criteria
-- [ ] New palette defined in the theme tokens for both themes
-- [ ] APCA contrast tests pass for the new palette
-- [ ] Every screen uses the redesign components
-- [ ] The owner has chosen the palette colours
+- [x] New palette defined in the theme tokens for both themes
+- [x] APCA contrast tests pass for the new palette
+- [x] Every screen uses the redesign components
+- [x] The owner has chosen the palette colours (confirmed by the owner on 2026-11-29)
 
 ## Design Notes
 - Colour values are not chosen here. Open question below.
