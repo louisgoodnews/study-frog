@@ -67,6 +67,7 @@ fn screen_named(name: &str) -> Option<Screen> {
         "canvas" => Screen::Canvas,
         "match" => Screen::Match,
         "classroom" => Screen::Classroom,
+        "folders" => Screen::Folders,
         "run" | "run-answer" | "run-long" | "learn-editor" => Screen::Rehearse,
         "script-jobs" | "studio-code" => Screen::Console,
         _ => return None,

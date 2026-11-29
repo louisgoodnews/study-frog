@@ -2,7 +2,7 @@
 id: STORY-0227
 type: story
 title: "Settings and Help in the redesign style"
-status: review
+status: done
 epic: EPIC-073
 parents: ['EPIC-073']
 estimate: 3
@@ -30,3 +30,6 @@ Colours come from palette_of / style_of, never literals. Contrast targets are th
 
 ## Open Questions
 None.
+
+## Verification note
+Verified 2026-11-29 (EPIC-073, batch A): visual check at 1280 by 800 in light and dark (`--screenshot`); all criteria hold. APCA suite `tests/appearance_apca.rs` passes 6 of 6; `tests/text_button_tooltips.rs` passes 2 of 2 (every text button has a hover explanation).

@@ -2,7 +2,7 @@
 id: STORY-0232
 type: story
 title: "Welcome (vault chooser) in the redesign style"
-status: review
+status: done
 epic: EPIC-073
 parents: ['EPIC-073']
 estimate: 3
@@ -21,10 +21,10 @@ EPIC-073 restyles every screen of the application. Screens already done: Home, s
 The first screen before a vault is open: the vault list, the open and create actions, and the recent vaults, in the redesign style.
 
 ## Acceptance Criteria
-- [ ] Redesign components on the screen
-- [ ] Behaviour and control-protocol answers unchanged
-- [ ] Tooltips on every text button
-- [ ] Screenshot check in both themes at 1280 by 800
+- [x] Redesign components on the screen
+- [x] Behaviour and control-protocol answers unchanged
+- [x] Tooltips on every text button
+- [x] Screenshot check in both themes at 1280 by 800
 
 ## Design Notes
 Presentation only. Colours come from palette_of or style_of; no literal font sizes.
@@ -34,3 +34,6 @@ Presentation only. Colours come from palette_of or style_of; no literal font siz
 
 ## Open Questions
 None.
+
+## Verification note
+Verified 2026-11-29 (EPIC-073, batch A): visual check at 1280 by 800 in light and dark (`--screenshot`); all criteria hold. APCA suite `tests/appearance_apca.rs` passes 6 of 6; `tests/text_button_tooltips.rs` passes 2 of 2 (every text button has a hover explanation).
