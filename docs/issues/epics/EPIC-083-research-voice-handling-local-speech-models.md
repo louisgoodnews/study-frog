@@ -2,7 +2,7 @@
 id: EPIC-083
 type: epic
 title: "Research into voice handling: local models for speech comprehension and emission"
-status: in_progress
+status: blocked
 parents: []
 labels: [m14, docs, slm]
 acceptance_criteria:
@@ -34,6 +34,7 @@ StudyFrog has a local model path (the assistant and the classroom run on Ollama-
 - Model downloads follow the wizard's rules (size and source shown, a click, checksums, retry).
 
 ## Dependencies
+- Blocked 2026-11-29: latency and memory must be measured on the owner's reference machine (i5-10210U). Not possible from this container. Unblocks when those measurements exist.
 - EPIC-067 (the reference machine and benchmark rules) for any latency figure.
 
 ## Decisions
