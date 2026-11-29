@@ -1,0 +1,36 @@
+---
+id: STORY-0259
+type: story
+title: "Rehearsal format choice per session"
+status: backlog
+epic: EPIC-082
+parents: ['EPIC-082']
+estimate: 5
+labels: [m14, rehearsal]
+acceptance_criteria:
+  - "Every format is a retrieval format"
+  - "The choice is stored per session"
+  - "Reports show which format was used"
+---
+
+## Context
+Follow-up from EPIC-082 (learner types). The evidence review found no support for matching instruction to a learner type,
+and supports retrieval practice and the modality effect for system-paced narration. See
+[learner-types-report](../../research/learner-types-report.md), section 5.
+
+## Description
+The user chooses the rehearsal format per session: flip, typed, cloze or match.
+
+## Acceptance Criteria
+- [ ] Every format is a retrieval format
+- [ ] The choice is stored per session
+- [ ] Reports show which format was used
+
+## Design Notes
+- Formats already exist; this story only lets the user choose one per session.
+
+## Dependencies
+- EPIC-082 (reopened for these follow-ups, 2026-11-29).
+
+## Open Questions
+- None recorded for this story; the owner's EPIC-082 open questions apply.
