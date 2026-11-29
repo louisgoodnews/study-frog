@@ -253,6 +253,40 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0253](docs/issues/stories/STORY-0253-mid-or-post-run-bio-check-in-prompts.md) Prompt for bio check-in (eat, drink, sleep) mid-run or post-run during rehearsal
 - [x] [EPIC-079](docs/issues/epics/EPIC-079-game-modes-for-learning-gamified-rehearsal.md) More game modes for learning: make studying and active recall feel like a game
 - [x] [EPIC-080](docs/issues/epics/EPIC-080-rehearsal-modes-new-learning-vs-active-recall-serious-games.md) Rehearsal modes: initial learning (encoding) vs. active recall grounded in serious-games science
-- [ ] [STORY-0254](docs/issues/stories/STORY-0254-layman-interpretable-analysis-report-on-assistant-prompt.md) Generate a layman-interpretable analysis report from an Assistant prompt
+- [x] [STORY-0254](docs/issues/stories/STORY-0254-layman-interpretable-analysis-report-on-assistant-prompt.md) Generate a layman-interpretable analysis report from an Assistant prompt
 - [x] [EPIC-081](docs/issues/epics/EPIC-081-studyfrog-tamagotchi-companion-skins-and-gamification.md) StudyFrog as Tamagotchi: companion frog, achievement-unlocked skins, and non-punitive gamification
   - [x] [STORY-0255](docs/issues/stories/STORY-0255-achievement-unlocked-animation.md) Animate newly unlocked achievements (and companion rewards) with a celebratory reveal
+- [ ] [EPIC-069](docs/issues/epics/EPIC-069-first-run-setup-wizard.md) First-run setup wizard: vault, local model (Ollama), remote provider and the MiniLM model
+  - [ ] [STORY-0212](docs/issues/stories/STORY-0212-first-run-wizard-optional-model-setup.md) First-run wizard: optional model setup after the vault, with confirmed downloads
+- [ ] [EPIC-072](docs/issues/epics/EPIC-072-choice-questions-single-and-multiple-select.md) Choice questions in rehearsal: single choice and multiple select
+  - [x] [STORY-0220](docs/issues/stories/STORY-0220-choice-item-syntax-and-parsing.md) Choice item syntax: options in Markdown, parsed into single-choice or multiple-select items
+  - [x] [STORY-0221](docs/issues/stories/STORY-0221-choice-grading-and-recording-in-rehearsal.md) Choice grading in rehearsal: reuse the mock exam rules and record the result like a typed answer
+  - [ ] [STORY-0222](docs/issues/stories/STORY-0222-choice-rendering-keys-and-control-in-rehearsal.md) Choice rendering in the rehearsal card: options, number keys, submit, and the control protocol
+  - [ ] [STORY-0223](docs/issues/stories/STORY-0223-answer-type-when-creating-a-question.md) Answer type when creating a question: open text, single choice or multiple select
+  - [ ] [STORY-0224](docs/issues/stories/STORY-0224-edit-and-view-choice-items.md) Edit and view choice items: options and correct answers in the editor and the item viewer
+  - [x] [STORY-0225](docs/issues/stories/STORY-0225-split-oversized-files-and-fix-merged-rehearsal-code.md) Split files over 250 lines and fix the rehearsal code hand-merged from the choice branch
+  - [x] [STORY-0231](docs/issues/stories/STORY-0231-swappable-grading-for-choice-questions.md) Swappable grading for multiple choice and multiple select: all-or-nothing, Zapechelnyuk, or count-based partial credit
+  - [x] [STORY-0249](docs/issues/stories/STORY-0249-question-and-answer-type-import-verification.md) Verify and preserve Question items and answer types across all import formats
+- [ ] [EPIC-073](docs/issues/epics/EPIC-073-whole-app-redesign-with-a-new-theme.md) Whole-app redesign with a new theme: a new palette, applied to every screen
+  - [ ] [STORY-0226](docs/issues/stories/STORY-0226-violet-pink-palette-tokens.md) Violet to pink palette tokens for light and dark, all six accents kept
+  - [ ] [STORY-0227](docs/issues/stories/STORY-0227-settings-and-help-in-the-redesign-style.md) Settings and Help in the redesign style
+  - [ ] [STORY-0228](docs/issues/stories/STORY-0228-calendar-and-board-in-the-redesign-style.md) Calendar and Board in the redesign style
+  - [ ] [STORY-0229](docs/issues/stories/STORY-0229-diary-and-achievements-in-the-redesign-style.md) Diary and Achievements in the redesign style
+  - [ ] [STORY-0230](docs/issues/stories/STORY-0230-graph-assistant-and-classroom-in-the-redesign-style.md) Graph, Assistant and Classroom in the redesign style
+  - [ ] [STORY-0232](docs/issues/stories/STORY-0232-welcome-vault-chooser-in-the-redesign-style.md) Welcome (vault chooser) in the redesign style
+  - [ ] [STORY-0233](docs/issues/stories/STORY-0233-folders-in-the-redesign-style.md) Folders in the redesign style
+  - [ ] [STORY-0234](docs/issues/stories/STORY-0234-item-editor-in-the-redesign-style.md) Item editor (Editor screen) in the redesign style
+  - [ ] [STORY-0235](docs/issues/stories/STORY-0235-pdf-viewer-in-the-redesign-style.md) PDF viewer in the redesign style
+  - [ ] [STORY-0236](docs/issues/stories/STORY-0236-homework-planner-in-the-redesign-style.md) Homework planner in the redesign style
+  - [ ] [STORY-0237](docs/issues/stories/STORY-0237-match-grid-in-the-redesign-style.md) Match grid in the redesign style
+  - [ ] [STORY-0238](docs/issues/stories/STORY-0238-prompt-library-in-the-redesign-style.md) Prompt library in the redesign style
+  - [ ] [STORY-0239](docs/issues/stories/STORY-0239-console-in-the-redesign-style.md) Console in the redesign style
+  - [ ] [STORY-0240](docs/issues/stories/STORY-0240-canvas-in-the-redesign-style.md) Canvas in the redesign style
+  - [ ] [STORY-0241](docs/issues/stories/STORY-0241-mock-exam-screens-in-the-redesign-style.md) Mock exam screens (setup, exam view, result) in the redesign style
+  - [ ] [STORY-0242](docs/issues/stories/STORY-0242-first-run-wizard-in-the-redesign-style.md) First-run wizard screens in the redesign style
+  - [x] [STORY-0243](docs/issues/stories/STORY-0243-horizontal-scrollability-and-responsive-sizing-for-constrained-widgets.md) Horizontal scrollability and responsive sizing for constrained widgets across views
+  - [x] [STORY-0250](docs/issues/stories/STORY-0250-expand-text-wrapping-to-full-width.md) Expand prose and card text wrapping to full available container width
+  - [x] [STORY-0251](docs/issues/stories/STORY-0251-rehearse-setup-preset-highlight-and-item-limit.md) Highlight active Rehearse setup preset and streamline run item-limit selection
+- [ ] [EPIC-082](docs/issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them
+- [ ] [EPIC-083](docs/issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission
+- [ ] [EPIC-084](docs/issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes

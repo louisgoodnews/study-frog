@@ -7,6 +7,7 @@ mod board;
 mod files;
 mod impls;
 mod issues;
+mod priority_list;
 mod rules;
 
 use std::path::Path;
@@ -27,6 +28,10 @@ fn main() -> ExitCode {
         ["issues", dir] => run_issues(Path::new(dir)),
         ["board", dir, out] => run_board(Path::new(dir), Path::new(out), false),
         ["board", dir, out, "--check"] => run_board(Path::new(dir), Path::new(out), true),
+        ["priority-list", dir, out] => run_priority_list(Path::new(dir), Path::new(out), false),
+        ["priority-list", dir, out, "--check"] => {
+            run_priority_list(Path::new(dir), Path::new(out), true)
+        }
         _ => return usage(),
     };
     report(&lines)
@@ -71,6 +76,26 @@ fn stale_error(out: &Path, expected: &str) -> Option<String> {
     })
 }
 
+fn run_priority_list(dir: &Path, out: &Path, check: bool) -> Vec<String> {
+    let (loaded, mut errors) = issues::load_all(dir);
+    let text = match std::fs::read_to_string(out) {
+        Ok(current) => priority_list::sync(&current, &loaded),
+        Err(_) => priority_list::create(&loaded),
+    };
+    if check {
+        let current = std::fs::read_to_string(out).unwrap_or_default();
+        if current != text {
+            errors.push(format!(
+                "{} is stale; run scripts/priority-list.sh and commit it",
+                out.display()
+            ));
+        }
+    } else if let Err(e) = std::fs::write(out, &text) {
+        errors.push(format!("{}: {e}", out.display()));
+    }
+    errors
+}
+
 fn report(lines: &[String]) -> ExitCode {
     lines.iter().for_each(|l| println!("{l}"));
     if lines.is_empty() {
@@ -103,7 +128,7 @@ fn run_bench_compare(args: &[String]) -> ExitCode {
 
 fn usage() -> ExitCode {
     eprintln!(
-        "usage: repo-lint impls <root> | issues <dir> | board <dir> <out> [--check] | bench-compare <base.ns> <new.ns>"
+        "usage: repo-lint impls <root> | issues <dir> | board <dir> <out> [--check] | priority-list <dir> <out> [--check] | bench-compare <base.ns> <new.ns>"
     );
     ExitCode::from(2)
 }

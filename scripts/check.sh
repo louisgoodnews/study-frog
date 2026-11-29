@@ -18,5 +18,6 @@ step "dependency direction";         scripts/check-deps.sh
 step "no inherent impl blocks";      scripts/check-impls.sh
 step "issue front-matter";           scripts/check-issues.sh
 step "BOARD.md is current + WIP";    scripts/board.sh --check
+step "priority-list.md is current";  scripts/priority-list.sh --check
 
 printf '\ncheck: all gates passed\n'
