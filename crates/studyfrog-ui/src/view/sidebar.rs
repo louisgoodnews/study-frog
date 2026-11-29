@@ -6,6 +6,7 @@ use eframe::egui::{self, Panel, RichText};
 use crate::msg::Msg;
 use crate::state::{Screen, State};
 use crate::theme::palette_of;
+use crate::view::burger_menu;
 
 struct Group {
     caption: Option<&'static str>,
@@ -55,8 +56,11 @@ const GROUPS: &[Group] = &[
 ];
 
 /// The screen list on the left, shown while a vault is open and the sidebar is not folded away.
-/// Room kept clear at the bottom of the sidebar for the floating menu button (points).
-const BURGER_ROOM: f32 = 56.0;
+/// Gap between the rows of the list (points). Tighter than the app-wide gap so that all eight
+/// navigation items fit in the window the picture is checked at (1536 by 832 points).
+const ROW_GAP: f32 = 4.0;
+/// Space kept between the list and the floating menu button (points).
+const GAP_ABOVE_BUTTON: f32 = 4.0;
 
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if state.vault.is_none() || state.chrome.sidebar_hidden {
@@ -66,10 +70,16 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .resizable(false)
         .exact_size(150.0)
         .show(ui, |ui| {
-            // The list stops above the floating menu button, which sits over the bottom corner.
+            ui.spacing_mut().item_spacing.y = ROW_GAP;
+            // The list stops above the floating menu button, which sits over the bottom corner of the
+            // window. The bottom is measured from the window, the same way the button is placed.
+            let window_bottom = ui.ctx().content_rect().max.y;
+            let button_top = window_bottom - burger_menu::BUTTON_ROOM;
+            let bottom = ui.max_rect().bottom().min(button_top - GAP_ABOVE_BUTTON);
+            let height = (bottom - ui.cursor().top()).max(0.0);
             egui::ScrollArea::vertical()
                 .auto_shrink([false, false])
-                .max_height((ui.available_height() - BURGER_ROOM).max(0.0))
+                .max_height(height)
                 .show(ui, |ui| groups(state, ui, out));
         });
 }

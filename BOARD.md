@@ -4,7 +4,7 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (8) | Ready (1) | In progress (3/3) | Review (0) | Blocked (1) | Done (702) |
+| Backlog (8) | Ready (1) | In progress (3/3) | Review (0) | Blocked (1) | Done (703) |
 | --- | --- | --- | --- | --- | --- |
 | [TASK-0286](docs/issues/tasks/TASK-0286-profile-the-slowest-screen-and-record-it.md) Profile the slowest screen and record the profile (1) |  |  |  |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
 |  |  |  |  |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
@@ -637,6 +637,7 @@
 | [STORY-0254](docs/issues/stories/STORY-0254-layman-interpretable-analysis-report-on-assistant-prompt.md) Generate a layman-interpretable analysis report from an Assistant prompt (5) | done | 0/0 |
 | [STORY-0255](docs/issues/stories/STORY-0255-achievement-unlocked-animation.md) Animate newly unlocked achievements (and companion rewards) with a celebratory reveal (3) | done | 0/0 |
 | [STORY-0256](docs/issues/stories/STORY-0256-open-and-save-a-stack-canvas-in-the-app.md) Open and save a stack's canvas in the app (5) | backlog | 0/0 |
+| [STORY-0257](docs/issues/stories/STORY-0257-sidebar-every-item-reachable.md) Sidebar: every navigation item reachable at 1920 by 1040 and 1280 by 800 (2) | done | 0/0 |
 | [STORY-0258](docs/issues/stories/STORY-0258-presentation-choice-per-deck.md) Presentation choice per deck (3) | backlog | 0/0 |
 | [STORY-0259](docs/issues/stories/STORY-0259-rehearsal-format-choice-per-session.md) Rehearsal format choice per session (5) | backlog | 0/0 |
 | [STORY-0260](docs/issues/stories/STORY-0260-randomised-format-comparison-opt-in.md) Randomised format comparison, opt-in (8) | backlog | 0/0 |
@@ -718,7 +719,7 @@
 | [EPIC-070](docs/issues/epics/EPIC-070-ui-redesign-gradient-dashboard-style.md) UI redesign in the style of the owner's reference dashboards (gradients, card grids, stat rings, light and dark) | done | 6/6 |
 | [EPIC-071](docs/issues/epics/EPIC-071-in-house-logging-and-debugging.md) In-house logging and debugging: studyfrog-log and studyfrog-debug, written without external crates | done | 1/1 |
 | [EPIC-072](docs/issues/epics/EPIC-072-choice-questions-single-and-multiple-select.md) Choice questions in rehearsal: single choice and multiple select | done | 8/8 |
-| [EPIC-073](docs/issues/epics/EPIC-073-whole-app-redesign-with-a-new-theme.md) Whole-app redesign with a new theme: a new palette, applied to every screen | done | 19/19 |
+| [EPIC-073](docs/issues/epics/EPIC-073-whole-app-redesign-with-a-new-theme.md) Whole-app redesign with a new theme: a new palette, applied to every screen | done | 20/20 |
 | [EPIC-074](docs/issues/epics/EPIC-074-nautilus-style-folders-view-redesign.md) Folders view redesign: Nautilus/Thunar-style file manager with view switcher, icon grid, detailed list, and sorting | done | 0/0 |
 | [EPIC-075](docs/issues/epics/EPIC-075-usable-match-mode-sourced-from-vault-flashcards.md) Make Match mode usable: source real front/back pairs from vault flashcards and questions with stack selection and playable tile layout | done | 2/2 |
 | [EPIC-076](docs/issues/epics/EPIC-076-exam-scheduler-with-adaptive-preparation-window.md) Exam scheduler: automatically schedule exam-linked stacks and items within a user-set or stats-proposed week window | done | 3/3 |

@@ -11,6 +11,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Item editor closed (`STORY-0234`, `EPIC-073`)**: the screenshot check at 1280 by 800 in light and dark now passes, captured with an isolated `STUDYFROG_HOME` after the `--size` fix from batch B2. The item page shows the gradient title, cards and controls without clipping in both themes.
 
 ### Fixed
+- **Sidebar shows every item (`STORY-0257`, `EPIC-073`, `studyfrog-ui::view::sidebar`)**: at 1920 by 1040 pixels the last items (Prompts, Console, Settings, Help) were cut at the bottom of the list. The list now takes the space left above the menu button, measured from the window, and its rows are spaced 4 points apart, so all eight items show without clipping. At 1280 by 800 the list scrolls and every item is reachable. The menu button covers no item.
 - **Screenshots honour `--size` (`EPIC-073`, `STORY-0240`, `studyfrog-ui::app_shot`)**: the desktop maximised the new window, so a `--size 1280x800` picture showed a layout of about 1536 by 832 points (1920 by 1040 pixels). The first frames now un-maximise the window and restore the asked size, so the picture is 1280 by 800 points (1600 by 1000 pixels at 125 % scale).
 - **Canvas drawing area visible (`STORY-0240`, `view/canvas_header.rs`)**: the zoom row's right-to-left layout took all the height below it, which pushed the drawing area off the screen. The row now sits in a horizontal line, and the zoom buttons read `+` and `-` (the full-width signs had no glyph in the font).
 
