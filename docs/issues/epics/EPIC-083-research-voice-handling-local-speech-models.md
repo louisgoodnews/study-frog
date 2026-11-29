@@ -2,7 +2,7 @@
 id: EPIC-083
 type: epic
 title: "Research into voice handling: local models for speech comprehension and emission"
-status: backlog
+status: in_progress
 parents: []
 labels: [m14, docs, slm]
 acceptance_criteria:
@@ -24,10 +24,10 @@ StudyFrog has a local model path (the assistant and the classroom run on Ollama-
 
 ## Acceptance Criteria
 - [ ] A research note compares local speech models on accuracy, size, memory, latency, licence and offline use
-- [ ] The privacy and consent position is stated
-- [ ] A build-versus-buy comparison is recorded (P10)
-- [ ] A strategy sets out where voice fits and how failures are handled
-- [ ] Follow-up stories are listed under Decisions, each with a benchmark plan
+- [x] The privacy and consent position is stated
+- [x] A build-versus-buy comparison is recorded (P10)
+- [x] A strategy sets out where voice fits and how failures are handled
+- [x] Follow-up stories are listed under Decisions, each with a benchmark plan
 
 ## Design Notes
 - Speech models are a hard general problem; a runtime crate is acceptable per P10, and the choice is recorded in the note.
@@ -37,7 +37,25 @@ StudyFrog has a local model path (the assistant and the classroom run on Ollama-
 - EPIC-067 (the reference machine and benchmark rules) for any latency figure.
 
 ## Decisions
-_None yet._
+- **2026-11-29 research note (`docs/research/voice-local-models-report.md`).** Recommended: Whisper for speech-to-text
+  and Kokoro (Apache-2.0, German fine-tune to confirm) for speech output, through one runtime to be chosen by prototype
+  (candle first, sherpa-onnx as the alternative). Piper is not the default: its engine is GPL-3.0 and its upstream repo is
+  archived. Voice is push-to-talk only in the first release, and every failure falls back to text. Latency and memory on
+  the reference machine are not yet measured; criterion 1 stays open until story 1 below runs.
+- Follow-up stories (proposed; issue files not yet created). Each needs its own acceptance criteria and the benchmark plan
+  is in `docs/contributing/BENCHMARKING.md` terms:
+  1. **Spike: local Whisper on the reference machine.** Acceptance: real-time factor, peak memory and German and English
+     WER on a fixed clip set, with the machine identity recorded; a go or no-go on candle against sherpa-onnx.
+     Benchmark: a `bench-speech` script that records the machine (as `bench-machine.sh` does), 5 runs per case.
+  2. **Spike: Parakeet TDT v3 through sherpa-onnx.** Acceptance: the same measures as story 1; one named German model.
+  3. **Spike: German Kokoro voice.** Acceptance: one named voice with its own licence checked and a measured real-time factor.
+  4. **ADR: speech runtime.** Candle against sherpa-onnx, after stories 1 to 3.
+  5. **Feature: push-to-talk spoken answer in rehearsal.** Acceptance: each failure row of the report (section 8.2) has a
+     test; no audio file is written; no network call with default settings. Benchmark: key release to transcript shown,
+     against the budget set by story 1.
+  6. **Feature: read cards aloud (TTS only).** Acceptance: spoken within the budget set by story 3; playback can be stopped.
+  7. **Settings and consent.** Speech model download under the wizard rules (size, source, SHA-256, retry) and the
+     remote-provider consent switch if a remote speech service is ever added.
 
 ## Open Questions
 - Which languages must be supported first?
