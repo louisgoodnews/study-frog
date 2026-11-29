@@ -262,7 +262,7 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0220](docs/issues/stories/STORY-0220-choice-item-syntax-and-parsing.md) Choice item syntax: options in Markdown, parsed into single-choice or multiple-select items
   - [x] [STORY-0221](docs/issues/stories/STORY-0221-choice-grading-and-recording-in-rehearsal.md) Choice grading in rehearsal: reuse the mock exam rules and record the result like a typed answer
   - [ ] [STORY-0222](docs/issues/stories/STORY-0222-choice-rendering-keys-and-control-in-rehearsal.md) Choice rendering in the rehearsal card: options, number keys, submit, and the control protocol
-  - [ ] [STORY-0223](docs/issues/stories/STORY-0223-answer-type-when-creating-a-question.md) Answer type when creating a question: open text, single choice or multiple select
+  - [x] [STORY-0223](docs/issues/stories/STORY-0223-answer-type-when-creating-a-question.md) Answer type when creating a question: open text, single choice or multiple select
   - [ ] [STORY-0224](docs/issues/stories/STORY-0224-edit-and-view-choice-items.md) Edit and view choice items: options and correct answers in the editor and the item viewer
   - [x] [STORY-0225](docs/issues/stories/STORY-0225-split-oversized-files-and-fix-merged-rehearsal-code.md) Split files over 250 lines and fix the rehearsal code hand-merged from the choice branch
   - [x] [STORY-0231](docs/issues/stories/STORY-0231-swappable-grading-for-choice-questions.md) Swappable grading for multiple choice and multiple select: all-or-nothing, Zapechelnyuk, or count-based partial credit

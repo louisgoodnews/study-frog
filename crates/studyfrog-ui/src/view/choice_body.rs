@@ -62,15 +62,16 @@ pub fn answer_type_label(t: AnswerType) -> &'static str {
 }
 
 /// The option lines a new choice item starts with: one correct for single choice, two correct for multiple select.
+/// Each option has placeholder text, because an option without text is not a choice the parser reads.
 fn template_rows(t: AnswerType) -> Vec<Row> {
-    let row = |correct| Row {
-        text: String::new(),
+    let row = |n: u8, correct| Row {
+        text: format!("Option {n}"),
         correct,
     };
     match t {
         AnswerType::Open => Vec::new(),
-        AnswerType::Single => vec![row(false), row(true)],
-        AnswerType::Multiple => vec![row(true), row(true)],
+        AnswerType::Single => vec![row(1, false), row(2, true)],
+        AnswerType::Multiple => vec![row(1, true), row(2, true)],
     }
 }
 

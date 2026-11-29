@@ -16,19 +16,32 @@ fn open_body_is_the_prompt_unchanged() {
 }
 
 #[test]
-fn single_template_has_one_wrong_and_one_correct_empty_option() {
+fn single_template_has_one_wrong_and_one_correct_option() {
     assert_eq!(
         create_body("Pick one", AnswerType::Single),
-        "Pick one\n\n- [ ] \n- [x] "
+        "Pick one\n\n- [ ] Option 1\n- [x] Option 2"
     );
 }
 
 #[test]
-fn multiple_template_has_two_correct_empty_options() {
+fn multiple_template_has_two_correct_options() {
     assert_eq!(
         create_body("Pick all", AnswerType::Multiple),
-        "Pick all\n\n- [x] \n- [x] "
+        "Pick all\n\n- [x] Option 1\n- [x] Option 2"
     );
+}
+
+#[test]
+fn choice_templates_are_read_back_as_choice_items() {
+    for t in [AnswerType::Single, AnswerType::Multiple] {
+        let body = create_body("Pick", t);
+        let block = block_of(&body).expect("a new choice item parses as a choice");
+        assert_eq!(block.prompt, "Pick");
+        assert!(
+            agrees(t, &rows_of(&block)),
+            "{t:?} template must agree with its type"
+        );
+    }
 }
 
 #[test]

@@ -2,7 +2,7 @@
 id: STORY-0223
 type: story
 title: "Answer type when creating a question: open text, single choice or multiple select"
-status: review
+status: done
 epic: EPIC-072
 parents: ['EPIC-072']
 estimate: 5
@@ -22,10 +22,10 @@ cannot be created, edited, viewed or rehearsed.
 Add the answer type to the question creation path (the dialog and the control command), using the syntax of EPIC-072.
 
 ## Acceptance Criteria
-- [ ] Answer type in the Create dialog for questions
-- [ ] Option template written for choice types
-- [ ] Control command accepts the answer type
-- [ ] Created choice items are recognised everywhere
+- [x] Answer type in the Create dialog for questions
+- [x] Option template written for choice types
+- [x] Control command accepts the answer type
+- [x] Created choice items are recognised everywhere
 
 ## Design Notes
 Decided 2026-11-25 (owner): the answer type is stored in the item's front matter as `answer_type: open | single | multiple`.
