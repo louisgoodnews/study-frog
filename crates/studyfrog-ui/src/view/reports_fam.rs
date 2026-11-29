@@ -33,25 +33,33 @@ fn spread(r: &FamReport, ui: &mut egui::Ui) {
 fn groups(title: &str, list: &[FamGroup], ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(8.0);
     crate::view::kit::section(ui, title);
-    for g in list.iter().filter(|g| g.items > 0) {
-        let value = g
-            .percent
-            .map_or("no history".to_owned(), |p| format!("{p} %"));
-        ui.label(
-            egui::RichText::new(format!("{}: {value} ({} item(s))", g.name, g.items)).strong(),
-        );
-        for row in &g.least {
-            ui.horizontal_wrapped(|ui| {
-                if ui
-                    .link(&row.title)
-                    .on_hover_text("Opens this item.")
-                    .clicked()
-                {
-                    out.push(Msg::Browse(MsgBrowse::OpenItem(row.uid)));
-                }
-                ui.weak(format!("{} % - {}", row.percent, row.drivers));
-            });
-        }
+    let non_empty: Vec<&FamGroup> = list.iter().filter(|g| g.items > 0).collect();
+    if non_empty.is_empty() {
+        return;
+    }
+    for g in non_empty {
+        crate::view::home_hero::card(ui, |ui| {
+            ui.set_width(ui.available_width());
+            let value = g
+                .percent
+                .map_or("no history".to_owned(), |p| format!("{p} %"));
+            ui.label(
+                egui::RichText::new(format!("{}: {value} ({} item(s))", g.name, g.items)).strong(),
+            );
+            for row in &g.least {
+                ui.horizontal_wrapped(|ui| {
+                    if ui
+                        .link(&row.title)
+                        .on_hover_text("Opens this item.")
+                        .clicked()
+                    {
+                        out.push(Msg::Browse(MsgBrowse::OpenItem(row.uid)));
+                    }
+                    ui.weak(format!("{} % - {}", row.percent, row.drivers));
+                });
+            }
+        });
+        ui.add_space(6.0);
     }
 }
 

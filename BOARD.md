@@ -4,7 +4,7 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (8) | Ready (1) | In progress (1/3) | Review (25) | Blocked (1) | Done (674) |
+| Backlog (8) | Ready (1) | In progress (0/3) | Review (23) | Blocked (1) | Done (677) |
 | --- | --- | --- | --- | --- | --- |
 | [TASK-0286](docs/issues/tasks/TASK-0286-profile-the-slowest-screen-and-record-it.md) Profile the slowest screen and record the profile (1) |  |  | [TASK-0282](docs/issues/tasks/TASK-0282-release-check-compares-the-reference-run-with-the-saved-baseline.md) Release check: compare the reference run with the saved baseline before tagging (1) |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
 |  |  |  | [TASK-0299](docs/issues/tasks/TASK-0299-first-run-wizard-screens-settings-and-control.md) Wizard screens after the vault, reopen from Settings, and wizard commands in the control protocol (5) |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
@@ -595,8 +595,8 @@
 | [STORY-0214](docs/issues/stories/STORY-0214-home-screen-in-the-redesign-style.md) Home in the redesign style: headline card, statistic ring, card lists and the rail (5) | done | 0/0 |
 | [STORY-0215](docs/issues/stories/STORY-0215-stack-page-in-the-redesign-style.md) Stack page in the redesign style: header, tab rail, summary cards and the ring (5) | done | 0/0 |
 | [STORY-0216](docs/issues/stories/STORY-0216-library-in-the-redesign-style.md) Library in the redesign style: headline, card lists and the rail (5) | done | 0/0 |
-| [STORY-0217](docs/issues/stories/STORY-0217-rehearsal-in-the-redesign-style.md) Rehearsal in the redesign style: setup, card view and result (5) | review | 0/0 |
-| [STORY-0218](docs/issues/stories/STORY-0218-reports-in-the-redesign-style.md) Reports in the redesign style: charts and figure cards (5) | review | 0/0 |
+| [STORY-0217](docs/issues/stories/STORY-0217-rehearsal-in-the-redesign-style.md) Rehearsal in the redesign style: setup, card view and result (5) | done | 0/0 |
+| [STORY-0218](docs/issues/stories/STORY-0218-reports-in-the-redesign-style.md) Reports in the redesign style: charts and figure cards (5) | done | 0/0 |
 | [STORY-0219](docs/issues/stories/STORY-0219-logging-and-debugger-crates-from-scratch.md) In-house logging and debugger crates (studyfrog-log, studyfrog-debug), written from scratch (5) | done | 0/0 |
 | [STORY-0220](docs/issues/stories/STORY-0220-choice-item-syntax-and-parsing.md) Choice item syntax: options in Markdown, parsed into single-choice or multiple-select items (3) | done | 0/0 |
 | [STORY-0221](docs/issues/stories/STORY-0221-choice-grading-and-recording-in-rehearsal.md) Choice grading in rehearsal: reuse the mock exam rules and record the result like a typed answer (5) | done | 0/0 |
@@ -708,7 +708,7 @@
 | [EPIC-067](docs/issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement | ready | 2/5 |
 | [EPIC-068](docs/issues/epics/EPIC-068-classroom-simulation-with-ai-teacher-and-students.md) Classroom simulation: AI-driven lectures, simulated students, group tasks, and graded submissions | done | 4/4 |
 | [EPIC-069](docs/issues/epics/EPIC-069-first-run-setup-wizard.md) First-run setup wizard: vault, local model (Ollama), remote provider and the MiniLM model | backlog | 0/1 |
-| [EPIC-070](docs/issues/epics/EPIC-070-ui-redesign-gradient-dashboard-style.md) UI redesign in the style of the owner's reference dashboards (gradients, card grids, stat rings, light and dark) | in_progress | 4/6 |
+| [EPIC-070](docs/issues/epics/EPIC-070-ui-redesign-gradient-dashboard-style.md) UI redesign in the style of the owner's reference dashboards (gradients, card grids, stat rings, light and dark) | done | 6/6 |
 | [EPIC-071](docs/issues/epics/EPIC-071-in-house-logging-and-debugging.md) In-house logging and debugging: studyfrog-log and studyfrog-debug, written without external crates | done | 1/1 |
 | [EPIC-072](docs/issues/epics/EPIC-072-choice-questions-single-and-multiple-select.md) Choice questions in rehearsal: single choice and multiple select | backlog | 5/8 |
 | [EPIC-073](docs/issues/epics/EPIC-073-whole-app-redesign-with-a-new-theme.md) Whole-app redesign with a new theme: a new palette, applied to every screen | backlog | 3/19 |

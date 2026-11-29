@@ -56,30 +56,65 @@ fn export_buttons(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+const TAB_ITEMS: &[crate::view::rail::Item<ReportTab>] = &[
+    (
+        ReportTab::Performance,
+        "Performance",
+        "Shows performance across stacks and items.",
+    ),
+    (
+        ReportTab::Memory,
+        "Memory and forecast",
+        "Shows retention, answer times, survival curves and forecast.",
+    ),
+    (
+        ReportTab::Familiarity,
+        "Familiarity",
+        "Shows familiarity distribution by stack and subject.",
+    ),
+    (
+        ReportTab::Calibration,
+        "Self-assessment",
+        "Compares diary self-ratings with objective accuracy.",
+    ),
+    (
+        ReportTab::Cognitive,
+        "Cognitive profile",
+        "Shows learning velocity, latency, semantic trend and difficulty.",
+    ),
+    (
+        ReportTab::Runs,
+        "Runs",
+        "Lists past rehearsal and exam runs.",
+    ),
+    (
+        ReportTab::Habits,
+        "Habits",
+        "Shows recall by hour, weekday and run fatigue.",
+    ),
+    (
+        ReportTab::Leeches,
+        "Leeches",
+        "Lists struggling items and confused pairs.",
+    ),
+    (
+        ReportTab::Workload,
+        "Workload",
+        "Shows simulated future workload, exam pacers and CMRR.",
+    ),
+    (
+        ReportTab::Bio,
+        "Bio",
+        "Logs and correlates hydration, meals and sleep with recall.",
+    ),
+];
+
 /// The tab strip. A click selects the tab; the report itself is drawn by `reports::draw`.
 pub fn tabs(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.horizontal_wrapped(|ui| {
-        for (tab, label) in [
-            (ReportTab::Performance, "Performance"),
-            (ReportTab::Memory, "Memory and forecast"),
-            (ReportTab::Familiarity, "Familiarity"),
-            (ReportTab::Calibration, "Self-assessment"),
-            (ReportTab::Cognitive, "Cognitive profile"),
-            (ReportTab::Runs, "Runs"),
-            (ReportTab::Habits, "Habits"),
-            (ReportTab::Leeches, "Leeches"),
-            (ReportTab::Workload, "Workload"),
-            (ReportTab::Bio, "Bio"),
-        ] {
-            if ui
-                .selectable_label(state.explorer.tab == tab, label)
-                .clicked()
-            {
-                studyfrog_log::log_info!("reports", "report tab selected: {}", label);
-                out.push(Msg::Explorer(ExplorerMsg::Tab(tab)));
-            }
-        }
-    });
+    if let Some(tab) = crate::view::rail::buttons(ui, TAB_ITEMS, state.explorer.tab) {
+        studyfrog_log::log_info!("reports", "report tab selected: {}", tab_name(tab));
+        out.push(Msg::Explorer(ExplorerMsg::Tab(tab)));
+    }
 }
 
 /// The name of a tab, for logs and timings.

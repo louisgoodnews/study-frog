@@ -1,7 +1,7 @@
 //! The Self-assessment and Calibration report: compares subjective diary reflections
 //! against objective review accuracy and familiarity over time.
 
-use eframe::egui::{self, ProgressBar};
+use eframe::egui;
 use studyfrog_core::civil::format_date;
 use studyfrog_report::calibration::{
     CalibrationBucket, CalibrationReport, bias_explanation, bias_label,
@@ -13,11 +13,7 @@ use crate::state::State;
 fn bar(ui: &mut egui::Ui, label: &str, fraction: f32, text: String) {
     ui.horizontal(|ui| {
         ui.label(label);
-        ui.add(
-            ProgressBar::new(fraction.clamp(0.0, 1.0))
-                .desired_width(160.0)
-                .text(text),
-        );
+        crate::view::redesign_parts::progress_sized(ui, 160.0, 18.0, fraction, &text);
     });
 }
 
@@ -56,7 +52,7 @@ fn overview(cal: &CalibrationReport, ui: &mut egui::Ui) {
     }
 
     ui.add_space(6.0);
-    ui.horizontal(|ui| {
+    ui.horizontal_wrapped(|ui| {
         if let Some(s) = cal.mean_self_score {
             metric_card(ui, "Self-rated performance", format!("{:.0} %", s * 100.0));
         }
@@ -106,8 +102,11 @@ fn over_time(cal: &CalibrationReport, ui: &mut egui::Ui) {
 
     ui.add_space(6.0);
     for b in cal.buckets.iter().rev() {
-        bucket_row(ui, b);
-        ui.separator();
+        crate::view::home_hero::card(ui, |ui| {
+            ui.set_width(ui.available_width());
+            bucket_row(ui, b);
+        });
+        ui.add_space(6.0);
     }
 }
 
@@ -118,7 +117,7 @@ fn bucket_row(ui: &mut egui::Ui, b: &CalibrationBucket) {
         ui.weak(format!("{} reviews, {} entries", b.reviews, b.entries));
     });
 
-    ui.horizontal(|ui| {
+    ui.horizontal_wrapped(|ui| {
         if let Some(s) = b.self_score {
             bar(ui, "Self-rating: ", s, format!("{:.0} %", s * 100.0));
         } else {

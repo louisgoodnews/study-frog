@@ -5,8 +5,6 @@ use eframe::egui;
 use studyfrog_core::civil::{date_from_days, format_date};
 use studyfrog_service::analytics_plan::StackPace;
 
-use crate::view::kit;
-
 /// The lines of one pacer, as plain sentences.
 pub fn lines(s: &StackPace) -> Vec<String> {
     let p = &s.pace;
@@ -45,7 +43,7 @@ pub fn lines(s: &StackPace) -> Vec<String> {
 
 /// The card.
 pub fn draw(s: &StackPace, ui: &mut egui::Ui) {
-    kit::card(ui, |ui| {
+    crate::view::home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
         for (i, line) in lines(s).iter().enumerate() {
             if i == 0 {

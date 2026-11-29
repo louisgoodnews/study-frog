@@ -4,11 +4,13 @@
 use eframe::egui::Color32;
 use studyfrog_core::item_color::color_rgb;
 use studyfrog_core::item_key::normalize_key;
+use studyfrog_md::hue::HUES;
 use studyfrog_store::overview::StackRow;
 
 use crate::color_science::apca_abs;
 use crate::state::State;
 use crate::theme::Palette;
+use crate::theme_hue::hue_color;
 
 /// The stack whose key is the typed text (`stack_3` finds `STACK_3`).
 pub fn stack_by_key<'a>(state: &'a State, text: &str) -> Option<&'a StackRow> {
@@ -117,16 +119,45 @@ pub fn keyless_count(state: &State) -> usize {
     items + stacks
 }
 
+fn card_readable(out: Color32, p: &Palette, dark: bool) -> bool {
+    let hc = apca_abs(p.border, p.surface) >= 40.0;
+    if !readable(out, p.surface, &[p.text, p.text_weak]) {
+        return false;
+    }
+    let keep = |fg: Color32, goal: f32| apca_abs(fg, out) >= goal.min(apca_abs(fg, p.surface));
+    if hc && (!keep(p.text, 90.0) || !keep(p.text_weak, 75.0)) {
+        return false;
+    }
+    let coloured_goal = if hc { 60.0 } else { 45.0 };
+    if [p.accent, p.success, p.danger]
+        .into_iter()
+        .any(|c| !keep(c, coloured_goal))
+    {
+        return false;
+    }
+    let span_goal = if hc { 90.0 } else { 60.0 };
+    HUES.into_iter()
+        .all(|hue| keep(hue_color(hue, dark, hc, p), span_goal))
+}
+
 /// The fill and border of a card that shows an item: the surface tinted by the item's colour and a
 /// border halfway to the colour; the plain surface and border for an item without one.
 pub fn card_colors(p: &Palette, dark: bool, color: Option<&str>) -> (Color32, Color32) {
     let Some(rgb) = color.and_then(color_rgb) else {
         return (p.surface, p.border);
     };
-    (
-        tinted(p.surface, &[p.text, p.text_weak], rgb, dark),
-        mix(p.border, rgb, 0.5),
-    )
+    let mut share = tint_share(dark);
+    let fill = loop {
+        if share <= 0.0 {
+            break p.surface;
+        }
+        let out = mix(p.surface, rgb, share);
+        if card_readable(out, p, dark) {
+            break out;
+        }
+        share -= 0.01;
+    };
+    (fill, mix(p.border, rgb, 0.5))
 }
 
 /// The window background tinted by the item's colour, for the page around an item; `None` without one.

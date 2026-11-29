@@ -149,19 +149,26 @@ pub fn bar_rows(ui: &mut egui::Ui, id: &str, rows: &[BarRow]) {
         .show(ui, |ui| {
             for r in rows {
                 match r.color {
-                    Some(c) => ui.colored_label(c, &r.label),
-                    None => ui.label(&r.label),
-                };
-                let bar = egui::ProgressBar::new(r.fraction.clamp(0.0, 1.0))
-                    .desired_width(bar_width.max(80.0))
-                    .desired_height(20.0)
-                    .text(RichText::new(&r.text));
-                // Without a colour the theme's tinted selection fill is used: its text colour is the accent, which
-                // would vanish on an accent fill.
-                ui.add(match r.color {
-                    Some(c) => bar.fill(c),
-                    None => bar,
-                });
+                    Some(c) => {
+                        ui.colored_label(c, &r.label);
+                        let bar = egui::ProgressBar::new(r.fraction.clamp(0.0, 1.0))
+                            .desired_width(bar_width.max(80.0))
+                            .desired_height(20.0)
+                            .text(RichText::new(&r.text))
+                            .fill(c);
+                        ui.add(bar);
+                    }
+                    None => {
+                        ui.label(&r.label);
+                        super::redesign_parts::progress_sized(
+                            ui,
+                            bar_width.max(80.0),
+                            20.0,
+                            r.fraction,
+                            &r.text,
+                        );
+                    }
+                }
                 ui.end_row();
             }
         });

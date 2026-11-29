@@ -28,19 +28,34 @@ pub(super) fn badge(ui: &mut egui::Ui, text: &str) {
 /// A progress bar across the available width: the track, the filled part up to `fraction` (0 to 1), and the text
 /// centred on top.
 pub(super) fn progress(ui: &mut egui::Ui, fraction: f32, text: &str) {
+    progress_sized(ui, ui.available_width(), PROGRESS_HEIGHT, fraction, text);
+}
+
+/// A progress bar of explicit `width` and `height` using the redesign `ring_track` and `ring_fill` tokens, with
+/// `text` centred on top and exposed as a `ProgressIndicator`.
+pub(crate) fn progress_sized(
+    ui: &mut egui::Ui,
+    width: f32,
+    height: f32,
+    fraction: f32,
+    text: &str,
+) {
     let p = palette_of(ui);
     let s = style_of(&p);
-    let (rect, response) =
-        ui.allocate_exact_size(vec2(ui.available_width(), PROGRESS_HEIGHT), Sense::hover());
+    let (rect, response) = ui.allocate_exact_size(vec2(width, height), Sense::hover());
     response.widget_info(|| WidgetInfo::labeled(Role::ProgressIndicator, true, text));
-    let radius = CornerRadius::same(PILL_RADIUS);
+    let radius = CornerRadius::same(PILL_RADIUS.min((height / 2.0).round() as u8));
     let painter = ui.painter();
     painter.rect_filled(rect, radius, s.ring_track);
     let fill = fraction.clamp(0.0, 1.0);
     if fill > 0.0 {
-        let width = (rect.width() * fill).max(rect.height());
-        let done = Rect::from_min_size(rect.min, vec2(width, rect.height()));
-        painter.rect_filled(done, radius, s.ring_fill);
+        let done_w = (rect.width() * fill).max(rect.height());
+        let done = Rect::from_min_size(rect.min, vec2(done_w, rect.height()));
+        painter.rect_filled(
+            done,
+            radius,
+            crate::theme::blend(s.ring_fill, 110, s.ring_track),
+        );
     }
     let font = crate::typo::font(ui, crate::typo::Tier::Caption);
     ui.painter()

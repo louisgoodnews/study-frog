@@ -41,7 +41,7 @@ pub const ROWS: &[Row] = &[
     ),
     (
         "reports | reports <tab> | reports tab <tab>",
-        "Navigate(Reports); Explorer Tab(tab); answer: the tab's figures (performance, memory, familiarity, calibration, cognitive, runs, habits, leeches, workload)",
+        "Navigate(Reports); Explorer Tab(tab); answer: the tab's figures (performance, memory, familiarity, calibration, cognitive, runs, habits, leeches, workload, bio)",
         "read",
     ),
 ];

@@ -15,14 +15,14 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, issue and board checks).
 
 ## Active work (2026-11-29)
-- **Active task:** EPIC-070 (UI redesign, gradient dashboard style), the only item in progress.
-- **Board** ([BOARD.md](BOARD.md), as last generated): Done 674, In progress 1 (EPIC-070), Ready 1 (EPIC-067), Review 25, Blocked 1, Backlog 8 (710 total). Regenerated with `scripts/board.sh` on 2026-11-29.
+- **Active task:** None (`EPIC-070` completed and closed).
+- **Board** ([BOARD.md](BOARD.md), as last generated): Done 677, In progress 0, Ready 1 (`EPIC-067`), Review 23, Blocked 1, Backlog 8 (710 total). Regenerated with `scripts/board.sh` on 2026-11-29.
 - **Performance benchmarking (EPIC-067, ready):**
   - Done: `STORY-0201` (`TASK-0277`, `TASK-0278`, `TASK-0279` interleaved paired runs verified on `homebox-ref`, `ADR 0014`), `STORY-0204` (`TASK-0283` `--frame-times`, `TASK-0284` scripted 10k-vault & 10k+cards visits verified live on `DISPLAY=:0`, baselines in `docs/benchmarks/frame-time-1.4.0/`), and `TASK-0285` (`dhat` allocation tests verified under `RUST_MIN_STACK=16777216`).
   - In review: `STORY-0202` / `TASK-0282` (release check awaiting written owner acceptance).
   - Blocked: `STORY-0203` (controlled root CPU/thermal hygiene 10-run idle spread and owner budget replacement decisions).
   - Backlog: `STORY-0205` / `TASK-0286` (slowest-screen `rehearse` profile blocked because `perf` and `cargo-flamegraph` are not installed).
-- **Uncommitted work** (34 entries in `git status`): Match-mode debrief and stealth-logging code (`match_debrief`, `match_entries`, `match_ui/`), epics EPIC-078 to EPIC-081, stories STORY-0253 to STORY-0255, and the serious-games and UI research docs. The CHANGELOG `[Unreleased]` section describes it. Nothing is committed or on the board yet.
+- **UI redesign (`EPIC-070`, done):** `STORY-0217` (rehearsal answer-text APCA test `rehearsal_answer_apca.rs`, `item_look::card_readable` guard, and populated `1280x800` light/dark screenshots including live `ctl` `summary`) and `STORY-0218` (Reports `home_hero::card` framing, `rail::buttons` tab strip, `s.ring_track`/`s.ring_fill` bars, `"bio"` control parity, and `1280x800` light/dark screenshots across all 10 tabs) verified and closed.
 - **Status conflicts to resolve:** EPIC-073 (whole-app redesign) is `backlog` in its file, but CHANGELOG 1.1.0 records its stories as shipped. EPIC-069 (first-run wizard) is `backlog`, while TASK-0299 (wizard screens) is in review.
 
 - **STORY-0254 (EPIC-030, in progress):** "My progress" tab in the Assistant, grounded in the vault's measured numbers. Open flags: no "Save as Note" yet; no button on the Reports header; no offline template summary when no model is connected (the copyable prompt is the fallback); retention target is not quoted.
@@ -121,7 +121,7 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
 
 ## Next
 - **Owner action (`EPIC-067`):** provide written sign-off or repeat-run resolution for `TASK-0282` (`STORY-0202`), run `scripts/bench-spread.sh` under controlled root CPU/thermal hygiene and decide provisional budget updates (`STORY-0203`), and install `perf` or `cargo-flamegraph` to unblock `TASK-0286` (`STORY-0205`). (`STORY-0201`/`TASK-0279` and `STORY-0204`/`TASK-0283`/`TASK-0284` are now `done`.)
-- **In progress:** EPIC-070 (UI redesign).
+- **In progress:** None (`EPIC-070` completed; next open item in `priority-list.md` is `EPIC-069` / `STORY-0212` / `TASK-0299`).
 - **Decide:** whether the uncommitted Match-mode and research work goes into a release. Then commit it with its board updates.
 - **Backlog:** EPIC-078 to EPIC-081 (bio recording, game modes, rehearsal modes, companion frog), plus STORY-0254 and STORY-0255.
 

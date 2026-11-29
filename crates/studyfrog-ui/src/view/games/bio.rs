@@ -47,7 +47,7 @@ pub fn draw_bio_checkin(state: &State, is_mid_run: bool, ui: &mut egui::Ui, out:
         return;
     }
 
-    kit::card(ui, |ui| {
+    crate::view::home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.horizontal(|ui| {
             ui.label(text(ui, "Quick bio check-in", Tier::Heading).strong());
@@ -121,7 +121,7 @@ pub fn draw_bio_report(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
     ui.add_space(6.0);
     kit::column(ui, kit::READING_WIDTH, |ui| {
-        kit::card(ui, |ui| {
+        crate::view::home_hero::card(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.label(text(ui, "Quick log", Tier::Heading).strong());
             ui.horizontal_wrapped(|ui| {
@@ -172,7 +172,7 @@ pub fn draw_bio_report(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             return;
         };
 
-        kit::card(ui, |ui| {
+        crate::view::home_hero::card(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.label(text(ui, "Last 24 hours & recall correlation", Tier::Heading).strong());
             ui.label(format!(
@@ -210,7 +210,7 @@ pub fn draw_bio_report(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
         ui.add_space(8.0);
 
-        kit::card(ui, |ui| {
+        crate::view::home_hero::card(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.label(text(ui, "Recent bio timeline", Tier::Heading).strong());
             if snap.events.is_empty() {

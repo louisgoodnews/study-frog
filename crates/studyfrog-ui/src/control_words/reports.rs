@@ -13,7 +13,7 @@ pub fn parse(rest: &[String]) -> Result<Command, String> {
     };
     let tab: ReportTab = tab_named(word).ok_or_else(|| {
         format!(
-            "unknown report tab {word} (performance, memory, familiarity, calibration, cognitive, runs, habits, leeches, workload)"
+            "unknown report tab {word} (performance, memory, familiarity, calibration, cognitive, runs, habits, leeches, workload, bio)"
         )
     })?;
     Ok(Command::Reports(Some(tab)))

@@ -11,7 +11,7 @@ use studyfrog_ui::control_cmd::{Class, class_of};
 use studyfrog_ui::control_parse::parse_request;
 use studyfrog_ui::explorer_ui::ReportTab;
 
-const TABS: [&str; 9] = [
+const TABS: [&str; 10] = [
     "performance",
     "memory",
     "familiarity",
@@ -21,6 +21,7 @@ const TABS: [&str; 9] = [
     "habits",
     "leeches",
     "workload",
+    "bio",
 ];
 
 #[test]

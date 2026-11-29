@@ -5,7 +5,7 @@ kept by hand next to the generated [BOARD.md](BOARD.md). The reasons and the dep
 document under [docs/roadmap/](docs/roadmap/) and in [docs/v1.0.0-roadmap.md](docs/v1.0.0-roadmap.md). Tick an item when
 it is done and verified (`scripts/check.sh` passes), and report it to the owner. The owner may reorder the list at any time.
 
-Last updated: 2026-11-29 (674 issues done per BOARD.md; 1 in progress (EPIC-070); EPIC-067 ready with STORY-0201 and STORY-0204 done, STORY-0203 blocked; 1.4.0 released 2026-11-26).
+Last updated: 2026-11-29 (677 issues done per BOARD.md; 0 in progress (EPIC-070 done); EPIC-067 ready with STORY-0201 and STORY-0204 done, STORY-0203 blocked; 1.4.0 released 2026-11-26).
 
 ## Wave 1: start now
 - [x] 1. [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Names with commas cannot be used
@@ -246,7 +246,7 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0252](docs/issues/stories/STORY-0252-warn-when-wip-item-exceeds-user-retention-complexity.md) Warn via toast or modal when a WIP new item exceeds the complexity the user usually retains
 
 ## In progress
-- [ ] [EPIC-070](docs/issues/epics/EPIC-070-ui-redesign-gradient-dashboard-style.md) UI redesign, gradient dashboard style (`in_progress`)
+- [x] [EPIC-070](docs/issues/epics/EPIC-070-ui-redesign-gradient-dashboard-style.md) UI redesign, gradient dashboard style (`done`)
 
 ## Backlog: Future Epics
 - [x] [EPIC-078](docs/issues/epics/EPIC-078-bio-recording-eat-drink-sleep-and-reporting.md) Bio recording: log when the user eats, drinks, or sleeps and report on it

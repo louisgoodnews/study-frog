@@ -2,7 +2,7 @@
 id: EPIC-070
 type: epic
 title: "UI redesign in the style of the owner's reference dashboards (gradients, card grids, stat rings, light and dark)"
-status: in_progress
+status: done
 parents: []
 labels: [m14, ui, docs]
 acceptance_criteria:
@@ -24,11 +24,11 @@ Define the new visual system (card, sidebar, hero, ring, badge, avatar and gradi
 apply it screen by screen. Each screen keeps its function, its keyboard use and its control protocol commands.
 
 ## Acceptance Criteria
-- [ ] Reference designs are the visual target, as described above
-- [ ] Light and dark appearances both work through the existing setting
-- [ ] Colour from palette tokens only; contrast per EPIC-036
-- [ ] Gradients are decorative; no body text on a gradient that fails the contrast criteria
-- [ ] Desktop only: no phone layout is built
+- [x] Reference designs are the visual target, as described above
+- [x] Light and dark appearances both work through the existing setting
+- [x] Colour from palette tokens only; contrast per EPIC-036
+- [x] Gradients are decorative; no body text on a gradient that fails the contrast criteria
+- [x] Desktop only: no phone layout is built
 
 ## Design Notes
 - The references are dashboards; StudyFrog screens are library, stack pages, Home, rehearsal and reports. The mapping of

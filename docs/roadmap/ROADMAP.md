@@ -1,6 +1,6 @@
 # Roadmap
 
-Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0` through `v1.4.0` (plus `[Unreleased]` post-1.4.0 work on `main`), tracked across 84 epics (`EPIC-001`–`EPIC-084`) and 710 issue files in [`docs/issues/`](../issues/README.md) (`674` `done`, `36` open). Live work and execution order are tracked in [`BOARD.md`](../../BOARD.md) and [`priority-list.md`](../../priority-list.md); release history and current status live in [`CHANGELOG.md`](../../CHANGELOG.md) and [`STATUS.md`](../../STATUS.md).
+Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0` through `v1.4.0` (plus `[Unreleased]` post-1.4.0 work on `main`), tracked across 84 epics (`EPIC-001`–`EPIC-084`) and 710 issue files in [`docs/issues/`](../issues/README.md) (`677` `done`, `33` open). Live work and execution order are tracked in [`BOARD.md`](../../BOARD.md) and [`priority-list.md`](../../priority-list.md); release history and current status live in [`CHANGELOG.md`](../../CHANGELOG.md) and [`STATUS.md`](../../STATUS.md).
 
 | Phase / Release | Name | Epics | Status | Detail |
 |---|---|---|---|---|
@@ -21,17 +21,17 @@ Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0
 | `0.7.1`–`0.8.0` | ScriptStudio & FrogScript DSL, job scheduling, execution logging | EPIC-049 | Done | [RELEASE_NOTES_0.8.0](../RELEASE_NOTES_0.8.0.md) |
 | `0.9.0` | FrogCanvas, PDF crop/split, priority queue, match mode, FSRS auto-tuning & offline SLM assistant | EPIC-050 to EPIC-055 | Done | [RELEASE_NOTES_0.9.0](../RELEASE_NOTES_0.9.0.md) |
 | M14 (`v1.0.0`) | Academic workstation, CLI control coverage, rehearsal polish, learn-mode platform & classroom simulation | EPIC-056 to EPIC-066, EPIC-068 | Done | [v1.0.0-roadmap](../v1.0.0-roadmap.md) |
-| `v1.1.0`–`v1.1.1` | In-house logging/debugging (`EPIC-071` done), visual redesign & wizard/choice rollout | EPIC-071 (done); EPIC-069, EPIC-070, EPIC-072, EPIC-073 (open) | Partial | [RELEASE_NOTES_1.1.0](../RELEASE_NOTES_1.1.0.md) |
+| `v1.1.0`–`v1.1.1` | In-house logging/debugging (`EPIC-071` done), gradient dashboard redesign (`EPIC-070` done), wizard & choice rollout | EPIC-070, EPIC-071 (done); EPIC-069, EPIC-072, EPIC-073 (open) | Partial | [RELEASE_NOTES_1.1.0](../RELEASE_NOTES_1.1.0.md) |
 | `v1.2.0` | Nautilus-style Folders view redesign & Home three-column fix (`BUG-0057`) | EPIC-074 | Done | [RELEASE_NOTES_1.2.0](../RELEASE_NOTES_1.2.0.md) |
 | `v1.3.0` | Vault-sourced Match mode, wrapping/preset/import polish (`STORY-0243`, `0249`–`0251`, `BUG-0058`–`0060`) | EPIC-075 | Done | [RELEASE_NOTES_1.3.0](../RELEASE_NOTES_1.3.0.md) |
 | `v1.4.0` | Exam scheduler with adaptive prep window & personalized authoring guardrails | EPIC-076, EPIC-077 | Done | [RELEASE_NOTES_1.4.0](../RELEASE_NOTES_1.4.0.md) |
 | `[Unreleased]` | Post-1.4.0 serious-games phases, bio recording, companion frog & progress analysis (`STORY-0254`) | EPIC-078 to EPIC-081 | Done on `main` | [serious-games-strategy](serious-games-strategy.md) |
-| Active & Open | Benchmarking, UI redesign closure, setup wizard, choice rehearsal, theme verification & future research/touch | EPIC-067, EPIC-070, EPIC-069, EPIC-072, EPIC-073, EPIC-082 to EPIC-084 | Open (36 issues) | [Current Phase Status](#current-phase-status--open-items) |
+| Active & Open | Benchmarking, setup wizard, choice rehearsal, theme verification & future research/touch | EPIC-067, EPIC-069, EPIC-072, EPIC-073, EPIC-082 to EPIC-084 | Open (33 issues) | [Current Phase Status](#current-phase-status--open-items) |
 
 ## Current Phase Status & Open Items
 
-- **Latest release:** `v1.4.0` (2026-11-26), followed by `[Unreleased]` work merged on `main` (`EPIC-078`–`EPIC-081`, `STORY-0254` under `EPIC-030`, and `Match` debrief improvements).
-- **Issue inventory (`docs/issues/` & [`BOARD.md`](../../BOARD.md)):** `710` total issues — `674` `done`, `1` `in_progress`, `1` `ready`, `25` `review`, `1` `blocked`, `8` `backlog` (**`36` non-`done` issues** across `8` open epics, `25` open stories, and `3` open tasks).
+- **Latest release:** `v1.4.0` (2026-11-26), followed by `[Unreleased]` work merged on `main` (`EPIC-078`–`EPIC-081`, `STORY-0254` under `EPIC-030`, `Match` debrief improvements, and `EPIC-070` completion).
+- **Issue inventory (`docs/issues/` & [`BOARD.md`](../../BOARD.md)):** `710` total issues — `677` `done`, `0` `in_progress`, `1` `ready`, `23` `review`, `1` `blocked`, `8` `backlog` (**`33` non-`done` issues** across `7` open epics, `23` open stories, and `3` open tasks).
 - **Execution order:** [`priority-list.md`](../../priority-list.md).
 
 1. **`EPIC-067` (`ready`) — Performance benchmarking and continuous improvement**
@@ -40,9 +40,7 @@ Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0
    - `STORY-0203` (`blocked` — provisional budgets replaced by measured baselines on the owner's machine; blocked on controlled root CPU/thermal hygiene 10-run idle spread and owner budget decisions)
    - `STORY-0204` (`done` — running-window frame time measured on `homebox-ref`, `DISPLAY=:0`; `TASK-0283` `--frame-times` capture and `TASK-0284` scripted 10k-vault visit both `done`, baselines in `docs/benchmarks/frame-time-1.4.0/`)
    - `STORY-0205` (`backlog` — render-loop `dhat` allocations & slowest-screen profile; `TASK-0285` `done` and AC #1 verified under `RUST_MIN_STACK=16777216`, `TASK-0286` `backlog` blocked on missing `perf` / `cargo-flamegraph`)
-2. **`EPIC-070` (`in_progress`) — UI redesign in the style of the owner's reference dashboards** (`STORY-0213`–`0216` `done`)
-   - `STORY-0217` (`review` — rehearsal setup, card view and result; populated screenshots and answer-contrast verification open)
-   - `STORY-0218` (`review` — reports charts and figure cards; `1280x800` light/dark verification open)
+2. **`EPIC-070` (`done`) — UI redesign in the style of the owner's reference dashboards** (`STORY-0213`–`0218` all `done`; `STORY-0217` rehearsal APCA/screenshots and `STORY-0218` reports card/rail/ring parity & `1280x800` light/dark screenshots verified and closed)
 3. **`EPIC-069` (`backlog`) — First-run setup wizard: vault, local model (Ollama), remote provider and the MiniLM model** (`TASK-0297`–`0298` `done`)
    - `STORY-0212` (`review` — optional model setup with confirmed downloads) -> `TASK-0299` (`review` — wizard screens, Settings reopen, and `wizard` control commands; needs UI/control tests and live verification)
 4. **`EPIC-072` (`backlog`) — Choice questions in rehearsal: single choice and multiple select** (`STORY-0220`, `0221`, `0225`, `0231`, `0249` `done`)

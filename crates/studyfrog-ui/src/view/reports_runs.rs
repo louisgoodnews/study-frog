@@ -81,12 +81,16 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .collect();
     if shown.is_empty() {
         ui.weak("No runs to show.");
+        return;
     }
     egui::ScrollArea::vertical().show(ui, |ui| {
         crate::view::kit::column(ui, crate::view::kit::READING_WIDTH, |ui| {
-            for r in shown {
-                ui.label(line(r));
-            }
+            crate::view::home_hero::card(ui, |ui| {
+                ui.set_width(ui.available_width());
+                for r in shown {
+                    ui.label(line(r));
+                }
+            });
         });
     });
 }

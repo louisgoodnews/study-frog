@@ -1,7 +1,7 @@
 //! Rows of a name, a bar with its main number, and the remaining numbers as text beside it: for reports whose
 //! numbers do not fit on a bar. Nothing depends on seeing the bar.
 
-use eframe::egui::{self, RichText};
+use eframe::egui;
 
 /// One row.
 pub struct DetailRow {
@@ -25,11 +25,8 @@ pub fn detail_rows(ui: &mut egui::Ui, id: &str, rows: &[DetailRow]) {
             .show(ui, |ui| {
                 for r in rows {
                     ui.label(&r.label);
-                    ui.add(
-                        egui::ProgressBar::new(r.fraction.clamp(0.0, 1.0))
-                            .desired_width(120.0)
-                            .desired_height(18.0)
-                            .text(RichText::new(&r.value)),
+                    crate::view::redesign_parts::progress_sized(
+                        ui, 120.0, 18.0, r.fraction, &r.value,
                     );
                     ui.label(&r.detail);
                     ui.end_row();

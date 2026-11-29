@@ -75,21 +75,24 @@ fn tier(t: &TierCurve, i: usize, ui: &mut egui::Ui) {
 pub fn draw(s: &SurvivalReport, ui: &mut egui::Ui) {
     kit::section(ui, "True retention");
     ui.weak("Recall of mature items (stability of 21 days or more) reviewed within 20 % of their interval.");
-    ui.label(kpi_line("True retention", &s.true_retention));
-    ui.label(kpi_line("Young items (stability under 21 days)", &s.young));
-    ui.label(kpi_line("Mature items", &s.mature));
-    ui.label(kpi_line("Reviewed early", &s.early));
-    ui.label(kpi_line("Reviewed on time", &s.on_time));
-    ui.label(kpi_line("Overdue (resilience)", &s.overdue));
-    match (s.half_life_days, s.model_half_life_days, s.memory_scale) {
-        (Some(h), Some(m), Some(k)) => ui.label(format!(
-            "Your memory half-life for a typical item: about {h:.0} days (FSRS predicts {m:.0}; your memory lasts {k:.2} times as long)."
-        )),
-        (_, Some(m), _) => ui.label(format!(
-            "Memory half-life of a typical item, by FSRS: about {m:.0} days (too few reviews to measure your own)."
-        )),
-        _ => ui.weak("No half-life yet."),
-    };
+    crate::view::home_hero::card(ui, |ui| {
+        ui.set_width(ui.available_width());
+        ui.label(kpi_line("True retention", &s.true_retention));
+        ui.label(kpi_line("Young items (stability under 21 days)", &s.young));
+        ui.label(kpi_line("Mature items", &s.mature));
+        ui.label(kpi_line("Reviewed early", &s.early));
+        ui.label(kpi_line("Reviewed on time", &s.on_time));
+        ui.label(kpi_line("Overdue (resilience)", &s.overdue));
+        match (s.half_life_days, s.model_half_life_days, s.memory_scale) {
+            (Some(h), Some(m), Some(k)) => ui.label(format!(
+                "Your memory half-life for a typical item: about {h:.0} days (FSRS predicts {m:.0}; your memory lasts {k:.2} times as long)."
+            )),
+            (_, Some(m), _) => ui.label(format!(
+                "Memory half-life of a typical item, by FSRS: about {m:.0} days (too few reviews to measure your own)."
+            )),
+            _ => ui.weak("No half-life yet."),
+        };
+    });
     kit::section(ui, "Forgetting curves by stability");
     ui.weak("Recall by the time since the previous review relative to the stability (t/S), measured and predicted.");
     let mut any = false;
