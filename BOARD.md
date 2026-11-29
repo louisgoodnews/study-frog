@@ -4,7 +4,7 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (3) | Ready (1) | In progress (1/3) | Review (2) | Blocked (1) | Done (702) |
+| Backlog (4) | Ready (1) | In progress (2/3) | Review (2) | Blocked (1) | Done (701) |
 | --- | --- | --- | --- | --- | --- |
 | [TASK-0286](docs/issues/tasks/TASK-0286-profile-the-slowest-screen-and-record-it.md) Profile the slowest screen and record the profile (1) |  |  | [TASK-0282](docs/issues/tasks/TASK-0282-release-check-compares-the-reference-run-with-the-saved-baseline.md) Release check: compare the reference run with the saved baseline before tagging (1) |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
 |  |  |  |  |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
@@ -635,6 +635,7 @@
 | [STORY-0253](docs/issues/stories/STORY-0253-mid-or-post-run-bio-check-in-prompts.md) Prompt for bio check-in (eat, drink, sleep) mid-run or post-run during rehearsal (5) | done | 0/0 |
 | [STORY-0254](docs/issues/stories/STORY-0254-layman-interpretable-analysis-report-on-assistant-prompt.md) Generate a layman-interpretable analysis report from an Assistant prompt (5) | done | 0/0 |
 | [STORY-0255](docs/issues/stories/STORY-0255-achievement-unlocked-animation.md) Animate newly unlocked achievements (and companion rewards) with a celebratory reveal (3) | done | 0/0 |
+| [STORY-0256](docs/issues/stories/STORY-0256-open-and-save-a-stack-canvas-in-the-app.md) Open and save a stack's canvas in the app (5) | backlog | 0/0 |
 
 ## Epics
 
@@ -689,7 +690,7 @@
 | [EPIC-047](docs/issues/epics/EPIC-047-brand-mascot-icon-and-consolidated-navigation-ux.md) Brand mascot icon and consolidated navigation UX | done | 2/2 |
 | [EPIC-048](docs/issues/epics/EPIC-048-scriptrunner-environment-and-internal-automation-api.md) Scriptrunner environment and internal application automation API | done | 1/1 |
 | [EPIC-049](docs/issues/epics/EPIC-049-expanded-scripting-environment-dsl-job-scheduling-and-execution-logging.md) Expanded scripting environment, DSL, job scheduling, and execution logging | done | 4/4 |
-| [EPIC-050](docs/issues/epics/EPIC-050-frogcanvas-2d-spatial-concept-board.md) FrogCanvas: 2D Spatial Mind-Map and Concept Board | done | 2/2 |
+| [EPIC-050](docs/issues/epics/EPIC-050-frogcanvas-2d-spatial-concept-board.md) FrogCanvas: 2D Spatial Mind-Map and Concept Board | in_progress | 2/3 |
 | [EPIC-051](docs/issues/epics/EPIC-051-pdf-precision-area-cropping-and-split-navigation.md) PDF Precision Area Cropping and 1-Click Split Navigation | done | 2/2 |
 | [EPIC-052](docs/issues/epics/EPIC-052-continuous-priority-queue-and-anti-paralysis-slicing.md) Continuous Priority Queue and Anti-Paralysis Slicing | done | 1/1 |
 | [EPIC-053](docs/issues/epics/EPIC-053-gamified-multi-modal-recall-match-mode-and-distractors.md) Gamified and Multi-Modal Active Recall | done | 2/2 |
