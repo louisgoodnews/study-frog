@@ -14,6 +14,7 @@ pub mod analytics_leech;
 pub mod analytics_plan;
 pub mod attention;
 pub mod backup;
+pub mod bio;
 pub mod bulk;
 pub mod calibration_report;
 pub mod case_codec;

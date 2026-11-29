@@ -69,6 +69,7 @@ pub fn tabs(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             (ReportTab::Habits, "Habits"),
             (ReportTab::Leeches, "Leeches"),
             (ReportTab::Workload, "Workload"),
+            (ReportTab::Bio, "Bio"),
         ] {
             if ui
                 .selectable_label(state.explorer.tab == tab, label)
@@ -93,5 +94,6 @@ pub fn tab_name(tab: ReportTab) -> &'static str {
         ReportTab::Habits => "habits",
         ReportTab::Leeches => "leeches",
         ReportTab::Workload => "workload",
+        ReportTab::Bio => "bio",
     }
 }

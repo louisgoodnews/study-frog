@@ -2,7 +2,7 @@
 id: EPIC-078
 type: epic
 title: "Bio recording: log when the user eats, drinks, or sleeps and report on it"
-status: backlog
+status: done
 parents: []
 labels: [m14, analytics, diary, service, store, ui]
 acceptance_criteria:
@@ -27,10 +27,10 @@ Add local-first bio event recording and reporting across the stack:
    - Add a **Bio** section/tab in Reports (and/or timeline alongside Diary) showing recent bio logs, daily/weekly patterns, and study-performance correlations.
 
 ## Acceptance Criteria
-- [ ] Users can quickly record timestamped bio events for eating, drinking, and sleeping (e.g., meal/snack, hydration, sleep start/wake or duration) from StudyFrog
-- [ ] Bio events are persisted locally per vault in SQLite (with optional notes/tags or amounts) and can be viewed, edited, or deleted
-- [ ] Reports surface bio event timelines, daily/weekly summaries (last meal/drink, sleep windows/duration, hydration/meal cadence), and correlations with study/rehearsal performance
-- [ ] Diary and Home/Rehearsal can optionally reference recent bio context without cluttering core study flows
+- [x] Users can quickly record timestamped bio events for eating, drinking, and sleeping (e.g., meal/snack, hydration, sleep start/wake or duration) from StudyFrog
+- [x] Bio events are persisted locally per vault in SQLite (with optional notes/tags or amounts) and can be viewed, edited, or deleted
+- [x] Reports surface bio event timelines, daily/weekly summaries (last meal/drink, sleep windows/duration, hydration/meal cadence), and correlations with study/rehearsal performance
+- [x] Diary and Home/Rehearsal can optionally reference recent bio context without cluttering core study flows
 
 ## Design Notes
 - Strictly local-first (Invariant P8): all bio events stay in the local vault SQLite database; no external sync or telemetry.

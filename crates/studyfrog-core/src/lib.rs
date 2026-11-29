@@ -3,6 +3,7 @@
 pub mod achievement;
 pub mod appearance;
 pub mod arena;
+pub mod bio;
 pub mod choice_grading;
 pub mod civil;
 pub mod classroom;

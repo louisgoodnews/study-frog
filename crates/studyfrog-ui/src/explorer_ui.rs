@@ -28,10 +28,12 @@ pub enum ReportTab {
     Leeches,
     /// The simulated workload ahead and the exam pacers.
     Workload,
+    /// Bio recording timeline, 24h summary, and recall correlations (`EPIC-078`).
+    Bio,
 }
 
 /// The tabs by the word that names them on the command line (`--screen reports:<word>`).
-pub const TAB_WORDS: [(&str, ReportTab); 9] = [
+pub const TAB_WORDS: [(&str, ReportTab); 10] = [
     ("performance", ReportTab::Performance),
     ("memory", ReportTab::Memory),
     ("familiarity", ReportTab::Familiarity),
@@ -41,6 +43,7 @@ pub const TAB_WORDS: [(&str, ReportTab); 9] = [
     ("habits", ReportTab::Habits),
     ("leeches", ReportTab::Leeches),
     ("workload", ReportTab::Workload),
+    ("bio", ReportTab::Bio),
 ];
 
 /// The tab a word names.

@@ -51,6 +51,8 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                     crate::view::gradient_panel::band(ui);
                     if run.session.run.state == RunState::Paused {
                         paused(ui, out);
+                        ui.add_space(8.0);
+                        super::games::draw_bio_checkin(state, true, ui, out);
                     } else {
                         item_scroll(run, ui, out);
                     }

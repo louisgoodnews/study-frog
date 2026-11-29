@@ -113,6 +113,14 @@ pub fn browse(w: &mut Worker, e: EffectBrowse, now_ns: i64) -> Vec<Msg> {
         EffectBrowse::SearchItems(query) => search(w, query),
         EffectBrowse::LoadPhase2(kind, stack) => super::games::load_phase2(w, kind, stack, now_ns),
         EffectBrowse::CheckBlitz(stack) => super::games::check_blitz(w, stack, now_ns),
+        EffectBrowse::LoadBio => super::bio::load(w, now_ns),
+        EffectBrowse::LogBio {
+            kind,
+            ago_minutes,
+            duration_min,
+            label,
+        } => super::bio::log_quick(w, kind, ago_minutes, duration_min, label, now_ns),
+        EffectBrowse::DeleteBio(uid) => super::bio::delete(w, uid),
         EffectBrowse::LoadBacklinks(uid, title) => {
             return exec_doc::item_extras(w, uid, &title, now_ns);
         }

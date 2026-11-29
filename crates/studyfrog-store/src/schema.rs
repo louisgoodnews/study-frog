@@ -1,6 +1,7 @@
 //! Schema as data. See `docs/specs/storage-schema.md`.
 
 use crate::migrate::Migration;
+use crate::schema_bio::V36;
 use crate::schema_classroom::{V32, V33, V34};
 use crate::schema_diary::V23;
 use crate::schema_early::{V2, V3};
@@ -90,6 +91,11 @@ pub const MIGRATIONS: &[Migration] = &[
         version: 35,
         name: "exam scheduler plans",
         sql: V35,
+    },
+    Migration {
+        version: 36,
+        name: "bio events for eat, drink, and sleep",
+        sql: V36,
     },
 ];
 

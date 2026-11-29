@@ -210,4 +210,6 @@ pub struct State {
         Option<studyfrog_report::complexity_baseline::RetentionComplexityProfile>,
     /// Queued celebratory achievement unlock reveals (`STORY-0255`).
     pub unlock_queue: crate::achievements::UnlockQueue,
+    /// Bio recording timeline, 24h summary, and check-in prompt state (`EPIC-078`, `STORY-0253`).
+    pub bio: crate::setup::bio::BioUiState,
 }

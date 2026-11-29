@@ -249,8 +249,8 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
 - [ ] [EPIC-070](docs/issues/epics/EPIC-070-ui-redesign-gradient-dashboard-style.md) UI redesign, gradient dashboard style (`in_progress`)
 
 ## Backlog: Future Epics
-- [ ] [EPIC-078](docs/issues/epics/EPIC-078-bio-recording-eat-drink-sleep-and-reporting.md) Bio recording: log when the user eats, drinks, or sleeps and report on it
-  - [ ] [STORY-0253](docs/issues/stories/STORY-0253-mid-or-post-run-bio-check-in-prompts.md) Prompt for bio check-in (eat, drink, sleep) mid-run or post-run during rehearsal
+- [x] [EPIC-078](docs/issues/epics/EPIC-078-bio-recording-eat-drink-sleep-and-reporting.md) Bio recording: log when the user eats, drinks, or sleeps and report on it
+  - [x] [STORY-0253](docs/issues/stories/STORY-0253-mid-or-post-run-bio-check-in-prompts.md) Prompt for bio check-in (eat, drink, sleep) mid-run or post-run during rehearsal
 - [x] [EPIC-079](docs/issues/epics/EPIC-079-game-modes-for-learning-gamified-rehearsal.md) More game modes for learning: make studying and active recall feel like a game
 - [x] [EPIC-080](docs/issues/epics/EPIC-080-rehearsal-modes-new-learning-vs-active-recall-serious-games.md) Rehearsal modes: initial learning (encoding) vs. active recall grounded in serious-games science
 - [ ] [STORY-0254](docs/issues/stories/STORY-0254-layman-interpretable-analysis-report-on-assistant-prompt.md) Generate a layman-interpretable analysis report from an Assistant prompt

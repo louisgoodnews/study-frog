@@ -21,4 +21,19 @@ pub enum EffectBrowse {
     LoadPhase2(crate::setup::games::Phase2Kind, Option<String>),
     /// Check Guardrail G2 `Blitz` eligibility on the current scope.
     CheckBlitz(Option<String>),
+    /// Load bio timeline, 24h summary, and recall correlations (`EPIC-078`).
+    LoadBio,
+    /// Record a quick bio event (`EPIC-078`, `STORY-0253`).
+    LogBio {
+        /// Eat, Drink, or Sleep.
+        kind: studyfrog_core::bio::BioKind,
+        /// Minutes ago (`0` = Just now).
+        ago_minutes: u32,
+        /// Optional sleep duration in minutes.
+        duration_min: Option<u32>,
+        /// Optional short label.
+        label: Option<String>,
+    },
+    /// Delete a bio event by ULID string.
+    DeleteBio(String),
 }

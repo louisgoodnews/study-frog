@@ -19,6 +19,7 @@ pub fn tab_name(tab: ReportTab) -> &'static str {
         ReportTab::Habits => "habits",
         ReportTab::Leeches => "leeches",
         ReportTab::Workload => "workload",
+        ReportTab::Bio => "bio",
     }
 }
 

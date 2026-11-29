@@ -63,6 +63,8 @@ pub enum Msg {
     Memory(crate::setup::memory::MemoryMsg),
     /// Phase 2 serious-game and Initial Learning messages (`EPIC-079`, `EPIC-080`).
     Phase2(crate::setup::games::Phase2Msg),
+    /// Bio recording and check-in prompt messages (`EPIC-078`, `STORY-0253`).
+    Bio(crate::setup::bio::BioMsg),
     /// Run setup and rehearsal messages.
     Rehearsal(MsgRehearsal),
     /// Editing an item during rehearsal.

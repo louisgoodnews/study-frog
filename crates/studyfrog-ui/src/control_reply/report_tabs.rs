@@ -25,6 +25,7 @@ pub fn figures(state: &State, r: &ReportBundle, tab: ReportTab) -> Value {
         ReportTab::Habits => habits(r),
         ReportTab::Leeches => leeches(r),
         ReportTab::Workload => workload(state, r),
+        ReportTab::Bio => bio(state),
     }
 }
 
@@ -161,5 +162,17 @@ fn workload(state: &State, r: &ReportBundle) -> Value {
         "horizon_days": horizon, "days": days,
         "miss_probability": r.analytics.plan.miss_probability,
         "new_per_day": r.analytics.plan.new_per_day,
+    })
+}
+
+fn bio(state: &State) -> Value {
+    let Some(snap) = state.bio.snapshot.as_ref() else {
+        return Value::Null;
+    };
+    json!({
+        "events_count": snap.events.len(),
+        "drink_count_24h": snap.summary.drink_count_24h,
+        "eat_count_24h": snap.summary.eat_count_24h,
+        "sleep_minutes_24h": snap.summary.sleep_minutes_24h,
     })
 }

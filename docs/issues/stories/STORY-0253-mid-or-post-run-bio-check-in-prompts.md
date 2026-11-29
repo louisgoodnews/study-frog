@@ -2,7 +2,7 @@
 id: STORY-0253
 type: story
 title: "Prompt for bio check-in (eat, drink, sleep) mid-run or post-run during rehearsal"
-status: backlog
+status: done
 epic: EPIC-078
 parents: ['EPIC-078']
 estimate: 5
@@ -29,11 +29,11 @@ Integrate lightweight, optional bio check-in prompts into the rehearsal lifecycl
    - Persist submitted answers as `BioEvent` records linked with optional session context so Reports can correlate mid/post-run bio state with that run's accuracy and latency.
 
 ## Acceptance Criteria
-- [ ] Users can configure or trigger lightweight bio check-in prompts (when they last ate, drank, or slept) either mid-run (e.g. during a break/pause or after N items) or post-run on the rehearsal summary screen
-- [ ] Prompts are non-blocking, skippable with one click (or Escape), and never interrupt typing/answering an active card
-- [ ] Responses save directly as timestamped `BioEvent` records in the active vault and can be skipped or snoozed without losing rehearsal progress
-- [ ] Settings allow choosing prompt timing (`off`, `mid-run`, `post-run`, or `both`) and respecting recent logs so users are not re-asked when already logged recently
-- [ ] Headless UI and service tests verify mid-run/post-run prompt visibility, skip/snooze behavior, and bio event persistence
+- [x] Users can configure or trigger lightweight bio check-in prompts (when they last ate, drank, or slept) either mid-run (e.g. during a break/pause or after N items) or post-run on the rehearsal summary screen
+- [x] Prompts are non-blocking, skippable with one click (or Escape), and never interrupt typing/answering an active card
+- [x] Responses save directly as timestamped `BioEvent` records in the active vault and can be skipped or snoozed without losing rehearsal progress
+- [x] Settings allow choosing prompt timing (`off`, `mid-run`, `post-run`, or `both`) and respecting recent logs so users are not re-asked when already logged recently
+- [x] Headless UI and service tests verify mid-run/post-run prompt visibility, skip/snooze behavior, and bio event persistence
 
 ## Design Notes
 - Reuse existing post-run summary / diary prompt integration patterns in `studyfrog-ui` rather than building a separate modal system.

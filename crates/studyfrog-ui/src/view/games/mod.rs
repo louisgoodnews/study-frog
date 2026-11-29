@@ -1,10 +1,12 @@
 //! Phase 2 serious-game and Initial Learning UI views (`EPIC-079`, `EPIC-080`).
 
+mod bio;
 mod companion;
 mod encode_gate;
 mod modes;
 mod quiz_grid;
 
+pub use bio::{draw_bio_checkin, draw_bio_report};
 pub use companion::{draw_companion_card, draw_unlock_reveal};
 
 use eframe::egui;

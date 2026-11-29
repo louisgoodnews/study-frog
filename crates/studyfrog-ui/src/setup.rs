@@ -8,6 +8,7 @@ use crate::msg::Msg;
 use crate::run_state::RunView;
 use crate::state::State;
 
+pub mod bio;
 pub mod case;
 pub mod games;
 pub mod games_load;
