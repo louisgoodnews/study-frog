@@ -2,7 +2,7 @@
 id: TASK-0299
 type: task
 title: "Wizard screens after the vault, reopen from Settings, and wizard commands in the control protocol"
-status: review
+status: done
 epic: EPIC-069
 parents: ['STORY-0212']
 estimate: 5
@@ -21,10 +21,10 @@ TASK-0297 and TASK-0298 provide the step model and the downloads; this task puts
 Screens for each step, the reopen path in Settings, and the two control commands for agents.
 
 ## Acceptance Criteria
-- [ ] Wizard screens after the vault, reusing the STORY-0206 panel
-- [ ] Remote-provider step is opt-in with a data-leaves-the-machine notice
-- [ ] Settings button reruns the wizard
-- [ ] `wizard status` and `wizard step` in the control protocol
+- [x] Wizard screens after the vault, reusing the STORY-0206 panel
+- [x] Remote-provider step is opt-in with a data-leaves-the-machine notice
+- [x] Settings button reruns the wizard
+- [x] `wizard status` and `wizard step` in the control protocol
 
 ## Design Notes
 Follow the calm UI rules (`docs/specs/ui-calm.md`) and the theme tokens.

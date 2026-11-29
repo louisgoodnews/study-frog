@@ -2,7 +2,7 @@
 id: EPIC-069
 type: epic
 title: "First-run setup wizard: vault, local model (Ollama), remote provider and the MiniLM model"
-status: backlog
+status: done
 parents: []
 labels: [m14, slm, ui, tooling]
 acceptance_criteria:
@@ -23,11 +23,11 @@ chooser, the hardware audit and Ollama status of STORY-0206, the remote provider
 `ureq` download code in `studyfrog-net`.
 
 ## Acceptance Criteria
-- [ ] Steps after the vault: local model (Ollama), remote provider, MiniLM, summary; each step can be skipped and the wizard can be left at any time
-- [ ] Local-model step shows the STORY-0206 audit and the suggestions for this machine, with the reason for each rank
-- [ ] Remote-provider step is opt-in and states that the text sent for scoring leaves the machine
-- [ ] MiniLM and suggested model downloads each show size and source and start only on a click; progress and failure are shown; checksums are verified
-- [ ] Wizard can be run again from Settings
+- [x] Steps after the vault: local model (Ollama), remote provider, MiniLM, summary; each step can be skipped and the wizard can be left at any time
+- [x] Local-model step shows the STORY-0206 audit and the suggestions for this machine, with the reason for each rank
+- [x] Remote-provider step is opt-in and states that the text sent for scoring leaves the machine
+- [x] MiniLM and suggested model downloads each show size and source and start only on a click; progress and failure are shown; checksums are verified
+- [x] Wizard can be run again from Settings
 
 ## Design Notes
 - Downloads use the Hugging Face source for the MiniLM model: `sentence-transformers/all-MiniLM-L6-v2` (config.json, tokenizer.json, model.safetensors) into `~/.local/share/studyfrog/models/all-MiniLM-L6-v2`, the folder the candle tests read. The same files were installed by hand on 2026-11-25.

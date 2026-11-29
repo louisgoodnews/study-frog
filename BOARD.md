@@ -4,10 +4,10 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (8) | Ready (1) | In progress (0/3) | Review (23) | Blocked (1) | Done (677) |
+| Backlog (7) | Ready (1) | In progress (0/3) | Review (21) | Blocked (1) | Done (680) |
 | --- | --- | --- | --- | --- | --- |
 | [TASK-0286](docs/issues/tasks/TASK-0286-profile-the-slowest-screen-and-record-it.md) Profile the slowest screen and record the profile (1) |  |  | [TASK-0282](docs/issues/tasks/TASK-0282-release-check-compares-the-reference-run-with-the-saved-baseline.md) Release check: compare the reference run with the saved baseline before tagging (1) |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
-|  |  |  | [TASK-0299](docs/issues/tasks/TASK-0299-first-run-wizard-screens-settings-and-control.md) Wizard screens after the vault, reopen from Settings, and wizard commands in the control protocol (5) |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
+|  |  |  |  |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
 |  |  |  |  |  | [BUG-0003](docs/issues/bugs/BUG-0003-create-dialog-header-is-crowded-when-the-dialog-is-small.md) Create dialog header is crowded when the dialog is small (2) |
 |  |  |  |  |  | [BUG-0004](docs/issues/bugs/BUG-0004-the-streak-on-home-is-cramped.md) The streak on Home is cramped (2) |
 |  |  |  |  |  | [BUG-0005](docs/issues/bugs/BUG-0005-the-exit-button-is-cut-off-at-the-window-edge.md) The exit button is cut off at the window edge (2) |
@@ -358,6 +358,7 @@
 |  |  |  |  |  | [TASK-0296](docs/issues/tasks/TASK-0296-split-ui-msg-and-effect-into-per-area-enums.md) Split the UI Msg and Effect enums into per-area sub-enums (2) |
 |  |  |  |  |  | [TASK-0297](docs/issues/tasks/TASK-0297-first-run-wizard-step-model.md) Wizard step model: pure state of the optional steps from settings and installed models (3) |
 |  |  |  |  |  | [TASK-0298](docs/issues/tasks/TASK-0298-confirmed-model-downloads-with-checksums.md) Confirmed model downloads: MiniLM and suggested models, sizes, checksums and retry (5) |
+|  |  |  |  |  | [TASK-0299](docs/issues/tasks/TASK-0299-first-run-wizard-screens-settings-and-control.md) Wizard screens after the vault, reopen from Settings, and wizard commands in the control protocol (5) |
 |  |  |  |  |  | [TASK-0300](docs/issues/tasks/TASK-0300-vault-pair-extraction-and-sampling-in-service.md) Vault flashcard and question pair extraction and sampling in studyfrog-service (2) |
 |  |  |  |  |  | [TASK-0301](docs/issues/tasks/TASK-0301-wire-match-load-pairs-worker-effect.md) Wire MatchEffect::LoadPairs worker job and remove biology demo fallback (2) |
 |  |  |  |  |  | [TASK-0302](docs/issues/tasks/TASK-0302-match-scope-selector-pair-count-and-new-round-hud.md) Match mode scope selector, pair-count picker, and Restart vs New Round HUD (2) |
@@ -590,7 +591,7 @@
 | [STORY-0209](docs/issues/stories/STORY-0209-ai-teacher-and-simulated-student-lecture-orchestration.md) AI teacher and simulated student lecture orchestration (local and remote models) (5) | done | 2/2 |
 | [STORY-0210](docs/issues/stories/STORY-0210-individual-and-group-task-assignments-turn-in-and-grading.md) Individual and group task assignments, turn-in workflow, and automated grading (5) | done | 2/2 |
 | [STORY-0211](docs/issues/stories/STORY-0211-classroom-chat-ui-session-browser-and-assignment-workspace.md) Classroom-chat UI, session browser, and assignment submission workspace (5) | done | 4/4 |
-| [STORY-0212](docs/issues/stories/STORY-0212-first-run-wizard-optional-model-setup.md) First-run wizard: optional model setup after the vault, with confirmed downloads (5) | review | 2/3 |
+| [STORY-0212](docs/issues/stories/STORY-0212-first-run-wizard-optional-model-setup.md) First-run wizard: optional model setup after the vault, with confirmed downloads (5) | done | 3/3 |
 | [STORY-0213](docs/issues/stories/STORY-0213-redesign-visual-tokens-for-cards-rings-gradients-and-rail.md) Redesign visual tokens: cards, stat rings, gradient headline cards, avatars and the navigation rail (5) | done | 0/0 |
 | [STORY-0214](docs/issues/stories/STORY-0214-home-screen-in-the-redesign-style.md) Home in the redesign style: headline card, statistic ring, card lists and the rail (5) | done | 0/0 |
 | [STORY-0215](docs/issues/stories/STORY-0215-stack-page-in-the-redesign-style.md) Stack page in the redesign style: header, tab rail, summary cards and the ring (5) | done | 0/0 |
@@ -707,7 +708,7 @@
 | [EPIC-066](docs/issues/epics/EPIC-066-learn-mode-research-platform.md) Learn-mode research platform: visual node-based technique editor | done | 1/1 |
 | [EPIC-067](docs/issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement | ready | 2/5 |
 | [EPIC-068](docs/issues/epics/EPIC-068-classroom-simulation-with-ai-teacher-and-students.md) Classroom simulation: AI-driven lectures, simulated students, group tasks, and graded submissions | done | 4/4 |
-| [EPIC-069](docs/issues/epics/EPIC-069-first-run-setup-wizard.md) First-run setup wizard: vault, local model (Ollama), remote provider and the MiniLM model | backlog | 0/1 |
+| [EPIC-069](docs/issues/epics/EPIC-069-first-run-setup-wizard.md) First-run setup wizard: vault, local model (Ollama), remote provider and the MiniLM model | done | 1/1 |
 | [EPIC-070](docs/issues/epics/EPIC-070-ui-redesign-gradient-dashboard-style.md) UI redesign in the style of the owner's reference dashboards (gradients, card grids, stat rings, light and dark) | done | 6/6 |
 | [EPIC-071](docs/issues/epics/EPIC-071-in-house-logging-and-debugging.md) In-house logging and debugging: studyfrog-log and studyfrog-debug, written without external crates | done | 1/1 |
 | [EPIC-072](docs/issues/epics/EPIC-072-choice-questions-single-and-multiple-select.md) Choice questions in rehearsal: single choice and multiple select | backlog | 5/8 |

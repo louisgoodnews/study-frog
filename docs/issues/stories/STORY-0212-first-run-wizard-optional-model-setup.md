@@ -2,7 +2,7 @@
 id: STORY-0212
 type: story
 title: "First-run wizard: optional model setup after the vault, with confirmed downloads"
-status: review
+status: done
 epic: EPIC-069
 parents: ['EPIC-069']
 estimate: 5
@@ -21,9 +21,9 @@ A pure step model (TASK-0297), confirmed downloads with checksums (TASK-0298), a
 protocol hooks (TASK-0299).
 
 ## Acceptance Criteria
-- [ ] Optional steps after the vault, each skippable
-- [ ] Confirmed, checksum-verified downloads with retry
-- [ ] Reopen from Settings and from the control protocol
+- [x] Optional steps after the vault, each skippable
+- [x] Confirmed, checksum-verified downloads with retry
+- [x] Reopen from Settings and from the control protocol
 
 ## Design Notes
 Step order: local model, remote provider, MiniLM, summary. Remote providers are opt-in.
