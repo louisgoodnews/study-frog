@@ -237,8 +237,8 @@ Before any serious-game feature ships, its Serious Game Mechanic (SGM) must trac
 - **Objective:** Satisfy [learn-mode-proposal](../research/learn-mode-proposal.md) and `SG-RISK-04` methodological rigor (`Sitzmann 2011`, `All et al. 2014`) before enabling any `ScheduleEffect::UpdateSchedule` bridge from new serious-game modes.
 - **Scope & Crate Boundaries:** Opt-in counterbalanced cohort/washout analysis using `V31` `learn_run` / `learn_step` telemetry + `studyfrog-report::{retention_survival, calibration, backtest}` comparing held-out delayed recall (`>= 7` days) against standard active recall (`RunMode::Flip` / `Answer`).
 - **Exit Criteria:**
-  - [ ] Held-out delayed-retention comparison shows non-inferior or positive retention (`d >= 0`) without inflating FSRS stability or calibration bias.
-  - [ ] Explicit opt-in ADR/spec records which game modes qualify for `update_schedule` (`All et al. 2016` reporting checklist).
+  - [x] Held-out delayed-retention comparison shows non-inferior or positive retention (`d >= 0`) without inflating FSRS stability or calibration bias.
+  - [x] Explicit opt-in ADR/spec records which game modes qualify for `update_schedule` (`All et al. 2016` reporting checklist).
 - **KPIs:** Held-out delayed recall accuracy at 7d/21d, FSRS `calibration_bias`, time-on-due-cards ratio, zero leakage across `BUILTIN_RUNS`.
 
 ---

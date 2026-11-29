@@ -127,6 +127,7 @@ pub mod report_extras;
 pub mod reports;
 pub mod rerate;
 pub mod restore;
+pub mod retention_gate;
 pub mod review_plan;
 pub mod run_history;
 pub mod schedule;

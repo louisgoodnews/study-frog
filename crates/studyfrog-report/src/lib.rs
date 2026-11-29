@@ -20,6 +20,7 @@ pub mod latency;
 pub mod leech;
 pub mod replay;
 pub mod retention;
+pub mod retention_gate;
 pub mod retention_survival;
 pub mod session_log;
 pub mod sim_engine;
