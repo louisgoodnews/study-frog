@@ -22,9 +22,9 @@ The choice data and grading come from STORY-0220 and STORY-0221; this story puts
 Draw the choice in the rehearsal card in the redesign style (EPIC-070), handle the keys, and add the two control commands.
 
 ## Acceptance Criteria
-- [ ] Radio and checkbox options, Submit, Enter and number keys
-- [ ] Result view with correct options marked
-- [ ] Control commands `rehearse choose` and `rehearse submit`
+- [x] Radio and checkbox options, Submit, Enter and number keys
+- [x] Result view with correct options marked
+- [x] Control commands `rehearse choose` and `rehearse submit`
 - [ ] Screenshot check in both themes
 
 ## Design Notes

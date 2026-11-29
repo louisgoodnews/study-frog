@@ -2,6 +2,7 @@
 //! before the answer, the marked options after it, and the keys that pick them.
 
 use super::*;
+use eframe::egui::{CornerRadius, Stroke};
 use studyfrog_core::uid::Uid;
 use studyfrog_md::choice::{ChoiceBlock, is_multiple};
 
@@ -150,16 +151,47 @@ fn answering(
     ui.add_space(4.0);
 }
 
-/// The options after the answer: correct ones in the success colour, wrong picks in the danger colour.
+/// The options after the answer, drawn as the mock exam's result is: correct options in the success
+/// colour on a tinted fill, wrong picks in the danger colour, the rest plain. The marks and the notes
+/// are in words too, so the result does not rest on colour alone.
 fn answered(block: &ChoiceBlock, picked: &[bool], ui: &mut egui::Ui) {
     let p = palette_of(ui);
     for (i, option) in block.options.iter().enumerate() {
-        let (color, note) = match (option.correct, picked[i]) {
-            (true, true) => (p.success, " (correct, and you chose it)"),
-            (true, false) => (p.success, " (correct)"),
-            (false, true) => (p.danger, " (wrong, and you chose it)"),
-            (false, false) => (p.text_weak, ""),
+        let (fill, stroke, color, mark, note) = match (option.correct, picked[i]) {
+            (true, true) => (
+                tint(p.success, 40),
+                Stroke::new(2.0, p.success),
+                p.success,
+                "+ ",
+                " (correct, and you chose it)",
+            ),
+            (true, false) => (
+                tint(p.success, 40),
+                Stroke::new(2.0, p.success),
+                p.success,
+                "+ ",
+                " (correct)",
+            ),
+            (false, true) => (
+                tint(p.danger, 40),
+                Stroke::new(2.0, p.danger),
+                p.danger,
+                "x ",
+                " (wrong, and you chose it)",
+            ),
+            (false, false) => (p.surface, Stroke::new(1.0, p.border), p.text_weak, "  ", ""),
         };
-        ui.label(RichText::new(format!("{}{note}", option.text)).color(color));
+        let label = format!("{mark}{}{note}", option.text);
+        // A framed row, not a button: the result is read, not clicked.
+        egui::Frame::new()
+            .fill(fill)
+            .stroke(stroke)
+            .corner_radius(CornerRadius::same(6))
+            .inner_margin(egui::Margin::symmetric(10, 8))
+            .show(ui, |ui| {
+                ui.set_min_width(ui.available_width());
+                ui.label(RichText::new(label).color(color).strong());
+            });
+        ui.add_space(4.0);
     }
 }

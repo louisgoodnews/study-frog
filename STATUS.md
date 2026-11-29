@@ -15,7 +15,7 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, issue and board checks).
 
 ## Active work (2026-11-29)
-- **Active task:** None. `EPIC-069` (first-run wizard, `TASK-0299`, `STORY-0212`) completed and closed on 2026-11-29.
+- **Active task:** `STORY-0222` (EPIC-072, choice rendering in the rehearsal card) in `review`; its 1280x800 light/dark screenshot check is still open.
 - **Board** ([BOARD.md](BOARD.md), as last generated): Done 677, In progress 0, Ready 1 (`EPIC-067`), Review 23, Blocked 1, Backlog 8 (710 total). Regenerated with `scripts/board.sh` on 2026-11-29.
 - **Performance benchmarking (EPIC-067, ready):**
   - Done: `STORY-0201` (`TASK-0277`, `TASK-0278`, `TASK-0279` interleaved paired runs verified on `homebox-ref`, `ADR 0014`), `STORY-0204` (`TASK-0283` `--frame-times`, `TASK-0284` scripted 10k-vault & 10k+cards visits verified live on `DISPLAY=:0`, baselines in `docs/benchmarks/frame-time-1.4.0/`), and `TASK-0285` (`dhat` allocation tests verified under `RUST_MIN_STACK=16777216`).
