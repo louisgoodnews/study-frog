@@ -12,6 +12,7 @@ acceptance_criteria:
   - "Moving, linking, adding and removing canvas nodes is saved to _canvas.toml, written atomically, and the layout is shown again after the app is restarted"
   - "A _canvas.toml that cannot be parsed shows a readable error on the screen and is never overwritten"
   - "A failed save is reported in the notification centre and the in-memory layout is kept, so no edit is lost"
+  - "Canvas edits can be undone with the vault's existing undo entries"
   - "A test round-trips a canvas through the app's load and save functions, and the screenshot name canvas:<stack> shows a loaded canvas in both themes"
 ---
 
@@ -42,5 +43,4 @@ format and the UI's interactions do not change. Writes use the same atomic-write
 - EPIC-050 (reopened for this story); STORY-0153 and STORY-0154 (done); STORY-0240 (done).
 
 ## Open Questions
-- Which stack the Canvas screen opens when several are available, and whether the screen should offer a stack picker.
-- Whether canvas edits should be undoable in the first release.
+- Resolved 2026-11-29 by the owner: the Canvas screen opens the last used stack, falling back to the first stack with a canvas. Canvas edits are undoable in the first release, using the existing undo entries.

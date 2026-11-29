@@ -53,3 +53,6 @@ Open questions below are for the owner.
 ## Open Questions
 - Which modalities are in scope for v1.0.0, and which wait for later phases?
 - How should a modality choice be measured without a separate study trial in the app?
+
+## Decisions
+- 2026-11-29, owner: the report is accepted as done on its secondary sources. Read the primary papers before quoting an effect size.

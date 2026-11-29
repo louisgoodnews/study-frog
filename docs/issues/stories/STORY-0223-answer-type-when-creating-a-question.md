@@ -38,3 +38,6 @@ the option template.
 
 ## Open Questions
 - None. Answer type in the front matter: decided 2026-11-25.
+
+## Decisions
+- 2026-11-29, owner: the placeholder text "Option 1" and "Option 2" for a new option is kept.
