@@ -2,7 +2,7 @@
 id: STORY-0261
 type: story
 title: "Evidence copy in the app"
-status: backlog
+status: in_progress
 epic: EPIC-082
 parents: ['EPIC-082']
 estimate: 2
