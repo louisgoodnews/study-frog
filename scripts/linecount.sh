@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 limit="${1:-250}"
-over=$(find . -name '*.rs' -not -path './target/*' -not -path './.git/*' -print0 \
+over=$(find . -name '*.rs' -not -path './target/*' -not -path './.git/*' -not -path './.claude/*' -print0 \
   | while IFS= read -r -d '' f; do printf '%s\t%s\n' "$(wc -l < "$f")" "$f"; done \
   | awk -F'\t' -v l="$limit" '$1 > l' | sort -rn)
 if [ -n "$over" ]; then

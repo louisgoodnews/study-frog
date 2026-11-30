@@ -7,7 +7,11 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Fixed
+- **Line-count gate ignores linked worktrees (`TASK-0317`, `scripts/linecount.sh`)**: `scripts/check.sh` scanned `.claude/`, so a worktree's build output and in-progress files over 250 lines failed the gate on `main`. The scan now skips `.claude/`.
+
 ### Changed
+- **Status records reconciled (`TASK-0317`, `STATUS.md`, `docs/roadmap/ROADMAP.md`, `EPIC-083`)**: the status documents now match the issue files. `EPIC-083` is `backlog` rather than `blocked`: its blocker said the reference-machine measurements were not possible from the container, which was wrong. Nothing for it has been measured yet.
 - **Item editor closed (`STORY-0234`, `EPIC-073`)**: the screenshot check at 1280 by 800 in light and dark now passes, captured with an isolated `STUDYFROG_HOME` after the `--size` fix from batch B2. The item page shows the gradient title, cards and controls without clipping in both themes.
 
 ### Fixed
