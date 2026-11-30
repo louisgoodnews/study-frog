@@ -6,7 +6,7 @@ status: backlog
 parents: []
 labels: [m14, docs, slm]
 acceptance_criteria:
-  - 'A research note in docs/research/ compares local speech-to-text (speech comprehension) and text-to-speech (speech emission) models on accuracy for the target languages, model size, memory, latency on the owner''s machine, licence and offline use'
+  - 'A research note in docs/research/ compares local speech-to-text (speech comprehension) and text-to-speech (speech emission) models on accuracy for the target languages, model size, memory, latency on the owner''s machine, licence and offline use (latency and memory measured for Whisper small on candle by STORY-0262; other models not yet)'
   - 'The note states the privacy position: audio never leaves the machine unless the user opts in, with the same provider rules as the assistant'
   - 'A build-versus-buy comparison (P10) records which parts are built on an existing runtime crate and which are not, with the reason'
   - 'A strategy sets out where voice fits: spoken answers in rehearsal, reading cards aloud, dictating notes; with the failure behaviour (no model installed, no microphone)'
@@ -23,7 +23,7 @@ StudyFrog has a local model path (the assistant and the classroom run on Ollama-
 - Plan the first use: spoken answers in rehearsal, graded by the existing choice and typed-answer rules (EPIC-072 and the rehearsal grading).
 
 ## Acceptance Criteria
-- [ ] A research note compares local speech models on accuracy, size, memory, latency, licence and offline use
+- [ ] A research note compares local speech models on accuracy, size, memory, latency, licence and offline use (latency and memory: Whisper small on candle measured by STORY-0262, not yet the other models)
 - [x] The privacy and consent position is stated
 - [x] A build-versus-buy comparison is recorded (P10)
 - [x] A strategy sets out where voice fits and how failures are handled
@@ -43,6 +43,12 @@ StudyFrog has a local model path (the assistant and the classroom run on Ollama-
   (candle first, sherpa-onnx as the alternative). Piper is not the default: its engine is GPL-3.0 and its upstream repo is
   archived. Voice is push-to-talk only in the first release, and every failure falls back to text. Latency and memory on
   the reference machine are not yet measured; criterion 1 stays open until story 1 below runs.
+- **2026-11-30 spike (`STORY-0262`, `docs/benchmarks/speech-spike-2026-11-30/results.md`).** Whisper small on candle, CPU,
+  on the reference machine (not idle: load 6 to 36, governor `powersave`). Peak RSS 1.91 GB. Real-time factor median 1.98
+  (German, 5 runs) and 1.55 (English, 5 runs), so a 10-second answer takes about 13 to 20 seconds. WER 1.7% (German) and 13.0%
+  (English) on 3 FLEURS clips per language, a small indication only. Candle is a no-go for push-to-talk latency as measured;
+  sherpa-onnx is not yet measured. Criterion 1 stays open: the note still has to compare the other models, and only Whisper small
+  has numbers.
 - Follow-up stories (proposed; issue files not yet created). Each needs its own acceptance criteria and the benchmark plan
   is in `docs/contributing/BENCHMARKING.md` terms:
   1. **Spike: local Whisper on the reference machine.** Acceptance: real-time factor, peak memory and German and English

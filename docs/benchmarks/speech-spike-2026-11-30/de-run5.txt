@@ -1,0 +1,5 @@
+# load_1m_before=12.28 busy_processes_over_10pct_before=6 exit=0
+clip=de_de_1586.wav audio_s=12.96 proc_s=27.285 rtf=2.105 text=Ihr erstes war der Slalom, bei dem sie in ihrem ersten Lauf ein Did not finish erhielt. 36 der 116 Teilnehmer erzielten in diesem Rennen das gleiche Ergebnis.
+clip=de_de_1588.wav audio_s=11.34 proc_s=20.275 rtf=1.788 text=Laut Polizei wird der Fahrer des Fahrzeugs, das den Fotografen angefahren hat, wahrscheinlich nicht angeklagt werden.
+clip=de_de_1581.wav audio_s=9.00 proc_s=14.941 rtf=1.660 text=Der Amazonas ist auch der breiteste Fluss der Erde, teilweise bis zu sechs Malen breit.
+run=lang:de clips:3 audio_s=33.30 proc_s=62.502 rtf=1.8769 load_s=4.852 peak_rss_kib=1910432

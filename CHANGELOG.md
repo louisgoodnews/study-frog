@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- **Speech spike: Whisper small on candle, measured on the reference machine (`STORY-0262`, `EPIC-083`, `tools/speech-spike`, `docs/benchmarks/speech-spike-2026-11-30`)**: real-time factor 1.98 (German) and 1.55 (English), peak memory 1.91 GB, WER 1.7% and 13.0% on 3 clips each. A standalone tool, not a product dependency; candle is a no-go for push-to-talk latency as measured.
 - **Presentation choice per deck (`STORY-0258`, `studyfrog-config`, `studyfrog-service`, `studyfrog-ui`)**: each deck can be set to text first (the default) or text with a diagram from its stack page's More actions menu. The choice is stored as `presentation` in `_stack.toml`. The diagram choice is saved only: the card view has no diagram rendering yet.
 
 ### Fixed

@@ -1,0 +1,20 @@
+de de_de_1586.wav ref_words=28 errors=0 wer=0.000
+  ref: ihr erstes war der slalom bei dem sie in ihrem ersten lauf ein did not finish erhielt 36 der 116 teilnehmer erzielten in diesem rennen das gleiche ergebnis
+  hyp: ihr erstes war der slalom bei dem sie in ihrem ersten lauf ein did not finish erhielt 36 der 116 teilnehmer erzielten in diesem rennen das gleiche ergebnis
+de de_de_1588.wav ref_words=16 errors=0 wer=0.000
+  ref: laut polizei wird der fahrer des fahrzeugs das den fotografen angefahren hat wahrscheinlich nicht angeklagt werden
+  hyp: laut polizei wird der fahrer des fahrzeugs das den fotografen angefahren hat wahrscheinlich nicht angeklagt werden
+de de_de_1581.wav ref_words=15 errors=1 wer=0.067
+  ref: der amazonas ist auch der breiteste fluss der erde teilweise bis zu sechs meilen breit
+  hyp: der amazonas ist auch der breiteste fluss der erde teilweise bis zu sechs malen breit
+de TOTAL ref_words=59 errors=1 wer=0.017
+en en_us_1548.wav ref_words=15 errors=0 wer=0.000
+  ref: when you call someone who is thousands of miles away you are using a satellite
+  hyp: when you call someone who is thousands of miles away you are using a satellite
+en en_us_1620.wav ref_words=33 errors=7 wer=0.212
+  ref: now widely available throughout the archipelago javanese cuisine features an array of simply seasoned dishes the predominant flavorings the javanese favor being peanuts chillies sugar especially javanese coconut sugar and various aromatic spices
+  hyp: now widely available throughout the archi palago japanese cuisine features an array of simply seasoned dishes the predominant flavorings the japanese favor being peanut chilies sugar especially japanese coconut sugar and various aromatic spices
+en en_us_1510.wav ref_words=21 errors=2 wer=0.095
+  ref: the u n also hopes to finalize a fund to help countries affected by global warming to cope with the impacts
+  hyp: the un also hopes to finalize a fund to help countries affected by global warming to cope with the impacts
+en TOTAL ref_words=69 errors=9 wer=0.130

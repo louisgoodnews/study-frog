@@ -125,7 +125,7 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
 ## Next
 - **Owner action (`EPIC-067`):** run `scripts/bench-spread.sh` under controlled root CPU/thermal hygiene and decide the provisional budget updates (`STORY-0203`); install `perf` or `cargo-flamegraph` to unblock `TASK-0286` (`STORY-0205`). `TASK-0282` and `STORY-0201`/`TASK-0279`, `STORY-0204`/`TASK-0283`/`TASK-0284` are `done`.
 - **In progress:** `EPIC-082` (its follow-ups `STORY-0259` and `STORY-0260` are backlog). Next unit of work: STORY-0259, then STORY-0260, which depends on it.
-- **Next research step (`EPIC-083`, backlog):** the local Whisper spike on this machine (`ADR 0014` reference hardware). It needs its own story, the model downloads and a `bench-speech` script; no latency or memory figure exists yet.
+- **Next research step (`EPIC-083`, backlog):** `STORY-0262` (Whisper spike, in progress on branch `research/epic-083-whisper-spike`) measured Whisper small on candle on this machine: real-time factor 1.55 to 1.98, peak 1.91 GB, WER 1.7% (German) and 13.0% (English) on 3 clips each. Open flag: its criterion 2 (candle against sherpa-onnx) needs a sherpa-onnx run; the machine was shared during the runs (governor `powersave`).
 - **Next product work:** `EPIC-084` (touch PDF editor) is backlog; `priority-list.md` has the order.
 
 ## Using the app now

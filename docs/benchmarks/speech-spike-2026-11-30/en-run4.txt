@@ -1,0 +1,5 @@
+# load_1m_before=8.91 busy_processes_over_10pct_before=4 exit=0
+clip=en_us_1548.wav audio_s=6.54 proc_s=10.321 rtf=1.578 text=When you call someone who is thousands of miles away, you are using a satellite.
+clip=en_us_1620.wav audio_s=16.38 proc_s=18.675 rtf=1.140 text=Now widely available throughout the Archi Palago, Japanese cuisine features an array of simply seasoned dishes, the predominant flavorings, the Japanese favor being peanut chilies, sugar, especially Japanese coconut sugar, and various aromatic spices.
+clip=en_us_1510.wav audio_s=7.92 proc_s=10.866 rtf=1.372 text=The UN also hopes to finalize a fund to help countries affected by global warming to cope with the impacts.
+run=lang:en clips:3 audio_s=30.84 proc_s=39.862 rtf=1.2925 load_s=1.086 peak_rss_kib=1911008
