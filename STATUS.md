@@ -1,6 +1,6 @@
 # Status
 
-**Phase:** 1.4.0 released (2026-11-26, tag `v1.4.0`). The `v1.0.0` tag exists (2026-11-25), but its benchmark release check (TASK-0282) is still in review. **Branch:** `main`.
+**Phase:** 1.4.0 released (2026-11-26, tag `v1.4.0`). The `v1.0.0` tag exists (2026-11-25); its benchmark release check (TASK-0282) is done. **Branch:** `main`.
 Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release notes: `docs/RELEASE_NOTES_<version>.md`.
 
 ## What exists
@@ -14,16 +14,18 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
   and FrogScript automation.
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, issue and board checks).
 
-## Active work (2026-11-29)
-- **Active task:** open work is EPIC-050 and EPIC-083 below. Closed 2026-11-29: EPIC-069 (wizard), EPIC-072 (choice questions), EPIC-073 (redesign), EPIC-082, STORY-0202, TASK-0282, STORY-0222 to STORY-0224, STORY-0234 to STORY-0242, STORY-0257. In progress: EPIC-050 (canvas, STORY-0256 open) and EPIC-083 (voice research, measurements open).
-- **Board** ([BOARD.md](BOARD.md), as last generated): Done 677, In progress 0, Ready 1 (`EPIC-067`), Review 23, Blocked 1, Backlog 8 (710 total). Regenerated with `scripts/board.sh` on 2026-11-29.
+## Active work (2026-11-30)
+- **Open work (counted from `docs/issues/` on 2026-11-30):** 717 issues, 703 done, 14 open. In progress 3 of the WIP limit 3: EPIC-050 (FrogCanvas; STORY-0256 open, see below), EPIC-082 (learner-types research, reopened until STORY-0258 to STORY-0261 are done) and TASK-0317 (this reconciliation). Ready 1: EPIC-067. Blocked 1: STORY-0203. Backlog 9: EPIC-083, EPIC-084, STORY-0205, STORY-0256, STORY-0258 to STORY-0261, TASK-0286. Review 0.
+- **Board** ([BOARD.md](BOARD.md)) regenerated with `scripts/board.sh` on 2026-11-30; `board --check` passes.
+- **Closed on 2026-11-29:** EPIC-069 (wizard), EPIC-072 (choice questions), EPIC-073 (redesign), STORY-0202, TASK-0282, STORY-0222 to STORY-0224, STORY-0234 to STORY-0242, STORY-0257.
+- **STORY-0256 (canvas open and save) is not in `main`:** its work is uncommitted in the linked worktree `.claude/worktrees/agent-acf1472900c2eada0` (branch `feat/story-0256-canvas-open-save`, 23 changed files). That worktree's `BOARD.md`, `STATUS.md` and `CHANGELOG.md` edits will conflict with `main` when it is merged.
 - **Performance benchmarking (EPIC-067, ready):**
   - Done: `STORY-0201` (`TASK-0277`, `TASK-0278`, `TASK-0279` interleaved paired runs verified on `homebox-ref`, `ADR 0014`), `STORY-0204` (`TASK-0283` `--frame-times`, `TASK-0284` scripted 10k-vault & 10k+cards visits verified live on `DISPLAY=:0`, baselines in `docs/benchmarks/frame-time-1.4.0/`), and `TASK-0285` (`dhat` allocation tests verified under `RUST_MIN_STACK=16777216`).
-  - In review: `STORY-0202` / `TASK-0282` (release check awaiting written owner acceptance).
+  - Done: `STORY-0202` / `TASK-0282` (release check; closed 2026-11-29).
   - Blocked: `STORY-0203` (controlled root CPU/thermal hygiene 10-run idle spread and owner budget replacement decisions).
-  - Backlog: `STORY-0205` / `TASK-0286` (slowest-screen `rehearse` profile blocked because `perf` and `cargo-flamegraph` are not installed).
+  - Backlog: `STORY-0205` / `TASK-0286` (slowest-screen `rehearse` profile; `perf` and `cargo-flamegraph` are not installed, checked 2026-11-30 with `command -v`).
 - **UI redesign (`EPIC-070`, done):** `STORY-0217` (rehearsal answer-text APCA test `rehearsal_answer_apca.rs`, `item_look::card_readable` guard, and populated `1280x800` light/dark screenshots including live `ctl` `summary`) and `STORY-0218` (Reports `home_hero::card` framing, `rail::buttons` tab strip, `s.ring_track`/`s.ring_fill` bars, `"bio"` control parity, and `1280x800` light/dark screenshots across all 10 tabs) verified and closed.
-- **Status conflicts to resolve:** EPIC-073 (whole-app redesign) is `backlog` in its file, but CHANGELOG 1.1.0 records its stories as shipped. EPIC-069 (first-run wizard) is `backlog`, while TASK-0299 (wizard screens) is in review.
+- **Status conflicts:** resolved 2026-11-30 (TASK-0317). EPIC-069, EPIC-072 and EPIC-073 are `done` in their files; the status documents had called them open.
 
 - **STORY-0254 (EPIC-030, in progress):** "My progress" tab in the Assistant, grounded in the vault's measured numbers. Open flags: no "Save as Note" yet; no button on the Reports header; no offline template summary when no model is connected (the copyable prompt is the fallback); retention target is not quoted.
 
@@ -117,13 +119,13 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
 - **Performance:** lowest-recall queue building is 3.9 ms for 10k items (a `powf` per comparison).
 - **Extensions** are compiled in (no plugin loading, no sandbox); an extension cannot keep settings or state.
 - Macro-generated impl detection in `repo-lint` is heuristic. Citations marked `[u]` in `docs/research/` are
-  unverified from memory. The remote `origin` exists (github.com/louisgoodnews/study-frog); CI has not run on this code yet.
+  unverified from memory. The remote `origin` is github.com/louisgoodnews/study-frog. CI (`.github/workflows/ci.yml`) runs on each push to `main`; the last five runs on `main` succeeded (checked 2026-11-30 with `gh run list`).
 
 ## Next
-- **Owner action (`EPIC-067`):** provide written sign-off or repeat-run resolution for `TASK-0282` (`STORY-0202`), run `scripts/bench-spread.sh` under controlled root CPU/thermal hygiene and decide provisional budget updates (`STORY-0203`), and install `perf` or `cargo-flamegraph` to unblock `TASK-0286` (`STORY-0205`). (`STORY-0201`/`TASK-0279` and `STORY-0204`/`TASK-0283`/`TASK-0284` are now `done`.)
-- **In progress:** None (`EPIC-070` completed; next open item in `priority-list.md` is `EPIC-069` / `STORY-0212` / `TASK-0299`).
-- **Decide:** whether the uncommitted Match-mode and research work goes into a release. Then commit it with its board updates.
-- **Backlog:** EPIC-078 to EPIC-081 (bio recording, game modes, rehearsal modes, companion frog), plus STORY-0254 and STORY-0255.
+- **Owner action (`EPIC-067`):** run `scripts/bench-spread.sh` under controlled root CPU/thermal hygiene and decide the provisional budget updates (`STORY-0203`); install `perf` or `cargo-flamegraph` to unblock `TASK-0286` (`STORY-0205`). `TASK-0282` and `STORY-0201`/`TASK-0279`, `STORY-0204`/`TASK-0283`/`TASK-0284` are `done`.
+- **In progress:** `TASK-0317` (this reconciliation, `EPIC-001`), `EPIC-082` (learner-types research: its follow-up stories `STORY-0258` to `STORY-0261` are backlog), and `EPIC-050` (`STORY-0256` in its worktree, see above).
+- **Next research step (`EPIC-083`, backlog):** the local Whisper spike on this machine (`ADR 0014` reference hardware). It needs the model downloads and a `bench-speech` script; no latency or memory figure exists yet.
+- **Next product work:** `EPIC-084` (touch PDF editor) is backlog; `priority-list.md` has the order.
 
 ## Using the app now
 `cargo run -p studyfrog-app`: pick a vault folder, create a stack and cards, set up a run (any order or filter),

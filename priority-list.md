@@ -5,7 +5,7 @@ kept by hand next to the generated [BOARD.md](BOARD.md). The reasons and the dep
 document under [docs/roadmap/](docs/roadmap/) and in [docs/v1.0.0-roadmap.md](docs/v1.0.0-roadmap.md). Tick an item when
 it is done and verified (`scripts/check.sh` passes), and report it to the owner. The owner may reorder the list at any time.
 
-Last updated: 2026-11-29 (EPIC-069 first-run wizard done; 677 issues done per BOARD.md before this; 0 in progress; EPIC-067 ready with STORY-0201 and STORY-0204 done, STORY-0203 blocked; 1.4.0 released 2026-11-26).
+Last updated: 2026-11-30 (TASK-0317 status reconciliation: 703 issues done and 14 not done per BOARD.md; 3 in progress; EPIC-067 ready with STORY-0201, STORY-0202 and STORY-0204 done, STORY-0203 blocked; EPIC-083 moved from blocked to backlog; 1.4.0 released 2026-11-26).
 
 ## Wave 1: start now
 - [x] 1. [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Names with commas cannot be used
