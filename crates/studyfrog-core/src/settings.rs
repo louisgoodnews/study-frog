@@ -2,6 +2,7 @@
 //! `_stack.toml` in a stack folder) by `studyfrog-config`, never from Markdown front-matter.
 
 use crate::choice_grading::ChoiceGrading;
+use crate::presentation::Presentation;
 use crate::scheduler::Scheduler;
 
 /// Per-stack settings from `_stack.toml`. Every field is optional: `None` means "use the vault default".
@@ -17,6 +18,8 @@ pub struct StackSettings {
     pub daily_review_limit: Option<u32>,
     /// Whether familiarity tempers this stack's intervals; `None` follows the vault.
     pub familiarity: Option<bool>,
+    /// How the deck's cards are presented; `None` is the default (text first).
+    pub presentation: Option<Presentation>,
 }
 
 /// Vault-wide settings from `studyfrog.toml`.

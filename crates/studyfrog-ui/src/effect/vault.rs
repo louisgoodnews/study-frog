@@ -23,6 +23,8 @@ pub enum EffectVault {
     SaveAppSettings(AppSettings),
     /// Write the calibrated-start switch into the vault's `studyfrog.toml`.
     SetCalibratedStart(bool),
+    /// Write a deck's presentation into the `_stack.toml` of the stack at this folder.
+    SetPresentation(String, studyfrog_core::presentation::Presentation),
     /// Read what the home screen shows.
     LoadHome,
     /// Read the vault's teachers and subjects.

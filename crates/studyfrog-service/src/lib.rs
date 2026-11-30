@@ -140,6 +140,7 @@ pub mod settings;
 pub mod srs_setting;
 pub mod stack_mark;
 pub mod stack_mark_plan;
+pub mod stack_presentation;
 pub mod stack_summary;
 pub mod stack_tree;
 pub mod subjects;

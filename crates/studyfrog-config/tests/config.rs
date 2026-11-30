@@ -5,6 +5,7 @@ use proptest::prelude::*;
 use studyfrog_config::app::{parse_app_settings, render_app_settings};
 use studyfrog_config::stack::{parse_stack_settings, render_stack_settings};
 use studyfrog_config::vault::{parse_vault_settings, render_vault_settings};
+use studyfrog_core::presentation::Presentation;
 use studyfrog_core::scheduler::Scheduler;
 use studyfrog_core::settings::{
     AppSettings, StackSettings, VaultSettings, vault_settings_default, with_opened_vault,
@@ -21,7 +22,8 @@ fn stack_settings_parse_with_comments_and_partial_keys() {
             request_retention: None,
             daily_new_limit: Some(12),
             daily_review_limit: None,
-            familiarity: None
+            familiarity: None,
+            presentation: None,
         }
     );
     assert_eq!(parse_stack_settings("").unwrap(), StackSettings::default());
@@ -93,8 +95,12 @@ proptest! {
         new in prop::option::of(any::<u32>()),
         review in prop::option::of(any::<u32>()),
         flag in prop::option::of(any::<bool>()),
+        pres in prop::option::of(0u8..2),
     ) {
-        let s = StackSettings { scheduler: sched, request_retention: retention, daily_new_limit: new, daily_review_limit: review, familiarity: flag };
+        let presentation = pres.map(|n| {
+            if n == 0 { Presentation::TextFirst } else { Presentation::TextDiagram }
+        });
+        let s = StackSettings { scheduler: sched, request_retention: retention, daily_new_limit: new, daily_review_limit: review, familiarity: flag, presentation };
         prop_assert_eq!(parse_stack_settings(&render_stack_settings(&s)), Ok(s));
     }
 

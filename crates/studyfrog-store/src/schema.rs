@@ -15,6 +15,7 @@ use crate::schema_later::{
 };
 use crate::schema_learn::V31;
 use crate::schema_memory::{V21, V22};
+use crate::schema_presentation::V37;
 use crate::schema_refs::V20;
 use crate::schema_telemetry::V30;
 
@@ -96,6 +97,11 @@ pub const MIGRATIONS: &[Migration] = &[
         version: 36,
         name: "bio events for eat, drink, and sleep",
         sql: V36,
+    },
+    Migration {
+        version: 37,
+        name: "deck presentation choice",
+        sql: V37,
     },
 ];
 

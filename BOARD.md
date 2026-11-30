@@ -4,7 +4,7 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (7) | Ready (1) | In progress (0/3) | Review (0) | Blocked (1) | Done (708) |
+| Backlog (6) | Ready (1) | In progress (0/3) | Review (0) | Blocked (1) | Done (709) |
 | --- | --- | --- | --- | --- | --- |
 | [TASK-0286](docs/issues/tasks/TASK-0286-profile-the-slowest-screen-and-record-it.md) Profile the slowest screen and record the profile (1) |  |  |  |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
 |  |  |  |  |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
@@ -640,7 +640,7 @@
 | [STORY-0255](docs/issues/stories/STORY-0255-achievement-unlocked-animation.md) Animate newly unlocked achievements (and companion rewards) with a celebratory reveal (3) | done | 0/0 |
 | [STORY-0256](docs/issues/stories/STORY-0256-open-and-save-a-stack-canvas-in-the-app.md) Open and save a stack's canvas in the app (5) | done | 0/0 |
 | [STORY-0257](docs/issues/stories/STORY-0257-sidebar-every-item-reachable.md) Sidebar: every navigation item reachable at 1920 by 1040 and 1280 by 800 (2) | done | 0/0 |
-| [STORY-0258](docs/issues/stories/STORY-0258-presentation-choice-per-deck.md) Presentation choice per deck (3) | backlog | 0/0 |
+| [STORY-0258](docs/issues/stories/STORY-0258-presentation-choice-per-deck.md) Presentation choice per deck (3) | done | 0/0 |
 | [STORY-0259](docs/issues/stories/STORY-0259-rehearsal-format-choice-per-session.md) Rehearsal format choice per session (5) | backlog | 0/0 |
 | [STORY-0260](docs/issues/stories/STORY-0260-randomised-format-comparison-opt-in.md) Randomised format comparison, opt-in (8) | backlog | 0/0 |
 | [STORY-0261](docs/issues/stories/STORY-0261-evidence-copy-in-the-app.md) Evidence copy in the app (2) | done | 0/0 |
@@ -730,6 +730,6 @@
 | [EPIC-079](docs/issues/epics/EPIC-079-game-modes-for-learning-gamified-rehearsal.md) More game modes for learning: make studying and active recall feel like a game | done | 0/0 |
 | [EPIC-080](docs/issues/epics/EPIC-080-rehearsal-modes-new-learning-vs-active-recall-serious-games.md) Rehearsal modes: initial learning (encoding) vs. active recall grounded in serious-games science | done | 0/0 |
 | [EPIC-081](docs/issues/epics/EPIC-081-studyfrog-tamagotchi-companion-skins-and-gamification.md) StudyFrog as Tamagotchi: companion frog, achievement-unlocked skins, and non-punitive gamification | done | 1/1 |
-| [EPIC-082](docs/issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them | in_progress | 1/4 |
+| [EPIC-082](docs/issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them | in_progress | 2/4 |
 | [EPIC-083](docs/issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission | backlog | 0/0 |
 | [EPIC-084](docs/issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes | backlog | 0/0 |

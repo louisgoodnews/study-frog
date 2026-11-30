@@ -97,6 +97,23 @@ pub fn set_calibrated_start(w: &mut Worker, on: bool) -> Msg {
     Msg::Srs(crate::app_settings_ui::SrsMsg::CalibratedStartApplied(done))
 }
 
+/// Write a deck's presentation into its `_stack.toml` and return the refreshed vault.
+pub fn set_presentation(
+    w: &mut Worker,
+    folder: &str,
+    p: studyfrog_core::presentation::Presentation,
+) -> Msg {
+    let done = match w.session.as_mut() {
+        None => Err("no vault is open".to_owned()),
+        Some(s) => studyfrog_service::stack_presentation::set_presentation(s, folder, p)
+            .map(Box::new)
+            .map_err(|e| studyfrog_service::session::describe_service_error(&e)),
+    };
+    Msg::Library(LibraryMsg::Stack(StackViewMsg::Presentation(
+        crate::stack_view_ui::presentation::PresentationMsg::Applied(done),
+    )))
+}
+
 /// Read the case studies of a stack for the case-study view.
 pub fn load_cases(w: &mut Worker, folder: Option<String>) -> Msg {
     let done = match w.session.as_ref() {

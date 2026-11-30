@@ -7,6 +7,7 @@ use std::time::UNIX_EPOCH;
 
 use rusqlite::{Connection, params};
 use studyfrog_config::stack::{STACK_CONFIG_FILE, parse_stack_settings};
+use studyfrog_core::presentation::presentation_name;
 use studyfrog_core::scheduler::scheduler_name;
 use studyfrog_core::settings::StackSettings;
 
@@ -71,10 +72,10 @@ fn write_config(conn: &Connection, file: &VaultFile) -> Result<bool, StoreError>
         Err(message) => (StackSettings::default(), Some(message)),
     };
     conn.execute(
-        "INSERT INTO stack_config (folder, size, mtime_ns, scheduler, request_retention, daily_new_limit, daily_review_limit, error, familiarity)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+        "INSERT INTO stack_config (folder, size, mtime_ns, scheduler, request_retention, daily_new_limit, daily_review_limit, error, familiarity, presentation)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
          ON CONFLICT(folder) DO UPDATE SET size = ?2, mtime_ns = ?3, scheduler = ?4, request_retention = ?5,
-             daily_new_limit = ?6, daily_review_limit = ?7, error = ?8, familiarity = ?9",
+             daily_new_limit = ?6, daily_review_limit = ?7, error = ?8, familiarity = ?9, presentation = ?10",
         params![
             parent_folder(&file.rel),
             file.size as i64,
@@ -84,7 +85,8 @@ fn write_config(conn: &Connection, file: &VaultFile) -> Result<bool, StoreError>
             s.daily_new_limit,
             s.daily_review_limit,
             error,
-            s.familiarity
+            s.familiarity,
+            s.presentation.map(presentation_name)
         ],
     )
     .map_err(sql_err)?;
