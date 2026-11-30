@@ -26,22 +26,21 @@ Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0
 | `v1.3.0` | Vault-sourced Match mode, wrapping/preset/import polish (`STORY-0243`, `0249`–`0251`, `BUG-0058`–`0060`) | EPIC-075 | Done | [RELEASE_NOTES_1.3.0](../RELEASE_NOTES_1.3.0.md) |
 | `v1.4.0` | Exam scheduler with adaptive prep window & personalized authoring guardrails | EPIC-076, EPIC-077 | Done | [RELEASE_NOTES_1.4.0](../RELEASE_NOTES_1.4.0.md) |
 | `[Unreleased]` | Post-1.4.0 serious-games phases, bio recording, companion frog & progress analysis (`STORY-0254`) | EPIC-078 to EPIC-081 | Done on `main` | [serious-games-strategy](serious-games-strategy.md) |
-| Active & Open | FrogCanvas, benchmarking, learner-type and voice research, touch PDF editor | EPIC-050, EPIC-067, EPIC-082 to EPIC-084 | Open (14 issues) | [Current Phase Status](#current-phase-status--open-items) |
+| Active & Open | Benchmarking, learner-type and voice research, touch PDF editor | EPIC-067, EPIC-082 to EPIC-084 | Open (9 issues) | [Current Phase Status](#current-phase-status--open-items) |
 
 ## Current Phase Status & Open Items
 
-- **Latest release:** `v1.4.0` (2026-11-26), followed by `[Unreleased]` work on `main`: `EPIC-078`–`EPIC-081`, `STORY-0254`, the Match debrief, `EPIC-070`, and `EPIC-069`, `EPIC-072` and `EPIC-073`, closed 2026-11-29.
-- **Issue inventory (counted 2026-11-30 from `docs/issues/`; matches [`BOARD.md`](../../BOARD.md)):** `717` issues: `703` `done`, `3` `in_progress` (the WIP limit), `1` `ready`, `0` `review`, `1` `blocked`, `9` `backlog`. That is `14` issues not done.
+- **Latest release:** `v1.4.0` (2026-11-26), followed by `[Unreleased]` work on `main`: `EPIC-078`–`EPIC-081`, `STORY-0254`, the Match debrief, `EPIC-069`, `EPIC-070`, `EPIC-072`, `EPIC-073` (closed 2026-11-29), and on 2026-11-30 `EPIC-050` (FrogCanvas, `STORY-0256`), `STORY-0258`, `STORY-0261` and the WIP rule change (`TASK-0318`).
+- **Issue inventory (from `docs/issues/`; matches [`BOARD.md`](../../BOARD.md) as regenerated on 2026-11-30):** `709` `done`, `0` `in_progress` (the WIP limit is 3; epics do not count), `1` `ready`, `1` `blocked`, `6` `backlog`, `1` epic in progress (`EPIC-082`).
 - **Execution order:** [`priority-list.md`](../../priority-list.md).
 
 1. **`EPIC-067` (`ready`) — Performance benchmarking and continuous improvement**
-   - `STORY-0201`, `STORY-0202` and `STORY-0204` are `done` (`TASK-0282`, the release check, closed 2026-11-29).
+   - `STORY-0201`, `STORY-0202` and `STORY-0204` are `done`.
    - `STORY-0203` (`blocked`) — provisional budgets to be replaced by measured baselines; blocked on the controlled idle-spread runs and the owner's budget decisions.
    - `STORY-0205` (`backlog`) — `TASK-0286` (slowest-screen profile) needs `perf` or `cargo-flamegraph`; neither is installed (checked 2026-11-30).
-2. **`EPIC-050` (`in_progress`) — FrogCanvas.** `STORY-0256` (open and save a stack canvas in the app) is `backlog`; its work is uncommitted in a linked worktree and is not on `main`.
-3. **`EPIC-082` (`in_progress`) — Learner types and modality.** The research is done; the follow-up stories `STORY-0258` to `STORY-0261` are `backlog`, and the epic stays open until they are.
-4. **`EPIC-083` (`backlog`) — Voice handling research.** Not blocked. The local speech-to-text spike on the reference machine has not been run, so no latency or memory figure exists.
-5. **`EPIC-084` (`backlog`) — PDF editor with touch support.**
+2. **`EPIC-082` (`in_progress`) — Learner types and modality.** The research is done. `STORY-0258` and `STORY-0261` are `done`; `STORY-0259` (rehearsal format choice per session) and `STORY-0260` (randomised format comparison, opt-in) are `backlog`.
+3. **`EPIC-083` (`backlog`) — Voice handling research.** Not blocked. The local speech-to-text spike on the reference machine has not been run, so no latency or memory figure exists.
+4. **`EPIC-084` (`backlog`) — PDF editor with touch support.**
 
 ## M0 Bootstrap
 

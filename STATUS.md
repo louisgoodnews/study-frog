@@ -15,10 +15,10 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, issue and board checks).
 
 ## Active work (2026-11-30)
-- **Open work (counted from `docs/issues/` on 2026-11-30):** 717 issues, 706 done, 11 open. In progress 1 of the WIP limit 3: EPIC-082 (learner-types research, reopened until STORY-0258 to STORY-0261 are done). Ready 1: EPIC-067. Blocked 1: STORY-0203. Backlog 8: EPIC-083, EPIC-084, STORY-0205, STORY-0258 to STORY-0261, TASK-0286. Review 0. EPIC-050 and STORY-0256 closed 2026-11-30.
+- **Open work (counted from `docs/issues/` on 2026-11-30 after the merges):** 709 done. Nothing is in progress (WIP 0 of 3; epics do not count). Ready 1: EPIC-067. Blocked 1: STORY-0203. Backlog 6: EPIC-083, EPIC-084, STORY-0205, STORY-0259, STORY-0260, TASK-0286. Epic in progress: EPIC-082 (learner-types research; open until STORY-0259 and STORY-0260 are done).
 - **Board** ([BOARD.md](BOARD.md)) regenerated with `scripts/board.sh` on 2026-11-30; `board --check` passes.
+- **Closed 2026-11-30:** TASK-0317 and TASK-0318 (status reconciliation; epics no longer count against WIP), STORY-0256 and EPIC-050 (canvas open, save, add, link and delete; `docs/issues/stories/STORY-0256-*.md`), STORY-0261 (learner-types help page), STORY-0258 (presentation choice per deck). Every merge had a passing gate on the merged tree.
 - **Closed on 2026-11-29:** EPIC-069 (wizard), EPIC-072 (choice questions), EPIC-073 (redesign), STORY-0202, TASK-0282, STORY-0222 to STORY-0224, STORY-0234 to STORY-0242, STORY-0257.
-- **STORY-0256 (canvas open, save, add, link and delete) is done** on `feat/story-0256-canvas-open-save`, rebased on `main`. Not merged; the branch is waiting for the owner's review.
 - **Performance benchmarking (EPIC-067, ready):**
   - Done: `STORY-0201` (`TASK-0277`, `TASK-0278`, `TASK-0279` interleaved paired runs verified on `homebox-ref`, `ADR 0014`), `STORY-0204` (`TASK-0283` `--frame-times`, `TASK-0284` scripted 10k-vault & 10k+cards visits verified live on `DISPLAY=:0`, baselines in `docs/benchmarks/frame-time-1.4.0/`), and `TASK-0285` (`dhat` allocation tests verified under `RUST_MIN_STACK=16777216`).
   - Done: `STORY-0202` / `TASK-0282` (release check; closed 2026-11-29).
@@ -124,8 +124,8 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
 
 ## Next
 - **Owner action (`EPIC-067`):** run `scripts/bench-spread.sh` under controlled root CPU/thermal hygiene and decide the provisional budget updates (`STORY-0203`); install `perf` or `cargo-flamegraph` to unblock `TASK-0286` (`STORY-0205`). `TASK-0282` and `STORY-0201`/`TASK-0279`, `STORY-0204`/`TASK-0283`/`TASK-0284` are `done`.
-- **In progress:** `TASK-0318` (epics do not count against the WIP limit), `EPIC-082` (learner-types research: its follow-up stories `STORY-0258` to `STORY-0261` are backlog), and `EPIC-050` (`STORY-0256` in its worktree, see above).
-- **Next research step (`EPIC-083`, backlog):** the local Whisper spike on this machine (`ADR 0014` reference hardware). It needs the model downloads and a `bench-speech` script; no latency or memory figure exists yet.
+- **In progress:** `EPIC-082` (its follow-ups `STORY-0259` and `STORY-0260` are backlog). Next unit of work: STORY-0259, then STORY-0260, which depends on it.
+- **Next research step (`EPIC-083`, backlog):** the local Whisper spike on this machine (`ADR 0014` reference hardware). It needs its own story, the model downloads and a `bench-speech` script; no latency or memory figure exists yet.
 - **Next product work:** `EPIC-084` (touch PDF editor) is backlog; `priority-list.md` has the order.
 
 ## Using the app now
