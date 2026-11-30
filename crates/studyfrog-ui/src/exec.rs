@@ -123,6 +123,7 @@ pub fn execute(w: &mut Worker, effect: Effect, now_ns: i64) -> Vec<Msg> {
         )) => exec_doc::append_rehearsal_comment_msg(w, uid, comment, now_ns),
         Effect::Exam(e) => crate::exec_exam::execute(w, e, now_ns),
         Effect::Match(e) => run_match(w, e, now_ns),
+        Effect::Canvas(e) => return crate::exec_canvas::run(w, e, now_ns),
     };
     vec![msg]
 }

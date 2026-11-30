@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use eframe::egui::{self, Pos2, Rect as EguiRect, Sense, Stroke, StrokeKind, Vec2};
 use studyfrog_graph::quadtree::new_rect;
 
-use crate::canvas_types::{CanvasMsg, CanvasState, screen_to_world, world_to_screen};
+use crate::canvas_types::{CanvasMsg, CanvasState, CanvasStatus, screen_to_world, world_to_screen};
 use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::style::{CARD_RADIUS, style_of};
@@ -18,6 +18,7 @@ use crate::view::canvas_paint::{
     build_node_quadtree, cull_visible_nodes, paint_frame, paint_grid, paint_node,
 };
 use crate::view::canvas_preview::draw_preview;
+use crate::view::home_hero;
 
 /// Headline and zoom toolbar, interactive 2D canvas in a card-edged frame, and card preview popovers.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
@@ -29,6 +30,10 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
     canvas_header::draw(canvas, ui, out);
     ui.add_space(4.0);
+    if canvas.status != CanvasStatus::Ready {
+        draw_status(canvas, ui, out);
+        return;
+    }
 
     let height = (ui.available_height() - 20.0).max(250.0);
     let size = egui::vec2(ui.available_width(), height);
@@ -155,5 +160,42 @@ fn handle_input(
         && let Some(n) = hovered
     {
         out.push(Msg::Canvas(CanvasMsg::OpenPreview(n.id.clone())));
+    }
+}
+
+/// What the Canvas screen shows in place of the board when the stack has no canvas yet, or its file cannot be read
+/// (STORY-0256). An unreadable file is shown with its reason and is never overwritten.
+fn draw_status(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let p = palette_of(ui);
+    match &canvas.status {
+        CanvasStatus::Ready => {}
+        CanvasStatus::Absent => home_hero::card(ui, |ui| {
+            ui.label(format!(
+                "{} has no canvas yet. Nothing is saved until you change the canvas.",
+                status_title(&canvas.stack_path)
+            ));
+            ui.add_space(6.0);
+            let create = ui.button("Create canvas").on_hover_text(
+                "Starts an empty canvas for this stack. Nothing is saved until you change it.",
+            );
+            if create.clicked() {
+                out.push(Msg::Canvas(CanvasMsg::Create));
+            }
+        }),
+        CanvasStatus::Unreadable(reason) => home_hero::card(ui, |ui| {
+            ui.label(
+                egui::RichText::new("This canvas cannot be read, so it is not shown or changed.")
+                    .color(p.danger),
+            );
+            ui.label(egui::RichText::new(reason).color(p.text_weak));
+        }),
+    }
+}
+
+fn status_title(stack: &str) -> String {
+    if stack.is_empty() {
+        "This stack".to_owned()
+    } else {
+        stack.to_owned()
     }
 }

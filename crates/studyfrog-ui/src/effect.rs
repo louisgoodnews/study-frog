@@ -82,4 +82,6 @@ pub enum Effect {
     Wizard(crate::view::wizard::types::WizardEffect),
     /// Match mode vault pair loading (EPIC-075).
     Match(crate::match_ui::MatchEffect),
+    /// The Canvas screen: open a stack's `_canvas.toml`, or save its layout (STORY-0256).
+    Canvas(crate::canvas_types::CanvasEffect),
 }

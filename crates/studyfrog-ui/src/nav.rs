@@ -16,6 +16,7 @@ fn screen_effects(state: State, screen: Screen) -> (State, Vec<Effect>) {
             State { screen, ..state },
             vec![Effect::Editor(EffectEditor::LoadGraph)],
         ),
+        Screen::Canvas => crate::canvas::flow::enter(State { screen, ..state }),
         Screen::Calendar => (
             State { screen, ..state },
             vec![

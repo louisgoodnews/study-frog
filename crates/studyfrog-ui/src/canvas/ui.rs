@@ -2,8 +2,10 @@
 //!
 //! Follows Invariant P1: zero inherent impl blocks; all domain logic in free functions.
 
+use crate::canvas::flow;
 use crate::canvas_types::{
-    CanvasMsg, CanvasState, CanvasTransform, DraggingState, clamp_zoom, screen_to_world,
+    CanvasMsg, CanvasState, CanvasStatus, CanvasTransform, DraggingState, clamp_zoom,
+    screen_to_world,
 };
 use crate::effect::Effect;
 use crate::state::State;
@@ -136,13 +138,28 @@ pub fn update_canvas(canvas: &mut CanvasState, msg: CanvasMsg) {
             canvas.doc = doc;
             canvas.dirty = false;
         }
+        CanvasMsg::Create => {
+            if canvas.status == CanvasStatus::Absent {
+                canvas.status = CanvasStatus::Ready;
+            }
+        }
+        // Loading and saving replace or confirm the whole canvas; `update` handles them.
+        CanvasMsg::Loaded { .. } | CanvasMsg::Saved { .. } => {}
     }
 }
 
-/// Pure top-level update step for `Msg::Canvas`.
+/// Pure top-level update step for `Msg::Canvas`. Loading, saving and ending a drag can need effects; the rest only
+/// changes the open canvas.
 pub fn update(mut state: State, msg: CanvasMsg) -> (State, Vec<Effect>) {
-    if let Some(canvas) = &mut state.canvas {
-        update_canvas(canvas, msg);
+    match msg {
+        CanvasMsg::Loaded { stack, result } => (flow::loaded(state, stack, result), Vec::new()),
+        CanvasMsg::Saved { stack, result } => flow::saved(state, &stack, result),
+        CanvasMsg::DragEnd => flow::drag_end(state),
+        other => {
+            if let Some(canvas) = &mut state.canvas {
+                update_canvas(canvas, other);
+            }
+            (state, Vec::new())
+        }
     }
-    (state, Vec::new())
 }

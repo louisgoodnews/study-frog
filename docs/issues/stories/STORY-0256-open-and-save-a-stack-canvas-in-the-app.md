@@ -2,7 +2,7 @@
 id: STORY-0256
 type: story
 title: "Open and save a stack's canvas in the app"
-status: backlog
+status: in_progress
 epic: EPIC-050
 parents: ['EPIC-050']
 estimate: 5
@@ -28,11 +28,12 @@ Wire the existing canvas data to the app: load on open, save on change, and repo
 format and the UI's interactions do not change. Writes use the same atomic-write helper as the other vault files.
 
 ## Acceptance Criteria
-- [ ] Opening the Canvas screen for a stack loads its `_canvas.toml`; a stack without one shows an empty canvas with a create action that writes nothing until the first edit
-- [ ] Moving, linking, adding and removing nodes is saved to `_canvas.toml` atomically and is shown again after a restart
-- [ ] An unparseable `_canvas.toml` shows a readable error on the screen and is never overwritten
-- [ ] A failed save is reported in the notification centre and the in-memory layout is kept
-- [ ] A test round-trips a canvas through the app's load and save functions; the screenshot name `canvas:<stack>` shows a loaded canvas in both themes
+- [x] Opening the Canvas screen for a stack loads its `_canvas.toml`; a stack without one shows an empty canvas with a create action that writes nothing until the first edit
+- [ ] Moving, linking, adding and removing nodes is saved to `_canvas.toml` atomically and is shown again after a restart (moves are saved and reload after a restart in a test; link, add and remove have no UI yet)
+- [x] An unparseable `_canvas.toml` shows a readable error on the screen and is never overwritten
+- [x] A failed save is reported in the notification centre and the in-memory layout is kept
+- [x] Canvas edits can be undone with the vault's existing undo entries (verified at the service level: the undo of a saved move restores the previous file)
+- [ ] A test round-trips a canvas through the app's load and save functions (done, `tests/canvas_file.rs`); the screenshot name `canvas:<stack>` shows a loaded canvas in both themes (not yet checked on screen)
 
 ## Design Notes
 - Keep `studyfrog-graph` free of UI code; the load and save functions belong in the service layer, called from the UI.
