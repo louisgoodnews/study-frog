@@ -21,6 +21,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Added
 - **Canvas opens and saves from its stack (`STORY-0256`, `EPIC-050`, `studyfrog-ui::canvas::exec`)**: the Canvas screen loads the stack's `_canvas.toml`: the stack used last, else the first stack with a canvas. A stack without one shows an empty canvas with a Create action that writes nothing until an edit. A finished node move is saved atomically, once per drag, and keeps an undo entry in the vault's undo list. A file that cannot be parsed shows its error and is never overwritten, and a failed save is reported in the notification centre while the layout stays on screen.
+- **Canvas notes can be added, linked and deleted (`STORY-0256`, `studyfrog-ui::canvas::edit`)**: the Canvas header has Add note, Link (select a node, then click the node to link to) and Delete (the selected node and its links). Each completed edit is saved once, atomically, and keeps an undo entry in the vault's undo list.
 - **Screenshot names for the redesign check (`studyfrog-ui::app_shot`)**: `--screen wizard` opens the first-run setup wizard as Settings does, `homework-new` opens the homework create dialog, and `canvas:<stack>` loads a stack's `_canvas.toml` into the Canvas screen through the screen's own load message (screenshots only).
 
 ### Changed

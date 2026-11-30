@@ -66,6 +66,17 @@ pub fn loaded(mut state: State, stack: String, result: Result<Option<CanvasDoc>,
     state
 }
 
+/// A completed edit (a node added, deleted or linked) is saved at once.
+pub fn edited(state: &State) -> Vec<Effect> {
+    state
+        .canvas
+        .as_ref()
+        .filter(|c| c.dirty && c.status == CanvasStatus::Ready)
+        .map(save_effect)
+        .into_iter()
+        .collect()
+}
+
 /// The drag of a node ended: a moved node is saved once, here, and not on every frame of the drag.
 pub fn drag_end(mut state: State) -> (State, Vec<Effect>) {
     let fx = state

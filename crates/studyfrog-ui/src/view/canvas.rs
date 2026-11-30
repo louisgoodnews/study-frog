@@ -153,7 +153,13 @@ fn handle_input(
 
     if resp.clicked() {
         let clicked_id = hovered.map(|n| n.id.clone());
-        out.push(Msg::Canvas(CanvasMsg::Select(clicked_id)));
+        // While a link is being chosen, a click picks its target (or cancels it on empty canvas).
+        let msg = if canvas.link_from.is_some() {
+            CanvasMsg::LinkTo(clicked_id)
+        } else {
+            CanvasMsg::Select(clicked_id)
+        };
+        out.push(Msg::Canvas(msg));
     }
 
     if resp.double_clicked()

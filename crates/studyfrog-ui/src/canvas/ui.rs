@@ -2,6 +2,7 @@
 //!
 //! Follows Invariant P1: zero inherent impl blocks; all domain logic in free functions.
 
+use crate::canvas::edit;
 use crate::canvas::flow;
 use crate::canvas_types::{
     CanvasMsg, CanvasState, CanvasStatus, CanvasTransform, DraggingState, clamp_zoom,
@@ -143,8 +144,14 @@ pub fn update_canvas(canvas: &mut CanvasState, msg: CanvasMsg) {
                 canvas.status = CanvasStatus::Ready;
             }
         }
-        // Loading and saving replace or confirm the whole canvas; `update` handles them.
-        CanvasMsg::Loaded { .. } | CanvasMsg::Saved { .. } => {}
+        // Loading and saving replace or confirm the whole canvas; `update` handles them, and so do the edits
+        // (`edit::apply`).
+        CanvasMsg::Loaded { .. }
+        | CanvasMsg::Saved { .. }
+        | CanvasMsg::AddNote
+        | CanvasMsg::RemoveSelected
+        | CanvasMsg::LinkStart
+        | CanvasMsg::LinkTo(_) => {}
     }
 }
 
@@ -155,6 +162,18 @@ pub fn update(mut state: State, msg: CanvasMsg) -> (State, Vec<Effect>) {
         CanvasMsg::Loaded { stack, result } => (flow::loaded(state, stack, result), Vec::new()),
         CanvasMsg::Saved { stack, result } => flow::saved(state, &stack, result),
         CanvasMsg::DragEnd => flow::drag_end(state),
+        edit_msg if edit::is_edit_msg(&edit_msg) => {
+            let done = state
+                .canvas
+                .as_mut()
+                .is_some_and(|c| edit::apply(c, &edit_msg));
+            let fx = if done {
+                flow::edited(&state)
+            } else {
+                Vec::new()
+            };
+            (state, fx)
+        }
         other => {
             if let Some(canvas) = &mut state.canvas {
                 update_canvas(canvas, other);

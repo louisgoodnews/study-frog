@@ -103,6 +103,8 @@ pub struct CanvasState {
     pub preview: Option<CardPreviewState>,
     /// Whether unpersisted spatial modifications have occurred.
     pub dirty: bool,
+    /// The node a link starts from, while the user is choosing the node to link to.
+    pub link_from: Option<String>,
 }
 
 impl Default for CanvasState {
@@ -143,6 +145,14 @@ pub enum CanvasMsg {
     ClosePreview,
     /// Replace the active canvas document.
     SetDoc(CanvasDoc),
+    /// Add a note at the centre of the view and select it.
+    AddNote,
+    /// Delete the selected node and every link that touches it.
+    RemoveSelected,
+    /// Start a link from the selected node; the next node clicked is its target.
+    LinkStart,
+    /// Finish the link from `link_from` to the given node; `None` cancels it.
+    LinkTo(Option<String>),
     /// Create the canvas of a stack that has none: an empty layout, written on the first edit.
     Create,
     /// The stack's canvas was read (`Ok(None)` when it has none, `Err` with the reason when it cannot be read).
@@ -182,6 +192,7 @@ pub fn new_canvas_state(doc: CanvasDoc, stack_path: String) -> CanvasState {
         hovered_node: None,
         preview: None,
         dirty: false,
+        link_from: None,
     }
 }
 
