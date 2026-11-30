@@ -1,0 +1,42 @@
+{
+ "de_de": [
+  {
+   "file": "de_de_1586.wav",
+   "fleurs_id": 1586,
+   "seconds": 12.96,
+   "reference": "ihr erstes war der slalom bei dem sie in ihrem ersten lauf ein did not finish erhielt 36 der 116 teilnehmer erzielten in diesem rennen das gleiche ergebnis"
+  },
+  {
+   "file": "de_de_1588.wav",
+   "fleurs_id": 1588,
+   "seconds": 11.34,
+   "reference": "laut polizei wird der fahrer des fahrzeugs das den fotografen angefahren hat wahrscheinlich nicht angeklagt werden"
+  },
+  {
+   "file": "de_de_1581.wav",
+   "fleurs_id": 1581,
+   "seconds": 9.0,
+   "reference": "der amazonas ist auch der breiteste fluss der erde teilweise bis zu sechs meilen breit"
+  }
+ ],
+ "en_us": [
+  {
+   "file": "en_us_1548.wav",
+   "fleurs_id": 1548,
+   "seconds": 6.54,
+   "reference": "when you call someone who is thousands of miles away you are using a satellite"
+  },
+  {
+   "file": "en_us_1620.wav",
+   "fleurs_id": 1620,
+   "seconds": 16.38,
+   "reference": "now widely available throughout the archipelago javanese cuisine features an array of simply seasoned dishes the predominant flavorings the javanese favor being peanuts chillies sugar especially javanese coconut sugar and various aromatic spices"
+  },
+  {
+   "file": "en_us_1510.wav",
+   "fleurs_id": 1510,
+   "seconds": 7.92,
+   "reference": "the u.n. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+[package]
+name = "speech-spike"
+description = "Research spike for STORY-0262 (EPIC-083): local Whisper on candle, CPU only. Not a product crate."
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Standalone: not a member of the studyfrog workspace, so its dependencies never touch the product crates.
+[workspace]
+
+[dependencies]
+candle-core = "0.11"
+candle-nn = "0.11"
+candle-transformers = "0.11"
+hound = "3.5"
+serde_json = "1"
+tokenizers = { version = "0.22", default-features = false, features = ["fancy-regex"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+opt-level = 3
