@@ -216,5 +216,26 @@ fn run_match(w: &Worker, effect: crate::match_ui::MatchEffect, now_ns: i64) -> M
             };
             Msg::Match(crate::match_ui::MatchMsg::EntriesLoaded(res))
         }
+        crate::match_ui::MatchEffect::RecordRound { round, started_ms } => {
+            let res = match &w.session {
+                Some(session) => record_match_round(session, &round, started_ms, now),
+                None => Err("no vault is open".to_owned()),
+            };
+            Msg::Match(crate::match_ui::MatchMsg::RoundRecorded(res))
+        }
     }
+}
+
+/// Store a finished match round as a run (STORY-0259).
+fn record_match_round(
+    session: &studyfrog_service::session::VaultSession,
+    round: &studyfrog_service::match_run::MatchRound,
+    started_ms: i64,
+    now: UnixMs,
+) -> Result<(), String> {
+    let ids = studyfrog_service::create::fresh_id_source(now.0.max(0) as u64)
+        .map_err(|e| e.to_string())?;
+    studyfrog_service::match_run::record_round(&session.conn, round, UnixMs(started_ms), ids)
+        .map(drop)
+        .map_err(|e| e.to_string())
 }

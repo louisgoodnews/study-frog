@@ -17,8 +17,10 @@ pub const HISTORY: usize = 100;
 pub struct RunSummary {
     /// The run.
     pub uid: Uid,
-    /// Flip cards or typed answers.
+    /// Flip cards, typed answers, an exam or a match round.
     pub mode: RunMode,
+    /// Whether the run was limited to cloze items (STORY-0259).
+    pub cloze: bool,
     /// The pacing it had.
     pub pacing: Pacing,
     /// How it ended: `finished`, `aborted`, ...
@@ -33,6 +35,21 @@ pub struct RunSummary {
     pub used_ms: u32,
     /// For a graded exam: its result.
     pub exam: Option<studyfrog_core::exam::ExamResult>,
+}
+
+/// The format of a run as the reports name it: its mode, with a cloze-only run marked.
+pub fn format_label(mode: RunMode, cloze: bool) -> String {
+    let base = match mode {
+        RunMode::Flip => "Flip cards",
+        RunMode::Answer => "Type answers",
+        RunMode::Exam => "Exam",
+        RunMode::Match => "Match",
+    };
+    if cloze {
+        format!("{base}, cloze only")
+    } else {
+        base.to_owned()
+    }
 }
 
 /// Answers rated per minute of active time; `None` when no time was used.
@@ -50,6 +67,7 @@ pub fn run_history(conn: &rusqlite::Connection) -> Result<Vec<RunSummary>, Store
         out.push(RunSummary {
             uid: r.uid,
             mode: run.mode,
+            cloze: run.plan.filter.cloze_only,
             pacing: run.plan.pacing,
             state: r.state,
             started_ms: r.started_ms,

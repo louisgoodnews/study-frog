@@ -84,6 +84,7 @@ fn filter() -> impl Strategy<Value = ItemFilter> {
             state,
             difficulty,
             familiarity_below: None,
+            cloze_only: false,
         }
     })
 }

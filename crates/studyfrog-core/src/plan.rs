@@ -72,6 +72,8 @@ pub struct ItemFilter {
     pub difficulty: Option<DifficultyRange>,
     /// Only items less familiar than this (0 to 1); items with no history always pass.
     pub familiarity_below: Option<f32>,
+    /// Only items whose text has cloze gaps (`{{c1::...}}`); the run shows them as cloze cards.
+    pub cloze_only: bool,
 }
 
 /// What a run does to the schedule.
@@ -120,6 +122,7 @@ pub fn filter_all() -> ItemFilter {
         state: StateFilter::Any,
         difficulty: None,
         familiarity_below: None,
+        cloze_only: false,
     }
 }
 

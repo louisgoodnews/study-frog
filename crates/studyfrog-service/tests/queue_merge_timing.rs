@@ -26,6 +26,7 @@ fn merging_ten_thousand_items_held_by_two_stacks() {
             position: n as u32,
             priority: Priority::Medium,
             difficulty: None,
+            cloze: false,
         })
         .collect();
     let mut sched = HashMap::new();
