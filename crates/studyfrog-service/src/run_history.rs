@@ -37,18 +37,15 @@ pub struct RunSummary {
     pub exam: Option<studyfrog_core::exam::ExamResult>,
 }
 
-/// The format of a run as the reports name it: its mode, with a cloze-only run marked.
-pub fn format_label(mode: RunMode, cloze: bool) -> String {
-    let base = match mode {
-        RunMode::Flip => "Flip cards",
-        RunMode::Answer => "Type answers",
-        RunMode::Exam => "Exam",
-        RunMode::Match => "Match (recognition)",
-    };
-    if cloze {
-        format!("{base}, cloze only")
-    } else {
-        base.to_owned()
+/// The format of a run as the reports name it. Every format is labelled as retrieval or as recognition: a
+/// cloze run (flip or typed, limited to gap items) is a cloze retrieval; a match round is recognition.
+pub fn format_label(mode: RunMode, cloze: bool) -> &'static str {
+    match (mode, cloze) {
+        (RunMode::Flip | RunMode::Answer, true) => "Cloze (retrieval)",
+        (RunMode::Flip, false) => "Flip (retrieval)",
+        (RunMode::Answer, false) => "Type (retrieval)",
+        (RunMode::Exam, _) => "Exam (retrieval)",
+        (RunMode::Match, _) => "Match (recognition)",
     }
 }
 

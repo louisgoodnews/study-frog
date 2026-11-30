@@ -160,9 +160,11 @@ fn a_match_round_is_stored_as_a_practice_run_that_reports_read() {
 
 #[test]
 fn the_reports_name_a_cloze_run() {
-    assert_eq!(format_label(RunMode::Flip, true), "Flip cards, cloze only");
-    assert_eq!(format_label(RunMode::Answer, false), "Type answers");
-    assert_eq!(format_label(RunMode::Exam, false), "Exam");
+    assert_eq!(format_label(RunMode::Flip, true), "Cloze (retrieval)");
+    assert_eq!(format_label(RunMode::Answer, true), "Cloze (retrieval)");
+    assert_eq!(format_label(RunMode::Answer, false), "Type (retrieval)");
+    assert_eq!(format_label(RunMode::Exam, false), "Exam (retrieval)");
+    assert_eq!(format_label(RunMode::Exam, true), "Exam (retrieval)");
     assert_eq!(format_label(RunMode::Match, false), "Match (recognition)");
-    assert_eq!(format_label(RunMode::Flip, false), "Flip cards");
+    assert_eq!(format_label(RunMode::Flip, false), "Flip (retrieval)");
 }

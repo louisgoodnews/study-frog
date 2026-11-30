@@ -16,6 +16,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Line-count gate ignores linked worktrees (`TASK-0317`, `scripts/linecount.sh`)**: `scripts/check.sh` scanned `.claude/`, so a worktree's build output and in-progress files over 250 lines failed the gate on `main`. The scan now skips `.claude/`.
 
 ### Changed
+- **Reports label every rehearsal format as retrieval or recognition (`STORY-0259`, `studyfrog-service`, `studyfrog-ui`)**: flip, type, cloze and exam read "Flip (retrieval)", "Type (retrieval)", "Cloze (retrieval)" and "Exam (retrieval)"; match stays "Match (recognition)".
 - **Match runs labelled as recognition in reports (`STORY-0259`, `studyfrog-service`, `studyfrog-ui`)**: the reports call a match round "Match (recognition)", since it asks the learner to recognise a pair among tiles. The other formats keep their labels.
 - **Epics do not count against the WIP limit (`TASK-0318`, `tools/repo-lint`, `docs/issues/README.md`)**: the limit of 3 counts stories, tasks, subtasks and bugs. Column headings still count every kind of work item.
 - **Status records reconciled (`TASK-0317`, `STATUS.md`, `docs/roadmap/ROADMAP.md`, `EPIC-083`)**: the status documents now match the issue files. `EPIC-083` is `backlog` rather than `blocked`: its blocker said the reference-machine measurements were not possible from the container, which was wrong. Nothing for it has been measured yet.

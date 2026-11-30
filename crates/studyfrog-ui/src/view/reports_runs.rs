@@ -57,9 +57,9 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         ui.label("Show");
         for (m, label) in [
             (None, "All runs"),
-            (Some(RunMode::Flip), "Flip cards"),
-            (Some(RunMode::Answer), "Type answers"),
-            (Some(RunMode::Exam), "Exam"),
+            (Some(RunMode::Flip), "Flip (retrieval)"),
+            (Some(RunMode::Answer), "Type (retrieval)"),
+            (Some(RunMode::Exam), "Exam (retrieval)"),
             (Some(RunMode::Match), "Match (recognition)"),
         ] {
             if ui.selectable_label(mode == m, label).clicked() {
