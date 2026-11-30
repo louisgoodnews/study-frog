@@ -2,7 +2,7 @@
 id: STORY-0259
 type: story
 title: "Rehearsal format choice per session"
-status: backlog
+status: in_progress
 epic: EPIC-082
 parents: ['EPIC-082']
 estimate: 5
