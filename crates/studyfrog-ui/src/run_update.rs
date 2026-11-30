@@ -10,7 +10,7 @@ mod timing;
 
 pub use status::{awaiting_rating, awaiting_reveal, is_over};
 
-use studyfrog_core::run::{Run, RunState};
+use studyfrog_core::run::{Run, RunMode, RunState};
 use studyfrog_core::settings::AnswerEngine;
 use studyfrog_rehearsal::input::{Action, Input};
 use studyfrog_rehearsal::learn_graph::LearnGraph;
@@ -74,6 +74,9 @@ fn with_run(state: State, f: impl FnOnce(RunView) -> RunView) -> (State, Vec<Eff
 fn start_clicked(state: State) -> (State, Vec<Effect>) {
     if state.rehearse.starting || state.rehearse.run.is_some() {
         return (state, Vec::new());
+    }
+    if state.rehearse.form.mode == RunMode::Match {
+        return crate::match_ui::update(state, crate::match_ui::MatchMsg::StartFromVault);
     }
     let form = &state.rehearse.form;
     match plan_from_form(form, 0) {

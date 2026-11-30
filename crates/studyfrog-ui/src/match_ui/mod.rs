@@ -6,12 +6,16 @@ use studyfrog_rehearsal::match_debrief::{MatchAttemptLog, MatchDebrief, new_atte
 use studyfrog_rehearsal::match_mode::{MatchModeSession, match_session_new};
 use studyfrog_service::match_entries::MatchPairEntry;
 use studyfrog_service::match_pairs::MatchFilter;
+use studyfrog_service::match_run::MatchRound;
 
 use crate::effect::Effect;
 use crate::state::State;
 
 pub(crate) mod debrief;
+mod fixtures;
 mod load;
+
+pub use fixtures::{default_match_pairs, new_match_ui};
 
 pub use debrief::handle_select_tile;
 
@@ -34,6 +38,13 @@ pub enum MatchEffect {
         stack_folder: Option<String>,
         /// Prioritization filter.
         filter: MatchFilter,
+    },
+    /// Store a finished round as a practice-only run of mode `match` (STORY-0259).
+    RecordRound {
+        /// The round: its pairs and its time.
+        round: MatchRound,
+        /// Wall-clock start of the round, in Unix milliseconds.
+        started_ms: i64,
     },
 }
 
@@ -68,6 +79,8 @@ pub struct MatchUiState {
     pub error: Option<String>,
     /// Personal best score in current app session.
     pub high_score: u32,
+    /// The finished round was stored as a run (so it is stored once).
+    pub recorded: bool,
 }
 
 /// Messages emitted by Match Mode UI interactions.
@@ -95,26 +108,10 @@ pub enum MatchMsg {
     Restart,
     /// Launch a practice-only active recall drill over the missed items in the completed round.
     DrillMissed,
+    /// The worker stored the finished round (or could not).
+    RoundRecorded(Result<(), String>),
     /// Leave match mode screen.
     Leave,
-}
-
-/// Default biological/science terms reserved for unit tests and fixtures.
-pub fn default_match_pairs() -> Vec<(String, String)> {
-    [
-        ("Mitochondria", "Cellular energy production (ATP)"),
-        ("Ribosome", "Protein translation and synthesis"),
-        (
-            "Endoplasmic Reticulum",
-            "Lipid synthesis and protein folding",
-        ),
-        ("Chloroplast", "Photosynthetic glucose generation"),
-        ("Golgi Apparatus", "Macromolecule sorting and secretion"),
-        ("Lysosome", "Enzymatic waste degradation"),
-    ]
-    .into_iter()
-    .map(|(a, b)| (a.into(), b.into()))
-    .collect()
 }
 
 pub(crate) fn empty_match_ui(
@@ -137,23 +134,8 @@ pub(crate) fn empty_match_ui(
         loading,
         error: None,
         high_score: 0,
+        recorded: false,
     }
-}
-
-/// Creates a new `MatchUiState` from explicit `pairs` (falls back to test fixtures when empty).
-pub fn new_match_ui(pairs: Vec<(String, String)>, now_ms: u32, seed: u64) -> MatchUiState {
-    let effective = if pairs.is_empty() {
-        default_match_pairs()
-    } else {
-        pairs
-    };
-    let mut ms = empty_match_ui(None, MatchFilter::All, false);
-    ms.pair_count = effective.len().clamp(2, 8);
-    ms.session = match_session_new(&effective, now_ms, seed);
-    ms.pool = effective.clone();
-    ms.pairs_source = effective;
-    ms.round_seq = 1;
-    ms
 }
 
 /// Request loading real vault entries when entering `Screen::Match`.
@@ -240,6 +222,14 @@ pub fn update(mut state: State, msg: MatchMsg) -> (State, Vec<Effect>) {
         | MatchMsg::Restart => {
             if let Some(ref mut ms) = state.match_state {
                 apply_round_action(ms, &msg, now_ms, seed);
+                if matches!(msg, MatchMsg::SelectTile(_)) {
+                    fx.extend(debrief::record_effect(ms, state.wall_ms).map(Effect::Match));
+                }
+            }
+        }
+        MatchMsg::RoundRecorded(res) => {
+            if let (Err(e), Some(ms)) = (res, state.match_state.as_deref_mut()) {
+                ms.error = Some(format!("The round was not saved: {e}"));
             }
         }
     }

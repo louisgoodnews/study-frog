@@ -23,8 +23,8 @@ The user chooses the rehearsal format per session: flip, typed, cloze or match.
 
 ## Acceptance Criteria
 - [ ] Every format is a retrieval format
-- [ ] The choice is stored per session
-- [ ] Reports show which format was used
+- [x] The choice is stored per session
+- [x] Reports show which format was used
 
 ## Design Notes
 - Formats already exist; this story only lets the user choose one per session.

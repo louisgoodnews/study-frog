@@ -64,6 +64,8 @@ pub enum SetupEdit {
     Pacing(crate::setup_pacing::PacingEdit),
     /// Random sampling percentage for typed answers in answer mode (1..=100; None = 100%).
     TypedSample(Option<u8>),
+    /// Run only the items that have cloze gaps (STORY-0259).
+    ClozeOnly(bool),
 }
 
 /// The fields as the user edits them (text stays text until it is validated).
@@ -103,6 +105,8 @@ pub struct SetupForm {
     pub pacing: crate::setup_pacing::PacingForm,
     /// Random sampling percentage for typed answers (1..=100; None = 100%).
     pub typed_sample: Option<u8>,
+    /// Only items with cloze gaps (STORY-0259).
+    pub cloze_only: bool,
 }
 
 fn plan_to_form(plan: &RunPlan, mode: RunMode) -> SetupForm {
@@ -127,6 +131,7 @@ fn plan_to_form(plan: &RunPlan, mode: RunMode) -> SetupForm {
             .familiarity_below
             .map_or_else(|| "60".to_owned(), |f| format!("{}", (f * 100.0).round())),
         typed_sample: plan.typed_sample,
+        cloze_only: plan.filter.cloze_only,
     }
 }
 
@@ -167,6 +172,7 @@ pub fn plan_from_form(f: &SetupForm, seed: u64) -> Result<RunPlan, String> {
         state: f.state,
         difficulty: crate::setup_fam::difficulty(f)?,
         familiarity_below: crate::setup_fam::familiarity_bound(f)?,
+        cloze_only: f.cloze_only,
     };
     let plan = RunPlan {
         order: f.order,
@@ -203,6 +209,7 @@ pub fn apply_edit(f: SetupForm, edit: SetupEdit) -> SetupForm {
             stacks: f.stacks.clone(),
             kinds: f.kinds.clone(),
             tags: f.tags.clone(),
+            cloze_only: f.cloze_only,
             ..form_for_preset(p, f.mode)
         },
         SetupEdit::Mode(mode) => SetupForm { mode, ..f },
@@ -237,5 +244,6 @@ pub fn apply_edit(f: SetupForm, edit: SetupEdit) -> SetupForm {
             ..f
         },
         SetupEdit::TypedSample(typed_sample) => SetupForm { typed_sample, ..f },
+        SetupEdit::ClozeOnly(cloze_only) => SetupForm { cloze_only, ..f },
     }
 }

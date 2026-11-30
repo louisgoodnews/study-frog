@@ -13,6 +13,7 @@ fn run(state: &str, used_ms: u32) -> RunSummary {
     RunSummary {
         uid: Uid(1),
         mode: RunMode::Flip,
+        cloze: false,
         pacing: Pacing::Free,
         state: state.into(),
         started_ms: 1_800_000_000_000,

@@ -93,6 +93,7 @@ pub mod library_rows;
 pub mod logging;
 pub mod match_entries;
 pub mod match_pairs;
+pub mod match_run;
 mod match_text;
 pub mod mcp_client_io;
 pub mod mcp_servers;

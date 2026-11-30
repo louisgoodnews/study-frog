@@ -32,12 +32,13 @@ struct RunRow {
     countdown: Option<u32>,
     fam_below: Option<f32>,
     typed_sample: Option<u8>,
+    cloze: bool,
 }
 
 fn read_run_row(conn: &Connection, uid: Uid) -> Result<Option<RunRow>, StoreError> {
     let sql =
         "SELECT mode, state, started_at_ms, order_name, effect, seed, run_limit, requeue_again,
-                      filter_state, filter_diff_min, filter_diff_max, shuffle, pacing, countdown_secs, filter_fam_below, typed_sample FROM run WHERE uid = ?1";
+                      filter_state, filter_diff_min, filter_diff_max, shuffle, pacing, countdown_secs, filter_fam_below, typed_sample, filter_cloze FROM run WHERE uid = ?1";
     let found = conn.query_row(sql, [format_ulid(uid)], |r| {
         Ok(RunRow {
             mode: r.get(0)?,
@@ -57,6 +58,7 @@ fn read_run_row(conn: &Connection, uid: Uid) -> Result<Option<RunRow>, StoreErro
             typed_sample: r
                 .get::<_, Option<i64>>(15)?
                 .and_then(|v| u8::try_from(v).ok()),
+            cloze: r.get::<_, i64>(16)? != 0,
         })
     });
     match found {
@@ -83,6 +85,7 @@ pub fn load_run(conn: &Connection, uid: Uid) -> Result<Option<Run>, StoreError> 
             .ok_or_else(|| corrupt("filter_state", &row.filter_state))?,
         difficulty,
         familiarity_below: row.fam_below,
+        cloze_only: row.cloze,
     };
     let plan = RunPlan {
         order: order_from_name(&row.order).ok_or_else(|| corrupt("order", &row.order))?,

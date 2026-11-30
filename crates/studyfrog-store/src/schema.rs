@@ -8,6 +8,7 @@ use crate::schema_early::{V2, V3};
 use crate::schema_exam::V25;
 use crate::schema_exam_plan::V35;
 use crate::schema_focus::V26;
+use crate::schema_format::V38;
 use crate::schema_homework::V29;
 use crate::schema_keys::V24;
 use crate::schema_later::{
@@ -102,6 +103,11 @@ pub const MIGRATIONS: &[Migration] = &[
         version: 37,
         name: "deck presentation choice",
         sql: V37,
+    },
+    Migration {
+        version: 38,
+        name: "run format: match mode and cloze filter",
+        sql: V38,
     },
 ];
 

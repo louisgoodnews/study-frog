@@ -144,6 +144,9 @@ pub fn new_run(conn: &Connection, req: NewRun, vault: &VaultSettings) -> Result<
         let expired = expired_stacks(conn, today_of(req.day))?;
         items = without_expired(items, &expired);
     }
+    if req.plan.filter.cloze_only {
+        items.retain(|it| it.cloze);
+    }
     let plan = with_threshold(req.plan.clone(), vault);
     let fams = if needs_familiarity(&plan) {
         reference_familiarities(conn, &items, req.now)?

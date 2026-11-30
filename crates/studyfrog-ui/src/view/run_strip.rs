@@ -32,6 +32,7 @@ pub(super) fn top_strip(state: &State, run: &RunView, ui: &mut egui::Ui, out: &m
             RunMode::Answer => "Type answers",
             RunMode::Exam => "Exam",
             RunMode::Flip => "Flip cards",
+            RunMode::Match => "Match",
         };
         kit::pill(ui, mode, weak);
         if s.run.state == RunState::Running && s.phase != ItemPhase::NoItem {

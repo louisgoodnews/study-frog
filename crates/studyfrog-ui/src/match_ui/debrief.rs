@@ -8,14 +8,44 @@ use studyfrog_rehearsal::match_debrief::{
 };
 use studyfrog_rehearsal::match_mode::{MatchOutcome, compute_match_score};
 
+use studyfrog_service::match_run::{MatchPair, MatchRound};
+
 use crate::effect::Effect;
-use crate::match_ui::MatchUiState;
+use crate::match_ui::{MatchEffect, MatchUiState};
 use crate::state::State;
 
 /// Resets per-round stealth attempt tracking and clears any prior debrief.
 pub fn reset_round_tracking(ms: &mut MatchUiState) {
     ms.attempt_log = new_attempt_log();
     ms.debrief = None;
+    ms.recorded = false;
+}
+
+/// The effect that stores a round once it is complete: once per round, as a practice-only run of mode `match`.
+/// `wall_ms` is the wall clock now; the round started `elapsed` earlier.
+pub fn record_effect(ms: &mut MatchUiState, wall_ms: i64) -> Option<MatchEffect> {
+    if !ms.session.completed || ms.recorded || ms.round_entries.is_empty() {
+        return None;
+    }
+    ms.recorded = true;
+    let missed: &[usize] = ms
+        .debrief
+        .as_ref()
+        .map_or(&[], |d| d.missed_pair_ids.as_slice());
+    let pairs = ms
+        .round_entries
+        .iter()
+        .enumerate()
+        .map(|(pair_id, entry)| MatchPair {
+            item: entry.uid,
+            first_try: !missed.contains(&pair_id),
+        })
+        .collect();
+    let elapsed_ms = ms.session.elapsed_ms;
+    Some(MatchEffect::RecordRound {
+        round: MatchRound { pairs, elapsed_ms },
+        started_ms: wall_ms - i64::from(elapsed_ms),
+    })
 }
 
 /// Synchronizes legacy `ms.pool` from `ms.entry_pool` for controls and test compatibility.

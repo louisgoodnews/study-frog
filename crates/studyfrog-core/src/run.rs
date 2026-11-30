@@ -13,6 +13,8 @@ pub enum RunMode {
     Answer,
     /// A strict exam: written answers only, one way, graded at the end (`docs/specs/exam-mode.md`).
     Exam,
+    /// A match round (EPIC-075): pairs joined by tapping; recorded as a practice-only run after the round.
+    Match,
 }
 
 /// Lifecycle of a run: `Idle -> Running <-> Paused -> Finished | Aborted`.
@@ -53,6 +55,7 @@ pub fn run_mode_name(mode: RunMode) -> &'static str {
         RunMode::Flip => "flip",
         RunMode::Answer => "answer",
         RunMode::Exam => "exam",
+        RunMode::Match => "match",
     }
 }
 
@@ -62,6 +65,7 @@ pub fn run_mode_from_name(name: &str) -> Option<RunMode> {
         "flip" => Some(RunMode::Flip),
         "answer" => Some(RunMode::Answer),
         "exam" => Some(RunMode::Exam),
+        "match" => Some(RunMode::Match),
         _ => None,
     }
 }

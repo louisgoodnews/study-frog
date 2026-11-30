@@ -19,6 +19,7 @@ fn run_row(
     studyfrog_service::run_history::RunSummary {
         uid: Uid(uid),
         mode,
+        cloze: false,
         pacing,
         state: "finished".into(),
         started_ms: 1_800_000_000_000,

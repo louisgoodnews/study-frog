@@ -56,10 +56,19 @@ fn what_line(state: &State, form: &SetupForm) -> String {
 }
 
 fn how_line(form: &SetupForm) -> String {
+    if form.mode == RunMode::Match {
+        return "match round (pairs of your items; practice only)".to_owned();
+    }
     let mode = match form.mode {
         RunMode::Flip => "flip cards",
         RunMode::Answer => "type answers",
         RunMode::Exam => "exam (written answers, graded; cards and questions only)",
+        RunMode::Match => "match round",
+    };
+    let cloze = if form.cloze_only {
+        ", cloze items only"
+    } else {
+        ""
     };
     let shuffle = if form.shuffle { ", shuffled" } else { "" };
     let limit = if form.limit.trim().is_empty() {
@@ -67,7 +76,10 @@ fn how_line(form: &SetupForm) -> String {
     } else {
         format!("at most {}", form.limit.trim())
     };
-    format!("{mode}; {}{shuffle}; {limit}", order_text(form.order))
+    format!(
+        "{mode}{cloze}; {}{shuffle}; {limit}",
+        order_text(form.order)
+    )
 }
 
 fn effect_line(form: &SetupForm) -> &'static str {

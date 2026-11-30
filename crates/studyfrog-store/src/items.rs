@@ -87,51 +87,37 @@ pub struct IndexedItem {
     pub priority: Priority,
     /// How hard its owner says it is: its own, else its stack's, if either says.
     pub difficulty: Option<Difficulty>,
-}
-
-fn tags_by_item(
-    conn: &Connection,
-) -> Result<std::collections::HashMap<String, Vec<String>>, StoreError> {
-    let mut stmt = conn
-        .prepare("SELECT uid, tag FROM tag ORDER BY uid, tag")
-        .map_err(sql_err)?;
-    let rows = stmt
-        .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))
-        .map_err(sql_err)?;
-    let mut map: std::collections::HashMap<String, Vec<String>> = std::collections::HashMap::new();
-    for row in rows {
-        let (uid, tag) = row.map_err(sql_err)?;
-        map.entry(uid).or_default().push(tag);
-    }
-    Ok(map)
+    /// Whether the text has cloze gaps (`{{c1::...}}`), for the cloze-only run filter.
+    pub cloze: bool,
 }
 
 /// Every studiable item (stacks excluded) in path order, with its stack and tags.
 pub fn load_indexed_items(conn: &Connection) -> Result<Vec<IndexedItem>, StoreError> {
-    let mut tags = tags_by_item(conn)?;
+    let mut tags = crate::item_tags::tags_by_item(conn)?;
     let mut also = crate::refs_index::referencing_stacks(conn)?;
     let stacks = stack_traits(conn)?;
-    let sql = "SELECT i.uid, i.kind, s.uid, i.priority, i.difficulty, i.stack_path
+    let sql = "SELECT i.uid, i.kind, s.uid, i.priority, i.difficulty, i.stack_path,
+               CASE WHEN i.body LIKE '%{{c%' THEN i.body END
                FROM item i LEFT JOIN stack_setting s ON s.folder = i.stack_path
                WHERE i.kind != 'stack' ORDER BY i.path";
     let mut stmt = conn.prepare(sql).map_err(sql_err)?;
     let rows = stmt
         .query_map([], |r| {
+            let text = |i: usize| r.get::<_, Option<String>>(i);
+            let kind = r.get::<_, String>(1)?;
             Ok((
                 r.get::<_, String>(0)?,
-                r.get::<_, String>(1)?,
-                r.get::<_, Option<String>>(2)?,
-                (
-                    r.get::<_, Option<String>>(3)?,
-                    r.get::<_, Option<String>>(4)?,
-                    r.get::<_, Option<String>>(5)?,
-                ),
+                kind,
+                text(2)?,
+                (text(3)?, text(4)?, text(5)?),
+                text(6)?,
             ))
         })
         .map_err(sql_err)?;
     let mut out = Vec::new();
     for (position, row) in rows.enumerate() {
-        let (id, kind, stack, (p, d, folder)) = row.map_err(sql_err)?;
+        let (id, kind, stack, (p, d, folder), body) = row.map_err(sql_err)?;
+        let cloze = body.is_some_and(|b| !studyfrog_md::cloze::cloze_groups(&b).is_empty());
         let (priority, difficulty) = inherited(own_of(p, d), folder.as_deref(), &stacks);
         let corrupt = |what: &str, v: &str| StoreError::Corrupt(format!("{what}: {v:?}"));
         out.push(IndexedItem {
@@ -146,6 +132,7 @@ pub fn load_indexed_items(conn: &Connection) -> Result<Vec<IndexedItem>, StoreEr
             position: position as u32,
             priority,
             difficulty,
+            cloze,
         });
     }
     Ok(out)

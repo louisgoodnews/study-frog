@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- **Rehearsal format choice per session (`STORY-0259`, `studyfrog-store`, `studyfrog-service`, `studyfrog-ui`)**: the run setup offers flip, typed, exam and match, plus a cloze-only option for flip and typed runs (items with `{{c1::gaps}}`). The choice is stored with the run (migration V38); a match round is stored as a practice-only run of mode `match`, and the reports name the format.
 - **Presentation choice per deck (`STORY-0258`, `studyfrog-config`, `studyfrog-service`, `studyfrog-ui`)**: each deck can be set to text first (the default) or text with a diagram from its stack page's More actions menu. The choice is stored as `presentation` in `_stack.toml`. The diagram choice is saved only: the card view has no diagram rendering yet.
 
 ### Fixed

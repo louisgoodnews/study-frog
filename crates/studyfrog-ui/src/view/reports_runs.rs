@@ -3,20 +3,12 @@
 use eframe::egui;
 use studyfrog_core::civil::format_date;
 use studyfrog_core::run::RunMode;
-use studyfrog_service::run_history::RunSummary;
+use studyfrog_service::run_history::{RunSummary, format_label};
 
 use crate::explorer_ui::ExplorerMsg;
 use crate::msg::Msg;
 use crate::run_time::run_line;
 use crate::state::State;
-
-fn mode_text(m: RunMode) -> &'static str {
-    match m {
-        RunMode::Flip => "Flip cards",
-        RunMode::Answer => "Type answers",
-        RunMode::Exam => "Exam",
-    }
-}
 
 /// An exam's result, or why it has none.
 pub(crate) fn exam_text(r: &RunSummary) -> Option<String> {
@@ -49,7 +41,7 @@ fn line(r: &RunSummary) -> String {
         exam_text(r).unwrap_or_else(|| format!("{} rated, {} skipped", r.rated, r.skipped));
     format!(
         "{date}: {}, {counts}, {how}; {}",
-        mode_text(r.mode),
+        format_label(r.mode, r.cloze),
         run_line(r.pacing, r.used_ms, r.rated)
     )
 }
@@ -68,6 +60,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             (Some(RunMode::Flip), "Flip cards"),
             (Some(RunMode::Answer), "Type answers"),
             (Some(RunMode::Exam), "Exam"),
+            (Some(RunMode::Match), "Match"),
         ] {
             if ui.selectable_label(mode == m, label).clicked() {
                 out.push(Msg::Explorer(ExplorerMsg::Mode(m)));

@@ -1,5 +1,7 @@
 //! Step 2 of the run setup: preset, mode, order, size and what happens to the schedule. The rarer
 //! filters sit under "More options".
+mod format;
+
 use crate::msg::MsgRehearsal;
 
 use eframe::egui;
@@ -64,25 +66,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(6.0);
     crate::view::setup_pacing::draw(form, ui, out);
     ui.add_space(6.0);
-    ui.label("How");
-    ui.horizontal(|ui| {
-        for (mode, label) in [
-            (RunMode::Flip, "Flip cards"),
-            (RunMode::Answer, "Type answers"),
-            (RunMode::Exam, "Exam"),
-        ] {
-            if ui.selectable_label(form.mode == mode, label).clicked() {
-                edit(out, SetupEdit::Mode(mode));
-            }
-        }
-        if ui
-            .button("Match Mode Drill")
-            .on_hover_text("Starts a match drill.")
-            .clicked()
-        {
-            out.push(Msg::Match(crate::match_ui::MatchMsg::StartFromVault));
-        }
-    });
+    format::draw(form, ui, out);
     crate::view::games::draw_setup_buttons(ui, out);
     if form.mode == RunMode::Exam {
         ui.weak(EXAM_RULES);
@@ -160,6 +144,10 @@ fn limit_controls(form: &SetupForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 fn schedule(form: &SetupForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if form.mode == RunMode::Exam {
         ui.weak("An exam never changes your review schedule.");
+        return;
+    }
+    if form.mode == RunMode::Match {
+        ui.weak("A match round never changes your review schedule; it is saved in your history.");
         return;
     }
     let mut update = form.effect == ScheduleEffect::UpdateSchedule;
