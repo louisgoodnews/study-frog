@@ -1,5 +1,6 @@
 //! The page of a stack: its tabs (the last one is remembered per stack), the Summary read when its tab opens, and the status
 //! chip of the header. Pure.
+pub mod presentation;
 use crate::effect::EffectPlanner;
 use crate::effect::EffectReports;
 use crate::effect::EffectVault;
@@ -53,6 +54,8 @@ pub enum StackViewMsg {
     SetStatus(Uid, Option<Status>),
     /// The status was written.
     StatusSet(Result<Box<VaultInfo>, String>),
+    /// The presentation menu of a deck (see `presentation`).
+    Presentation(presentation::PresentationMsg),
     /// Move a stack (`src`) into `dst_folder` (`""` for standalone top-level).
     MoveStack(String, String),
     /// The stack was moved (`(info, old_folder, new_folder)`).
@@ -151,6 +154,7 @@ pub fn update(state: State, msg: StackViewMsg) -> (State, Vec<Effect>) {
             );
         }
         StackViewMsg::Moved(result) => return stack_moved(state, result),
+        StackViewMsg::Presentation(m) => return presentation::update(state, m),
     }
     (state, Vec::new())
 }

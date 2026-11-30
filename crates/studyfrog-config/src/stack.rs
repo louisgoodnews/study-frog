@@ -1,11 +1,12 @@
 //! `_stack.toml`: settings of one stack. Flat keys, all optional.
 
 use serde::Deserialize;
+use studyfrog_core::presentation::presentation_name;
 use studyfrog_core::scheduler::scheduler_name;
 use studyfrog_core::settings::StackSettings;
 
 use crate::error::{ConfigError, from_toml};
-use crate::values::{float_text, retention_value, scheduler_value};
+use crate::values::{float_text, presentation_value, retention_value, scheduler_value};
 
 /// File name of a stack's settings, next to its `_stack.md`.
 pub const STACK_CONFIG_FILE: &str = "_stack.toml";
@@ -18,6 +19,7 @@ struct RawStack {
     daily_new_limit: Option<u32>,
     daily_review_limit: Option<u32>,
     familiarity: Option<bool>,
+    presentation: Option<String>,
 }
 
 /// Parse and validate `_stack.toml`. Unknown keys are errors.
@@ -35,6 +37,10 @@ pub fn parse_stack_settings(text: &str) -> Result<StackSettings, ConfigError> {
         daily_new_limit: raw.daily_new_limit,
         daily_review_limit: raw.daily_review_limit,
         familiarity: raw.familiarity,
+        presentation: raw
+            .presentation
+            .map(|n| presentation_value(text, &n, "presentation"))
+            .transpose()?,
     })
 }
 
@@ -58,6 +64,9 @@ pub fn render_stack_settings(s: &StackSettings) -> String {
     }
     if let Some(on) = s.familiarity {
         out.push_str(&format!("familiarity = {on}\n"));
+    }
+    if let Some(p) = s.presentation {
+        out.push_str(&format!("presentation = \"{}\"\n", presentation_name(p)));
     }
     out
 }

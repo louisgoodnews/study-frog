@@ -24,6 +24,9 @@ pub fn vault(w: &mut Worker, e: EffectVault, now_ns: i64) -> Vec<Msg> {
         EffectVault::PeekReminders => exec_plan::peek_reminders(w, now_ns),
         EffectVault::SaveAppSettings(settings) => save_settings(w, &settings),
         EffectVault::SetCalibratedStart(on) => crate::exec_library::set_calibrated_start(w, on),
+        EffectVault::SetPresentation(folder, p) => {
+            crate::exec_library::set_presentation(w, &folder, p)
+        }
         EffectVault::LoadHome => exec_run::home(w, now_ns),
         EffectVault::LoadSubjects => exec_doc::subjects(w, None),
         EffectVault::SaveSubjects(book) => exec_doc::subjects(w, Some(book)),

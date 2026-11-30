@@ -7,6 +7,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Added
+- **Presentation choice per deck (`STORY-0258`, `studyfrog-config`, `studyfrog-service`, `studyfrog-ui`)**: each deck can be set to text first (the default) or text with a diagram from its stack page's More actions menu. The choice is stored as `presentation` in `_stack.toml`. The diagram choice is saved only: the card view has no diagram rendering yet.
+
 ### Fixed
 - **Line-count gate ignores linked worktrees (`TASK-0317`, `scripts/linecount.sh`)**: `scripts/check.sh` scanned `.claude/`, so a worktree's build output and in-progress files over 250 lines failed the gate on `main`. The scan now skips `.claude/`.
 

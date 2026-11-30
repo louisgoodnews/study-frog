@@ -69,6 +69,7 @@ mod schema_keys;
 mod schema_later;
 mod schema_learn;
 mod schema_memory;
+mod schema_presentation;
 mod schema_refs;
 mod schema_telemetry;
 mod schema_timetable;

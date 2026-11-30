@@ -1,5 +1,6 @@
 //! Shared value helpers: float text and validation.
 
+use studyfrog_core::presentation::{Presentation, presentation_from_name};
 use studyfrog_core::scheduler::{Scheduler, scheduler_from_name};
 
 use crate::error::{ConfigError, config_error, line_of_key};
@@ -20,6 +21,16 @@ pub fn scheduler_value(text: &str, name: &str, key: &str) -> Result<Scheduler, C
         config_error(
             line_of_key(text, key),
             format!("{key} must be \"fsrs\" or \"sm2\""),
+        )
+    })
+}
+
+/// A presentation word (`text` or `text-diagram`), or an error pointing at `key`.
+pub fn presentation_value(text: &str, name: &str, key: &str) -> Result<Presentation, ConfigError> {
+    presentation_from_name(name).ok_or_else(|| {
+        config_error(
+            line_of_key(text, key),
+            format!("{key} must be \"text\" or \"text-diagram\""),
         )
     })
 }

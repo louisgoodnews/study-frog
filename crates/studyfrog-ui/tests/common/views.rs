@@ -39,6 +39,7 @@ pub fn stack(title: &str, folder: &str, notes: usize, cards: usize) -> StackRow 
         daily_review_limit: None,
         status: None,
         key: None,
+        presentation: None,
     }
 }
 
