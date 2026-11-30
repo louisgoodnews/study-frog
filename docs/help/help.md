@@ -19,7 +19,7 @@ The page tree on the left has four sections:
   data]].
 - **Screens**: one page for every screen, from [[home]] to [[notifications]].
 - **Reference**: the [[faq]], the [[glossary]], [[keyboard|keyboard shortcuts]], [[query-language|the query
-  language]], [[familiarity]] and [[statuses|item statuses]].
+  language]], [[familiarity]] and [[statuses|item statuses]] and [[learner-types|learning styles and what helps]].
 - **Your pages**: the pages you wrote.
 
 **Search help** looks through the titles and the text of every page, yours included. Titles that match come first.

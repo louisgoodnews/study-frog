@@ -45,4 +45,5 @@ pub const PAGES: &[HelpPage] = &[
     page!("query-language", Reference),
     page!("familiarity", Reference),
     page!("statuses", Reference),
+    page!("learner-types", Reference),
 ];
