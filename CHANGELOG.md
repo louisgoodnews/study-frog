@@ -20,6 +20,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Canvas drawing area visible (`STORY-0240`, `view/canvas_header.rs`)**: the zoom row's right-to-left layout took all the height below it, which pushed the drawing area off the screen. The row now sits in a horizontal line, and the zoom buttons read `+` and `-` (the full-width signs had no glyph in the font).
 
 ### Added
+- **Help page on learning styles (`STORY-0261`, `docs/help/learner-types.md`)**: a Reference page, linked from the help screen's page, that says stated learning style does not predict benefit from matching instruction, and gives the supported findings: practice testing and narration with a diagram in self-paced lessons. The copy quotes no effect sizes.
 - **Screenshot names for the redesign check (`studyfrog-ui::app_shot`)**: `--screen wizard` opens the first-run setup wizard as Settings does, `homework-new` opens the homework create dialog, and `canvas:<stack>` loads a stack's `_canvas.toml` into the Canvas screen (screenshots only: the app does not load canvases yet).
 
 ### Changed

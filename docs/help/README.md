@@ -60,6 +60,7 @@ queries).
 | `query-language` | The query language | power | `docs/specs/query.md` |
 | `familiarity` | Familiarity and scheduling | power | `docs/specs/familiarity.md`, `docs/specs/srs-algorithm.md` |
 | `statuses` | Item statuses | all | `docs/specs/status.md` |
+| `learner-types` | Learning styles and what helps | all | `docs/research/learner-types-report.md`, sections 2, 3 and 5 (STORY-0261) |
 
 ## Tutorials
 Tutorials are step lists in the app, not pages: each step opens the screen it describes and is done when the user has

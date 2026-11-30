@@ -2,7 +2,7 @@
 id: STORY-0261
 type: story
 title: "Evidence copy in the app"
-status: in_progress
+status: done
 epic: EPIC-082
 parents: ['EPIC-082']
 estimate: 2
@@ -22,9 +22,9 @@ and supports retrieval practice and the modality effect for system-paced narrati
 A short plain-language note that style preference does not predict benefit, linked to the learner-types report.
 
 ## Acceptance Criteria
-- [ ] The copy is reviewed against the report
-- [ ] No claim that a modality improves learning beyond the supported findings
-- [ ] Linked from the help screen
+- [x] The copy is reviewed against the report
+- [x] No claim that a modality improves learning beyond the supported findings
+- [x] Linked from the help screen
 
 ## Design Notes
 - Quote only supported findings; the report's effect sizes are unverified and must not appear in the copy.
