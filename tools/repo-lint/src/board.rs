@@ -27,11 +27,12 @@ fn is_card(issue: &Issue) -> bool {
     matches!(issue.front.kind.as_str(), "task" | "subtask" | "bug")
 }
 
-/// Every kind of work item counts toward the WIP limit: stories and epics as well as the cards.
+/// Stories and cards count toward the WIP limit. Epics do not: they group work and seldom hold
+/// the specific task being done.
 fn counts_toward_wip(issue: &Issue) -> bool {
     matches!(
         issue.front.kind.as_str(),
-        "epic" | "story" | "task" | "subtask" | "bug"
+        "story" | "task" | "subtask" | "bug"
     )
 }
 
@@ -51,12 +52,23 @@ fn cell(issue: &Issue) -> String {
     format!("[{}]({}) {title}{points}", f.id, issue.path.display())
 }
 
+/// Every kind of work item, for the headings of the columns.
+fn any_kind(_issue: &Issue) -> bool {
+    true
+}
+
 /// A column heading: how many work items of every kind have this status (the columns list only cards).
+/// The in-progress heading counts only the items that the WIP limit applies to.
 fn heading(status: &str, label: &str, issues: &[Issue]) -> String {
-    let count = in_column(issues, status, counts_toward_wip).len();
     match status {
-        "in_progress" => format!("{label} ({count}/{WIP_LIMIT})"),
-        _ => format!("{label} ({count})"),
+        "in_progress" => {
+            let count = in_column(issues, status, counts_toward_wip).len();
+            format!("{label} ({count}/{WIP_LIMIT})")
+        }
+        _ => {
+            let count = in_column(issues, status, any_kind).len();
+            format!("{label} ({count})")
+        }
     }
 }
 

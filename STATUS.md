@@ -123,7 +123,7 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
 
 ## Next
 - **Owner action (`EPIC-067`):** run `scripts/bench-spread.sh` under controlled root CPU/thermal hygiene and decide the provisional budget updates (`STORY-0203`); install `perf` or `cargo-flamegraph` to unblock `TASK-0286` (`STORY-0205`). `TASK-0282` and `STORY-0201`/`TASK-0279`, `STORY-0204`/`TASK-0283`/`TASK-0284` are `done`.
-- **In progress:** `TASK-0317` (this reconciliation, `EPIC-001`), `EPIC-082` (learner-types research: its follow-up stories `STORY-0258` to `STORY-0261` are backlog), and `EPIC-050` (`STORY-0256` in its worktree, see above).
+- **In progress:** `TASK-0318` (epics do not count against the WIP limit), `EPIC-082` (learner-types research: its follow-up stories `STORY-0258` to `STORY-0261` are backlog), and `EPIC-050` (`STORY-0256` in its worktree, see above).
 - **Next research step (`EPIC-083`, backlog):** the local Whisper spike on this machine (`ADR 0014` reference hardware). It needs the model downloads and a `bench-speech` script; no latency or memory figure exists yet.
 - **Next product work:** `EPIC-084` (touch PDF editor) is backlog; `priority-list.md` has the order.
 
