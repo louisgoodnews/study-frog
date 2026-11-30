@@ -94,7 +94,7 @@ fn the_runs_tab_lists_the_history_and_filters_by_mode() {
     );
     assert!(h.query_by_label_contains("6.0 answers a minute").is_some());
     assert_all_named(&h, "runs report");
-    h.get_by_label("Type answers").click();
+    h.get_by_label("Type (retrieval)").click();
     h.run_steps(3);
     assert!(h.query_by_label_contains("Countdown of 05:00").is_some());
     assert!(

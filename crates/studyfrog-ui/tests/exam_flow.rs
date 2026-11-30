@@ -125,11 +125,13 @@ fn a_whole_exam_runs_through_the_worker_and_lands_in_the_runs_report() {
     m.state.explorer.tab = ReportTab::Runs;
     let mut h = harness(m);
     h.run_steps(3);
-    h.get_by_label("Exam").click();
+    h.get_by_label("Exam (retrieval)").click();
     h.run_steps(3);
     assert!(
-        h.query_by_label_contains("Exam, 50.0 % (F / 5.0), not passed, 2 of 2 answered")
-            .is_some()
+        h.query_by_label_contains(
+            "Exam (retrieval), 50.0 % (F / 5.0), not passed, 2 of 2 answered"
+        )
+        .is_some()
     );
 }
 
