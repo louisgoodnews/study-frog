@@ -150,7 +150,7 @@ fn a_match_round_is_stored_as_a_practice_run_that_reports_read() {
     let row = history.iter().find(|r| r.uid == uid).unwrap();
     assert_eq!(row.mode, RunMode::Match);
     assert_eq!((row.rated, row.skipped, row.used_ms), (2, 0, 42_000));
-    assert_eq!(format_label(row.mode, row.cloze), "Match");
+    assert_eq!(format_label(row.mode, row.cloze), "Match (recognition)");
 
     assert!(
         load_review_history(&session.conn).unwrap().is_empty(),
@@ -163,4 +163,6 @@ fn the_reports_name_a_cloze_run() {
     assert_eq!(format_label(RunMode::Flip, true), "Flip cards, cloze only");
     assert_eq!(format_label(RunMode::Answer, false), "Type answers");
     assert_eq!(format_label(RunMode::Exam, false), "Exam");
+    assert_eq!(format_label(RunMode::Match, false), "Match (recognition)");
+    assert_eq!(format_label(RunMode::Flip, false), "Flip cards");
 }

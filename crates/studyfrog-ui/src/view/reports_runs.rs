@@ -60,7 +60,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             (Some(RunMode::Flip), "Flip cards"),
             (Some(RunMode::Answer), "Type answers"),
             (Some(RunMode::Exam), "Exam"),
-            (Some(RunMode::Match), "Match"),
+            (Some(RunMode::Match), "Match (recognition)"),
         ] {
             if ui.selectable_label(mode == m, label).clicked() {
                 out.push(Msg::Explorer(ExplorerMsg::Mode(m)));

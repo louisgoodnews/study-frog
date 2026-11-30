@@ -43,7 +43,7 @@ pub fn format_label(mode: RunMode, cloze: bool) -> String {
         RunMode::Flip => "Flip cards",
         RunMode::Answer => "Type answers",
         RunMode::Exam => "Exam",
-        RunMode::Match => "Match",
+        RunMode::Match => "Match (recognition)",
     };
     if cloze {
         format!("{base}, cloze only")

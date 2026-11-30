@@ -22,7 +22,7 @@ and supports retrieval practice and the modality effect for system-paced narrati
 The user chooses the rehearsal format per session: flip, typed, cloze or match.
 
 ## Acceptance Criteria
-- [ ] Every format is a retrieval format
+- [ ] Every format is labelled as retrieval or recognition in reports, and match is labelled recognition
 - [x] The choice is stored per session
 - [x] Reports show which format was used
 
@@ -34,3 +34,6 @@ The user chooses the rehearsal format per session: flip, typed, cloze or match.
 
 ## Open Questions
 - None recorded for this story; the owner's EPIC-082 open questions apply.
+
+## Decisions
+- 2026-11-30, owner: Match stays a run format. It is labelled as recognition in reports (matching pairs among tiles), not as retrieval. The acceptance criterion is amended to match: every format is labelled as retrieval or recognition in reports, and match is labelled recognition.
