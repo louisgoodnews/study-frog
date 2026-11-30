@@ -5,7 +5,7 @@ kept by hand next to the generated [BOARD.md](BOARD.md). The reasons and the dep
 document under [docs/roadmap/](docs/roadmap/) and in [docs/v1.0.0-roadmap.md](docs/v1.0.0-roadmap.md). Tick an item when
 it is done and verified (`scripts/check.sh` passes), and report it to the owner. The owner may reorder the list at any time.
 
-Last updated: 2026-11-30 (TASK-0317 status reconciliation: 703 issues done and 14 not done per BOARD.md; 3 in progress; EPIC-067 ready with STORY-0201, STORY-0202 and STORY-0204 done, STORY-0203 blocked; EPIC-083 moved from blocked to backlog; 1.4.0 released 2026-11-26).
+Last updated: 2026-11-30 (STORY-0256 and EPIC-050 done with the canvas add, link and delete; 706 issues done and 11 not done per BOARD.md; 1 in progress (EPIC-082); EPIC-067 ready with STORY-0201, STORY-0202 and STORY-0204 done, STORY-0203 blocked; EPIC-083 moved from blocked to backlog; 1.4.0 released 2026-11-26).
 
 ## Wave 1: start now
 - [x] 1. [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Names with commas cannot be used
@@ -290,7 +290,7 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
 - [ ] [EPIC-082](docs/issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them
 - [ ] [EPIC-083](docs/issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission
 - [ ] [EPIC-084](docs/issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes
-- [ ] [EPIC-050](docs/issues/epics/EPIC-050-frogcanvas-2d-spatial-concept-board.md) FrogCanvas: 2D Spatial Mind-Map and Concept Board
+- [x] [EPIC-050](docs/issues/epics/EPIC-050-frogcanvas-2d-spatial-concept-board.md) FrogCanvas: 2D Spatial Mind-Map and Concept Board
   - [x] [STORY-0153](docs/issues/stories/STORY-0153-frogcanvas-data-model-and-serialization.md) FrogCanvas Data Model and Spatial Serialization
   - [x] [STORY-0154](docs/issues/stories/STORY-0154-frogcanvas-interactive-ui-and-rendering.md) FrogCanvas Interactive UI and Rendering
-  - [ ] [STORY-0256](docs/issues/stories/STORY-0256-open-and-save-a-stack-canvas-in-the-app.md) Open and save a stack's canvas in the app
+  - [x] [STORY-0256](docs/issues/stories/STORY-0256-open-and-save-a-stack-canvas-in-the-app.md) Open and save a stack's canvas in the app

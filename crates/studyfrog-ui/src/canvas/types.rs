@@ -50,6 +50,38 @@ pub struct CardPreviewState {
     pub content: String,
 }
 
+/// Whether the open canvas can be drawn and edited.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum CanvasStatus {
+    /// The stack has no `_canvas.toml` yet; nothing is written until the user creates the canvas and edits it.
+    Absent,
+    /// The file exists but cannot be read or parsed; it is shown as this error and never overwritten.
+    Unreadable(String),
+    /// The canvas is loaded and can be edited.
+    #[default]
+    Ready,
+}
+
+/// Where a stack's canvas is, to be recorded in the undo list and saved.
+#[derive(Debug, Clone, PartialEq)]
+pub enum CanvasEffect {
+    /// Open the canvas of the stack used last (`preferred`) if it is one of `stacks`, else the first stack with a
+    /// canvas, else the first stack.
+    Open {
+        /// The stack folder used last, if any.
+        preferred: Option<String>,
+        /// Every stack folder of the vault, in order.
+        stacks: Vec<String>,
+    },
+    /// Save the layout of `stack` after a completed edit.
+    Save {
+        /// The stack folder.
+        stack: String,
+        /// The layout to write.
+        doc: CanvasDoc,
+    },
+}
+
 /// Complete in-memory state of the 2D FrogCanvas view.
 #[derive(Debug, Clone, PartialEq)]
 pub struct CanvasState {
@@ -57,6 +89,8 @@ pub struct CanvasState {
     pub doc: CanvasDoc,
     /// Relative vault stack path where `_canvas.toml` is stored.
     pub stack_path: String,
+    /// Whether the canvas exists and can be edited.
+    pub status: CanvasStatus,
     /// Current viewport pan and zoom transformation.
     pub transform: CanvasTransform,
     /// Currently dragged node, if any.
@@ -69,6 +103,8 @@ pub struct CanvasState {
     pub preview: Option<CardPreviewState>,
     /// Whether unpersisted spatial modifications have occurred.
     pub dirty: bool,
+    /// The node a link starts from, while the user is choosing the node to link to.
+    pub link_from: Option<String>,
 }
 
 impl Default for CanvasState {
@@ -109,6 +145,30 @@ pub enum CanvasMsg {
     ClosePreview,
     /// Replace the active canvas document.
     SetDoc(CanvasDoc),
+    /// Add a note at the centre of the view and select it.
+    AddNote,
+    /// Delete the selected node and every link that touches it.
+    RemoveSelected,
+    /// Start a link from the selected node; the next node clicked is its target.
+    LinkStart,
+    /// Finish the link from `link_from` to the given node; `None` cancels it.
+    LinkTo(Option<String>),
+    /// Create the canvas of a stack that has none: an empty layout, written on the first edit.
+    Create,
+    /// The stack's canvas was read (`Ok(None)` when it has none, `Err` with the reason when it cannot be read).
+    Loaded {
+        /// The stack folder.
+        stack: String,
+        /// What was read.
+        result: Result<Option<CanvasDoc>, String>,
+    },
+    /// A save finished.
+    Saved {
+        /// The stack folder.
+        stack: String,
+        /// Whether the layout was written.
+        result: Result<(), String>,
+    },
 }
 
 /// Constructs a default canvas transform with identity scale and zero pan.
@@ -125,12 +185,22 @@ pub fn new_canvas_state(doc: CanvasDoc, stack_path: String) -> CanvasState {
     CanvasState {
         doc,
         stack_path,
+        status: CanvasStatus::Ready,
         transform: default_canvas_transform(),
         dragging: None,
         selected_node: None,
         hovered_node: None,
         preview: None,
         dirty: false,
+        link_from: None,
+    }
+}
+
+/// A canvas with no layout loaded, for a stack whose file is absent or unreadable (see [`CanvasStatus`]).
+pub fn new_status_canvas(stack_path: String, status: CanvasStatus) -> CanvasState {
+    CanvasState {
+        status,
+        ..new_canvas_state(CanvasDoc::default(), stack_path)
     }
 }
 

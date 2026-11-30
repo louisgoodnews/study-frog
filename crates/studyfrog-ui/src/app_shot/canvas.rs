@@ -1,7 +1,9 @@
-//! `canvas:<stack>` (screenshots only): the stack's `_canvas.toml` loaded into the Canvas screen, so that a picture
-//! shows a canvas with its nodes. The application does not load canvases from the vault yet; this is the only way
-//! to see a populated canvas.
+//! `canvas:<stack>` (screenshots only): the stack's `_canvas.toml` loaded into the Canvas screen, through the same
+//! message the app uses when the screen opens, so that a picture shows a canvas with its nodes.
 
+use std::path::Path;
+
+use crate::canvas_types::CanvasMsg;
 use crate::effect::Effect;
 use crate::model::{Model, apply};
 use crate::msg::{Msg, MsgVault};
@@ -9,16 +11,22 @@ use crate::state::Screen;
 
 /// Go to the Canvas screen with the canvas of `stack` (a folder of the vault) loaded, when it can be read.
 pub fn setup(model: &mut Model, stack: &str) -> Vec<Effect> {
-    let fx = apply(model, Msg::Vault(MsgVault::Navigate(Screen::Canvas)));
+    // The screen's own load would pick a stack by history; the screenshot names the stack, so its effect is left out.
+    let fx = apply(model, Msg::Vault(MsgVault::Navigate(Screen::Canvas)))
+        .into_iter()
+        .filter(|e| !matches!(e, Effect::Canvas(_)))
+        .collect();
     let Some(root) = model.state.vault.as_ref().map(|v| v.root.clone()) else {
         return fx;
     };
-    let path = std::path::Path::new(&root).join(stack).join("_canvas.toml");
-    let doc = std::fs::read_to_string(path)
-        .ok()
-        .and_then(|text| studyfrog_graph::canvas::parse_canvas_toml(&text).ok());
-    if let Some(doc) = doc {
-        model.state.canvas = Some(crate::canvas_types::new_canvas_state(doc, stack.to_owned()));
-    }
+    let result =
+        crate::exec_canvas::load_canvas(Path::new(&root), stack).map_err(|e| e.to_string());
+    apply(
+        model,
+        Msg::Canvas(CanvasMsg::Loaded {
+            stack: stack.to_owned(),
+            result,
+        }),
+    );
     fx
 }

@@ -3,7 +3,7 @@
 
 use eframe::egui::{self, RichText};
 
-use crate::canvas_types::{CanvasMsg, CanvasState};
+use crate::canvas_types::{CanvasMsg, CanvasState, CanvasStatus};
 use crate::msg::Msg;
 use crate::theme::style::Style;
 use crate::view::{gradient_panel, home_hero};
@@ -61,6 +61,7 @@ fn zoom_row(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 fn zoom_buttons(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        edit_buttons(canvas, ui, out);
         if ui
             .button("Reset View")
             .on_hover_text("Puts the view back the way it was at the start.")
@@ -76,4 +77,41 @@ fn zoom_buttons(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         }
         ui.label(format!("{:.0}%", canvas.transform.zoom * 100.0));
     });
+}
+
+/// Add note, link and delete. Each needs a canvas that can be edited; link and delete need a selected node.
+fn edit_buttons(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let ready = canvas.status == CanvasStatus::Ready;
+    let selected = canvas.selected_node.is_some();
+    if canvas.link_from.is_some() {
+        if ui
+            .button("Cancel link")
+            .on_hover_text(
+                "Stops linking. Click another node to link to it, or empty canvas to cancel.",
+            )
+            .clicked()
+        {
+            out.push(Msg::Canvas(CanvasMsg::LinkTo(None)));
+        }
+    } else if ui
+        .add_enabled(ready && selected, egui::Button::new("Link"))
+        .on_hover_text("Links the selected node to the next node you click.")
+        .clicked()
+    {
+        out.push(Msg::Canvas(CanvasMsg::LinkStart));
+    }
+    if ui
+        .add_enabled(ready && selected, egui::Button::new("Delete"))
+        .on_hover_text("Deletes the selected node and the links to it.")
+        .clicked()
+    {
+        out.push(Msg::Canvas(CanvasMsg::RemoveSelected));
+    }
+    if ui
+        .add_enabled(ready, egui::Button::new("Add note"))
+        .on_hover_text("Adds a note at the centre of the view.")
+        .clicked()
+    {
+        out.push(Msg::Canvas(CanvasMsg::AddNote));
+    }
 }

@@ -89,7 +89,7 @@ pub(crate) fn unique_name(base: &str, suffix: &str, exists: impl Fn(&str) -> boo
 }
 
 /// Write `text` as a new file, via a temporary file so a crash cannot leave half a file.
-pub(crate) fn write_new(path: &Path, text: &str) -> Result<(), ServiceError> {
+pub fn write_new(path: &Path, text: &str) -> Result<(), ServiceError> {
     let io = |e: std::io::Error| ServiceError::Io(format!("{}: {e}", path.display()));
     let dir = path.parent().ok_or_else(|| invalid("no parent folder"))?;
     fs::create_dir_all(dir).map_err(io)?;

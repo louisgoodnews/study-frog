@@ -2,7 +2,7 @@
 id: EPIC-050
 type: epic
 title: "FrogCanvas: 2D Spatial Mind-Map and Concept Board"
-status: in_progress
+status: done
 parents: []
 labels: [m13, graph, ui]
 acceptance_criteria:
@@ -23,7 +23,7 @@ Deliver FrogCanvas: an infinite 2D spatial canvas connecting cards, notes, and P
 - [x] Spatial quadtree indexing provides viewport culling with 60 FPS pan and zoom
 - [x] Cards, notes, and visual PDF excerpts can be arranged, clustered, and connected
 - [x] Interactive 2D canvas view with node dragging, edge linking, and card previews
-- [ ] Canvases open from their stack and save their layout in the app (STORY-0256)
+- [x] Canvases open from their stack and save their layout in the app (STORY-0256)
 
 ## Design Notes
 See docs/v0.9.0-roadmap.md.
