@@ -11,6 +11,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **PDF sharpness test waits for the picture worker (BUG-0010, `tests/pdf_sharpness.rs`, owner decision 2026-12-01)**: each measurement takes frames until the page is painted sharp or ten seconds pass, then asserts the same condition as before. The test failed under load when a frame painted the previous picture before the worker delivered the new one.
 
 ### Added
+- **Speech research note with measured figures (`EPIC-083`, `docs/research/voice-local-models-report.md`)**: adds the STORY-0262 measurements for Whisper small on candle and sherpa-onnx (real-time factor, peak RSS, WER on 3 FLEURS clips per language, with the quiet-batch load) and a comparison matrix of accuracy, size, memory, latency, licence and offline use. Unmeasured models stay marked as unmeasured.
 - **Screenshot of the format-comparison switch (`STORY-0260`, `studyfrog-ui`)**: `--screen stack-menu:<folder>` opens the stack page's More actions menu before the picture, so the "Format comparison" switch can be captured in light and dark.
 
 ### Changed
