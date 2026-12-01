@@ -1,0 +1,5 @@
+# load_1m_before=16.81 busy_processes_over_10pct_before=9 quiet_wait_s=1800 threads=1 exit=0
+clip=de_de_1586.wav text=Ihr erstes war der Slalom, bei dem sie in ihrem ersten Lauf ein Diddnert Fingisch erhielt. 36 der 116 Teilnehmer erzielten in diesem Rennen das gleiche Ergebnis.
+clip=de_de_1588.wav text=Laut Polizei wird der Fahrer des Fahrzeugs, das den Fotografen angefahren hat, wahrscheinlich nicht angeklagt werden.
+clip=de_de_1581.wav text=Der Amazonas ist auch der breiteste Fluss der Erde, teilweise bis zu sechs Meilen breit.
+run=lang:de clips:3 audio_s=33.30 proc_s=134.613 rtf=4.0424 load_s=18.997 peak_rss_kib=1746116 threads=1

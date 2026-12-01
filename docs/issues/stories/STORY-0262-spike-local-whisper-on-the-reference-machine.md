@@ -43,8 +43,15 @@ decide the push-to-talk budget (follow-up 5) and whether Parakeet or Kokoro spik
 - EPIC-083 (research), EPIC-067 (reference machine and benchmark rules).
 
 ## Open Questions
-- Criterion 2 is open. Measured (`docs/benchmarks/speech-spike-2026-11-30/results.md`): candle Whisper small, CPU, peak RSS
-  1.91 GB, real-time factor 1.98 (German, median of 5) and 1.55 (English, median of 5), WER 1.7% (German) and 13.0% (English)
-  on 3 clips each. Candle is therefore a no-go for interactive push-to-talk on this machine as it stands. No sherpa-onnx
-  run has been made, so the comparison that criterion 2 asks for is not done, and the story stays `in_progress`.
-- Whether to measure sherpa-onnx here, or accept the candle result as the go or no-go for the ADR (EPIC-083 follow-up 4).
+- Criterion 2 is open and stays unticked. Both runtimes are now measured on the same six clips, with the same
+  machine state (SMT off, 4 logical CPUs, governor `performance`, turbo off), in
+  `docs/benchmarks/speech-spike-2026-12-01-sherpa/results.md`: sherpa-onnx v2.0.3 Whisper small (fp32, the official
+  release model, SHA-256 in the results) at 1 and 4 threads, and candle re-run under the same state. The machine was not quiet:
+  load 9 to 36 for every run, after the 30-minute wait. The contended RTF medians are: candle German 7.9, English 3.0;
+  sherpa-onnx German 4.1 (1 thread) and 4.7 (4 threads), English 5.6 and 6.5. WER: candle 1.7% (German), 13.0% (English);
+  sherpa-onnx 5.1% (German), 13.0% (English).
+- Provisional go or no-go: candle stays the runtime, because sherpa-onnx shows no trustworthy speed advantage and a higher
+  German WER. Neither runtime meets the push-to-talk budget under this load. The decision is not verified, so the story stays
+  `in_progress`.
+- Missing for criterion 2: one quiet-machine batch of both runtimes (load 2 or below for every run), then the verdict in
+  EPIC-083's Decisions and the ADR (EPIC-083 follow-up 4).
