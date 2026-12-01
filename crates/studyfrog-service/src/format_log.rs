@@ -4,7 +4,8 @@
 //! The first rating of an item in a deck is its first try: it logs the format the item was presented in, whether
 //! it was right (not "again"), the time to the first response when the run measured it, and the due date the
 //! scheduler set after it. The delayed recall is the first scheduled rating, in a later run, at or after that due
-//! date. Nothing else is logged, so a deck's outcomes are one first try and at most one delayed recall per item.
+//! date. Time to the first response is logged for both, when the run measured it. Nothing else is logged, so a deck's
+//! outcomes are one first try and at most one delayed recall per item.
 
 use rusqlite::Connection;
 use studyfrog_core::review::Rating;
@@ -85,7 +86,7 @@ pub fn log_rating(
                 correct,
                 kind: OutcomeKind::Delayed,
                 run: Some(run),
-                latency_ms: None,
+                latency_ms: timing.map(|t| t.latency_ms),
                 due_ms: None,
                 now_ms: now.0,
             },

@@ -40,6 +40,7 @@ pub fn stack(title: &str, folder: &str, notes: usize, cards: usize) -> StackRow 
         status: None,
         key: None,
         presentation: None,
+        format_comparison: false,
     }
 }
 
