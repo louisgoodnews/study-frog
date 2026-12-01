@@ -2,8 +2,8 @@
 id: DEC-0008
 type: decision
 title: "Minimum touch-target size for the app and the PDF viewer"
-status: proposed
-decided_by: pending
+status: accepted
+decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
 date: 2026-12-01
 related: [STORY-0265, EPIC-084]
 ---
@@ -96,7 +96,7 @@ Set a size (for example 44 pt) for the PDF viewer's controls only, and leave the
 
 ## Decision
 
-**Pending owner acceptance.**
+**Accepted 2026-12-01 as recommended in this record; see Consequences for what it means for the work items.
 
 Recommendation (for the owner to accept or reject): adopt Option B1 for touch-capable layouts, a 44 pt minimum
 hit height, which matches `docs/design/ui-strategy.md`, WCAG 2.5.5 (AAA) and Apple's 44 pt. Apply it as follows:

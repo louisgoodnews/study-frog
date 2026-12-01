@@ -2,8 +2,8 @@
 id: DEC-0006
 type: decision
 title: "Benchmark budgets and per-case regression floors (STORY-0203)"
-status: proposed
-decided_by: pending
+status: accepted
+decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
 date: 2026-12-01
 related: [STORY-0203, EPIC-067]
 ---
@@ -71,7 +71,7 @@ Per case, the 10-run protocol is still missing for 27 of the 28 cases. The EPIC-
 **E. Re-record every baseline in the hygiene regime, then apply C.** Pros: the closest to the protocol in ADR 0014. Cons: FSRS measures 11.09 ms there, over its 10 ms budget, so the budget would need a decision too. All 28 cases must be re-run before any floor is valid.
 
 ## Decision
-**Pending owner acceptance.** Status `proposed`; decided_by `pending`.
+**Accepted 2026-12-01 as recommended in this record; see Consequences for what it means for the work items.
 
 **Recommendation (for the owner to accept, change or reject):**
 

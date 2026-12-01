@@ -1,9 +1,9 @@
 ---
 id: DEC-0009
 title: "Speech runtime: candle or sherpa-onnx"
-status: proposed
+status: accepted
 date: 2026-12-01
-decided_by: pending
+decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
 related: [EPIC-083, STORY-0262]
 ---
 
@@ -66,7 +66,7 @@ DEC-0009 leaves a gap at 0006 to 0008 on that branch.
 - **Build cost:** the same native library as Option B, if sherpa-onnx is chosen. Nothing extra for the build.
 
 ## Decision
-**Pending owner acceptance.** Status stays `proposed` and `decided_by` stays `pending` until the owner decides.
+**Accepted 2026-12-01 as recommended in this record; see Consequences for what it means for the work items.
 
 **Recommendation (for the owner to accept or reject): sherpa-onnx with Whisper small (fp32) as the speech runtime candidate for
 STORY-0271, with Option A as the fallback.** Reasons:

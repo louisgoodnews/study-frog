@@ -2,8 +2,8 @@
 id: DEC-0007
 type: decision
 title: "Touch, pen and finger input for the PDF editor (four open questions of EPIC-084)"
-status: proposed
-decided_by: pending
+status: accepted
+decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
 date: 2026-12-01
 related: [EPIC-084, STORY-0263, STORY-0266]
 ---
@@ -126,7 +126,7 @@ from the research note, section 7 item 4, which recommends (b); the difference i
 
 ## Decision
 
-Pending owner acceptance.
+Accepted 2026-12-01 as recommended in this record; see Consequences for what it means for the work items.
 
 Proposed for acceptance, one line each:
 
