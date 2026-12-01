@@ -2,7 +2,7 @@
 id: STORY-0264
 type: story
 title: "Write strokes on a PDF page and keep them beside the file"
-status: backlog
+status: in_progress
 epic: EPIC-084
 parents: ['EPIC-084']
 estimate: 5
