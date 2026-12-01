@@ -2,7 +2,7 @@
 id: STORY-0203
 type: story
 title: "Provisional budgets replaced by measured baselines on the owner's machine"
-status: blocked
+status: review
 epic: EPIC-067
 parents: ['EPIC-067']
 estimate: 2
@@ -52,3 +52,4 @@ Blocked on the owner's machine hygiene and decisions: `STORY-0201` (`TASK-0278`,
 
 ## Open Questions
 - Whether the owner's machine should be the only reference, or whether a second machine gets its own baseline table.
+- Measured 2026-12-01 on an idle machine (SMT off, governor performance, turbo off): `fsrs_schedule_100k` 10 runs, mean 11.0881 ms, cv 0.52%, spread 1.68% (`docs/benchmarks/spread-fsrs-2026-12-01/result.md`). The other cases still need their own spread runs before their floors change. Awaiting the owner's decision on the provisional budgets.
