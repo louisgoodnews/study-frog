@@ -13,9 +13,10 @@ use crate::pdf_select::words_in_rect;
 use crate::pdf_types::{PageKey, PdfMsg, PdfView, Zoom};
 use crate::view::pdf_paint;
 pub use crate::view::pdf_texture::{mark_used, prune, texture};
+use crate::view::pdf_touch;
 
 /// Logical pixels per point at 100 %.
-const POINT_PX: f32 = 96.0 / 72.0;
+pub(crate) const POINT_PX: f32 = 96.0 / 72.0;
 const MARGIN: f32 = 24.0;
 
 /// The picture for `key`, else any other picture of the same page.
@@ -43,9 +44,21 @@ pub(crate) fn layout(
     page: (f32, f32),
     max_side: usize,
 ) -> (u32, f32) {
+    layout_at(view.zoom, avail, ppp, page, max_side)
+}
+
+/// As `layout`, for the zoom `zoom`: a touch gesture lays the page out at its new zoom in the
+/// frame it happens, so the picture and the scroll offset agree.
+pub(crate) fn layout_at(
+    zoom: Zoom,
+    avail: Vec2,
+    ppp: f32,
+    page: (f32, f32),
+    max_side: usize,
+) -> (u32, f32) {
     let wide = (avail.x - MARGIN).max(100.0) / page.0.max(1.0);
     let high = (avail.y - MARGIN).max(100.0) / page.1.max(1.0);
-    let logical = match view.zoom {
+    let logical = match zoom {
         Zoom::FitWidth => wide,
         Zoom::FitPage => wide.min(high),
         Zoom::Percent(p) => p as f32 / 100.0 * POINT_PX,
@@ -141,58 +154,68 @@ pub fn draw(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         return;
     };
     prune(ui.ctx(), view);
-    let (milli, logical) = layout(
-        view,
-        ui.available_size(),
-        ui.ctx().pixels_per_point(),
-        (size.width, size.height),
-        ui.input(|i| i.max_texture_side),
-    );
+    let (avail, ppp) = (ui.available_size(), ui.ctx().pixels_per_point());
+    let (page, max_side) = ((size.width, size.height), ui.input(|i| i.max_texture_side));
+    let origin = ui.available_rect_before_wrap().min;
+    let gesture = ui.input(|i| pdf_touch::read(i, origin));
+    let (_, now) = layout(view, avail, ppp, page, max_side);
+    let prev = pdf_touch::scroll_offset(ui);
+    let touch = pdf_touch::touch_frame(view, gesture, prev, now, |z| {
+        layout_at(z, avail, ppp, page, max_side).1
+    });
+    let zoom = touch.map_or(view.zoom, |t| t.zoom);
+    if zoom != view.zoom {
+        out.push(Msg::Pdf(PdfMsg::SetZoom(zoom)));
+    }
+    let (milli, logical) = layout_at(zoom, avail, ppp, page, max_side);
     let key = PageKey {
         page: view.page,
         scale_milli: milli,
     };
-    ScrollArea::both()
-        .id_salt("pdf-page-scroll")
-        .show(ui, |ui| {
-            let (rect, response) = ui.allocate_exact_size(
-                Vec2::new(size.width, size.height) * logical,
-                Sense::click_and_drag(),
-            );
-            response.widget_info(|| {
-                egui::WidgetInfo::labeled(
-                    egui::Role::Image,
-                    true,
-                    format!("Page {}", view.page + 1),
-                )
-            });
-            match picture_for(view, key) {
-                Some(px) => {
-                    let tex = texture(ui.ctx(), &view.path, key, &px);
-                    egui::Image::new(&tex).paint_at(ui, rect);
-                    mark_used(view, key, out);
-                }
-                None => {
-                    ui.painter().rect_filled(rect, 0.0, Color32::WHITE);
-                    if view.requested.contains(&key) {
-                        ui.ctx().request_repaint();
-                    }
-                }
-            }
-            if !view.pictures.iter().any(|(k, _)| *k == key) {
-                out.push(Msg::Pdf(PdfMsg::Need(key)));
-            }
-            pdf_paint::paint_marks(view, ui, rect, logical);
-            pdf_paint::paint_words(view, ui, rect, logical);
-            pdf_paint::paint_links(view, ui, rect, logical);
-            if !pdf_paint::click_link(view, &response, rect, logical, out)
-                && !place(view, &response, rect, logical, out)
-                && !snapshot(view, ui, &response, rect, logical, out)
-            {
-                select(view, &response, rect, logical, out);
-            }
-            page_text(view, ui);
+    let mut area = ScrollArea::both().id_salt("pdf-page-scroll");
+    if let Some(t) = touch {
+        area = area.scroll_offset(t.offset);
+    }
+    let shown = area.show(ui, |ui| {
+        let (rect, response) = ui.allocate_exact_size(
+            Vec2::new(size.width, size.height) * logical,
+            Sense::click_and_drag(),
+        );
+        let touching = pdf_touch::touch_latched(ui, &response, gesture.is_some());
+        response.widget_info(|| {
+            egui::WidgetInfo::labeled(egui::Role::Image, true, format!("Page {}", view.page + 1))
         });
+        match picture_for(view, key) {
+            Some(px) => {
+                let tex = texture(ui.ctx(), &view.path, key, &px);
+                egui::Image::new(&tex).paint_at(ui, rect);
+                mark_used(view, key, out);
+            }
+            None => {
+                ui.painter().rect_filled(rect, 0.0, Color32::WHITE);
+                if view.requested.contains(&key) {
+                    ui.ctx().request_repaint();
+                }
+            }
+        }
+        if !view.pictures.iter().any(|(k, _)| *k == key) {
+            out.push(Msg::Pdf(PdfMsg::Need(key)));
+        }
+        pdf_paint::paint_marks(view, ui, rect, logical);
+        pdf_paint::paint_words(view, ui, rect, logical);
+        pdf_paint::paint_links(view, ui, rect, logical);
+        // A finger drag pans the page, so it never selects words or draws a snapshot.
+        if !pdf_paint::click_link(view, &response, rect, logical, out)
+            && !touching
+            && !place(view, &response, rect, logical, out)
+            && !snapshot(view, ui, &response, rect, logical, out)
+        {
+            select(view, &response, rect, logical, out);
+        }
+        page_text(view, ui);
+    });
+    ui.ctx()
+        .data_mut(|d| d.insert_temp(pdf_touch::offset_key(ui), shown.state.unclamped_offset()));
 }
 
 /// The page's text as plain, selectable text, for screen readers and for copying.

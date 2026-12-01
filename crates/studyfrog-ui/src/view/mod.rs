@@ -127,6 +127,7 @@ mod pdf_paint;
 mod pdf_side;
 pub mod pdf_split;
 mod pdf_texture;
+mod pdf_touch;
 mod popup;
 mod preview;
 mod preview_rich;
@@ -198,8 +199,7 @@ pub(crate) mod window_frame;
 pub(crate) mod wizard;
 mod zen;
 use crate::appearance_ui::AppearanceMsg;
-use crate::msg::Msg;
-use crate::state::State;
+use crate::{msg::Msg, state::State};
 use eframe::egui;
 /// Draw the whole window for `state`.
 pub fn draw(state: &State, ui: &mut egui::Ui) -> Vec<Msg> {

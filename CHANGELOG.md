@@ -12,6 +12,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **PDF sharpness test waits for the picture worker (BUG-0010, `tests/pdf_sharpness.rs`, owner decision 2026-12-01)**: each measurement takes frames until the page is painted sharp or ten seconds pass, then asserts the same condition as before. The test failed under load when a frame painted the previous picture before the worker delivered the new one.
 
 ### Added
+- **Pinch zoom and one-finger pan on the PDF viewer (`STORY-0265`, `studyfrog-ui`)**: two fingers pinch the page about the point between them within 25 to 400 %, and one finger drags it without selecting words; mouse, wheel and zoom buttons are unchanged. The gesture maths is unit tested in `view/pdf_touch.rs`, and `tests/pdf_touch.rs` injects touch events into the frame.
 - **Screenshot of the format-comparison switch (`STORY-0260`, `studyfrog-ui`)**: `--screen stack-menu:<folder>` opens the stack page's More actions menu before the picture, so the "Format comparison" switch can be captured in light and dark.
 
 ### Changed
