@@ -14,21 +14,13 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
   and FrogScript automation.
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, issue and board checks).
 
-## Active work (2026-11-30)
-- **Open work (counted from `docs/issues/` on 2026-11-30 after the merges):** 709 done. Nothing is in progress (WIP 0 of 3; epics do not count). Ready 1: EPIC-067. Blocked 1: STORY-0203. Backlog 6: EPIC-083, EPIC-084, STORY-0205, STORY-0259, STORY-0260, TASK-0286. Epic in progress: EPIC-082 (learner-types research; open until STORY-0259 and STORY-0260 are done).
-- **Board** ([BOARD.md](BOARD.md)) regenerated with `scripts/board.sh` on 2026-11-30; `board --check` passes.
-- **Closed 2026-11-30:** TASK-0317 and TASK-0318 (status reconciliation; epics no longer count against WIP), STORY-0256 and EPIC-050 (canvas open, save, add, link and delete; `docs/issues/stories/STORY-0256-*.md`), STORY-0261 (learner-types help page), STORY-0258 (presentation choice per deck). Every merge had a passing gate on the merged tree.
-- **Closed on 2026-11-29:** EPIC-069 (wizard), EPIC-072 (choice questions), EPIC-073 (redesign), STORY-0202, TASK-0282, STORY-0222 to STORY-0224, STORY-0234 to STORY-0242, STORY-0257.
-- **Performance benchmarking (EPIC-067, ready):**
-  - Done: `STORY-0201` (`TASK-0277`, `TASK-0278`, `TASK-0279` interleaved paired runs verified on `homebox-ref`, `ADR 0014`), `STORY-0204` (`TASK-0283` `--frame-times`, `TASK-0284` scripted 10k-vault & 10k+cards visits verified live on `DISPLAY=:0`, baselines in `docs/benchmarks/frame-time-1.4.0/`), and `TASK-0285` (`dhat` allocation tests verified under `RUST_MIN_STACK=16777216`).
-  - Done: `STORY-0202` / `TASK-0282` (release check; closed 2026-11-29).
-  - Blocked: `STORY-0203` (controlled root CPU/thermal hygiene 10-run idle spread and owner budget replacement decisions).
-  - Backlog: `STORY-0205` / `TASK-0286` (slowest-screen `rehearse` profile; `perf` and `cargo-flamegraph` are not installed, checked 2026-11-30 with `command -v`).
-- **UI redesign (`EPIC-070`, done):** `STORY-0217` (rehearsal answer-text APCA test `rehearsal_answer_apca.rs`, `item_look::card_readable` guard, and populated `1280x800` light/dark screenshots including live `ctl` `summary`) and `STORY-0218` (Reports `home_hero::card` framing, `rail::buttons` tab strip, `s.ring_track`/`s.ring_fill` bars, `"bio"` control parity, and `1280x800` light/dark screenshots across all 10 tabs) verified and closed.
-- **Status conflicts:** resolved 2026-11-30 (TASK-0317). EPIC-069, EPIC-072 and EPIC-073 are `done` in their files; the status documents had called them open.
-
-- **STORY-0256 (EPIC-050, done):** the Canvas screen opens and saves a stack's `_canvas.toml`; add note, link and delete are saved once per completed edit; each edit is undoable through the vault's undo list (service test). Checks: round-trip tests (`tests/canvas_file.rs`, `tests/canvas_edit.rs`), and `canvas:Biology` screenshots in light and dark, looked at by eye. Not checked: a full GUI restart with edits (the file is read back by a fresh state), and the undo list on screen. Load and save live in `studyfrog-ui::canvas::exec`, since `studyfrog-service` may not depend on `studyfrog-graph` (ADR 0001).
-- **STORY-0254 (EPIC-030, in progress):** "My progress" tab in the Assistant, grounded in the vault's measured numbers. Open flags: no "Save as Note" yet; no button on the Reports header; no offline template summary when no model is connected (the copyable prompt is the fallback); retention target is not quoted.
+## Active work (2026-12-01)
+- **Board** ([BOARD.md](BOARD.md), regenerated 2026-12-01): 712 done. In progress 2 of 3: `STORY-0260` (format comparison: the switch and delayed recall are merged; the light and dark screenshot of the switch is not taken yet) and `STORY-0262` (Whisper spike; criterion 2 is ticked from a quiet-machine batch, and the story stays in progress until `EPIC-083` is done). Review 2: `STORY-0203` (budgets, needs the owner's decision) and `STORY-0263` (PDF ink research; criteria 2 and 6 open). Ready 1: `EPIC-067`. Backlog 7: `EPIC-083`, `EPIC-084`, `STORY-0264` to `STORY-0268`. `EPIC-082` is in progress as an epic.
+- **Not on `main`:** `STORY-0265` (pinch zoom and pan) has uncommitted work in `.claude/worktrees/agent-a41fd4630ad89e479` (branch `feat/story-0265-pinch-pan`). A 400% sharpness regression in `pdf_sharpness.rs` is unresolved after three agent attempts.
+- **Stray changes:** about 240 lines of UI edits were written into the main checkout between 08:27 and 08:29 on 2026-12-01 by a process outside this session. They are kept on branch `stray/main-checkout-changes` and not merged.
+- **Closed since 2026-11-30:** TASK-0317, TASK-0318, STORY-0256 and EPIC-050 (canvas), STORY-0258, STORY-0259 (rehearsal formats, incl. retrieval labels), STORY-0261, STORY-0205 and TASK-0286 (profile caveated: load 28 and an SMT change mid-run).
+- **Timing tests:** wall-clock budget tests are `#[ignore]` and run on an idle machine only (`docs/contributing/BENCHMARKING.md`); hang guards stay in the gate.
+- **Gate:** `scripts/check.sh` passes on `main`; the time-based tests are the only ones that fail under load.
 
 ## Latest
 - **1.4.0 released (2026-11-26):** exam scheduler with an adaptive preparation window (EPIC-076) and WIP complexity warnings in the Create dialog (EPIC-077). See `docs/RELEASE_NOTES_1.4.0.md`.

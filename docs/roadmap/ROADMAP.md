@@ -30,17 +30,14 @@ Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0
 
 ## Current Phase Status & Open Items
 
-- **Latest release:** `v1.4.0` (2026-11-26), followed by `[Unreleased]` work on `main`: `EPIC-078`–`EPIC-081`, `STORY-0254`, the Match debrief, `EPIC-069`, `EPIC-070`, `EPIC-072`, `EPIC-073` (closed 2026-11-29), and on 2026-11-30 `EPIC-050` (FrogCanvas, `STORY-0256`), `STORY-0258`, `STORY-0261` and the WIP rule change (`TASK-0318`).
-- **Issue inventory (from `docs/issues/`; matches [`BOARD.md`](../../BOARD.md) as regenerated on 2026-11-30):** `709` `done`, `0` `in_progress` (the WIP limit is 3; epics do not count), `1` `ready`, `1` `blocked`, `6` `backlog`, `1` epic in progress (`EPIC-082`).
+- **Latest release:** `v1.4.0` (2026-11-26), followed by `[Unreleased]` work on `main`: `EPIC-078`–`EPIC-081`, `STORY-0254`, the Match debrief, `EPIC-069`–`EPIC-073`, and since 2026-11-30 `EPIC-050`, `STORY-0256`, `STORY-0258`, `STORY-0259`, `STORY-0261`, `STORY-0205`, `TASK-0286` and the WIP and budget-test rules.
+- **Issue inventory (from `docs/issues/`; matches [`BOARD.md`](../../BOARD.md) as regenerated 2026-12-01):** `712` done. In progress: `STORY-0260`, `STORY-0262`. Review: `STORY-0203`, `STORY-0263`. Ready: `EPIC-067`. Backlog: `EPIC-083`, `EPIC-084`, `STORY-0264`–`STORY-0268`. Epic in progress: `EPIC-082`.
 - **Execution order:** [`priority-list.md`](../../priority-list.md).
 
-1. **`EPIC-067` (`ready`) — Performance benchmarking and continuous improvement**
-   - `STORY-0201`, `STORY-0202` and `STORY-0204` are `done`.
-   - `STORY-0203` (`blocked`) — provisional budgets to be replaced by measured baselines; blocked on the controlled idle-spread runs and the owner's budget decisions.
-   - `STORY-0205` (`backlog`) — `TASK-0286` (slowest-screen profile) needs `perf` or `cargo-flamegraph`; neither is installed (checked 2026-11-30).
-2. **`EPIC-082` (`in_progress`) — Learner types and modality.** The research is done. `STORY-0258` and `STORY-0261` are `done`; `STORY-0259` (rehearsal format choice per session) and `STORY-0260` (randomised format comparison, opt-in) are `backlog`.
-3. **`EPIC-083` (`backlog`) — Voice handling research.** Not blocked. The local speech-to-text spike on the reference machine has not been run, so no latency or memory figure exists.
-4. **`EPIC-084` (`backlog`) — PDF editor with touch support.**
+1. **`EPIC-067` (`ready`) — Performance benchmarking.** `STORY-0201`, `STORY-0202`, `STORY-0204` and `STORY-0205` are done. `STORY-0203` is in review: the idle-machine spread for `fsrs_schedule_100k` is recorded (1.68%); the budgets need the owner's decision.
+2. **`EPIC-082` (in progress) — Learner types and modality.** `STORY-0258`, `STORY-0259` and `STORY-0261` are done; `STORY-0260` (randomised format comparison) is in progress.
+3. **`EPIC-083` (`backlog`) — Voice handling research.** `STORY-0262` (Whisper spike) is in progress with criterion 2 ticked; the other models (Parakeet, Kokoro) and the speech-runtime ADR are not started.
+4. **`EPIC-084` (`backlog`) — PDF editor with touch support.** `STORY-0263` (research) is in review; `STORY-0264`–`STORY-0268` are backlog. `STORY-0265` (pinch zoom and pan) has uncommitted work that does not yet pass the sharpness gate.
 
 ## M0 Bootstrap
 
