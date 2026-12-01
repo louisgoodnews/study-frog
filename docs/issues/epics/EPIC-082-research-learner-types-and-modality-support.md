@@ -2,7 +2,7 @@
 id: EPIC-082
 type: epic
 title: "Research into learner types (auditory, visual and others) and how StudyFrog could support them"
-status: in_progress
+status: done
 parents: []
 labels: [m14, docs, rehearsal]
 acceptance_criteria:
@@ -57,3 +57,4 @@ Open questions below are for the owner.
 ## Decisions
 - 2026-11-29, owner: the report is accepted as done on its secondary sources. Read the primary papers before quoting an effect size.
 - 2026-11-29, owner: the four proposed follow-ups are filed as STORY-0258 to STORY-0261. EPIC-082 is reopened until they are done.
+- 2026-12-01, owner's rule above applied: every follow-up is done (STORY-0258, STORY-0259, STORY-0260, STORY-0261), so EPIC-082 is closed.

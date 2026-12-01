@@ -4,6 +4,7 @@ pub mod canvas;
 pub mod exam;
 pub mod pdf;
 pub mod recall;
+pub mod stack_menu;
 mod window;
 use crate::msg::MsgBrowse;
 use crate::msg::MsgRehearsal;
@@ -15,7 +16,7 @@ use eframe::egui;
 
 use crate::model::{Model, apply};
 use crate::msg::Msg;
-use crate::state::{Screen, Selection};
+use crate::state::Screen;
 
 /// Frames to wait for the vault to open and its data to load before going to the screen.
 const SETTLE: u32 = 40;
@@ -32,7 +33,7 @@ pub struct Shot {
     /// The screen: `home`, `library`, `rehearse`, `settings`, `help`, `calendar`, `board`, `reports`, `agent`, or
     /// `run` (opens Rehearse and starts a run of everything), `exam-setup`, `exam` (an exam with a draft answer),
     /// `exam-result` (an exam answered to the end), `reports:<tab>` (a tab of the reports: `performance`, `memory`,
-    /// `familiarity`, `calibration`, `cognitive`, `runs`, `habits`, `leeches`, `workload`, `bio`), `stack:<folder>` or `item:<ULID>`, `achievements:<folder>|global` (filtered), `prompts:<category>` (the item page), `extract:<ULID>` (a note's sync preview), `run-answer` (a run with the first answer shown), `focus`, `focus-done` (the focus timer), `contrast:<ULID>,<ULID>` and `compare:<ULID>,<ULID>` (a contrastive drill,
+    /// `familiarity`, `calibration`, `cognitive`, `runs`, `habits`, `leeches`, `workload`, `bio`), `stack:<folder>`, `stack-menu:<folder>` (that stack's More actions menu open, STORY-0260) or `item:<ULID>`, `achievements:<folder>|global` (filtered), `prompts:<category>` (the item page), `extract:<ULID>` (a note's sync preview), `run-answer` (a run with the first answer shown), `focus`, `focus-done` (the focus timer), `contrast:<ULID>,<ULID>` and `compare:<ULID>,<ULID>` (a contrastive drill,
     /// fresh or matched and checked), `pdf:<path>[@<zoom>][+pages]` (the PDF viewer, `app_shot_pdf`);
     /// `None` keeps the first screen.
     pub screen: Option<String>,
@@ -144,12 +145,7 @@ fn go(model: &mut Model, name: &str) -> Vec<crate::effect::Effect> {
     if let Some(stack) = name.strip_prefix("canvas:") {
         return self::canvas::setup(model, stack);
     }
-    if let Some(folder) = name.strip_prefix("stack:") {
-        let mut fx = apply(model, Msg::Vault(MsgVault::Navigate(Screen::Library)));
-        fx.extend(apply(
-            model,
-            Msg::Browse(MsgBrowse::Select(Selection::Stack(folder.to_owned()))),
-        ));
+    if let Some(fx) = self::stack_menu::go(model, name) {
         return fx;
     }
     if let Some(uid) = name

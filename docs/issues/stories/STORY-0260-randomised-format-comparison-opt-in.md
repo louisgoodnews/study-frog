@@ -2,7 +2,7 @@
 id: STORY-0260
 type: story
 title: "Randomised format comparison, opt-in"
-status: in_progress
+status: done
 epic: EPIC-082
 parents: ['EPIC-082']
 estimate: 8
@@ -12,6 +12,7 @@ acceptance_criteria:
   - "The comparison is off by default"
   - "No benefit is shown below a stated minimum sample per arm"
   - "The figure shown carries an interval and the words 'for your items, so far'"
+  - "The switch is pictured on the stack page in light and dark (--screen stack-menu:<folder>) and the pictures were looked at"
 ---
 
 ## Context
@@ -27,6 +28,7 @@ An opt-in, counterbalanced comparison of formats across the items of one deck, w
 - [x] The comparison is off by default
 - [x] No benefit is shown below a stated minimum sample per arm
 - [x] The figure shown carries an interval and the words 'for your items, so far'
+- [x] The switch is pictured on the stack page in light and dark (`--screen stack-menu:<folder>`) and the pictures were looked at
 
 ## Design Notes
 - Learner-type labels are not used. The comparison is about formats for the user's own items.
@@ -46,7 +48,6 @@ An opt-in, counterbalanced comparison of formats across the items of one deck, w
 - None recorded for this story; the owner's EPIC-082 open questions apply.
 
 ## Remaining
-- Screenshot of the stack page's switch in light and dark is not taken. The switch sits in an open menu, and the
-  control socket has no click command, so the picture needs a person or a desktop automation step. The switch is
-  covered by a UI test (`the_format_comparison_switch_is_off_by_default_and_asks_for_the_change`) instead.
+- None for the screenshot. It is taken with `--screen stack-menu:<folder>`, which opens the stack's More actions menu
+  before the picture (light and dark, 1280x800, switch off). The pictures are not kept in the repository.
 - Preference series are not logged (not part of this step).

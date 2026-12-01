@@ -7,6 +7,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Added
+- **Screenshot of the format-comparison switch (`STORY-0260`, `studyfrog-ui`)**: `--screen stack-menu:<folder>` opens the stack page's More actions menu before the picture, so the "Format comparison" switch can be captured in light and dark.
+
 ### Changed
 - **Wall-clock budget tests run on an idle machine only (owner decision 2026-12-01)**: the seven tests that assert a time budget (10k planning, 10k filter and sort, 5k-line tokenizing, 10k reviews replay, 10k and 1k table rows) are `#[ignore]`d and run with `--ignored` on an idle machine (`docs/contributing/BENCHMARKING.md`). The gate keeps every functional assertion.
 

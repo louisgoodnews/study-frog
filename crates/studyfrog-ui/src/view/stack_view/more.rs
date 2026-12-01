@@ -4,7 +4,8 @@ use crate::msg::MsgBrowse;
 use crate::msg::MsgVault;
 
 pub(super) fn more_actions(state: &State, stack: &StackRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.menu_button("More actions", |ui| {
+    let button = ui
+        .menu_button("More actions", |ui| {
         if ui
             .button("Memory game")
             .on_hover_text("Plays a memory game with the cards of this stack, with the timing chosen in Rehearse.")
@@ -87,8 +88,9 @@ pub(super) fn more_actions(state: &State, stack: &StackRow, ui: &mut egui::Ui, o
         format_switch_item(stack, ui, out);
         move_stack_menu(state, stack, ui, out);
     })
-    .response
-    .on_hover_text("Shows the less common actions.");
+        .response
+        .on_hover_text("Shows the less common actions.");
+    crate::app_shot::stack_menu::open_if_asked(ui.ctx(), &stack.folder, &button);
 }
 
 pub(super) fn move_stack_menu(
