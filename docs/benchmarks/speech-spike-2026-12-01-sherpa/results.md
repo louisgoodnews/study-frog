@@ -1,12 +1,32 @@
 # Speech spike: Whisper small on sherpa-onnx, CPU, against candle (STORY-0262 criterion 2, EPIC-083)
 
-Date: 2026-12-01. Tool: `tools/speech-spike/sherpa_bench.py` (runs the sherpa-onnx CLI; reuses `bench.py` for the busy count
+Date: 2026-12-01 (contended batch) and the quiet batch of the same day. Tool: `tools/speech-spike/sherpa_bench.py` (runs the sherpa-onnx CLI; reuses `bench.py` for the busy count
 and `wer.py` for WER). The candle figures were re-measured in this session, on the same machine state, with `bench.py`.
 Clips, reference texts and the WER normalisation are those of `docs/benchmarks/speech-spike-2026-11-30/results.md`.
 
-**Verdict: the machine was not quiet for any run.** The 1-minute load stayed between 9 and 36 (the threshold is 2). The
-quiet gate waited the full 30 minutes once, before the first run, and the load did not fall below 2; the runs then went ahead
-and their load is recorded. The figures below are contended figures and do not decide the runtime choice (see Decision).
+**Quiet-machine batch (decisive, below).** The earlier batch (the first sections) ran at load 9 to 36 and is kept as a
+contended record. The quiet batch ran interleaved, candle and sherpa-onnx alternately for each run, with the load checked
+before every run: every run started at a 1-minute load of 1.70 to 1.99, and the gate waited 50 to 170 seconds in total per run.
+The files are in `quiet/` (`candle-<lang>-run<i>.txt`, `sherpa-<lang>-run<i>.txt`, `log.txt` with the gaps).
+
+## Quiet-machine batch (5 runs per language, interleaved, same clips)
+
+| Runtime | Language | RTF median | RTF range | 1-min load at start of each run | Peak RSS |
+|---|---|---|---|---|---|
+| candle, Whisper small f32, default threads (4 logical CPUs) | de | **1.97** | 1.96 to 1.99 | 1.81 to 1.99 | 1.91 GB |
+| candle, Whisper small f32, default threads (4 logical CPUs) | en | **2.02** | 1.96 to 2.10 | 1.70 to 1.97 | 1.91 GB |
+| sherpa-onnx, Whisper small fp32, 4 threads | de | **0.97** | 0.93 to 1.05 | 1.79 to 1.99 | 1.75 to 1.77 GB |
+| sherpa-onnx, Whisper small fp32, 4 threads | en | **0.96** | 0.90 to 1.03 | 1.73 to 1.95 | 1.82 to 1.86 GB |
+
+WER, run 1 of the quiet batch (same normalisation): candle 1.7% (German, 1 error), 13.0% (English, 9 errors); sherpa-onnx
+5.1% (German, 3 errors), 13.0% (English, 9 errors).
+
+**Go or no-go on candle against sherpa-onnx: no-go for candle as the push-to-talk runtime.** On the same clips, under the same
+quiet load, candle runs at about twice the processing time of sherpa-onnx (RTF about 2.0 against 0.96), and it has the higher
+peak memory. The price of sherpa-onnx is a higher German WER on three clips (3 errors against 1, one clip). English WER is equal.
+Neither runtime is well under real time for a 10-second answer: sherpa-onnx at RTF 0.96 needs about 10 seconds for a 10-second
+answer, so the push-to-talk budget is not met by either; the model size or quantisation (int8 is not measured here) is the lever.
+The ADR (EPIC-083 follow-up 4) can take sherpa-onnx as the runtime candidate, with the German WER as its open point.
 
 ## Machine state (`machine-before.txt`, `scripts/bench-machine.sh`, taken before the runs)
 Intel Core i5-10210U @ 1.60 GHz, kernel 7.3.5-arch1-1. **Logical CPUs: 4 (SMT off)**, governor `performance`, turbo `disabled`.
@@ -70,19 +90,11 @@ RTF ranking flips between languages. No row is below RTF 2.7, so neither runtime
 sherpa-onnx German errors: "did not finish" on clip `de_de_1586` heard as "Diddnert Fingisch" (3 errors, the one clip).
 Both runtimes give the same English errors (`javanese` as `japanese` and "archipelago" split, in clip `en_us_1620`).
 
-## Decision (go or no-go on candle against sherpa-onnx)
-Provisional, and **not verified**:
-- Candle stays the runtime for the spike and the ADR input. sherpa-onnx shows no speed advantage that can be trusted from these
-  runs (its German median is lower than candle's contended median, its English median is higher than candle's low-load median),
-  and its German WER is higher (3 errors against 1 on the same three clips).
-- Neither runtime is shown to meet the push-to-talk budget on this machine: every row is above RTF 2.7 under load 9 to 36.
-  The runtime choice does not change that. The lever is the model size or quantisation, or an idle machine, which this
-  session could not provide.
-- The go or no-go is therefore not a runtime verdict yet. It needs one quiet-machine batch of both runtimes (load 2 or
-  below for all 10 runs per runtime), which was not possible in this session.
+## Decision (contended batch, superseded)
+The contended batch alone could not decide the runtime. The go or no-go is the quiet-batch verdict above.
 
 ## Not measured, and why
-- A quiet-machine batch: the load did not fall below 2 in 30 minutes of waiting or during the runs (other sessions' builds).
+- Contended batch: the load did not fall below 2 in the first 30 minutes (other sessions' builds). The quiet batch (above) followed when the load dropped.
 - int8 sherpa-onnx weights (`small-encoder.int8.onnx`, `small-decoder.int8.onnx`) and other sizes: not in scope of the same-model
   comparison. int8 is the likely production choice and should be a separate row once the machine is quiet.
 - Parakeet TDT through sherpa-onnx (EPIC-083 follow-up 2) and Kokoro (follow-up 3): separate stories.

@@ -49,7 +49,12 @@ StudyFrog has a local model path (the assistant and the classroom run on Ollama-
   (English) on 3 FLEURS clips per language, a small indication only. Candle is a no-go for push-to-talk latency as measured;
   sherpa-onnx is not yet measured. Criterion 1 stays open: the note still has to compare the other models, and only Whisper small
   has numbers.
-- **2026-12-01 sherpa-onnx against candle (`STORY-0262`, `docs/benchmarks/speech-spike-2026-12-01-sherpa/results.md`).** Same six FLEURS clips, same machine state (4 logical CPUs, SMT off, governor `performance`), 5 runs per language. sherpa-onnx v2.0.3 official release with the fp32 `sherpa-onnx-whisper-small` model: RTF median 4.1 (German, 1 thread), 5.6 (English, 1 thread), 4.7 and 6.5 at 4 threads; WER 5.1% (German) and 13.0% (English). Candle re-run in the same state: RTF median 7.9 (German) and 3.0 (English); WER 1.7% and 13.0%. Load was 9 to 36 for every run (the 30-minute wait did not reach a quiet machine), so the figures are contended and the two runtimes were not measured at the same load. **Provisional go or no-go: candle stays the runtime** (no trustworthy speed advantage for sherpa-onnx, higher German WER); neither runtime meets the push-to-talk budget under this load. Not verified: the verdict waits for one quiet-machine batch of both runtimes. The ADR (follow-up 4) is blocked on that batch.
+- **2026-12-01 sherpa-onnx against candle, quiet batch (`STORY-0262`, `docs/benchmarks/speech-spike-2026-12-01-sherpa/results.md`).**
+  Same six FLEURS clips, 5 runs per language, interleaved candle and sherpa-onnx (v2.0.3 release, fp32 `sherpa-onnx-whisper-small`,
+  4 threads), every run at a 1-minute load of 1.70 to 1.99 (the gate). RTF median: candle 1.97 (German) and 2.02 (English);
+  sherpa-onnx 0.97 and 0.96. WER: candle 1.7% and 13.0%; sherpa-onnx 5.1% and 13.0%. **Go or no-go: no-go for candle as the
+  push-to-talk runtime**; sherpa-onnx is the ADR candidate, with its German WER to be settled. Neither runtime is well under
+  real time for a 10-second answer, so the push-to-talk budget needs a smaller or quantised model (not measured).
 - Follow-up stories (proposed; issue files not yet created). Each needs its own acceptance criteria and the benchmark plan
   is in `docs/contributing/BENCHMARKING.md` terms:
   1. **Spike: local Whisper on the reference machine.** Acceptance: real-time factor, peak memory and German and English
