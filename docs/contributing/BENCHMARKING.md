@@ -253,6 +253,7 @@ runs once when the Reports screen is built, so a loaded machine makes the report
 
 ## Paired runs and screen timing (EPIC-067, TASK-0279, TASK-0284)
 - `scripts/bench-paired.sh` runs one case of two builds alternately (A, B, A, B, ...) so machine drift hits both equally. Its header gives the arguments and the result folder. Its `<slug>-A.ns` and `<slug>-B.ns` files feed `scripts/bench-compare.sh`. Note: when `/tmp` is on a separate filesystem (`tmpfs`) from the repository, set `TMPDIR` on the repository's filesystem when passing git refs (for `git clone --local` hardlinks), or pass pre-built executable paths directly.
+- Frame-budget tests of the PDF viewer (`crates/studyfrog-ui/tests/pdf_frame_time.rs`, the two tests marked `#[ignore]`) assert 60 fps budgets, so they run only on an idle machine: `cargo test -p studyfrog-ui --test pdf_frame_time -- --ignored` with the load (`uptime`) under 2. The gate runs the rest of the file.
 - `scripts/gen-vault-10k.sh` writes a seeded 10,000-note scratch vault, and `scripts/bench-screens.sh` / `scripts/bench-frame-time.sh` time a scripted visit of the rehearsal card, the reports screen and the console through `studyfrog ctl`. Both screen steps need a running window; the header of each script says what the numbers do and do not include.
 
 ## Frame-time baseline (1.4.0, STORY-0204, TASK-0284)

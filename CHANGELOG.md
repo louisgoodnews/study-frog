@@ -7,6 +7,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Changed
+- **PDF frame-budget tests run on an idle machine only (owner decision 2026-12-01)**: the two 60 fps tests in `studyfrog-ui/tests/pdf_frame_time.rs` are `#[ignore]`d and run with `--ignored` on an idle machine (`docs/contributing/BENCHMARKING.md`). They no longer fail the gate under load; the other tests in that file still run in the gate.
+
 ### Added
 - **Profile of the rehearse screen, the slowest in the frame-time baseline (`TASK-0286`, `docs/benchmarks/profile-rehearse-0286`)**: `perf` task-clock profile on the reference machine; SQLite dominates the top symbols. Load and machine identity drifted during the run, so the numbers are recorded with caveats.
 - **Opt-in format comparison, core and storage (`STORY-0260`, `studyfrog-core`, `studyfrog-config`, `studyfrog-store`, `studyfrog-report`, `studyfrog-service`)**: a deck's `format_comparison = true` in `_stack.toml` (off by default) enables a seeded, counterbalanced assignment of flip, type, cloze and match across its items. The seed and assignment are logged (migration V39), first-try outcomes are logged, and no benefit figure is shown below 20 scored items per format; any figure carries a 95% interval and "for your items, so far". The run engine does not yet use the assignment, and delayed recall is not yet captured.
