@@ -112,6 +112,7 @@ fn an_unknown_or_missing_language_gives_no_tokens_and_a_fence_carries_them() {
 }
 
 #[test]
+#[ignore = "wall-clock budget: run on an idle machine only (docs/contributing/BENCHMARKING.md)"]
 fn a_five_thousand_line_block_is_tokenized_quickly() {
     let line = "def f(x):  # c\n    return \"s\" + 12 * x\n";
     let code = line.repeat(2500);

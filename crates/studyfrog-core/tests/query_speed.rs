@@ -45,6 +45,7 @@ fn rows(n: usize) -> Vec<Row> {
 }
 
 #[test]
+#[ignore = "wall-clock budget: run on an idle machine only (docs/contributing/BENCHMARKING.md)"]
 fn ten_thousand_items_are_filtered_and_sorted_within_the_budget() {
     let all = rows(10_000);
     for q in [

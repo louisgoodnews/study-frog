@@ -8,6 +8,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- **Wall-clock budget tests run on an idle machine only (owner decision 2026-12-01)**: the seven tests that assert a time budget (10k planning, 10k filter and sort, 5k-line tokenizing, 10k reviews replay, 10k and 1k table rows) are `#[ignore]`d and run with `--ignored` on an idle machine (`docs/contributing/BENCHMARKING.md`). The gate keeps every functional assertion.
+
+### Changed
 - **PDF frame-budget tests run on an idle machine only (owner decision 2026-12-01)**: the two 60 fps tests in `studyfrog-ui/tests/pdf_frame_time.rs` are `#[ignore]`d and run with `--ignored` on an idle machine (`docs/contributing/BENCHMARKING.md`). They no longer fail the gate under load; the other tests in that file still run in the gate.
 - **Idle-machine spread recorded (`STORY-0203`, `docs/benchmarks/spread-fsrs-2026-12-01/`)**: `fsrs_schedule_100k` over 10 runs on the reference machine with SMT off, performance governor and turbo off: spread 1.68%, cv 0.52%. `STORY-0203` is in review, awaiting the owner's budget decision.
 
