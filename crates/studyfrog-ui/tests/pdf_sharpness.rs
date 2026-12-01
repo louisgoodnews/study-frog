@@ -24,12 +24,17 @@ const ZOOMS: [Zoom; 8] = [
 
 /// Within the 5 % that the scale's rounding (steps of 0.05 pixels per point) allows, unless the
 /// page is drawn at the largest size a texture or the renderer allows (then it fills that limit).
-fn assert_sharp(page: Painted, ratio: f32, max_side: usize, what: &str) {
+fn sharp_enough(page: Painted, ratio: f32, max_side: usize) -> bool {
     let [w, h] = page.texels;
     let pixels = (w * h) as f32 / studyfrog_pdf::limits::MAX_RENDER_PIXELS as f32;
     let at_limit = w.max(h) as f32 >= 0.95 * max_side as f32 || pixels >= 0.9;
+    (0.95..=1.05).contains(&ratio) || (ratio < 0.95 && at_limit)
+}
+
+fn assert_sharp(page: Painted, ratio: f32, max_side: usize, what: &str) {
+    let [w, h] = page.texels;
     assert!(
-        (0.95..=1.05).contains(&ratio) || (ratio < 0.95 && at_limit),
+        sharp_enough(page, ratio, max_side),
         "{what}: {ratio:.3} texels per screen pixel ({w}x{h})"
     );
     assert!(
@@ -38,18 +43,28 @@ fn assert_sharp(page: Painted, ratio: f32, max_side: usize, what: &str) {
     );
 }
 
+/// Frames are taken until the page is painted sharp or ten seconds pass. A picture is requested
+/// when the frame asks for it, but it reaches the screen when the worker delivers it, so a frame
+/// taken right after a change can still paint the previous picture. The last frame is asserted.
 fn measure(f: &mut pdf_frame_common::Frames, what: &str) {
-    let first = frame_of(f, Vec::new());
-    settle(f, first);
-    let (page, ratio) = page_sharpness(f);
-    eprintln!(
-        "{what}: {}x{} texels on {:.0}x{:.0} points, {ratio:.3}",
-        page.texels[0],
-        page.texels[1],
-        page.rect.width(),
-        page.rect.height()
-    );
-    assert_sharp(page, ratio, f.max_side, what);
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
+    loop {
+        let first = frame_of(f, Vec::new());
+        settle(f, first);
+        let (page, ratio) = page_sharpness(f);
+        if sharp_enough(page, ratio, f.max_side) || std::time::Instant::now() >= deadline {
+            eprintln!(
+                "{what}: {}x{} texels on {:.0}x{:.0} points, {ratio:.3}",
+                page.texels[0],
+                page.texels[1],
+                page.rect.width(),
+                page.rect.height()
+            );
+            assert_sharp(page, ratio, f.max_side, what);
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(25));
+    }
 }
 
 #[test]

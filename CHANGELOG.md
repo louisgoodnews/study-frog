@@ -7,6 +7,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Changed
+- **PDF sharpness test waits for the picture worker (BUG-0010, `tests/pdf_sharpness.rs`, owner decision 2026-12-01)**: each measurement takes frames until the page is painted sharp or ten seconds pass, then asserts the same condition as before. The test failed under load when a frame painted the previous picture before the worker delivered the new one.
+
 ### Added
 - **Screenshot of the format-comparison switch (`STORY-0260`, `studyfrog-ui`)**: `--screen stack-menu:<folder>` opens the stack page's More actions menu before the picture, so the "Format comparison" switch can be captured in light and dark.
 
