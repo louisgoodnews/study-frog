@@ -2,7 +2,7 @@
 id: STORY-0265
 type: story
 title: "Pinch zoom and one-finger pan on the PDF viewer"
-status: backlog
+status: in_progress
 epic: EPIC-084
 parents: ['EPIC-084']
 estimate: 3
@@ -28,11 +28,11 @@ target platforms deliver.
 - Keep the mouse and wheel paths unchanged.
 
 ## Acceptance Criteria
-- [ ] Pinch zoom within 25 to 400 %, centred on the fingers
-- [ ] One-finger pan when write mode is off
-- [ ] The point under the fingers stays in place; limits stop the gesture without a jump
-- [ ] Mouse wheel, zoom buttons and mouse drag are unchanged (existing tests pass)
-- [ ] Gesture maths tested, with the test method recorded
+- [x] Pinch zoom within 25 to 400 %, centred on the fingers (`tests/pdf_touch.rs` pinch test; range by `pinch_is_clamped_to_the_existing_range`)
+- [x] One-finger pan when write mode is off (`tests/pdf_touch.rs` drag test; the viewer has no write mode yet, STORY-0266, so the drag always pans)
+- [x] The point under the fingers stays in place; limits stop the gesture without a jump
+- [x] Mouse wheel, zoom buttons and mouse drag are unchanged (existing tests pass)
+- [x] Gesture maths tested, with the test method recorded (unit tests in view/pdf_touch.rs; touch events injected into the bare egui frame harness in tests/pdf_touch.rs, not egui_kittest)
 - [ ] New controls meet the touch-target minimum in `docs/design/ui-strategy.md`
 
 ## Design Notes
