@@ -7,18 +7,22 @@ use crate::pdf_select::selected_text;
 
 pub(super) fn more(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.menu_button("More…", |ui| {
-        back_button(ui, out);
-        ui.separator();
-        zoom_items(view, ui, out);
-        ui.separator();
-        hit_items(view, ui, out);
-        ui.separator();
-        copy_button(view, ui);
-        arrange_button(ui, out);
-        ui.separator();
-        ui.menu_button("Panels…", |ui| side_buttons(view, ui, out))
+        pdf_touch::scope(ui, |ui| {
+            back_button(ui, out);
+            ui.separator();
+            zoom_items(view, ui, out);
+            ui.separator();
+            hit_items(view, ui, out);
+            ui.separator();
+            copy_button(view, ui);
+            arrange_button(ui, out);
+            ui.separator();
+            ui.menu_button("Panels…", |ui| {
+                pdf_touch::scope(ui, |ui| side_buttons(view, ui, out))
+            })
             .response
             .on_hover_text("Shows or hides the side panels: outline, pages, notes and extracts.");
+        })
     })
     .response
     .on_hover_text(

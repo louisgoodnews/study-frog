@@ -7,6 +7,7 @@ use crate::msg::Msg;
 use crate::pdf_draft_types::{DraftKind, DraftMsg};
 use crate::pdf_mark_types::MarkMsg;
 use crate::pdf_types::{PdfMsg, PdfView};
+use crate::view::pdf_touch;
 
 fn send(out: &mut Vec<Msg>, m: MarkMsg) {
     out.push(Msg::Pdf(PdfMsg::Marks(m)));
@@ -19,7 +20,8 @@ pub fn color_of(name: &str) -> Color32 {
 }
 
 fn swatch(ui: &mut egui::Ui, name: &str, selected: bool) -> egui::Response {
-    let (rect, response) = ui.allocate_exact_size(Vec2::splat(22.0), Sense::click());
+    let side = pdf_touch::min_height(22.0, pdf_touch::active(ui.ctx()));
+    let (rect, response) = ui.allocate_exact_size(Vec2::splat(side), Sense::click());
     let stroke = if selected {
         ui.visuals().selection.stroke
     } else {

@@ -141,6 +141,32 @@ If B1 is accepted:
 - **Not decided here:** whether a touch-capable layout is detected by the OS, by a setting, or by the first touch
   event. That is a separate question for the owner.
 
+## Implementation
+
+Made for STORY-0265 on branch `feat/story-0265-touch-targets` (2026-12-01).
+
+- **Touch layout:** `crates/studyfrog-ui/src/view/pdf_touch.rs` (beside the gestures; `view/mod.rs` is at the 250-line
+  limit). The layout is on for the session once egui delivers a
+  touch event to the PDF viewer, and stays on, so the controls do not change size between frames. This detection is
+  the "first touch event" option; the question of OS or setting detection is still open with the owner. The first
+  touch moves the page once, because the taller header pushes it down; the pinch and pan tests in
+  `tests/pdf_touch.rs` start after that first touch, so the page does not move during a gesture.
+- **Changed, touch layout only:** the viewer's header, notes and ink rows and its More menu and Panels submenu are
+  raised to 44 pt high (the menus need their own scope, because popups start from the app style). Previous and Next get
+  a 44 pt minimum width, the page number field is 44 pt wide, and the notes colour swatches are 44 pt (they were 22 pt).
+- **Desktop layout:** unchanged. The density height stays (30 pt at the default density), and the test checks that
+  Previous stays below 44 pt.
+- **Measured** in `crates/studyfrog-ui/tests/pdf_touch_targets.rs` in the touch layout, with More and Panels open: Previous,
+  Next, More, Back to library, Zoom in, Zoom out, Fit width, Fit page, Previous hit, Next hit, Copy selection, Arrange
+  pages, Panels, Outline, Pages, Notes, Extract, Hide, Highlight selection, Place note, Write, Erase, Undo, Clear page,
+  the colour swatches, the search field and the page number. Every one is at least 44 x 44 pt.
+- **Not changed, found while measuring:**
+  - The desktop colour swatches stay at 22 pt, below the 24 pt floor that this record sets for every layout. The task
+    allowed the desktop size to stay, so the owner should decide whether to raise them.
+  - The app's own chrome outside the viewer (window buttons 32 pt, the sidebar and navigation 26 pt, "+ Create" 20 pt)
+    is not part of STORY-0265 and stays below 44 pt in the touch layout.
+  - The page number field is included, although item 1 above left it out. It needs the width as well as the height.
+
 ## Sources
 
 - WCAG 2.2, 2.5.5 Target Size (Enhanced): https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html (verified)

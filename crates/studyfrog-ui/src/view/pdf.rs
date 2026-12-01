@@ -12,7 +12,9 @@ use crate::msg::Msg;
 use crate::pdf_link_types::LinkMsg;
 use crate::pdf_types::{PdfMsg, PdfView, Side};
 use crate::state::State;
-use crate::view::{gradient_panel, home_hero, pdf_arrange, pdf_notes, pdf_page, pdf_side};
+use crate::view::{
+    gradient_panel, home_hero, pdf_arrange, pdf_notes, pdf_page, pdf_side, pdf_touch,
+};
 
 /// The height of the headline panel, in points.
 const HEADER_HEIGHT: f32 = 64.0;
@@ -96,6 +98,7 @@ fn toolbar(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>, requested: boo
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     studyfrog_log::log_debug!("ui", "pdf viewer shown");
     let _timer = studyfrog_debug::timed("ui", "pdf draw");
+    pdf_touch::observe(ui.ctx());
     let stacks = state
         .vault
         .as_ref()
@@ -112,12 +115,14 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
     headline(view, ui);
     ui.add_space(8.0);
-    toolbar(view, ui, out, state.chrome.search_focus);
-    home_hero::card(ui, |ui| {
-        pdf_notes::bar(view, ui, out);
-        ink::bar(view, ui, out);
+    pdf_touch::scope(ui, |ui| {
+        toolbar(view, ui, out, state.chrome.search_focus);
+        home_hero::card(ui, |ui| {
+            pdf_notes::bar(view, ui, out);
+            ink::bar(view, ui, out);
+        });
+        link_question(view, ui, out);
     });
-    link_question(view, ui, out);
     ui.separator();
     if view.info.is_none() {
         if view.error.is_none() {

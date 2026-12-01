@@ -39,6 +39,23 @@ fn touch(id: u64, phase: TouchPhase, pos: Pos2) -> Vec<Event> {
     out
 }
 
+/// The first touch switches on the touch layout (DEC-0008), which makes the header taller and moves
+/// the page once. A test does this before it measures the page, so the gesture starts on the layout
+/// it stays in. One finger touches an empty corner, with no pointer press, so nothing else happens.
+fn prime_touch_layout(f: &mut Frames) {
+    for phase in [TouchPhase::Start, TouchPhase::End] {
+        let events = vec![Event::Touch {
+            device_id: TouchDeviceId(1),
+            id: TouchId(1),
+            phase,
+            pos: Pos2::new(1190.0, 790.0),
+            force: None,
+        }];
+        let fx = frame_of(f, events);
+        run(f, fx);
+    }
+}
+
 /// The rectangle of the page being read, as painted once the pictures have arrived.
 fn page_rect(f: &mut Frames) -> egui::Rect {
     let first = frame_of(f, Vec::new());
@@ -69,6 +86,7 @@ fn fraction(rect: egui::Rect, at: Pos2) -> Vec2 {
 #[test]
 fn pinch_keeps_the_point_between_the_fingers_in_place() {
     let mut f = open_big("pinch-centre");
+    prime_touch_layout(&mut f);
     send(&mut f, PdfMsg::SetZoom(Zoom::Percent(100)));
     let before = page_rect(&mut f);
     let mid = before.min + before.size() * egui::vec2(0.3, 0.4);
@@ -104,6 +122,7 @@ fn pinch_keeps_the_point_between_the_fingers_in_place() {
 #[test]
 fn one_finger_drag_pans_the_page_without_selecting_words() {
     let mut f = open_big("finger-pan");
+    prime_touch_layout(&mut f);
     send(&mut f, PdfMsg::SetZoom(Zoom::Percent(200)));
     let before = page_rect(&mut f);
     let start = before.min + before.size() * egui::vec2(0.3, 0.3);

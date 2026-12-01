@@ -1,11 +1,11 @@
 //! The viewer's page controls and the zoom presets, kept out of `pdf.rs` to keep it readable.
 use super::*;
 use crate::pdf_types::Zoom;
+use crate::view::pdf_touch;
 
 pub(super) fn navigation(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let pages = view.info.as_ref().map_or(0, |i| i.page_count);
-    if ui
-        .button("Previous")
+    if pdf_touch::button(ui, "Previous")
         .on_hover_text("Goes to the previous one.")
         .clicked()
     {
@@ -15,14 +15,13 @@ pub(super) fn navigation(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
     let drag = egui::DragValue::new(&mut shown)
         .range(1..=pages.max(1))
         .speed(0.2);
-    let label = ui.add(drag);
+    let label = pdf_touch::add_wide(ui, drag);
     label.widget_info(|| egui::WidgetInfo::labeled(egui::Role::SpinButton, true, "Page number"));
     if shown != view.page + 1 {
         msg(out, PdfMsg::GoTo(shown - 1));
     }
     ui.label(format!("of {pages}"));
-    if ui
-        .button("Next")
+    if pdf_touch::button(ui, "Next")
         .on_hover_text("Goes to the next one.")
         .clicked()
     {

@@ -4,7 +4,7 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (9) | Ready (1) | In progress (2/3) | Review (2) | Blocked (0) | Done (715) |
+| Backlog (9) | Ready (1) | In progress (1/3) | Review (2) | Blocked (0) | Done (716) |
 | --- | --- | --- | --- | --- | --- |
 | [BUG-0061](docs/issues/bugs/BUG-0061-write-button-has-no-selected-state-in-dark-theme.md) The selected Write button in the PDF viewer has no visible selected state in dark theme (1) |  |  |  |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
 |  |  |  |  |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
@@ -648,7 +648,7 @@
 | [STORY-0262](docs/issues/stories/STORY-0262-spike-local-whisper-on-the-reference-machine.md) Spike: local Whisper on the reference machine (3) | in_progress | 0/0 |
 | [STORY-0263](docs/issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options (3) | review | 0/0 |
 | [STORY-0264](docs/issues/stories/STORY-0264-write-strokes-on-a-pdf-page.md) Write strokes on a PDF page and keep them beside the file (5) | done | 0/0 |
-| [STORY-0265](docs/issues/stories/STORY-0265-pinch-zoom-and-pan-on-the-pdf-viewer.md) Pinch zoom and one-finger pan on the PDF viewer (3) | in_progress | 0/0 |
+| [STORY-0265](docs/issues/stories/STORY-0265-pinch-zoom-and-pan-on-the-pdf-viewer.md) Pinch zoom and one-finger pan on the PDF viewer (3) | done | 0/0 |
 | [STORY-0266](docs/issues/stories/STORY-0266-writing-mode-with-touch-and-pen.md) Writing mode: pen or finger writes without scrolling the page (3) | backlog | 0/0 |
 | [STORY-0267](docs/issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) Convert handwriting to a reviewed Markdown note (8) | backlog | 0/0 |
 | [STORY-0268](docs/issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules (3) | backlog | 0/0 |
@@ -743,4 +743,4 @@
 | [EPIC-081](docs/issues/epics/EPIC-081-studyfrog-tamagotchi-companion-skins-and-gamification.md) StudyFrog as Tamagotchi: companion frog, achievement-unlocked skins, and non-punitive gamification | done | 1/1 |
 | [EPIC-082](docs/issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them | done | 4/4 |
 | [EPIC-083](docs/issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission | backlog | 0/4 |
-| [EPIC-084](docs/issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes | backlog | 1/6 |
+| [EPIC-084](docs/issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes | backlog | 2/6 |

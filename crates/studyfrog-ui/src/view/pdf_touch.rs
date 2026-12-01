@@ -1,10 +1,11 @@
-//! Touch gestures on the PDF page: pinch to zoom and one-finger pan (STORY-0265).
+//! Touch gestures on the PDF page: pinch to zoom and one-finger pan (STORY-0265), and the touch
+//! layout of the viewer's controls (DEC-0008).
 //!
 //! The maths is pure: `read` turns the egui input into a `Gesture`, and the free functions turn a
 //! gesture into a zoom percentage and a scroll offset. The page view applies the result for the
 //! frame, so the zoom and the scroll move together and the point under the fingers stays put.
 
-use eframe::egui::{self, InputState, Pos2, Vec2};
+use eframe::egui::{self, Event, InputState, Pos2, Vec2};
 
 use crate::pdf_types::{PdfView, ZOOM_STEPS, Zoom};
 use crate::view::pdf_page::POINT_PX;
@@ -114,9 +115,86 @@ pub(crate) fn touch_latched(ui: &egui::Ui, response: &egui::Response, touching: 
     now
 }
 
+/// The least height and width of a touch control, in points (DEC-0008, WCAG 2.5.5 and Apple's 44 pt).
+pub const TOUCH_MIN: f32 = 44.0;
+
+fn layout_key() -> egui::Id {
+    egui::Id::unique("pdf-touch-layout")
+}
+
+/// Record that a touch reached the app this frame. Call it once at the top of the viewer.
+pub fn observe(ctx: &egui::Context) {
+    let touched = ctx.input(|i| i.events.iter().any(|e| matches!(e, Event::Touch { .. })));
+    if touched {
+        ctx.data_mut(|d| d.insert_temp(layout_key(), true));
+    }
+}
+
+/// Whether the touch layout is on for this session. It stays on once a touch has been seen, so
+/// the controls do not change size from one frame to the next.
+pub fn active(ctx: &egui::Context) -> bool {
+    ctx.data(|d| d.get_temp::<bool>(layout_key()))
+        .unwrap_or(false)
+}
+
+/// The control height for a layout: the density height, or at least `TOUCH_MIN` in the touch layout.
+pub fn min_height(base: f32, touch: bool) -> f32 {
+    if touch { base.max(TOUCH_MIN) } else { base }
+}
+
+/// A button whose width is at least `TOUCH_MIN` in the touch layout. Its height comes from the scope.
+pub fn button(ui: &mut egui::Ui, text: &str) -> egui::Response {
+    let min = if active(ui.ctx()) {
+        egui::vec2(TOUCH_MIN, 0.0)
+    } else {
+        egui::Vec2::ZERO
+    };
+    ui.add(egui::Button::new(text).min_size(min)) // hover: from the caller
+}
+
+/// Adds `w` at the height of a control, and `TOUCH_MIN` wide in the touch layout. For widgets with
+/// no minimum-size setting, such as the page number.
+pub fn add_wide(ui: &mut egui::Ui, w: impl egui::Widget) -> egui::Response {
+    if active(ui.ctx()) {
+        let h = ui.spacing().interact_size.y;
+        ui.add_sized(egui::vec2(TOUCH_MIN, h), w)
+    } else {
+        ui.add(w)
+    }
+}
+
+/// Run `add` in a child of `ui` whose controls are at least `TOUCH_MIN` high in the touch layout.
+/// Menu popups start from the app's style, so each popup's contents need their own call.
+pub fn scope<R>(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    let touch = active(ui.ctx());
+    ui.scope(|ui| {
+        let h = &mut ui.spacing_mut().interact_size.y;
+        *h = min_height(*h, touch);
+        add(ui)
+    })
+    .inner
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn touch_layout_raises_a_short_control_to_44_points() {
+        assert_eq!(min_height(26.0, true), 44.0);
+        assert_eq!(min_height(34.0, true), 44.0);
+    }
+
+    #[test]
+    fn touch_layout_keeps_a_control_already_taller_than_44_points() {
+        assert_eq!(min_height(48.0, true), 48.0);
+    }
+
+    #[test]
+    fn desktop_layout_keeps_the_density_height() {
+        assert_eq!(min_height(26.0, false), 26.0);
+        assert_eq!(min_height(30.0, false), 30.0);
+    }
 
     const PER_PERCENT: f32 = 96.0 / 72.0 / 100.0;
 

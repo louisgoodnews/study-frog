@@ -2,7 +2,7 @@
 id: STORY-0265
 type: story
 title: "Pinch zoom and one-finger pan on the PDF viewer"
-status: in_progress
+status: done
 epic: EPIC-084
 parents: ['EPIC-084']
 estimate: 3
@@ -33,7 +33,7 @@ target platforms deliver.
 - [x] The point under the fingers stays in place; limits stop the gesture without a jump
 - [x] Mouse wheel, zoom buttons and mouse drag are unchanged (existing tests pass)
 - [x] Gesture maths tested, with the test method recorded (unit tests in view/pdf_touch.rs; touch events injected into the bare egui frame harness in tests/pdf_touch.rs, not egui_kittest)
-- [ ] New controls meet the touch-target minimum in `docs/design/ui-strategy.md`
+- [x] Touch targets meet the 44 pt minimum of DEC-0008 in the touch layout (`tests/pdf_touch_targets.rs`, which reads every viewer control from the rendered tree with egui_kittest; the desktop layout keeps its density height). The story adds no visible controls; the rule covers the viewer's existing controls, as DEC-0008 records.
 
 ## Design Notes
 - The pinch centre is the average of the two touch points; the zoom is the ratio of their distances (the egui gesture value).
