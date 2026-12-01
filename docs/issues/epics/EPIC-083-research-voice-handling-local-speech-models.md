@@ -55,14 +55,15 @@ StudyFrog has a local model path (the assistant and the classroom run on Ollama-
   sherpa-onnx 0.97 and 0.96. WER: candle 1.7% and 13.0%; sherpa-onnx 5.1% and 13.0%. **Go or no-go: no-go for candle as the
   push-to-talk runtime**; sherpa-onnx is the ADR candidate, with its German WER to be settled. Neither runtime is well under
   real time for a 10-second answer, so the push-to-talk budget needs a smaller or quantised model (not measured).
-- Follow-up stories (proposed; issue files not yet created). Each needs its own acceptance criteria and the benchmark plan
-  is in `docs/contributing/BENCHMARKING.md` terms:
+- Follow-up stories (items 2 to 4 have issue files, filed 2026-12-01; items 5 to 7 are proposed, issue files not yet created).
+  Each needs its own acceptance criteria and the benchmark plan is in `docs/contributing/BENCHMARKING.md` terms:
   1. **Spike: local Whisper on the reference machine.** Acceptance: real-time factor, peak memory and German and English
      WER on a fixed clip set, with the machine identity recorded; a go or no-go on candle against sherpa-onnx.
      Benchmark: a `bench-speech` script that records the machine (as `bench-machine.sh` does), 5 runs per case.
-  2. **Spike: Parakeet TDT v3 through sherpa-onnx.** Acceptance: the same measures as story 1; one named German model.
-  3. **Spike: German Kokoro voice.** Acceptance: one named voice with its own licence checked and a measured real-time factor.
-  4. **ADR: speech runtime.** Candle against sherpa-onnx, after stories 1 to 3.
+  2. **Spike: Parakeet TDT v3 through sherpa-onnx (`STORY-0269`).** Acceptance: the same measures as story 1; one named German model.
+  3. **Spike: German Kokoro voice (`STORY-0270`).** Acceptance: one named voice with its own licence checked and a measured real-time factor.
+  4. **ADR: speech runtime (`STORY-0271`).** Candle against sherpa-onnx, after stories 1 to 3. Depends on `STORY-0269` and `STORY-0270`
+     (and on `STORY-0262` for story 1).
   5. **Feature: push-to-talk spoken answer in rehearsal.** Acceptance: each failure row of the report (section 8.2) has a
      test; no audio file is written; no network call with default settings. Benchmark: key release to transcript shown,
      against the budget set by story 1.
