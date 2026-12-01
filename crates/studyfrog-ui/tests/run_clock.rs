@@ -42,7 +42,11 @@ fn running(p: Pacing) -> Model {
     let mut m = open_model();
     apply(&mut m, Msg::Vault(MsgVault::Navigate(Screen::Rehearse)));
     m.state.now = 0.0;
-    apply(&mut m, Msg::Rehearsal(MsgRehearsal::RunReady(Ok(run))));
+    let started = studyfrog_ui::msg::rehearsal::StartedRun {
+        run,
+        formats: Default::default(),
+    };
+    apply(&mut m, Msg::Rehearsal(MsgRehearsal::RunReady(Ok(started))));
     for (uid, prompt, answer) in [(1, "Capital of France?", "Paris"), (2, "7 x 8?", "56")] {
         let content = ItemContent {
             case: None,

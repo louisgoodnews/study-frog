@@ -3,6 +3,7 @@
 use crate::effect::EffectRehearsal;
 use crate::effect::EffectReports;
 use crate::msg::MsgRehearsal;
+use crate::msg::rehearsal::StartedRun;
 
 pub(crate) mod choice;
 mod status;
@@ -10,7 +11,7 @@ mod timing;
 
 pub use status::{awaiting_rating, awaiting_reveal, is_over};
 
-use studyfrog_core::run::{Run, RunMode, RunState};
+use studyfrog_core::run::{RunMode, RunState};
 use studyfrog_core::settings::AnswerEngine;
 use studyfrog_rehearsal::input::{Action, Input};
 use studyfrog_rehearsal::learn_graph::LearnGraph;
@@ -102,23 +103,29 @@ fn start_clicked(state: State) -> (State, Vec<Effect>) {
     }
 }
 
-fn run_ready(state: State, result: Result<Run, String>) -> (State, Vec<Effect>) {
+fn run_ready(state: State, result: Result<StartedRun, String>) -> (State, Vec<Effect>) {
     let mut state = state;
     state.rehearse.starting = false;
     match result {
-        Ok(run) => begin_run(state, run, None),
+        Ok(started) => begin_run(state, started, None),
         Err(e) => error(state, format!("Could not start the run: {e}")),
     }
 }
 
-/// Show a new run and start it. A custom learn-mode run carries its graph, which decides its queue.
-pub(crate) fn begin_run(state: State, run: Run, learn: Option<LearnGraph>) -> (State, Vec<Effect>) {
+/// Show a new run and start it. A custom learn-mode run carries its graph, which decides its queue. `formats` are the
+/// presented formats of an opt-in comparison (STORY-0260); empty when the run compares nothing.
+pub(crate) fn begin_run(
+    state: State,
+    started: StartedRun,
+    learn: Option<LearnGraph>,
+) -> (State, Vec<Effect>) {
     let mut state = state;
     state.rehearse.starting = false;
     // A new run takes the page back from a memory game that was left on screen.
     state.rehearse.memory = None;
-    let mut session = session_new(run);
+    let mut session = session_new(started.run);
     session.learn = learn.map(studyfrog_rehearsal::learn_path::new_path);
+    session.formats = started.formats;
     let mut view = run_view_new(session, state.now);
     view.reading =
         studyfrog_rehearsal::reading::reading_params(state.app.reading_wpm, &state.app.reading);

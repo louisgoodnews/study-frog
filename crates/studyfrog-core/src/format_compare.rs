@@ -45,6 +45,22 @@ pub fn compared_format_from_name(name: &str) -> Option<ComparedFormat> {
         .find(|f| compared_format_name(*f) == name)
 }
 
+/// The format an item is presented in, given the format it was assigned and whether its text has cloze gaps.
+/// `None` when a run cannot present that format for the item: match is a round of its own, and a cloze needs gaps.
+/// Such an item is not logged in the comparison.
+pub fn presented_format(assigned: ComparedFormat, has_gaps: bool) -> Option<ComparedFormat> {
+    match assigned {
+        ComparedFormat::Flip | ComparedFormat::Type => Some(assigned),
+        ComparedFormat::Cloze => has_gaps.then_some(ComparedFormat::Cloze),
+        ComparedFormat::Match => None,
+    }
+}
+
+/// Whether a presented format is answered by typing (type and cloze). Flip is answered by flipping the card.
+pub fn is_typed_format(f: ComparedFormat) -> bool {
+    matches!(f, ComparedFormat::Type | ComparedFormat::Cloze)
+}
+
 /// One step of SplitMix64: a small, well-mixed generator that needs no crate.
 fn splitmix_next(state: &mut u64) -> u64 {
     *state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
@@ -146,6 +162,27 @@ mod tests {
                 assert_eq!(block.iter().filter(|(_, g)| *g == f).count(), 1);
             }
         }
+    }
+
+    #[test]
+    fn presentation_follows_the_assignment_where_a_run_can_show_it() {
+        assert_eq!(
+            presented_format(ComparedFormat::Flip, false),
+            Some(ComparedFormat::Flip)
+        );
+        assert_eq!(
+            presented_format(ComparedFormat::Type, false),
+            Some(ComparedFormat::Type)
+        );
+        assert_eq!(
+            presented_format(ComparedFormat::Cloze, true),
+            Some(ComparedFormat::Cloze)
+        );
+        assert_eq!(presented_format(ComparedFormat::Cloze, false), None);
+        assert_eq!(presented_format(ComparedFormat::Match, true), None);
+        assert!(is_typed_format(ComparedFormat::Type));
+        assert!(is_typed_format(ComparedFormat::Cloze));
+        assert!(!is_typed_format(ComparedFormat::Flip));
     }
 
     #[test]

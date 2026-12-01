@@ -31,7 +31,10 @@ pub enum ChoiceMsg {
 /// `answer_type` must agree with the option markers in the body; a disagreement is logged and the
 /// item is answered as typed text instead.
 pub(crate) fn note_item(run: &mut RunView, uid: Uid, content: &ItemContent) {
-    let written = matches!(run.session.run.mode, RunMode::Answer | RunMode::Exam);
+    let written = match run.session.formats.get(&uid) {
+        Some(f) => studyfrog_core::format_compare::is_typed_format(*f),
+        None => matches!(run.session.run.mode, RunMode::Answer | RunMode::Exam),
+    };
     if !written || content.is_note {
         return;
     }

@@ -90,13 +90,16 @@ pub fn from_msg(msg: &Msg, state: &State) -> Vec<Lifecycle> {
                 )]
             })
         }
-        Msg::Rehearsal(MsgRehearsal::RunReady(Ok(run))) => vec![event(
-            "rehearsal_started",
-            json!({
-                "run": ulid(run.uid), "mode": run_mode_name(run.mode),
-                "items": run.queue.len(),
-            }),
-        )],
+        Msg::Rehearsal(MsgRehearsal::RunReady(Ok(started))) => {
+            let run = &started.run;
+            vec![event(
+                "rehearsal_started",
+                json!({
+                    "run": ulid(run.uid), "mode": run_mode_name(run.mode),
+                    "items": run.queue.len(),
+                }),
+            )]
+        }
         Msg::Rehearsal(MsgRehearsal::StepRecorded(Ok(()))) => {
             state.rehearse.run.as_ref().map_or_else(Vec::new, |r| {
                 vec![event(

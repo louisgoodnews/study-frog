@@ -2,8 +2,11 @@
 
 use std::collections::HashMap;
 
+use studyfrog_core::format_compare::{ComparedFormat, is_typed_format};
 use studyfrog_core::run::Run;
 use studyfrog_core::uid::Uid;
+
+use crate::exam::takes_answers;
 
 /// Where the current item is in its life.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -45,6 +48,17 @@ pub struct Session {
     pub requeues: HashMap<Uid, u8>,
     /// The graph a custom run follows; `None` for a built-in run, whose requeue is the plan's rule.
     pub learn: Option<crate::learn_path::LearnPath>,
+    /// The format each item is presented in, for the items of an opt-in format comparison (STORY-0260). Items
+    /// not listed follow the run's mode.
+    pub formats: HashMap<Uid, ComparedFormat>,
+}
+
+/// Whether `item` is answered by typing: its presented format when the comparison gives it one, else the run's mode.
+pub fn answered_typed(s: &Session, item: Uid) -> bool {
+    match s.formats.get(&item) {
+        Some(f) => is_typed_format(*f),
+        None => takes_answers(s.run.mode),
+    }
 }
 
 /// A fresh session over `run.queue`, not yet started.
@@ -64,6 +78,7 @@ pub fn session_new(run: Run) -> Session {
         next_seq: 0,
         requeues: HashMap::new(),
         learn: None,
+        formats: HashMap::new(),
     }
 }
 

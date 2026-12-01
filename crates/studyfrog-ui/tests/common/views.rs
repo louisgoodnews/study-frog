@@ -96,7 +96,15 @@ pub fn running_model(mode: studyfrog_core::run::RunMode) -> Model {
         Msg::Vault(MsgVault::Navigate(studyfrog_ui::state::Screen::Rehearse)),
     );
     m.state.now = 0.0;
-    apply(&mut m, Msg::Rehearsal(MsgRehearsal::RunReady(Ok(run))));
+    apply(
+        &mut m,
+        Msg::Rehearsal(MsgRehearsal::RunReady(Ok(
+            studyfrog_ui::msg::rehearsal::StartedRun {
+                run,
+                formats: Default::default(),
+            },
+        ))),
+    );
     for (uid, prompt, answer) in [(1, "Capital of France?", "Paris"), (2, "7 x 8?", "56")] {
         let content = ItemContent {
             case: None,
