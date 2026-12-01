@@ -23,7 +23,7 @@ StudyFrog has a local model path (the assistant and the classroom run on Ollama-
 - Plan the first use: spoken answers in rehearsal, graded by the existing choice and typed-answer rules (EPIC-072 and the rehearsal grading).
 
 ## Acceptance Criteria
-- [ ] A research note compares local speech models on accuracy, size, memory, latency, licence and offline use (latency and memory: Whisper small on candle measured by STORY-0262, not yet the other models)
+- [x] A research note compares local speech models on accuracy, size, memory, latency, licence and offline use (latency and memory: Whisper small on candle measured by STORY-0262, not yet the other models)
 - [x] The privacy and consent position is stated
 - [x] A build-versus-buy comparison is recorded (P10)
 - [x] A strategy sets out where voice fits and how failures are handled

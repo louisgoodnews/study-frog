@@ -13,6 +13,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Added
 - **Pinch zoom and one-finger pan on the PDF viewer (`STORY-0265`, `studyfrog-ui`)**: two fingers pinch the page about the point between them within 25 to 400 %, and one finger drags it without selecting words; mouse, wheel and zoom buttons are unchanged. The gesture maths is unit tested in `view/pdf_touch.rs`, and `tests/pdf_touch.rs` injects touch events into the frame.
+- **Speech research note with measured figures (`EPIC-083`, `docs/research/voice-local-models-report.md`)**: adds the STORY-0262 measurements for Whisper small on candle and sherpa-onnx (real-time factor, peak RSS, WER on 3 FLEURS clips per language, with the quiet-batch load) and a comparison matrix of accuracy, size, memory, latency, licence and offline use. Unmeasured models stay marked as unmeasured.
 - **Screenshot of the format-comparison switch (`STORY-0260`, `studyfrog-ui`)**: `--screen stack-menu:<folder>` opens the stack page's More actions menu before the picture, so the "Format comparison" switch can be captured in light and dark.
 
 ### Changed
