@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- **STORY-0263 review status (`docs/issues/stories/STORY-0263-*.md`)**: the merge-to-main criterion is recorded as met (the research note is on main before STORY-0264 started); the measurement criterion for CPU time and German and English accuracy stays open, because no recogniser can be measured without a model download and no handwriting samples exist.
 - **PDF sharpness test waits for the picture worker (BUG-0010, `tests/pdf_sharpness.rs`, owner decision 2026-12-01)**: each measurement takes frames until the page is painted sharp or ten seconds pass, then asserts the same condition as before. The test failed under load when a frame painted the previous picture before the worker delivered the new one.
 
 ### Added
