@@ -15,6 +15,7 @@ pub mod count;
 pub mod diary;
 pub mod event;
 pub mod exam;
+pub mod format_compare;
 pub mod idx;
 pub mod item_color;
 pub mod item_key;

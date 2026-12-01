@@ -24,6 +24,7 @@ fn stack_settings_parse_with_comments_and_partial_keys() {
             daily_review_limit: None,
             familiarity: None,
             presentation: None,
+            format_comparison: None,
         }
     );
     assert_eq!(parse_stack_settings("").unwrap(), StackSettings::default());
@@ -100,7 +101,7 @@ proptest! {
         let presentation = pres.map(|n| {
             if n == 0 { Presentation::TextFirst } else { Presentation::TextDiagram }
         });
-        let s = StackSettings { scheduler: sched, request_retention: retention, daily_new_limit: new, daily_review_limit: review, familiarity: flag, presentation };
+        let s = StackSettings { scheduler: sched, request_retention: retention, daily_new_limit: new, daily_review_limit: review, familiarity: flag, presentation, format_comparison: None };
         prop_assert_eq!(parse_stack_settings(&render_stack_settings(&s)), Ok(s));
     }
 

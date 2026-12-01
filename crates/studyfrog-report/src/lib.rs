@@ -17,6 +17,7 @@ mod familiarity_types;
 pub mod fatigue;
 pub mod forecast;
 pub mod forecast_sim;
+pub mod format_compare;
 pub mod latency;
 pub mod leech;
 pub mod replay;

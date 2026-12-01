@@ -20,6 +20,7 @@ struct RawStack {
     daily_review_limit: Option<u32>,
     familiarity: Option<bool>,
     presentation: Option<String>,
+    format_comparison: Option<bool>,
 }
 
 /// Parse and validate `_stack.toml`. Unknown keys are errors.
@@ -41,6 +42,7 @@ pub fn parse_stack_settings(text: &str) -> Result<StackSettings, ConfigError> {
             .presentation
             .map(|n| presentation_value(text, &n, "presentation"))
             .transpose()?,
+        format_comparison: raw.format_comparison,
     })
 }
 
@@ -67,6 +69,9 @@ pub fn render_stack_settings(s: &StackSettings) -> String {
     }
     if let Some(p) = s.presentation {
         out.push_str(&format!("presentation = \"{}\"\n", presentation_name(p)));
+    }
+    if let Some(on) = s.format_comparison {
+        out.push_str(&format!("format_comparison = {on}\n"));
     }
     out
 }

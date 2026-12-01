@@ -114,6 +114,7 @@ fn settings_flow_from_toml_into_the_view_and_the_library() {
             daily_review_limit: None,
             familiarity: None,
             presentation: None,
+            format_comparison: None,
         }
     );
     assert_eq!(
