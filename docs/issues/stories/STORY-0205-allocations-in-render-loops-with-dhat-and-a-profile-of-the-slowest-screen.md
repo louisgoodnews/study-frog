@@ -2,7 +2,7 @@
 id: STORY-0205
 type: story
 title: "Allocations in the render loops, counted with dhat, and a profile of the slowest screen"
-status: backlog
+status: done
 epic: EPIC-067
 parents: ['EPIC-067']
 estimate: 3
@@ -25,7 +25,7 @@ P7: no allocation in render loops, and profile before optimising. BENCHMARKING.m
 ## Acceptance Criteria
 - [x] Each render loop of the interactive screens has a dhat test or a recorded allocation count per frame (TASK-0285; verified `alloc_console` 881.4/frame, `alloc_rehearsal_card` 946.1/frame, `alloc_reports` 1294.4/frame under `RUST_MIN_STACK=16777216`)
 - [x] The graph layout, projection and picking loop asserts zero allocations over 50 frames (existing: crates/studyfrog-graph/tests/allocs.rs)
-- [ ] The slowest screen has a profile recorded in its task (TASK-0286)
+- [x] The slowest screen has a profile recorded in its task (TASK-0286)
 
 ## Design Notes
 - The existing graph test is the pattern: a canary allocation proves the profiler counts, then the loop must add zero.

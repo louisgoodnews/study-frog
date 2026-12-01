@@ -212,7 +212,7 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0202](docs/issues/stories/STORY-0202-regression-rule-compare-two-runs-flag-only-real-large-changes.md) Regression rule (`review`; `TASK-0282` release check in review awaiting written owner sign-off)
   - [ ] [STORY-0203](docs/issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines (`blocked` on controlled root CPU/thermal hygiene idle-spread run and owner budget decisions)
   - [x] [STORY-0204](docs/issues/stories/STORY-0204-frame-time-measured-in-the-running-window.md) Frame time measured in the running window (`done`; `TASK-0283` and `TASK-0284` done on `homebox-ref`, `DISPLAY=:0`)
-  - [ ] [STORY-0205](docs/issues/stories/STORY-0205-allocations-in-render-loops-with-dhat-and-a-profile-of-the-slowest-screen.md) Render-loop allocations with `dhat` and slowest-screen profile (`backlog`; `TASK-0285` done and AC #1 verified, `TASK-0286` backlog — `perf`/`cargo-flamegraph` not installed)
+  - [x] [STORY-0205](docs/issues/stories/STORY-0205-allocations-in-render-loops-with-dhat-and-a-profile-of-the-slowest-screen.md) Render-loop allocations with `dhat` and slowest-screen profile (`done`; `TASK-0285` done and AC #1 verified, `TASK-0286` done: profile of `rehearse` recorded with `perf`, caveats in the task)
 
 **Classroom simulation**
 - [x] [EPIC-068](docs/issues/epics/EPIC-068-classroom-simulation-with-ai-teacher-and-students.md) Classroom simulation: AI-driven lectures, simulated students, group tasks, and graded submissions (`done`)
