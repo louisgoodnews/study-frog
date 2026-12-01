@@ -41,11 +41,11 @@ precedent unless the research finds a reason not to.
 
 ## Acceptance Criteria
 - [x] `docs/research/pdf-ink-and-recognition.md` names the stroke sidecar: file name, schema, coordinate space, limits and the reason for a separate file
-- [ ] Recognition options are compared on local operation, licence, Rust integration, CPU time on the reference machine and German and English accuracy, each figure sourced
+- [ ] Recognition options are compared on local operation, licence, Rust integration, CPU time on the reference machine and German and English accuracy, each figure sourced (open, see Review status)
 - [x] One local approach is chosen with reasons, or the blocking unknowns are listed with the story they block
 - [x] Cloud options are listed against ADR 0009, without a choice
 - [x] The P10 comparison is recorded for the recogniser and the stroke format
-- [ ] Merged to main before any other EPIC-084 story leaves backlog
+- [x] Merged to main before any other EPIC-084 story leaves backlog (met: `docs/research/pdf-ink-and-recognition.md` is on main via commit 92c33005, 2026-12-01 07:53; STORY-0264 started on its branch at 07a448d4, 14:54, after that)
 
 ## Design Notes
 - This is a research story: it changes docs only. Measurements that need a model download go under
@@ -64,3 +64,13 @@ precedent unless the research finds a reason not to.
   use; use it for width in the first release. Owner to decide.
 - If no local recogniser is good enough on the reference machine, is the first release shipped with conversion off, or with
   a manual text entry in the review dialog? Owner to decide.
+
+## Review status
+- **Criterion 2 (open).** The criterion asks for CPU time per page on the reference machine and for accuracy on German and English
+  handwriting samples, for each option. EPIC-084 leaves these to this story ("once STORY-0263 has measured options"), so they are
+  owed and not waived. They cannot be produced in this review: no handwriting recogniser runs without a model download (TrOCR and the
+  other candidates are large files, and no model is cached on the reference machine), and the repository holds no German or English
+  handwriting samples; the owner must supply them (`docs/research/pdf-ink-and-recognition.md`, sections 1, 4.3 and 6). The note states
+  each figure as unmeasured. The story stays in `review` until these measurements exist.
+- **Criterion 6 (met).** The research note is on main (commit 92c33005) before STORY-0264 started on its branch (07a448d4).
+  The merge gate of EPIC-084 is therefore satisfied.
