@@ -4,7 +4,7 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (5) | Ready (1) | In progress (1/3) | Review (0) | Blocked (1) | Done (710) |
+| Backlog (4) | Ready (1) | In progress (2/3) | Review (0) | Blocked (1) | Done (710) |
 | --- | --- | --- | --- | --- | --- |
 | [TASK-0286](docs/issues/tasks/TASK-0286-profile-the-slowest-screen-and-record-it.md) Profile the slowest screen and record the profile (1) |  |  |  |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
 |  |  |  |  |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
@@ -642,7 +642,7 @@
 | [STORY-0257](docs/issues/stories/STORY-0257-sidebar-every-item-reachable.md) Sidebar: every navigation item reachable at 1920 by 1040 and 1280 by 800 (2) | done | 0/0 |
 | [STORY-0258](docs/issues/stories/STORY-0258-presentation-choice-per-deck.md) Presentation choice per deck (3) | done | 0/0 |
 | [STORY-0259](docs/issues/stories/STORY-0259-rehearsal-format-choice-per-session.md) Rehearsal format choice per session (5) | done | 0/0 |
-| [STORY-0260](docs/issues/stories/STORY-0260-randomised-format-comparison-opt-in.md) Randomised format comparison, opt-in (8) | backlog | 0/0 |
+| [STORY-0260](docs/issues/stories/STORY-0260-randomised-format-comparison-opt-in.md) Randomised format comparison, opt-in (8) | in_progress | 0/0 |
 | [STORY-0261](docs/issues/stories/STORY-0261-evidence-copy-in-the-app.md) Evidence copy in the app (2) | done | 0/0 |
 | [STORY-0262](docs/issues/stories/STORY-0262-spike-local-whisper-on-the-reference-machine.md) Spike: local Whisper on the reference machine (3) | in_progress | 0/0 |
 

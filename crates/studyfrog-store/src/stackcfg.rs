@@ -72,10 +72,11 @@ fn write_config(conn: &Connection, file: &VaultFile) -> Result<bool, StoreError>
         Err(message) => (StackSettings::default(), Some(message)),
     };
     conn.execute(
-        "INSERT INTO stack_config (folder, size, mtime_ns, scheduler, request_retention, daily_new_limit, daily_review_limit, error, familiarity, presentation)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
+        "INSERT INTO stack_config (folder, size, mtime_ns, scheduler, request_retention, daily_new_limit, daily_review_limit, error, familiarity, presentation, format_comparison)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)
          ON CONFLICT(folder) DO UPDATE SET size = ?2, mtime_ns = ?3, scheduler = ?4, request_retention = ?5,
-             daily_new_limit = ?6, daily_review_limit = ?7, error = ?8, familiarity = ?9, presentation = ?10",
+             daily_new_limit = ?6, daily_review_limit = ?7, error = ?8, familiarity = ?9, presentation = ?10,
+             format_comparison = ?11",
         params![
             parent_folder(&file.rel),
             file.size as i64,
@@ -86,7 +87,8 @@ fn write_config(conn: &Connection, file: &VaultFile) -> Result<bool, StoreError>
             s.daily_review_limit,
             error,
             s.familiarity,
-            s.presentation.map(presentation_name)
+            s.presentation.map(presentation_name),
+            s.format_comparison.map(i64::from)
         ],
     )
     .map_err(sql_err)?;

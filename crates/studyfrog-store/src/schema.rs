@@ -3,6 +3,7 @@
 use crate::migrate::Migration;
 use crate::schema_bio::V36;
 use crate::schema_classroom::{V32, V33, V34};
+use crate::schema_compare::V39;
 use crate::schema_diary::V23;
 use crate::schema_early::{V2, V3};
 use crate::schema_exam::V25;
@@ -108,6 +109,11 @@ pub const MIGRATIONS: &[Migration] = &[
         version: 38,
         name: "run format: match mode and cloze filter",
         sql: V38,
+    },
+    Migration {
+        version: 39,
+        name: "format comparison: switch, assignment and outcomes",
+        sql: V39,
     },
 ];
 

@@ -20,6 +20,8 @@ pub struct StackSettings {
     pub familiarity: Option<bool>,
     /// How the deck's cards are presented; `None` is the default (text first).
     pub presentation: Option<Presentation>,
+    /// Whether the opt-in format comparison runs for this deck; `None` and `Some(false)` mean off (STORY-0260).
+    pub format_comparison: Option<bool>,
 }
 
 /// Vault-wide settings from `studyfrog.toml`.

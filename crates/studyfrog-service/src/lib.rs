@@ -72,6 +72,7 @@ pub mod folder_ops_plan;
 mod folder_ops_rollback;
 pub mod folder_ops_types;
 mod folder_ops_walk;
+pub mod format_compare;
 pub mod fsrs_optimize;
 pub mod game_pool;
 pub mod goals;
