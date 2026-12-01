@@ -6,6 +6,7 @@ use crate::effect::Effect;
 use crate::model::{Model, apply};
 use crate::msg::Msg;
 use crate::pdf_types::{PdfMsg, Side, Zoom};
+use crate::pdf_ui::ink_types::{InkMode, InkMsg};
 
 /// What a `pdf:` screen name asks for.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -76,6 +77,49 @@ pub fn setup(model: &mut Model, name: &str) -> Option<Vec<Effect>> {
         fx.extend(apply(model, Msg::Pdf(PdfMsg::ShowSide(s))));
     }
     Some(fx)
+}
+
+/// The stroke `pdf-ink:` draws, in points from the page's top left (a wave across the upper part).
+const SHOT_STROKE: [(f32, f32); 6] = [
+    (90.0, 170.0),
+    (130.0, 120.0),
+    (170.0, 170.0),
+    (210.0, 120.0),
+    (250.0, 170.0),
+    (290.0, 120.0),
+];
+
+/// Open the viewer as `pdf-ink:<path>[@<zoom>]` asks: the `pdf:` name, then write mode.
+pub fn ink_setup(model: &mut Model, name: &str) -> Option<Vec<Effect>> {
+    let rest = name.strip_prefix("pdf-ink:")?;
+    setup(model, &format!("pdf:{rest}"))
+}
+
+/// Draw the `pdf-ink:` stroke with the pointer messages a drag sends, once the page's text has arrived
+/// (the strokes of the file arrive with it, so they cannot replace the new one). Empty afterwards.
+pub fn ink_draw(model: &mut Model, name: &str) -> Vec<Effect> {
+    if name.strip_prefix("pdf-ink:").is_none() {
+        return Vec::new();
+    }
+    let (ready, writing) = match model.state.pdf.as_ref() {
+        Some(v) if v.text.is_some() && !v.ink.iter().any(|s| s.page == v.page) => {
+            (true, v.ink_mode == InkMode::Write)
+        }
+        _ => (false, false),
+    };
+    if !ready {
+        return Vec::new();
+    }
+    let ink = |m: InkMsg| Msg::Pdf(PdfMsg::Ink(m));
+    let mut fx = Vec::new();
+    if !writing {
+        fx.extend(apply(model, ink(InkMsg::SetMode(InkMode::Write))));
+    }
+    for (x, y) in SHOT_STROKE {
+        fx.extend(apply(model, ink(InkMsg::Point(x, y))));
+    }
+    fx.extend(apply(model, ink(InkMsg::Finish)));
+    fx
 }
 
 #[cfg(test)]

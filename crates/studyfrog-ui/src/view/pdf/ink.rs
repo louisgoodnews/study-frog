@@ -5,6 +5,7 @@ use eframe::egui::{self, Rect, Response};
 
 use crate::msg::Msg;
 use crate::pdf_types::{PdfMsg, PdfView};
+use crate::pdf_ui::ink;
 use crate::pdf_ui::ink_types::{InkMode, InkMsg};
 
 fn send(out: &mut Vec<Msg>, m: InkMsg) {
@@ -54,28 +55,28 @@ pub fn bar(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 /// Reads the pointer over the page while the write mode is on. Positions become points from the top
 /// left of the page, so a stroke keeps its place at any zoom.
 pub fn input(view: &PdfView, response: &Response, rect: Rect, logical: f32, out: &mut Vec<Msg>) {
-    let at = response
-        .interact_pointer_pos()
-        .map(|p| (p - rect.min) / logical);
+    let origin = (rect.min.x, rect.min.y);
+    let to_page = |p: eframe::egui::Pos2| ink::to_page((p.x, p.y), origin, logical);
+    let at = response.interact_pointer_pos().map(to_page);
     match view.ink_mode {
         InkMode::Off => {}
         InkMode::Write => {
             if response.drag_started() {
-                let origin = response.ctx.input(|i| i.pointer.press_origin());
-                if let Some(p) = origin.map(|o| (o - rect.min) / logical) {
-                    send(out, InkMsg::Point(p.x, p.y));
+                let press = response.ctx.input(|i| i.pointer.press_origin());
+                if let Some((x, y)) = press.map(to_page) {
+                    send(out, InkMsg::Point(x, y));
                 }
             }
-            if let Some(p) = at.filter(|_| response.dragged()) {
-                send(out, InkMsg::Point(p.x, p.y));
+            if let Some((x, y)) = at.filter(|_| response.dragged()) {
+                send(out, InkMsg::Point(x, y));
             }
             if response.drag_stopped() {
                 send(out, InkMsg::Finish);
             }
         }
         InkMode::Erase => {
-            if let Some(p) = at.filter(|_| response.clicked()) {
-                send(out, InkMsg::Erase(p.x, p.y));
+            if let Some((x, y)) = at.filter(|_| response.clicked()) {
+                send(out, InkMsg::Erase(x, y));
             }
         }
     }
