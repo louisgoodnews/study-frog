@@ -17,13 +17,14 @@ pub fn pill(ui: &mut egui::Ui, text: &str, color: Color32) {
 pub fn figure_pill(ui: &mut egui::Ui, text: &str, color: Color32, widest: &str) {
     let font = crate::typo::font(ui, crate::typo::Tier::Caption);
     let min = crate::typo::text_width(ui.ctx(), widest, &font);
+    let fg = palette_of(ui).text;
     Frame::new()
         .fill(tint(color, 40))
         .corner_radius(CornerRadius::same(10))
         .inner_margin(Margin::symmetric(8, 2))
         .show(ui, |ui| {
             ui.set_min_width(min);
-            ui.add(egui::Label::new(RichText::new(text).color(color).font(font)).extend());
+            ui.add(egui::Label::new(RichText::new(text).color(fg).font(font)).extend());
         });
 }
 

@@ -107,6 +107,7 @@ fn row_fill(item: &LibraryItem, p: &crate::theme::Palette, dark: bool) -> Option
         &[p.text, p.text_weak, p.accent],
         item.color.as_deref(),
         dark,
+        crate::item_look::is_high_contrast(p),
     )
 }
 

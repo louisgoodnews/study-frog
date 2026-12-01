@@ -164,7 +164,21 @@ pub fn update(state: State, msg: ExplorerMsg) -> (State, Vec<Effect>) {
                 tab,
                 ..state.explorer.clone()
             };
-            (State { explorer, ..state }, Vec::new())
+            let mut bio = state.bio.clone();
+            let fx = if tab == ReportTab::Bio {
+                bio.loaded = true;
+                vec![Effect::Browse(crate::effect::EffectBrowse::LoadBio)]
+            } else {
+                Vec::new()
+            };
+            (
+                State {
+                    explorer,
+                    bio,
+                    ..state
+                },
+                fx,
+            )
         }
         ExplorerMsg::Open(scope) => {
             let period = state.explorer.period;
