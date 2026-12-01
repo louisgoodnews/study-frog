@@ -2,7 +2,7 @@
 id: STORY-0263
 type: story
 title: "Research: stroke format and handwriting recognition options"
-status: backlog
+status: in_progress
 epic: EPIC-084
 parents: ['EPIC-084']
 estimate: 3
