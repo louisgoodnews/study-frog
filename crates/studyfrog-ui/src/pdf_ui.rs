@@ -5,6 +5,9 @@ use crate::pdf_load;
 use crate::pdf_types::{PdfEffect, PdfMsg, PdfView, Side, ZOOM_STEPS, Zoom};
 use crate::state::{Notice, NoticeKind, Screen, State};
 
+pub mod ink;
+pub mod ink_types;
+
 fn stem(path: &str) -> String {
     let name = path.rsplit('/').next().unwrap_or(path);
     name.rsplit_once('.').map_or(name, |(s, _)| s).to_owned()
@@ -66,6 +69,7 @@ fn opened(
             let page = view.page.min(info.page_count.saturating_sub(1));
             let view_path = path.clone();
             let marks = Effect::Pdf(PdfEffect::LoadMarks(path.clone()));
+            let ink = Effect::Pdf(PdfEffect::LoadInk(path.clone()));
             let sourced = crate::pdf_extract_ui::ask_sourced(&path);
             let ask = Effect::Pdf(PdfEffect::Text { path, page });
             (
@@ -83,6 +87,7 @@ fn opened(
                 vec![
                     ask,
                     marks,
+                    ink,
                     sourced,
                     Effect::Pdf(PdfEffect::LoadScanned(view_path)),
                 ],
@@ -198,6 +203,7 @@ pub fn update(state: State, msg: PdfMsg) -> (State, Vec<Effect>) {
         PdfMsg::Extract(m) => crate::pdf_extract_ui::update(state, m),
         PdfMsg::Arrange(m) => crate::pdf_arrange_ui::update(state, m),
         PdfMsg::Marks(m) => crate::pdf_marks_ui::update(state, m),
+        PdfMsg::Ink(m) => crate::pdf_ui::ink::update(state, m),
         PdfMsg::Export(m) => crate::pdf_export_ui::update(state, m),
         PdfMsg::OpenCrop(a) => crate::pdf_split_ui::open_crop(state, a),
         PdfMsg::CloseSplit => crate::pdf_split_ui::close_split(state),

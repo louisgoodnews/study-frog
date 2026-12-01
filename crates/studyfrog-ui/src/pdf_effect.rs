@@ -84,6 +84,17 @@ pub enum PdfEffect {
     LoadScanned(String),
     /// Read the highlights and notes of a PDF.
     LoadMarks(String),
+    /// Read the strokes written on a PDF.
+    LoadInk(String),
+    /// Write the strokes written on a PDF.
+    SaveInk {
+        /// Vault-relative path.
+        path: String,
+        /// All of its strokes.
+        strokes: std::sync::Arc<Vec<studyfrog_config::pdf_ink::Stroke>>,
+        /// Pages the PDF has.
+        pages: usize,
+    },
     /// Write the highlights and notes of a PDF.
     SaveMarks {
         /// Vault-relative path.

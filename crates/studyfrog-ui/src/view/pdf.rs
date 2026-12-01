@@ -1,5 +1,6 @@
 //! The PDF screen: a toolbar, a side panel (outline or page thumbnails) and the page.
 
+pub(super) mod ink;
 mod more_menu;
 mod toolbar_nav;
 use self::more_menu::more;
@@ -112,7 +113,10 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     headline(view, ui);
     ui.add_space(8.0);
     toolbar(view, ui, out, state.chrome.search_focus);
-    home_hero::card(ui, |ui| pdf_notes::bar(view, ui, out));
+    home_hero::card(ui, |ui| {
+        pdf_notes::bar(view, ui, out);
+        ink::bar(view, ui, out);
+    });
     link_question(view, ui, out);
     ui.separator();
     if view.info.is_none() {

@@ -16,6 +16,7 @@ use studyfrog_slm::models::Opened;
 
 use studyfrog_ext::types::Registry;
 pub mod console;
+pub mod pdf_ink;
 
 use crate::host::{FilePicker, FolderPicker};
 use studyfrog_store::app_config::write_app_settings;

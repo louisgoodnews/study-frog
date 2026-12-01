@@ -116,6 +116,12 @@ pub struct PdfView {
     pub sourced: Vec<studyfrog_store::pdf_notes::SourcedItem>,
     /// The new file being planned, if any.
     pub arrange: Option<crate::pdf_arrange_types::Arrange>,
+    /// Strokes written on the PDF, shared so that a drag does not copy them.
+    pub ink: Arc<Vec<studyfrog_config::pdf_ink::Stroke>>,
+    /// Whether a drag writes, erases or selects words.
+    pub ink_mode: crate::pdf_ui::ink_types::InkMode,
+    /// The stroke being drawn, in points from the top left of the page.
+    pub ink_draft: Vec<studyfrog_config::pdf_ink::InkPoint>,
 }
 
 /// Changes to the viewer.
@@ -163,6 +169,8 @@ pub enum PdfMsg {
     Scanned(String, Result<Vec<usize>, String>),
     /// Highlights and notes.
     Marks(crate::pdf_mark_types::MarkMsg),
+    /// Strokes written on the page.
+    Ink(crate::pdf_ui::ink_types::InkMsg),
     /// The PDFs in the library list.
     Library(crate::pdf_library_types::LibraryMsg),
     /// A link on the page was clicked.

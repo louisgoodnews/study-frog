@@ -7,6 +7,7 @@ pub mod backup;
 pub mod error;
 pub mod filters;
 pub mod paths;
+pub mod pdf_ink;
 pub mod pdf_marks;
 pub mod profiles;
 pub mod retention_edit;

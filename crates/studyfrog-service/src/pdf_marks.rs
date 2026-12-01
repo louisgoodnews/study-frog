@@ -13,7 +13,7 @@ use studyfrog_store::vault::VaultFile;
 use crate::session::{ServiceError, VaultSession};
 
 /// A path inside the vault that ends in `.pdf`.
-fn checked(rel: &str) -> Result<(), ServiceError> {
+pub(crate) fn checked(rel: &str) -> Result<(), ServiceError> {
     let clean = !rel.starts_with('/') && !rel.split('/').any(|p| p == ".." || p.is_empty());
     if clean && rel.to_lowercase().ends_with(".pdf") {
         return Ok(());

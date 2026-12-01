@@ -1,0 +1,36 @@
+//! Messages about the strokes written on the open PDF.
+
+use studyfrog_config::pdf_ink::Stroke;
+
+/// How a drag on the page is read: not at all (words are selected), as a stroke, or as an eraser.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum InkMode {
+    /// Off: a drag selects words, as before.
+    #[default]
+    Off,
+    /// A drag writes a stroke.
+    Write,
+    /// A click erases the stroke under the pointer.
+    Erase,
+}
+
+/// A change to the strokes of the open PDF.
+#[derive(Debug, Clone, PartialEq)]
+pub enum InkMsg {
+    /// The strokes of a file arrived, or why they could not be read.
+    Loaded(String, Result<Vec<Stroke>, String>),
+    /// The strokes were written, or could not be.
+    Saved(Result<(), String>),
+    /// Choose a mode; choosing the current mode again turns it off.
+    SetMode(InkMode),
+    /// The pointer is at this point of the shown page, in points, while a drag goes on.
+    Point(f32, f32),
+    /// The drag ended: the points collected become a stroke.
+    Finish,
+    /// Erase the stroke under this point of the shown page, in points.
+    Erase(f32, f32),
+    /// Remove the last stroke written on the shown page.
+    Undo,
+    /// Remove every stroke on the shown page.
+    ClearPage,
+}

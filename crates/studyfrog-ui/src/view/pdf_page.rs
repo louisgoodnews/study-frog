@@ -3,17 +3,19 @@
 
 use std::sync::Arc;
 
-use eframe::egui::{self, Color32, Pos2, Rect, ScrollArea, Sense, Vec2};
-use studyfrog_pdf::render::{PageRect, Pixels};
+use eframe::egui::{self, Color32, ScrollArea, Sense, Vec2};
+use studyfrog_pdf::render::Pixels;
 
+use self::input::{place, select, snapshot};
 use crate::msg::Msg;
-use crate::pdf_extract_types::ExtractMsg;
-use crate::pdf_mark_types::MarkMsg;
-use crate::pdf_select::words_in_rect;
 use crate::pdf_types::{PageKey, PdfMsg, PdfView, Zoom};
+use crate::pdf_ui::ink_types::InkMode;
+use crate::view::pdf::ink;
 use crate::view::pdf_paint;
 pub use crate::view::pdf_texture::{mark_used, prune, texture};
 use crate::view::pdf_touch;
+
+mod input;
 
 /// Logical pixels per point at 100 %.
 pub(crate) const POINT_PX: f32 = 96.0 / 72.0;
@@ -65,82 +67,6 @@ pub(crate) fn layout_at(
     };
     let milli = ((logical * ppp * 20.0).round() * 50.0).clamp(50.0, 16000.0);
     (milli.min(max_milli(page, max_side)) as u32, logical)
-}
-
-fn page_rect_of(rect: Rect, a: Pos2, b: Pos2, logical: f32) -> PageRect {
-    let (lo, hi) = (a.min(b), a.max(b));
-    PageRect {
-        x: (lo.x - rect.min.x) / logical,
-        y: (lo.y - rect.min.y) / logical,
-        width: (hi.x - lo.x) / logical,
-        height: (hi.y - lo.y) / logical,
-    }
-}
-
-fn place(
-    view: &PdfView,
-    response: &egui::Response,
-    rect: Rect,
-    logical: f32,
-    out: &mut Vec<Msg>,
-) -> bool {
-    let Some(at) = response
-        .interact_pointer_pos()
-        .filter(|_| view.placing_note && response.clicked())
-    else {
-        return false;
-    };
-    let p = (at - rect.min) / logical;
-    out.push(Msg::Pdf(PdfMsg::Marks(MarkMsg::PlaceNote(p.x, p.y))));
-    true
-}
-
-/// In snapshot mode a dragged rectangle is shown and, when let go, saved as a picture.
-fn snapshot(
-    view: &PdfView,
-    ui: &egui::Ui,
-    response: &egui::Response,
-    rect: Rect,
-    logical: f32,
-    out: &mut Vec<Msg>,
-) -> bool {
-    if !view.extract.snapshot_mode {
-        return false;
-    }
-    let drag = response
-        .interact_pointer_pos()
-        .zip(ui.input(|i| i.pointer.press_origin()));
-    let Some((now, start)) = drag.filter(|_| response.dragged() || response.drag_stopped()) else {
-        return true;
-    };
-    let area = page_rect_of(rect, start, now, logical);
-    ui.painter().rect_stroke(
-        Rect::from_two_pos(start, now),
-        0.0,
-        ui.visuals().selection.stroke,
-        egui::StrokeKind::Outside,
-    );
-    if response.drag_stopped() {
-        out.push(Msg::Pdf(PdfMsg::Extract(ExtractMsg::Snapshot(area))));
-    }
-    true
-}
-
-fn select(view: &PdfView, response: &egui::Response, rect: Rect, logical: f32, out: &mut Vec<Msg>) {
-    let Some(text) = &view.text else { return };
-    let drag = response
-        .interact_pointer_pos()
-        .zip(response.ctx.input(|i| i.pointer.press_origin()));
-    let words = match (response.dragged() || response.drag_stopped(), drag) {
-        (true, Some((now, start))) => {
-            words_in_rect(&text.words, &page_rect_of(rect, start, now, logical))
-        }
-        _ if response.clicked() => Vec::new(),
-        _ => return,
-    };
-    if words != view.selection {
-        out.push(Msg::Pdf(PdfMsg::Select(words)));
-    }
 }
 
 /// Draw the shown page, scrollable, and ask for its picture when it is missing.
@@ -204,8 +130,11 @@ pub fn draw(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         pdf_paint::paint_marks(view, ui, rect, logical);
         pdf_paint::paint_words(view, ui, rect, logical);
         pdf_paint::paint_links(view, ui, rect, logical);
-        // A finger drag pans the page, so it never selects words or draws a snapshot.
-        if !pdf_paint::click_link(view, &response, rect, logical, out)
+        pdf_paint::paint_ink(view, ui, rect, logical);
+        if view.ink_mode != InkMode::Off {
+            ink::input(view, &response, rect, logical, out);
+        } else if !pdf_paint::click_link(view, &response, rect, logical, out)
+            // A finger drag pans the page, so it never selects words or draws a snapshot.
             && !touching
             && !place(view, &response, rect, logical, out)
             && !snapshot(view, ui, &response, rect, logical, out)

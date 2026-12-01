@@ -1,6 +1,7 @@
 //! What is drawn over a page picture: search hits, selected words, highlights, notes and links.
 
-use eframe::egui::{self, Color32, Rect, Vec2};
+use eframe::egui::{self, Color32, Rect, Stroke, Vec2};
+use studyfrog_config::pdf_ink::{DEFAULT_INK_COLOR, DEFAULT_INK_WIDTH, InkPoint};
 use studyfrog_config::pdf_marks::MarkKind;
 use studyfrog_pdf::links::PageLink;
 
@@ -105,6 +106,40 @@ pub fn click_link(
         out.push(Msg::Pdf(PdfMsg::Link(LinkMsg::Click(link.target.clone()))));
     }
     true
+}
+
+fn ink_color(name: &str) -> Color32 {
+    match name {
+        "blue" => Color32::from_rgb(20, 80, 200),
+        "red" => Color32::from_rgb(200, 30, 30),
+        _ => Color32::BLACK,
+    }
+}
+
+/// Draw one stroke as segments at the current zoom; a single point is a dot.
+fn paint_points(ui: &egui::Ui, rect: Rect, logical: f32, points: &[InkPoint], stroke: Stroke) {
+    let at = |p: &InkPoint| rect.min + Vec2::new(p.x, p.y) * logical;
+    match points {
+        [only] => {
+            ui.painter()
+                .circle_filled(at(only), stroke.width / 2.0, stroke.color);
+        }
+        _ => {
+            for w in points.windows(2) {
+                ui.painter().line_segment([at(&w[0]), at(&w[1])], stroke);
+            }
+        }
+    }
+}
+
+/// Draw the strokes of the shown page and the stroke being drawn over the page picture.
+pub fn paint_ink(view: &PdfView, ui: &egui::Ui, rect: Rect, logical: f32) {
+    for s in view.ink.iter().filter(|s| s.page == view.page) {
+        let stroke = Stroke::new(s.width * logical, ink_color(&s.color));
+        paint_points(ui, rect, logical, &s.points, stroke);
+    }
+    let draft = Stroke::new(DEFAULT_INK_WIDTH * logical, ink_color(DEFAULT_INK_COLOR));
+    paint_points(ui, rect, logical, &view.ink_draft, draft);
 }
 
 /// Paint a pulsing coordinate highlight overlay over a crop region.

@@ -7,6 +7,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Added
+- **Strokes on a PDF page, kept beside the file (`STORY-0264`)**: a Write mode in the PDF viewer draws a mouse or pen drag as a stroke at the current zoom; Erase removes one stroke, Undo removes the last one on the page, Clear page removes all of them. Strokes are saved per page in `name.pdf.ink.toml` (atomic write; the file goes when the last stroke goes; the PDF bytes never change). A page holds at most 500 strokes and a file at most 5000. Renaming a PDF in the app moves its ink file too.
+
 ### Changed
 - **STORY-0263 review status (`docs/issues/stories/STORY-0263-*.md`)**: the merge-to-main criterion is recorded as met (the research note is on main before STORY-0264 started); the measurement criterion for CPU time and German and English accuracy stays open, because no recogniser can be measured without a model download and no handwriting samples exist.
 - **PDF sharpness test waits for the picture worker (BUG-0010, `tests/pdf_sharpness.rs`, owner decision 2026-12-01)**: each measurement takes frames until the page is painted sharp or ten seconds pass, then asserts the same condition as before. The test failed under load when a frame painted the previous picture before the worker delivered the new one.

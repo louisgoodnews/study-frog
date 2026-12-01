@@ -141,6 +141,15 @@ pub fn rename_pdf(
     if notes_from.is_file() {
         fs::rename(&notes_from, &notes_to).map_err(|e| io(&notes_from, &e))?;
     }
+    let (ink_from, ink_to) = (
+        session.root.join(studyfrog_config::pdf_ink::ink_path(rel)),
+        session
+            .root
+            .join(studyfrog_config::pdf_ink::ink_path(&new_rel)),
+    );
+    if ink_from.is_file() {
+        fs::rename(&ink_from, &ink_to).map_err(|e| io(&ink_from, &e))?;
+    }
     let changed = rewrite_references(session, rel, &new_rel)?;
     Ok((new_rel, changed))
 }
