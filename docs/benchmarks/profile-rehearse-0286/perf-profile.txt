@@ -1,0 +1,36 @@
+     5.74%  studyfrog        studyfrog                     [.] sqlite3BtreeIndexMoveto
+     3.74%  studyfrog        studyfrog                     [.] sqlite3VdbeExec
+     3.34%  studyfrog        studyfrog                     [.] accessPayload
+     2.98%  studyfrog        studyfrog                     [.] pcache1Fetch
+     2.60%  studyfrog        libc.so.6                     [.] 0x00000000000a08f2
+     2.42%  studyfrog        libc.so.6                     [.] pthread_mutex_lock
+     2.40%  studyfrog        studyfrog                     [.] walFindFrame.constprop.0
+     1.50%  studyfrog        libc.so.6                     [.] 0x00000000001768f1
+     1.41%  studyfrog        libc.so.6                     [.] 0x000000000009d35c
+     1.35%  studyfrog        studyfrog                     [.] <epaint::tessellator::Tessellator>::tessellate_text
+     1.34%  studyfrog        libc.so.6                     [.] __libc_pread
+     1.32%  studyfrog        studyfrog                     [.] btreeParseCellAdjustSizeForOverflow.isra.0
+     1.25%  studyfrog        libc.so.6                     [.] 0x00000000000a79b9
+     1.23%  studyfrog        studyfrog                     [.] <egui::context::Context>::create_widget
+     1.16%  studyfrog        studyfrog                     [.] sqlite3VdbeRecordCompareWithSkip
+     1.14%  studyfrog        libc.so.6                     [.] 0x00000000000a62e8
+     1.10%  studyfrog        libc.so.6                     [.] malloc
+     1.10%  studyfrog        studyfrog                     [.] <epaint::text::galley_cache::GalleyCache>::layout_internal
+     1.06%  studyfrog        libc.so.6                     [.] 0x00000000000a799d
+     1.05%  studyfrog        studyfrog                     [.] unixRead
+     0.99%  studyfrog        studyfrog                     [.] <egui::context::Context>::get_response
+     0.97%  studyfrog        libc.so.6                     [.] cfree
+     0.97%  studyfrog        libc.so.6                     [.] 0x0000000000176a87
+     0.97%  studyfrog        studyfrog                     [.] epaint::tessellator::stroke_and_fill_path
+     0.70%  studyfrog        studyfrog                     [.] studyfrog_md::ulid::parse_ulid
+     0.69%  studyfrog        studyfrog                     [.] btreeParseCellPtrIndex
+     0.65%  studyfrog        libc.so.6                     [.] 0x00000000000a62ff
+     0.65%  studyfrog        libc.so.6                     [.] 0x0000000000176791
+     0.63%  studyfrog        studyfrog                     [.] roundf
+     0.61%  studyfrog        studyfrog                     [.] getPageNormal
+     0.58%  studyfrog        studyfrog                     [.] <core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write
+     0.52%  studyfrog        libc.so.6                     [.] 0x00000000000a7580
+     0.52%  studyfrog        libc.so.6                     [.] 0x0000000000176319
+     0.51%  studyfrog        studyfrog                     [.] <egui::context::Context>::check_for_id_clash
+     0.51%  studyfrog        studyfrog                     [.] <egui::widgets::label::Label>::layout_in_ui
+profile run: perf record -e task-clock -F 999 -p <pid> for 30 s (no call graphs: perf refused -g here), 10k-note vault, rehearse visit (setup/start/flip/rate), 1-minute load at start 28.05
