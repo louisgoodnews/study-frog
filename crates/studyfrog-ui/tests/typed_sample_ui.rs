@@ -73,7 +73,15 @@ fn rehearsal_excludes_notes_from_typing_and_shows_flip_controls() {
     let mut m = open_model();
     apply(&mut m, Msg::Vault(MsgVault::Navigate(Screen::Rehearse)));
     m.state.now = 0.0;
-    apply(&mut m, Msg::Rehearsal(MsgRehearsal::RunReady(Ok(run))));
+    apply(
+        &mut m,
+        Msg::Rehearsal(MsgRehearsal::RunReady(Ok(
+            studyfrog_ui::msg::rehearsal::StartedRun {
+                run,
+                formats: Default::default(),
+            },
+        ))),
+    );
     let note_content = ItemContent {
         case: None,
         answer_type: None,
@@ -116,7 +124,15 @@ fn rehearsal_card_view_shows_typed_input_when_sampled() {
     let mut m = open_model();
     apply(&mut m, Msg::Vault(MsgVault::Navigate(Screen::Rehearse)));
     m.state.now = 0.0;
-    apply(&mut m, Msg::Rehearsal(MsgRehearsal::RunReady(Ok(run))));
+    apply(
+        &mut m,
+        Msg::Rehearsal(MsgRehearsal::RunReady(Ok(
+            studyfrog_ui::msg::rehearsal::StartedRun {
+                run,
+                formats: Default::default(),
+            },
+        ))),
+    );
     let card_content = ItemContent {
         case: None,
         answer_type: None,

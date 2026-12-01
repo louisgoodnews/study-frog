@@ -1,9 +1,21 @@
 //! Run setup and rehearsal messages.
 
+use std::collections::HashMap;
+
 use crate::run_state::{ItemContent, Scored};
 use crate::setup::SetupEdit;
-use studyfrog_core::{review::Rating, run::Run, uid::Uid};
+use studyfrog_core::{format_compare::ComparedFormat, review::Rating, run::Run, uid::Uid};
 use studyfrog_rehearsal::input::Action;
+
+/// A run that was created and stored, with the format each item of an opt-in comparison is presented in
+/// (STORY-0260). The formats are empty when the run compares nothing.
+#[derive(Debug, Clone, PartialEq)]
+pub struct StartedRun {
+    /// The run.
+    pub run: Run,
+    /// The presented format of each compared item.
+    pub formats: HashMap<Uid, ComparedFormat>,
+}
 
 /// Run setup and rehearsal messages.
 #[derive(Debug, Clone, PartialEq)]
@@ -17,7 +29,7 @@ pub enum MsgRehearsal {
     /// "Start rehearsal" was activated.
     StartRunClicked,
     /// The run was created and stored.
-    RunReady(Result<Run, String>),
+    RunReady(Result<StartedRun, String>),
     /// The user did something in the run (key press or button).
     RunAction(Action),
     /// A choice item's options were picked or submitted (STORY-0222).

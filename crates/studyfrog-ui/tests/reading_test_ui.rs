@@ -132,7 +132,15 @@ fn a_run_uses_the_speed_measured_when_it_started() {
         state: RunState::Idle,
         started_at: None,
     };
-    apply(&mut m, Msg::Rehearsal(MsgRehearsal::RunReady(Ok(run))));
+    apply(
+        &mut m,
+        Msg::Rehearsal(MsgRehearsal::RunReady(Ok(
+            studyfrog_ui::msg::rehearsal::StartedRun {
+                run,
+                formats: Default::default(),
+            },
+        ))),
+    );
     assert_eq!(
         m.state
             .rehearse

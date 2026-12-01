@@ -192,7 +192,13 @@ pub fn update(state: State, msg: LearnMsg) -> (State, Vec<Effect>) {
     }
     if let LearnMsg::Started(result) = msg {
         return match result {
-            Ok((run, graph)) => crate::run_update::begin_run(state, run, Some(graph)),
+            Ok((run, graph)) => {
+                let started = crate::msg::rehearsal::StartedRun {
+                    run,
+                    formats: Default::default(),
+                };
+                crate::run_update::begin_run(state, started, Some(graph))
+            }
             Err(why) => {
                 let mut state = state;
                 state.rehearse.starting = false;

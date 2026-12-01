@@ -29,6 +29,8 @@ pub use crate::rating_timing::RatingTiming;
 use crate::create::IdSource;
 use crate::day::DayWindow;
 use crate::familiarity::{retime_fsrs, retime_sm2};
+use crate::format_compare::plan_run_formats;
+use crate::format_log::log_rating;
 use crate::queue::{NewRun, new_run};
 use crate::schedule::{apply_rating_calibrated, apply_rating_sm2, observed_difficulties};
 use crate::session::{ServiceError, VaultSession, current_settings};
@@ -107,6 +109,10 @@ pub fn record_step(
                 let stacks = rated_stacks(&tx, ctx.run, item)?;
                 rate_item_in(&tx, (item, &stacks), (*rating, ctx.timing), now, vault)?;
             }
+            let scheduled = ctx.effect == ScheduleEffect::UpdateSchedule;
+            log_rating(
+                &tx, ctx.run, item, *rating, ctx.timing, scheduled, now, vault,
+            )?;
         }
     }
     tx.commit().map_err(sql_err)
@@ -232,5 +238,6 @@ pub fn start_run(
     let vault = current_settings(session);
     let run = new_run(&session.conn, req, &vault).map_err(ServiceError::Store)?;
     begin_run(&session.conn, &run).map_err(ServiceError::Store)?;
+    plan_run_formats(session, &run, now.0)?;
     Ok(run)
 }

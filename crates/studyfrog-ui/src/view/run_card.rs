@@ -3,13 +3,14 @@ use crate::msg::MsgRehearsal;
 
 pub(crate) mod choice;
 mod parts;
+mod typed;
 use self::parts::{
     case_controls, case_result, last_time_line, mark_row, reveal_controls, source_link,
 };
+use self::typed::is_item_typed;
 use eframe::egui::{self, Button, Color32, FontId, Key, RichText, Sense, Stroke, TextStyle, vec2};
 use studyfrog_core::event::Difficulty;
 use studyfrog_core::review::Rating;
-use studyfrog_core::run::RunMode;
 use studyfrog_md::blocks::Block;
 use studyfrog_rehearsal::input::Action;
 use studyfrog_rehearsal::session::current_item;
@@ -225,25 +226,5 @@ fn score_line(scored: &crate::run_state::Scored, ui: &mut egui::Ui) {
     let missed = scored.score.rubric_hits.iter().filter(|h| !**h).count();
     if missed > 0 {
         ui.label(format!("{missed} key point(s) were not covered."));
-    }
-}
-
-fn is_item_typed(run: &RunView) -> bool {
-    if run.session.run.mode != RunMode::Answer {
-        return false;
-    }
-    let Some((uid, content)) =
-        current_item(&run.session).and_then(|uid| run.content.get(&uid).map(|c| (uid, c)))
-    else {
-        return false;
-    };
-    if content.is_note {
-        return false;
-    }
-    match run.session.run.plan.typed_sample {
-        Some(pct) => {
-            studyfrog_rehearsal::typed_sample::is_typed_sample(run.session.run.plan.seed, uid, pct)
-        }
-        None => true,
     }
 }

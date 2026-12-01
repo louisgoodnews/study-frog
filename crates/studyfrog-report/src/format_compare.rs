@@ -57,6 +57,11 @@ fn label(f: ComparedFormat) -> &'static str {
 /// no benefit is shown and gives no figure. Otherwise it gives the difference in percentage points, its 95%
 /// interval, and the words "for your items, so far".
 pub fn benefit_line(a: &Arm, b: &Arm) -> String {
+    benefit_line_for("first-try accuracy", a, b)
+}
+
+/// `benefit_line` for a named measure, such as "first-try accuracy" or "delayed recall accuracy".
+pub fn benefit_line_for(measure: &str, a: &Arm, b: &Arm) -> String {
     let pair = format!("{} against {}", label(a.format), label(b.format));
     if a.n < MIN_ARM_SAMPLE || b.n < MIN_ARM_SAMPLE {
         return format!(
@@ -70,7 +75,7 @@ pub fn benefit_line(a: &Arm, b: &Arm) -> String {
     let low = diff - ((pa - la).powi(2) + (ub - pb).powi(2)).sqrt();
     let high = diff + ((ua - pa).powi(2) + (pb - lb).powi(2)).sqrt();
     format!(
-        "{pair}: first-try accuracy {:+.1} points (95% interval {:+.1} to {:+.1}), for your items, so far. \
+        "{pair}: {measure} {:+.1} points (95% interval {:+.1} to {:+.1}), for your items, so far. \
          Preference is not evidence of benefit.",
         diff * 100.0,
         low * 100.0,
@@ -80,6 +85,14 @@ pub fn benefit_line(a: &Arm, b: &Arm) -> String {
 
 /// Every pair of formats as copy, in the fixed order. `name` keys are the persisted words (for logs and tests).
 pub fn comparison_lines(outcomes: &[(ComparedFormat, bool)]) -> Vec<(String, String)> {
+    comparison_lines_for(outcomes, "first-try accuracy")
+}
+
+/// `comparison_lines` for a named measure.
+pub fn comparison_lines_for(
+    outcomes: &[(ComparedFormat, bool)],
+    measure: &str,
+) -> Vec<(String, String)> {
     let tallies = arms(outcomes);
     let mut out = Vec::new();
     for (i, a) in tallies.iter().enumerate() {
@@ -89,7 +102,7 @@ pub fn comparison_lines(outcomes: &[(ComparedFormat, bool)]) -> Vec<(String, Str
                 compared_format_name(a.format),
                 compared_format_name(b.format)
             );
-            out.push((key, benefit_line(a, b)));
+            out.push((key, benefit_line_for(measure, a, b)));
         }
     }
     out

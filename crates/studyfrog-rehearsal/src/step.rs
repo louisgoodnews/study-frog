@@ -9,7 +9,7 @@ use studyfrog_core::uid::Uid;
 use crate::exam::{exam_refusal, is_exam, takes_answers};
 use crate::input::{Action, Input, StepError, StepOutput};
 use crate::pacing::remaining_ms;
-use crate::session::{ItemPhase, Session, current_item};
+use crate::session::{ItemPhase, Session, answered_typed, current_item};
 
 /// Apply one input.
 pub fn step(session: &mut Session, input: Input) -> Result<StepOutput, StepError> {
@@ -52,7 +52,8 @@ fn require_phase(s: &Session, want: ItemPhase, err: StepError) -> Result<(), Ste
 }
 
 fn require_answer_mode(s: &Session) -> Result<(), StepError> {
-    if !takes_answers(s.run.mode) {
+    let typed = current_item(s).map_or(takes_answers(s.run.mode), |i| answered_typed(s, i));
+    if !typed {
         return Err(StepError::WrongMode);
     }
     require_phase(s, ItemPhase::Shown, StepError::NotAwaitingReveal)

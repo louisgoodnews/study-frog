@@ -105,7 +105,15 @@ fn rehearsal_started_and_stepped_events_are_raised() {
         started_at: None,
     };
 
-    let events = from_msg(&Msg::Rehearsal(MsgRehearsal::RunReady(Ok(run))), &state);
+    let events = from_msg(
+        &Msg::Rehearsal(MsgRehearsal::RunReady(Ok(
+            studyfrog_ui::msg::rehearsal::StartedRun {
+                run,
+                formats: Default::default(),
+            },
+        ))),
+        &state,
+    );
     assert_eq!(events.len(), 1);
     assert_eq!(events[0].kind, "rehearsal_started");
     assert_eq!(events[0].data["mode"], "flip");

@@ -59,7 +59,11 @@ pub fn long_run(model: &mut Model) -> Vec<Effect> {
     };
     model.state.now = 0.0;
     model.state.screen = Screen::Rehearse;
-    let _ = apply(model, Msg::Rehearsal(MsgRehearsal::RunReady(Ok(run))));
+    let started = crate::msg::rehearsal::StartedRun {
+        run,
+        formats: Default::default(),
+    };
+    let _ = apply(model, Msg::Rehearsal(MsgRehearsal::RunReady(Ok(started))));
     let answer = (1..=30)
         .map(|i| format!("Paragraph {i}: the answer goes on for a while, with enough words to wrap across the card, so the item has more text than fits."))
         .collect::<Vec<_>>()
