@@ -4,11 +4,11 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (9) | Ready (1) | In progress (1/3) | Review (2) | Blocked (0) | Done (716) |
+| Backlog (11) | Ready (1) | In progress (1/3) | Review (2) | Blocked (0) | Done (716) |
 | --- | --- | --- | --- | --- | --- |
 | [BUG-0061](docs/issues/bugs/BUG-0061-write-button-has-no-selected-state-in-dark-theme.md) The selected Write button in the PDF viewer has no visible selected state in dark theme (1) |  |  |  |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
-|  |  |  |  |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
-|  |  |  |  |  | [BUG-0003](docs/issues/bugs/BUG-0003-create-dialog-header-is-crowded-when-the-dialog-is-small.md) Create dialog header is crowded when the dialog is small (2) |
+| [BUG-0062](docs/issues/bugs/BUG-0062-desktop-note-swatches-below-the-24-pt-floor.md) Desktop note colour swatches in the PDF viewer are 22 pt, below the 24 pt floor of DEC-0008 (1) |  |  |  |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
+| [BUG-0063](docs/issues/bugs/BUG-0063-touch-detection-is-provisional.md) Touch layout is chosen by the first touch event, which is a provisional rule (2) |  |  |  |  | [BUG-0003](docs/issues/bugs/BUG-0003-create-dialog-header-is-crowded-when-the-dialog-is-small.md) Create dialog header is crowded when the dialog is small (2) |
 |  |  |  |  |  | [BUG-0004](docs/issues/bugs/BUG-0004-the-streak-on-home-is-cramped.md) The streak on Home is cramped (2) |
 |  |  |  |  |  | [BUG-0005](docs/issues/bugs/BUG-0005-the-exit-button-is-cut-off-at-the-window-edge.md) The exit button is cut off at the window edge (2) |
 |  |  |  |  |  | [BUG-0006](docs/issues/bugs/BUG-0006-the-roadmap-is-too-small.md) The roadmap is too small (2) |
