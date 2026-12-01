@@ -39,6 +39,8 @@ pub struct StackRow {
     pub key: Option<String>,
     /// How the stack's cards are presented; `None` is the default (text first).
     pub presentation: Option<studyfrog_core::presentation::Presentation>,
+    /// Whether the opt-in format comparison is on for this deck (STORY-0260). Off unless the user turned it on.
+    pub format_comparison: bool,
 }
 
 /// A file or settings problem worth showing.
@@ -66,7 +68,8 @@ SELECT s.uid, i.title, s.folder, s.scheduler, s.daily_new_limit, s.daily_review_
        (SELECT COUNT(*) FROM item x WHERE x.stack_path = s.folder AND x.kind = 'note'),
        (SELECT COUNT(*) FROM item x WHERE x.stack_path = s.folder AND x.kind = 'card'),
        (SELECT COUNT(*) FROM item x WHERE x.stack_path = s.folder AND x.kind = 'question'),
-       i.subjects, i.status, i.key, s.presentation
+       i.subjects, i.status, i.key, s.presentation,
+       (SELECT c.format_comparison FROM stack_config c WHERE c.folder = s.folder)
 FROM stack_setting s JOIN item i ON i.uid = s.uid
 ORDER BY s.folder";
 
@@ -94,6 +97,7 @@ fn stack_row(r: &rusqlite::Row) -> rusqlite::Result<(String, StackRow)> {
             .get::<_, Option<String>>(12)?
             .as_deref()
             .and_then(studyfrog_core::presentation::presentation_from_name),
+        format_comparison: r.get::<_, Option<i64>>(13)?.is_some_and(|v| v != 0),
     };
     Ok((r.get(0)?, row))
 }

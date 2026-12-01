@@ -30,6 +30,14 @@ An opt-in, counterbalanced comparison of formats across the items of one deck, w
 
 ## Design Notes
 - Learner-type labels are not used. The comparison is about formats for the user's own items.
+- Delayed recall needs no second scheduler. The first try sets the item's due date through the deck's existing
+  review scheduler (FSRS or SM-2, as the deck is set). The delay is therefore the interval that scheduler chooses.
+  The delayed recall is the first scheduled rating of the item in a later run at or after that due date, logged once
+  per item, with its format and run (`format_outcome.kind = 'delayed'`). Nothing is scheduled outside the review queue.
+- Time per item is logged only where the run measures it: the time to the first response, for the first try and the
+  delayed recall alike. A run without a measured latency logs none.
+- The switch is the "Format comparison" item of a deck's "More actions" menu on its stack page, beside the
+  presentation choice. It is off by default and writes `format_comparison` in the deck's `_stack.toml`.
 
 ## Dependencies
 - EPIC-082 (reopened for these follow-ups, 2026-11-29).
@@ -38,6 +46,7 @@ An opt-in, counterbalanced comparison of formats across the items of one deck, w
 - None recorded for this story; the owner's EPIC-082 open questions apply.
 
 ## Remaining
-- The rehearsal run does not yet use the logged assignment (one format per run today), and no UI switch exists; the switch is `format_comparison` in `_stack.toml` only.
-- Delayed recall at the scheduled review is not yet captured; only first-try outcomes are logged (`format_outcome`).
-- Time per item and preference series are not yet logged.
+- Screenshot of the stack page's switch in light and dark is not taken. The switch sits in an open menu, and the
+  control socket has no click command, so the picture needs a person or a desktop automation step. The switch is
+  covered by a UI test (`the_format_comparison_switch_is_off_by_default_and_asks_for_the_change`) instead.
+- Preference series are not logged (not part of this step).

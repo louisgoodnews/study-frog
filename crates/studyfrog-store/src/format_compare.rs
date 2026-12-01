@@ -98,7 +98,7 @@ fn kind_name(kind: OutcomeKind) -> &'static str {
 }
 
 /// One outcome to log. Optional fields are `None` where the source does not have them (for example, a
-/// delayed recall has no latency logged and sets no due date).
+/// delayed recall sets no due date).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct OutcomeRow<'a> {
     /// The deck (stack folder) the comparison belongs to.

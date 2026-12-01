@@ -114,6 +114,19 @@ pub fn set_presentation(
     )))
 }
 
+/// Turn a deck's format comparison on or off in its `_stack.toml` and return the refreshed vault.
+pub fn set_format_comparison(w: &mut Worker, folder: &str, on: bool) -> Msg {
+    let done = match w.session.as_mut() {
+        None => Err("no vault is open".to_owned()),
+        Some(s) => studyfrog_service::format_compare::set_format_comparison(s, folder, on)
+            .map(Box::new)
+            .map_err(|e| studyfrog_service::session::describe_service_error(&e)),
+    };
+    Msg::Library(LibraryMsg::Stack(StackViewMsg::FormatSwitch(
+        crate::stack_view_ui::format_switch::FormatMsg::Applied(done),
+    )))
+}
+
 /// Read the case studies of a stack for the case-study view.
 pub fn load_cases(w: &mut Worker, folder: Option<String>) -> Msg {
     let done = match w.session.as_ref() {

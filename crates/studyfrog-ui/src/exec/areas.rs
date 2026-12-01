@@ -27,6 +27,9 @@ pub fn vault(w: &mut Worker, e: EffectVault, now_ns: i64) -> Vec<Msg> {
         EffectVault::SetPresentation(folder, p) => {
             crate::exec_library::set_presentation(w, &folder, p)
         }
+        EffectVault::SetFormatComparison(folder, on) => {
+            crate::exec_library::set_format_comparison(w, &folder, on)
+        }
         EffectVault::LoadHome => exec_run::home(w, now_ns),
         EffectVault::LoadSubjects => exec_doc::subjects(w, None),
         EffectVault::SaveSubjects(book) => exec_doc::subjects(w, Some(book)),

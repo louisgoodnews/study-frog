@@ -84,6 +84,7 @@ pub(super) fn more_actions(state: &State, stack: &StackRow, ui: &mut egui::Ui, o
             ui.close();
         }
         presentation_menu(stack, ui, out);
+        format_switch_item(stack, ui, out);
         move_stack_menu(state, stack, ui, out);
     })
     .response
@@ -139,6 +140,27 @@ pub(super) fn move_stack_menu(
     })
     .response
     .on_hover_text("Moves this stack under another one.");
+}
+
+/// The format-comparison switch of this deck (STORY-0260). Off by default; the switch is the user's own choice.
+fn format_switch_item(stack: &StackRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let on = stack.format_comparison;
+    let label = if on {
+        "Format comparison: on"
+    } else {
+        "Format comparison: off"
+    };
+    if ui
+        .selectable_label(on, label)
+        .on_hover_text(
+            "Presents each item of this deck in one of the formats and compares them. Off by default.",
+        )
+        .clicked()
+    {
+        let msg = crate::stack_view_ui::format_switch::FormatMsg::Set(stack.folder.clone(), !on);
+        send(out, StackViewMsg::FormatSwitch(msg));
+        ui.close();
+    }
 }
 
 /// The presentation choice of this deck. Text first is the default; the cards show no diagram yet.

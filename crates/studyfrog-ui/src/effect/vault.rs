@@ -25,6 +25,8 @@ pub enum EffectVault {
     SetCalibratedStart(bool),
     /// Write a deck's presentation into the `_stack.toml` of the stack at this folder.
     SetPresentation(String, studyfrog_core::presentation::Presentation),
+    /// Turn the format comparison on or off in the `_stack.toml` of the stack at this folder.
+    SetFormatComparison(String, bool),
     /// Read what the home screen shows.
     LoadHome,
     /// Read the vault's teachers and subjects.

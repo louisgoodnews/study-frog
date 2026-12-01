@@ -217,7 +217,11 @@ fn the_delayed_recall_is_logged_once_after_the_scheduled_due_date() {
                 .get(&Uid(*item))
                 .map(|f| compared_format_name(*f))
         );
-        assert_eq!(*latency, None, "a delayed recall logs no time");
+        assert_eq!(
+            *latency,
+            Some(i64::from(LATENCY_MS)),
+            "a delayed recall logs the time its run measured"
+        );
         assert_eq!(*run_uid, Some(later.uid.0));
     }
 

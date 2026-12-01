@@ -1,15 +1,12 @@
 //! The page of a stack: its tabs (the last one is remembered per stack), the Summary read when its tab opens, and the status
 //! chip of the header. Pure.
+pub mod format_switch;
 pub mod presentation;
-use crate::effect::EffectPlanner;
-use crate::effect::EffectReports;
-use crate::effect::EffectVault;
+use crate::effect::{Effect, EffectPlanner, EffectReports, EffectVault};
 
-use studyfrog_core::status::Status;
-use studyfrog_core::uid::Uid;
+use studyfrog_core::{status::Status, uid::Uid};
 use studyfrog_service::stack_summary::StackSummary;
 
-use crate::effect::Effect;
 use crate::library_bulk::LibraryEffect;
 pub use crate::stack_goals::{Goals, sync_goals};
 use crate::stack_tabs::remembered;
@@ -56,6 +53,8 @@ pub enum StackViewMsg {
     StatusSet(Result<Box<VaultInfo>, String>),
     /// The presentation menu of a deck (see `presentation`).
     Presentation(presentation::PresentationMsg),
+    /// The format-comparison switch of a deck (see `format_switch`).
+    FormatSwitch(format_switch::FormatMsg),
     /// Move a stack (`src`) into `dst_folder` (`""` for standalone top-level).
     MoveStack(String, String),
     /// The stack was moved (`(info, old_folder, new_folder)`).
@@ -155,6 +154,7 @@ pub fn update(state: State, msg: StackViewMsg) -> (State, Vec<Effect>) {
         }
         StackViewMsg::Moved(result) => return stack_moved(state, result),
         StackViewMsg::Presentation(m) => return presentation::update(state, m),
+        StackViewMsg::FormatSwitch(m) => return format_switch::update(state, m),
     }
     (state, Vec::new())
 }
