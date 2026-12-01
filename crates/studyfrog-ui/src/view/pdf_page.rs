@@ -65,7 +65,9 @@ pub(crate) fn layout_at(
         Zoom::FitPage => wide.min(high),
         Zoom::Percent(p) => p as f32 / 100.0 * POINT_PX,
     };
-    let milli = ((logical * ppp * 20.0).round() * 50.0).clamp(50.0, 16000.0);
+    // Steps of 0.01 pixels per point: a coarser step (0.05) leaves the picture up to 9 % off the
+    // screen at small scales, such as a FitPage page in a short window.
+    let milli = ((logical * ppp * 100.0).round() * 10.0).clamp(50.0, 16000.0);
     (milli.min(max_milli(page, max_side)) as u32, logical)
 }
 
