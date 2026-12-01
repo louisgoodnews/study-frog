@@ -2,7 +2,7 @@
 id: STORY-0264
 type: story
 title: "Write strokes on a PDF page and keep them beside the file"
-status: in_progress
+status: done
 epic: EPIC-084
 parents: ['EPIC-084']
 estimate: 5
@@ -33,13 +33,13 @@ writing again later. It uses the stroke format that STORY-0263 records.
   does not move when the zoom changes.
 
 ## Acceptance Criteria
-- [ ] Write mode draws with a mouse or pen drag, shown at the current zoom
-- [ ] Strokes are saved per page in the sidecar, written atomically, removed when the last stroke goes
-- [ ] Reopening shows the same strokes in the same place at two zoom levels
-- [ ] The PDF bytes are unchanged (SHA-256 test)
-- [ ] Undo, single-stroke erase and the per-page and per-file limit work and name the limit
-- [ ] A damaged stroke file is reported with its line; the viewer opens
-- [ ] Files under 250 lines; no inherent impl block
+- [x] Write mode draws with a mouse or pen drag, shown at the current zoom (screenshots `pdf-ink:bio/sample.pdf@100` in light and dark at 1280x800; the stroke is on the page in both)
+- [x] Strokes are saved per page in the sidecar, written atomically, removed when the last stroke goes (`tests/pdf_ink.rs`)
+- [x] Reopening shows the same strokes in the same place at two zoom levels (`tests/pdf_ink.rs`, reopen and zoom placement tests)
+- [x] The PDF bytes are unchanged (SHA-256 test, `tests/pdf_ink.rs`)
+- [x] Undo, single-stroke erase and the per-page and per-file limit work and name the limit (`tests/pdf_ink.rs`)
+- [x] A damaged stroke file is reported with its line; the viewer opens (`tests/pdf_ink.rs`)
+- [x] Files under 250 lines; no inherent impl block (`scripts/check.sh`)
 
 ## Design Notes
 - Write mode is a toggle. While it is on, the drag that selects words is off, so the two gestures never compete. Outside it,

@@ -1,6 +1,6 @@
 //! What is drawn over a page picture: search hits, selected words, highlights, notes and links.
 
-use eframe::egui::{self, Color32, Rect, Stroke, Vec2};
+use eframe::egui::{self, Color32, Pos2, Rect, Stroke, Vec2};
 use studyfrog_config::pdf_ink::{DEFAULT_INK_COLOR, DEFAULT_INK_WIDTH, InkPoint};
 use studyfrog_config::pdf_marks::MarkKind;
 use studyfrog_pdf::links::PageLink;
@@ -9,6 +9,7 @@ use crate::msg::Msg;
 use crate::pdf_link_types::LinkMsg;
 use crate::pdf_select::matching_words;
 use crate::pdf_types::{PdfMsg, PdfView};
+use crate::pdf_ui::ink;
 use crate::theme::{palette_of, tint};
 use crate::view::pdf_notes;
 
@@ -118,7 +119,11 @@ fn ink_color(name: &str) -> Color32 {
 
 /// Draw one stroke as segments at the current zoom; a single point is a dot.
 fn paint_points(ui: &egui::Ui, rect: Rect, logical: f32, points: &[InkPoint], stroke: Stroke) {
-    let at = |p: &InkPoint| rect.min + Vec2::new(p.x, p.y) * logical;
+    let origin = (rect.min.x, rect.min.y);
+    let at = |p: &InkPoint| {
+        let (x, y) = ink::to_screen((p.x, p.y), origin, logical);
+        Pos2::new(x, y)
+    };
     match points {
         [only] => {
             ui.painter()

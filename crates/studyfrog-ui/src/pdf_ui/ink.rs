@@ -190,3 +190,17 @@ pub fn near(stroke: &Stroke, x: f32, y: f32, reach: f32) -> bool {
             .any(|w| reaches(xy(&w[0]), xy(&w[1]), p, reach)),
     }
 }
+
+/// Where a page point is on the screen: the page's top left at `origin` (logical pixels), `logical`
+/// pixels per point. Strokes are stored in points, so this is the only place a zoom enters.
+pub fn to_screen(page: (f32, f32), origin: (f32, f32), logical: f32) -> (f32, f32) {
+    (origin.0 + page.0 * logical, origin.1 + page.1 * logical)
+}
+
+/// The page point under a screen position, the inverse of [`to_screen`].
+pub fn to_page(screen: (f32, f32), origin: (f32, f32), logical: f32) -> (f32, f32) {
+    (
+        (screen.0 - origin.0) / logical,
+        (screen.1 - origin.1) / logical,
+    )
+}

@@ -34,7 +34,8 @@ pub struct Shot {
     /// `run` (opens Rehearse and starts a run of everything), `exam-setup`, `exam` (an exam with a draft answer),
     /// `exam-result` (an exam answered to the end), `reports:<tab>` (a tab of the reports: `performance`, `memory`,
     /// `familiarity`, `calibration`, `cognitive`, `runs`, `habits`, `leeches`, `workload`, `bio`), `stack:<folder>`, `stack-menu:<folder>` (that stack's More actions menu open, STORY-0260) or `item:<ULID>`, `achievements:<folder>|global` (filtered), `prompts:<category>` (the item page), `extract:<ULID>` (a note's sync preview), `run-answer` (a run with the first answer shown), `focus`, `focus-done` (the focus timer), `contrast:<ULID>,<ULID>` and `compare:<ULID>,<ULID>` (a contrastive drill,
-    /// fresh or matched and checked), `pdf:<path>[@<zoom>][+pages]` (the PDF viewer, `app_shot_pdf`);
+    /// fresh or matched and checked), `pdf:<path>[@<zoom>][+pages]` (the PDF viewer, `app_shot_pdf`),
+    /// `pdf-ink:<path>[@<zoom>]` (the same in write mode, with one stroke drawn on the page);
     /// `None` keeps the first screen.
     pub screen: Option<String>,
     /// Frames drawn so far.
@@ -111,6 +112,9 @@ fn go(model: &mut Model, name: &str) -> Vec<crate::effect::Effect> {
         return fx;
     }
     if let Some(fx) = self::pdf::setup(model, name) {
+        return fx;
+    }
+    if let Some(fx) = self::pdf::ink_setup(model, name) {
         return fx;
     }
     if let Some(word) = name.strip_prefix("prompts:") {
@@ -225,6 +229,7 @@ pub fn step(shot: &mut Shot, model: &mut Model, ui: &egui::Ui) -> Vec<crate::eff
     if shot.frames > SETTLE + START && shot.frames < SETTLE + DRAW - 8 {
         effects.extend(self::exam::play(model, name));
         effects.extend(self::recall::play(model, name));
+        effects.extend(self::pdf::ink_draw(model, name));
     }
     if shot.frames == SETTLE + DRAW && self::pdf::waiting(model, shot.waited) {
         shot.frames -= 1; // the PDF's pictures are still being drawn by the worker
