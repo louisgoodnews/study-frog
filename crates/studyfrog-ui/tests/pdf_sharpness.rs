@@ -63,7 +63,8 @@ fn measure(f: &mut pdf_frame_common::Frames, what: &str) {
             assert_sharp(page, ratio, f.max_side, what);
             return;
         }
-        std::thread::sleep(std::time::Duration::from_millis(25));
+        // Yield so the worker can deliver; clippy forbids sleep (clippy.toml).
+        std::thread::yield_now();
     }
 }
 
