@@ -2,7 +2,7 @@
 id: STORY-0263
 type: story
 title: "Research: stroke format and handwriting recognition options"
-status: backlog
+status: review
 epic: EPIC-084
 parents: ['EPIC-084']
 estimate: 3
@@ -40,11 +40,11 @@ precedent unless the research finds a reason not to.
 - Record the open hardware and pen questions from EPIC-084 as unresolved; do not decide them in this note.
 
 ## Acceptance Criteria
-- [ ] `docs/research/pdf-ink-and-recognition.md` names the stroke sidecar: file name, schema, coordinate space, limits and the reason for a separate file
+- [x] `docs/research/pdf-ink-and-recognition.md` names the stroke sidecar: file name, schema, coordinate space, limits and the reason for a separate file
 - [ ] Recognition options are compared on local operation, licence, Rust integration, CPU time on the reference machine and German and English accuracy, each figure sourced
-- [ ] One local approach is chosen with reasons, or the blocking unknowns are listed with the story they block
-- [ ] Cloud options are listed against ADR 0009, without a choice
-- [ ] The P10 comparison is recorded for the recogniser and the stroke format
+- [x] One local approach is chosen with reasons, or the blocking unknowns are listed with the story they block
+- [x] Cloud options are listed against ADR 0009, without a choice
+- [x] The P10 comparison is recorded for the recogniser and the stroke format
 - [ ] Merged to main before any other EPIC-084 story leaves backlog
 
 ## Design Notes

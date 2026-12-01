@@ -57,6 +57,8 @@ The PDF viewer (M9, EPIC-022) displays and navigates PDFs but offers no way to w
 - **Not decided here, by instruction:** touch hardware, pen pressure and the handwriting recognition approach. They are
   open questions below and in STORY-0263.
 
+- **2026-12-01 research note (`STORY-0263`, `docs/research/pdf-ink-and-recognition.md`, status `review`).** Recommends a separate stroke sidecar `name.pdf.ink.toml` (owner to confirm). No local recogniser is chosen: CPU time and German and English accuracy are unmeasured, and the note lists them as blocking. Unblocks on merge to main: `STORY-0264` (stroke schema) and `STORY-0265` (gated only by the merge). `STORY-0266`, `STORY-0267` and `STORY-0268` stay blocked on the owner decisions and the recogniser measurement.
+
 ## Open Questions
 - Which tablet or pen input must work first: a Windows touch screen, a Wacom-style pen, or finger only? Options: finger only
   (no pressure); pen through the OS pointer events; both. Owner to decide (STORY-0263).
