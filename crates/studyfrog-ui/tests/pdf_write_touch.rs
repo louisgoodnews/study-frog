@@ -136,8 +136,16 @@ fn touch_drag_in_write_mode_strokes_and_does_not_pan_or_zoom() {
     let via = [start + d / 4.0, start + d / 2.0, start + d];
     let strokes_before = view(&f).ink.len();
     play(&mut f, finger_drag(1, start, &via));
-    assert_eq!(view(&f).ink.len(), strokes_before + 1, "the drag wrote one stroke");
-    assert_eq!(view(&f).zoom, Zoom::Percent(200), "a touch drag does not zoom");
+    assert_eq!(
+        view(&f).ink.len(),
+        strokes_before + 1,
+        "the drag wrote one stroke"
+    );
+    assert_eq!(
+        view(&f).zoom,
+        Zoom::Percent(200),
+        "a touch drag does not zoom"
+    );
     let after = page_rect(&mut f);
     assert!(
         (after.min - before.min).abs().max_elem() < 1.0,
@@ -150,9 +158,11 @@ fn touch_drag_in_write_mode_strokes_and_does_not_pan_or_zoom() {
 #[test]
 fn touch_stroke_records_the_touch_pointer_type() {
     let mut f = writing("write-touch-kind");
-    let before = page_rect(&mut f);
     let start = VISIBLE;
-    play(&mut f, finger_drag(1, start, &[start + egui::vec2(-40.0, -20.0)]));
+    play(
+        &mut f,
+        finger_drag(1, start, &[start + egui::vec2(-40.0, -20.0)]),
+    );
     let last = view(&f).ink.last().cloned().expect("a stroke");
     assert_eq!(last.pointer, Some(PointerKind::Touch));
 }
@@ -160,9 +170,12 @@ fn touch_stroke_records_the_touch_pointer_type() {
 #[test]
 fn mouse_stroke_records_the_mouse_pointer_type() {
     let mut f = writing("write-mouse-kind");
-    let before = page_rect(&mut f);
     let start = VISIBLE;
-    let path = [start, start + egui::vec2(-30.0, -10.0), start + egui::vec2(-60.0, -20.0)];
+    let path = [
+        start,
+        start + egui::vec2(-30.0, -10.0),
+        start + egui::vec2(-60.0, -20.0),
+    ];
     play(&mut f, mouse(&path, true));
     let last = view(&f).ink.last().cloned().expect("a stroke");
     assert_eq!(last.pointer, Some(PointerKind::Mouse));
@@ -173,7 +186,10 @@ fn a_second_finger_ends_the_stroke_and_adds_no_point() {
     let mut f = writing("write-second-finger");
     let before = page_rect(&mut f);
     let start = VISIBLE;
-    let first = [start + egui::vec2(-20.0, 0.0), start + egui::vec2(-40.0, 0.0)];
+    let first = [
+        start + egui::vec2(-20.0, 0.0),
+        start + egui::vec2(-40.0, 0.0),
+    ];
     let mut frames = vec![touch(1, TouchPhase::Start, start)];
     frames.push(touch(1, TouchPhase::Move, first[0]));
     frames.push(touch(1, TouchPhase::Move, first[1]));
@@ -187,7 +203,11 @@ fn a_second_finger_ends_the_stroke_and_adds_no_point() {
     let before_count = view(&f).ink.len();
     play(&mut f, frames);
     let v = view(&f);
-    assert_eq!(v.ink.len(), before_count + 1, "one stroke, ended by the second finger");
+    assert_eq!(
+        v.ink.len(),
+        before_count + 1,
+        "one stroke, ended by the second finger"
+    );
     let stroke = v.ink.last().expect("a stroke");
     // Points are in page points. The first finger went left of `start` only, so every point is at
     // or left of it; the moves after the second finger are 300 px (about 112 pt) to the right.
@@ -198,5 +218,9 @@ fn a_second_finger_ends_the_stroke_and_adds_no_point() {
         "a point from after the second finger was added: {:?} (start at {start_x})",
         stroke.points
     );
-    assert_eq!(v.zoom, Zoom::Percent(200), "a second finger does not zoom in write mode");
+    assert_eq!(
+        v.zoom,
+        Zoom::Percent(200),
+        "a second finger does not zoom in write mode"
+    );
 }

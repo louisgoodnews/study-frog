@@ -141,7 +141,9 @@ fn convert(raw: RawStroke) -> Result<Stroke, ConfigError> {
     let pointer = match raw.pointer {
         None => None,
         Some(name) => Some(parse_pointer(&name).ok_or_else(|| {
-            bad(&format!("unknown pointer \"{name}\", one of {POINTER_KINDS:?}"))
+            bad(&format!(
+                "unknown pointer \"{name}\", one of {POINTER_KINDS:?}"
+            ))
         })?),
     };
     Ok(Stroke {
@@ -213,9 +215,9 @@ fn render_point(p: &InkPoint) -> String {
 
 fn render_stroke(s: &Stroke) -> String {
     let points: Vec<String> = s.points.iter().map(render_point).collect();
-    let pointer = s
-        .pointer
-        .map_or(String::new(), |k| format!("pointer = \"{}\"\n", pointer_name(k)));
+    let pointer = s.pointer.map_or(String::new(), |k| {
+        format!("pointer = \"{}\"\n", pointer_name(k))
+    });
     format!(
         "\n[[stroke]]\nid = {}\npage = {}\ncolor = \"{}\"\nwidth = {}\npoints = [{}]\n{pointer}",
         s.id,

@@ -25,7 +25,8 @@ fn key() -> egui::Id {
 }
 
 fn load(ctx: &egui::Context) -> Fingers {
-    ctx.data(|d| d.get_temp::<Fingers>(key())).unwrap_or_default()
+    ctx.data(|d| d.get_temp::<Fingers>(key()))
+        .unwrap_or_default()
 }
 
 fn store(ctx: &egui::Context, f: Fingers) {

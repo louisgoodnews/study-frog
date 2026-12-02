@@ -2,8 +2,8 @@
 
 pub(super) mod ink;
 mod more_menu;
-mod write_touch;
 mod toolbar_nav;
+mod write_touch;
 use self::more_menu::more;
 use self::toolbar_nav::navigation;
 use eframe::egui::{self, Panel, RichText, TextEdit};

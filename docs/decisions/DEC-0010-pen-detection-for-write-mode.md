@@ -1,9 +1,9 @@
 ---
 id: DEC-0010
 title: "Pen detection for write mode: how a pen is told apart from a finger and a mouse"
-status: proposed
+status: accepted
 date: 2026-12-02
-decided_by: pending
+decided_by: coordinator (agent a9e4f41 under the owner's 2026-12-01 instruction)
 related: [STORY-0266, DEC-0007, STORY-0263, EPIC-084]
 ---
 
@@ -57,18 +57,31 @@ Wait for winit to expose pen pointers (or add a wrapper), then map them to `pen`
 - Cost: depends on winit; no date is known. The Linux path would need its own ADR if it needs FFI.
 - Blocks: the Linux pen case until winit changes.
 
-## Recommendation
-
-Option A for v1, which matches DEC-0007's finger-first decision. Record the pointer type as now. Revisit B or C when the
-owner names a pen device and accepts an ADR. This is a proposal only: it is not accepted.
-
-## Consequences if accepted as recommended
-
-- STORY-0266 criterion 5 is reworded from "recognised as pen" to "the pointer type is recorded as mouse or touch, and
-  the file format reserves pen". The test that records the pointer type stays.
-- STORY-0266 cannot reach `done` on its own until the owner decides this record. The criterion stays open until then.
-- No code changes beyond STORY-0266.
-
 ## Decision
 
-Pending. Owner to accept A, B or C, or to reject the proposal.
+Option A for v1. Chosen rule:
+
+- Each stroke records the pointer kind of its press: `touch` when the press comes with a touch event or a finger is
+  down, `mouse` otherwise. The file format and `PointerKind` reserve `pen`; no input path produces it.
+- A stroke recorded as `pen` keeps that kind when it is written and read again (tested in
+  `tests/pdf_ink_pointer.rs`), so a later pen path needs no change to existing files.
+
+Rejected:
+
+- **B (Windows `GetPointerPenInfo` FFI now).** It needs `unsafe` or a wrapper crate and an ADR under P9, and no pen
+  device exists on the reference machine or in the repository to test it. Building it now would add a platform path
+  nobody can verify. It is reopened when the owner names a pen device and accepts an ADR.
+- **C (wait for winit or a Linux tablet path).** No date for winit pen support is known (DEC-0007, unverified), so v1
+  would wait indefinitely. It is reopened when winit exposes pen pointers.
+
+Reason: DEC-0007 settles the finger path for v1 and says pen support is a separate decision; DEC-0008 settles the
+44 pt touch size for the controls that a pen or a finger uses. Nothing in those records requires a pen path in v1.
+
+## Consequences
+
+- STORY-0266 criterion 5 is reworded to match this decision: "pointer type is recorded per stroke (mouse or touch), a
+  stroke recorded as pen keeps its kind through the ink file, and pen detection is out of v1 (DEC-0010)". The original
+  wording ("recognised as pen, not as touch") cannot be met on this platform without option B or C, so it is not
+  claimed as verified.
+- No code changes beyond STORY-0266.
+- The owner may overrule this record; it was decided under the coordinator's delegation, not by the owner.
