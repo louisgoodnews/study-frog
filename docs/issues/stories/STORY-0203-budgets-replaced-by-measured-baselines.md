@@ -2,7 +2,7 @@
 id: STORY-0203
 type: story
 title: "Provisional budgets replaced by measured baselines on the owner's machine"
-status: review
+status: in_progress
 epic: EPIC-067
 parents: ['EPIC-067']
 estimate: 2
@@ -22,9 +22,9 @@ Once STORY-0201 has produced runs on the owner's machine, read the medians again
 budget or the baseline table in BENCHMARKING.md, and record the machine identity beside each number.
 
 ## Acceptance Criteria
-- [ ] Each provisional budget is either supported by the owner's baseline or changed in the document, with the reason
-- [ ] The baselines are recorded per machine, with the machine identity of each run
-- [ ] The spread that sets the 5% floor is measured on the owner's machine (EPIC-067 Open Questions)
+- [x] Each provisional budget is either supported by the owner's baseline or changed in the document, with the reason (DEC-0006: every budget kept as a UX threshold; baseline verdicts in `docs/contributing/BENCHMARKING.md`, "Budgets, baselines and floors"; the SLM semantic budget is not re-measured on the reference machine)
+- [x] The baselines are recorded per machine, with the machine identity of each run (runs 2 to 4 on `homebox-ref`, identity table in BENCHMARKING.md)
+- [ ] The spread that sets the 5% floor is measured on the owner's machine (EPIC-067 Open Questions) (open: FSRS only, 1.68% in the hygiene regime, floor 5.04%; the other 27 cases are unmeasured and keep the 5% default)
 
 ## Progress (2026-11-24, reference machine per ADR 0014)
 - The reference run (STORY-0201) is done. Each budget was read against its median in BENCHMARKING.md, section

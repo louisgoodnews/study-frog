@@ -2,10 +2,11 @@
 
 Tool: `criterion`, in each crate's `benches/`. Profile before optimising (`perf`, `cargo flamegraph`).
 
-Budgets are **provisional**: derived from interaction-time reasoning, not measured. Each is
-replaced by a measured baseline when its crate gets its first benchmark (the owning task is listed).
+Budgets are **UX thresholds** (DEC-0006, accepted 2026-12-01; the rules are in "Budgets, baselines and floors" below).
+The numbers were first derived from interaction-time reasoning; the measured medians on the reference machine are
+recorded beside them in that section, and no budget was changed by DEC-0006.
 
-| Hot path | Crate | Provisional budget | Why this number | Measured in |
+| Hot path | Crate | Budget (UX threshold) | Why this number | Measured in |
 |---|---|---|---|---|
 | Rehearsal loop step | rehearsal | < 10 us per transition (measured 23 ns) | negligible next to a 16.6 ms frame; keeps run logic off the critical path | TASK-0035 (done) |
 | FSRS scheduling | srs | 100k cards < 10 ms (was 50 ms) | a full-vault reschedule should not be perceptible; tightened after measuring | TASK-0019 (done) |
@@ -21,7 +22,63 @@ Rules: commit baselines with `--save-baseline`; PRs touching a hot path report t
 introduce `smallvec`/`ahash`/`bumpalo` only with a before/after number in the commit message.
 Allocation counting is not automated: a counting global allocator needs `unsafe`, which is forbidden workspace-wide. Use `dhat` (heap profiling) when a profile points at the allocator.
 
-## Reference run on the 1.0.0 reference machine (2026-11-24, TASK-0278, STORY-0201, STORY-0203)
+## Budgets, baselines and floors (DEC-0006, STORY-0203)
+Three uses are kept apart (`docs/decisions/DEC-0006-benchmark-budgets-and-regression-floors.md`):
+
+1. **Budget = UX threshold.** Each budget above is an absolute limit on what the user perceives. It changes only by a
+   recorded decision with its reason. A budget is not raised to fit a measured number.
+2. **Baseline = the median of runs 2 to 4 on the reference machine,** recorded with the identity of each run (below).
+   Run 1 (`docs/benchmarks/reference-1.0.0/`, 14 busy processes) is kept as recorded data and is not used for any verdict.
+3. **Regression floor = per case: max(5%, 3 x spread),** where the spread is that case's 10-run idle spread. A case with
+   no measured spread keeps the default 5% floor, and that floor is unmeasured.
+
+**Machine identity.** All three runs: `homebox-ref` (ADR 0014 reference), Intel Core i5-10210U @ 1.60 GHz, 8 logical
+CPUs, kernel 7.3.5-arch1-1, rustc 1.99.1, governor `powersave`, turbo `enabled`, SMT `on`. Per run, from each folder's
+`machine.txt`:
+
+| Run | Folder | Commit | Dirty files | Load (1 min) | Busy processes over 10% | Taken (UTC) |
+|---|---|---|---|---|---|---|
+| 2 | `docs/benchmarks/release-1.0.0/` | 76461b6 | 3 | 1.15 | 1 | 2026-11-24 19:55 |
+| 3 | `docs/benchmarks/repeat-1.0.0/run3/` | 5b8d8d8 | 2 | 1.98 | 1 | 2026-11-24 21:31 |
+| 4 | `docs/benchmarks/repeat-1.0.0/run4/` | 5b8d8d8 | 3 | 1.77 | 1 | 2026-11-24 22:06 |
+
+**Budget verdicts on the baseline (medians of runs 2 to 4, pooled per case as in DEC-0006).** Every budget is kept.
+
+| Case | Budget (UX threshold) | Baseline median | Verdict | Floor |
+|---|---|---|---|---|
+| `fsrs_schedule_100k` | < 10 ms | 6.52 ms | within (35% headroom) | **5.04%** (measured, see below) |
+| `vault_cold_reindex` (10k notes) | < 3 s | 1177 ms | within | 5% (unmeasured) |
+| `graph_layout_step` (5k nodes) | < 8 ms | 8.55 ms | **over by 7%**; perf task to be opened | 5% (unmeasured) |
+| `rehearsal_run_1000` (2001 steps) | < 10 us per step | 75.5 us (about 38 ns per step) | within | 5% (unmeasured) |
+| `report_retention` | < 50 ms | 0.84 ms | within | 5% (unmeasured) |
+| `report_latency` | < 50 ms | 2.65 ms | within | 5% (unmeasured) |
+| `report_backtest` | < 50 ms | 14.3 ms | within | 5% (unmeasured) |
+| `report_familiarity` (10k items) | < 20 ms | 11.1 ms | within | 5% (unmeasured) |
+| `analytics_survival` | < 50 ms | 15.6 ms | within | 5% (unmeasured) |
+| `analytics_chronotype` | < 50 ms | 7.8 ms | within | 5% (unmeasured) |
+| `analytics_fatigue` | < 50 ms | 8.2 ms | within | 5% (unmeasured) |
+| `analytics_leeches` | < 50 ms | 1.74 ms | within | 5% (unmeasured) |
+| `analytics_confusion` | < 50 ms | 6.75 ms | within | 5% (unmeasured) |
+| `analytics_forecast_365` (5,000 cards, 16 futures) | < 50 ms | 48.35 ms | within (97% of budget) | 5% (unmeasured) |
+| `analytics_cmrr` (5,000 cards, 12 targets, 180 days) | < 50 ms | **103.0 ms** | **over by 2.1 times**; the 2026-11-25 owner acceptance was given on 71 to 85 ms and must be re-confirmed | 5% (unmeasured) |
+| `pdf_info` (500 pages) | < 50 ms | 10.2 ms | within | 5% (unmeasured) |
+| `pdf_all_text` (500 pages) | < 2 s | 834 ms | within | 5% (unmeasured) |
+| `pdf_page_words` (one page) | < 100 ms | 128 ms | **over by 28%**; the cause is a re-parse of the document on each call (see PDF support) | 5% (unmeasured) |
+| `pdf_render_1x` (one page) | < 50 ms | 31.4 ms | within | 5% (unmeasured) |
+| `slm_lexical_30` (semantic p95 budget) | p95 < 150 ms | not run on the reference in these runs; last recorded 24.7 ms (0.6.0 release test, another machine) | kept, not re-measured on the reference | n/a (no spread) |
+
+The 19 budgeted cases with a reference median: 16 within, 3 over (graph layout, CMRR, PDF page words). The three misses
+are recorded here and the budgets are not raised.
+
+**Floor rule.** `floor = max(5%, 3 x spread)` per case. `fsrs_schedule_100k` has a 10-run idle spread of 1.68%
+(`docs/benchmarks/spread-fsrs-2026-12-01/result.md`), which gives max(5%, 5.04%) = **5.04%**. That run used the hygiene
+regime (SMT off, turbo off, governor `performance`), whose mean is 11.09 ms, not the 6.52 ms of the baseline regime, so
+the 5.04% is provisional until the case is re-measured in the baseline regime. The other 27 cases have no measured spread:
+their floor is the 5% default and is **unmeasured**. Their 10-run spreads, in the baseline regime, are still open
+(STORY-0203, criterion 3).
+
+## Reference run on the 1.0.0 reference machine, run 1 (2026-11-24, TASK-0278, STORY-0201, STORY-0203)
+Run 1 only, superseded for verdicts by the baseline above (runs 2 to 4). Kept as recorded.
 Machine (ADR 0014 names it the reference machine; identity in `docs/benchmarks/reference-1.0.0/machine.txt`): Intel Core
 i5-10210U @ 1.60 GHz, 8 logical CPUs, Linux 7.3.5, rustc 1.99.1, commit `ec88f3e`. Hygiene not met: governor `powersave`,
 turbo enabled, SMT on, 14 processes above 10% CPU, two uncommitted files. Run: `scripts/bench-reference.sh homebox-ref <out> 5`
