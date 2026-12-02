@@ -37,7 +37,7 @@ Make performance a routine check instead of an occasional one:
 
 ## Dependencies
 
-Updated 2026-11-29: `STORY-0201` (`TASK-0279`) and `STORY-0204` (`TASK-0283`, `TASK-0284`) are `done` on `homebox-ref` (`ADR 0014`). `EPIC-067` remains `ready` until the remaining open stories close: `STORY-0202`/`TASK-0282` (written owner acceptance of release comparison), `STORY-0203` (controlled-hygiene 10-run idle spread via root CPU/thermal hygiene + owner budget replacement decisions), and `STORY-0205`/`TASK-0286` (slowest-screen `perf`/`cargo-flamegraph` profile; `perf` not installed).
+Updated 2026-12-02: `STORY-0201`, `STORY-0202` (`TASK-0282`), `STORY-0204`, and `STORY-0205` (`TASK-0285`, `TASK-0286`) are `done`. `EPIC-067` remains `ready` until `STORY-0203` (`in_progress`; controlled-hygiene 10-run idle spread for the remaining 27 cases + owner budget replacement decisions) closes.
 
 The existing benchmarks in the eight crates that have them (`studyfrog-srs`, `studyfrog-store`, `studyfrog-graph`, `studyfrog-rehearsal`, `studyfrog-report`, `studyfrog-slm`, `studyfrog-pdf`). The owner's local machine, on a schedule (see Decisions).
 

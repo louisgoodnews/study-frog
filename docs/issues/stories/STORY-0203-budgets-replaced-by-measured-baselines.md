@@ -48,7 +48,7 @@ Blocked on the owner's machine hygiene and decisions: `STORY-0201` (`TASK-0278`,
 
 - Decided 2026-11-29 by the owner: a per-case regression floor from each case's measured spread replaces the single 5%
   floor. Still open: the 10-run idle-spread measurement on the owner's machine (root governor, boost off, SMT off), which sets
-  each case's floor. The story stays `blocked` until those runs exist.
+  each case's floor. The story stays `in_progress` until those runs exist.
 
 ## Open Questions
 - Whether the owner's machine should be the only reference, or whether a second machine gets its own baseline table.

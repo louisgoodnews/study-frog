@@ -71,7 +71,7 @@ Option B) and is the first check.
 
 ## Dependencies
 - EPIC-083 (research note and privacy position).
-- STORY-0262 (the sherpa-onnx runtime, the quiet-batch method and the machine rules). STORY-0262 is `in_progress`.
+- STORY-0262 (the sherpa-onnx runtime, the quiet-batch method and the machine rules). STORY-0262 is `done`.
 - STORY-0269 (the same sherpa-onnx release and the same batch rules).
 - DEC-0014 (German speech output voice: English now, German Piper spike later) and DEC-0015 (this re-scope).
 - EPIC-067 (reference machine and benchmark rules).

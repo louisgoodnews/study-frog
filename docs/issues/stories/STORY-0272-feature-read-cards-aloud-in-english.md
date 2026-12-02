@@ -55,7 +55,7 @@ the official release only, not from a community fine-tune.
 ## Dependencies
 - EPIC-083 (research note, privacy position and consent model).
 - DEC-0014 (English-only read-aloud now) and DEC-0015 (this filing).
-- STORY-0269 (the sherpa-onnx release used for speech output). STORY-0262 (the runtime and the quiet-batch method) is `in_progress`.
+- STORY-0269 (the sherpa-onnx release used for speech output). STORY-0262 (the runtime and the quiet-batch method) is `done`.
 - EPIC-067 (reference machine and benchmark rules).
 
 ## Open Questions

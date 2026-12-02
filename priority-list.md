@@ -168,7 +168,7 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0165](docs/issues/stories/STORY-0165-homework-domain-model-and-vault-persistence.md) Homework model, storage and TOML form
   - [x] [STORY-0166](docs/issues/stories/STORY-0166-homework-due-dates-and-system-reminders.md) Lead-time reminders and calendar markers
   - [x] [STORY-0167](docs/issues/stories/STORY-0167-homework-management-and-planner-ui.md) Planner screen (tabs, countdowns, create/edit dialog, checklist ticks, delete with confirmation)
-- [x] [EPIC-057](docs/issues/epics/EPIC-057-ui-ux-streamlining-tooltips-and-universal-import-hub.md) UI/UX streamlining and Universal Import Hub: STORY-0168, STORY-0169, STORY-0170
+- [x] [EPIC-057](docs/issues/epics/EPIC-057-ui-ux-streamlining-and-cognitive-decluttering.md) UI/UX streamlining and Universal Import Hub: STORY-0168, STORY-0169, STORY-0170
 
 **Milestone 14.2: In-app extensibility and memory drills**
 - [x] EPIC-058 FrogScript Wiki: STORY-0171, STORY-0172
@@ -202,7 +202,7 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0207](docs/issues/stories/STORY-0207-exam-generation-item-format-selection-modal.md) Interactive modal to choose item formats during mock exam generation (done 2026-11-23)
 
 **Milestone 14.5: release hardening and 1.0.0 launch**
-- [x] Regression audit, packaging (AppImage, tarball), documentation, release tag `v1.0.0` (tag 2026-11-25; the benchmark check TASK-0282 is still in review under EPIC-067)
+- [x] Regression audit, packaging (AppImage, tarball), documentation, release tag `v1.0.0` (tag 2026-11-25; benchmark check `TASK-0282` is `done` under `EPIC-067` / `STORY-0202`)
 
 ## Next: Performance Benchmarking (`EPIC-067`) & Classroom Simulation (`EPIC-068`)
 

@@ -41,38 +41,38 @@ StudyFrog has a local model path (the assistant and the classroom run on Ollama-
 - **2026-11-29 research note (`docs/research/voice-local-models-report.md`).** Recommended: Whisper for speech-to-text
   and Kokoro (Apache-2.0, German fine-tune to confirm) for speech output, through one runtime to be chosen by prototype
   (candle first, sherpa-onnx as the alternative). Piper is not the default: its engine is GPL-3.0 and its upstream repo is
-  archived. Voice is push-to-talk only in the first release, and every failure falls back to text. Latency and memory on
-  the reference machine are not yet measured; criterion 1 stays open until story 1 below runs.
+  archived. Voice is push-to-talk only in the first release, and every failure falls back to text. (Historical at 2026-11-29:
+  latency and memory were not yet measured; criterion 1 was later closed for the Whisper small scope via `STORY-0262`.)
 - **2026-11-30 spike (`STORY-0262`, `docs/benchmarks/speech-spike-2026-11-30/results.md`).** Whisper small on candle, CPU,
   on the reference machine (not idle: load 6 to 36, governor `powersave`). Peak RSS 1.91 GB. Real-time factor median 1.98
   (German, 5 runs) and 1.55 (English, 5 runs), so a 10-second answer takes about 13 to 20 seconds. WER 1.7% (German) and 13.0%
   (English) on 3 FLEURS clips per language, a small indication only. Candle is a no-go for push-to-talk latency as measured;
-  sherpa-onnx is not yet measured. Criterion 1 stays open: the note still has to compare the other models, and only Whisper small
-  has numbers.
+  sherpa-onnx was measured next (`STORY-0262`, now `done`, closing Criterion 1's Whisper small scope while Parakeet/Piper/Kokoro
+  numbers live in `STORY-0269`, `STORY-0270`, and `STORY-0272`).
 - **2026-12-01 sherpa-onnx against candle, quiet batch (`STORY-0262`, `docs/benchmarks/speech-spike-2026-12-01-sherpa/results.md`).**
   Same six FLEURS clips, 5 runs per language, interleaved candle and sherpa-onnx (v2.0.3 release, fp32 `sherpa-onnx-whisper-small`,
   4 threads), every run at a 1-minute load of 1.70 to 1.99 (the gate). RTF median: candle 1.97 (German) and 2.02 (English);
   sherpa-onnx 0.97 and 0.96. WER: candle 1.7% and 13.0%; sherpa-onnx 5.1% and 13.0%. **Go or no-go: no-go for candle as the
   push-to-talk runtime**; sherpa-onnx is the ADR candidate, with its German WER to be settled. Neither runtime is well under
   real time for a 10-second answer, so the push-to-talk budget needs a smaller or quantised model (not measured).
-- Follow-up stories (items 2 to 4 have issue files, filed 2026-12-01; items 5 to 7 are proposed, issue files not yet created).
+- Follow-up stories (items 1 to 4 and 6 have issue files: `STORY-0262` `done`, `STORY-0269`–`STORY-0271` filed 2026-12-01, `STORY-0272` filed 2026-12-02; items 5 and 7 are proposed, issue files not yet created).
   Each needs its own acceptance criteria and the benchmark plan is in `docs/contributing/BENCHMARKING.md` terms:
-  1. **Spike: local Whisper on the reference machine.** Acceptance: real-time factor, peak memory and German and English
+  1. **Spike: local Whisper on the reference machine (`STORY-0262`, `done`).** Acceptance: real-time factor, peak memory and German and English
      WER on a fixed clip set, with the machine identity recorded; a go or no-go on candle against sherpa-onnx.
      Benchmark: a `bench-speech` script that records the machine (as `bench-machine.sh` does), 5 runs per case.
-  2. **Spike: Parakeet TDT v3 through sherpa-onnx (`STORY-0269`).** Acceptance: the same measures as story 1; one named German model.
-  3. **Spike: German Kokoro voice (`STORY-0270`).** Acceptance: one named voice with its own licence checked and a measured real-time factor.
-  4. **ADR: speech runtime (`STORY-0271`).** Candle against sherpa-onnx, after stories 1 to 3. Depends on `STORY-0269` and `STORY-0270`
+  2. **Spike: Parakeet TDT v3 through sherpa-onnx (`STORY-0269`, `in_progress`).** Acceptance: the same measures as story 1; one named German model.
+  3. **Spike: German Piper voice through sherpa-onnx (`STORY-0270`, `backlog`).** Acceptance: eSpeak-ng data licence check first, one named German Piper voice with its own licence checked, a measured real-time factor, and an owner listening check.
+  4. **ADR: speech runtime (`STORY-0271`, `backlog`).** Candle against sherpa-onnx, after stories 1 to 3. Depends on `STORY-0269` and `STORY-0270`
      (and on `STORY-0262` for story 1).
   5. **Feature: push-to-talk spoken answer in rehearsal.** Acceptance: each failure row of the report (section 8.2) has a
      test; no audio file is written; no network call with default settings. Benchmark: key release to transcript shown,
      against the budget set by story 1.
-  6. **Feature: read cards aloud (TTS only).** Acceptance: spoken within the budget set by story 3; playback can be stopped.
+  6. **Feature: read cards aloud in English (TTS only) (`STORY-0272`, `in_progress`).** Acceptance: spoken within the budget set by `STORY-0272` criterion 3; playback can be stopped.
   7. **Settings and consent.** Speech model download under the wizard rules (size, source, SHA-256, retry) and the
      remote-provider consent switch if a remote speech service is ever added.
 
 - **2026-12-02 DEC-0015 (option b, accepted).** `STORY-0270` is rescoped to the eSpeak-ng-gated German Piper spike (through
-  sherpa-onnx, GPL-3.0 engine not linked) and moves from blocked to backlog. `STORY-0272` (filed, backlog) is English read-aloud
+  sherpa-onnx, GPL-3.0 engine not linked) and moves from blocked to backlog. `STORY-0272` (filed `2026-12-02`, now `in_progress`) is English read-aloud
   with the official Kokoro-82M English voice, the follow-up 6 item. Both follow DEC-0014.
 
 ## Open Questions

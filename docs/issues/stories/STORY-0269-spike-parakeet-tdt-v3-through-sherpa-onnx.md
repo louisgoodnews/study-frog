@@ -44,7 +44,7 @@ EPIC-083 follow-up 2. STORY-0262 measured Whisper small on sherpa-onnx and on ca
 - The clips stay in `~/.cache/studyfrog-speech-spike/clips/`, as in STORY-0262. Their hashes are already recorded there.
 
 ## Dependencies
-- STORY-0262 (the clip set, the sherpa-onnx tool, the quiet-batch rows to compare with). STORY-0262 is `in_progress`; its criteria 1 and 2 are the inputs.
+- STORY-0262 (the clip set, the sherpa-onnx tool, the quiet-batch rows to compare with). STORY-0262 is `done`; its criteria 1 and 2 are the inputs.
 - EPIC-067 (reference machine and benchmark rules).
 - Feeds STORY-0271 (ADR: speech runtime), which depends on this story and STORY-0270.
 
