@@ -2,7 +2,7 @@
 id: STORY-0269
 type: story
 title: "Spike: Parakeet TDT v3 through sherpa-onnx"
-status: backlog
+status: in_progress
 epic: EPIC-083
 parents: ['EPIC-083']
 estimate: 3
