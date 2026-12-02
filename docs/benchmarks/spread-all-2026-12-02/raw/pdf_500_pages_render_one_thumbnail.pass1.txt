@@ -1,0 +1,1 @@
+pdf_500_pages/render_one_thumbnail: runs=10 mean=5.3294 ms cv=1.44% spread=3.72%

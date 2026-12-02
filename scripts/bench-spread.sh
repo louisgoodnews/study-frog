@@ -20,10 +20,21 @@ cargo bench -p "$pkg" --bench "$bench" --no-run >/dev/null 2>&1
 samples="$(mktemp)"
 trap 'rm -f "$samples"' EXIT
 for _ in $(seq 1 "$runs"); do
-    # criterion: "<case>  time:   [low unit median unit high unit]"; the median is the 5th field.
+    # criterion prints "<case>  time:   [low unit median unit high unit]", or the case name alone on one line
+    # and the "time:" line below it when the name is long. The median is the 3rd field after "time:".
     cargo bench -p "$pkg" --bench "$bench" -- "^${case_name}\$" 2>/dev/null \
-        | grep -E "^${case_name}[[:space:]]+time:" | head -1 \
-        | awk '{ v=$5; u=$6; if (u=="ns") v/=1e6; else if (u=="us" || u=="µs") v/=1e3; else if (u=="s") v*=1e3; print v }' \
+        | CASE="$case_name" awk '
+            $0 ~ ("^" ENVIRON["CASE"] "[[:space:]]+time:") && hit == "" { hit = $0; next }
+            $0 ~ ("^" ENVIRON["CASE"] "[[:space:]]*$") { prev = 1; next }
+            prev && /time:/ && hit == "" { hit = $0 }
+            { prev = 0 }
+            END {
+                if (hit == "") exit
+                n = split(hit, f, " ")
+                for (i = 1; i < n; i++) if (f[i] == "time:") { v = f[i + 3]; u = f[i + 4]; break }
+                if (u == "ns") v /= 1e6; else if (u == "us" || u == "µs") v /= 1e3; else if (u == "s") v *= 1e3
+                print v
+            }' \
         >>"$samples"
 done
 
