@@ -3,7 +3,7 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-const SKIPPED_DIRS: [&str; 3] = ["target", ".git", "node_modules"];
+const SKIPPED_DIRS: [&str; 4] = ["target", ".git", "node_modules", ".claude"];
 
 /// All files under `root` with the given extension, skipping build and VCS directories.
 pub fn find_files(root: &Path, extension: &str) -> Vec<PathBuf> {
