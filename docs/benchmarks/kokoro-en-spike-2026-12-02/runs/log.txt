@@ -1,0 +1,6 @@
+19:33:02 run 1: load=1.98 busy=5 waited=0s rtf=0.6610 audio_s=19.36 peak_rss_kib=610604 oov=0
+19:34:29 run 2: load=1.98 busy=4 waited=70s rtf=0.7990 audio_s=19.36 peak_rss_kib=610780 oov=0
+19:35:21 run 3: load=1.95 busy=3 waited=40s rtf=0.5250 audio_s=19.37 peak_rss_kib=611860 oov=0
+19:35:53 run 4: load=1.95 busy=3 waited=20s rtf=0.5180 audio_s=19.37 peak_rss_kib=611808 oov=0
+19:36:21 run 5: load=1.99 busy=4 waited=10s rtf=0.8250 audio_s=19.36 peak_rss_kib=611628 oov=0
+19:36:21 batch done
