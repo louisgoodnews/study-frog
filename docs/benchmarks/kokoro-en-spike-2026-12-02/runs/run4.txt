@@ -1,0 +1,2 @@
+# load_1m_before=1.95 busy_processes_over_10pct_before=3 quiet_wait_s=20 threads=4 sid=3 exit=0 oov_skipped=0
+run=4 sentences=5 audio_s=19.368 proc_s=10.024 rtf=0.5180 wav_hz=24000 wav_channels=1 peak_rss_kib=611808

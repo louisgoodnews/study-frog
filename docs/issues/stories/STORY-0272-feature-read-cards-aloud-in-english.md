@@ -2,7 +2,7 @@
 id: STORY-0272
 type: story
 title: "Feature: read cards aloud in English (TTS only)"
-status: backlog
+status: in_progress
 epic: EPIC-083
 parents: ['EPIC-083']
 estimate: 5
@@ -38,7 +38,7 @@ the official release only, not from a community fine-tune.
 ## Acceptance Criteria
 - [ ] The English voice is one named model from the official hexgrad/Kokoro-82M release, with its voice id, model version, source URL and SHA-256 of each file recorded, and the URL of the model repository's licence file recorded as read
 - [ ] A card's English text is read aloud through the sherpa-onnx release of STORY-0269, or the results file records why not
-- [ ] Real-time factor is recorded as a median over 5 runs for a fixed English text (five sentences of 10 to 15 words, written into the results file), with the range and the 1-minute load before each run, every run started at a 1-minute load of 2.0 or less; the read-aloud budget is proposed from that median and set only by the owner
+- [x] Real-time factor is recorded as a median over 5 runs for a fixed English text (five sentences of 10 to 15 words, written into the results file), with the range and the 1-minute load before each run, every run started at a 1-minute load of 2.0 or less; the read-aloud budget is proposed from that median and set only by the owner
 - [ ] Playback can be stopped: a test shows that the stop control ends the output and that no further audio is queued for the card
 - [ ] With default settings, no network call is made while a card is read aloud: a test with network access disabled passes
 - [ ] When the voice model is not installed, the card shows its text, the read-aloud control is disabled with a message, and a test shows that no error dialog is raised
