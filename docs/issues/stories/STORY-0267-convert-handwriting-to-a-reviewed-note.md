@@ -2,7 +2,7 @@
 id: STORY-0267
 type: story
 title: "Convert handwriting to a reviewed Markdown note"
-status: in_progress
+status: review
 epic: EPIC-084
 parents: ['EPIC-084']
 estimate: 8
@@ -69,3 +69,6 @@ story reuses that key and the item page and viewer code that read it.
   Owner to decide.
 - If the research leaves recognition with a manual fallback, is the review dialog the only entry point for the first
   release? Owner to decide with STORY-0263's third question.
+
+## Review status (2026-12-02)
+Step 1 (review screen, manual text entry, Save and Cancel) is committed and gated (688ce1f2, merged). Criteria 2, 6 and 8 are verified. Criteria 1, 3, 4, 5 and 7 are open: they need the recognition step (DEC-0012 step 2, owner samples) and the error threshold that the research note does not contain. The story is in review, so it holds no WIP slot until those decisions exist.
