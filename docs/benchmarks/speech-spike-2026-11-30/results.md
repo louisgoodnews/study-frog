@@ -86,3 +86,24 @@ Full per-clip output: `wer.txt`. The English WER is dominated by one clip with p
   single-window path).
 - Slaney mel filterbank computed in `tools/speech-spike/src/mel.rs`; it is not Whisper's shipped `mel_filters.npz`, so
   small numeric differences from the reference front end are possible.
+
+## Clip restoration (STORY-0269, 2026-12-02)
+
+Re-fetched from the Hub dataset `google/fleurs` at revision `70bb2e84b976b7e960aa89f1c648e09c59f894dd` (the revision recorded above), official files only:
+`data/de_de/audio/dev.tar.gz`, `data/en_us/audio/dev.tar.gz` (the validation split), and `data/de_de/dev.tsv`, `data/en_us/dev.tsv` for the ID mapping.
+Archive members are named by opaque IDs, and FLEURS has several recordings per sentence ID, so each candidate recording was hashed and matched by SHA-256 to the recorded value.
+All six clips match the recorded hashes (no mismatch; no re-measurement was needed):
+
+| Clip | Archive member | Bytes | SHA-256 | Result |
+|---|---|---|---|---|
+| `de_de_1581.wav` | `dev/10249467818655484680.wav` | 576,058 | `0da25646c505454f762cf556d15a8396ca5f0f380568f51ef36783cdacc5cd72` | match |
+| `de_de_1586.wav` | `dev/10031412691154736538.wav` | 829,498 | `1942763aa0b6903ba0305fe95d665497efdd75aacbb605f79d6484ac6470b33d` | match |
+| `de_de_1588.wav` | `dev/10128878214126221959.wav` | 725,818 | `530b2731ea11b737116853d9c2a2fc4d081c8d618dcef195c608e068c41997d3` | match |
+| `en_us_1510.wav` | `dev/1009709090964908274.wav` | 506,938 | `e5664ae10a6273fbe0009068e512f4c416cccbeff19d3d2d11e5fb8d72d03fb7` | match |
+| `en_us_1548.wav` | `dev/10010138729160973689.wav` | 418,618 | `048169439c0328b758349af74aeb54a82a7a476e309709eb791dced06db25d48` | match |
+| `en_us_1620.wav` | `dev/10035998729701048400.wav` | 1,048,378 | `5fefdcd12d4c136762cc7841b084126fc60c6d6410f983cc9f82b6cfc45737a2` | match |
+
+The same revision's TSV lists other recordings of the same sentence IDs (for example `de_de_1586` also has `10031412691154736538` and `13416209024459339640`), which do not match the recorded hashes and were not used.
+`clips-manifest.json` also matches its recorded SHA-256 (`2cc80009acc384b5bedf97b9b4ee701113eb523cf542121306d07f161b9d8d09`).
+The clips are stored outside git in `/home/louisgoodnews/.cache/studyfrog-speech-spike/clips/` under the names above.
+The Parakeet model and the whisper-small weights were not re-downloaded, because no batch was re-run.
