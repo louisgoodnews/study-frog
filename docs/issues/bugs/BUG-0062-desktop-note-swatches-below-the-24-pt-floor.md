@@ -2,7 +2,7 @@
 id: BUG-0062
 type: bug
 title: "Desktop note colour swatches in the PDF viewer are 22 pt, below the 24 pt floor of DEC-0008"
-status: backlog
+status: done
 epic: EPIC-084
 parents: []
 estimate: 1
@@ -20,8 +20,8 @@ floor that DEC-0008 (accepted 2026-12-01) sets for controls. Found when closing 
 Raise the desktop swatch size to 24 pt, without changing the touch layout.
 
 ## Acceptance Criteria
-- [ ] Desktop note colour swatches in the PDF viewer are at least 24 pt, as DEC-0008 sets
-- [ ] A test asserts the desktop swatch size
+- [x] Desktop note colour swatches in the PDF viewer are at least 24 pt, as DEC-0008 sets
+- [x] A test asserts the desktop swatch size
 
 ## Design Notes
 - The touch layout is 44 pt and does not change.
