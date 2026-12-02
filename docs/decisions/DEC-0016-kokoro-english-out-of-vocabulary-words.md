@@ -1,9 +1,9 @@
 ---
 id: DEC-0016
 title: "Out-of-vocabulary words in Kokoro English read-aloud"
-status: proposed
+status: accepted
 date: 2026-12-02
-decided_by: pending
+decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
 related: [STORY-0272, STORY-0270, EPIC-083]
 ---
 
@@ -95,7 +95,7 @@ is missing.
   share is small, this is a cheap safe default. If it is large, the feature is mostly disabled.
 
 ## Decision
-**Pending owner acceptance.**
+**Accepted 2026-12-02 as recommended: measure the out-of-vocabulary share of real card text first; ship read-aloud for OOV-free text if the share is small, or add an inflection step if it is large; hold espeak-ng G2P until its GPL-3.0-or-later status is resolved.
 
 **Recommendation (for the owner to accept or reject):**
 1. First, measure before choosing. Reproduce the OOV list on the reference machine with the archive the app actually
