@@ -167,7 +167,9 @@ pub(crate) fn visuals(dark: bool, look: Look) -> Visuals {
     v.hyperlink_color = p.accent;
     v.error_fg_color = p.danger;
     v.warn_fg_color = p.warning;
-    v.selection.bg_fill = tint(p.accent, 90);
+    // The selected fill is the accent at a low opacity; on the dark panels it needs more of it to stand out from an
+    // unselected button (BUG-0061). The light theme keeps its opacity.
+    v.selection.bg_fill = tint(p.accent, if dark { 150 } else { 90 });
     v.selection.stroke = Stroke::new(1.0, p.accent);
     let w = &mut v.widgets;
     // Standard contrast draws controls by fill alone (their edge is the fill colour, so text fields keep a quiet
