@@ -1,0 +1,17 @@
+machine=speech-spike-2026-12-02-parakeet
+cpu_model=Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz
+logical_cpus=8
+kernel=7.3.5-arch1-1
+rustc=rustc 1.99.1 (58cf8f9c3 2026-10-13)
+commit=e59746f0
+tree_dirty_files=4
+governor=powersave
+boost=enabled
+smt=on
+load_1m=2.35
+busy_processes_over_10pct=3
+utc=2026-12-02T14:13:51Z
+warning: CPU governor is 'powersave', not 'performance'
+warning: turbo boost is 'enabled', not disabled
+warning: 3 processes use more than 10% CPU
+warning: 4 uncommitted files; the commit alone does not describe the build
