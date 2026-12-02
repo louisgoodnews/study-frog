@@ -162,11 +162,9 @@ pub fn run(w: &mut Worker, effect: PdfEffect, now_ns: i64) -> Msg {
         ))),
         PdfEffect::LoadMarks(path) => load_marks_msg(w, &path),
         PdfEffect::LoadInk(path) => crate::exec::pdf_ink::load(w, &path),
-        PdfEffect::SaveInk {
-            path,
-            strokes,
-            pages,
-        } => crate::exec::pdf_ink::save(w, &path, &strokes, pages),
+        PdfEffect::SaveInk { .. } | PdfEffect::SaveInkNote(_) => {
+            crate::exec::pdf_ink::write(w, effect, now_ns)
+        }
         PdfEffect::SaveMarks { path, marks } => save_marks_msg(w, &path, &marks),
         PdfEffect::Export(job) => crate::exec_pdf_export::run(w, job),
     }

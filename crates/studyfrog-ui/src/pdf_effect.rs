@@ -86,6 +86,8 @@ pub enum PdfEffect {
     LoadMarks(String),
     /// Read the strokes written on a PDF.
     LoadInk(String),
+    /// Write a note from the handwriting of a page, with the text the person typed.
+    SaveInkNote(crate::pdf_ui::review_types::ReviewJob),
     /// Write the strokes written on a PDF.
     SaveInk {
         /// Vault-relative path.

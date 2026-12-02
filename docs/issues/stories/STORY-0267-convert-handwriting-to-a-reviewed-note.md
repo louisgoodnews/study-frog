@@ -2,7 +2,7 @@
 id: STORY-0267
 type: story
 title: "Convert handwriting to a reviewed Markdown note"
-status: backlog
+status: in_progress
 epic: EPIC-084
 parents: ['EPIC-084']
 estimate: 8
@@ -34,13 +34,21 @@ story reuses that key and the item page and viewer code that read it.
 
 ## Acceptance Criteria
 - [ ] Convert on a page or a selection opens a review dialog with editable Markdown
-- [ ] Nothing saved until Save; Cancel leaves strokes unchanged
+- [x] Nothing saved until Save; Cancel leaves strokes unchanged (`studyfrog-ui/tests/pdf_review.rs`, `cancel_writes_nothing_and_leaves_the_strokes_unchanged`)
 - [ ] Save creates a note with the `source` key; item page and viewer show the link
 - [ ] Output parses in the md crate
 - [ ] German and English sample set meets the error threshold from the research note
-- [ ] No network call (networking-disabled test)
+- [x] No network call (networking-disabled test): the convert and save tests pass under `unshare -rn` (`studyfrog-service/tests/pdf_ink_note.rs`, `studyfrog-ui/tests/pdf_review.rs`); the step has no recogniser and no network code
 - [ ] Off the UI thread; 200-stroke page within the recorded per-page budget
-- [ ] Write failure keeps the draft; empty page says so
+- [x] Write failure keeps the draft; empty page says so (`pdf_ink_note.rs` and `pdf_review.rs` tests: a blocked temporary file gives an error and the text stays; a page without ink is refused)
+
+### Open criteria (step 1 progress)
+- 1 (selected strokes): only Convert page exists; stroke selection is not built. Open.
+- 3 (item page and viewer): the note's `source` key and the viewer's sourced list are tested; the item page's Open source is not tested here. Open.
+- 4 (md parse on the sample set): no German and English handwriting sample set is in the fixtures. Open.
+- 5 (error threshold): `docs/research/pdf-ink-and-recognition.md` contains no threshold; the value was not invented. Open, per DEC-0012.
+- 7 (off-thread, 200 strokes within budget): no recogniser runs, so there is no recognition time to record; the per-page budget is a placeholder. Open.
+- Screenshots at 1280x800 (light and dark) were taken with `pdf-review:` and checked by eye; the dialog is a centred window over the viewer.
 
 ## Design Notes
 - The note format is the md crate's; this story adds no new front matter key except the recogniser name, which goes in the

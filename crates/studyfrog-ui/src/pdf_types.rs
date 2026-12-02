@@ -108,6 +108,8 @@ pub struct PdfView {
     pub placing_note: bool,
     /// The card or question being written.
     pub draft: Option<crate::pdf_draft_types::Draft>,
+    /// The review of a page's handwriting, while it is open (STORY-0267).
+    pub review: Option<crate::pdf_ui::review_types::Review>,
     /// A web address waiting for the user's yes.
     pub pending_link: Option<String>,
     /// The "make a note" form.
@@ -177,6 +179,8 @@ pub enum PdfMsg {
     Link(crate::pdf_link_types::LinkMsg),
     /// A card or question being written.
     Draft(crate::pdf_draft_types::DraftMsg),
+    /// Converting handwriting into a reviewed note.
+    Review(crate::pdf_ui::review_types::ReviewMsg),
     /// Making notes from the text.
     Extract(crate::pdf_extract_types::ExtractMsg),
     /// Rearranging into a new file.
