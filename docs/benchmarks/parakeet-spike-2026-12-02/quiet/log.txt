@@ -1,0 +1,21 @@
+15:16:01 parakeet de de-run1.txt: load=2.00 busy=3 waited=30s rtf=0.1501 peak_rss_kib=1408128
+15:17:18 whisper de de-run1.txt: load=1.97 busy=3 waited=50s rtf=0.6831 peak_rss_kib=1750664
+15:18:57 parakeet en en-run1.txt: load=1.98 busy=3 waited=90s rtf=0.1911 peak_rss_kib=1616248
+15:19:49 whisper en en-run1.txt: load=1.99 busy=3 waited=30s rtf=0.6393 peak_rss_kib=1835424
+15:21:06 parakeet de de-run2.txt: load=1.98 busy=3 waited=70s rtf=0.1400 peak_rss_kib=1412336
+15:21:51 whisper de de-run2.txt: load=1.87 busy=3 waited=20s rtf=0.6576 peak_rss_kib=1748728
+15:23:10 parakeet en en-run2.txt: load=1.88 busy=3 waited=70s rtf=0.2006 peak_rss_kib=1643896
+15:24:12 whisper en en-run2.txt: load=1.95 busy=3 waited=40s rtf=0.6340 peak_rss_kib=1851388
+15:25:19 parakeet de de-run3.txt: load=1.87 busy=3 waited=60s rtf=0.1320 peak_rss_kib=1426708
+15:26:13 whisper de de-run3.txt: load=1.93 busy=3 waited=30s rtf=0.6463 peak_rss_kib=1752712
+15:27:32 parakeet en en-run3.txt: load=1.87 busy=3 waited=70s rtf=0.2014 peak_rss_kib=1657372
+15:28:05 whisper en en-run3.txt: load=1.95 busy=3 waited=10s rtf=0.6405 peak_rss_kib=1872320
+15:29:21 parakeet de de-run4.txt: load=1.89 busy=3 waited=70s rtf=0.1282 peak_rss_kib=1418672
+15:30:26 whisper de de-run4.txt: load=1.89 busy=3 waited=40s rtf=0.6452 peak_rss_kib=1774824
+15:31:54 parakeet en en-run4.txt: load=1.86 busy=3 waited=80s rtf=0.2042 peak_rss_kib=1622356
+15:32:37 whisper en en-run4.txt: load=1.91 busy=3 waited=20s rtf=0.6375 peak_rss_kib=1843388
+15:33:44 parakeet de de-run5.txt: load=1.92 busy=3 waited=60s rtf=0.1413 peak_rss_kib=1404108
+15:34:18 whisper de de-run5.txt: load=1.99 busy=3 waited=10s rtf=0.6556 peak_rss_kib=1760964
+15:35:47 parakeet en en-run5.txt: load=1.93 busy=3 waited=80s rtf=0.2054 peak_rss_kib=1639336
+15:36:30 whisper en en-run5.txt: load=1.91 busy=3 waited=20s rtf=0.6347 peak_rss_kib=1837452
+15:36:30 batch done

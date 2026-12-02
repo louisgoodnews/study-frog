@@ -2,7 +2,7 @@
 id: STORY-0269
 type: story
 title: "Spike: Parakeet TDT v3 through sherpa-onnx"
-status: backlog
+status: in_progress
 epic: EPIC-083
 parents: ['EPIC-083']
 estimate: 3
@@ -28,14 +28,14 @@ EPIC-083 follow-up 2. STORY-0262 measured Whisper small on sherpa-onnx and on ca
 - Keep the spike outside the product: no dependency in `Cargo.toml`, no new crate, no change to the speech code path.
 
 ## Acceptance Criteria
-- [ ] One named Parakeet TDT v3 model is recorded with its source URL, archive SHA-256, file SHA-256s and licence text, and the licence is checked against the model card
-- [ ] On the six clips of STORY-0262 (three German, three English), RTF is recorded as a median over 5 runs per language, with the range and the 1-minute load before each run
-- [ ] Peak resident memory of each run is recorded in KiB from the child process, for the same runs
-- [ ] German and English WER are recorded as error counts and percent, with the same normalisation as `docs/benchmarks/speech-spike-2026-11-30/results.md`
+- [x] One named Parakeet TDT v3 model is recorded with its source URL, archive SHA-256, file SHA-256s and licence text, and the licence is checked against the model card
+- [x] On the six clips of STORY-0262 (three German, three English), RTF is recorded as a median over 5 runs per language, with the range and the 1-minute load before each run
+- [x] Peak resident memory of each run is recorded in KiB from the child process, for the same runs
+- [x] German and English WER are recorded as error counts and percent, with the same normalisation as `docs/benchmarks/speech-spike-2026-11-30/results.md`
 - [ ] The Parakeet figures sit in the same table as the sherpa-onnx Whisper small and candle rows of STORY-0262, measured in one quiet batch (every run started at a 1-minute load of 2.0 or less, interleaved)
 - [ ] A written go or no-go states whether Parakeet TDT v3 stays a candidate for the speech runtime ADR (STORY-0271), with the German WER and RTF figures that decide it
-- [ ] The runtime is the official sherpa-onnx release binary, not a build from source and not a new crate in the workspace (P10 note in the results file)
-- [ ] No audio and no model file is added to git (`git status` shows none after the run)
+- [x] The runtime is the official sherpa-onnx release binary, not a build from source and not a new crate in the workspace (P10 note in the results file)
+- [x] No audio and no model file is added to git (`git status` shows none after the run)
 
 ## Design Notes
 - Benchmark plan (`docs/contributing/BENCHMARKING.md`): record the machine identity with `scripts/bench-machine.sh` before the batch; run the quiet gate before every run and record the 1-minute load and the busy-process count in each run's header; interleave the Parakeet runs with the sherpa-onnx Whisper small and candle runs of the same batch; 5 runs per language; report medians with ranges and the peak RSS. The spike writes its results to `docs/benchmarks/speech-spike-<date>-parakeet/` in the same layout as `speech-spike-2026-12-01-sherpa/`. A run that starts above the gate is discarded and recorded in the log, not re-timed in place.

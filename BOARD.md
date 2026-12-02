@@ -4,7 +4,7 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (7) | Ready (1) | In progress (2/3) | Review (2) | Blocked (0) | Done (720) |
+| Backlog (6) | Ready (1) | In progress (3/3) | Review (2) | Blocked (0) | Done (720) |
 | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
 |  |  |  |  |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
@@ -655,7 +655,7 @@
 | [STORY-0266](docs/issues/stories/STORY-0266-writing-mode-with-touch-and-pen.md) Writing mode: pen or finger writes without scrolling the page (3) | done | 0/0 |
 | [STORY-0267](docs/issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) Convert handwriting to a reviewed Markdown note (8) | in_progress | 0/0 |
 | [STORY-0268](docs/issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules (3) | backlog | 0/0 |
-| [STORY-0269](docs/issues/stories/STORY-0269-spike-parakeet-tdt-v3-through-sherpa-onnx.md) Spike: Parakeet TDT v3 through sherpa-onnx (3) | backlog | 0/0 |
+| [STORY-0269](docs/issues/stories/STORY-0269-spike-parakeet-tdt-v3-through-sherpa-onnx.md) Spike: Parakeet TDT v3 through sherpa-onnx (3) | in_progress | 0/0 |
 | [STORY-0270](docs/issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx (3) | backlog | 0/0 |
 | [STORY-0271](docs/issues/stories/STORY-0271-adr-speech-runtime.md) ADR: speech runtime, candle against sherpa-onnx (2) | backlog | 0/0 |
 | [STORY-0272](docs/issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) Feature: read cards aloud in English (TTS only) (5) | backlog | 0/0 |
