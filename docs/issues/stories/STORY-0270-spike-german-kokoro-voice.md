@@ -2,7 +2,7 @@
 id: STORY-0270
 type: story
 title: "Spike: German Kokoro voice"
-status: backlog
+status: blocked
 epic: EPIC-083
 parents: ['EPIC-083']
 estimate: 3
@@ -35,7 +35,7 @@ EPIC-083 follow-up 3. The research note (`docs/research/voice-local-models-repor
 - [ ] The generated WAV files are written outside git, and their sample rate, channel count and duration are recorded
 - [ ] A listening check by the owner is recorded as pass or fail for each of the five sentences; no automatic quality score is reported as a result
 - [ ] The runtime is the same sherpa-onnx release as STORY-0262 and STORY-0269, or the results file records why it is not, and a no-go is written if Kokoro does not run on it
-- [ ] The time to first audio for a card is not claimed: the results file states it is not measured, and the read-aloud budget is left to its feature story
+- [x] The time to first audio for a card is not claimed: the results file states it is not measured, and the read-aloud budget is left to its feature story
 
 ## Design Notes
 - Benchmark plan (`docs/contributing/BENCHMARKING.md`): the same batch rules as STORY-0269: machine identity from `scripts/bench-machine.sh` before the batch, the quiet gate before every run, 5 runs, the load and busy count in each header, medians with ranges, results under `docs/benchmarks/speech-spike-<date>-kokoro/`. The text is fixed so that runs are comparable; the duration of the output is the denominator, so a longer output does not make a run look faster.
