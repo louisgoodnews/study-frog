@@ -1,6 +1,6 @@
 # Roadmap
 
-Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0` through `v1.4.0` (plus `[Unreleased]` post-1.4.0 work on `main`), tracked across 84 epics (`EPIC-001`–`EPIC-084`) and 717 issue files in [`docs/issues/`](../issues/README.md) (`703` `done`, `14` open; counted 2026-11-30). Live work and execution order are tracked in [`BOARD.md`](../../BOARD.md) and [`priority-list.md`](../../priority-list.md); release history and current status live in [`CHANGELOG.md`](../../CHANGELOG.md) and [`STATUS.md`](../../STATUS.md).
+Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0` through `v1.4.0` (plus `[Unreleased]` post-1.4.0 work on `main`), tracked across 84 epics (`EPIC-001`–`EPIC-084`) and 732 issue files in [`docs/issues/`](../issues/README.md) (`721` `done`, `11` non-done; counted 2026-12-02). Live work and execution order are tracked in [`BOARD.md`](../../BOARD.md) and [`priority-list.md`](../../priority-list.md); release history and current status live in [`CHANGELOG.md`](../../CHANGELOG.md) and [`STATUS.md`](../../STATUS.md).
 
 | Phase / Release | Name | Epics | Status | Detail |
 |---|---|---|---|---|
@@ -25,19 +25,20 @@ Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0
 | `v1.2.0` | Nautilus-style Folders view redesign & Home three-column fix (`BUG-0057`) | EPIC-074 | Done | [RELEASE_NOTES_1.2.0](../RELEASE_NOTES_1.2.0.md) |
 | `v1.3.0` | Vault-sourced Match mode, wrapping/preset/import polish (`STORY-0243`, `0249`–`0251`, `BUG-0058`–`0060`) | EPIC-075 | Done | [RELEASE_NOTES_1.3.0](../RELEASE_NOTES_1.3.0.md) |
 | `v1.4.0` | Exam scheduler with adaptive prep window & personalized authoring guardrails | EPIC-076, EPIC-077 | Done | [RELEASE_NOTES_1.4.0](../RELEASE_NOTES_1.4.0.md) |
-| `[Unreleased]` | Post-1.4.0 serious-games phases, bio recording, companion frog & progress analysis (`STORY-0254`) | EPIC-078 to EPIC-081 | Done on `main` | [serious-games-strategy](serious-games-strategy.md) |
-| Active & Open | Benchmarking, learner-type and voice research, touch PDF editor | EPIC-067, EPIC-082 to EPIC-084 | Open (9 issues) | [Current Phase Status](#current-phase-status--open-items) |
+| `[Unreleased]` | Post-1.4.0 serious-games phases, bio recording, companion frog, progress analysis (`STORY-0254`), learner-type research (`EPIC-082`) & completed speech/PDF-ink slices | EPIC-078 to EPIC-082 | Done on `main` | [serious-games-strategy](serious-games-strategy.md) |
+| Active & Open | Benchmarking, voice research, touch PDF editor | EPIC-067, EPIC-083, EPIC-084 | Open (11 non-done issues) | [Current Phase Status](#current-phase-status--open-items) |
 
 ## Current Phase Status & Open Items
 
-- **Latest release:** `v1.4.0` (2026-11-26), followed by `[Unreleased]` work on `main`: `EPIC-078`–`EPIC-081`, `STORY-0254`, the Match debrief, `EPIC-069`–`EPIC-073`, and since 2026-11-30 `EPIC-050`, `STORY-0256`, `STORY-0258`, `STORY-0259`, `STORY-0261`, `STORY-0205`, `TASK-0286` and the WIP and budget-test rules.
-- **Issue inventory (from `docs/issues/`; matches [`BOARD.md`](../../BOARD.md) as regenerated 2026-12-01):** `712` done. In progress: `STORY-0260`, `STORY-0262`. Review: `STORY-0203`, `STORY-0263`. Ready: `EPIC-067`. Backlog: `EPIC-083`, `EPIC-084`, `STORY-0264`–`STORY-0268`. Epic in progress: `EPIC-082`.
+- **Latest release:** `v1.4.0` (2026-11-26), followed by `[Unreleased]` work on `main`: `EPIC-078`–`EPIC-082`, `STORY-0254`, `EPIC-050`/`STORY-0256`, `STORY-0258`–`0262`, `STORY-0264`–`0266`, `BUG-0061`–`0063`, `STORY-0205`/`TASK-0286`, `DEC-0006`–`DEC-0016`, and the WIP and budget-test rules.
+- **Issue inventory (from `docs/issues/`; matches [`BOARD.md`](../../BOARD.md) as regenerated 2026-12-02):** `732` total issues — `721` `done`, `11` non-done. Backlog (5): `EPIC-083`, `EPIC-084`, `STORY-0268`, `STORY-0270`, `STORY-0271`. Ready (1): `EPIC-067`. In progress (3/3 WIP): `STORY-0203`, `STORY-0269`, `STORY-0272`. Review (2): `STORY-0263`, `STORY-0267`. Blocked (0).
 - **Execution order:** [`priority-list.md`](../../priority-list.md).
 
-1. **`EPIC-067` (`ready`) — Performance benchmarking.** `STORY-0201`, `STORY-0202`, `STORY-0204` and `STORY-0205` are done. `STORY-0203` is in review: the idle-machine spread for `fsrs_schedule_100k` is recorded (1.68%); the budgets need the owner's decision.
-2. **`EPIC-082` (in progress) — Learner types and modality.** `STORY-0258`, `STORY-0259` and `STORY-0261` are done; `STORY-0260` (randomised format comparison) is in progress.
-3. **`EPIC-083` (`backlog`) — Voice handling research.** `STORY-0262` (Whisper spike) is in progress with criterion 2 ticked; the other models (Parakeet, Kokoro) and the speech-runtime ADR are not started.
-4. **`EPIC-084` (`backlog`) — PDF editor with touch support.** `STORY-0263` (research) is in review; `STORY-0264`–`STORY-0268` are backlog. `STORY-0265` (pinch zoom and pan) has uncommitted work that does not yet pass the sharpness gate.
+1. **`EPIC-067` (`ready`) — Performance benchmarking.** `STORY-0201`, `STORY-0202`, `STORY-0204`, and `STORY-0205` (`TASK-0285`, `TASK-0286`) are `done`. `STORY-0203` is `in_progress` (WIP 1/3): `DEC-0006` confirmed provisional budgets as UX thresholds and `homebox-ref` baselines (runs 2–4), and `fsrs_schedule_100k` idle spread is 1.68% (5.04% floor); the remaining 27/28 cases await quiet idle-machine spread runs (blocked on `2026-12-02` by core contention) and owner budget/regime confirmation.
+2. **`EPIC-082` (`done`) — Learner types and modality.** `EPIC-082` and all four follow-ups (`STORY-0258`, `STORY-0259`, `STORY-0260`, `STORY-0261`) are `done` on `main`.
+3. **`EPIC-083` (`backlog`) — Voice handling research.** `STORY-0262` (Whisper small spike on `candle` vs `sherpa-onnx`; `DEC-0009`: no-go `candle`, `sherpa-onnx` candidate) is `done`. In `in_progress` (WIP 2/3): `STORY-0269` (Parakeet TDT v3 measured through `sherpa-onnx`; awaiting quiet interleaved batch with `candle` and written go/no-go) and `STORY-0272` (English card read-aloud via official `Kokoro-82M` `af_heart` RTF 0.661; awaiting `DEC-0016` Step 1 OOV measurement/licence checks and owner budget/voice decisions). In `backlog`: `STORY-0270` (rescoped per `DEC-0014`/`DEC-0015` to eSpeak-ng-gated German Piper spike through `sherpa-onnx`) and `STORY-0271` (speech-runtime ADR, blocked on `STORY-0269` and `STORY-0270`).
+4. **`EPIC-084` (`backlog`) — PDF editor with touch support.** `STORY-0264` (PDF strokes sidecar `name.pdf.ink.toml`), `STORY-0265` (pinch zoom and one-finger pan, 44 pt touch targets per `DEC-0008`), `STORY-0266` (touch/pen Write mode per `DEC-0007`), and `BUG-0061`–`BUG-0063` (`DEC-0010`/`DEC-0011`) are `done`. In `review` (2): `STORY-0263` (research note merged, awaiting owner handwriting samples and recogniser benchmarks) and `STORY-0267` (Step 1 manual-entry review dialog merged, awaiting `DEC-0012` Step 2 samples, threshold, and off-thread recogniser). In `backlog`: `STORY-0268` (opt-in cloud handwriting recognition, blocked on `STORY-0267` and owner provider/localhost decisions).
+5. **`EPIC-070` (`done` in `docs/issues/`) — M4 verification follow-up.** `EPIC-070` (`6/6` children `done`) still carries three Medium UI/control defects recorded in M4 verification (`reports bio` returning `null` figures in `--control-stdio`, `rating_buttons`/`kit::pill` APCA contrast failures on plain/tinted cards, and `item_surface`/`page_fill` omitting high-contrast `90/75` APCA targets) pending remediation in a follow-up milestone.
 
 ## M0 Bootstrap
 
@@ -456,8 +457,12 @@ Shipped on `main` after `v1.4.0` (see [`CHANGELOG.md`](../../CHANGELOG.md) under
 - **EPIC-081** (`done`) StudyFrog as Tamagotchi: companion frog, achievement-unlocked skins, and non-punitive gamification (`STORY-0255`)
 - **EPIC-030 / `STORY-0254`** (`done`) Plain-language "My progress" analysis tab in the Assistant
 
-Future / Research & Touch backlog epics (tracked in [Current Phase Status & Open Items](#current-phase-status--open-items)):
-- **EPIC-082** (`backlog`) Research into learner types (auditory, visual and others) and how StudyFrog could support them
-- **EPIC-083** (`backlog`) Research into voice handling: local models for speech comprehension and emission
-- **EPIC-084** (`backlog`) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes
+- **EPIC-082** (`done`) Research into learner types (auditory, visual and others) and how StudyFrog could support them (`STORY-0258`–`STORY-0261` `done`)
+- **EPIC-083 / `STORY-0262`** (`done`) Spike: local Whisper on the reference machine (`DEC-0009`: no-go for `candle`, `sherpa-onnx` candidate)
+- **EPIC-084 / `STORY-0264`–`STORY-0266` & `BUG-0061`–`BUG-0063`** (`done`) PDF strokes sidecar (`name.pdf.ink.toml`), pinch zoom and one-finger pan, touch/pen Write mode, and follow-up UI/touch fixes (`DEC-0007`, `DEC-0008`, `DEC-0010`, `DEC-0011`)
+
+Open & Future Epics (tracked in [Current Phase Status & Open Items](#current-phase-status--open-items)):
+- **EPIC-067** (`ready`) Performance benchmarking and continuous improvement (`STORY-0203` `in_progress`)
+- **EPIC-083** (`backlog`) Research into voice handling: local models for speech comprehension and emission (`STORY-0262` `done`; `STORY-0269`, `STORY-0272` `in_progress`; `STORY-0270`, `STORY-0271` `backlog`)
+- **EPIC-084** (`backlog`) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes (`STORY-0264`–`STORY-0266` `done`; `STORY-0263`, `STORY-0267` `review`; `STORY-0268` `backlog`)
 

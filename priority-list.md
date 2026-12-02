@@ -5,7 +5,7 @@ kept by hand next to the generated [BOARD.md](BOARD.md). The reasons and the dep
 document under [docs/roadmap/](docs/roadmap/) and in [docs/v1.0.0-roadmap.md](docs/v1.0.0-roadmap.md). Tick an item when
 it is done and verified (`scripts/check.sh` passes), and report it to the owner. The owner may reorder the list at any time.
 
-Last updated: 2026-11-30 (STORY-0256 and EPIC-050 done with the canvas add, link and delete; 706 issues done and 11 not done per BOARD.md; 1 in progress (EPIC-082); EPIC-067 ready with STORY-0201, STORY-0202 and STORY-0204 done, STORY-0203 blocked; EPIC-083 moved from blocked to backlog; 1.4.0 released 2026-11-26).
+Last updated: 2026-12-02 (721 issues done and 11 not done out of 732 per BOARD.md; 3/3 WIP in progress: STORY-0203, STORY-0269, STORY-0272; EPIC-082 done; EPIC-067 ready with STORY-0201, STORY-0202, STORY-0204 and STORY-0205 done, STORY-0203 in progress; EPIC-083 backlog with STORY-0262 done; EPIC-084 backlog with STORY-0264–0266 and BUG-0061–0063 done; 1.4.0 released 2026-11-26).
 
 ## Wave 1: start now
 - [x] 1. [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Names with commas cannot be used
@@ -33,7 +33,7 @@ Last updated: 2026-11-30 (STORY-0256 and EPIC-050 done with the canvas add, link
 - [x] 17. TASK-0181 and TASK-0182 Rehearsal mode screens and reports
 - [x] 18. TASK-0157 to TASK-0160 Import and export, then TASK-0167 to TASK-0169 Anki and Obsidian
 - [x] 19. TASK-0161 to TASK-0166 Help: wiki, FAQ, tutorials
-- [ ] 20. ~~TASK-0170 to TASK-0174 Diary~~ moved to 0.4.0 (see below)
+- [x] 20. ~~TASK-0170 to TASK-0174 Diary~~ moved to 0.4.0 (done in M11 below)
 - [x] 21. TASK-0185 to TASK-0187 Create dialog like Jira and defaults for new items
 
 ## Next: phase M11 (0.4.0)
@@ -207,10 +207,10 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
 ## Next: Performance Benchmarking (`EPIC-067`) & Classroom Simulation (`EPIC-068`)
 
 **Performance benchmarking & continuous improvement**
-- [ ] [EPIC-067](docs/issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement (`ready`; `STORY-0201` and `STORY-0204` done; `STORY-0202` in review, `STORY-0203` blocked, `STORY-0205` in backlog)
+- [ ] [EPIC-067](docs/issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement (`ready`; `STORY-0201`, `STORY-0202`, `STORY-0204` and `STORY-0205` done; `STORY-0203` `in_progress`)
   - [x] [STORY-0201](docs/issues/stories/STORY-0201-reference-runs-on-the-owners-machine-with-identity-recorded.md) Reference runs on the owner's machine (`done`; `TASK-0278` and `TASK-0279` done on `homebox-ref`)
-  - [x] [STORY-0202](docs/issues/stories/STORY-0202-regression-rule-compare-two-runs-flag-only-real-large-changes.md) Regression rule (`review`; `TASK-0282` release check in review awaiting written owner sign-off)
-  - [ ] [STORY-0203](docs/issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines (`blocked` on controlled root CPU/thermal hygiene idle-spread run and owner budget decisions)
+  - [x] [STORY-0202](docs/issues/stories/STORY-0202-regression-rule-compare-two-runs-flag-only-real-large-changes.md) Regression rule (`done`; `TASK-0280`–`TASK-0282` done, regression rule accepted 2026-11-29)
+  - [ ] [STORY-0203](docs/issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines (`in_progress`, WIP 1/3; `DEC-0006` baselines recorded and `fsrs_schedule_100k` idle spread 1.68%, awaiting quiet idle-machine spreads for remaining cases and owner budget decisions)
   - [x] [STORY-0204](docs/issues/stories/STORY-0204-frame-time-measured-in-the-running-window.md) Frame time measured in the running window (`done`; `TASK-0283` and `TASK-0284` done on `homebox-ref`, `DISPLAY=:0`)
   - [x] [STORY-0205](docs/issues/stories/STORY-0205-allocations-in-render-loops-with-dhat-and-a-profile-of-the-slowest-screen.md) Render-loop allocations with `dhat` and slowest-screen profile (`done`; `TASK-0285` done and AC #1 verified, `TASK-0286` done: profile of `rehearse` recorded with `perf`, caveats in the task)
 
@@ -246,7 +246,7 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0252](docs/issues/stories/STORY-0252-warn-when-wip-item-exceeds-user-retention-complexity.md) Warn via toast or modal when a WIP new item exceeds the complexity the user usually retains
 
 ## In progress
-- [x] [EPIC-070](docs/issues/epics/EPIC-070-ui-redesign-gradient-dashboard-style.md) UI redesign, gradient dashboard style (`done`)
+- [x] [EPIC-070](docs/issues/epics/EPIC-070-ui-redesign-gradient-dashboard-style.md) UI redesign, gradient dashboard style (`done` in `docs/issues/`; 3 Medium M4 Challenger defects pending remediation)
 
 ## Backlog: Future Epics
 - [x] [EPIC-078](docs/issues/epics/EPIC-078-bio-recording-eat-drink-sleep-and-reporting.md) Bio recording: log when the user eats, drinks, or sleeps and report on it
@@ -287,9 +287,20 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0243](docs/issues/stories/STORY-0243-horizontal-scrollability-and-responsive-sizing-for-constrained-widgets.md) Horizontal scrollability and responsive sizing for constrained widgets across views
   - [x] [STORY-0250](docs/issues/stories/STORY-0250-expand-text-wrapping-to-full-width.md) Expand prose and card text wrapping to full available container width
   - [x] [STORY-0251](docs/issues/stories/STORY-0251-rehearse-setup-preset-highlight-and-item-limit.md) Highlight active Rehearse setup preset and streamline run item-limit selection
-- [x] [EPIC-082](docs/issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them
-- [ ] [EPIC-083](docs/issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission
-- [ ] [EPIC-084](docs/issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes
+- [x] [EPIC-082](docs/issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them (`done`; `STORY-0258`–`STORY-0261` done)
+- [ ] [EPIC-083](docs/issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission (`backlog`; 1/5 stories done)
+  - [x] [STORY-0262](docs/issues/stories/STORY-0262-spike-local-whisper-on-the-reference-machine.md) Spike: local Whisper on the reference machine (`done`; `DEC-0009` no-go candle, `sherpa-onnx` candidate)
+  - [ ] [STORY-0269](docs/issues/stories/STORY-0269-spike-parakeet-tdt-v3-through-sherpa-onnx.md) Spike: Parakeet TDT v3 through sherpa-onnx (`in_progress`, WIP 2/3; awaiting quiet interleaved batch with `candle` and written go/no-go)
+  - [ ] [STORY-0270](docs/issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx (`backlog`; rescoped per `DEC-0014`/`DEC-0015`, gated on `espeak-ng-data` licence check and owner listening check)
+  - [ ] [STORY-0271](docs/issues/stories/STORY-0271-adr-speech-runtime.md) ADR: speech runtime, candle against sherpa-onnx (`backlog`; blocked on `STORY-0269` and `STORY-0270`)
+  - [ ] [STORY-0272](docs/issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) Feature: read cards aloud in English (TTS only) (`in_progress`, WIP 3/3; Kokoro `af_heart` RTF 0.661 measured, awaiting `DEC-0016` OOV measurement and owner budget/voice decisions)
+- [ ] [EPIC-084](docs/issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes (`backlog`; 3/6 stories done, `BUG-0061`–`BUG-0063` done)
+  - [ ] [STORY-0263](docs/issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options (`review`; research note merged, awaiting owner handwriting samples and recogniser benchmarks)
+  - [x] [STORY-0264](docs/issues/stories/STORY-0264-write-strokes-on-a-pdf-page.md) Write strokes on a PDF page and keep them beside the file (`done`)
+  - [x] [STORY-0265](docs/issues/stories/STORY-0265-pinch-zoom-and-pan-on-the-pdf-viewer.md) Pinch zoom and one-finger pan on the PDF viewer (`done`)
+  - [x] [STORY-0266](docs/issues/stories/STORY-0266-writing-mode-with-touch-and-pen.md) Writing mode: pen or finger writes without scrolling the page (`done`)
+  - [ ] [STORY-0267](docs/issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) Convert handwriting to a reviewed Markdown note (`review`; Step 1 manual review merged, awaiting `DEC-0012` Step 2 samples/threshold/recogniser)
+  - [ ] [STORY-0268](docs/issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules (`backlog`; blocked on `STORY-0267` and owner provider/localhost decisions)
 - [x] [EPIC-050](docs/issues/epics/EPIC-050-frogcanvas-2d-spatial-concept-board.md) FrogCanvas: 2D Spatial Mind-Map and Concept Board
   - [x] [STORY-0153](docs/issues/stories/STORY-0153-frogcanvas-data-model-and-serialization.md) FrogCanvas Data Model and Spatial Serialization
   - [x] [STORY-0154](docs/issues/stories/STORY-0154-frogcanvas-interactive-ui-and-rendering.md) FrogCanvas Interactive UI and Rendering

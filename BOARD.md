@@ -4,7 +4,7 @@
 > `status:` and regenerate; `scripts/check.sh` fails if this file is stale.
 > Workflow and WIP rules: [issues/README](docs/issues/README.md).
 
-| Backlog (5) | Ready (1) | In progress (3/3) | Review (3) | Blocked (0) | Done (720) |
+| Backlog (5) | Ready (1) | In progress (3/3) | Review (2) | Blocked (0) | Done (721) |
 | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  | [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used (3) |
 |  |  |  |  |  | [BUG-0002](docs/issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge (2) |
@@ -648,7 +648,7 @@
 | [STORY-0259](docs/issues/stories/STORY-0259-rehearsal-format-choice-per-session.md) Rehearsal format choice per session (5) | done | 0/0 |
 | [STORY-0260](docs/issues/stories/STORY-0260-randomised-format-comparison-opt-in.md) Randomised format comparison, opt-in (8) | done | 0/0 |
 | [STORY-0261](docs/issues/stories/STORY-0261-evidence-copy-in-the-app.md) Evidence copy in the app (2) | done | 0/0 |
-| [STORY-0262](docs/issues/stories/STORY-0262-spike-local-whisper-on-the-reference-machine.md) Spike: local Whisper on the reference machine (3) | review | 0/0 |
+| [STORY-0262](docs/issues/stories/STORY-0262-spike-local-whisper-on-the-reference-machine.md) Spike: local Whisper on the reference machine (3) | done | 0/0 |
 | [STORY-0263](docs/issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options (3) | review | 0/0 |
 | [STORY-0264](docs/issues/stories/STORY-0264-write-strokes-on-a-pdf-page.md) Write strokes on a PDF page and keep them beside the file (5) | done | 0/0 |
 | [STORY-0265](docs/issues/stories/STORY-0265-pinch-zoom-and-pan-on-the-pdf-viewer.md) Pinch zoom and one-finger pan on the PDF viewer (3) | done | 0/0 |
@@ -746,5 +746,5 @@
 | [EPIC-080](docs/issues/epics/EPIC-080-rehearsal-modes-new-learning-vs-active-recall-serious-games.md) Rehearsal modes: initial learning (encoding) vs. active recall grounded in serious-games science | done | 0/0 |
 | [EPIC-081](docs/issues/epics/EPIC-081-studyfrog-tamagotchi-companion-skins-and-gamification.md) StudyFrog as Tamagotchi: companion frog, achievement-unlocked skins, and non-punitive gamification | done | 1/1 |
 | [EPIC-082](docs/issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them | done | 4/4 |
-| [EPIC-083](docs/issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission | backlog | 0/5 |
+| [EPIC-083](docs/issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission | backlog | 1/5 |
 | [EPIC-084](docs/issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes | backlog | 3/6 |
