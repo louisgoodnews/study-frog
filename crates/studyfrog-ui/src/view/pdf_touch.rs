@@ -122,16 +122,18 @@ fn layout_key() -> egui::Id {
     egui::Id::unique("pdf-touch-layout")
 }
 
-/// Record that a touch reached the app this frame. Call it once at the top of the viewer.
-pub fn observe(ctx: &egui::Context) {
+/// Record this frame's touches. `remembered` is the saved `touch_seen`: when set, the layout is on
+/// before any touch. Returns `true` only on the frame a touch first turns it on, so it is stored once.
+pub fn observe(ctx: &egui::Context, remembered: bool) -> bool {
     let touched = ctx.input(|i| i.events.iter().any(|e| matches!(e, Event::Touch { .. })));
-    if touched {
+    let was_on = remembered || active(ctx);
+    if remembered || touched {
         ctx.data_mut(|d| d.insert_temp(layout_key(), true));
     }
+    touched && !was_on
 }
 
-/// Whether the touch layout is on for this session. It stays on once a touch has been seen, so
-/// the controls do not change size from one frame to the next.
+/// Whether the touch layout is on for this session.
 pub fn active(ctx: &egui::Context) -> bool {
     ctx.data(|d| d.get_temp::<bool>(layout_key()))
         .unwrap_or(false)

@@ -58,6 +58,7 @@ fn starting_with_a_remembered_vault_opens_it() {
         appearance: Default::default(),
         companion_off: false,
         companion_skin: None,
+        touch_seen: false,
     };
     let (s, fx) = update(
         State::default(),

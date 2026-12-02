@@ -49,4 +49,6 @@ pub enum MsgVault {
     Activity,
     /// Recording how long items are viewed was switched on or off.
     SetTrackViews(bool),
+    /// A touch reached the app for the first time on this machine (BUG-0063).
+    TouchSeen,
 }

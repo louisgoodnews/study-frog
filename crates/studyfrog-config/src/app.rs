@@ -47,6 +47,7 @@ struct RawApp {
     memory_best: Vec<RawMemoryBest>,
     companion_off: Option<bool>,
     companion_skin: Option<String>,
+    touch_seen: Option<bool>,
 }
 
 /// `value` if it is inside `range`, else an error naming the key and its line.
@@ -141,6 +142,7 @@ pub fn parse_app_settings(text: &str) -> Result<AppSettings, ConfigError> {
             .collect(),
         companion_off: raw.companion_off == Some(true),
         companion_skin: raw.companion_skin,
+        touch_seen: raw.touch_seen == Some(true),
     })
 }
 
@@ -161,6 +163,9 @@ fn companion_lines(s: &AppSettings) -> String {
     }
     if let Some(skin) = &s.companion_skin {
         out.push_str(&format!("companion_skin = {}\n", toml_string(skin)));
+    }
+    if s.touch_seen {
+        out.push_str("touch_seen = true\n");
     }
     out
 }

@@ -2,7 +2,7 @@
 id: BUG-0063
 type: bug
 title: "Touch layout is chosen by the first touch event, which is a provisional rule"
-status: backlog
+status: done
 epic: EPIC-084
 parents: []
 estimate: 2
@@ -21,8 +21,8 @@ Decide, with a recorded decision in docs/decisions, how the app knows a layout i
 setting, the platform's pointer type, or the first touch event), and test the chosen rule.
 
 ## Acceptance Criteria
-- [ ] The rule that selects the touch layout is recorded in a decision record, with its options, and tested
-- [ ] A device that reports no touch events keeps the desktop layout
+- [x] The rule that selects the touch layout is recorded in a decision record, with its options, and tested (DEC-0011; `touch_seen.rs` unit tests, `tests/touch_seen.rs`, `tests/app_touch_seen.rs`)
+- [x] A device that reports no touch events keeps the desktop layout (`touch_seen::tests::a_device_with_no_touch_events_keeps_the_desktop_layout`)
 
 ## Design Notes
 - Propose options through a research agent before deciding, per the owner's instruction (decisions are recorded in docs/decisions).

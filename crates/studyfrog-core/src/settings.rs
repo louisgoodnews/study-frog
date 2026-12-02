@@ -143,6 +143,8 @@ pub struct AppSettings {
     pub companion_off: bool,
     /// Equipped companion skin or accessory identifier (`EPIC-081`).
     pub companion_skin: Option<String>,
+    /// A touch has reached the app on this machine, so the viewer starts in the touch layout (BUG-0063, DEC-0011).
+    pub touch_seen: bool,
 }
 
 /// The most memory-game records kept.

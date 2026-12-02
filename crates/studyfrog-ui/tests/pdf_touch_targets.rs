@@ -131,6 +131,23 @@ fn controls(h: &Harness<'static, App>) -> Vec<(String, f32, f32)> {
 }
 
 #[test]
+fn a_remembered_touch_starts_a_fresh_viewer_in_the_touch_layout() {
+    // BUG-0063, DEC-0011: with touch_seen stored, the viewer is in the touch layout with no touch.
+    let (_d, mut model, _w) = viewer("touch-remembered");
+    model.state.app.touch_seen = true;
+    let mut h = harness(model);
+    h.run_steps(3);
+    let (_, w, ht) = controls(&h)
+        .into_iter()
+        .find(|(n, _, _)| n == "Previous")
+        .expect("the Previous button is shown");
+    assert!(
+        w >= TOUCH_MIN && ht >= TOUCH_MIN,
+        "Previous is {w} x {ht} pt"
+    );
+}
+
+#[test]
 fn touch_layout_every_viewer_control_is_at_least_44_points() {
     let (_d, model, _w) = viewer("touch-targets");
     let mut h = harness(model);

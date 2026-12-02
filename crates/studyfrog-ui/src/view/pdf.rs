@@ -99,7 +99,9 @@ fn toolbar(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>, requested: boo
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     studyfrog_log::log_debug!("ui", "pdf viewer shown");
     let _timer = studyfrog_debug::timed("ui", "pdf draw");
-    pdf_touch::observe(ui.ctx());
+    if pdf_touch::observe(ui.ctx(), state.app.touch_seen) {
+        out.push(Msg::Vault(crate::msg::MsgVault::TouchSeen));
+    }
     write_touch::observe(ui.ctx());
     let stacks = state
         .vault

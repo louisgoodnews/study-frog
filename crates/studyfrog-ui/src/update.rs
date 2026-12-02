@@ -167,6 +167,7 @@ fn step(state: State, msg: Msg) -> (State, Vec<Effect>) {
         Msg::Vault(MsgVault::SetTrackViews(on)) => {
             crate::app_settings_ui::set_track_views(state, on)
         }
+        Msg::Vault(MsgVault::TouchSeen) => crate::app_settings_ui::touch_seen(state),
         Msg::RehearsalEdit(m) => crate::rehearsal_edit::update(state, m),
         Msg::Canvas(m) => crate::canvas_ui::update(state, m),
         Msg::Match(m) => crate::match_ui::update(state, m),

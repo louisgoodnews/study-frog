@@ -136,6 +136,16 @@ pub fn set_track_views(state: State, on: bool) -> (State, Vec<Effect>) {
     (State { app, ..state }, effects)
 }
 
+/// A touch reached the app for the first time: store it, so later launches start in the touch layout (BUG-0063).
+pub fn touch_seen(state: State) -> (State, Vec<Effect>) {
+    let app = AppSettings {
+        touch_seen: true,
+        ..state.app.clone()
+    };
+    let effects = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
+    (State { app, ..state }, effects)
+}
+
 /// The result of storing `app.toml`: a failure is reported, success changes nothing.
 pub fn saved(state: State, result: Result<(), String>) -> (State, Vec<Effect>) {
     match result {
