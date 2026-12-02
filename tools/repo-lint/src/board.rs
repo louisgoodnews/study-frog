@@ -15,7 +15,7 @@ const COLUMNS: [(&str, &str); 6] = [
 ];
 
 /// Maximum simultaneous `in_progress` work items.
-pub const WIP_LIMIT: usize = 3;
+pub const WIP_LIMIT: usize = 10;
 
 const HEADER: &str = "# Board\n\n\
 > Generated from `docs/issues/` by `scripts/board.sh`. **Do not edit by hand.** Change an issue's\n\

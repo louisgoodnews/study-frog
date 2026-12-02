@@ -5,7 +5,7 @@ kept by hand next to the generated [BOARD.md](BOARD.md). The reasons and the dep
 document under [docs/roadmap/](docs/roadmap/) and in [docs/v1.0.0-roadmap.md](docs/v1.0.0-roadmap.md). Tick an item when
 it is done and verified (`scripts/check.sh` passes), and report it to the owner. The owner may reorder the list at any time.
 
-Last updated: 2026-12-02 (721 issues done and 11 not done out of 732 per BOARD.md; 3/3 WIP in progress: STORY-0203, STORY-0269, STORY-0272; EPIC-082 done; EPIC-067 ready with STORY-0201, STORY-0202, STORY-0204 and STORY-0205 done, STORY-0203 in progress; EPIC-083 backlog with STORY-0262 done; EPIC-084 backlog with STORY-0264–0266 and BUG-0061–0063 done; 1.4.0 released 2026-11-26).
+Last updated: 2026-12-02 (721 issues done and 11 not done out of 732 per BOARD.md; 3/10 WIP in progress (DEC-0017): STORY-0203, STORY-0269, STORY-0272; EPIC-082 done; EPIC-067 ready with STORY-0201, STORY-0202, STORY-0204 and STORY-0205 done, STORY-0203 in progress; EPIC-083 backlog with STORY-0262 done; EPIC-084 backlog with STORY-0264–0266 and BUG-0061–0063 done; 1.4.0 released 2026-11-26).
 
 ## Wave 1: start now
 - [x] 1. [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Names with commas cannot be used
@@ -210,7 +210,7 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
 - [ ] [EPIC-067](docs/issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement (`ready`; `STORY-0201`, `STORY-0202`, `STORY-0204` and `STORY-0205` done; `STORY-0203` `in_progress`)
   - [x] [STORY-0201](docs/issues/stories/STORY-0201-reference-runs-on-the-owners-machine-with-identity-recorded.md) Reference runs on the owner's machine (`done`; `TASK-0278` and `TASK-0279` done on `homebox-ref`)
   - [x] [STORY-0202](docs/issues/stories/STORY-0202-regression-rule-compare-two-runs-flag-only-real-large-changes.md) Regression rule (`done`; `TASK-0280`–`TASK-0282` done, regression rule accepted 2026-11-29)
-  - [ ] [STORY-0203](docs/issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines (`in_progress`, WIP 1/3; `DEC-0006` baselines recorded and `fsrs_schedule_100k` idle spread 1.68%, awaiting quiet idle-machine spreads for remaining cases and owner budget decisions)
+  - [ ] [STORY-0203](docs/issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines (`in_progress`, WIP 1/10; `DEC-0006` baselines recorded and `fsrs_schedule_100k` idle spread 1.68%, awaiting quiet idle-machine spreads for remaining cases and owner budget decisions)
   - [x] [STORY-0204](docs/issues/stories/STORY-0204-frame-time-measured-in-the-running-window.md) Frame time measured in the running window (`done`; `TASK-0283` and `TASK-0284` done on `homebox-ref`, `DISPLAY=:0`)
   - [x] [STORY-0205](docs/issues/stories/STORY-0205-allocations-in-render-loops-with-dhat-and-a-profile-of-the-slowest-screen.md) Render-loop allocations with `dhat` and slowest-screen profile (`done`; `TASK-0285` done and AC #1 verified, `TASK-0286` done: profile of `rehearse` recorded with `perf`, caveats in the task)
 
@@ -290,10 +290,10 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
 - [x] [EPIC-082](docs/issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them (`done`; `STORY-0258`–`STORY-0261` done)
 - [ ] [EPIC-083](docs/issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission (`backlog`; 1/5 stories done)
   - [x] [STORY-0262](docs/issues/stories/STORY-0262-spike-local-whisper-on-the-reference-machine.md) Spike: local Whisper on the reference machine (`done`; `DEC-0009` no-go candle, `sherpa-onnx` candidate)
-  - [ ] [STORY-0269](docs/issues/stories/STORY-0269-spike-parakeet-tdt-v3-through-sherpa-onnx.md) Spike: Parakeet TDT v3 through sherpa-onnx (`in_progress`, WIP 2/3; awaiting quiet interleaved batch with `candle` and written go/no-go)
+  - [ ] [STORY-0269](docs/issues/stories/STORY-0269-spike-parakeet-tdt-v3-through-sherpa-onnx.md) Spike: Parakeet TDT v3 through sherpa-onnx (`in_progress`, WIP 2/10; awaiting quiet interleaved batch with `candle` and written go/no-go)
   - [ ] [STORY-0270](docs/issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx (`backlog`; rescoped per `DEC-0014`/`DEC-0015`, gated on `espeak-ng-data` licence check and owner listening check)
   - [ ] [STORY-0271](docs/issues/stories/STORY-0271-adr-speech-runtime.md) ADR: speech runtime, candle against sherpa-onnx (`backlog`; blocked on `STORY-0269` and `STORY-0270`)
-  - [ ] [STORY-0272](docs/issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) Feature: read cards aloud in English (TTS only) (`in_progress`, WIP 3/3; Kokoro `af_heart` RTF 0.661 measured, awaiting `DEC-0016` OOV measurement and owner budget/voice decisions)
+  - [ ] [STORY-0272](docs/issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) Feature: read cards aloud in English (TTS only) (`in_progress`, WIP 3/10; Kokoro `af_heart` RTF 0.661 measured, awaiting `DEC-0016` OOV measurement and owner budget/voice decisions)
 - [ ] [EPIC-084](docs/issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes (`backlog`; 3/6 stories done, `BUG-0061`–`BUG-0063` done)
   - [ ] [STORY-0263](docs/issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options (`review`; research note merged, awaiting owner handwriting samples and recogniser benchmarks)
   - [x] [STORY-0264](docs/issues/stories/STORY-0264-write-strokes-on-a-pdf-page.md) Write strokes on a PDF page and keep them beside the file (`done`)

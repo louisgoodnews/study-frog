@@ -7,6 +7,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Changed
+- **The work-in-progress limit is ten items, not three (DEC-0017)**: `tools/repo-lint` counts stories, tasks, subtasks and bugs in `in_progress` against ten; epics stay outside the count (DEC-0001). `BOARD.md` headings read `(n/10)`.
+
 ### Added
 - **Kokoro v1.0 English voice measured through sherpa-onnx, partly (`STORY-0272`, `docs/benchmarks/kokoro-en-spike-2026-12-02/results.md`)**: voice af_heart on sherpa-onnx v2.0.3; 5 quiet runs of five sentences: RTF median 0.661 (range 0.518 to 0.825), peak RSS about 611 MB. The read-aloud feature, stop control and no-model state are not built; the OOV finding (inflected words are skipped) is recorded for the feature.
 - **Parakeet TDT v3 int8 measured through sherpa-onnx against Whisper small, partly (`STORY-0269`, `docs/benchmarks/parakeet-spike-2026-12-02/results.md`)**: one quiet batch of 5 runs per language, interleaved; Parakeet RTF 0.14 (German) and 0.20 (English) against Whisper small 0.66 and 0.64, German WER 6.8% against 5.1%, English 11.6% against 13.0%. No go or no-go is written (DEC-0009 and STORY-0271 decide); the candle row is not in this batch.
