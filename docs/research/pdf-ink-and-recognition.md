@@ -227,3 +227,11 @@ handwriting image (STORY-0267); whether a cloud recogniser is offered in the fir
 - Azure AI Vision: retention and data-use terms were not read (linked from the Trust Center, not opened).
 - Google Cloud Vision: retention statement absent from the page read; the service's data terms were not opened.
 - Any German or English handwriting accuracy figure: none found.
+
+## 9. Sample plan and error threshold (DEC-0018)
+
+Added 2026-12-02 under DEC-0018 (decided from this research, status accepted), so STORY-0267 criterion 5 has a number to test against.
+
+- **Sample set:** four writers per language (the owner plus three who agree to the fixture in writing), one page of about 10 lines each, written once on paper (scanned at 300 dpi) and, where the hardware allows, once on the touch device. Reference texts are stored in the repository; raw handwriting stays out of git unless a writer agrees. Synthetic samples test the Markdown parse only. CVL (CC BY-NC 3.0) and IAM (non-commercial, registration requested) are external cross-checks, not committed.
+- **Threshold:** per language, on the whole sample set, character error rate at most 8 % and word error rate at most 20 %. German must pass on its own (DEC-0012 go/no-go). A recogniser that misses either bar is rejected and manual entry stays the only path.
+- **Reasoning:** the best published TrOCR figure on IAM is about 3.4 % CER (secondary sources; the paper's table was not read). Own-hand touch samples are expected to be harder, so the bar allows roughly two to two and a half times that. WER runs about two to three times CER for word errors, which gives about 20 %. The reviewer, not the recogniser, is the safety net.
