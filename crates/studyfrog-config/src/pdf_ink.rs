@@ -7,6 +7,7 @@ use std::collections::HashSet;
 use serde::Deserialize;
 
 use crate::error::{ConfigError, config_error, from_toml};
+use crate::pdf_ink_pointer::{POINTER_KINDS, PointerKind, parse_pointer, pointer_name};
 
 /// What is added to the PDF's file name to get its ink file.
 pub const INK_SUFFIX: &str = ".ink.toml";
@@ -52,6 +53,8 @@ pub struct Stroke {
     pub width: f32,
     /// The points in the order they were drawn.
     pub points: Vec<InkPoint>,
+    /// What drew the stroke; `None` for a stroke written before this was recorded.
+    pub pointer: Option<PointerKind>,
 }
 
 /// A whole ink file.
@@ -85,6 +88,8 @@ struct RawStroke {
     color: String,
     width: f32,
     points: Vec<Vec<f32>>,
+    #[serde(default)]
+    pointer: Option<String>,
 }
 
 /// The ink file that belongs to a PDF path.
@@ -133,12 +138,19 @@ fn convert(raw: RawStroke) -> Result<Stroke, ConfigError> {
         .map(|p| point(p))
         .collect::<Option<Vec<_>>>()
         .ok_or_else(|| bad("a point needs x and y, and optionally a time in whole milliseconds"))?;
+    let pointer = match raw.pointer {
+        None => None,
+        Some(name) => Some(parse_pointer(&name).ok_or_else(|| {
+            bad(&format!("unknown pointer \"{name}\", one of {POINTER_KINDS:?}"))
+        })?),
+    };
     Ok(Stroke {
         id,
         page: raw.page - 1,
         color: raw.color,
         width: raw.width,
         points,
+        pointer,
     })
 }
 
@@ -201,8 +213,11 @@ fn render_point(p: &InkPoint) -> String {
 
 fn render_stroke(s: &Stroke) -> String {
     let points: Vec<String> = s.points.iter().map(render_point).collect();
+    let pointer = s
+        .pointer
+        .map_or(String::new(), |k| format!("pointer = \"{}\"\n", pointer_name(k)));
     format!(
-        "\n[[stroke]]\nid = {}\npage = {}\ncolor = \"{}\"\nwidth = {}\npoints = [{}]\n",
+        "\n[[stroke]]\nid = {}\npage = {}\ncolor = \"{}\"\nwidth = {}\npoints = [{}]\n{pointer}",
         s.id,
         s.page + 1,
         s.color,

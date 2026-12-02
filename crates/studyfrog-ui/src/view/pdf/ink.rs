@@ -7,6 +7,7 @@ use crate::msg::Msg;
 use crate::pdf_types::{PdfMsg, PdfView};
 use crate::pdf_ui::ink;
 use crate::pdf_ui::ink_types::{InkMode, InkMsg};
+use crate::view::pdf::write_touch;
 
 fn send(out: &mut Vec<Msg>, m: InkMsg) {
     out.push(Msg::Pdf(PdfMsg::Ink(m)));
@@ -61,17 +62,25 @@ pub fn input(view: &PdfView, response: &Response, rect: Rect, logical: f32, out:
     match view.ink_mode {
         InkMode::Off => {}
         InkMode::Write => {
+            let ctx = &response.ctx;
             if response.drag_started() {
-                let press = response.ctx.input(|i| i.pointer.press_origin());
+                write_touch::set_closed(ctx, false);
+                let press = ctx.input(|i| i.pointer.press_origin());
                 if let Some((x, y)) = press.map(to_page) {
                     send(out, InkMsg::Point(x, y));
                 }
             }
-            if let Some((x, y)) = at.filter(|_| response.dragged()) {
+            // A second finger ends the stroke being drawn; the drag adds no point after it (STORY-0266).
+            if write_touch::second_finger(ctx) && !write_touch::closed(ctx) {
+                write_touch::set_closed(ctx, true);
+                send(out, InkMsg::FinishBy(write_touch::press_kind(ctx)));
+            }
+            if let Some((x, y)) = at.filter(|_| response.dragged() && !write_touch::closed(ctx)) {
                 send(out, InkMsg::Point(x, y));
             }
             if response.drag_stopped() {
-                send(out, InkMsg::Finish);
+                send(out, InkMsg::FinishBy(write_touch::press_kind(ctx)));
+                write_touch::set_closed(ctx, false);
             }
         }
         InkMode::Erase => {

@@ -1,6 +1,7 @@
 //! Messages about the strokes written on the open PDF.
 
 use studyfrog_config::pdf_ink::Stroke;
+use studyfrog_config::pdf_ink_pointer::PointerKind;
 
 /// How a drag on the page is read: not at all (words are selected), as a stroke, or as an eraser.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -27,6 +28,8 @@ pub enum InkMsg {
     Point(f32, f32),
     /// The drag ended: the points collected become a stroke.
     Finish,
+    /// As `Finish`, and the stroke records the kind of pointer that drew it.
+    FinishBy(PointerKind),
     /// Erase the stroke under this point of the shown page, in points.
     Erase(f32, f32),
     /// Remove the last stroke written on the shown page.

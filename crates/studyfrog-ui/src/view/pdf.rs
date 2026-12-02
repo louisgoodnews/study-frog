@@ -2,6 +2,7 @@
 
 pub(super) mod ink;
 mod more_menu;
+mod write_touch;
 mod toolbar_nav;
 use self::more_menu::more;
 use self::toolbar_nav::navigation;
@@ -99,6 +100,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     studyfrog_log::log_debug!("ui", "pdf viewer shown");
     let _timer = studyfrog_debug::timed("ui", "pdf draw");
     pdf_touch::observe(ui.ctx());
+    write_touch::observe(ui.ctx());
     let stacks = state
         .vault
         .as_ref()

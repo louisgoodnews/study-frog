@@ -49,6 +49,7 @@ fn stroke(id: u32, page: usize) -> Stroke {
                 ms: Some(16),
             },
         ],
+        pointer: None,
     }
 }
 

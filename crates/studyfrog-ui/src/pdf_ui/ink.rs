@@ -8,6 +8,7 @@ use studyfrog_config::pdf_ink::{
     DEFAULT_INK_COLOR, DEFAULT_INK_WIDTH, InkPoint, MAX_POINTS, MAX_STROKES, MAX_STROKES_PER_PAGE,
     Stroke,
 };
+use studyfrog_config::pdf_ink_pointer::PointerKind;
 
 use crate::effect::Effect;
 use crate::pdf_types::{PdfEffect, PdfView};
@@ -79,7 +80,7 @@ fn point(state: State, x: f32, y: f32) -> (State, Vec<Effect>) {
     (with(state, view), Vec::new())
 }
 
-fn finish(state: State) -> (State, Vec<Effect>) {
+fn finish(state: State, pointer: Option<PointerKind>) -> (State, Vec<Effect>) {
     let Some(mut view) = state.pdf.clone().filter(|v| !v.ink_draft.is_empty()) else {
         return (state, Vec::new());
     };
@@ -108,6 +109,7 @@ fn finish(state: State) -> (State, Vec<Effect>) {
         color: DEFAULT_INK_COLOR.to_owned(),
         width: DEFAULT_INK_WIDTH,
         points,
+        pointer,
     });
     changed(state, view)
 }
@@ -159,7 +161,8 @@ pub fn update(state: State, msg: InkMsg) -> (State, Vec<Effect>) {
         InkMsg::Saved(Err(e)) => fail(state, format!("Could not save the ink: {e}")),
         InkMsg::SetMode(mode) => set_mode(state, mode),
         InkMsg::Point(x, y) => point(state, x, y),
-        InkMsg::Finish => finish(state),
+        InkMsg::Finish => finish(state, None),
+        InkMsg::FinishBy(pointer) => finish(state, Some(pointer)),
         InkMsg::Erase(x, y) => erase(state, x, y),
         InkMsg::Undo => undo(state),
         InkMsg::ClearPage => clear_page(state),

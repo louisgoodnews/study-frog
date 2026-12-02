@@ -2,7 +2,7 @@
 id: STORY-0266
 type: story
 title: "Writing mode: pen or finger writes without scrolling the page"
-status: backlog
+status: in_progress
 epic: EPIC-084
 parents: ['EPIC-084']
 estimate: 3
@@ -27,11 +27,11 @@ scroll the page.
 - Put undo, clear page and the toggle at touch-target size.
 
 ## Acceptance Criteria
-- [ ] Touch drag in write mode strokes and does not pan or zoom
-- [ ] Pinch and pan outside write mode still work
-- [ ] A second touch ends the stroke, adds no point
-- [ ] Undo, clear and the toggle are touch-sized
-- [ ] Pointer type is recorded per stroke input, tested
+- [x] Touch drag in write mode strokes and does not pan or zoom (evidence: `tests/pdf_write_touch.rs`, `touch_drag_in_write_mode_strokes_and_does_not_pan_or_zoom`; with the pin disabled the page moves 80 x 50 pt, so the test bites)
+- [x] Pinch and pan outside write mode still work (evidence: `tests/pdf_touch.rs`, 5 tests pass unchanged)
+- [x] A second touch ends the stroke, adds no point (evidence: `tests/pdf_write_touch.rs`, `a_second_finger_ends_the_stroke_and_adds_no_point`; with the close disabled the test fails)
+- [x] Undo, clear and the toggle are touch-sized (evidence: `tests/pdf_touch_targets.rs` measures Write, Undo and Clear page at 44 pt or more in the touch layout, from STORY-0265; this story did not change their sizes)
+- [ ] Pointer type is recorded per stroke input, tested. Recorded and tested as `mouse` or `touch` (`pointer` in the ink file). "Recognised as pen" is open: no pen path exists in v1, and the decision is pending in `docs/decisions/DEC-0010-pen-detection-for-write-mode.md`.
 
 ## Design Notes
 - Write mode is the mode from STORY-0264; this story only changes what a touch does inside it.

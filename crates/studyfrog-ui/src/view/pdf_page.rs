@@ -88,9 +88,18 @@ pub fn draw(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let gesture = ui.input(|i| pdf_touch::read(i, origin));
     let (_, now) = layout(view, avail, ppp, page, max_side);
     let prev = pdf_touch::scroll_offset(ui);
-    let touch = pdf_touch::touch_frame(view, gesture, prev, now, |z| {
-        layout_at(z, avail, ppp, page, max_side).1
-    });
+    // In write mode a touch writes (STORY-0266): it neither pans nor zooms, so the page keeps its place.
+    let pinned = view.ink_mode == InkMode::Write && gesture.is_some();
+    let touch = if pinned {
+        Some(pdf_touch::TouchFrame {
+            zoom: view.zoom,
+            offset: prev,
+        })
+    } else {
+        pdf_touch::touch_frame(view, gesture, prev, now, |z| {
+            layout_at(z, avail, ppp, page, max_side).1
+        })
+    };
     let zoom = touch.map_or(view.zoom, |t| t.zoom);
     if zoom != view.zoom {
         out.push(Msg::Pdf(PdfMsg::SetZoom(zoom)));
@@ -145,8 +154,14 @@ pub fn draw(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         }
         page_text(view, ui);
     });
+    // A pinned page keeps the offset it was given, so a drag that scrolls anyway does not carry over.
+    let kept = if pinned {
+        prev
+    } else {
+        shown.state.unclamped_offset()
+    };
     ui.ctx()
-        .data_mut(|d| d.insert_temp(pdf_touch::offset_key(ui), shown.state.unclamped_offset()));
+        .data_mut(|d| d.insert_temp(pdf_touch::offset_key(ui), kept));
 }
 
 /// The page's text as plain, selectable text, for screen readers and for copying.

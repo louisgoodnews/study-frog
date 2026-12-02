@@ -16,6 +16,7 @@ fn stroke(id: u32, page: usize, points: Vec<InkPoint>) -> Stroke {
         color: "black".into(),
         width: 1.5,
         points,
+        pointer: None,
     }
 }
 
