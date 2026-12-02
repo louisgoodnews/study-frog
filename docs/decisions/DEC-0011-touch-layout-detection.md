@@ -2,8 +2,8 @@
 id: DEC-0011
 type: decision
 title: "How the app knows a layout is touch-capable (BUG-0063)"
-status: proposed
-decided_by: pending
+status: accepted
+decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
 date: 2026-12-02
 related: [BUG-0063, STORY-0265]
 ---
@@ -127,7 +127,7 @@ layout is on from the first frame. Later, the setting from A can override Auto.
 
 ## Decision
 
-Pending owner acceptance.
+Accepted 2026-12-02 as recommended in this record; see Consequences for what it means for the work items.
 
 **Recommendation: Option D, in two steps.**
 

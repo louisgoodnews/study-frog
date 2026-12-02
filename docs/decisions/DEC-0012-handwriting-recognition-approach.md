@@ -1,8 +1,8 @@
 ---
 id: DEC-0012
 title: "Handwriting recognition approach for converting ink to a reviewed Markdown note"
-status: proposed
-decided_by: pending
+status: accepted
+decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
 date: 2026-12-02
 related: [STORY-0267, STORY-0268, EPIC-084]
 ---
@@ -122,7 +122,7 @@ were not confirmed on a primary page in this pass. Claims taken from the researc
 
 ## Decision
 
-Pending owner acceptance.
+Accepted 2026-12-02 as recommended in this record; see Consequences for what it means for the work items.
 
 Recommendation, for the owner to accept or reject:
 
