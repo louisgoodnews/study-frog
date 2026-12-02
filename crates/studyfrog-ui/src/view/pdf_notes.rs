@@ -19,8 +19,12 @@ pub fn color_of(name: &str) -> Color32 {
     Color32::from_rgb((r * 255.0) as u8, (g * 255.0) as u8, (b * 255.0) as u8)
 }
 
+/// The side of a colour swatch on the desktop layout, in points: the DEC-0008 floor of 24 pt (BUG-0062).
+/// The touch layout raises it to 44 pt through `pdf_touch::min_height`.
+pub const SWATCH_DESKTOP: f32 = 24.0;
+
 fn swatch(ui: &mut egui::Ui, name: &str, selected: bool) -> egui::Response {
-    let side = pdf_touch::min_height(22.0, pdf_touch::active(ui.ctx()));
+    let side = pdf_touch::min_height(SWATCH_DESKTOP, pdf_touch::active(ui.ctx()));
     let (rect, response) = ui.allocate_exact_size(Vec2::splat(side), Sense::click());
     let stroke = if selected {
         ui.visuals().selection.stroke
