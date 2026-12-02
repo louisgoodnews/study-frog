@@ -1,0 +1,1 @@
+pdf_500_pages/render_one_page_at_2x: runs=10 mean=17.3555 ms cv=2.43% spread=8.30%

@@ -1,0 +1,1 @@
+pdf_500_pages/all_text: runs=10 mean=663.1020 ms cv=1.84% spread=6.48%

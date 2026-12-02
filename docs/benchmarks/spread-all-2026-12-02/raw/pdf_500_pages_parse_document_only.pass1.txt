@@ -1,0 +1,1 @@
+pdf_500_pages/parse_document_only: runs=10 mean=0.9209 ms cv=6.19% spread=14.89%
