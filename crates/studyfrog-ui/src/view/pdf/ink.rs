@@ -7,6 +7,7 @@ use crate::msg::Msg;
 use crate::pdf_types::{PdfMsg, PdfView};
 use crate::pdf_ui::ink;
 use crate::pdf_ui::ink_types::{InkMode, InkMsg};
+use crate::pdf_ui::review_types::ReviewMsg;
 use crate::view::pdf::write_touch;
 
 fn send(out: &mut Vec<Msg>, m: InkMsg) {
@@ -49,6 +50,15 @@ pub fn bar(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             .clicked()
         {
             send(out, InkMsg::ClearPage);
+        }
+        if ui
+            .add_enabled(here, egui::Button::new("Convert page"))
+            .on_hover_text(
+                "Opens a review: type the text of this page's handwriting, then Save makes a note.",
+            )
+            .clicked()
+        {
+            out.push(Msg::Pdf(PdfMsg::Review(ReviewMsg::Open)));
         }
     });
 }

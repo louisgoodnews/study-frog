@@ -230,6 +230,7 @@ pub fn step(shot: &mut Shot, model: &mut Model, ui: &egui::Ui) -> Vec<crate::eff
         effects.extend(self::exam::play(model, name));
         effects.extend(self::recall::play(model, name));
         effects.extend(self::pdf::ink_draw(model, name));
+        effects.extend(self::pdf::review_open(model, name));
     }
     if shot.frames == SETTLE + DRAW && self::pdf::waiting(model, shot.waited) {
         shot.frames -= 1; // the PDF's pictures are still being drawn by the worker
