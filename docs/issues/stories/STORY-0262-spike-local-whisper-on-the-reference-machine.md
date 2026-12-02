@@ -2,7 +2,7 @@
 id: STORY-0262
 type: story
 title: "Spike: local Whisper on the reference machine"
-status: in_progress
+status: review
 epic: EPIC-083
 parents: ['EPIC-083']
 estimate: 3
@@ -51,3 +51,6 @@ decide the push-to-talk budget (follow-up 5) and whether Parakeet or Kokoro spik
   higher peak memory). sherpa-onnx is the candidate for the ADR (EPIC-083 follow-up 4), with its German WER as the open point.
   Neither runtime meets the push-to-talk budget for a 10-second answer; int8 weights are not measured.
 - The earlier contended batch (load 9 to 36) is kept in the same results file as a record.
+
+## Review status (2026-12-02)
+All criteria are ticked with their evidence. The story is in review, not done, because its parent EPIC-083 cannot be done until its follow-up stories STORY-0269, STORY-0270 and STORY-0271 are done. It holds no WIP slot while in review.
