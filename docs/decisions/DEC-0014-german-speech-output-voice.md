@@ -1,9 +1,9 @@
 ---
 id: DEC-0014
 title: "German speech output voice"
-status: proposed
+status: accepted
 date: 2026-12-02
-decided_by: pending
+decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
 related: [STORY-0270, EPIC-083]
 ---
 
@@ -87,7 +87,7 @@ Verification key used below:
   for read-aloud.
 
 ## Decision
-**Pending owner acceptance.** Status `proposed`, decided by `pending`.
+**Accepted 2026-12-02 as recommended in this record: English-only read-aloud now; a German Piper spike later, after the eSpeak data licence is checked.
 
 **Recommendation (for the owner to accept or reject): Option C now, with Option B as the German follow-up spike.**
 Reasons:
