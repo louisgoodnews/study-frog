@@ -2,7 +2,7 @@
 id: BUG-0061
 type: bug
 title: "The selected Write button in the PDF viewer has no visible selected state in dark theme"
-status: backlog
+status: done
 epic: EPIC-084
 parents: []
 estimate: 1
@@ -20,8 +20,8 @@ selected Write button shows no visible selected state; in light theme it is high
 Give the selected toolbar button a dark-theme selected state (the theme token used for selected buttons elsewhere).
 
 ## Acceptance Criteria
-- [ ] In dark theme the Write button shows a selected state that is distinct from the unselected state, checked in a 1280x800 screenshot
-- [ ] The light theme selected state is unchanged
+- [x] In dark theme the Write button shows a selected state that is distinct from the unselected state, checked in a 1280x800 screenshot
+- [x] The light theme selected state is unchanged
 
 ## Design Notes
 - Use the existing selected-button token; do not add a colour.
