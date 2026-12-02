@@ -1,0 +1,63 @@
+---
+id: STORY-0272
+type: story
+title: "Feature: read cards aloud in English (TTS only)"
+status: backlog
+epic: EPIC-083
+parents: ['EPIC-083']
+estimate: 5
+labels: [m14, slm]
+acceptance_criteria:
+  - "The English voice is one named model from the official hexgrad/Kokoro-82M release, with its voice id, model version, source URL and SHA-256 of each file recorded, and the URL of the model repository's licence file recorded as read"
+  - "A card's English text is read aloud through the sherpa-onnx release of STORY-0269, or the results file records why not"
+  - "Real-time factor is recorded as a median over 5 runs for a fixed English text (five sentences of 10 to 15 words, written into the results file), with the range and the 1-minute load before each run, every run started at a 1-minute load of 2.0 or less; the read-aloud budget is proposed from that median and set only by the owner"
+  - "Playback can be stopped: a test shows that the stop control ends the output and that no further audio is queued for the card"
+  - "With default settings, no network call is made while a card is read aloud: a test with network access disabled passes"
+  - "When the voice model is not installed, the card shows its text, the read-aloud control is disabled with a message, and a test shows that no error dialog is raised"
+  - "No audio file is written to the vault or to git: a test shows that the output directory is empty after a read"
+---
+
+## Context
+EPIC-083 follow-up 6, filed by DEC-0015 (2026-12-02). DEC-0014 accepted English-only read-aloud now, because the official
+Kokoro v1.0 release has an English voice set under Apache-2.0 and the owner's English read-aloud does not wait for the German
+decision. The German path is the Piper spike (STORY-0270). The English measurement is its own, so the English budget does not
+wait for a German figure.
+
+Kokoro's model card excludes synthetic audio from open TTS models and custom voice clones from its training data, and states
+"permissive and non-copyrighted audio only" (DEC-0014, Option C; spike results, section 2). The English voice is taken from
+the official release only, not from a community fine-tune.
+
+## Description
+- Use one named English voice of the official Kokoro-82M model, and record the voice id, model version, file hashes and the
+  source URLs (model card, licence file of the repository, and the upstream code LICENSE).
+- Read a card's English text aloud through the sherpa-onnx runtime of STORY-0269.
+- Measure real-time factor on the reference machine, and propose a read-aloud budget from the median. The owner sets the budget.
+- Provide a stop control and a no-model state that keeps the card readable.
+- Keep all speech offline by default: no network call and no audio file kept on disk.
+
+## Acceptance Criteria
+- [ ] The English voice is one named model from the official hexgrad/Kokoro-82M release, with its voice id, model version, source URL and SHA-256 of each file recorded, and the URL of the model repository's licence file recorded as read
+- [ ] A card's English text is read aloud through the sherpa-onnx release of STORY-0269, or the results file records why not
+- [ ] Real-time factor is recorded as a median over 5 runs for a fixed English text (five sentences of 10 to 15 words, written into the results file), with the range and the 1-minute load before each run, every run started at a 1-minute load of 2.0 or less; the read-aloud budget is proposed from that median and set only by the owner
+- [ ] Playback can be stopped: a test shows that the stop control ends the output and that no further audio is queued for the card
+- [ ] With default settings, no network call is made while a card is read aloud: a test with network access disabled passes
+- [ ] When the voice model is not installed, the card shows its text, the read-aloud control is disabled with a message, and a test shows that no error dialog is raised
+- [ ] No audio file is written to the vault or to git: a test shows that the output directory is empty after a read
+
+## Design Notes
+- Benchmark plan (`docs/contributing/BENCHMARKING.md`): the same batch rules as STORY-0269 and STORY-0270 (machine identity,
+  quiet gate before every run, 5 runs, medians with ranges, load and busy count in each header), results under
+  `docs/benchmarks/speech-spike-<date>-kokoro-en/`.
+- Speech output has no budget in BENCHMARKING.md yet. The measurement proposes one; it does not set it.
+- The model is downloaded through the wizard's rules (size and source shown, a click, SHA-256, retry), which is EPIC-083 follow-up 7.
+- Time to first audio is measured by this story only if the feature is built; the spike STORY-0270 does not claim it.
+
+## Dependencies
+- EPIC-083 (research note, privacy position and consent model).
+- DEC-0014 (English-only read-aloud now) and DEC-0015 (this filing).
+- STORY-0269 (the sherpa-onnx release used for speech output). STORY-0262 (the runtime and the quiet-batch method) is `in_progress`.
+- EPIC-067 (reference machine and benchmark rules).
+
+## Open Questions
+- The budget for read-aloud is the owner's decision, set from the median in criterion 3.
+- The voice choice within the official Kokoro English voices is the owner's decision; the story records the one named voice it uses.

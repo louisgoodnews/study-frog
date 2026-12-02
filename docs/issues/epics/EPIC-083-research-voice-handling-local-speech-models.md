@@ -71,6 +71,10 @@ StudyFrog has a local model path (the assistant and the classroom run on Ollama-
   7. **Settings and consent.** Speech model download under the wizard rules (size, source, SHA-256, retry) and the
      remote-provider consent switch if a remote speech service is ever added.
 
+- **2026-12-02 DEC-0015 (option b, accepted).** `STORY-0270` is rescoped to the eSpeak-ng-gated German Piper spike (through
+  sherpa-onnx, GPL-3.0 engine not linked) and moves from blocked to backlog. `STORY-0272` (filed, backlog) is English read-aloud
+  with the official Kokoro-82M English voice, the follow-up 6 item. Both follow DEC-0014.
+
 ## Open Questions
 - Resolved 2026-11-29 by the owner: German, then English.
 - Is an always-listening mode in scope, or only push-to-talk?
