@@ -5388,6 +5388,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "studyfrog-speech"
+version = "1.4.0"
+dependencies = [
+ "sha2",
+]
+
+[[package]]
 name = "studyfrog-srs"
 version = "1.4.0"
 dependencies = [

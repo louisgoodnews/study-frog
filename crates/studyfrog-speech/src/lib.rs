@@ -1,0 +1,15 @@
+//! Read-aloud for English cards (STORY-0272, DEC-0014, DEC-0020, ADR 0016).
+//!
+//! The voice is the pinned Kokoro-82M English voice (`af_heart`), run by the official sherpa-onnx release binary.
+//! Synthesis writes a WAV file in a private work directory; the samples are read into memory and the file is deleted
+//! before anything is played. No audio file is kept in the vault, in git or in the work directory after a read.
+//!
+//! No network call is made here: the crate has no network dependency, and the runtime and the model are local files.
+
+pub mod model;
+pub mod runner;
+pub mod wav;
+
+pub use model::{ModelState, check_installed};
+pub use runner::{SpeechError, SpeechPaths, synthesise};
+pub use wav::Clip;

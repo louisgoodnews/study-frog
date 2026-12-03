@@ -15,6 +15,7 @@ members = [
     "crates/studyfrog-pdf",
     "crates/studyfrog-net",
     "crates/studyfrog-candle",
+    "crates/studyfrog-speech",
     "crates/studyfrog-report",
     "crates/studyfrog-achieve",
     "crates/studyfrog-board",
@@ -56,6 +57,7 @@ pdf_oxide = { version = "0.3", default-features = false, features = ["icc"] }
 lopdf = "0.46"
 studyfrog-net = { path = "crates/studyfrog-net" }
 studyfrog-candle = { path = "crates/studyfrog-candle" }
+studyfrog-speech = { path = "crates/studyfrog-speech" }
 studyfrog-report = { path = "crates/studyfrog-report" }
 studyfrog-achieve = { path = "crates/studyfrog-achieve" }
 studyfrog-board = { path = "crates/studyfrog-board" }
