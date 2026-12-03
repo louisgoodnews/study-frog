@@ -44,6 +44,14 @@ the official release only, not from a community fine-tune.
 - [ ] When the voice model is not installed, the card shows its text, the read-aloud control is disabled with a message, and a test shows that no error dialog is raised
 - [ ] No audio file is written to the vault or to git: a test shows that the output directory is empty after a read
 
+## Progress (2026-12-03)
+- Engine in `crates/studyfrog-speech`: model check (presence and recorded size, hashes at install), WAV reader for the runtime's
+  16-bit mono output, and a runner that deletes its WAV on every path. Tests: 4 model, 4 runner (fake runtime), 3 WAV,
+  1 real read ignored by default (`tests/real_runtime.rs`), which passed once through the installed release and model, inside a
+  network namespace with no network.
+- Still open: playback with a stop control (rodio, DEC-0020), the card control and the no-model message in the UI, and the
+  check that the output directory is empty while playing (the engine deletes the file before playback, so that holds by construction).
+
 ## Design Notes
 - Benchmark plan (`docs/contributing/BENCHMARKING.md`): the same batch rules as STORY-0269 and STORY-0270 (machine identity,
   quiet gate before every run, 5 runs, medians with ranges, load and busy count in each header), results under

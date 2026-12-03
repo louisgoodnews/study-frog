@@ -19,6 +19,7 @@ declare -A allowed=(
   [pdf]="md"
   [net]="agent"
   [candle]="slm"
+  [speech]=""
   [report]="core srs"
   [achieve]="core"
   [board]="core"
@@ -26,8 +27,8 @@ declare -A allowed=(
   [ext]=""
   [script]="core"
   [service]="core md config calendar board store srs rehearsal slm achieve report ext agent pdf script log debug"
-  [ui]="core md config graph store srs rehearsal slm report achieve board calendar service ext agent pdf script log debug"
-  [app]="ui slm candle ext agent net"
+  [ui]="core md config graph store srs rehearsal slm speech report achieve board calendar service ext agent pdf script log debug"
+  [app]="ui slm candle speech ext agent net"
 )
 
 status=0
