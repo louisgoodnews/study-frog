@@ -36,7 +36,7 @@ the official release only, not from a community fine-tune.
 - Keep all speech offline by default: no network call and no audio file kept on disk.
 
 ## Acceptance Criteria
-- [ ] The English voice is one named model from the official hexgrad/Kokoro-82M release, with its voice id, model version, source URL and SHA-256 of each file recorded, and the URL of the model repository's licence file recorded as read
+- [x] The English voice is one named model from the official hexgrad/Kokoro-82M release, with its voice id, model version, source URL and SHA-256 of each file recorded, and the URL of the model repository's licence file recorded as read (voice `af_heart`, speaker 3, Kokoro-82M v1.0; file SHA-256s in `docs/benchmarks/kokoro-en-spike-2026-12-02/results.md` section 1; the repository's LICENSE URL returns 404, so the licence is read from the model card field and the upstream code LICENSE, accepted by the owner in `DEC-0020`)
 - [ ] A card's English text is read aloud through the sherpa-onnx release of STORY-0269, or the results file records why not
 - [x] Real-time factor is recorded as a median over 5 runs for a fixed English text (five sentences of 10 to 15 words, written into the results file), with the range and the 1-minute load before each run, every run started at a 1-minute load of 2.0 or less; the read-aloud budget is proposed from that median and set only by the owner
 - [ ] Playback can be stopped: a test shows that the stop control ends the output and that no further audio is queued for the card
