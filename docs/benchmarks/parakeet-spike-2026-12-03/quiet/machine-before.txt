@@ -1,0 +1,5 @@
+10.52 15.83 22.31 1/960 112231
+CPU(s):                                  8
+Thread(s) pro Kern:                      2
+powersave
+0
