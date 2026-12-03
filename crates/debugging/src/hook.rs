@@ -1,0 +1,64 @@
+//! The panic hook: writes a crash report, logs the panic, then runs the hook installed before it.
+
+use std::panic::PanicHookInfo;
+use std::path::PathBuf;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+use studyfrog_logging::error;
+
+use crate::crash::{CrashReport, write};
+
+/// What the panic hook needs to know about the application.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct HookSettings {
+    /// Directory that receives crash reports.
+    pub report_dir: PathBuf,
+    /// Application version, copied into each report.
+    pub version: String,
+    /// Command-line arguments, copied into each report.
+    pub arguments: Vec<String>,
+}
+
+/// Installs the panic hook.
+///
+/// After this call, every panic writes a crash report to `settings.report_dir`, logs an error
+/// through the logging crate, and then runs the hook that was installed before. The panic still
+/// unwinds as it would have without the hook.
+pub fn install(settings: HookSettings) {
+    let previous = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        let report = report_of(info, &settings);
+        match write(&settings.report_dir, &report, std::process::id()) {
+            Ok(path) => error!(report = %path.display(), "panic: {}", report.message),
+            Err(problem) => {
+                error!(%problem, "panic, and its report could not be written: {}", report.message)
+            }
+        }
+        previous(info);
+    }));
+}
+
+/// Builds the crash report for one panic from the hook's information.
+#[must_use]
+pub fn report_of(info: &PanicHookInfo<'_>, settings: &HookSettings) -> CrashReport {
+    let payload = info.payload();
+    let message = payload
+        .downcast_ref::<&str>()
+        .map(|text| text.to_string())
+        .or_else(|| payload.downcast_ref::<String>().cloned())
+        .unwrap_or_else(|| "panic with a non-text payload".to_string());
+    let location = info.location().map_or_else(
+        || "unknown location".to_string(),
+        |place| format!("{}:{}:{}", place.file(), place.line(), place.column()),
+    );
+    CrashReport {
+        version: settings.version.clone(),
+        unix_seconds: SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_or(0, |elapsed| elapsed.as_secs()),
+        arguments: settings.arguments.clone(),
+        message,
+        location,
+        backtrace: std::backtrace::Backtrace::force_capture().to_string(),
+    }
+}

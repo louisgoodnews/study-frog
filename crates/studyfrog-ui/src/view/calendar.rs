@@ -20,7 +20,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// The calendar of one stack (`Some`) or of everything (`None`): the same month grid, day list and form.
 pub fn draw_scoped(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let _timer = studyfrog_debug::timed("ui", "calendar draw");
+    let _timer = studyfrog_debugging::timed("ui", "calendar draw");
     let p = &state.planner;
     if !p.loaded {
         ui.heading("Calendar");
@@ -28,7 +28,7 @@ pub fn draw_scoped(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &m
         return;
     }
     let name = calendar_view_mode_name(p.view_mode);
-    studyfrog_log::log_debug!("ui", "calendar view shown"; view = name);
+    studyfrog_logging::debug!(view = %name, "calendar view shown");
     if scope.is_none() {
         calendar_header::headline(state, ui);
         ui.add_space(8.0);

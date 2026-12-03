@@ -41,7 +41,7 @@ pub fn confirm_pull(mut state: State) -> (State, Vec<Effect>) {
     };
     state.wizard.pulling = true;
     state.wizard.pull_error = None;
-    studyfrog_log::log_info!("ui.wizard", "model download confirmed by the user");
+    studyfrog_logging::info!("model download confirmed by the user");
     (state, vec![Effect::Wizard(WizardEffect::PullModel(name))])
 }
 
@@ -50,15 +50,14 @@ pub fn pulled(mut state: State, result: Result<(), String>) -> (State, Vec<Effec
     state.wizard.pulling = false;
     match result {
         Ok(()) => {
-            studyfrog_log::log_info!(
-                "ui.wizard",
-                "model download finished; the Ollama service is checked again"
+            studyfrog_logging::info!(
+                "model download finished; the Ollama service is checked again",
             );
             state.wizard.pull_error = None;
             ollama_update(state, OllamaMsg::Refresh)
         }
         Err(e) => {
-            studyfrog_log::log_warn!("ui.wizard", "model download failed: {}", e);
+            studyfrog_logging::warn!("model download failed: {}", e);
             state.wizard.pull_error = Some(e);
             (state, Vec::new())
         }

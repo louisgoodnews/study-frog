@@ -63,7 +63,18 @@ fn control_policy(args: &[String]) -> Option<studyfrog_ui::control_cmd::ControlP
     Some(policy)
 }
 
+/// Starts logging to stderr at info level, with scope directives from `STUDYFROG_LOG` (DEC-0023).
+/// Logging is optional: when it cannot start, the app runs without it.
+fn start_logging() -> Option<studyfrog_logging::Guard> {
+    let env = std::env::var("STUDYFROG_LOG").ok();
+    let config = studyfrog_logging::apply_env_value(studyfrog_logging::LogConfig::default(), env);
+    studyfrog_logging::init(&config)
+        .inspect_err(|e| eprintln!("studyfrog: logging is off: {e}"))
+        .ok()
+}
+
 fn main() -> ExitCode {
+    let _logging = start_logging();
     let args: Vec<String> = std::env::args().collect();
     if args.iter().skip(1).any(|a| a == "--mcp-http") {
         return ExitCode::from(studyfrog_app::mcp_http::run(&args));

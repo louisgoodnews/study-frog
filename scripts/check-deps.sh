@@ -8,8 +8,9 @@ declare -A allowed=(
   [core]=""
   [config]="core"
   [graph]=""
-  [log]=""
-  [debug]="log"
+  [logging]=""
+  [debugging]="logging"
+  [cli]="logging debugging"
   [md]="core"
   [store]="core md config calendar board"
   [srs]="core"
@@ -26,14 +27,16 @@ declare -A allowed=(
   [calendar]="core"
   [ext]=""
   [script]="core"
-  [service]="core md config calendar board store srs rehearsal slm achieve report ext agent pdf script log debug"
-  [ui]="core md config graph store srs rehearsal slm speech report achieve board calendar service ext agent pdf script log debug"
-  [app]="ui slm candle speech ext agent net"
+  [service]="core md config calendar board store srs rehearsal slm achieve report ext agent pdf script logging debugging"
+  [ui]="core md config graph store srs rehearsal slm speech report achieve board calendar service ext agent pdf script logging debugging"
+  [app]="ui slm candle speech ext agent net logging"
 )
 
 status=0
 for crate in "${!allowed[@]}"; do
+  # The standard crates (docs/rules/rust.md) live in crates/<name>/, the others in crates/studyfrog-<name>/.
   manifest="crates/studyfrog-$crate/Cargo.toml"
+  [ -f "crates/$crate/Cargo.toml" ] && manifest="crates/$crate/Cargo.toml"
   [ -f "$manifest" ] || { echo "missing $manifest"; status=1; continue; }
   deps=$(sed -n '/^\[\(dev-\|build-\)\?dependencies\]/,/^\[/p' "$manifest" \
     | grep -oE '^studyfrog-[a-z]+' | sed 's/^studyfrog-//' || true)

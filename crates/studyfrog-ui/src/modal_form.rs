@@ -121,11 +121,10 @@ pub(crate) fn create_effect(f: &CreateForm) -> EffectImport {
     let text = body_of(f);
     if f.kind == NewKind::Question && f.answer_type != AnswerType::Open {
         let options = option_count(&text);
-        studyfrog_log::log_info!(
-            "ui.choice",
+        studyfrog_logging::info!(
             "choice item created: {} with {} option line(s)",
             answer_type_name(f.answer_type),
-            options
+            options,
         );
     }
     EffectImport::CreateItem {

@@ -50,14 +50,13 @@ pub fn grade_choice_answer(
         ServiceError::Invalid("the choice block has no correct option".to_owned())
     })?;
     let mode = if grade.multiple { "multiple" } else { "single" };
-    studyfrog_log::log_info!(
-        "choice",
+    studyfrog_logging::info!(
+        correct = %grade.correct,
+        fraction = %grade.fraction,
+        scheme = %choice_grading_name(scheme),
+        mode = %mode,
         "choice answer graded for {:?}",
-        uid;
-        correct = grade.correct,
-        fraction = grade.fraction,
-        scheme = choice_grading_name(scheme),
-        mode = mode
+        uid,
     );
     let verdict = verdict_of(grade.fraction);
     let score = Score {
@@ -104,7 +103,7 @@ fn choice_block(doc: &Doc, uid: Uid) -> Result<ChoiceBlock, ServiceError> {
         }
     };
     let block = parse_choice(text).map_err(|e| {
-        studyfrog_log::log_warn!("choice", "rejected choice block for {:?}: {}", uid, e);
+        studyfrog_logging::warn!("rejected choice block for {:?}: {}", uid, e);
         ServiceError::Invalid(format!("choice block: {e}"))
     })?;
     let shape = if is_multiple(&block) {
@@ -112,24 +111,23 @@ fn choice_block(doc: &Doc, uid: Uid) -> Result<ChoiceBlock, ServiceError> {
     } else {
         "single"
     };
-    studyfrog_log::log_debug!(
-        "choice",
+    studyfrog_logging::debug!(
         "parsed {} options, {} correct, {}",
         block.options.len(),
         correct_count(&block),
-        shape
+        shape,
     );
-    studyfrog_debug::check(
+    studyfrog_debugging::check(
         "choice",
         block.options.len() >= 2,
         "a choice block needs at least two options",
     );
-    studyfrog_debug::dump("choice", "parsed choice block", &block);
+    studyfrog_debugging::dump("choice", "parsed choice block", &block);
     Ok(block)
 }
 
 /// [`grade_choice_with`] timed at Debug level.
 fn grade_timed(key: &ChoiceKey, picked: &[bool], scheme: ChoiceGrading) -> Option<ChoiceGrade> {
-    let _timer = studyfrog_debug::timed("choice", "grade");
+    let _timer = studyfrog_debugging::timed("choice", "grade");
     grade_choice_with(key, picked, scheme)
 }

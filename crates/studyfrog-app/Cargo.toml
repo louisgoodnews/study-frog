@@ -12,6 +12,7 @@ workspace = true
 
 [dependencies]
 studyfrog-ui.workspace = true
+studyfrog-logging.workspace = true
 studyfrog-agent.workspace = true
 studyfrog-net.workspace = true
 studyfrog-slm.workspace = true

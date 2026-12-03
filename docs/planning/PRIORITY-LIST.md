@@ -6,19 +6,25 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 
 | # | ID | Title | Type | Priority | Severity | Status | Blocked by |
 |---|----|-------|------|----------|----------|--------|------------|
-| 1 | [EPIC-085](issues/epics/EPIC-085-adopt-the-agentic-starter-structure.md) | Adopt the agentic starter structure | epic | high | - | in-progress | - |
-| 2 | [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) | Provisional budgets replaced by measured baselines on the owner's machine | story | high | - | in-progress | - |
-| 3 | [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) | Research: stroke format and handwriting recognition options | story | high | - | in-progress | - |
-| 4 | [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) | Convert handwriting to a reviewed Markdown note | story | high | - | in-progress | - |
-| 5 | [STORY-0272](issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) | Feature: read cards aloud in English (TTS only) | story | high | - | in-progress | - |
-| 6 | [TASK-0322](issues/tasks/TASK-0322-reconcile-standard-crates.md) | Reconcile the template's standard crates | task | high | - | backlog | - |
-| 7 | [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) | Performance benchmarking and continuous improvement | epic | medium | - | ready | - |
-| 8 | [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) | Research into voice handling: local models for speech comprehension and emission | epic | medium | - | backlog | - |
-| 9 | [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) | PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes | epic | medium | - | backlog | - |
-| 10 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 718 source files are over the 150-line limit | gap | medium | - | open | - |
-| 11 | [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) | 2,534 top-level items have no doc comment or source page | gap | medium | - | open | - |
-| 12 | [GAP-012](issues/gaps/GAP-012-workspace-does-not-build-on-windows.md) | The workspace does not build on Windows, so the gate cannot run there | gap | medium | - | open | - |
-| 13 | [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) | Opt-in cloud handwriting recognition under the provider rules | story | medium | - | backlog | - |
-| 14 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | backlog | - |
-| 15 | [STORY-0271](issues/stories/STORY-0271-adr-speech-runtime.md) | ADR: speech runtime, candle against sherpa-onnx | story | medium | - | backlog | - |
-| 16 | [GAP-011](issues/gaps/GAP-011-inline-unit-tests.md) | Unit tests are inline instead of in each module's tests/ directory | gap | low | - | open | - |
+| 1 | [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) | Provisional budgets replaced by measured baselines on the owner's machine | story | high | - | in-progress | - |
+| 2 | [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) | Research: stroke format and handwriting recognition options | story | high | - | in-progress | - |
+| 3 | [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) | Convert handwriting to a reviewed Markdown note | story | high | - | in-progress | - |
+| 4 | [STORY-0272](issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) | Feature: read cards aloud in English (TTS only) | story | high | - | in-progress | - |
+| 5 | [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) | Performance benchmarking and continuous improvement | epic | medium | - | ready | - |
+| 6 | [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) | Research into voice handling: local models for speech comprehension and emission | epic | medium | - | backlog | - |
+| 7 | [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) | PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes | epic | medium | - | backlog | - |
+| 8 | [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) | Log levels cannot be changed in a running process | gap | medium | - | open | - |
+| 9 | [GAP-003](issues/gaps/GAP-003-config-from-file-and-flags.md) | Logging configuration cannot be loaded from a file or from cli flags | gap | medium | - | open | - |
+| 10 | [GAP-004](issues/gaps/GAP-004-spans-and-context.md) | Spans and context are not re-exported by the logging crate | gap | medium | - | open | - |
+| 11 | [GAP-006](issues/gaps/GAP-006-crash-report-content.md) | Crash reports omit the redacted configuration and recent log lines | gap | medium | - | open | - |
+| 12 | [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) | Redaction works by type only, not by field name | gap | medium | - | open | - |
+| 13 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 718 source files are over the 150-line limit | gap | medium | - | open | - |
+| 14 | [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) | 2,534 top-level items have no doc comment or source page | gap | medium | - | open | - |
+| 15 | [GAP-012](issues/gaps/GAP-012-workspace-does-not-build-on-windows.md) | The workspace does not build on Windows, so the gate cannot run there | gap | medium | - | open | - |
+| 16 | [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) | Opt-in cloud handwriting recognition under the provider rules | story | medium | - | backlog | - |
+| 17 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | backlog | - |
+| 18 | [STORY-0271](issues/stories/STORY-0271-adr-speech-runtime.md) | ADR: speech runtime, candle against sherpa-onnx | story | medium | - | backlog | - |
+| 19 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
+| 20 | [GAP-005](issues/gaps/GAP-005-timing-as-span.md) | Timing emits an event, not a span | gap | low | - | open | - |
+| 21 | [GAP-008](issues/gaps/GAP-008-app-run-loop.md) | The app group only greets; there is no run loop to drive | gap | low | - | open | - |
+| 22 | [GAP-011](issues/gaps/GAP-011-inline-unit-tests.md) | Unit tests are inline instead of in each module's tests/ directory | gap | low | - | open | - |

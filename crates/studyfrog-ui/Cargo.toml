@@ -12,8 +12,8 @@ workspace = true
 
 [dependencies]
 serde_json.workspace = true
-studyfrog-log = { path = "../studyfrog-log" }
-studyfrog-debug = { path = "../studyfrog-debug" }
+studyfrog-logging.workspace = true
+studyfrog-debugging.workspace = true
 studyfrog-core.workspace = true
 studyfrog-md.workspace = true
 studyfrog-config.workspace = true

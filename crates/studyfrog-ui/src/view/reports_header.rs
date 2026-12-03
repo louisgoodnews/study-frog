@@ -35,10 +35,7 @@ fn export_buttons(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .on_hover_text(tip)
         .clicked()
     {
-        studyfrog_log::log_info!(
-            "reports",
-            "CSV export requested into the vault exports folder"
-        );
+        studyfrog_logging::info!("CSV export requested into the vault exports folder");
         out.push(Msg::Library(LibraryMsg::Transfer(
             TransferMsg::ExportReport(false),
         )));
@@ -50,7 +47,7 @@ fn export_buttons(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .on_hover_text(tip)
         .clicked()
     {
-        studyfrog_log::log_info!("reports", "CSV export requested to a chosen folder");
+        studyfrog_logging::info!("CSV export requested to a chosen folder");
         let to = TransferMsg::ExportReport(true);
         out.push(Msg::Library(LibraryMsg::Transfer(to)));
     }
@@ -112,7 +109,7 @@ const TAB_ITEMS: &[crate::view::rail::Item<ReportTab>] = &[
 /// The tab strip. A click selects the tab; the report itself is drawn by `reports::draw`.
 pub fn tabs(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if let Some(tab) = crate::view::rail::buttons(ui, TAB_ITEMS, state.explorer.tab) {
-        studyfrog_log::log_info!("reports", "report tab selected: {}", tab_name(tab));
+        studyfrog_logging::info!("report tab selected: {}", tab_name(tab));
         out.push(Msg::Explorer(ExplorerMsg::Tab(tab)));
     }
 }

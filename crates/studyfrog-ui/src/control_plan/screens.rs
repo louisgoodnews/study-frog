@@ -97,7 +97,7 @@ fn ollama_check() -> Msg {
 
 /// A move of the setup wizard, as the message its own buttons send (STORY-0212). No step starts a download.
 fn wizard_step(op: StepOp) -> Msg {
-    studyfrog_log::log_info!("ui.control", "wizard step command received: {:?}", op);
+    studyfrog_logging::info!("wizard step command received: {:?}", op);
     Msg::Wizard(match op {
         StepOp::Next => WizardMsg::Next,
         StepOp::Previous => WizardMsg::Previous,

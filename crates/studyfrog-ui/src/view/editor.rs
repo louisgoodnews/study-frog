@@ -20,8 +20,8 @@ const HEADER_HEIGHT: f32 = 64.0;
 /// The whole screen.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some(e) = &state.editor else { return };
-    studyfrog_log::log_debug!("ui", "editor shown");
-    let _timer = studyfrog_debug::timed("ui", "editor draw");
+    studyfrog_logging::debug!("editor shown");
+    let _timer = studyfrog_debugging::timed("ui", "editor draw");
     toolbar(e, ui, out);
     crate::view::extract_panel::panel(state, e, ui, out);
     ui.add_space(6.0);

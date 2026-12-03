@@ -20,8 +20,8 @@ fn send(out: &mut Vec<Msg>, m: AgentMsg) {
 
 /// The whole screen.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let _timer = studyfrog_debug::timed("ui", "assistant draw");
-    studyfrog_log::log_debug!("ui", "assistant shown");
+    let _timer = studyfrog_debugging::timed("ui", "assistant draw");
+    studyfrog_logging::debug!("assistant shown");
     let a = &state.agent;
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])

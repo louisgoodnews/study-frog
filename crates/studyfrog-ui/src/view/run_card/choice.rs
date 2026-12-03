@@ -78,7 +78,7 @@ pub(crate) fn options(
     ui: &mut egui::Ui,
     out: &mut Vec<Msg>,
 ) {
-    let _timer = studyfrog_debug::timed("choice", "draw options");
+    let _timer = studyfrog_debugging::timed("choice", "draw options");
     let picked = picked_for(&run.choice, uid, block.options.len());
     if awaiting_rating(run) {
         answered(block, &picked, ui);

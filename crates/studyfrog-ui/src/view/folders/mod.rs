@@ -21,8 +21,8 @@ use crate::view::home_hero;
 /// Draw the Folders screen: headline, Nautilus header toolbar, active view (Grid/List/Tree),
 /// selection status pill, and dialogs.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let _timer = studyfrog_debug::timed("ui", "folders draw");
-    studyfrog_log::log_debug!("ui", "folders shown");
+    let _timer = studyfrog_debugging::timed("ui", "folders draw");
+    studyfrog_logging::debug!("folders shown");
     if state.vault.is_none() {
         return;
     }

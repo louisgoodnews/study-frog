@@ -51,19 +51,17 @@ pub(crate) fn note_item(run: &mut RunView, uid: Uid, content: &ItemContent) {
         "single"
     };
     if declared.is_some_and(|d| d != kind) {
-        studyfrog_log::log_warn!(
-            "choice",
+        studyfrog_logging::warn!(
             "answer_type {} does not match the {} correct options",
             declared.unwrap_or_default(),
-            kind
+            kind,
         );
         return;
     }
-    studyfrog_log::log_debug!(
-        "choice",
+    studyfrog_logging::debug!(
         "card detects a {} choice item with {} options",
         kind,
-        block.options.len()
+        block.options.len(),
     );
     run.choices.insert(uid, block);
 }
@@ -117,12 +115,12 @@ pub(crate) fn update(state: State, msg: ChoiceMsg) -> (State, Vec<Effect>) {
     let (uid, block) = match pending_block(run) {
         Some((uid, block)) => (uid, block.clone()),
         None => {
-            studyfrog_log::log_warn!("choice", "a choice message arrived with no choice item");
+            studyfrog_logging::warn!("a choice message arrived with no choice item");
             return (state, Vec::new());
         }
     };
     if !awaiting_reveal(run) {
-        studyfrog_log::log_warn!("choice", "the choice is already answered");
+        studyfrog_logging::warn!("the choice is already answered");
         return (state, Vec::new());
     }
     let multiple = is_multiple(&block);
@@ -139,7 +137,7 @@ pub(crate) fn update(state: State, msg: ChoiceMsg) -> (State, Vec<Effect>) {
         ChoiceMsg::Set(indices) => {
             let Some(next) = from_indices(len, &indices).filter(|_| multiple || indices.len() <= 1)
             else {
-                studyfrog_log::log_warn!("choice", "the chosen options do not fit the item");
+                studyfrog_logging::warn!("the chosen options do not fit the item");
                 return (state, Vec::new());
             };
             store(&mut state, uid, next, len);
@@ -147,7 +145,7 @@ pub(crate) fn update(state: State, msg: ChoiceMsg) -> (State, Vec<Effect>) {
         }
         ChoiceMsg::Submit => submit(state, uid, &block, &current),
         ChoiceMsg::Pick(n) => {
-            studyfrog_log::log_warn!("choice", "option {} is not on the card", n + 1);
+            studyfrog_logging::warn!("option {} is not on the card", n + 1);
             (state, Vec::new())
         }
     }
@@ -156,7 +154,7 @@ pub(crate) fn update(state: State, msg: ChoiceMsg) -> (State, Vec<Effect>) {
 /// Grade the selection and send it through the typed-answer path; the service then records it.
 fn submit(state: State, uid: Uid, block: &ChoiceBlock, picked: &[bool]) -> (State, Vec<Effect>) {
     if !can_submit(picked) {
-        studyfrog_log::log_warn!("choice", "submit requested with nothing chosen");
+        studyfrog_logging::warn!("submit requested with nothing chosen");
         return (state, Vec::new());
     }
     let key = ChoiceKey {
@@ -167,13 +165,12 @@ fn submit(state: State, uid: Uid, block: &ChoiceBlock, picked: &[bool]) -> (Stat
         return (state, Vec::new());
     };
     let mode = if grade.multiple { "multiple" } else { "single" };
-    studyfrog_debug::count("choice.submit");
-    studyfrog_debug::dump("choice", "submitted selection", &picked);
-    studyfrog_log::log_info!(
-        "choice",
-        "choice answer submitted";
-        chosen = chosen_count(picked),
-        mode = mode
+    studyfrog_debugging::count("choice.submit");
+    studyfrog_debugging::dump("choice", "submitted selection", &picked);
+    studyfrog_logging::info!(
+        chosen = %chosen_count(picked),
+        mode = %mode,
+        "choice answer submitted",
     );
     let run = state.rehearse.run.as_ref().map(|r| r.session.run.uid);
     let scheme = state.app.choice_grading;
@@ -195,22 +192,17 @@ fn submit(state: State, uid: Uid, block: &ChoiceBlock, picked: &[bool]) -> (Stat
 }
 
 fn log_option(next: &[bool], kind: &str) {
-    studyfrog_log::log_info!(
-        "choice",
-        "option chosen";
-        chosen = chosen_count(next),
-        mode = kind
-    );
+    studyfrog_logging::info!(chosen = %chosen_count(next), mode = %kind, "option chosen");
 }
 
 /// Keep the selection of `item`; its flags must match the item's `len` options.
 fn store(state: &mut State, item: Uid, picked: Vec<bool>, len: usize) {
-    studyfrog_debug::check(
+    studyfrog_debugging::check(
         "choice",
         picked.len() == len,
         "the selection has one flag per option",
     );
-    studyfrog_debug::dump("choice", "selection", &picked);
+    studyfrog_debugging::dump("choice", "selection", &picked);
     if let Some(run) = &mut state.rehearse.run {
         run.choice = ChoiceSelection {
             item: Some(item),

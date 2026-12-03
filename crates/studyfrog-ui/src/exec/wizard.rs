@@ -25,13 +25,13 @@ fn probe(w: &Worker) -> WizardMsg {
         .as_deref()
         .is_some_and(|dir| missing_files(dir).is_empty());
     let plan = w.model_host.map(|host| (host.minilm_plan)());
-    studyfrog_debug::check(
+    studyfrog_debugging::check(
         "ui.wizard",
         plan.as_ref()
             .is_none_or(|p| p.files.len() == MODEL_FILES.len()),
         "the MiniLM plan lists other files than the loader reads",
     );
-    studyfrog_log::log_debug!("ui.wizard", "probe: MiniLM installed={}", minilm_installed);
+    studyfrog_logging::debug!("probe: MiniLM installed={}", minilm_installed);
     WizardMsg::Probed(Probe {
         minilm_installed,
         plan,
@@ -39,23 +39,23 @@ fn probe(w: &Worker) -> WizardMsg {
 }
 
 fn fetch(w: &Worker) -> WizardMsg {
-    let _timer = studyfrog_debug::timed("ui.wizard", "minilm download");
+    let _timer = studyfrog_debugging::timed("ui.wizard", "minilm download");
     let result = match (w.model_host, w.models_dir.as_ref()) {
         (Some(host), Some(dir)) => (host.fetch_minilm)(&dir.join(MODEL_NAME), true),
         (None, _) => Err("this build cannot download models".to_owned()),
         (Some(_), None) => Err("no folder for models is known".to_owned()),
     };
-    studyfrog_log::log_info!("ui.wizard", "MiniLM download ended, ok={}", result.is_ok());
+    studyfrog_logging::info!("MiniLM download ended, ok={}", result.is_ok());
     WizardMsg::Fetched(result)
 }
 
 /// Ask the local Ollama service to pull `name` (one request; the answer comes when it has finished).
 fn pull(w: &Worker, name: &str) -> WizardMsg {
-    let _timer = studyfrog_debug::timed("ui.wizard", "model download");
+    let _timer = studyfrog_debugging::timed("ui.wizard", "model download");
     let result = match w.transport {
         Some(transport) => transport(&pull_request(name)).and_then(|answer| pull_outcome(&answer)),
         None => Err("This build cannot reach the network.".to_owned()),
     };
-    studyfrog_log::log_info!("ui.wizard", "model download ended, ok={}", result.is_ok());
+    studyfrog_logging::info!("model download ended, ok={}", result.is_ok());
     WizardMsg::Pulled(result)
 }

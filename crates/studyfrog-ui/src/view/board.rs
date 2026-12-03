@@ -24,8 +24,8 @@ fn send(out: &mut Vec<Msg>, m: BoardMsg) {
 
 /// Headline, controls, the columns, and the card editor when a card is open.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let _timer = studyfrog_debug::timed("ui", "board draw");
-    studyfrog_log::log_debug!("ui", "board view shown"; view = "board");
+    let _timer = studyfrog_debugging::timed("ui", "board draw");
+    studyfrog_logging::debug!(view = %"board", "board view shown");
     gradient_panel::panel(ui, HEADER_HEIGHT, |ui, s| {
         ui.label(
             RichText::new("Board")

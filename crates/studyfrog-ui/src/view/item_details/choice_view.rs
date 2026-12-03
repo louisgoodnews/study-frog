@@ -16,12 +16,8 @@ pub fn draw(e: &Editor, ui: &mut egui::Ui) {
         return;
     };
     let rows = rows_of(&block);
-    studyfrog_log::log_debug!(
-        "ui.choice",
-        "details read a choice body with {} option(s)",
-        rows.len()
-    );
-    studyfrog_debug::check(
+    studyfrog_logging::debug!("details read a choice body with {} option(s)", rows.len());
+    studyfrog_debugging::check(
         "ui.choice",
         rows.len() >= 2,
         "choice body has at least two options",

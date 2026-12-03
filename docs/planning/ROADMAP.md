@@ -231,7 +231,7 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 - Status: active
 - Target: not set
 
-- [EPIC-085](issues/epics/EPIC-085-adopt-the-agentic-starter-structure.md) Adopt the agentic starter structure · in-progress · 0/0 stories closed
+- [EPIC-085](issues/epics/EPIC-085-adopt-the-agentic-starter-structure.md) Adopt the agentic starter structure · done · 0/0 stories closed
 
 ## Unscheduled epics
 

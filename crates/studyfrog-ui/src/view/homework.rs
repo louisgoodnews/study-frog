@@ -152,8 +152,8 @@ fn row(state: &State, item: &HomeworkItem, now: LocalTime, ui: &mut egui::Ui, ou
 
 /// Draw the homework screen.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let _timer = studyfrog_debug::timed("ui", "homework draw");
-    studyfrog_log::log_debug!("ui", "homework shown");
+    let _timer = studyfrog_debugging::timed("ui", "homework draw");
+    studyfrog_logging::debug!("homework shown");
     let clock = state.planner.homework_now;
     homework_header::headline(state, clock, ui);
     ui.add_space(8.0);

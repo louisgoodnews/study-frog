@@ -17,8 +17,8 @@ const HEADLINE_HEIGHT: f32 = 150.0;
 
 /// A greeting on the gradient panel, the actions in one card, and each recent vault in a card.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    studyfrog_log::log_debug!("ui", "welcome shown");
-    let _timer = studyfrog_debug::timed("ui", "welcome draw");
+    studyfrog_logging::debug!("welcome shown");
+    let _timer = studyfrog_debugging::timed("ui", "welcome draw");
     let size = egui::vec2(520.0, ui.available_height());
     ui.allocate_ui_with_layout(size, egui::Layout::top_down(egui::Align::Min), |ui| {
         ui.add_space(16.0);

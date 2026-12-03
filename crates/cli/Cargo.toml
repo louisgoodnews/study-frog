@@ -1,0 +1,20 @@
+[package]
+name = "studyfrog-cli"
+description = "Command-line protocol for operating the application, for debugging and development."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+readme = "README.md"
+
+[lints]
+workspace = true
+
+[dependencies]
+studyfrog-debugging.workspace = true
+studyfrog-logging.workspace = true
+clap = { version = "4.6.10", features = ["derive"] }
+clap_complete = "4.6.12"
+serde.workspace = true
+serde_json = "1"

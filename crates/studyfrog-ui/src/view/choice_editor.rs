@@ -66,7 +66,7 @@ fn type_switch(e: &Editor, rows: &[Row], prompt: &str, ui: &mut egui::Ui, out: &
                 .on_hover_text("Removes the option lines and keeps the prompt.")
                 .clicked()
             {
-                studyfrog_log::log_info!("ui.choice", "answer type changed to open text");
+                studyfrog_logging::info!("answer type changed to open text");
                 edit(out, EditAction::Field(0, open_text_body(prompt)));
                 edit(out, EditAction::AnswerType(AnswerType::Open));
                 ui.data_mut(|d| d.insert_temp(confirm_id, false));
@@ -151,7 +151,7 @@ fn apply(
                 if i < next.len() {
                     next.remove(i);
                     counts_changed = true;
-                    studyfrog_log::log_info!("ui.choice", "option removed, {} left", next.len());
+                    studyfrog_logging::info!("option removed, {} left", next.len());
                 }
             }
             Act::Add => {
@@ -161,15 +161,12 @@ fn apply(
                     correct: false,
                 });
                 counts_changed = true;
-                studyfrog_log::log_info!("ui.choice", "option added, {} now", next.len());
+                studyfrog_logging::info!("option added, {} now", next.len());
             }
         }
     }
     if counts_changed && !agrees(e.form.answer_type, &next) {
-        studyfrog_log::log_info!(
-            "ui.choice",
-            "save refused: options do not agree with the answer type"
-        );
+        studyfrog_logging::info!("save refused: options do not agree with the answer type");
         ui.data_mut(|d| d.insert_temp(key(e, "notice"), refusal(e.form.answer_type).to_owned()));
         return;
     }
@@ -186,12 +183,12 @@ pub fn panel(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         return;
     };
     let rows = rows_of(&block);
-    studyfrog_debug::check(
+    studyfrog_debugging::check(
         "ui.choice",
         rows.len() >= 2,
         "choice body has at least two options",
     );
-    studyfrog_debug::dump("ui.choice", "options", &rows);
+    studyfrog_debugging::dump("ui.choice", "options", &rows);
     let stated = e.form.answer_type;
     let p = palette_of(ui);
 

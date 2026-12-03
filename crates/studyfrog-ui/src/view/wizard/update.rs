@@ -14,7 +14,7 @@ use crate::view::wizard::types::{Probe, WizardEffect, WizardMsg, flow_of, name_o
 pub fn update(state: State, msg: WizardMsg) -> (State, Vec<Effect>) {
     match msg {
         WizardMsg::Start => {
-            studyfrog_log::log_info!("ui.wizard", "setup wizard reopened from Settings");
+            studyfrog_logging::info!("setup wizard reopened from Settings");
             begin(state)
         }
         WizardMsg::Next => move_by(state, flow::next, "next"),
@@ -32,10 +32,7 @@ pub fn update(state: State, msg: WizardMsg) -> (State, Vec<Effect>) {
 
 /// The wizard after the first vault is chosen: the vault was the only thing remembered before (STORY-0212).
 pub fn first_boot(state: State) -> (State, Vec<Effect>) {
-    studyfrog_log::log_info!(
-        "ui.wizard",
-        "first boot: the first vault is chosen, the setup wizard starts"
-    );
+    studyfrog_logging::info!("first boot: the first vault is chosen, the setup wizard starts");
     begin(state)
 }
 
@@ -44,8 +41,8 @@ pub fn first_boot(state: State) -> (State, Vec<Effect>) {
 pub fn begin(mut state: State) -> (State, Vec<Effect>) {
     state.wizard.open = true;
     state.wizard.flow = Some(flow::start());
-    studyfrog_log::log_info!("ui.wizard", "setup wizard opened");
-    studyfrog_debug::checkpoint("ui.wizard", "opened");
+    studyfrog_logging::info!("setup wizard opened");
+    studyfrog_debugging::checkpoint("ui.wizard", "opened");
     let (state, entered_effects) = entered(state, Step::LocalModel);
     let mut effects = vec![
         Effect::Wizard(WizardEffect::Probe),
@@ -89,7 +86,7 @@ fn skip(state: State) -> (State, Vec<Effect>) {
         return (state, Vec::new());
     }
     note_leaving(&state, &before, "skip");
-    studyfrog_log::log_info!("ui.wizard", "step {} skipped", name_of(step));
+    studyfrog_logging::info!("step {} skipped", name_of(step));
     let next = flow::skip(&before);
     set_flow(state, next, "skip")
 }
@@ -108,8 +105,7 @@ fn finish(mut state: State) -> (State, Vec<Effect>) {
         return (state, Vec::new());
     };
     note_leaving(&state, &before, "finish");
-    studyfrog_log::log_info!(
-        "ui.wizard",
+    studyfrog_logging::info!(
         "setup wizard closed at step {}",
         name_of(flow::current(&before))
     );
@@ -122,9 +118,9 @@ fn finish(mut state: State) -> (State, Vec<Effect>) {
 fn note_leaving(state: &State, before: &Wizard, how: &str) {
     let step = flow::current(before);
     if step == Step::Minilm && !state.wizard.minilm_installed {
-        studyfrog_log::log_info!("ui.wizard", "MiniLM download declined ({})", how);
+        studyfrog_logging::info!("MiniLM download declined ({})", how);
     }
-    studyfrog_debug::check(
+    studyfrog_debugging::check(
         "ui.wizard",
         !(step == Step::Minilm && state.wizard.downloading),
         "left the MiniLM step while its download runs",
@@ -133,8 +129,8 @@ fn note_leaving(state: &State, before: &Wizard, how: &str) {
 
 fn set_flow(mut state: State, next: Wizard, how: &str) -> (State, Vec<Effect>) {
     let step = flow::current(&next);
-    studyfrog_log::log_info!("ui.wizard", "step is now {} ({})", name_of(step), how);
-    studyfrog_debug::count("ui.wizard.step_changed");
+    studyfrog_logging::info!("step is now {} ({})", name_of(step), how);
+    studyfrog_debugging::count("ui.wizard.step_changed");
     state.wizard.flow = Some(next);
     entered(state, step)
 }
@@ -146,14 +142,14 @@ fn confirm_minilm(mut state: State) -> (State, Vec<Effect>) {
     }
     state.wizard.downloading = true;
     state.wizard.download_error = None;
-    studyfrog_log::log_info!("ui.wizard", "MiniLM download confirmed by the user");
+    studyfrog_logging::info!("MiniLM download confirmed by the user");
     (state, vec![Effect::Wizard(WizardEffect::FetchMinilm)])
 }
 
 fn probed(mut state: State, probe: Probe) -> (State, Vec<Effect>) {
     state.wizard.minilm_installed = probe.minilm_installed;
     state.wizard.plan = probe.plan;
-    studyfrog_debug::dump("ui.wizard", "installed", &installed_of(&state));
+    studyfrog_debugging::dump("ui.wizard", "installed", &installed_of(&state));
     (state, Vec::new())
 }
 
@@ -161,15 +157,12 @@ fn fetched(mut state: State, result: Result<(), String>) -> (State, Vec<Effect>)
     state.wizard.downloading = false;
     match result {
         Ok(()) => {
-            studyfrog_log::log_info!(
-                "ui.wizard",
-                "MiniLM download finished and its files checked"
-            );
+            studyfrog_logging::info!("MiniLM download finished and its files checked");
             state.wizard.download_error = None;
             (state, vec![Effect::Wizard(WizardEffect::Probe)])
         }
         Err(e) => {
-            studyfrog_log::log_warn!("ui.wizard", "MiniLM download failed: {}", e);
+            studyfrog_logging::warn!("MiniLM download failed: {}", e);
             state.wizard.download_error = Some(e);
             (state, Vec::new())
         }

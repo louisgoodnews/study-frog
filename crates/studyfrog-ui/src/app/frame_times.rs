@@ -48,7 +48,7 @@ pub struct Summary {
 
 /// A recorder that will write `path` when it is finished.
 pub fn start(path: PathBuf) -> Recorder {
-    studyfrog_log::log_info!("frame_times", "frame-time capture started"; path = path.display().to_string());
+    studyfrog_logging::info!(path = %path.display().to_string(), "frame-time capture started");
     Recorder {
         path,
         samples: Vec::new(),
@@ -61,10 +61,9 @@ pub fn push(rec: &mut Recorder, screen: &'static str, frame_us: u64) {
     if rec.samples.len() >= MAX_SAMPLES {
         rec.dropped = rec.dropped.saturating_add(1);
         if rec.dropped == 1 {
-            studyfrog_log::log_warn!(
-                "frame_times",
+            studyfrog_logging::warn!(
                 "sample list full at {} frames; later frames are counted, not stored",
-                MAX_SAMPLES
+                MAX_SAMPLES,
             );
         }
         return;
@@ -124,8 +123,8 @@ pub fn summary(durations_us: &[u64]) -> Option<Summary> {
 /// the window is closing and has nowhere to report it. The file is written even when no frame was drawn
 /// (it then holds the header only).
 pub fn finish(rec: Recorder) {
-    let _timing = studyfrog_debug::timed("frame_times", "write_csv");
-    studyfrog_debug::check(
+    let _timing = studyfrog_debugging::timed("frame_times", "write_csv");
+    studyfrog_debugging::check(
         "frame_times",
         !rec.samples.is_empty(),
         "no frames were drawn while capturing",
@@ -134,28 +133,20 @@ pub fn finish(rec: Recorder) {
     let durations: Vec<u64> = rec.samples.iter().map(|s| s.frame_us).collect();
     match std::fs::write(&rec.path, csv(&rec.samples)) {
         Ok(()) => match summary(&durations) {
-            Some(s) => studyfrog_log::log_info!(
-                "frame_times",
+            Some(s) => studyfrog_logging::info!(
+                median_us = %s.median_us,
+                p95_us = %s.p95_us,
+                worst_us = %s.worst_us,
+                dropped = %rec.dropped,
                 "wrote {} frames to {}",
                 s.frames,
-                path_text;
-                median_us = s.median_us,
-                p95_us = s.p95_us,
-                worst_us = s.worst_us,
-                dropped = rec.dropped
+                path_text,
             ),
-            None => studyfrog_log::log_warn!(
-                "frame_times",
-                "no frames drawn; wrote the header only to {}",
-                path_text
-            ),
+            None => {
+                studyfrog_logging::warn!("no frames drawn; wrote the header only to {}", path_text,)
+            }
         },
-        Err(e) => studyfrog_log::log_error!(
-            "frame_times",
-            "could not write frame times to {}: {}",
-            path_text,
-            e
-        ),
+        Err(e) => studyfrog_logging::error!("could not write frame times to {}: {}", path_text, e),
     }
-    studyfrog_debug::checkpoint("frame_times", "capture finished");
+    studyfrog_debugging::checkpoint("frame_times", "capture finished");
 }

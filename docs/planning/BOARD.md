@@ -2,28 +2,34 @@
 
 # Board
 
-741 work items. Closed items stay in the Closed column so their resolution is visible.
+749 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (10)
+## Backlog (17)
 
-- [TASK-0322](issues/tasks/TASK-0322-reconcile-standard-crates.md) Reconcile the template's standard crates · task · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
 - [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
+- [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
+- [GAP-003](issues/gaps/GAP-003-config-from-file-and-flags.md) Logging configuration cannot be loaded from a file or from cli flags · gap · medium
+- [GAP-004](issues/gaps/GAP-004-spans-and-context.md) Spans and context are not re-exported by the logging crate · gap · medium
+- [GAP-006](issues/gaps/GAP-006-crash-report-content.md) Crash reports omit the redacted configuration and recent log lines · gap · medium
+- [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) Redaction works by type only, not by field name · gap · medium
 - [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 718 source files are over the 150-line limit · gap · medium
 - [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) 2,534 top-level items have no doc comment or source page · gap · medium
 - [GAP-012](issues/gaps/GAP-012-workspace-does-not-build-on-windows.md) The workspace does not build on Windows, so the gate cannot run there · gap · medium
 - [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules · story · medium
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 - [STORY-0271](issues/stories/STORY-0271-adr-speech-runtime.md) ADR: speech runtime, candle against sherpa-onnx · story · medium
+- [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
+- [GAP-005](issues/gaps/GAP-005-timing-as-span.md) Timing emits an event, not a span · gap · low
+- [GAP-008](issues/gaps/GAP-008-app-run-loop.md) The app group only greets; there is no run loop to drive · gap · low
 - [GAP-011](issues/gaps/GAP-011-inline-unit-tests.md) Unit tests are inline instead of in each module's tests/ directory · gap · low
 
 ## Ready (1)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (5)
+## In Progress (4)
 
-- [EPIC-085](issues/epics/EPIC-085-adopt-the-agentic-starter-structure.md) Adopt the agentic starter structure · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
 - [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options · story · high
 - [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) Convert handwriting to a reviewed Markdown note · story · high
@@ -33,11 +39,13 @@
 
 _None._
 
-## Closed (725)
+## Closed (727)
 
+- [EPIC-085](issues/epics/EPIC-085-adopt-the-agentic-starter-structure.md) Adopt the agentic starter structure · epic · high
 - [TASK-0319](issues/tasks/TASK-0319-move-planning-to-docs-planning.md) Move planning to docs/planning with generated views · task · high
 - [TASK-0320](issues/tasks/TASK-0320-adopt-rules-and-agent-contract.md) Adopt the template rules and agent contract · task · high
 - [TASK-0321](issues/tasks/TASK-0321-per-item-source-docs-and-line-limit.md) Per-item source docs and the 150-line limit · task · high
+- [TASK-0322](issues/tasks/TASK-0322-reconcile-standard-crates.md) Adopt the template's standard crates · task · high
 - [BUG-0001](issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used · bug · medium
 - [BUG-0002](issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge · bug · medium
 - [BUG-0003](issues/bugs/BUG-0003-create-dialog-header-is-crowded-when-the-dialog-is-small.md) Create dialog header is crowded when the dialog is small · bug · medium

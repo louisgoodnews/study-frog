@@ -1,0 +1,21 @@
+[package]
+name = "studyfrog-logging"
+description = "Structured logging to the console and to files, per file, module, crate or application."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+readme = "README.md"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+tracing = "0.1.44"
+tracing-appender = "0.2.5"
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "json", "registry", "std"] }
+
+[dev-dependencies]
+serde_json = "1"

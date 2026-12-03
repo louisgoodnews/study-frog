@@ -15,8 +15,8 @@ const HEADLINE_HEIGHT: f32 = 64.0;
 
 /// Draw the form or the chat, whichever the state calls for, under the gradient headline.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let _timer = studyfrog_debug::timed("ui", "classroom draw");
-    studyfrog_log::log_debug!("ui", "classroom shown");
+    let _timer = studyfrog_debugging::timed("ui", "classroom draw");
+    studyfrog_logging::debug!("classroom shown");
     headline(ui);
     ui.add_space(8.0);
     match state.classroom.session {

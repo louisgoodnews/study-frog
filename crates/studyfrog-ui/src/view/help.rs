@@ -33,14 +33,14 @@ static LAST_PAGE: std::sync::Mutex<String> = std::sync::Mutex::new(String::new()
 fn log_page_change(page: &str) {
     let mut last = LAST_PAGE.lock().unwrap_or_else(|e| e.into_inner());
     if *last != page {
-        studyfrog_log::log_debug!("ui", "help page shown"; page = page.to_owned());
+        studyfrog_logging::debug!(page = %page.to_owned(), "help page shown");
         *last = page.to_owned();
     }
 }
 
 /// The screen.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let _timer = studyfrog_debug::timed("ui", "help draw");
+    let _timer = studyfrog_debugging::timed("ui", "help draw");
     let help = &state.help;
     log_page_change(&format!("{:?}", current(help)));
     egui::Panel::left("help-tree")

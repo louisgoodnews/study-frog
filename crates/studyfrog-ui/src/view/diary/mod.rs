@@ -24,8 +24,8 @@ fn diary_msg(out: &mut Vec<Msg>, m: DiaryMsg) {
 
 /// Draw the entire Diary screen.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    studyfrog_log::log_debug!("ui", "diary shown");
-    let _timer = studyfrog_debug::timed("ui", "diary draw");
+    studyfrog_logging::debug!("diary shown");
+    let _timer = studyfrog_debugging::timed("ui", "diary draw");
     if state.diary.active_entry.is_some() {
         editor::draw(state, ui, out);
         return;

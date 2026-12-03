@@ -49,8 +49,8 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(4.0);
     reports_header::tabs(state, ui, out);
     let name = reports_header::tab_name(state.explorer.tab);
-    studyfrog_log::log_debug!("reports", "drawing the {} report", name);
-    let _timer = studyfrog_debug::timed("reports", name);
+    studyfrog_logging::debug!("drawing the {} report", name);
+    let _timer = studyfrog_debugging::timed("reports", name);
     match state.explorer.tab {
         ReportTab::Performance => crate::view::explorer::draw(state, ui, out),
         ReportTab::Memory => memory(state, ui),

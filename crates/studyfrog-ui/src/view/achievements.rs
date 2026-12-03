@@ -88,8 +88,8 @@ fn group_card(label: &str, list: &[&Entry], ui: &mut egui::Ui) {
 
 /// The screen.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    studyfrog_log::log_debug!("ui", "achievements shown");
-    let _timer = studyfrog_debug::timed("ui", "achievements draw");
+    studyfrog_logging::debug!("achievements shown");
+    let _timer = studyfrog_debugging::timed("ui", "achievements draw");
     gradient_panel::panel(ui, HEADER_HEIGHT, |ui, s| {
         ui.label(
             RichText::new("Achievements")

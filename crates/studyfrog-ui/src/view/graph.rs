@@ -46,8 +46,8 @@ const SECTIONS: [rail::Item<GraphSection>; 2] = [
 
 /// The headline, the rail, the stats card, then the map or the list.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let _timer = studyfrog_debug::timed("ui", "graph draw");
-    studyfrog_log::log_debug!("ui", "graph shown");
+    let _timer = studyfrog_debugging::timed("ui", "graph draw");
+    studyfrog_logging::debug!("graph shown");
     headline(ui);
     ui.add_space(8.0);
     let Some(g) = &state.graph else {

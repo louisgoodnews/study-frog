@@ -1,0 +1,20 @@
+[package]
+name = "studyfrog-debugging"
+description = "Debugging toolkit: crash reports, invariants, timing, snapshots and health checks."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+readme = "README.md"
+
+[lints]
+workspace = true
+
+[dependencies]
+studyfrog-logging.workspace = true
+serde.workspace = true
+
+[features]
+# Turns invariant checks on in release builds too. Debug builds always check.
+invariants = []
