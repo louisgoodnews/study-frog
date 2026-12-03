@@ -27,15 +27,20 @@ pub struct HookSettings {
 pub fn install(settings: HookSettings) {
     let previous = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
-        let report = report_of(info, &settings);
-        match write(&settings.report_dir, &report, std::process::id()) {
-            Ok(path) => error!(report = %path.display(), "panic: {}", report.message),
-            Err(problem) => {
-                error!(%problem, "panic, and its report could not be written: {}", report.message)
-            }
-        }
+        record_panic(info, &settings);
         previous(info);
     }));
+}
+
+/// Writes the crash report for one panic and logs where it went, or why it could not be written.
+fn record_panic(info: &PanicHookInfo<'_>, settings: &HookSettings) {
+    let report = report_of(info, settings);
+    match write(&settings.report_dir, &report, std::process::id()) {
+        Ok(path) => error!(report = %path.display(), "panic: {}", report.message),
+        Err(problem) => {
+            error!(%problem, "panic, and its report could not be written: {}", report.message)
+        }
+    }
 }
 
 /// Builds the crash report for one panic from the hook's information.
