@@ -1,11 +1,11 @@
----
-id: DEC-0004
-title: "Rehearsal formats: cloze and match are runs; labels say retrieval or recognition"
-status: accepted
-date: 2026-12-01
-decided_by: owner
-related: [STORY-0259, EPIC-082]
----
+# DEC-0004: Rehearsal formats: cloze and match are runs; labels say retrieval or recognition
+
+- **Status:** accepted
+- **Date:** 2026-12-01
+- **Decided by:** owner
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** STORY-0259, EPIC-082
+- **ADR:** none
 
 ## Context
 Learner-type research found no support for matching instruction to a learner type, and supports retrieval practice.

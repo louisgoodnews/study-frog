@@ -1,5 +1,5 @@
 //! The standard prompts (TASK-0205): ready-made instructions for an AI that make it produce a file StudyFrog imports.
-//! The texts are `docs/prompts/*.md`, compiled in; the shared parts (`_layout`, `_files`, `_answer`) are put in
+//! The texts are `assets/prompts/*.md`, compiled in; the shared parts (`_layout`, `_files`, `_answer`) are put in
 //! where a prompt says `{{layout}}`, `{{files}}` or `{{answer}}`. Every worked example is read by the importer in
 //! the tests, so a prompt cannot drift from what the app reads.
 
@@ -18,7 +18,7 @@ macro_rules! prompt {
     ($id:literal) => {
         PromptSource {
             id: $id,
-            text: include_str!(concat!("../../../docs/prompts/", $id, ".md")),
+            text: include_str!(concat!("../../../assets/prompts/", $id, ".md")),
         }
     };
 }
@@ -38,9 +38,9 @@ pub const PROMPTS: &[PromptSource] = &[
     prompt!("concept_map"),
 ];
 
-const LAYOUT: &str = include_str!("../../../docs/prompts/_layout.md");
-const FILES: &str = include_str!("../../../docs/prompts/_files.md");
-const ANSWER: &str = include_str!("../../../docs/prompts/_answer.md");
+const LAYOUT: &str = include_str!("../../../assets/prompts/_layout.md");
+const FILES: &str = include_str!("../../../assets/prompts/_files.md");
+const ANSWER: &str = include_str!("../../../assets/prompts/_answer.md");
 
 /// A prompt ready to copy.
 #[derive(Debug, Clone, PartialEq, Eq)]

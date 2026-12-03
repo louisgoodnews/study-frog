@@ -1,17 +1,16 @@
----
-id: DEC-0006
-type: decision
-title: "Benchmark budgets and per-case regression floors (STORY-0203)"
-status: accepted
-decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
-date: 2026-12-01
-related: [STORY-0203, EPIC-067]
----
+# DEC-0006: Benchmark budgets and per-case regression floors (STORY-0203)
+
+- **Status:** accepted
+- **Date:** 2026-12-01
+- **Decided by:** coordinator, under the owner's 2026-12-01 instruction to decide from research
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** STORY-0203, EPIC-067
+- **ADR:** ADR 0014
 
 ## Context
 STORY-0203 is in `review`. Its acceptance criteria need the owner to decide three things, which the models cannot take alone:
 
-1. Each provisional budget in `docs/contributing/BENCHMARKING.md` is either supported by the reference baseline or changed in the document, with the reason.
+1. Each provisional budget in `docs/guides/BENCHMARKING.md` is either supported by the reference baseline or changed in the document, with the reason.
 2. The per-case regression floor, which the owner chose on 2026-11-29 to be taken from each case's measured spread instead of the single 5% floor.
 3. The baseline table records the machine identity of each run.
 
@@ -92,6 +91,6 @@ Per case, the 10-run protocol is still missing for 27 of the 28 cases. The EPIC-
 ## Related
 - `docs/planning/issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md`
 - `docs/planning/issues/epics/EPIC-067-*.md` (rule (b): floor = max(5%, 3 × spread); open question on the owner's spread)
-- `docs/contributing/BENCHMARKING.md`
+- `docs/guides/BENCHMARKING.md`
 - `docs/adr/0014-v1-release-decisions.md` (reference machine; addendum on runs 2 to 4)
 - `docs/benchmarks/spread-fsrs-2026-12-01/result.md`, `docs/benchmarks/reference-1.0.0/`, `docs/benchmarks/release-1.0.0/`, `docs/benchmarks/repeat-1.0.0/run3`, `run4`

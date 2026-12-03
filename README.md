@@ -85,8 +85,8 @@ scripts/check.sh                                  # the full gate: fmt, clippy, 
 cargo run -p studyfrog-app -- --smoke-frames 30   # draws 30 frames and exits (CI, under xvfb-run)
 cargo run -p studyfrog-app -- --screenshot home.png --screen home   # a PNG of a screen of the real app
 ```
-Read [CLAUDE.md](CLAUDE.md) and [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md) first. Releasing:
-[docs/contributing/RELEASING.md](docs/contributing/RELEASING.md).
+Read [WELCOME.md](WELCOME.md) and [CONTRIBUTING.md](CONTRIBUTING.md) first. Releasing:
+[docs/guides/RELEASING.md](docs/guides/RELEASING.md).
 
 ## License
 Dual-licensed under MIT and Apache-2.0 ([LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE)).

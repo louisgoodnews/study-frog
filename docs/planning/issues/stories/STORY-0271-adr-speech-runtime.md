@@ -51,7 +51,7 @@ EPIC-083 follow-up 4. STORY-0262 found that candle is a no-go for push-to-talk l
 
 ### Design Notes
 
-- Benchmark plan (`docs/contributing/BENCHMARKING.md`): this story takes no new measurement. Its inputs are the quiet-batch rows of STORY-0262, STORY-0269 and STORY-0270, each produced under the batch rules of BENCHMARKING.md (machine identity, quiet gate, 5 runs, medians with ranges, peak RSS). If a figure the ADR needs is missing or was taken above the gate, the ADR states that it is missing; it does not fill the gap with a new run. A new run is a new story.
+- Benchmark plan (`docs/guides/BENCHMARKING.md`): this story takes no new measurement. Its inputs are the quiet-batch rows of STORY-0262, STORY-0269 and STORY-0270, each produced under the batch rules of BENCHMARKING.md (machine identity, quiet gate, 5 runs, medians with ranges, peak RSS). If a figure the ADR needs is missing or was taken above the gate, the ADR states that it is missing; it does not fill the gap with a new run. A new run is a new story.
 - Figures from contended batches (the 2026-11-30 candle runs and the contended 2026-12-01 batch) are cited only as records, never in the comparison table.
 - The ADR does not set a speech budget. BENCHMARKING.md budgets belong to crates; the push-to-talk budget is set by its feature story.
 

@@ -63,7 +63,7 @@ Open.
   push-to-talk runtime**; sherpa-onnx is the ADR candidate, with its German WER to be settled. Neither runtime is well under
   real time for a 10-second answer, so the push-to-talk budget needs a smaller or quantised model (not measured).
 - Follow-up stories (items 1 to 4 and 6 have issue files: `STORY-0262` `done`, `STORY-0269`–`STORY-0271` filed 2026-12-01, `STORY-0272` filed 2026-12-02; items 5 and 7 are proposed, issue files not yet created).
-  Each needs its own acceptance criteria and the benchmark plan is in `docs/contributing/BENCHMARKING.md` terms:
+  Each needs its own acceptance criteria and the benchmark plan is in `docs/guides/BENCHMARKING.md` terms:
   1. **Spike: local Whisper on the reference machine (`STORY-0262`, `done`).** Acceptance: real-time factor, peak memory and German and English
      WER on a fixed clip set, with the machine identity recorded; a go or no-go on candle against sherpa-onnx.
      Benchmark: a `bench-speech` script that records the machine (as `bench-machine.sh` does), 5 runs per case.

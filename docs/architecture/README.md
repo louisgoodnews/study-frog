@@ -14,12 +14,12 @@
    +----+--------------- core -----------------------------+
 ```
 
-Textual rules (also in [ADR 0001](adr/0001-workspace-and-crate-layout.md)):
+Textual rules (also in [ADR 0001](../adr/0001-workspace-and-crate-layout.md)):
 
 | Crate | Depends on | Responsibility |
 |---|---|---|
 | `core` | none | Pure data types, ids, arenas. No I/O. |
-| `config` | core | Parse and render `studyfrog.toml` and `_stack.toml` ([ADR 0007](adr/0007-settings-in-toml-files.md)). |
+| `config` | core | Parse and render `studyfrog.toml` and `_stack.toml` ([ADR 0007](../adr/0007-settings-in-toml-files.md)). |
 | `graph` | none | Force-directed layout in struct-of-arrays form; pure, allocation-free per step. |
 | `md` | core | Markdown and front-matter parse/render. |
 | `store` | core, md, config, calendar, board | SQLite and file layer; the only crate doing storage I/O. |
@@ -31,7 +31,7 @@ Textual rules (also in [ADR 0001](adr/0001-workspace-and-crate-layout.md)):
 | `achieve` | core | Achievement rules and evaluation. |
 | `board` | core | Kanban/scrum model and moves. |
 | `calendar` | core | Session planning. |
-| `service` | core, md, config, calendar, board, store, srs, rehearsal, slm | Application layer: use cases that compose domain crates ([ADR 0006](adr/0006-application-service-layer.md)). |
+| `service` | core, md, config, calendar, board, store, srs, rehearsal, slm | Application layer: use cases that compose domain crates ([ADR 0006](../adr/0006-application-service-layer.md)). |
 | `ui` | service, graph and domain crates | Rendering and event dispatch only. |
 | `app` | ui, slm, candle | `main`, wiring, configuration. |
 
@@ -55,7 +55,7 @@ Rules: no cycles; `service` is the only place that wires several domain crates i
   list of effect descriptions. Effects (disk, SLM, clock) are executed by the shell at the
   edge, so every domain decision is unit- and property-testable without mocks.
 - **Hot paths:** rehearsal loop, SLM comparison and graph rendering are benchmarked
-  ([BENCHMARKING](contributing/BENCHMARKING.md)); graph and run data use SoA/arena layouts.
+  ([BENCHMARKING](../guides/BENCHMARKING.md)); graph and run data use SoA/arena layouts.
 - **Time:** domain functions take `now` as a parameter; latency uses a monotonic clock
   supplied by the shell, calendar uses wall-clock `chrono` types.
 

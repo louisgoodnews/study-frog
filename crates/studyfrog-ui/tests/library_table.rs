@@ -109,7 +109,7 @@ fn an_empty_list_says_why() {
 }
 
 #[test]
-#[ignore = "wall-clock budget: run on an idle machine only (docs/contributing/BENCHMARKING.md)"]
+#[ignore = "wall-clock budget: run on an idle machine only (docs/guides/BENCHMARKING.md)"]
 fn ten_thousand_rows_are_drawn_within_the_frame_budget_because_only_the_visible_ones_are_built() {
     let mut h = harness(model_with(10_000));
     h.run_steps(3);

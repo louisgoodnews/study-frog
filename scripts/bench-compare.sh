@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regression verdict for two benchmark runs (EPIC-067, docs/contributing/BENCHMARKING.md).
+# Regression verdict for two benchmark runs (EPIC-067, docs/guides/BENCHMARKING.md).
 #
 # Usage: scripts/bench-compare.sh <baseline.ns> <new.ns>
 #   Each file holds one run's median per line, in nanoseconds (scripts/bench-reference.sh writes them).

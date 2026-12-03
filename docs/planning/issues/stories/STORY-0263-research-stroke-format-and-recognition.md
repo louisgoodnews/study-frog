@@ -29,7 +29,7 @@ updated: 2026-12-01
   with a worked example and the size limits.
 - Survey local handwriting recognition: open runtimes and models that run on CPU, their licences, whether they can be
   called from Rust without `unsafe` in our crates (P9), and their accuracy on a small German and English handwriting set.
-  Measure CPU time per page on the reference machine with the rules in `docs/contributing/BENCHMARKING.md`.
+  Measure CPU time per page on the reference machine with the rules in `docs/guides/BENCHMARKING.md`.
 - Survey the cloud options as a list only, with the rules of ADR 0009 (consent, timeout, no silent retry) that any of them
   must meet.
 - Write the P10 comparison (own code against crate) for the stroke format and the recogniser.

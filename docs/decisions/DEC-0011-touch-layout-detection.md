@@ -1,12 +1,11 @@
----
-id: DEC-0011
-type: decision
-title: "How the app knows a layout is touch-capable (BUG-0063)"
-status: accepted
-decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
-date: 2026-12-02
-related: [BUG-0063, STORY-0265]
----
+# DEC-0011: How the app knows a layout is touch-capable (BUG-0063)
+
+- **Status:** accepted
+- **Date:** 2026-12-02
+- **Decided by:** coordinator, under the owner's 2026-12-01 instruction to decide from research
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** BUG-0063, STORY-0265
+- **ADR:** none
 
 # DEC-0011: How the app knows a layout is touch-capable
 

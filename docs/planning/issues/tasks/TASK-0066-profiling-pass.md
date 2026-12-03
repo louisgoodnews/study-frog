@@ -39,4 +39,4 @@ Completed before the move to `docs/planning/`. Delivered in the commits listed i
 
 ### Design Notes
 
-Result in docs/contributing/BENCHMARKING.md. The lowest-recall queue computed a `powf` per comparison: computing it once per item took 10k items from 3.39 ms to 0.47 ms. `perf` is not installed on the reference machine, so the pass used the benchmarks and reasoning about the comparator rather than a sampling profile.
+Result in docs/guides/BENCHMARKING.md. The lowest-recall queue computed a `powf` per comparison: computing it once per item took 10k items from 3.39 ms to 0.47 ms. `perf` is not installed on the reference machine, so the pass used the benchmarks and reasoning about the comparator rather than a sampling profile.

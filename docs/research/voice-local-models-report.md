@@ -17,12 +17,12 @@ Every other speed, memory and accuracy figure below is either sourced or marked 
 - **Machine state of the measurements.** The 2026-11-30 candle runs were on the reference machine with 8 logical CPUs,
   SMT on, governor `powersave`, turbo on, and load 6 to 36. The 2026-12-01 quiet batch was on the same CPU with **SMT off
   (4 logical CPUs), governor `performance`, turbo disabled**, and a 1-minute load of 1.70 to 1.99 before each run. That
-  differs from the reference-machine hygiene in `docs/contributing/BENCHMARKING.md`, so the figures are for this
+  differs from the reference-machine hygiene in `docs/guides/BENCHMARKING.md`, so the figures are for this
   machine in that state, not for an idle, owner-tuned one.
 - The **reference machine** is named in ADR 0014 and `docs/benchmarks/reference-1.0.0/machine.txt`: Intel Core
   i5-10210U at 1.60 GHz, 4 cores with SMT, 8 logical CPUs, Linux. It is a laptop-class part, which is the
   "8-core laptop-class" target of the brief. Its benchmark hygiene is documented as not met
-  (`docs/contributing/BENCHMARKING.md`), so any future figure needs that caveat too.
+  (`docs/guides/BENCHMARKING.md`), so any future figure needs that caveat too.
 - **Target languages are not settled.** EPIC-083 lists this as an open question. This report assumes German first
   and English second. The assumption rests on the project's own content: the learning vaults and test fixtures are
   largely German. Treat it as a working assumption until the owner confirms it.
@@ -236,7 +236,7 @@ of Parakeet, Vosk, Moonshine and the quantised weights are not measured, so they
 ## 10. Follow-up stories (proposed; to be created under docs/issues)
 
 Listed here as proposals. Each needs an issue file, its acceptance criteria and a benchmark plan. The benchmark
-plans follow `docs/contributing/BENCHMARKING.md` and must record the reference machine identity with every result.
+plans follow `docs/guides/BENCHMARKING.md` and must record the reference machine identity with every result.
 
 1. **Spike: local speech-to-text on the reference machine (STORY-0262, measured for Whisper small on candle and sherpa-onnx;
    section 3.2).** Not yet run: the whisper.cpp bench tool, Whisper base, and quantised weights (int8 sherpa-onnx, not measured).
@@ -291,4 +291,4 @@ plans follow `docs/contributing/BENCHMARKING.md` and must record the reference m
 - Measurements (this machine, STORY-0262): `docs/benchmarks/speech-spike-2026-11-30/results.md` (candle, contended batch,
   `wer.txt`) and `docs/benchmarks/speech-spike-2026-12-01-sherpa/results.md` (quiet batch in `quiet/`, contended batch and
   candle re-run in the same folder). Model file hashes are in those results files.
-- StudyFrog internal: ADR 0004 (`docs/adr/0004-*.md`), ADR 0014 (reference machine), `docs/contributing/BENCHMARKING.md`, `docs/specs/scoring.md`, `crates/studyfrog-candle`, `crates/studyfrog-slm`, `crates/studyfrog-agent/src/provider.rs`, `crates/studyfrog-agent/src/model_catalog.rs`.
+- StudyFrog internal: ADR 0004 (`docs/adr/0004-*.md`), ADR 0014 (reference machine), `docs/guides/BENCHMARKING.md`, `docs/specs/scoring.md`, `crates/studyfrog-candle`, `crates/studyfrog-slm`, `crates/studyfrog-agent/src/provider.rs`, `crates/studyfrog-agent/src/model_catalog.rs`.

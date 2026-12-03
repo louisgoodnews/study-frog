@@ -13,3 +13,12 @@ flamegraph.svg
 __pycache__/
 *.pyc
 .venv
+
+# Agent deployment: worktrees and the live forum are local to this checkout (docs/agents/CONTRACT.md)
+/worktrees/
+/docs/agents/FORUM.md
+
+# Local environment
+.env
+.env.*
+!.env.example

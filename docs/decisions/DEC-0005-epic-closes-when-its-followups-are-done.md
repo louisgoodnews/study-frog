@@ -1,11 +1,11 @@
----
-id: DEC-0005
-title: "An epic closes when its follow-up stories are done"
-status: accepted
-date: 2026-11-30
-decided_by: owner
-related: [EPIC-082, STORY-0258, STORY-0259, STORY-0260, STORY-0261]
----
+# DEC-0005: An epic closes when its follow-up stories are done
+
+- **Status:** accepted
+- **Date:** 2026-11-30
+- **Decided by:** owner
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** EPIC-082, STORY-0258, STORY-0259, STORY-0260, STORY-0261
+- **ADR:** none
 
 ## Context
 EPIC-082's Decisions said it stayed reopened until its four follow-up stories were done. The board's rule that a

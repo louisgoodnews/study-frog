@@ -4,9 +4,8 @@
 
 737 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (8)
+## Backlog (7)
 
-- [TASK-0320](issues/tasks/TASK-0320-adopt-rules-and-agent-contract.md) Adopt the template rules and agent contract · task · high
 - [TASK-0321](issues/tasks/TASK-0321-per-item-source-docs-and-line-limit.md) Per-item source docs and the 150-line limit · task · high
 - [TASK-0322](issues/tasks/TASK-0322-reconcile-standard-crates.md) Reconcile the template's standard crates · task · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
@@ -31,9 +30,10 @@
 
 _None._
 
-## Closed (723)
+## Closed (724)
 
 - [TASK-0319](issues/tasks/TASK-0319-move-planning-to-docs-planning.md) Move planning to docs/planning with generated views · task · high
+- [TASK-0320](issues/tasks/TASK-0320-adopt-rules-and-agent-contract.md) Adopt the template rules and agent contract · task · high
 - [BUG-0001](issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used · bug · medium
 - [BUG-0002](issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge · bug · medium
 - [BUG-0003](issues/bugs/BUG-0003-create-dialog-header-is-crowded-when-the-dialog-is-small.md) Create dialog header is crowded when the dialog is small · bug · medium

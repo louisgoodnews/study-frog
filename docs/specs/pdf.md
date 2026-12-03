@@ -75,7 +75,7 @@ items with ids `pdf:path#page=N`. A proposed card or question may carry `source`
 was not shown is dropped. The accepted item gets `source: "path#page=N"`.
 
 ## Benchmarks and tests
-`cargo bench -p studyfrog-pdf --bench pdf` (500 pages; numbers in `docs/contributing/BENCHMARKING.md`). Headless tests:
+`cargo bench -p studyfrog-pdf --bench pdf` (500 pages; numbers in `docs/guides/BENCHMARKING.md`). Headless tests:
 `crates/studyfrog-ui/tests/pdf_*.rs`, including the accessibility audit `pdf_a11y.rs`.
 
 ## Links inside a PDF (TASK-0123)

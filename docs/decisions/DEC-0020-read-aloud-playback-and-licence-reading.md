@@ -1,11 +1,11 @@
----
-id: DEC-0020
-title: "Read-aloud playback through rodio, and the Kokoro licence reading for STORY-0272"
-status: accepted
-decided_by: owner (2026-12-03, answered in the session)
-date: 2026-12-03
-related: [STORY-0272, DEC-0014, DEC-0016, STORY-0269, ADR 0016]
----
+# DEC-0020: Read-aloud playback through rodio, and the Kokoro licence reading for STORY-0272
+
+- **Status:** accepted
+- **Date:** 2026-12-03
+- **Decided by:** owner (2026-12-03, answered in the session)
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** STORY-0272, DEC-0014, DEC-0016, STORY-0269, ADR 0016
+- **ADR:** ADR 0016
 
 # DEC-0020: Read-aloud playback through rodio, and the Kokoro licence reading
 

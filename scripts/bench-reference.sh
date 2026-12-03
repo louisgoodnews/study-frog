@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reference run of the budgeted benchmarks on one machine (EPIC-067, docs/contributing/BENCHMARKING.md).
+# Reference run of the budgeted benchmarks on one machine (EPIC-067, docs/guides/BENCHMARKING.md).
 #
 # Usage: scripts/bench-reference.sh <machine-label> <out-dir> [runs=5] [case-slug]
 #   Each case runs `runs` times, each time as a separate process (criterion's default sample count).

@@ -1,11 +1,11 @@
----
-id: DEC-0015
-title: "Re-scope STORY-0270 after the German speech output decision"
-status: accepted
-date: 2026-12-02
-decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
-related: [STORY-0270, EPIC-083, DEC-0014]
----
+# DEC-0015: Re-scope STORY-0270 after the German speech output decision
+
+- **Status:** accepted
+- **Date:** 2026-12-02
+- **Decided by:** coordinator, under the owner's 2026-12-01 instruction to decide from research
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** STORY-0270, EPIC-083, DEC-0014
+- **ADR:** none
 
 ## Context
 STORY-0270 (spike: German Kokoro voice, EPIC-083 follow-up 3) is `blocked`. Its first acceptance criterion needs one

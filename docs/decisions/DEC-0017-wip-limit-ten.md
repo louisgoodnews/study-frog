@@ -1,11 +1,11 @@
----
-id: DEC-0017
-title: "The WIP limit is ten in-progress items"
-status: superseded by DEC-0021
-date: 2026-12-02
-decided_by: owner
-related: [DEC-0001]
----
+# DEC-0017: The WIP limit is ten in-progress items
+
+- **Status:** superseded by DEC-0021
+- **Date:** 2026-12-02
+- **Decided by:** owner
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** DEC-0001
+- **ADR:** none
 
 ## Context
 The work-in-progress limit was three in-progress stories, tasks, subtasks and bugs (DEC-0001 kept epics out of the count). With three slots, the board blocks work that could proceed in parallel, and the owner asked for the limit to be raised.

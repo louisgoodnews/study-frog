@@ -1,11 +1,11 @@
----
-id: DEC-0009
-title: "Speech runtime: candle or sherpa-onnx"
-status: accepted
-date: 2026-12-01
-decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
-related: [EPIC-083, STORY-0262]
----
+# DEC-0009: Speech runtime: candle or sherpa-onnx
+
+- **Status:** accepted
+- **Date:** 2026-12-01
+- **Decided by:** coordinator, under the owner's 2026-12-01 instruction to decide from research
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** EPIC-083, STORY-0262
+- **ADR:** ADR 0004, ADR 0014
 
 ## Context
 EPIC-083 (local voice) needs one speech-to-text runtime before the push-to-talk feature (EPIC-083 follow-up 5) can set its
@@ -79,7 +79,7 @@ STORY-0271, with Option A as the fallback.** Reasons:
    the owner must accept (report section 11, question 4). The RTF gap is large enough to justify that cost for push-to-talk.
 
 **Is a further run required?**
-- **For the runtime ranking, no.** The quiet batch meets the gate written in STORY-0269 and in `docs/contributing/BENCHMARKING.md`
+- **For the runtime ranking, no.** The quiet batch meets the gate written in STORY-0269 and in `docs/guides/BENCHMARKING.md`
   (1-minute load under 2.0; all 20 runs started between 1.70 and 1.99). The ~2x gap is far above the run-to-run spread. The load was
   near 2 on a 4-CPU machine, so the absolute figures are not idle figures. They are valid for the comparison, not for a claim that a
   budget is met.

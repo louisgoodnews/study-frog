@@ -1,11 +1,11 @@
----
-id: DEC-0001
-title: "Epics do not count against the WIP limit"
-status: superseded by DEC-0021
-date: 2026-12-01
-decided_by: owner
-related: [TASK-0318]
----
+# DEC-0001: Epics do not count against the WIP limit
+
+- **Status:** superseded by DEC-0021
+- **Date:** 2026-12-01
+- **Decided by:** owner
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** TASK-0318
+- **ADR:** none
 
 ## Context
 An epic seldom holds the specific task being done, so counting epics against the WIP limit of 3 blocked work that could proceed.

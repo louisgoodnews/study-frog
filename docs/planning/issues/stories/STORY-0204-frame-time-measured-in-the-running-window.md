@@ -48,7 +48,7 @@ interactive screens, measured in the window (EPIC-067 Decisions).
 
 - What this covers: CPU time of the frame on the UI thread, as seen by the app.
 - What this does not cover: GPU time, compositor and display latency, and input latency. Say so in the report.
-- Verified in `docs/contributing/BENCHMARKING.md` (`## Frame-time baseline (1.4.0, STORY-0204, TASK-0284)`) and `docs/benchmarks/frame-time-1.4.0/` (`summary.csv`, `summary.txt`, `machine.txt`, `steps.csv`, plus `cards/` run with 5 flashcards): `rehearse` is the slowest measured screen by median (1.83–2.24 ms median, 2.65–3.64 ms p95; `console` spikes to 5.33–11.31 ms on 12–15 frame samples; `reports` 0.85–0.88 ms median, 1.76–1.91 ms p95). AC #3 explicitly defers setting the frame budget to the owner.
+- Verified in `docs/guides/BENCHMARKING.md` (`## Frame-time baseline (1.4.0, STORY-0204, TASK-0284)`) and `docs/benchmarks/frame-time-1.4.0/` (`summary.csv`, `summary.txt`, `machine.txt`, `steps.csv`, plus `cards/` run with 5 flashcards): `rehearse` is the slowest measured screen by median (1.83–2.24 ms median, 2.65–3.64 ms p95; `console` spikes to 5.33–11.31 ms on 12–15 frame samples; `reports` 0.85–0.88 ms median, 1.76–1.91 ms p95). AC #3 explicitly defers setting the frame budget to the owner.
 - The measurement needs a person at a window, or a screenshot harness that drives a timed frame loop. The app
   already has `--screenshot` demos; whether one can drive a timed loop is an open question.
 - The clock is passed into the summary function, not read inside it (P2).

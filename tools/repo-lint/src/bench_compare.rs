@@ -1,4 +1,4 @@
-//! Regression rule for benchmark runs (EPIC-067, docs/contributing/BENCHMARKING.md).
+//! Regression rule for benchmark runs (EPIC-067, docs/guides/BENCHMARKING.md).
 //!
 //! Input: one run per line, the run's median in nanoseconds (`#` lines and blank lines are skipped).
 //! A regression is flagged only when both hold: the bootstrap 95% interval of the new/baseline ratio

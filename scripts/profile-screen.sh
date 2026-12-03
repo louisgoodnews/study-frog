@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Profile one screen of the running window (TASK-0286, STORY-0205, EPIC-067). Profile before optimising
-# (docs/contributing/BENCHMARKING.md).
+# (docs/guides/BENCHMARKING.md).
 #
 # Usage: scripts/profile-screen.sh <screen> <out-dir>
 #   <screen>   a name `studyfrog ctl nav` accepts: home, library, rehearse, settings, help, calendar,

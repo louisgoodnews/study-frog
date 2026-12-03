@@ -47,7 +47,7 @@ fn the_thumbnail_list_asks_only_for_the_rows_in_view_and_scrolling_asks_for_the_
 }
 
 #[test]
-#[ignore = "60 fps frame budget: idle machine only; run with --ignored (docs/contributing/BENCHMARKING.md)"]
+#[ignore = "60 fps frame budget: idle machine only; run with --ignored (docs/guides/BENCHMARKING.md)"]
 fn a_zoom_change_asks_the_worker_and_the_frame_keeps_showing_the_old_picture() {
     let mut f = open_big("zoom-500");
     let first = frame_of(&mut f, Vec::new());
@@ -72,7 +72,7 @@ fn a_zoom_change_asks_the_worker_and_the_frame_keeps_showing_the_old_picture() {
 }
 
 #[test]
-#[ignore = "60 fps frame budget: idle machine only; run with --ignored (docs/contributing/BENCHMARKING.md)"]
+#[ignore = "60 fps frame budget: idle machine only; run with --ignored (docs/guides/BENCHMARKING.md)"]
 fn scrolling_the_thumbnails_and_reading_stay_inside_the_frame_budget() {
     let mut f = open_big("budget-500");
     send(&mut f, PdfMsg::ShowSide(Side::Pages));

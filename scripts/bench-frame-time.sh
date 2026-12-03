@@ -35,7 +35,7 @@
 # control command closes it, and the capture is written only when the window closes normally (eframe's exit
 # hook). If the window is still open after FRAME_TIME_CLOSE_WAIT seconds, the pass is stopped with SIGTERM and
 # its frames file is probably missing; the summary says so. A container with a virtual display can run the
-# script, but it is not a reference machine (docs/contributing/BENCHMARKING.md).
+# script, but it is not a reference machine (docs/guides/BENCHMARKING.md).
 #
 # NEEDS NO DISPLAY: the 10k vault (scripts/gen-vault-10k.sh), the machine identity and the summary (python3,
 # standard library only). The out-dir must be new: a folder with results is refused, so a run is never mixed

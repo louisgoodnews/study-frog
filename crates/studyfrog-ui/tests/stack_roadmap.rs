@@ -115,7 +115,7 @@ fn the_tab_names_every_bar_zooms_and_opens_what_is_clicked() {
 }
 
 #[test]
-#[ignore = "wall-clock budget: run on an idle machine only (docs/contributing/BENCHMARKING.md)"]
+#[ignore = "wall-clock budget: run on an idle machine only (docs/guides/BENCHMARKING.md)"]
 fn a_thousand_rows_lay_out_and_draw_inside_the_budget() {
     let fr = ["french", "French"];
     let items: Vec<LibraryItem> = (0..1000)

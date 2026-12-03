@@ -27,5 +27,7 @@ step "dependency direction";         scripts/check-deps.sh
 step "no inherent impl blocks";      scripts/check-impls.sh
 step "planning items + views";       "$PY" scripts/planning/planning.py check
 "$PY" -m unittest discover -s scripts/planning -p 'test_*.py'
+step "agent forum + scripts";        "$PY" scripts/agents/forum.py lint
+"$PY" -m unittest discover -s scripts/agents -p 'test_*.py'
 
 printf '\ncheck: all gates passed\n'

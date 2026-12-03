@@ -68,8 +68,6 @@ fn run_bench_compare(args: &[String]) -> ExitCode {
 }
 
 fn usage() -> ExitCode {
-    eprintln!(
-        "usage: repo-lint impls <root> | bench-compare <base.ns> <new.ns>"
-    );
+    eprintln!("usage: repo-lint impls <root> | bench-compare <base.ns> <new.ns>");
     ExitCode::from(2)
 }

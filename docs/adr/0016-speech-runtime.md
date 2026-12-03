@@ -7,7 +7,7 @@
 ## Context
 
 EPIC-083 asks whether local speech models are practical for StudyFrog. Two runtimes were measured for speech-to-text
-on the same six FLEURS clips (three German, three English) under the quiet-load rules of `docs/contributing/BENCHMARKING.md`:
+on the same six FLEURS clips (three German, three English) under the quiet-load rules of `docs/guides/BENCHMARKING.md`:
 
 - **candle** (Rust, `candle-core` 0.11, Whisper small f32, default threads). Measured in STORY-0262
   (`docs/benchmarks/speech-spike-2026-12-01-sherpa/results.md`, quiet batch) and in the three-runtime batch of 2026-12-03.

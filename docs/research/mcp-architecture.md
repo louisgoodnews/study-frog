@@ -1,6 +1,6 @@
 # State-of-the-Art Model Context Protocol (MCP) Architecture for StudyFrog
 
-Architectural analysis and specification for integrating the **Model Context Protocol (MCP)** into StudyFrog in a future-proof, extensible, and safety-first manner that respects all workspace guardrails ([DESIGN_PRINCIPLES](../DESIGN_PRINCIPLES.md): P1 zero inherent `impl` blocks, P2 ≤ 250 lines per file, P3 strict crate layering, P9 `unsafe_code = "forbid"`).
+Architectural analysis and specification for integrating the **Model Context Protocol (MCP)** into StudyFrog in a future-proof, extensible, and safety-first manner that respects all workspace guardrails ([DESIGN_PRINCIPLES](../rules/studyfrog.md): P1 zero inherent `impl` blocks, P2 ≤ 250 lines per file, P3 strict crate layering, P9 `unsafe_code = "forbid"`).
 
 ---
 

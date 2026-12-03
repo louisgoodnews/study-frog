@@ -58,7 +58,7 @@ runs), STORY-0104 leeches and confusion pairs with drills (Reports > Leeches, st
 simulated forecast with study minutes and the exam pacer (Reports > Workload, stack Summary and Reports), STORY-0106
 workload against desired retention with one-click apply. Pure functions in `studyfrog-report` (seeded simulations),
 assembled in `studyfrog-service/src/analytics*.rs` into `ReportBundle.analytics`; benchmarks in
-`crates/studyfrog-report/benches/analytics.rs`, all within 50 ms (docs/contributing/BENCHMARKING.md). Checked by
+`crates/studyfrog-report/benches/analytics.rs`, all within 50 ms (docs/guides/BENCHMARKING.md). Checked by
 unit, property, fixture-vault and harness tests and by screenshots (`--screen reports:<tab>`); not yet used by a
 person in a real window.
 

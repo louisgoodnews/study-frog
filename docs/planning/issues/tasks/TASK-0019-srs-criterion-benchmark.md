@@ -41,7 +41,7 @@ Completed before the move to `docs/planning/`. Delivered in the commits listed i
 
 ### Design Notes
 
-criterion 0.8 in `crates/studyfrog-srs/benches/scheduling.rs`, deterministic LCG data, no rand dependency. Baseline `m1` saved locally (`--save-baseline m1`, lives in target/, not committed); numbers recorded in docs/contributing/BENCHMARKING.md.
+criterion 0.8 in `crates/studyfrog-srs/benches/scheduling.rs`, deterministic LCG data, no rand dependency. Baseline `m1` saved locally (`--save-baseline m1`, lives in target/, not committed); numbers recorded in docs/guides/BENCHMARKING.md.
 
 ### Dependencies
 

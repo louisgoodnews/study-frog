@@ -73,7 +73,7 @@ fn done_and_paused_items_and_skipped_stacks_make_no_entry() {
 }
 
 #[test]
-#[ignore = "wall-clock budget: run on an idle machine only (docs/contributing/BENCHMARKING.md)"]
+#[ignore = "wall-clock budget: run on an idle machine only (docs/guides/BENCHMARKING.md)"]
 fn ten_thousand_items_plan_within_the_budget() {
     let items: Vec<PlanItem> = (0..10_000)
         .map(|i| item(i, Some(i % 40), 20_000 + (i % 90) as i64, Status::Learning))

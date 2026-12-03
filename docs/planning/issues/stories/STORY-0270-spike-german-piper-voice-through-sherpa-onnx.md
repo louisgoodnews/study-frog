@@ -72,7 +72,7 @@ Option B) and is the first check.
 
 ### Design Notes
 
-- Benchmark plan (`docs/contributing/BENCHMARKING.md`): the same batch rules as STORY-0269: machine identity from
+- Benchmark plan (`docs/guides/BENCHMARKING.md`): the same batch rules as STORY-0269: machine identity from
   `scripts/bench-machine.sh` before the batch, the quiet gate before every run, 5 runs, the load and busy count in each header,
   medians with ranges, results under `docs/benchmarks/speech-spike-<date>-piper-de/`. The text is fixed so that runs are
   comparable; the duration of the output is the denominator, so a longer output does not make a run look faster.

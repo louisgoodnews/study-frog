@@ -1,12 +1,11 @@
----
-id: DEC-0008
-type: decision
-title: "Minimum touch-target size for the app and the PDF viewer"
-status: accepted
-decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
-date: 2026-12-01
-related: [STORY-0265, EPIC-084]
----
+# DEC-0008: Minimum touch-target size for the app and the PDF viewer
+
+- **Status:** accepted
+- **Date:** 2026-12-01
+- **Decided by:** coordinator, under the owner's 2026-12-01 instruction to decide from research
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** STORY-0265, EPIC-084
+- **ADR:** none
 
 # DEC-0008: Minimum touch-target size for the app and the PDF viewer
 

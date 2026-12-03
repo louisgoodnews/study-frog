@@ -83,7 +83,7 @@ unmeasured. "Load before" is the 1-minute load at the start of the attempt.
 
 Measured: 0 of 33 cases in this session (FSRS from 2026-12-01 in the hygiene regime, the only spread that
 exists). Not measured: 32 of 33. Cases with the earlier DEC-0006 baseline medians are listed in
-`docs/contributing/BENCHMARKING.md`; that table is unchanged here.
+`docs/guides/BENCHMARKING.md`; that table is unchanged here.
 
 ## Raw data
 

@@ -29,7 +29,7 @@ budget or the baseline table in BENCHMARKING.md, and record the machine identity
 
 ## Acceptance criteria
 
-- [x] Each provisional budget is either supported by the owner's baseline or changed in the document, with the reason (DEC-0006: every budget kept as a UX threshold; baseline verdicts in `docs/contributing/BENCHMARKING.md`, "Budgets, baselines and floors"; the SLM semantic budget is not re-measured on the reference machine)
+- [x] Each provisional budget is either supported by the owner's baseline or changed in the document, with the reason (DEC-0006: every budget kept as a UX threshold; baseline verdicts in `docs/guides/BENCHMARKING.md`, "Budgets, baselines and floors"; the SLM semantic budget is not re-measured on the reference machine)
 - [x] The baselines are recorded per machine, with the machine identity of each run (runs 2 to 4 on `homebox-ref`, identity table in BENCHMARKING.md)
 - [ ] The spread that sets the 5% floor is measured on the owner's machine (EPIC-067 Open Questions) (open: FSRS only, 1.68% in the hygiene regime, floor 5.04%; the other 27 cases are unmeasured and keep the 5% default)
 

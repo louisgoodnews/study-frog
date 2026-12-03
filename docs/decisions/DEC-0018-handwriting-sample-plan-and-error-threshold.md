@@ -1,11 +1,11 @@
----
-id: DEC-0018
-title: "Handwriting sample plan and error threshold for STORY-0267 recognition"
-status: accepted
-decided_by: coordinator, under the owner's 2026-12-02 instruction to decide from research
-date: 2026-12-02
-related: [STORY-0267, DEC-0012]
----
+# DEC-0018: Handwriting sample plan and error threshold for STORY-0267 recognition
+
+- **Status:** accepted
+- **Date:** 2026-12-02
+- **Decided by:** coordinator, under the owner's 2026-12-02 instruction to decide from research
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** STORY-0267, DEC-0012
+- **ADR:** none
 
 # DEC-0018: Handwriting sample plan and error threshold
 
@@ -114,7 +114,7 @@ time) fails.
 ## Consequences
 
 - STORY-0267 criterion 4 (parse on the sample set) can use the synthetic samples now. Criterion 5 waits for the owner's
-  samples and one measurement run on a quiet machine (load below the gate in `docs/contributing/BENCHMARKING.md`).
+  samples and one measurement run on a quiet machine (load below the gate in `docs/guides/BENCHMARKING.md`).
 - The owner must supply: 3 writers per language beyond the owner, their written consent to the fixture, and the paper
   scans and touch-device stroke files. Nothing else in this decision requires the owner's samples to exist before
   Step 1 (manual entry) is built.

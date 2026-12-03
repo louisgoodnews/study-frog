@@ -45,7 +45,7 @@ queries).
 | `pdf-export` | Export to PDF | all | `docs/specs/pdf-export.md` |
 | `settings` | Settings | all | `docs/specs/config-files.md`, CHANGELOG |
 | `import-export` | Import and export | all | `docs/specs/interchange.md` |
-| `prompts` | Prompts for an AI | all | `docs/prompts/` |
+| `prompts` | Prompts for an AI | all | `assets/prompts/` |
 | `scripting` | Scripts, the Python API and the Console | power | `docs/specs/scripting.md` |
 | `import-formats` | Import formats | all | the importer table in `xfer_adapters.rs` |
 | `notifications` | Notifications | all | CHANGELOG (TASK-0126, TASK-0127) |

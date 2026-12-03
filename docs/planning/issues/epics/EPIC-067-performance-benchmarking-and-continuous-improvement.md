@@ -22,7 +22,7 @@ updated: 2026-12-02
 
 ## Summary
 
-The budgets in `docs/contributing/BENCHMARKING.md` were partly derived from reasoning, not measurement, and they are marked provisional. The 0.3.0 run showed the same benchmarks about 2x slower on a different machine, and the graph layout budget (< 8 ms) was missed there with no code change to explain it. Nothing runs the benchmarks automatically, so a regression is found only when someone happens to run them.
+The budgets in `docs/guides/BENCHMARKING.md` were partly derived from reasoning, not measurement, and they are marked provisional. The 0.3.0 run showed the same benchmarks about 2x slower on a different machine, and the graph layout budget (< 8 ms) was missed there with no code change to explain it. Nothing runs the benchmarks automatically, so a regression is found only when someone happens to run them.
 
 Make performance a routine check instead of an occasional one:
 
@@ -35,7 +35,7 @@ Make performance a routine check instead of an occasional one:
 
 ## Acceptance criteria
 
-- [ ] Every hot path in `docs/contributing/BENCHMARKING.md` has a benchmark, a baseline on a named machine, and a budget the baseline supports
+- [ ] Every hot path in `docs/guides/BENCHMARKING.md` has a benchmark, a baseline on a named machine, and a budget the baseline supports
 - [ ] A change that slows a hot path past its budget or past its baseline by the agreed margin is caught before release
 - [ ] Frame time and allocations of the interactive screens are measured, and the slowest has a profile on record
 

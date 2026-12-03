@@ -1,6 +1,6 @@
 # Serious Games Implementation Strategy & Phased Roadmap
 
-Production-planning roadmap and architectural contract for StudyFrog (Requirement R2), translating the [Serious Games Literature Survey](../../../research/serious-games.md) into concrete engineering increments grounded in [ROADMAP](ROADMAP.md), [DESIGN_PRINCIPLES](../../../DESIGN_PRINCIPLES.md), [ui-calm](../../../specs/ui-calm.md), [ui-colour-and-type](../../../specs/ui-colour-and-type.md), [appearance](../../../specs/appearance.md), [learning-science](../../../research/learning-science.md), [familiarity-and-fsrs](../../../research/familiarity-and-fsrs.md), and [learn-mode-proposal](../../../research/learn-mode-proposal.md).
+Production-planning roadmap and architectural contract for StudyFrog (Requirement R2), translating the [Serious Games Literature Survey](../../../research/serious-games.md) into concrete engineering increments grounded in [ROADMAP](ROADMAP.md), [DESIGN_PRINCIPLES](../../../rules/studyfrog.md), [ui-calm](../../../specs/ui-calm.md), [ui-colour-and-type](../../../specs/ui-colour-and-type.md), [appearance](../../../specs/appearance.md), [learning-science](../../../research/learning-science.md), [familiarity-and-fsrs](../../../research/familiarity-and-fsrs.md), and [learn-mode-proposal](../../../research/learn-mode-proposal.md).
 
 ---
 
@@ -92,12 +92,12 @@ All modules below were verified against the workspace (`P6` hard ceiling: **250 
    - `P4` (`clippy.toml`): Nesting depth `< 3`, `cognitive-complexity-threshold = 15`, `too-many-arguments-threshold = 6`.
    - `P6` (`scripts/linecount.sh 250`): Hard **250 LOC** limit per `.rs` file. Because `studyfrog-ui/src/lib.rs` (250), `view/mod.rs` (247), `match_ui.rs` (246), `match_mode.rs` (245), `match_pairs.rs` (244), and `step.rs` (244) sit at or near the ceiling, new features must split into sibling/directory modules rather than expanding tight files.
    - `P9`: `unsafe_code = "forbid"` workspace-wide.
-3. **Calm-UI, Theme & Font Constraints ([ui-calm](../../../specs/ui-calm.md), [ui-colour-and-type](../../../specs/ui-colour-and-type.md), [appearance](../../../specs/appearance.md), [TESTING](../../../contributing/TESTING.md)):**
+3. **Calm-UI, Theme & Font Constraints ([ui-calm](../../../specs/ui-calm.md), [ui-colour-and-type](../../../specs/ui-colour-and-type.md), [appearance](../../../specs/appearance.md), [TESTING](../../../rules/testing.md)):**
    - **Max 1 primary button:** Every screen/view renders at most one accent-filled `kit::primary_button`.
    - **Spacing & surfaces:** `20 px` side / `14 px` top margins, `4 / 8 / 16 / 24` rhythm, `kit::group` grouping, no card outlines (`high_contrast` excluded), one-sentence + one-action empty states.
    - **Theme & typography:** All colors resolve through `palette_of(ui)` (zero hardcoded RGB literals in new code, verified by `tests/no_hardcoded_colours.rs`); all text sizes resolve through `typo::Tier`.
    - **Zen & reduced motion:** `zen_in_runs` suppresses chrome during retrieval; `Appearance::reduced_motion` zeroes animations and requires static, `egui_kittest`-bounded reveals.
-   - **Zero emoji:** Bundled `egui` fonts contain no emoji glyphs and `egui` panics on missing glyphs ([TESTING](../../../contributing/TESTING.md)); all icons and companion graphics must be drawn via vector shapes (`egui::Painter`).
+   - **Zero emoji:** Bundled `egui` fonts contain no emoji glyphs and `egui` panics on missing glyphs ([TESTING](../../../rules/testing.md)); all icons and companion graphics must be drawn via vector shapes (`egui::Painter`).
 4. **SQLite `V35` & `learn_run` Isolation ([learn-mode-proposal](../../../research/learn-mode-proposal.md)):**
    - `run.mode` in `schema_exam.rs` (`V25`) enforces `CHECK (mode IN ('flip', 'answer', 'exam'))`, and `run_mode_from_name` (`core/src/run.rs`) errors on any other string. Adding a new `run.mode` requires rebuilding the `run` table and breaks older builds.
    - Migration `V31` (`schema_learn.rs`) has **already shipped** the proposal's additive `learn_run` and `learn_step` side tables (`schedule_effect CHECK (schedule_effect IN ('practice_only'))`), paired with `BUILTIN_RUNS` filtering (`learn.rs`) and `VISIT_CAP = 3` (`learn_interp.rs`, `learn_run.rs`). New game or encoding experiments must use pure practice state machines, `start_drill`, or `learn_run` (`practice_only`) rather than altering `run.mode` or polluting FSRS `review` / `mem_state` tables.
@@ -165,7 +165,7 @@ Uncommitted draft issues (`EPIC-079`, `EPIC-080`, `EPIC-081`, `STORY-0255`, plus
 
 - **Guardrail G2 — Anti-Cognitive-Overload & Calm-UI Fidelity (`SG-RISK-02`):**
   *Evidence:* Schrader & Bastiaens (2012 meta **[v]** / mediation **[u]**) linked high visual complexity to elevated cognitive load; Mayer (2019 **[v]**) requires pretraining, modality balance, and coaching.
-  *Rule:* Preserve `zen_in_runs` and zero-layout-shift guarantees during retrieval. Defer `STORY-0255` celebrations strictly to post-run debrief or non-run screens with `reduced_motion` static fallback. Gate timed `Blitz` modes (`EPIC-079`) to consolidating/familiar items (`StateFilter::Learned` / `NotNew`), never unseen `New` items. Use `palette_of(ui)` (`tests/no_hardcoded_colours.rs`) and vector `egui::Painter` shapes (`navbar_logo.rs`, `icons.rs`)—never emoji characters (which panic bundled `egui` fonts per [TESTING](../../../contributing/TESTING.md)).
+  *Rule:* Preserve `zen_in_runs` and zero-layout-shift guarantees during retrieval. Defer `STORY-0255` celebrations strictly to post-run debrief or non-run screens with `reduced_motion` static fallback. Gate timed `Blitz` modes (`EPIC-079`) to consolidating/familiar items (`StateFilter::Learned` / `NotNew`), never unseen `New` items. Use `palette_of(ui)` (`tests/no_hardcoded_colours.rs`) and vector `egui::Painter` shapes (`navbar_logo.rs`, `icons.rs`)—never emoji characters (which panic bundled `egui` fonts per [TESTING](../../../rules/testing.md)).
 
 - **Guardrail G3 — Anti-Mastery-Grinding (`SG-RISK-03`):**
   *Evidence:* Wouters et al. (2013 **[v]**) found default motivation non-significant ($d = 0.26, p > .05$); Schimanke et al. (2014, 2017 **[v]**) proved learners farm easy, mastered items inside game loops unless coupled to SRS queues.

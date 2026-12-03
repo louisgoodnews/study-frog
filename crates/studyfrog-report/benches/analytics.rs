@@ -1,5 +1,5 @@
 //! The analytics of EPIC-034 on a simulated history of about 100,000 reviews (budgets in
-//! docs/contributing/BENCHMARKING.md).
+//! docs/guides/BENCHMARKING.md).
 
 use std::collections::HashMap;
 use std::hint::black_box;

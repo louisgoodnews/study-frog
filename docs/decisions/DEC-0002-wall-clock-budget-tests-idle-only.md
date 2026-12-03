@@ -1,11 +1,11 @@
----
-id: DEC-0002
-title: "Wall-clock budget tests run on an idle machine only"
-status: accepted
-date: 2026-12-01
-decided_by: owner
-related: [STORY-0203, BUG-0010]
----
+# DEC-0002: Wall-clock budget tests run on an idle machine only
+
+- **Status:** accepted
+- **Date:** 2026-12-01
+- **Decided by:** owner
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** STORY-0203, BUG-0010
+- **ADR:** none
 
 ## Context
 Frame-time and budget tests assert milliseconds against the wall clock. Under agent load they failed the gate
@@ -21,4 +21,4 @@ The seven wall-clock budget tests, and the two PDF frame-budget tests, are `#[ig
 "run on an idle machine only". They run with `cargo test -- --ignored` when the load is under 2. Hang guards stay.
 
 ## Consequences
-docs/contributing/BENCHMARKING.md lists them. The gate no longer depends on machine load for these tests.
+docs/guides/BENCHMARKING.md lists them. The gate no longer depends on machine load for these tests.

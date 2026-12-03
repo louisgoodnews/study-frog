@@ -1,12 +1,11 @@
----
-id: DEC-0007
-type: decision
-title: "Touch, pen and finger input for the PDF editor (four open questions of EPIC-084)"
-status: accepted
-decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
-date: 2026-12-01
-related: [EPIC-084, STORY-0263, STORY-0266]
----
+# DEC-0007: Touch, pen and finger input for the PDF editor (four open questions of EPIC-084)
+
+- **Status:** accepted
+- **Date:** 2026-12-01
+- **Decided by:** coordinator, under the owner's 2026-12-01 instruction to decide from research
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** EPIC-084, STORY-0263, STORY-0266
+- **ADR:** ADR 0009
 
 # DEC-0007: Touch, pen and finger input for the PDF editor
 
@@ -29,7 +28,7 @@ figure exists. Its section 6 lists these as blocking unknowns.
 
 Facts from the repository that bound the options:
 
-- `unsafe` is forbidden workspace-wide (P9, `docs/DESIGN_PRINCIPLES.md`). Any OS pen API reached from Rust
+- `unsafe` is forbidden workspace-wide (P9, `docs/rules/studyfrog.md`). Any OS pen API reached from Rust
   without a wrapper crate is a P9 question that needs an ADR.
 - Build versus buy is P10. Writing a handwriting recogniser is a hard general problem: buy it, measured.
 - The UI toolkit is egui 0.37.0 with eframe 0.37.0; winit is 0.30.13 (`Cargo.lock`).

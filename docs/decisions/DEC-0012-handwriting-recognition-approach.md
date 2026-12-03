@@ -1,11 +1,11 @@
----
-id: DEC-0012
-title: "Handwriting recognition approach for converting ink to a reviewed Markdown note"
-status: accepted
-decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
-date: 2026-12-02
-related: [STORY-0267, STORY-0268, EPIC-084]
----
+# DEC-0012: Handwriting recognition approach for converting ink to a reviewed Markdown note
+
+- **Status:** accepted
+- **Date:** 2026-12-02
+- **Decided by:** coordinator, under the owner's 2026-12-01 instruction to decide from research
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** STORY-0267, STORY-0268, EPIC-084
+- **ADR:** ADR 0009
 
 # DEC-0012: Handwriting recognition approach
 
@@ -131,7 +131,7 @@ Recommendation, for the owner to accept or reject:
    needs no measurement and satisfies the review rule of STORY-0267 from the first release.
 2. **Step 2, measure before any choice (no product code):** owner supplies a small German and English
    handwriting sample set, ideally written on the touch hardware. Measure TrOCR handwritten through candle
-   on the reference machine under `docs/contributing/BENCHMARKING.md`, recording the model SHA-256, the
+   on the reference machine under `docs/guides/BENCHMARKING.md`, recording the model SHA-256, the
    licence, CPU time per line and per page, peak memory, and CER per language with the sample count.
    **German is the go or no-go check.** If German CER fails the owner's threshold, Option 2 is rejected
    without further work. Add the threshold to the research note first, since none exists.

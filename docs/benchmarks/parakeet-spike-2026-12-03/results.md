@@ -75,7 +75,7 @@ What this does not show, so the ADR should not read it as more than it is:
 
 ## Not measured
 
-- The owner's reference machine (the owner's machine is the only place baselines count, `docs/contributing/BENCHMARKING.md`).
+- The owner's reference machine (the owner's machine is the only place baselines count, `docs/guides/BENCHMARKING.md`).
 - Parakeet in fp32 (none is published for v3) and Whisper small in int8 (no int8 candle build exists).
 - Clip sets beyond the six FLEURS clips.
 

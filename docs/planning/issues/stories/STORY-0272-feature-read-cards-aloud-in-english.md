@@ -73,7 +73,7 @@ the official release only, not from a community fine-tune.
 
 ### Design Notes
 
-- Benchmark plan (`docs/contributing/BENCHMARKING.md`): the same batch rules as STORY-0269 and STORY-0270 (machine identity,
+- Benchmark plan (`docs/guides/BENCHMARKING.md`): the same batch rules as STORY-0269 and STORY-0270 (machine identity,
   quiet gate before every run, 5 runs, medians with ranges, load and busy count in each header), results under
   `docs/benchmarks/speech-spike-<date>-kokoro-en/`.
 - Speech output has no budget in BENCHMARKING.md yet. The measurement proposes one; it does not set it.

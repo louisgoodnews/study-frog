@@ -1,11 +1,11 @@
----
-id: DEC-0019
-title: "Parakeet TDT v3 stays a candidate for the speech runtime ADR"
-status: accepted
-decided_by: coordinator, under the owner's 2026-12-02 instruction to decide from research
-date: 2026-12-03
-related: [STORY-0269, STORY-0271, DEC-0009, DEC-0018]
----
+# DEC-0019: Parakeet TDT v3 stays a candidate for the speech runtime ADR
+
+- **Status:** accepted
+- **Date:** 2026-12-03
+- **Decided by:** coordinator, under the owner's 2026-12-02 instruction to decide from research
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** STORY-0269, STORY-0271, DEC-0009, DEC-0018
+- **ADR:** none
 
 # DEC-0019: Parakeet TDT v3 stays a candidate for the speech runtime ADR
 

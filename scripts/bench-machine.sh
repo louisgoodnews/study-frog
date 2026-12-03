@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Machine identity and hygiene report for a benchmark run (EPIC-067, docs/contributing/BENCHMARKING.md).
+# Machine identity and hygiene report for a benchmark run (EPIC-067, docs/guides/BENCHMARKING.md).
 #
 # Usage: scripts/bench-machine.sh <machine-label>
 #   Prints key=value lines on stdout; warnings for hygiene items not met go to stderr with a

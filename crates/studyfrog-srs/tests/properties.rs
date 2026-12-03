@@ -1,5 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
-//! Property tests for FSRS-6 (see `docs/contributing/TESTING.md`).
+//! Property tests for FSRS-6 (see `docs/rules/studyfrog.md`).
 
 use proptest::prelude::*;
 use studyfrog_core::memory::MemState;

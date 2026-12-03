@@ -1,21 +1,34 @@
 # Decisions
 
-Records of decisions made for this project. Architecture decisions stay in [`docs/adr/`](../adr/); this folder records
-owner decisions on process, scope, tests, research and product, and any open decision once it is proposed and
-then taken.
+A log of every decision made while working on this project. One decision per file.
 
-Each record is `DEC-NNNN-<slug>.md` with this front matter and sections:
+## What goes here
 
-```yaml
----
-id: DEC-0001
-title: "..."
-status: proposed        # proposed | accepted | superseded
-date: 2026-12-01
-decided_by: owner       # or: pending
-related: [STORY-0203]   # issue ids affected
----
-```
+Every decision that changes what the project does, how it is built, or how the work is run.
+Examples: choosing a dependency, choosing a data layout, changing a status or a limit, settling
+a question a research agent analysed.
 
-Sections: **Context**, **Options** (each with its cost and evidence), **Decision**, **Consequences**.
-A proposal written by a research agent starts as `proposed`; only the owner moves it to `accepted`.
+A decision that changes the architecture ALSO gets an ADR in [docs/adr/](../adr/). The decision
+file links to the ADR, and the ADR links back.
+
+## Naming
+
+Files are named `DEC-<NNNN>-<kebab-case-title>.md`. StudyFrog's numbers have four digits and continue
+from `DEC-0021` (DEC-0021). Numbers are never reused.
+A superseded decision keeps its file, with `status: superseded` and a link to its replacement.
+
+## Format
+
+Copy [docs/templates/decision.md](../templates/decision.md) and fill it in. Records written before
+DEC-0021 keep their original sections (Context, Options, Decision, Consequences) under the new header. The decision record
+must say which research, if any, led to it, so the reasoning can be found later.
+
+## Recording
+
+1. The research agent posts `RESEARCH` in the forum, with options and a recommendation.
+2. The coordinator writes `DEC-<NNN>` here.
+3. The coordinator posts a `DECISION` entry naming the file.
+4. The planning items affected by the decision are updated, and linked to it through `references:`.
+
+The rules are in [documentation.md](../rules/documentation.md#decisions). The process is in
+[docs/agents/CONTRACT.md](../agents/CONTRACT.md), section 9.

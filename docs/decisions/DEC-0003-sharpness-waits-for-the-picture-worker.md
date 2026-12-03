@@ -1,11 +1,11 @@
----
-id: DEC-0003
-title: "The PDF sharpness measurement waits for the picture worker"
-status: accepted
-date: 2026-12-01
-decided_by: owner
-related: [BUG-0010, STORY-0264, STORY-0265]
----
+# DEC-0003: The PDF sharpness measurement waits for the picture worker
+
+- **Status:** accepted
+- **Date:** 2026-12-01
+- **Decided by:** owner
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** BUG-0010, STORY-0264, STORY-0265
+- **ADR:** none
 
 ## Context
 `tests/pdf_sharpness.rs` read the picture on screen right after a settle loop. A picture reaches the screen when the

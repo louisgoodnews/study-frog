@@ -12,7 +12,7 @@ Scope: (a) how ink written on a PDF page is stored beside the file, and what hap
 - **Claims** carry a URL. A claim marked **unverified** was not confirmed on a primary page: it comes from a search
   summary, a page that did not answer the question, a truncated page, or memory.
 - Repository facts are cited by path and line, read from this worktree (branch `research/story-0263-pdf-ink-v2`, from `main` at 0982dbce).
-- The **reference machine** is the one named in ADR 0014 and `docs/contributing/BENCHMARKING.md`: Intel Core i5-10210U at
+- The **reference machine** is the one named in ADR 0014 and `docs/guides/BENCHMARKING.md`: Intel Core i5-10210U at
   1.60 GHz, 8 logical CPUs, Linux 7.3.5, rustc 1.99.1 (`docs/benchmarks/reference-1.0.0/machine.txt`).
 - Section 8 lists every source that was not opened or not confirmed.
 
@@ -24,7 +24,7 @@ Scope: (a) how ink written on a PDF page is stored beside the file, and what hap
 | Finding marks after a revision | `relocate` matches a mark by the text it covers, else offers the first page that holds that text | `crates/studyfrog-config/src/pdf_marks.rs` line 234 |
 | Renaming a PDF in the app | `rename_pdf` renames the PDF, then moves `name.pdf.notes.toml` with it, then rewrites links | `crates/studyfrog-service/src/pdf_library.rs` lines 107 to 142 |
 | Local ML runtime | candle 0.11 (`candle-core`, `candle-nn`, `candle-transformers`) is a workspace dependency | `Cargo.toml` lines 83 to 85 |
-| Lint rules | `unsafe` is forbidden workspace-wide (P9); build vs buy is P10 | `docs/DESIGN_PRINCIPLES.md` rows P9 and P10 |
+| Lint rules | `unsafe` is forbidden workspace-wide (P9); build vs buy is P10 | `docs/rules/studyfrog.md` rows P9 and P10 |
 
 Two facts shape the stroke design. First, the marks file already fixes the coordinate system and the atomic-write rule.
 Second, `rename_pdf` moves only the marks file. Ink would need the same step added, or it would be left behind on an in-app rename.
@@ -145,7 +145,7 @@ Sources (all opened unless marked):
   dataset named is IAM (English, TrOCR), and the TrOCR card gives no figure. The criterion "accuracy on German and English samples, with the
   source of each figure" cannot be met from the web.
 - The owner or a test author would need a small set of German and English handwriting samples, ideally written on the intended touch
-  hardware. Each shortlisted option would then be run on the reference machine under `docs/contributing/BENCHMARKING.md`, with the model's
+  hardware. Each shortlisted option would then be run on the reference machine under `docs/guides/BENCHMARKING.md`, with the model's
   SHA-256 and licence recorded, as STORY-0262 did. Nothing was run here, as instructed.
 
 ### 4.4 Shortlist (for measurement, not a choice)

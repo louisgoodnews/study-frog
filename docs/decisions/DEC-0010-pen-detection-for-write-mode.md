@@ -1,11 +1,11 @@
----
-id: DEC-0010
-title: "Pen detection for write mode: how a pen is told apart from a finger and a mouse"
-status: accepted
-date: 2026-12-02
-decided_by: coordinator (agent a9e4f41 under the owner's 2026-12-01 instruction)
-related: [STORY-0266, DEC-0007, STORY-0263, EPIC-084]
----
+# DEC-0010: Pen detection for write mode: how a pen is told apart from a finger and a mouse
+
+- **Status:** accepted
+- **Date:** 2026-12-02
+- **Decided by:** coordinator (agent a9e4f41 under the owner's 2026-12-01 instruction)
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** STORY-0266, DEC-0007, STORY-0263, EPIC-084
+- **ADR:** none
 
 # DEC-0010: Pen detection for write mode
 

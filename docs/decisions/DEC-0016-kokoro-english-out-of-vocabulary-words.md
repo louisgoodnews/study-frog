@@ -1,11 +1,11 @@
----
-id: DEC-0016
-title: "Out-of-vocabulary words in Kokoro English read-aloud"
-status: accepted
-date: 2026-12-02
-decided_by: coordinator, under the owner's 2026-12-01 instruction to decide from research
-related: [STORY-0272, STORY-0270, EPIC-083]
----
+# DEC-0016: Out-of-vocabulary words in Kokoro English read-aloud
+
+- **Status:** accepted
+- **Date:** 2026-12-02
+- **Decided by:** coordinator, under the owner's 2026-12-01 instruction to decide from research
+- **Research:** not recorded in this format; see Context and Options
+- **Items affected:** STORY-0272, STORY-0270, EPIC-083
+- **ADR:** none
 
 ## Context
 STORY-0272 (read cards aloud in English, EPIC-083 follow-up 6) uses the official Kokoro-82M English voices through

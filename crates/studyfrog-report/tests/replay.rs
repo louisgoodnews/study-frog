@@ -94,7 +94,7 @@ fn when_plain_fsrs_is_already_calibrated_and_familiarity_says_nothing_new_it_doe
 }
 
 #[test]
-#[ignore = "wall-clock budget: run on an idle machine only (docs/contributing/BENCHMARKING.md)"]
+#[ignore = "wall-clock budget: run on an idle machine only (docs/guides/BENCHMARKING.md)"]
 fn ten_thousand_reviews_replay_within_the_budget() {
     let items = informative(1700);
     let start = Instant::now();

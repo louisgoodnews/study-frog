@@ -8,6 +8,8 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- **Template rules and agent contract adopted (`TASK-0320`, DEC-0021)**: `WELCOME.md` is the entry point; `docs/rules/` (ten principles, code, Rust, testing, documentation, git, planning, agents) replaces `docs/DESIGN_PRINCIPLES.md` and `docs/contributing/`, with StudyFrog's own rules (no inherent `impl`, layering, build vs buy, property tests) in `docs/rules/studyfrog.md`; `docs/agents/CONTRACT.md` with `scripts/agents/forum.py` and `worktrees.py` (both run in `scripts/check.sh`); coordinator prompts in `docs/prompts/`. Benchmarking and releasing guides moved to `docs/guides/`, the architecture overview to `docs/architecture/README.md`; decision records carry the template header.
+- **The app's AI prompt texts moved from `docs/prompts/` to `assets/prompts/` (`TASK-0320`)**: `docs/prompts/` now holds agent prompts, as in the template; `studyfrog-service` compiles the texts in from the new path.
 - **Planning moved to `docs/planning/` on the agentic-starter schema (`TASK-0319`, DEC-0021)**: the 732 items of `docs/issues/` now carry `resolution`, `priority`, `commits` (filled from `Refs:` footers), `created` and `updated` (from git history); the roadmap phases are milestones MS-000 to MS-022; `scripts/planning/planning.py` generates `docs/planning/BOARD.md`, `ROADMAP.md` and `PRIORITY-LIST.md` and `scripts/check.sh` fails when they are stale. The WIP limit is gone (DEC-0017 superseded). The hand-kept priority list and `docs/roadmap/` moved to `docs/planning/history/`.
 
 ### Removed
