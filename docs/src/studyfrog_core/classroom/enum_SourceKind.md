@@ -1,0 +1,15 @@
+# `SourceKind`
+
+- **Kind:** enum
+- **Crate:** `studyfrog_core`
+- **Source:** `src/classroom.rs:136`
+- **Visibility:** `pub`
+
+## Purpose
+
+The kind of vault item a session draws its lecture material from.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

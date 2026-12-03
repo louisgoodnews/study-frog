@@ -2,17 +2,20 @@
 
 # Board
 
-737 work items. Closed items stay in the Closed column so their resolution is visible.
+741 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (7)
+## Backlog (10)
 
-- [TASK-0321](issues/tasks/TASK-0321-per-item-source-docs-and-line-limit.md) Per-item source docs and the 150-line limit · task · high
 - [TASK-0322](issues/tasks/TASK-0322-reconcile-standard-crates.md) Reconcile the template's standard crates · task · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
 - [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
+- [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 718 source files are over the 150-line limit · gap · medium
+- [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) 2,534 top-level items have no doc comment or source page · gap · medium
+- [GAP-012](issues/gaps/GAP-012-workspace-does-not-build-on-windows.md) The workspace does not build on Windows, so the gate cannot run there · gap · medium
 - [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules · story · medium
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 - [STORY-0271](issues/stories/STORY-0271-adr-speech-runtime.md) ADR: speech runtime, candle against sherpa-onnx · story · medium
+- [GAP-011](issues/gaps/GAP-011-inline-unit-tests.md) Unit tests are inline instead of in each module's tests/ directory · gap · low
 
 ## Ready (1)
 
@@ -30,10 +33,11 @@
 
 _None._
 
-## Closed (724)
+## Closed (725)
 
 - [TASK-0319](issues/tasks/TASK-0319-move-planning-to-docs-planning.md) Move planning to docs/planning with generated views · task · high
 - [TASK-0320](issues/tasks/TASK-0320-adopt-rules-and-agent-contract.md) Adopt the template rules and agent contract · task · high
+- [TASK-0321](issues/tasks/TASK-0321-per-item-source-docs-and-line-limit.md) Per-item source docs and the 150-line limit · task · high
 - [BUG-0001](issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used · bug · medium
 - [BUG-0002](issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge · bug · medium
 - [BUG-0003](issues/bugs/BUG-0003-create-dialog-header-is-crowded-when-the-dialog-is-small.md) Create dialog header is crowded when the dialog is small · bug · medium

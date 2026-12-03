@@ -1,0 +1,15 @@
+# `VERSION`
+
+- **Kind:** const
+- **Crate:** `studyfrog_service`
+- **Source:** `src/xfer_doc.rs:8`
+- **Visibility:** `pub`
+
+## Purpose
+
+Current export version.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

@@ -1,0 +1,15 @@
+# `slug`
+
+- **Kind:** function
+- **Crate:** `studyfrog_service`
+- **Source:** `src/create.rs:60`
+- **Visibility:** `pub`
+
+## Purpose
+
+File-name friendly form of a title: lowercase letters and digits, other runs become one dash.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

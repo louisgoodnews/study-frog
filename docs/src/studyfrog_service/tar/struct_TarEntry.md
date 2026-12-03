@@ -1,0 +1,15 @@
+# `TarEntry`
+
+- **Kind:** struct
+- **Crate:** `studyfrog_service`
+- **Source:** `src/tar.rs:79`
+- **Visibility:** `pub`
+
+## Purpose
+
+The name and size of the next file of an archive.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

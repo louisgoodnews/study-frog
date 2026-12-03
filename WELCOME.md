@@ -61,7 +61,7 @@ the forum, so that you do not duplicate someone else's work.
 ## Rules you must not break
 
 - A `.rs` file has at most 150 lines. Modules and crates have no limit. Files that were over the
-  limit when StudyFrog adopted it are listed in `scripts/source/line-baseline.txt`; they may only shrink.
+  limit when StudyFrog adopted it are listed in `scripts/source/baseline.txt`; they may only shrink.
 - No inherent `impl` blocks: behaviour is a free function (see [studyfrog.md](docs/rules/studyfrog.md)).
 - Functions nest at most two control blocks deep. Return early instead.
 - Structs hold data only. No stateful methods on them. See principles 2 to 4.

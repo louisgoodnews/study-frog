@@ -1,0 +1,15 @@
+# `ExamSection`
+
+- **Kind:** struct
+- **Crate:** `studyfrog_rehearsal`
+- **Source:** `src/mock_exam.rs:33`
+- **Visibility:** `pub`
+
+## Purpose
+
+A part of the exam, such as "Part A: short definitions".
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

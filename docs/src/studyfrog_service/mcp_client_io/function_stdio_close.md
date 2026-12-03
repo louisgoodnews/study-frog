@@ -1,0 +1,15 @@
+# `stdio_close`
+
+- **Kind:** function
+- **Crate:** `studyfrog_service`
+- **Source:** `src/mcp_client_io.rs:97`
+- **Visibility:** `pub`
+
+## Purpose
+
+Stop the program.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

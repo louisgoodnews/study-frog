@@ -1,0 +1,15 @@
+# `script_run`
+
+- **Kind:** function
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/console_ui/lines.rs:42`
+- **Visibility:** private
+
+## Purpose
+
+The data of a `script_finished` event, when the line is one.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

@@ -11,11 +11,14 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 3 | [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) | Research: stroke format and handwriting recognition options | story | high | - | in-progress | - |
 | 4 | [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) | Convert handwriting to a reviewed Markdown note | story | high | - | in-progress | - |
 | 5 | [STORY-0272](issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) | Feature: read cards aloud in English (TTS only) | story | high | - | in-progress | - |
-| 6 | [TASK-0321](issues/tasks/TASK-0321-per-item-source-docs-and-line-limit.md) | Per-item source docs and the 150-line limit | task | high | - | backlog | - |
-| 7 | [TASK-0322](issues/tasks/TASK-0322-reconcile-standard-crates.md) | Reconcile the template's standard crates | task | high | - | backlog | - |
-| 8 | [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) | Performance benchmarking and continuous improvement | epic | medium | - | ready | - |
-| 9 | [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) | Research into voice handling: local models for speech comprehension and emission | epic | medium | - | backlog | - |
-| 10 | [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) | PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes | epic | medium | - | backlog | - |
-| 11 | [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) | Opt-in cloud handwriting recognition under the provider rules | story | medium | - | backlog | - |
-| 12 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | backlog | - |
-| 13 | [STORY-0271](issues/stories/STORY-0271-adr-speech-runtime.md) | ADR: speech runtime, candle against sherpa-onnx | story | medium | - | backlog | - |
+| 6 | [TASK-0322](issues/tasks/TASK-0322-reconcile-standard-crates.md) | Reconcile the template's standard crates | task | high | - | backlog | - |
+| 7 | [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) | Performance benchmarking and continuous improvement | epic | medium | - | ready | - |
+| 8 | [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) | Research into voice handling: local models for speech comprehension and emission | epic | medium | - | backlog | - |
+| 9 | [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) | PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes | epic | medium | - | backlog | - |
+| 10 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 718 source files are over the 150-line limit | gap | medium | - | open | - |
+| 11 | [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) | 2,534 top-level items have no doc comment or source page | gap | medium | - | open | - |
+| 12 | [GAP-012](issues/gaps/GAP-012-workspace-does-not-build-on-windows.md) | The workspace does not build on Windows, so the gate cannot run there | gap | medium | - | open | - |
+| 13 | [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) | Opt-in cloud handwriting recognition under the provider rules | story | medium | - | backlog | - |
+| 14 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | backlog | - |
+| 15 | [STORY-0271](issues/stories/STORY-0271-adr-speech-runtime.md) | ADR: speech runtime, candle against sherpa-onnx | story | medium | - | backlog | - |
+| 16 | [GAP-011](issues/gaps/GAP-011-inline-unit-tests.md) | Unit tests are inline instead of in each module's tests/ directory | gap | low | - | open | - |

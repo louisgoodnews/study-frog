@@ -1,0 +1,15 @@
+# `read_zip`
+
+- **Kind:** function
+- **Crate:** `studyfrog_service`
+- **Source:** `src/xfer_zip.rs:29`
+- **Visibility:** `pub`
+
+## Purpose
+
+The files of a zip: safe relative paths only, directories left out, sizes limited.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

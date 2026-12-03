@@ -1,0 +1,15 @@
+# `Phase2Msg`
+
+- **Kind:** enum
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/setup/games.rs:83`
+- **Visibility:** `pub`
+
+## Purpose
+
+Messages for Phase 2 modes (`EPIC-079`, `EPIC-080`).
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

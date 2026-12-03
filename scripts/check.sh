@@ -22,11 +22,12 @@ cargo clippy -q --manifest-path $TOOL -- -D warnings
 step "repo-lint tests";              cargo test -q --manifest-path $TOOL
 step "cargo clippy -D warnings";     cargo clippy --workspace --all-targets -- -D warnings
 step "cargo test";                   cargo test --workspace
-step "line count (max 250)";         scripts/linecount.sh 250
 step "dependency direction";         scripts/check-deps.sh
 step "no inherent impl blocks";      scripts/check-impls.sh
 step "planning items + views";       "$PY" scripts/planning/planning.py check
 "$PY" -m unittest discover -s scripts/planning -p 'test_*.py'
+step "source: 150 lines, docs, pages"; "$PY" scripts/source/check_source.py
+"$PY" -m unittest discover -s scripts/source -p 'test_*.py'
 step "agent forum + scripts";        "$PY" scripts/agents/forum.py lint
 "$PY" -m unittest discover -s scripts/agents -p 'test_*.py'
 

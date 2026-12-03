@@ -1,0 +1,15 @@
+# `SimilarityMatch`
+
+- **Kind:** struct
+- **Crate:** `studyfrog_store`
+- **Source:** `src/rag_store.rs:26`
+- **Visibility:** `pub`
+
+## Purpose
+
+A similarity search match with cosine score.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.
