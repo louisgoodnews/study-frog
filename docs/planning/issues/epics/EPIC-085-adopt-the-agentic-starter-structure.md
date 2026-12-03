@@ -11,7 +11,7 @@ blocks: []
 relates_to: []
 duplicate_of: null
 references: [https://github.com/louisgoodnews/agentic-starter-for-rust]
-commits: []
+commits: [f820f929, a49c2a32, 49824416, b8d416aa]
 pull_requests: []
 labels: [tooling, docs]
 created: 2026-12-03
