@@ -4,7 +4,9 @@
 use std::fs;
 use std::path::PathBuf;
 
-use studyfrog_service::xfer_discover::{FoundKind, discover, places};
+#[cfg(unix)]
+use studyfrog_service::xfer_discover::FoundKind;
+use studyfrog_service::xfer_discover::{discover, places};
 
 fn home(label: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("studyfrog-disc-{label}-{}", std::process::id()));
@@ -20,6 +22,9 @@ fn nothing_installed_finds_nothing_and_does_not_fail() {
     let _ = fs::remove_dir_all(&h);
 }
 
+// The discovery locations are the Linux ones (`~/.config/obsidian`, `~/.local/share/Anki2`); Windows and macOS
+// locations are EPIC-087's work, so these two tests run on Unix only.
+#[cfg(unix)]
 #[test]
 fn obsidian_vaults_packages_and_anki_profiles_are_found_with_counts() {
     let h = home("all");
@@ -68,6 +73,7 @@ fn obsidian_vaults_packages_and_anki_profiles_are_found_with_counts() {
     let _ = fs::remove_dir_all(&h);
 }
 
+#[cfg(unix)]
 #[test]
 fn xdg_variables_are_used_when_absolute_and_ignored_otherwise() {
     let h = home("xdg");

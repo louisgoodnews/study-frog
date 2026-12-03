@@ -7,7 +7,8 @@ use std::path::{Path, PathBuf};
 
 use crate::error::{StoreError, io_err};
 
-/// The file that holds the provider keys.
+/// The file that holds the provider keys. Only the Unix permission step names it.
+#[cfg(unix)]
 const SECRETS_FILE: &str = "secrets.toml";
 
 /// Copy every file under `legacy` to the same place under `config` unless one is already there.

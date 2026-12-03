@@ -23,6 +23,7 @@ studyfrog-slm.workspace = true
 studyfrog-agent.workspace = true
 studyfrog-achieve.workspace = true
 studyfrog-ext.workspace = true
+getrandom.workspace = true
 studyfrog-pdf.workspace = true
 studyfrog-report.workspace = true
 studyfrog-log = { path = "../studyfrog-log" }

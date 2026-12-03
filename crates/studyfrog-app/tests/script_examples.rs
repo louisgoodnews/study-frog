@@ -1,8 +1,8 @@
-#![cfg(unix)]
-#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The example scripts in `examples/scripts/` (STORY-0134), each run with the real binary on a scratch
 //! vault: the health check, the export, the glossary importer, the event-bound tagger and the sample
 //! `scripts.toml`.
+#![cfg(unix)]
+#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 
 mod bin_common;
 
@@ -27,7 +27,7 @@ fn home_for(label: &str, v: &Path) -> PathBuf {
     std::fs::create_dir_all(home.join("config")).unwrap();
     std::fs::write(
         home.join("config/app.toml"),
-        format!("vault = \"{}\"\n", v.display()),
+        format!("vault = {:?}\n", v.display().to_string()),
     )
     .unwrap();
     home

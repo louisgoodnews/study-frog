@@ -1,7 +1,7 @@
-#![cfg(unix)]
-#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! Running a script as a child process (STORY-0132): output captured and capped, exit codes, a
 //! timeout that kills it (and what it started), and the log entries of each outcome.
+#![cfg(unix)]
+#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 
 use std::time::Duration;
 

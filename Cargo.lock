@@ -5503,6 +5503,7 @@ dependencies = [
 name = "studyfrog-net"
 version = "1.4.0"
 dependencies = [
+ "getrandom 0.3.4",
  "serde_json",
  "sha2",
  "studyfrog-agent",
@@ -5557,6 +5558,7 @@ name = "studyfrog-service"
 version = "1.4.0"
 dependencies = [
  "chrono",
+ "getrandom 0.3.4",
  "image",
  "lopdf",
  "ron",
@@ -5636,6 +5638,7 @@ dependencies = [
  "eframe",
  "egui_extras",
  "egui_kittest",
+ "getrandom 0.3.4",
  "image",
  "lopdf",
  "proptest",

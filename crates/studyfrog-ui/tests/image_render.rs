@@ -58,7 +58,7 @@ fn a_picture_inside_the_vault_loads_and_one_outside_is_only_named() {
         h.query_all_by_label_contains("[picture: secret]").count() >= 1,
         "outside the vault: named, not loaded"
     );
-    let uri = format!("file://{root}/assets/t.png");
+    let uri = studyfrog_ui::images::image_uri(&root, "assets/t.png").unwrap();
     let loaded = h.ctx.try_load_texture(
         &uri,
         eframe::egui::TextureOptions::default(),

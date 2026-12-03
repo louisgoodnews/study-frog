@@ -12,6 +12,7 @@ workspace = true
 
 [dependencies]
 serde_json.workspace = true
+getrandom.workspace = true
 studyfrog-log = { path = "../studyfrog-log" }
 studyfrog-debug = { path = "../studyfrog-debug" }
 studyfrog-core.workspace = true

@@ -26,12 +26,10 @@ pub struct IdSource {
     pub random: [u8; 10],
 }
 
-/// An id source from the clock and the operating system's random bytes (`/dev/urandom`).
+/// An id source from the clock and the operating system's random bytes.
 pub fn fresh_id_source(now_ms: u64) -> Result<IdSource, ServiceError> {
-    use std::io::Read;
     let mut random = [0_u8; 10];
-    fs::File::open("/dev/urandom")
-        .and_then(|mut f| f.read_exact(&mut random))
+    getrandom::fill(&mut random)
         .map_err(|e| ServiceError::Io(format!("no randomness available: {e}")))?;
     Ok(IdSource { now_ms, random })
 }

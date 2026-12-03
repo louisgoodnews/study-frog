@@ -7,15 +7,22 @@ use serde_json::Value;
 use crate::control_cmd::{Command, Request};
 use crate::control_words::command_from_words;
 
-/// Split a line into words: spaces separate, double quotes group, a backslash escapes the next
-/// character. An unclosed quote is an error.
+/// Split a line into words: spaces separate, double quotes group, and a backslash escapes a quote, a
+/// backslash or a space. Any other backslash is kept, so a Windows path such as `C:\Users` survives.
+/// An unclosed quote is an error.
 pub fn tokenize(line: &str) -> Result<Vec<String>, String> {
     let (mut words, mut word, mut quoted, mut started) = (Vec::new(), String::new(), false, false);
     let mut chars = line.chars();
     while let Some(c) = chars.next() {
         match c {
             '\\' => {
-                word.extend(chars.next());
+                match chars.clone().next() {
+                    Some(n) if n == '"' || n == '\\' || n.is_whitespace() => {
+                        chars.next();
+                        word.push(n);
+                    }
+                    _ => word.push('\\'),
+                }
                 started = true;
             }
             '"' => (quoted, started) = (!quoted, true),

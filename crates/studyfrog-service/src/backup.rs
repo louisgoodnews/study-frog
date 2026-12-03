@@ -205,7 +205,14 @@ fn write_archive(
 }
 
 /// Only the owner may read the keys.
+#[cfg(unix)]
 pub fn set_private(path: &Path) -> Result<(), ServiceError> {
     use std::os::unix::fs::PermissionsExt;
     fs::set_permissions(path, fs::Permissions::from_mode(0o600)).map_err(|e| io_err(path, e))
+}
+
+/// Only the owner may read the keys. Nothing to do off Unix.
+#[cfg(not(unix))]
+pub fn set_private(_path: &Path) -> Result<(), ServiceError> {
+    Ok(())
 }

@@ -1,7 +1,7 @@
-#![cfg(unix)]
-#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The script runner in the real binary (STORY-0132): an event-bound Python job started by an item
 //! created through standard input, talking back over its own read-only socket; and `script list`.
+#![cfg(unix)]
+#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 
 mod bin_common;
 

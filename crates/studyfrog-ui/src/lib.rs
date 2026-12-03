@@ -40,8 +40,8 @@ pub mod control_plan;
 pub mod control_policy;
 pub mod control_reply;
 pub mod control_setup;
-#[cfg(unix)]
 pub mod control_socket;
+pub mod control_token;
 pub mod control_state;
 pub mod control_stdio;
 pub mod control_window;

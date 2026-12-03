@@ -48,11 +48,14 @@ fn walk_dir_inner(root: &Path, dir: &Path, files: &mut Vec<String>) -> Result<()
                 walk_dir_inner(root, &p, files)?;
             }
         } else if p.is_file() {
+            // Vault paths always use `/`, whatever the platform's separator is.
             let rel = p
                 .strip_prefix(root)
                 .map_err(|e| ServiceError::Io(e.to_string()))?
-                .to_string_lossy()
-                .into_owned();
+                .components()
+                .map(|c| c.as_os_str().to_string_lossy().into_owned())
+                .collect::<Vec<_>>()
+                .join("/");
             if !rel.starts_with(".studyfrog/") {
                 files.push(rel);
             }

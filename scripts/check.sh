@@ -6,7 +6,8 @@ export RUST_MIN_STACK=${RUST_MIN_STACK:-16777216}
 
 step() { printf '\n==> %s\n' "$*"; }
 
-step "cargo fmt --check";            cargo fmt --all --check
+# rustfmt in batches: `cargo fmt --all` overflows the Windows command-line limit (os error 206) on this repo.
+step "cargo fmt --check";            git ls-files -co --exclude-standard -z '*.rs' | grep -zv '^tools/' | xargs -0 -n 80 rustfmt --edition 2024 --check
 TOOL=tools/repo-lint/Cargo.toml
 step "repo-lint fmt + clippy";       cargo fmt --manifest-path $TOOL --check
 cargo clippy -q --manifest-path $TOOL -- -D warnings

@@ -1,7 +1,7 @@
-#![cfg(unix)]
-#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The control protocol over a real Unix socket in a temporary directory: the files under `run/`,
 //! a client session, `studyfrog ctl`'s exchange and a followed log.
+#![cfg(unix)]
+#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 
 mod common;
 mod control_common;
@@ -13,7 +13,14 @@ use std::time::Duration;
 
 use control_common::*;
 use studyfrog_ui::control_client::{exchange, parse_ctl_args, request_line};
-use studyfrog_ui::control_socket::{bind, publish, serve, socket_path};
+use studyfrog_ui::control_socket::{Endpoint, bind, publish, serve, socket_path};
+
+fn endpoint_of(path: &std::path::Path) -> Endpoint {
+    Endpoint {
+        address: path.display().to_string(),
+        token: None,
+    }
+}
 
 /// A short pause for the log follower (a channel that never receives, so no sleeping call).
 fn short_wait() {
@@ -37,9 +44,9 @@ fn send_line(stream: &UnixStream, line: &str) -> Value {
 fn the_socket_is_private_published_refuses_a_second_instance_and_is_removed_after() {
     let home = temp_dir("ctl-sock-files");
     let run = home.path.join("run");
-    let listener = bind(&run).unwrap();
+    let (listener, endpoint) = bind(&run).unwrap();
     assert_eq!((mode(&run), mode(&socket_path(&run))), (0o700, 0o600));
-    let guard = publish(&run, "headless", Some("/v"), 5).unwrap();
+    let guard = publish(&run, "headless", Some("/v"), 5, &endpoint).unwrap();
     let meta: Value = serde_json::from_str(&std::fs::read_to_string(&guard.meta).unwrap()).unwrap();
     assert_eq!(meta["pid"], std::process::id());
     assert_eq!(
@@ -71,9 +78,9 @@ fn clients_drive_the_instance_and_follow_its_log_over_the_socket() {
     let (vault, home) = (sample_vault("ctl-sock"), temp_dir("ctl-sock-home"));
     let (run, logs) = (home.path.join("run"), home.path.join("logs"));
     let mut e = engine(&vault.path, &logs, policy_default());
-    let listener = bind(&run).unwrap();
+    let (listener, _) = bind(&run).unwrap();
     let (inbox, jobs) = channel();
-    serve(listener, conn_ctx(inbox.clone(), &logs, short_wait));
+    serve(listener, conn_ctx(inbox.clone(), &logs, short_wait), None);
     let socket = socket_path(&run);
     let client = std::thread::spawn(move || {
         let follower = UnixStream::connect(&socket).unwrap();
@@ -89,7 +96,7 @@ fn clients_drive_the_instance_and_follow_its_log_over_the_socket() {
         BufReader::new(&follower).read_line(&mut event).unwrap();
         let mut out = Vec::new();
         let ok = exchange(
-            &socket,
+            &endpoint_of(&socket),
             &request_line(&["stack".into(), "settings".into(), "french".into()]),
             &mut out,
         )
@@ -143,7 +150,7 @@ fn ctl_takes_a_socket_and_the_words_of_one_command() {
     assert!(parse_ctl_args(&[]).unwrap_err().contains("give a command"));
     assert!(parse_ctl_args(&words(&["--socket"])).is_err());
     let missing = exchange(
-        Path::new("/nonexistent/control.sock"),
+        &endpoint_of(Path::new("/nonexistent/control.sock")),
         "state",
         &mut Vec::new(),
     );

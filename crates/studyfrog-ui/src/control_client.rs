@@ -1,10 +1,13 @@
 //! `studyfrog ctl [--socket PATH] <command> [args...]`: send one control request to a running
 //! instance and print its answer (and, for `logs --follow`, every log event after it) as JSON lines.
 
-use std::io::{self, BufRead, BufReader, Write};
-use std::path::{Path, PathBuf};
+use std::io::{self, BufRead, BufReader, Read, Write};
+use std::net::TcpStream;
+use std::path::PathBuf;
 
 use serde_json::Value;
+
+use crate::control_socket::{Endpoint, endpoint_from_meta};
 
 /// The socket to use and the words of the command.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -51,19 +54,43 @@ fn ends(line: &str) -> Option<bool> {
     Some(!(ok && following))
 }
 
+/// Send `line` to the endpoint and copy the answer (and events that follow it) to `out`; whether the answer
+/// was a success. An endpoint with a token sends the token as its first line (ADR 0017).
+pub fn exchange(endpoint: &Endpoint, line: &str, out: &mut impl Write) -> io::Result<bool> {
+    match &endpoint.token {
+        Some(token) => {
+            let mut stream = TcpStream::connect(&endpoint.address).map_err(|e| connect_error(endpoint, &e))?;
+            writeln!(stream, "{token}")?;
+            answer_on(&mut stream, line, out)
+        }
+        None => unix_exchange(endpoint, line, out),
+    }
+}
+
 #[cfg(unix)]
-/// Send `line` to the socket and copy the answer (and events that follow it) to `out`; whether the
-/// answer was a success.
-pub fn exchange(socket: &Path, line: &str, out: &mut impl Write) -> io::Result<bool> {
-    let stream = std::os::unix::net::UnixStream::connect(socket).map_err(|e| {
-        io::Error::new(
-            e.kind(),
-            format!("{}: {e} (is StudyFrog running?)", socket.display()),
-        )
-    })?;
-    writeln!(&stream, "{line}")?;
+fn unix_exchange(endpoint: &Endpoint, line: &str, out: &mut impl Write) -> io::Result<bool> {
+    let mut stream = std::os::unix::net::UnixStream::connect(&endpoint.address)
+        .map_err(|e| connect_error(endpoint, &e))?;
+    answer_on(&mut stream, line, out)
+}
+
+#[cfg(not(unix))]
+fn unix_exchange(_: &Endpoint, _: &str, _: &mut impl Write) -> io::Result<bool> {
+    Err(io::Error::other("this instance has no token, so it cannot be reached on this system"))
+}
+
+fn connect_error(endpoint: &Endpoint, e: &io::Error) -> io::Error {
+    io::Error::new(
+        e.kind(),
+        format!("{}: {e} (is StudyFrog running?)", endpoint.address),
+    )
+}
+
+/// Write the request on an open connection and copy every answer line until one ends the exchange.
+fn answer_on<S: Read + Write>(stream: &mut S, line: &str, out: &mut impl Write) -> io::Result<bool> {
+    writeln!(stream, "{line}")?;
     let mut ok = false;
-    for got in BufReader::new(&stream).lines() {
+    for got in BufReader::new(&mut *stream).lines() {
         let got = got?;
         writeln!(out, "{got}")?;
         out.flush()?;
@@ -77,19 +104,21 @@ pub fn exchange(socket: &Path, line: &str, out: &mut impl Write) -> io::Result<b
     Ok(ok)
 }
 
-#[cfg(not(unix))]
-fn exchange(_: &Path, _: &str, _: &mut impl Write) -> io::Result<bool> {
-    Err(io::Error::other("the control socket needs a Unix system"))
-}
-
-/// Run `ctl`; the exit code (0 when the answer was a success).
+/// Run `ctl`; the exit code (0 when the answer was a success). Without `--socket`, the endpoint is the one the
+/// running instance published in `run/control.json`.
 pub fn run(args: &[String]) -> u8 {
     let result = parse_ctl_args(args).and_then(|a| {
-        let socket = a
-            .socket
-            .or_else(|| crate::runtime::paths().map(|p| p.run.join("control.sock")))
+        let run = crate::runtime::paths()
+            .map(|p| p.run)
             .ok_or("no application home is known")?;
-        exchange(&socket, &request_line(&a.words), &mut io::stdout().lock())
+        let endpoint = match a.socket {
+            Some(path) => Endpoint {
+                address: path.display().to_string(),
+                token: None,
+            },
+            None => endpoint_from_meta(&run).map_err(|e| format!("{e} (is StudyFrog running?)"))?,
+        };
+        exchange(&endpoint, &request_line(&a.words), &mut io::stdout().lock())
             .map_err(|e| e.to_string())
     });
     match result {

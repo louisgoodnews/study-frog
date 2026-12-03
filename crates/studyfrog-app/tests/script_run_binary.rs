@@ -1,8 +1,8 @@
-#![cfg(unix)]
-#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! `studyfrog script run` (STORY-0132): with no instance it starts a headless one whose policy is the
 //! script's access; with one running it goes through a proxy that refuses what the access does not
 //! allow; a script over its timeout is stopped.
+#![cfg(unix)]
+#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 
 mod bin_common;
 

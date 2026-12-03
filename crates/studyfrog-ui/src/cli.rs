@@ -219,8 +219,16 @@ mod tests {
     #[test]
     fn the_paths_report_names_every_directory_and_both_logs() {
         let report = paths_report(&app_paths(Path::new("/s")));
-        assert!(report.contains("config    /s/config\n"));
-        assert!(report.contains("json log  /s/logs/console.jsonl\n"));
+        // Expected paths are built with the platform's separator, as the report prints them.
+        let root = Path::new("/s");
+        let config = root.join("config").display().to_string();
+        let json_log = root
+            .join("logs")
+            .join("console.jsonl")
+            .display()
+            .to_string();
+        assert!(report.contains(&format!("config    {config}\n")));
+        assert!(report.contains(&format!("json log  {json_log}\n")));
         assert_eq!(report.lines().count(), 9);
     }
 }

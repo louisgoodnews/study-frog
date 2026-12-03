@@ -14,7 +14,17 @@ pub fn image_uri(vault_root: &str, rel: &str) -> Option<String> {
         && !rel.split('/').any(|part| part == ".." || part == ".");
     let ext = rel.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase())?;
     (plain && IMAGE_EXTENSIONS.contains(&ext.as_str()))
-        .then(|| format!("file://{}/{rel}", vault_root.trim_end_matches('/')))
+        .then(|| format!("file://{}/{rel}", file_root(vault_root)))
+}
+
+/// The root of a `file://` address: forward slashes, one leading `/` (a Windows drive `C:\x` becomes `/C:/x`).
+fn file_root(vault_root: &str) -> String {
+    let root = vault_root.trim_end_matches(['/', '\\']).replace('\\', "/");
+    if root.is_empty() || root.starts_with('/') {
+        root
+    } else {
+        format!("/{root}")
+    }
 }
 
 /// The Markdown for a picture that was added at `rel`, on its own line.

@@ -10,7 +10,9 @@ use common::views::{harness, open_model};
 use control_common::*;
 use egui_kittest::kittest::Queryable;
 use studyfrog_ui::console_link::{link_new, poll, submit};
-use studyfrog_ui::console_ui::lines::{entries_of, entry_of};
+#[cfg(unix)]
+use studyfrog_ui::console_ui::lines::entries_of;
+use studyfrog_ui::console_ui::lines::entry_of;
 use studyfrog_ui::console_ui::{ConsoleMsg, ConsoleState, EntryKind, apply_console};
 use studyfrog_ui::control_events::bus_new;
 use studyfrog_ui::model::apply;
@@ -130,7 +132,10 @@ fn the_link_brings_back_answers_logs_and_events_from_the_instance() {
     let (inbox, jobs) = channel();
     let mut ctx = conn_ctx(inbox, &logs.path, || {});
     ctx.events = Some(bus);
+    #[cfg(unix)]
     let link = link_new(Some(ctx), None);
+    #[cfg(not(unix))]
+    let link = link_new(Some(ctx));
     let serve = |e: &mut Engine| {
         if let Job::Run(req, reply) = jobs.recv().unwrap() {
             reply.send(handle(e, &req)).unwrap();

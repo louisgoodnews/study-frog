@@ -60,7 +60,10 @@ fn a_backup_restores_the_files_the_database_and_the_settings_into_a_new_folder()
     fs::create_dir_all(&cfg).unwrap();
     fs::write(
         cfg.join("app.toml"),
-        format!("vault = \"{}\"\nreading_wpm = 300\n", vault.display()),
+        format!(
+            "vault = {:?}\nreading_wpm = 300\n",
+            vault.display().to_string()
+        ),
     )
     .unwrap();
     fs::write(cfg.join("secrets.toml"), "openai = \"sk-secret\"\n").unwrap();
@@ -115,7 +118,8 @@ fn a_backup_restores_the_files_the_database_and_the_settings_into_a_new_folder()
     );
     let settings = fs::read_to_string(new_cfg.join("app.toml")).unwrap();
     assert!(
-        settings.contains("reading_wpm = 300") && settings.contains(&target.display().to_string()),
+        settings.contains("reading_wpm = 300")
+            && settings.contains(&format!("{:?}", target.display().to_string())),
         "{settings}"
     );
     let (restored, _) = open_vault(target.to_str().unwrap()).unwrap();
@@ -127,6 +131,7 @@ fn a_backup_restores_the_files_the_database_and_the_settings_into_a_new_folder()
     let _ = fs::remove_dir_all(&base);
 }
 
+#[cfg(unix)]
 #[test]
 fn keys_are_included_only_on_request_and_restored_private() {
     use std::os::unix::fs::PermissionsExt;

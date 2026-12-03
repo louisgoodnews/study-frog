@@ -1,8 +1,8 @@
-#![cfg(unix)]
-#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The Python client (`python/studyfrog`, STORY-0131): its unittest suite against the real binary,
 //! each test in a temporary application home with a headless instance (started by the client over
 //! pipes, or serving its socket).
+#![cfg(unix)]
+#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 
 use std::path::PathBuf;
 use std::process::Command;

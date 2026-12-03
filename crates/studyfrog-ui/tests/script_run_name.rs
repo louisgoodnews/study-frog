@@ -1,5 +1,6 @@
-#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! BUG-0042: a script run by hand is reported under the name typed, a job's own run under the job's name.
+#![cfg(unix)]
+#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 
 use studyfrog_service::scripting::config::{Access, parse_scripts_toml};
 use studyfrog_ui::script_runner::resolve_run;

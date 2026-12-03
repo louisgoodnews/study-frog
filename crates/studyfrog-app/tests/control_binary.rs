@@ -1,7 +1,7 @@
-#![cfg(unix)]
-#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The real `studyfrog` binary: `--control-stdio` over pipes, and `studyfrog ctl` attached to it over
 //! `run/control.sock` in an isolated application home.
+#![cfg(unix)]
+#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
