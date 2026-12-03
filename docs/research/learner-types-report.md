@@ -1,6 +1,6 @@
 # Learner types and modality: evidence report for StudyFrog
 
-Status: research draft, 2026-11-29. Tracks [EPIC-082](../issues/epics/EPIC-082-research-learner-types-and-modality-support.md). It builds on [learning-science](learning-science.md) (retrieval practice, desirable difficulties) and [ui-ux-learning-evidence-report](ui-ux-learning-evidence-report.md) (multimedia design, coherence, signaling, split attention). Those points are not repeated here except where they bear on modality choice.
+Status: research draft, 2026-11-29. Tracks [EPIC-082](../planning/issues/epics/EPIC-082-research-learner-types-and-modality-support.md). It builds on [learning-science](learning-science.md) (retrieval practice, desirable difficulties) and [ui-ux-learning-evidence-report](ui-ux-learning-evidence-report.md) (multimedia design, coherence, signaling, split attention). Those points are not repeated here except where they bear on modality choice.
 
 ## 1. Provenance and confidence
 

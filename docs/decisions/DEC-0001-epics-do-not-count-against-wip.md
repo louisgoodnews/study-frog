@@ -1,7 +1,7 @@
 ---
 id: DEC-0001
 title: "Epics do not count against the WIP limit"
-status: accepted
+status: superseded by DEC-0021
 date: 2026-12-01
 decided_by: owner
 related: [TASK-0318]

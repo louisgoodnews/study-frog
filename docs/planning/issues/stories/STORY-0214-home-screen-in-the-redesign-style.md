@@ -1,0 +1,55 @@
+---
+id: STORY-0214
+type: story
+title: "Home in the redesign style: headline card, statistic ring, card lists and the rail"
+status: done
+resolution: completed
+priority: medium
+epic: EPIC-070
+milestone: null
+blocked_by: []
+blocks: []
+relates_to: []
+duplicate_of: null
+references: []
+commits: [ceb0cf62, a16ab0d1]
+pull_requests: []
+labels: [m14, ui]
+estimate: 5
+created: 2026-11-25
+updated: 2026-11-25
+---
+
+# STORY-0214: Home in the redesign style: headline card, statistic ring, card lists and the rail
+
+## User story
+
+Apply the tokens of STORY-0213 to `home.rs` and `home_cards.rs`. Keep the data and the actions unchanged.
+
+## Acceptance criteria
+
+- [x] Headline card, statistic ring and card lists
+- [x] Guidance line for empty cards
+- [x] Actions and keyboard use unchanged
+- [x] Control protocol answers unchanged
+- [x] Screenshot check in both themes at 1280 by 800
+
+## Resolution
+
+### Verification note
+
+Done 2026-11-25. `crates/studyfrog-ui/src/view/home_hero.rs` (headline, ring and figures) and `crates/studyfrog-ui/src/view/home_ring.rs` (ring arc and gradient geometry, with tests); the column cards in `home.rs` and `home_cards.rs` use the new card style. Actions, messages and the control protocol are unchanged. Screenshots of the empty scratch vault at 1280 by 800 in light and dark were checked by eye and by pixel sampling (headline text on the gradient). Not yet checked: a populated Home (due items, a streak, a progressing ring). The layout is for desktop windows only. `scripts/check.sh` passed on the tree before this commit.
+
+## Notes
+
+### Context
+
+Home is the first screen the owner sees; the references put the headline and the ring there.
+
+### Design Notes
+
+Use the same figures as the current Home; the redesign changes presentation only.
+
+### Dependencies
+
+- STORY-0213.

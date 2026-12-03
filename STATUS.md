@@ -1,7 +1,7 @@
 # Status
 
 **Phase:** 1.4.0 released (2026-11-26, tag `v1.4.0`). The `v1.0.0` tag exists (2026-11-25); its benchmark release check (TASK-0282) is done. **Branch:** `main`.
-Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release notes: `docs/RELEASE_NOTES_<version>.md`.
+Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release notes: `docs/RELEASE_NOTES_<version>.md`.
 
 ## What exists
 - A Cargo workspace of 21 crates under `crates/` plus an example extension under `examples/` (layering enforced by `scripts/check-deps.sh`, ADR 0001):
@@ -12,10 +12,11 @@ Live work: [BOARD.md](BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release 
   reading-speed baseline and a review after each run; typed answers compared offline (language model or word
   matching); calendar and kanban board; achievements; retention, answer-time and forecast reports; ScriptStudio
   and FrogScript automation.
-- Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, issue and board checks).
+- Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, planning checks via `scripts/planning/planning.py`).
 
-## Active work (2026-12-02)
-- **Board** ([BOARD.md](BOARD.md), regenerated 2026-12-02): 732 total issues — 721 done, 11 non-done. Backlog (5): `EPIC-083`, `EPIC-084`, `STORY-0268`, `STORY-0270`, `STORY-0271`. Ready (1): `EPIC-067`. In progress (2/10 WIP per `DEC-0017`): `STORY-0203` (idle-machine spreads & owner budget decisions), `STORY-0272` (English card read-aloud with Kokoro `af_heart`, awaiting `DEC-0016` Step 1 OOV measurement/licence checks and owner budget/voice decisions). Review (2): `STORY-0263` (PDF ink research, awaiting owner handwriting samples and recogniser benchmarks) and `STORY-0267` (handwriting-to-note conversion Step 1 merged, awaiting `DEC-0012` Step 2 samples/threshold/recogniser).
+## Active work (2026-12-03)
+- **Next: EPIC-085 (adopt the agentic-starter structure, DEC-0021).** `TASK-0319` (planning in `docs/planning/`) in progress; then `TASK-0320` (rules and agent contract), `TASK-0321` (per-item source docs, 150-line limit), `TASK-0322` (standard crates). Statuses below use the old names (`in_progress`, `review`); since DEC-0021 they read `in-progress` (review items carry the `in-review` label). The WIP limit is gone.
+- **Board** ([BOARD.md](docs/planning/BOARD.md), regenerated 2026-12-02): 732 total issues — 721 done, 11 non-done. Backlog (5): `EPIC-083`, `EPIC-084`, `STORY-0268`, `STORY-0270`, `STORY-0271`. Ready (1): `EPIC-067`. In progress (2/10 WIP per `DEC-0017`): `STORY-0203` (idle-machine spreads & owner budget decisions), `STORY-0272` (English card read-aloud with Kokoro `af_heart`, awaiting `DEC-0016` Step 1 OOV measurement/licence checks and owner budget/voice decisions). Review (2): `STORY-0263` (PDF ink research, awaiting owner handwriting samples and recogniser benchmarks) and `STORY-0267` (handwriting-to-note conversion Step 1 merged, awaiting `DEC-0012` Step 2 samples/threshold/recogniser).
 - **Decisions (`DEC-0006`–`DEC-0017`)**: `DEC-0006` (provisional budgets as UX thresholds & `homebox-ref` baselines), `DEC-0007`–`DEC-0011` (PDF touch/pen/write-mode rules), `DEC-0012` (accepted handwriting recognition approach; Step 2 samples/threshold pending), `DEC-0013` (speech clip provenance), `DEC-0014` & `DEC-0015` (English read-aloud now as `STORY-0272`, `STORY-0270` rescoped to eSpeak-ng-gated German Piper spike), `DEC-0016` (Kokoro English OOV measurement and handling), `DEC-0017` (WIP limit raised from 3 to 10; epics excluded).
 - **Closed since 2026-12-01:** `EPIC-082` & `STORY-0260`, `STORY-0262` (Whisper spike, `DEC-0009`), `STORY-0264`–`STORY-0266` (PDF strokes, pinch/pan, Write mode), `BUG-0061`–`BUG-0063`. (`EPIC-070` is `done` in `docs/issues/` with three Medium M4 verification defects queued for a follow-up remediation milestone.)
 - **Timing tests:** wall-clock budget tests are `#[ignore]` and run on an idle machine only (`docs/contributing/BENCHMARKING.md`); hang guards stay in the gate.

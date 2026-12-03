@@ -47,7 +47,7 @@ For a complete guide to everything StudyFrog offers today, see **[FEATURES.md](F
 - **Open points** — see **[PLANNED_FEATURES.md](PLANNED_FEATURES.md)**: All planned epics and stories through Phase M13 are built and verified.
 - **Verification:** all 10 automated repository gates in `scripts/check.sh` (formatting, `repo-lint`, `clippy`, unit/integration/UI tests, doc-tests, 250-line file limit, crate layering, zero inherent `impl` blocks, issue lint, and `BOARD.md` sync) pass. OCR for scanned PDFs, cloud sync, and non-Linux platforms are not planned for now.
 
-Live work: [BOARD.md](BOARD.md) and [priority-list.md](priority-list.md). Feature reference:
+Live work: [BOARD.md](docs/planning/BOARD.md) and [PRIORITY-LIST.md](docs/planning/PRIORITY-LIST.md). Feature reference:
 [FEATURES.md](FEATURES.md) and [PLANNED_FEATURES.md](PLANNED_FEATURES.md). Where the project stands: [STATUS.md](STATUS.md). History:
 [CHANGELOG.md](CHANGELOG.md). Docs: [docs/README.md](docs/README.md).
 
@@ -73,7 +73,7 @@ File dialogs need an XDG desktop portal.
 ## Layout
 - `crates/` workspace members (`studyfrog-*`), `examples/` an example extension
 - `docs/` vision, architecture, ADRs, roadmap, specs, help pages, issues
-- `scripts/` guardrail scripts (`check.sh`, `board.sh`, `package-appimage.sh`)
+- `scripts/` guardrail scripts (`check.sh`, `package-appimage.sh`), `scripts/planning/planning.py` (planning views)
 
 ## Dependency direction
 `studyfrog-app → studyfrog-ui → studyfrog-service → domain crates → studyfrog-core`. Domain crates never depend on

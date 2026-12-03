@@ -1,7 +1,7 @@
 # FrogScript Language Specification (v1.0)
 
 **Document:** `docs/specs/frogscript.md`  
-**Related Issues:** [STORY-0149](../issues/stories/STORY-0149-rename-scriptrunner-to-avoid-trademark-conflicts.md), [STORY-0150](../issues/stories/STORY-0150-in-app-code-execution-console-and-dsl-research.md), [STORY-0151](../issues/stories/STORY-0151-scripting-ad-hoc-runs-scheduled-jobs-and-event-driven-triggers.md), [STORY-0152](../issues/stories/STORY-0152-dedicated-internal-stdout-and-stderr-execution-logging.md), [EPIC-049](../issues/epics/EPIC-049-expanded-scripting-environment-dsl-job-scheduling-and-execution-logging.md)  
+**Related Issues:** [STORY-0149](../planning/issues/stories/STORY-0149-rename-scriptrunner-to-avoid-trademark-conflicts.md), [STORY-0150](../planning/issues/stories/STORY-0150-in-app-code-execution-console-and-dsl-research.md), [STORY-0151](../planning/issues/stories/STORY-0151-scripting-ad-hoc-runs-scheduled-jobs-and-event-driven-triggers.md), [STORY-0152](../planning/issues/stories/STORY-0152-dedicated-internal-stdout-and-stderr-execution-logging.md), [EPIC-049](../planning/issues/epics/EPIC-049-expanded-scripting-environment-dsl-job-scheduling-and-execution-logging.md)  
 **Author:** StudyFrog Architecture & Language Design Team  
 **Status:** Draft / Specification  
 

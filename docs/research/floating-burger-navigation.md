@@ -1,6 +1,6 @@
 # Research & Ergonomic Evaluation: Floating Burger Navigation Menu
 
-**Issue:** [STORY-0147](../issues/stories/STORY-0147-research-floating-burger-navigation-menu.md) / [EPIC-047](../issues/epics/EPIC-047-brand-mascot-icon-and-consolidated-navigation-ux.md)  
+**Issue:** [STORY-0147](../planning/issues/stories/STORY-0147-research-floating-burger-navigation-menu.md) / [EPIC-047](../planning/issues/epics/EPIC-047-brand-mascot-icon-and-consolidated-navigation-ux.md)  
 **Author:** StudyFrog Architecture & UX Research  
 **Date:** 2026-11-10  
 **Status:** Completed  

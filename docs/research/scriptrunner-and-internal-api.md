@@ -1,6 +1,6 @@
 # ScriptStudio & FrogScript Internal Automation API Specification
 
-**Issue:** [STORY-0148](../issues/stories/STORY-0148-console-expansion-to-full-scriptrunner-environment-with-internal-api.md) / [STORY-0149](../issues/stories/STORY-0149-rename-scriptrunner-to-avoid-trademark-conflicts.md) / [EPIC-049](../issues/epics/EPIC-049-expanded-scripting-environment-dsl-job-scheduling-and-execution-logging.md)  
+**Issue:** [STORY-0148](../planning/issues/stories/STORY-0148-console-expansion-to-full-scriptrunner-environment-with-internal-api.md) / [STORY-0149](../planning/issues/stories/STORY-0149-rename-scriptrunner-to-avoid-trademark-conflicts.md) / [EPIC-049](../planning/issues/epics/EPIC-049-expanded-scripting-environment-dsl-job-scheduling-and-execution-logging.md)  
 **Author:** StudyFrog Architecture & Extensibility Team  
 **Date:** 2026-11-10  
 **Status:** Completed  

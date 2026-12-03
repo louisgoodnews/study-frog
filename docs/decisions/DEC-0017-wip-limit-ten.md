@@ -1,7 +1,7 @@
 ---
 id: DEC-0017
 title: "The WIP limit is ten in-progress items"
-status: accepted
+status: superseded by DEC-0021
 date: 2026-12-02
 decided_by: owner
 related: [DEC-0001]

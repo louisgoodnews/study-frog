@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-29
-- **Context:** [Serious Games Strategy](../roadmap/serious-games-strategy.md) Phase 4 (`SG-RISK-04`), [Learn Mode Proposal](../research/learn-mode-proposal.md), `Sitzmann (2011)`, `All et al. (2014, 2016)`.
+- **Context:** [Serious Games Strategy](../planning/history/roadmap/serious-games-strategy.md) Phase 4 (`SG-RISK-04`), [Learn Mode Proposal](../research/learn-mode-proposal.md), `Sitzmann (2011)`, `All et al. (2014, 2016)`.
 
 ## Decision
 

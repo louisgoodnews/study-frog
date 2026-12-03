@@ -49,7 +49,7 @@ The Folders view gives a calm, responsive, and predictable representation of the
 
 A compact toolbar sits pinned at the top of the tree panel:
 - **New note** (`+ Note`): creates a new note in the currently selected folder (or the vault root if nothing or the root is selected) and immediately begins inline title editing.
-- **New folder** (`+ Folder`): creates a new folder in the currently selected directory. Displays a small creation popover with folder name and a checkbox: `[ ] Mark as stack` (default unchecked; see [TASK-0217](../issues/tasks/TASK-0217-mark-a-folder-as-a-stack-or-as-a-normal-folder.md)).
+- **New folder** (`+ Folder`): creates a new folder in the currently selected directory. Displays a small creation popover with folder name and a checkbox: `[ ] Mark as stack` (default unchecked; see [TASK-0217](../planning/issues/tasks/TASK-0217-mark-a-folder-as-a-stack-or-as-a-normal-folder.md)).
 - **Sort order** (`Sort v`): dropdown menu controlling tree sorting:
   - *File name (A to Z)* (default)
   - *File name (Z to A)*
@@ -95,7 +95,7 @@ Folder context menu options:
 
 ## 2. File and folder operations
 
-All file and directory manipulations run through transactional service plans with atomic execution and undo snapshot recording ([TASK-0203](../issues/tasks/TASK-0203-folder-operations-in-the-service-create-rename-move-delete.md)).
+All file and directory manipulations run through transactional service plans with atomic execution and undo snapshot recording ([TASK-0203](../planning/issues/tasks/TASK-0203-folder-operations-in-the-service-create-rename-move-delete.md)).
 
 ### Primary stack rules on move
 

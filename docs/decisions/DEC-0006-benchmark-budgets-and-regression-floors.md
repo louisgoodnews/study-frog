@@ -90,8 +90,8 @@ Per case, the 10-run protocol is still missing for 27 of the 28 cases. The EPIC-
 - No code changes. No budget is raised by this DEC.
 
 ## Related
-- `docs/issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md`
-- `docs/issues/epics/EPIC-067-*.md` (rule (b): floor = max(5%, 3 × spread); open question on the owner's spread)
+- `docs/planning/issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md`
+- `docs/planning/issues/epics/EPIC-067-*.md` (rule (b): floor = max(5%, 3 × spread); open question on the owner's spread)
 - `docs/contributing/BENCHMARKING.md`
 - `docs/adr/0014-v1-release-decisions.md` (reference machine; addendum on runs 2 to 4)
 - `docs/benchmarks/spread-fsrs-2026-12-01/result.md`, `docs/benchmarks/reference-1.0.0/`, `docs/benchmarks/release-1.0.0/`, `docs/benchmarks/repeat-1.0.0/run3`, `run4`

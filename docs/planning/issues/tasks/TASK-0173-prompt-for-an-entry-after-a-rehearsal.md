@@ -1,0 +1,44 @@
+---
+id: TASK-0173
+type: task
+title: "Prompt for an entry after a rehearsal"
+status: done
+resolution: completed
+priority: medium
+story: STORY-0068
+milestone: null
+blocked_by: []
+blocks: []
+relates_to: []
+duplicate_of: null
+references: []
+commits: []
+pull_requests: []
+labels: [m11, ui, rehearsal]
+estimate: 2
+created: 2026-11-02
+updated: 2026-11-13
+---
+
+# TASK-0173: Prompt for an entry after a rehearsal
+
+## Description
+
+The owner asked on 2026-11-02 for the 0.3.0 release to focus on usability and insight: a fuller notification center, the vault in the bar, a redesigned library and stack view (Jira as the reference), a familiarity score, tabbed settings, item statuses and calendar scheduling that respects them.
+
+Add the prompt to the summary screen.
+
+## Definition of done
+
+- [x] The run summary offers a short entry form with the ratings, skippable with one key, and the entry links to the run
+- [x] Skipping never blocks or delays leaving the summary
+
+## Resolution
+
+Completed before the move to `docs/planning/`. No commit footer names this item.
+
+## Notes
+
+### Dependencies
+
+The data model task of this story.

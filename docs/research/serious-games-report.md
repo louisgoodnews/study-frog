@@ -60,4 +60,4 @@ Concrete steps, mapped to existing work:
 ## 7. Relation to existing documents
 
 - `docs/research/serious-games.md` is the detailed survey with the audit log. This report adds the effectiveness table and the StudyFrog mapping.
-- `docs/roadmap/serious-games-strategy.md` holds the wider strategy; the steps above should be checked against it.
+- `docs/planning/history/roadmap/serious-games-strategy.md` holds the wider strategy; the steps above should be checked against it.

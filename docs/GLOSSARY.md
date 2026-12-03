@@ -25,5 +25,5 @@
 | **Session** | A planned calendar block for learning, linked to a Stack. |
 | **Board** | Kanban/scrum board of Tasks with columns and WIP limits. |
 | **Achievement** | Unlockable milestone, stack-scoped or global. |
-| **Epic / Story / Task / Subtask / Bug** | Work-item hierarchy, see [issues](issues/README.md). |
+| **Epic / Story / Task / Subtask / Bug** | Work-item hierarchy, see [issues](planning/README.md). |
 | **Phase (M0..M8)** | Roadmap milestone with explicit exit criteria. |

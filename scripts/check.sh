@@ -1,12 +1,21 @@
 #!/usr/bin/env bash
-# Full local gate: format, lints, tests, file size, layering, no-OOP scan, issues, board.
+# Full local gate: format, lints, tests, file size, layering, no-OOP scan, planning.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export RUST_MIN_STACK=${RUST_MIN_STACK:-16777216}
+# python3 is a Store stub on some Windows machines; use the first interpreter that runs.
+PY=${PYTHON:-$(for p in python3 python; do "$p" -c '' 2>/dev/null && { echo "$p"; break; }; done)}
 
 step() { printf '\n==> %s\n' "$*"; }
 
-step "cargo fmt --check";            cargo fmt --all --check
+# `cargo fmt --all` passes every file on one command line, which is too long on Windows (os error 206).
+fmt_workspace() {
+  local pkgs
+  pkgs=$(cargo metadata --no-deps --format-version 1 \
+    | "$PY" -c 'import json, sys; [print(p["name"]) for p in json.load(sys.stdin)["packages"]]' | tr -d '\r')
+  for pkg in $pkgs; do cargo fmt -p "$pkg" --check; done
+}
+step "cargo fmt --check";            fmt_workspace
 TOOL=tools/repo-lint/Cargo.toml
 step "repo-lint fmt + clippy";       cargo fmt --manifest-path $TOOL --check
 cargo clippy -q --manifest-path $TOOL -- -D warnings
@@ -16,8 +25,7 @@ step "cargo test";                   cargo test --workspace
 step "line count (max 250)";         scripts/linecount.sh 250
 step "dependency direction";         scripts/check-deps.sh
 step "no inherent impl blocks";      scripts/check-impls.sh
-step "issue front-matter";           scripts/check-issues.sh
-step "BOARD.md is current + WIP";    scripts/board.sh --check
-step "priority-list.md is current";  scripts/priority-list.sh --check
+step "planning items + views";       "$PY" scripts/planning/planning.py check
+"$PY" -m unittest discover -s scripts/planning -p 'test_*.py'
 
 printf '\ncheck: all gates passed\n'

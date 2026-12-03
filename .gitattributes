@@ -1,0 +1,6 @@
+# LF everywhere (docs/rules/code.md, rustfmt newline_style = "Unix"), whatever core.autocrlf says.
+* text=auto eol=lf
+# Recorded benchmark output is kept byte for byte.
+*.csv -text
+*.png binary
+*.pyc binary

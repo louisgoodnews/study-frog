@@ -8,6 +8,12 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- **Planning moved to `docs/planning/` on the agentic-starter schema (`TASK-0319`, DEC-0021)**: the 732 items of `docs/issues/` now carry `resolution`, `priority`, `commits` (filled from `Refs:` footers), `created` and `updated` (from git history); the roadmap phases are milestones MS-000 to MS-022; `scripts/planning/planning.py` generates `docs/planning/BOARD.md`, `ROADMAP.md` and `PRIORITY-LIST.md` and `scripts/check.sh` fails when they are stale. The WIP limit is gone (DEC-0017 superseded). The hand-kept priority list and `docs/roadmap/` moved to `docs/planning/history/`.
+
+### Removed
+- **`scripts/board.sh`, `scripts/priority-list.sh`, `scripts/check-issues.sh` and the matching `tools/repo-lint` modules (`TASK-0319`)**: replaced by `scripts/planning/planning.py`.
+
+### Changed
 - **The work-in-progress limit is ten items, not three (DEC-0017)**: `tools/repo-lint` counts stories, tasks, subtasks and bugs in `in_progress` against ten; epics stay outside the count (DEC-0001). `BOARD.md` headings read `(n/10)`.
 
 ### Added
