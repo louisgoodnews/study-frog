@@ -49,8 +49,12 @@ the official release only, not from a community fine-tune.
   16-bit mono output, and a runner that deletes its WAV on every path. Tests: 4 model, 4 runner (fake runtime), 3 WAV,
   1 real read ignored by default (`tests/real_runtime.rs`), which passed once through the installed release and model, inside a
   network namespace with no network.
-- Still open: playback with a stop control (rodio, DEC-0020), the card control and the no-model message in the UI, and the
-  check that the output directory is empty while playing (the engine deletes the file before playback, so that holds by construction).
+- Playback (`playback.rs`, rodio per DEC-0020): one fresh player per clip, so replacing a clip never blocks; stop is
+  non-blocking. Measured headless (4 tests): a clip starts about 11 ms after it is queued (256 samples at 24 kHz) and stops
+  within the rodio control period of 5 ms (120 samples) after `stop`; nothing stays queued after the stop.
+  The device path (`open_default`) is written but not run in this environment (no audio device here).
+- Still open: the card control and the no-model message in the UI (criteria 2 and 6), the device-level run of playback,
+  and the output-directory check during playback (the file is deleted before playback starts, so it holds by construction).
 
 ## Design Notes
 - Benchmark plan (`docs/contributing/BENCHMARKING.md`): the same batch rules as STORY-0269 and STORY-0270 (machine identity,

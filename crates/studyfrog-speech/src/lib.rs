@@ -7,6 +7,7 @@
 //! No network call is made here: the crate has no network dependency, and the runtime and the model are local files.
 
 pub mod model;
+pub mod playback;
 pub mod runner;
 pub mod wav;
 
