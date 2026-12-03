@@ -149,6 +149,23 @@ pub fn publish(
     Ok(ControlGuard { socket, meta })
 }
 
+/// Open a connection to an endpoint: the socket path on Unix; on Windows `host:port`, sending the token first.
+#[cfg(unix)]
+pub fn connect_stream(endpoint: &Endpoint) -> io::Result<Stream> {
+    UnixStream::connect(&endpoint.address)
+}
+
+/// Open a connection to an endpoint: `host:port`, sending the token first when there is one.
+#[cfg(not(unix))]
+pub fn connect_stream(endpoint: &Endpoint) -> io::Result<Stream> {
+    use std::io::Write;
+    let mut stream = TcpStream::connect(&endpoint.address)?;
+    if let Some(token) = &endpoint.token {
+        writeln!(stream, "{token}")?;
+    }
+    Ok(stream)
+}
+
 /// Read the endpoint a running instance published in `run/control.json`.
 pub fn endpoint_from_meta(run: &Path) -> io::Result<Endpoint> {
     let text = fs::read_to_string(run.join(META_FILE))?;

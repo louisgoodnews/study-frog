@@ -210,7 +210,6 @@ pub mod script_events;
 pub mod script_launch;
 #[cfg(unix)]
 pub mod script_runner;
-#[cfg(unix)]
 pub mod script_socket;
 pub mod script_studio;
 pub mod script_studio_exec;

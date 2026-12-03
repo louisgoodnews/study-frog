@@ -117,10 +117,17 @@ fn socket_for(
     route: &Route,
     a: Access,
 ) -> std::io::Result<Option<crate::script_socket::RunSocket>> {
+    use crate::control_socket::Endpoint;
     use crate::script_socket::{serve_proxy, serve_scoped};
     Ok(Some(match route {
         Route::Instance(ctx) => serve_scoped(&paths.run, ctx, access_policy(a))?,
-        Route::Proxy(up) => serve_proxy(&paths.run, up.clone(), access_policy(a))?,
+        Route::Proxy(up) => {
+            let upstream = Endpoint {
+                address: up.display().to_string(),
+                token: None,
+            };
+            serve_proxy(&paths.run, upstream, access_policy(a))?
+        }
         Route::Direct(_) => return Ok(None),
     }))
 }
@@ -147,11 +154,15 @@ pub fn launch(
         }
     };
     let path = match (&socket, route) {
-        (Some(s), _) => s.path.clone(),
+        (Some(s), _) => PathBuf::from(&s.endpoint.address),
         (None, Route::Direct(p)) => p.clone(),
         (None, _) => PathBuf::new(),
     };
-    let outcome = run_script(&command_for(paths, python, l, &path), pause);
+    let mut run = command_for(paths, python, l, &path);
+    if let Some(token) = socket.as_ref().and_then(|s| s.endpoint.token.clone()) {
+        run.env.push(("STUDYFROG_TOKEN".to_owned(), token));
+    }
+    let outcome = run_script(&run, pause);
     if let Some(s) = &socket {
         crate::script_socket::close_run_socket(s);
     }
