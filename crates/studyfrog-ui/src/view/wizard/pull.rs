@@ -57,9 +57,14 @@ pub fn pulled(mut state: State, result: Result<(), String>) -> (State, Vec<Effec
             ollama_update(state, OllamaMsg::Refresh)
         }
         Err(e) => {
-            studyfrog_logging::warn!("model download failed: {}", e);
+            log_failed(&e);
             state.wizard.pull_error = Some(e);
             (state, Vec::new())
         }
     }
+}
+
+/// Logs a failed model download. One log call per function keeps `pulled` simple.
+fn log_failed(why: &str) {
+    studyfrog_logging::warn!("model download failed: {why}");
 }

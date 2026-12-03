@@ -142,11 +142,19 @@ pub fn finish(rec: Recorder) {
                 s.frames,
                 path_text,
             ),
-            None => {
-                studyfrog_logging::warn!("no frames drawn; wrote the header only to {}", path_text,)
-            }
+            None => log_header_only(&path_text),
         },
-        Err(e) => studyfrog_logging::error!("could not write frame times to {}: {}", path_text, e),
+        Err(e) => log_write_failed(&path_text, &e),
     }
     studyfrog_debugging::checkpoint("frame_times", "capture finished");
+}
+
+/// Logs that no frames were drawn. One log call per function keeps `finish` simple.
+fn log_header_only(path: &str) {
+    studyfrog_logging::warn!("no frames drawn; wrote the header only to {path}");
+}
+
+/// Logs that the frame times could not be written.
+fn log_write_failed(path: &str, e: &std::io::Error) {
+    studyfrog_logging::error!("could not write frame times to {path}: {e}");
 }

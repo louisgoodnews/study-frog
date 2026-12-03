@@ -103,7 +103,7 @@ fn choice_block(doc: &Doc, uid: Uid) -> Result<ChoiceBlock, ServiceError> {
         }
     };
     let block = parse_choice(text).map_err(|e| {
-        studyfrog_logging::warn!("rejected choice block for {:?}: {}", uid, e);
+        log_rejected(uid, &e);
         ServiceError::Invalid(format!("choice block: {e}"))
     })?;
     let shape = if is_multiple(&block) {
@@ -124,6 +124,12 @@ fn choice_block(doc: &Doc, uid: Uid) -> Result<ChoiceBlock, ServiceError> {
     );
     studyfrog_debugging::dump("choice", "parsed choice block", &block);
     Ok(block)
+}
+
+/// Logs a choice block that did not parse. One log call per function keeps `choice_block` below
+/// clippy's complexity limit, which counts each log macro heavily on Linux.
+fn log_rejected(uid: Uid, e: &impl std::fmt::Display) {
+    studyfrog_logging::warn!("rejected choice block for {uid:?}: {e}");
 }
 
 /// [`grade_choice_with`] timed at Debug level.

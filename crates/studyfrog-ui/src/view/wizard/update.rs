@@ -162,9 +162,14 @@ fn fetched(mut state: State, result: Result<(), String>) -> (State, Vec<Effect>)
             (state, vec![Effect::Wizard(WizardEffect::Probe)])
         }
         Err(e) => {
-            studyfrog_logging::warn!("MiniLM download failed: {}", e);
+            log_fetch_failed(&e);
             state.wizard.download_error = Some(e);
             (state, Vec::new())
         }
     }
+}
+
+/// Logs a failed MiniLM download. One log call per function keeps `fetched` simple.
+fn log_fetch_failed(why: &str) {
+    studyfrog_logging::warn!("MiniLM download failed: {why}");
 }

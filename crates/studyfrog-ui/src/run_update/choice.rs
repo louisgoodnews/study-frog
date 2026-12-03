@@ -58,12 +58,13 @@ pub(crate) fn note_item(run: &mut RunView, uid: Uid, content: &ItemContent) {
         );
         return;
     }
-    studyfrog_logging::debug!(
-        "card detects a {} choice item with {} options",
-        kind,
-        block.options.len(),
-    );
+    log_detected(kind, block.options.len());
     run.choices.insert(uid, block);
+}
+
+/// Logs a detected choice item. One log call per function keeps `note_item` simple.
+fn log_detected(kind: &str, options: usize) {
+    studyfrog_logging::debug!("card detects a {kind} choice item with {options} options");
 }
 
 /// The current item and its choice block, when the current item is a choice item.
@@ -114,14 +115,10 @@ pub(crate) fn update(state: State, msg: ChoiceMsg) -> (State, Vec<Effect>) {
     };
     let (uid, block) = match pending_block(run) {
         Some((uid, block)) => (uid, block.clone()),
-        None => {
-            studyfrog_logging::warn!("a choice message arrived with no choice item");
-            return (state, Vec::new());
-        }
+        None => return reject(state, "a choice message arrived with no choice item"),
     };
     if !awaiting_reveal(run) {
-        studyfrog_logging::warn!("the choice is already answered");
-        return (state, Vec::new());
+        return reject(state, "the choice is already answered");
     }
     let multiple = is_multiple(&block);
     let len = block.options.len();
@@ -137,25 +134,27 @@ pub(crate) fn update(state: State, msg: ChoiceMsg) -> (State, Vec<Effect>) {
         ChoiceMsg::Set(indices) => {
             let Some(next) = from_indices(len, &indices).filter(|_| multiple || indices.len() <= 1)
             else {
-                studyfrog_logging::warn!("the chosen options do not fit the item");
-                return (state, Vec::new());
+                return reject(state, "the chosen options do not fit the item");
             };
             store(&mut state, uid, next, len);
             (state, Vec::new())
         }
         ChoiceMsg::Submit => submit(state, uid, &block, &current),
-        ChoiceMsg::Pick(n) => {
-            studyfrog_logging::warn!("option {} is not on the card", n + 1);
-            (state, Vec::new())
-        }
+        ChoiceMsg::Pick(n) => reject(state, &format!("option {} is not on the card", n + 1)),
     }
+}
+
+/// Logs why a choice message was ignored and returns the state unchanged. Keeping the log call
+/// here keeps `update` and `submit` below clippy's complexity limit.
+fn reject(state: State, why: &str) -> (State, Vec<Effect>) {
+    studyfrog_logging::warn!("{why}");
+    (state, Vec::new())
 }
 
 /// Grade the selection and send it through the typed-answer path; the service then records it.
 fn submit(state: State, uid: Uid, block: &ChoiceBlock, picked: &[bool]) -> (State, Vec<Effect>) {
     if !can_submit(picked) {
-        studyfrog_logging::warn!("submit requested with nothing chosen");
-        return (state, Vec::new());
+        return reject(state, "submit requested with nothing chosen");
     }
     let key = ChoiceKey {
         options: block.options.iter().map(|o| o.text.clone()).collect(),

@@ -35,7 +35,7 @@ fn export_buttons(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .on_hover_text(tip)
         .clicked()
     {
-        studyfrog_logging::info!("CSV export requested into the vault exports folder");
+        log_export("into the vault exports folder");
         out.push(Msg::Library(LibraryMsg::Transfer(
             TransferMsg::ExportReport(false),
         )));
@@ -47,10 +47,15 @@ fn export_buttons(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .on_hover_text(tip)
         .clicked()
     {
-        studyfrog_logging::info!("CSV export requested to a chosen folder");
+        log_export("to a chosen folder");
         let to = TransferMsg::ExportReport(true);
         out.push(Msg::Library(LibraryMsg::Transfer(to)));
     }
+}
+
+/// Logs a CSV export request going `to` a place. One log call keeps `export_buttons` simple.
+fn log_export(to: &str) {
+    studyfrog_logging::info!("CSV export requested {to}");
 }
 
 const TAB_ITEMS: &[crate::view::rail::Item<ReportTab>] = &[

@@ -151,7 +151,6 @@ fn apply(
                 if i < next.len() {
                     next.remove(i);
                     counts_changed = true;
-                    studyfrog_logging::info!("option removed, {} left", next.len());
                 }
             }
             Act::Add => {
@@ -161,17 +160,21 @@ fn apply(
                     correct: false,
                 });
                 counts_changed = true;
-                studyfrog_logging::info!("option added, {} now", next.len());
             }
         }
     }
+    counts_changed.then(|| log_change(!agrees(e.form.answer_type, &next), next.len()));
     if counts_changed && !agrees(e.form.answer_type, &next) {
-        studyfrog_logging::info!("save refused: options do not agree with the answer type");
         ui.data_mut(|d| d.insert_temp(key(e, "notice"), refusal(e.form.answer_type).to_owned()));
         return;
     }
     ui.data_mut(|d| d.remove::<String>(key(e, "notice")));
     edit(out, EditAction::Field(0, render(block_prompt, &next)));
+}
+
+/// Logs a changed option count and whether the save was refused (kept out of `apply` for clippy).
+fn log_change(refused: bool, options: usize) {
+    studyfrog_logging::info!(refused, "option list changed to {options} options");
 }
 
 /// Draws the option list under the prompt when the prompt holds a choice.

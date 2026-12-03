@@ -36,9 +36,15 @@ pub fn reports(w: &Worker, now_ns: i64) -> Msg {
     };
     match &result {
         Ok(_) => studyfrog_logging::debug!("reports built"),
-        Err(e) => studyfrog_logging::warn!("reports not built: {}", e),
+        Err(e) => log_not_built(e),
     }
     Msg::Reports(MsgReports::ReportsBuilt(result))
+}
+
+/// Logs why the reports were not built (a separate function keeps `reports` below clippy's
+/// complexity limit, which counts each log macro heavily on Linux).
+fn log_not_built(why: &str) {
+    studyfrog_logging::warn!("reports not built: {why}");
 }
 
 /// Read the home screen's numbers at the current local time.

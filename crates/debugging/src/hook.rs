@@ -1,7 +1,8 @@
 //! The panic hook: writes a crash report, logs the panic, then runs the hook installed before it.
 
+use std::io;
 use std::panic::PanicHookInfo;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use studyfrog_logging::error;
@@ -36,11 +37,20 @@ pub fn install(settings: HookSettings) {
 fn record_panic(info: &PanicHookInfo<'_>, settings: &HookSettings) {
     let report = report_of(info, settings);
     match write(&settings.report_dir, &report, std::process::id()) {
-        Ok(path) => error!(report = %path.display(), "panic: {}", report.message),
-        Err(problem) => {
-            error!(%problem, "panic, and its report could not be written: {}", report.message)
-        }
+        Ok(path) => log_written(&path, &report.message),
+        Err(problem) => log_unwritten(&problem, &report.message),
     }
+}
+
+/// Logs a panic whose report was written to `path`. One log call per function keeps clippy's
+/// cognitive complexity low, since each `tracing` macro counts heavily on Linux.
+fn log_written(path: &Path, message: &str) {
+    error!(report = %path.display(), "panic: {message}");
+}
+
+/// Logs a panic whose report could not be written.
+fn log_unwritten(problem: &io::Error, message: &str) {
+    error!(%problem, "panic, and its report could not be written: {message}");
 }
 
 /// Builds the crash report for one panic from the hook's information.
