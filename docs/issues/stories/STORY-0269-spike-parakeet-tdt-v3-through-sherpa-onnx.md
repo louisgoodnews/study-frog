@@ -2,7 +2,7 @@
 id: STORY-0269
 type: story
 title: "Spike: Parakeet TDT v3 through sherpa-onnx"
-status: in_progress
+status: done
 epic: EPIC-083
 parents: ['EPIC-083']
 estimate: 3
@@ -32,8 +32,8 @@ EPIC-083 follow-up 2. STORY-0262 measured Whisper small on sherpa-onnx and on ca
 - [x] On the six clips of STORY-0262 (three German, three English), RTF is recorded as a median over 5 runs per language, with the range and the 1-minute load before each run
 - [x] Peak resident memory of each run is recorded in KiB from the child process, for the same runs
 - [x] German and English WER are recorded as error counts and percent, with the same normalisation as `docs/benchmarks/speech-spike-2026-11-30/results.md`
-- [ ] The Parakeet figures sit in the same table as the sherpa-onnx Whisper small and candle rows of STORY-0262, measured in one quiet batch (every run started at a 1-minute load of 2.0 or less, interleaved)
-- [ ] A written go or no-go states whether Parakeet TDT v3 stays a candidate for the speech runtime ADR (STORY-0271), with the German WER and RTF figures that decide it
+- [x] The Parakeet figures sit in the same table as the sherpa-onnx Whisper small and candle rows of STORY-0262, measured in one quiet batch (every run started at a 1-minute load of 2.0 or less, interleaved) (`docs/benchmarks/parakeet-spike-2026-12-03/results.md`: 2026-12-03, 30 runs, all at a load of 1.74 to 2.00)
+- [x] A written go or no-go states whether Parakeet TDT v3 stays a candidate for the speech runtime ADR (STORY-0271), with the German WER and RTF figures that decide it (go, `DEC-0019`: German RTF 0.098 against 0.577 and 1.052; German WER 6.8 % against 5.1 % and 1.7 %)
 - [x] The runtime is the official sherpa-onnx release binary, not a build from source and not a new crate in the workspace (P10 note in the results file)
 - [x] No audio and no model file is added to git (`git status` shows none after the run)
 

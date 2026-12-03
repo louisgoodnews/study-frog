@@ -5,7 +5,7 @@ kept by hand next to the generated [BOARD.md](BOARD.md). The reasons and the dep
 document under [docs/roadmap/](docs/roadmap/) and in [docs/v1.0.0-roadmap.md](docs/v1.0.0-roadmap.md). Tick an item when
 it is done and verified (`scripts/check.sh` passes), and report it to the owner. The owner may reorder the list at any time.
 
-Last updated: 2026-12-02 (721 issues done and 11 not done out of 732 per BOARD.md; 3/10 WIP in progress (DEC-0017): STORY-0203, STORY-0269, STORY-0272; EPIC-082 done; EPIC-067 ready with STORY-0201, STORY-0202, STORY-0204 and STORY-0205 done, STORY-0203 in progress; EPIC-083 backlog with STORY-0262 done; EPIC-084 backlog with STORY-0264–0266 and BUG-0061–0063 done; 1.4.0 released 2026-11-26).
+Last updated: 2026-12-03 (722 issues done and 10 not done out of 732 per BOARD.md; 2/10 WIP in progress (DEC-0017): STORY-0203, STORY-0272; STORY-0269 done 2026-12-03 (go, DEC-0019); EPIC-082 done; EPIC-067 ready with STORY-0201, STORY-0202, STORY-0204 and STORY-0205 done, STORY-0203 in progress; EPIC-083 backlog with STORY-0262 done; EPIC-084 backlog with STORY-0264–0266 and BUG-0061–0063 done; 1.4.0 released 2026-11-26).
 
 ## Wave 1: start now
 - [x] 1. [BUG-0001](docs/issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Names with commas cannot be used
@@ -288,9 +288,9 @@ Eight epics and 23 stories, in the roadmap's order. Each item is ticked when its
   - [x] [STORY-0250](docs/issues/stories/STORY-0250-expand-text-wrapping-to-full-width.md) Expand prose and card text wrapping to full available container width
   - [x] [STORY-0251](docs/issues/stories/STORY-0251-rehearse-setup-preset-highlight-and-item-limit.md) Highlight active Rehearse setup preset and streamline run item-limit selection
 - [x] [EPIC-082](docs/issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them (`done`; `STORY-0258`–`STORY-0261` done)
-- [ ] [EPIC-083](docs/issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission (`backlog`; 1/5 stories done)
+- [ ] [EPIC-083](docs/issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission (`backlog`; 2/5 stories done)
   - [x] [STORY-0262](docs/issues/stories/STORY-0262-spike-local-whisper-on-the-reference-machine.md) Spike: local Whisper on the reference machine (`done`; `DEC-0009` no-go candle, `sherpa-onnx` candidate)
-  - [ ] [STORY-0269](docs/issues/stories/STORY-0269-spike-parakeet-tdt-v3-through-sherpa-onnx.md) Spike: Parakeet TDT v3 through sherpa-onnx (`in_progress`, WIP 2/10; awaiting quiet interleaved batch with `candle` and written go/no-go)
+  - [x] [STORY-0269](docs/issues/stories/STORY-0269-spike-parakeet-tdt-v3-through-sherpa-onnx.md) Spike: Parakeet TDT v3 through sherpa-onnx (`done` 2026-12-03; go for the ADR candidate list, `DEC-0019`)
   - [ ] [STORY-0270](docs/issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx (`backlog`; rescoped per `DEC-0014`/`DEC-0015`, gated on `espeak-ng-data` licence check and owner listening check)
   - [ ] [STORY-0271](docs/issues/stories/STORY-0271-adr-speech-runtime.md) ADR: speech runtime, candle against sherpa-onnx (`backlog`; blocked on `STORY-0269` and `STORY-0270`)
   - [ ] [STORY-0272](docs/issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) Feature: read cards aloud in English (TTS only) (`in_progress`, WIP 3/10; Kokoro `af_heart` RTF 0.661 measured, awaiting `DEC-0016` OOV measurement and owner budget/voice decisions)
