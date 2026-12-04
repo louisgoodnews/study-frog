@@ -1709,7 +1709,6 @@ doc	crates/studyfrog-ui/src/transfer_ui.rs	job
 doc	crates/studyfrog-ui/src/transfer_ui.rs	say
 doc	crates/studyfrog-ui/src/tutorial.rs	begin
 doc	crates/studyfrog-ui/src/tutorial.rs	stop
-doc	crates/studyfrog-ui/src/update.rs	step
 doc	crates/studyfrog-ui/src/vault_ui.rs	notice
 doc	crates/studyfrog-ui/src/vault_ui.rs	open
 doc	crates/studyfrog-ui/src/vault_ui.rs	open_typed_path
@@ -2986,7 +2985,6 @@ lines	crates/studyfrog-ui/src/theme_tokens.rs	168
 lines	crates/studyfrog-ui/src/transfer_types.rs	249
 lines	crates/studyfrog-ui/src/transfer_ui.rs	240
 lines	crates/studyfrog-ui/src/tutorial.rs	208
-lines	crates/studyfrog-ui/src/update.rs	186
 lines	crates/studyfrog-ui/src/view/agent.rs	227
 lines	crates/studyfrog-ui/src/view/agent/ollama.rs	188
 lines	crates/studyfrog-ui/src/view/agent/ollama/audit.rs	170
@@ -4947,7 +4945,6 @@ page	crates/studyfrog-ui/src/transfer_ui.rs	job
 page	crates/studyfrog-ui/src/transfer_ui.rs	say
 page	crates/studyfrog-ui/src/tutorial.rs	begin
 page	crates/studyfrog-ui/src/tutorial.rs	stop
-page	crates/studyfrog-ui/src/update.rs	step
 page	crates/studyfrog-ui/src/vault_ui.rs	notice
 page	crates/studyfrog-ui/src/vault_ui.rs	open
 page	crates/studyfrog-ui/src/vault_ui.rs	open_typed_path
