@@ -131,3 +131,5 @@ In progress. Bisect not yet done.
   are gone; the `pdf_ui::update` router is about 241 KB, still by value for the sub-modules not yet converted.
 - PDF library (2026-12-04): `pdf_library_ui::update` (about 452 KB) is replaced by `pdf_library_ui::apply`, in place,
   reached from `pdf_ui/apply.rs`.
+- PDF export (2026-12-04): `pdf_export_ui::update` (about 436 KB) is replaced by `pdf_export_ui::apply`, in place. Its
+  result is in `pdf_export_result.rs`. The duplicated submit code is now the shared `handle_submit`.

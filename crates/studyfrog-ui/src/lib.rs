@@ -166,6 +166,7 @@ pub mod pdf_cache;
 pub mod pdf_draft_types;
 pub mod pdf_draft_ui;
 pub mod pdf_effect;
+pub mod pdf_export_result;
 pub mod pdf_export_types;
 pub mod pdf_export_ui;
 pub mod pdf_extract_types;

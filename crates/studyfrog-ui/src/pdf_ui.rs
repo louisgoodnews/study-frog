@@ -126,7 +126,6 @@ pub fn update(state: State, msg: PdfMsg) -> (State, Vec<Effect>) {
         PdfMsg::Extract(m) => crate::pdf_extract_ui::update(state, m),
         PdfMsg::Arrange(m) => crate::pdf_arrange_ui::update(state, m),
         PdfMsg::Marks(m) => crate::pdf_marks_ui::update(state, m),
-        PdfMsg::Export(m) => crate::pdf_export_ui::update(state, m),
         m => {
             let mut state = state;
             let fx = apply::apply(&mut state, m);
