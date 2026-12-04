@@ -71,25 +71,29 @@ pub fn tick(state: &mut State) -> Vec<Effect> {
 /// Show what came due: a toast and a notification each. A failure is shown too, so a broken
 /// calendar does not fail silently.
 pub fn arrived(state: State, result: Result<DueAll, String>) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = arrived_in_place(&mut state, result);
+    (state, fx)
+}
+
+fn arrived_in_place(state: &mut State, result: Result<DueAll, String>) -> Vec<Effect> {
     match result {
         Ok(all) => {
-            let (state, mut effects) = show_sessions(state, &all.sessions);
-            let (state, more) = show_homework(state, &all.homework);
-            effects.extend(more);
-            (state, effects)
+            let mut effects = show_sessions(state, &all.sessions);
+            effects.extend(show_homework(state, &all.homework));
+            effects
         }
         Err(e) => {
-            let notice = Some(Notice {
+            state.notice = Some(Notice {
                 kind: NoticeKind::Error,
                 text: format!("Checking reminders failed: {e}"),
             });
-            (State { notice, ..state }, Vec::new())
+            Vec::new()
         }
     }
 }
 
-fn show_sessions(state: State, list: &[DueReminder]) -> (State, Vec<Effect>) {
-    let mut state = state;
+fn show_sessions(state: &mut State, list: &[DueReminder]) -> Vec<Effect> {
     for r in list {
         state.toasts.push(Toast {
             title: "Reminder".to_owned(),
@@ -102,15 +106,16 @@ fn show_sessions(state: State, list: &[DueReminder]) -> (State, Vec<Effect>) {
     for r in list {
         let text = format!("Reminder: {}", reminder_text(r));
         let target = Some(NotifyTarget::Screen(Screen::Calendar));
-        let (next, more) = crate::notify::push(state, (NoticeKind::Info, text), target);
-        state = next;
-        effects.extend(more);
+        effects.extend(crate::notify::push_in_place(
+            state,
+            (NoticeKind::Info, text),
+            target,
+        ));
     }
-    (state, effects)
+    effects
 }
 
-fn show_homework(state: State, list: &[DueHomeworkReminder]) -> (State, Vec<Effect>) {
-    let mut state = state;
+fn show_homework(state: &mut State, list: &[DueHomeworkReminder]) -> Vec<Effect> {
     for r in list {
         state.toasts.push(Toast {
             title: "Homework due".to_owned(),
@@ -123,9 +128,11 @@ fn show_homework(state: State, list: &[DueHomeworkReminder]) -> (State, Vec<Effe
     for r in list {
         let text = format!("Homework: {}", homework_text(r));
         let target = Some(NotifyTarget::Screen(Screen::Calendar));
-        let (next, more) = crate::notify::push(state, (NoticeKind::Info, text), target);
-        state = next;
-        effects.extend(more);
+        effects.extend(crate::notify::push_in_place(
+            state,
+            (NoticeKind::Info, text),
+            target,
+        ));
     }
-    (state, effects)
+    effects
 }

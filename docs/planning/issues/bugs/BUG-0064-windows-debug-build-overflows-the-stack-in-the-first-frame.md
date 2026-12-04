@@ -191,3 +191,5 @@ In progress. Bisect not yet done.
   `mcp_ui::applied` by value, so converting those four is the next step for this router.
 - Achievements (2026-12-04): `achievements::update` is 100,560 bytes before and 31,952 bytes after the in-place
   `achievements::apply`. `checked` keeps its signature for the caller and applies in place inside.
+- Due reminders (2026-12-04): `reminder_ui::arrived` is 127,920 bytes before and 31,968 bytes after the in-place
+  `arrived_in_place`. The notification steps use the existing `notify::push_in_place`.
