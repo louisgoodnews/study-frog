@@ -159,8 +159,7 @@ pub enum LearnMsg {
 }
 
 /// Start the open mode: only a saved mode with no reasons can run. The dialog closes; the run view takes over.
-fn start(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
+fn start(state: &mut State) -> Vec<Effect> {
     let file = match state.modal.as_ref() {
         Some(Modal::LearnEditor(e)) if e.reasons.is_empty() => e.file.clone(),
         _ => None,
@@ -169,47 +168,67 @@ fn start(state: State) -> (State, Vec<Effect>) {
         Some(file) => {
             state.modal = None;
             state.rehearse.starting = true;
-            (state, vec![Effect::Learn(LearnEffect::Start(file))])
+            vec![Effect::Learn(LearnEffect::Start(file))]
         }
         None => {
             if let Some(Modal::LearnEditor(e)) = state.modal.as_mut() {
                 e.notice = Some("Save the mode before it can run.".to_owned());
             }
-            (state, Vec::new())
+            Vec::new()
         }
     }
 }
 
-/// Apply a message to the editor in the open dialog, returning the effects it asks for.
+/// Handle a learn message. Starting a run calls the run module by value and stays here; every other
+/// message is applied in place by [`apply`].
 pub fn update(state: State, msg: LearnMsg) -> (State, Vec<Effect>) {
-    if msg == LearnMsg::Open {
-        let mut state = state;
-        state.modal = Some(Modal::LearnEditor(Box::new(new_editor())));
-        return (state, vec![Effect::Learn(LearnEffect::List)]);
+    match msg {
+        LearnMsg::Started(result) => started(state, result),
+        msg => {
+            let mut state = state;
+            let fx = apply(&mut state, msg);
+            (state, fx)
+        }
     }
-    if msg == LearnMsg::Start {
-        return start(state);
+}
+
+/// The run of a learn mode is made: it begins, or the error is shown.
+fn started(
+    state: State,
+    result: Result<(studyfrog_core::run::Run, LearnGraph), String>,
+) -> (State, Vec<Effect>) {
+    match result {
+        Ok((run, graph)) => {
+            let started = crate::msg::rehearsal::StartedRun {
+                run,
+                formats: Default::default(),
+            };
+            crate::run_update::begin_run(state, started, Some(graph))
+        }
+        Err(why) => {
+            let mut state = state;
+            state.rehearse.starting = false;
+            crate::run_update::error(state, format!("Could not start the run: {why}"))
+        }
     }
-    if let LearnMsg::Started(result) = msg {
-        return match result {
-            Ok((run, graph)) => {
-                let started = crate::msg::rehearsal::StartedRun {
-                    run,
-                    formats: Default::default(),
-                };
-                crate::run_update::begin_run(state, started, Some(graph))
-            }
-            Err(why) => {
-                let mut state = state;
-                state.rehearse.starting = false;
-                crate::run_update::error(state, format!("Could not start the run: {why}"))
-            }
-        };
+}
+
+/// Applies a learn message to the state and returns its effects.
+fn apply(state: &mut State, msg: LearnMsg) -> Vec<Effect> {
+    match msg {
+        LearnMsg::Open => {
+            state.modal = Some(Modal::LearnEditor(Box::new(new_editor())));
+            vec![Effect::Learn(LearnEffect::List)]
+        }
+        LearnMsg::Start => start(state),
+        // The run's result is handled by `update`.
+        LearnMsg::Started(_) => Vec::new(),
+        msg => {
+            let asked = match state.modal.as_mut() {
+                Some(Modal::LearnEditor(e)) => edit::apply(e, msg),
+                _ => Vec::new(),
+            };
+            asked.into_iter().map(Effect::Learn).collect()
+        }
     }
-    let mut state = state;
-    let asked = match state.modal.as_mut() {
-        Some(Modal::LearnEditor(e)) => edit::apply(e, msg),
-        _ => Vec::new(),
-    };
-    (state, asked.into_iter().map(Effect::Learn).collect())
 }

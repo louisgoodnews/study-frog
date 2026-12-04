@@ -37,6 +37,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Stack browser applies in place (`BUG-0064`, TASK-0335, DEC-0027)**: `browse::apply` takes `&mut State` for selection, search, items, status counts, drafts and the created result; adding from a card type stays by value in `update` because it calls `import_ui::add_from_type`.
 - **Card import applies in place (`BUG-0064`, TASK-0335, DEC-0027)**: `import_ui::apply` takes `&mut State` for the path, the import, the imported result and the card type; `add_from_type` stays by value because `browse` calls it that way.
 - **Library list applies in place (`BUG-0064`, DEC-0027)**: `library_ui::apply` takes `&mut State` for the rows, sort, columns and overview; the bulk bar uses `library_bulk::apply`. The search bar, the stack page and the import and export dialog stay by value in `update`.
+- **Learn mode editor applies in place (`BUG-0064`, DEC-0027)**: `learn_editor::apply` takes `&mut State` for opening and starting a mode and for the editor's messages; starting a run keeps its run module calls by value in `started`.
 - **Teachers and subjects apply in place (`BUG-0064`, DEC-0027)**: `subjects_ui::apply` takes `&mut State`; `update` wraps it.
 - **Profiles apply in place (`BUG-0064`, DEC-0027)**: `profile_ui::apply` takes `&mut State`; a finished profile switch stays by value.
 - **Performance explorer applies in place (`BUG-0064`, DEC-0027)**: `explorer_ui::apply` takes `&mut State`; practising items and the retention change stay by value.
