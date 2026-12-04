@@ -6,7 +6,8 @@ use crate::effect::Effect;
 use crate::state::State;
 
 /// Record a focus request, or the field that took the keyboard (and clear the request).
-pub fn update(mut state: State, msg: ChromeMsg) -> (State, Vec<Effect>) {
+/// Applies the search focus messages to the state in place.
+pub fn apply(state: &mut State, msg: ChromeMsg) -> Vec<Effect> {
     match msg {
         ChromeMsg::SearchFocus => state.chrome.search_focus = true,
         ChromeMsg::SearchFocusTaken(name) => {
@@ -16,5 +17,5 @@ pub fn update(mut state: State, msg: ChromeMsg) -> (State, Vec<Effect>) {
         ChromeMsg::SearchFocusLeft => state.chrome.focused = None,
         _ => {}
     }
-    (state, Vec::new())
+    Vec::new()
 }

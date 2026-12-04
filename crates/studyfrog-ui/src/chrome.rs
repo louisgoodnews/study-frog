@@ -166,13 +166,8 @@ fn pdf_results(
 /// that call another module by value stay here.
 pub fn update(state: State, msg: ChromeMsg) -> (State, Vec<Effect>) {
     match msg {
-        ChromeMsg::SearchFocus | ChromeMsg::SearchFocusTaken(_) | ChromeMsg::SearchFocusLeft => {
-            focus::update(state, msg)
-        }
-        ChromeMsg::Notify(m) => crate::notify::update(state, m),
         ChromeMsg::Quit(m) => crate::quit_ui::update(state, m),
         ChromeMsg::History(m) => crate::history::update(state, m),
-        ChromeMsg::NotificationsLoaded(r) => crate::notify::loaded(state, r),
         _ => {
             let mut state = state;
             let fx = apply(&mut state, msg);
@@ -205,6 +200,11 @@ fn apply(state: &mut State, msg: ChromeMsg) -> Vec<Effect> {
             search_results(state, query, result);
             Vec::new()
         }
+        ChromeMsg::SearchFocus | ChromeMsg::SearchFocusTaken(_) | ChromeMsg::SearchFocusLeft => {
+            focus::apply(state, msg)
+        }
+        ChromeMsg::Notify(m) => crate::notify::apply(state, m),
+        ChromeMsg::NotificationsLoaded(r) => crate::notify::loaded(state, r),
         ChromeMsg::PdfResults(query, result) => {
             pdf_results(state, query, result);
             Vec::new()

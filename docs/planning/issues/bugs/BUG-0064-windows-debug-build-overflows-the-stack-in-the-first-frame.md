@@ -195,3 +195,5 @@ In progress. Bisect not yet done.
   `arrived_in_place`. The notification steps use the existing `notify::push_in_place`.
 - Diary prompt (2026-12-04): `diary_ui::update_diary` is 111,968 bytes before and 32,048 bytes after; the five prompt
   handlers in `diary_prompt` now take `&mut State` and the router applies them in place.
+- Chrome (2026-12-04, second pass): `chrome::update` is 111,760 bytes before and 63,856 bytes after. Notifications and
+  search focus are in place. Quit and history stay by value (`flush_before`, `history::go` and `nav::navigate`).

@@ -156,8 +156,8 @@ pub fn track(before: &Option<Notice>, state: &mut State) -> Vec<Effect> {
 }
 
 /// The stored list arrived: it comes first and what was raised meanwhile follows, and is stored now.
-pub fn loaded(state: State, result: Result<Vec<Notification>, String>) -> (State, Vec<Effect>) {
-    let mut state = state;
+/// Keep what the store read back: ids renumbered after the last one held, and the ones too old dropped.
+pub fn loaded(state: &mut State, result: Result<Vec<Notification>, String>) -> Vec<Effect> {
     let mut kept = result.unwrap_or_default();
     kept.retain(|n| n.at_ms >= state.wall_ms - MAX_AGE_MS);
     let mut next = kept.iter().map(|n| n.id).max().unwrap_or(0) + 1;
@@ -174,7 +174,7 @@ pub fn loaded(state: State, result: Result<Vec<Notification>, String>) -> (State
         state.chrome.next_id,
         state.chrome.notify_loaded,
     ) = (kept, next, true);
-    (state, effects)
+    effects
 }
 
 fn stored(state: &State, op: NotifyEffect) -> Vec<Effect> {
@@ -185,10 +185,9 @@ fn stored(state: &State, op: NotifyEffect) -> Vec<Effect> {
     }
 }
 
-/// Handle what the user did in the panel.
-pub fn update(state: State, msg: NotifyMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let effects = match msg {
+/// Handle what the user did in the panel, applied in place to the state.
+pub fn apply(state: &mut State, msg: NotifyMsg) -> Vec<Effect> {
+    match msg {
         NotifyMsg::MarkRead(id, read) => {
             state
                 .chrome
@@ -196,7 +195,7 @@ pub fn update(state: State, msg: NotifyMsg) -> (State, Vec<Effect>) {
                 .iter_mut()
                 .filter(|n| n.id == id)
                 .for_each(|n| n.read = read);
-            stored(&state, NotifyEffect::SetRead(id, read))
+            stored(state, NotifyEffect::SetRead(id, read))
         }
         NotifyMsg::MarkAll(read) => {
             state
@@ -204,33 +203,32 @@ pub fn update(state: State, msg: NotifyMsg) -> (State, Vec<Effect>) {
                 .notifications
                 .iter_mut()
                 .for_each(|n| n.read = read);
-            stored(&state, NotifyEffect::SetAllRead(read))
+            stored(state, NotifyEffect::SetAllRead(read))
         }
         NotifyMsg::Delete(id) => {
             state.chrome.notifications.retain(|n| n.id != id);
-            stored(&state, NotifyEffect::Delete(id))
+            stored(state, NotifyEffect::Delete(id))
         }
         NotifyMsg::Clear => {
             state.chrome.notifications.clear();
-            stored(&state, NotifyEffect::Clear)
+            stored(state, NotifyEffect::Clear)
         }
         NotifyMsg::Filter(f) => {
             state.chrome.notify_filter = f;
             Vec::new()
         }
-        NotifyMsg::Open(id) => return open(state, id),
-    };
-    (state, effects)
+        NotifyMsg::Open(id) => open(state, id),
+    }
 }
 
-fn open(state: State, id: u64) -> (State, Vec<Effect>) {
+fn open(state: &mut State, id: u64) -> Vec<Effect> {
     let target = state
         .chrome
         .notifications
         .iter()
         .find(|n| n.id == id)
         .and_then(|n| n.target);
-    let (mut state, effects) = update(state, NotifyMsg::MarkRead(id, true));
+    let effects = apply(state, NotifyMsg::MarkRead(id, true));
     state.chrome.menu = state.chrome.menu.filter(|m| *m != Menu::Notifications);
     let follow = match target {
         Some(NotifyTarget::Screen(s)) => Some(Msg::Vault(MsgVault::Navigate(s))),
@@ -240,5 +238,5 @@ fn open(state: State, id: u64) -> (State, Vec<Effect>) {
     if let Some(msg) = follow {
         state.replay = Some(Box::new(msg));
     }
-    (state, effects)
+    effects
 }
