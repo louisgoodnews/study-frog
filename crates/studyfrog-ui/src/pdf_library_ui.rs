@@ -1,7 +1,7 @@
-//! Adding, listing and renaming PDFs from the library. Pure.
+//! Adding, listing and renaming PDFs from the library. Pure; works on the state in place.
 
 use crate::effect::Effect;
-use crate::pdf_library_types::{LibraryJob, LibraryMsg, PdfLibrary};
+use crate::pdf_library_types::{LibraryJob, LibraryMsg};
 use crate::pdf_types::PdfEffect;
 use crate::state::{Notice, NoticeKind, State};
 
@@ -10,19 +10,8 @@ pub fn load() -> Effect {
     Effect::Pdf(PdfEffect::Library(LibraryJob::Load))
 }
 
-fn say(state: State, kind: NoticeKind, text: String) -> State {
-    State {
-        notice: Some(Notice { kind, text }),
-        ..state
-    }
-}
-
-fn with(state: State, f: impl FnOnce(PdfLibrary) -> PdfLibrary) -> State {
-    let pdf_library = f(state.pdf_library.clone());
-    State {
-        pdf_library,
-        ..state
-    }
+fn say(state: &mut State, kind: NoticeKind, text: String) {
+    state.notice = Some(Notice { kind, text });
 }
 
 fn rename_to(state: &State) -> Option<(String, String)> {
@@ -33,97 +22,92 @@ fn rename_to(state: &State) -> Option<(String, String)> {
         .filter(|(_, n)| !n.trim().is_empty())
 }
 
-/// Handle the messages about the library's PDFs.
-pub fn update(state: State, msg: LibraryMsg) -> (State, Vec<Effect>) {
+fn start_rename(state: &mut State, path: String) {
+    let name = path.rsplit('/').next().unwrap_or(&path).to_owned();
+    state.pdf_library.rename = Some((path, name));
+}
+
+fn renamed(state: &mut State, path: String, n: usize) -> Vec<Effect> {
+    say(
+        state,
+        NoticeKind::Info,
+        format!("Renamed to {path}; {n} files that mentioned it were updated."),
+    );
+    state.pdf_library.rename = None;
+    state.pdf = state
+        .pdf
+        .take()
+        .filter(|v| !v.path.is_empty() && v.path != path);
+    vec![load()]
+}
+
+/// Applies one library message to the state in place and returns its effects.
+pub(crate) fn apply(state: &mut State, msg: LibraryMsg) -> Vec<Effect> {
     match msg {
-        LibraryMsg::Load => (state, vec![load()]),
-        LibraryMsg::Loaded(Ok(rows)) => (with(state, |l| PdfLibrary { rows, ..l }), Vec::new()),
-        LibraryMsg::Loaded(Err(e)) => (
+        LibraryMsg::Load => vec![load()],
+        LibraryMsg::Loaded(Ok(rows)) => {
+            state.pdf_library.rows = rows;
+            Vec::new()
+        }
+        LibraryMsg::Loaded(Err(e)) => {
             say(
                 state,
                 NoticeKind::Error,
                 format!("Could not list the PDFs: {e}"),
-            ),
-            Vec::new(),
-        ),
-        LibraryMsg::AddTo(folder) if folder.is_empty() => (
+            );
+            Vec::new()
+        }
+        LibraryMsg::AddTo(folder) if folder.is_empty() => {
             say(
                 state,
                 NoticeKind::Error,
                 "Open a stack first, then add the PDF to it.".to_owned(),
-            ),
-            Vec::new(),
-        ),
-        LibraryMsg::AddTo(folder) => (
-            state,
-            vec![Effect::Pdf(PdfEffect::Library(LibraryJob::Add { folder }))],
-        ),
-        LibraryMsg::Added(Ok(Some(path))) => (
+            );
+            Vec::new()
+        }
+        LibraryMsg::AddTo(folder) => {
+            vec![Effect::Pdf(PdfEffect::Library(LibraryJob::Add { folder }))]
+        }
+        LibraryMsg::Added(Ok(Some(path))) => {
             say(
                 state,
                 NoticeKind::Info,
                 format!("Added {path}. It is indexed in a moment."),
-            ),
-            vec![load()],
-        ),
-        LibraryMsg::Added(Ok(None)) => (state, Vec::new()),
-        LibraryMsg::Added(Err(e)) => (
+            );
+            vec![load()]
+        }
+        LibraryMsg::Added(Ok(None)) => Vec::new(),
+        LibraryMsg::Added(Err(e)) => {
             say(
                 state,
                 NoticeKind::Error,
                 format!("Could not add the PDF: {e}"),
-            ),
-            Vec::new(),
-        ),
+            );
+            Vec::new()
+        }
         LibraryMsg::StartRename(path) => {
-            let name = path.rsplit('/').next().unwrap_or(&path).to_owned();
-            (
-                with(state, |l| PdfLibrary {
-                    rename: Some((path, name)),
-                    ..l
-                }),
-                Vec::new(),
-            )
+            start_rename(state, path);
+            Vec::new()
         }
-        LibraryMsg::RenameEdit(name) => (
-            with(state, |l| PdfLibrary {
-                rename: l.rename.map(|(p, _)| (p, name)),
-                ..l
-            }),
-            Vec::new(),
-        ),
-        LibraryMsg::CancelRename => (
-            with(state, |l| PdfLibrary { rename: None, ..l }),
-            Vec::new(),
-        ),
-        LibraryMsg::DoRename => match rename_to(&state) {
-            Some((path, name)) => (
-                state,
-                vec![Effect::Pdf(PdfEffect::Library(LibraryJob::Rename {
-                    path,
-                    name: name.trim().to_owned(),
-                }))],
-            ),
-            None => (state, Vec::new()),
+        LibraryMsg::RenameEdit(name) => {
+            state.pdf_library.rename = state.pdf_library.rename.take().map(|(p, _)| (p, name));
+            Vec::new()
+        }
+        LibraryMsg::CancelRename => {
+            state.pdf_library.rename = None;
+            Vec::new()
+        }
+        LibraryMsg::DoRename => match rename_to(state) {
+            Some((path, name)) => vec![Effect::Pdf(PdfEffect::Library(LibraryJob::Rename {
+                path,
+                name: name.trim().to_owned(),
+            }))],
+            None => Vec::new(),
         },
-        LibraryMsg::Renamed(Ok((path, n))) => {
-            let note = format!("Renamed to {path}; {n} files that mentioned it were updated.");
-            let state = with(say(state, NoticeKind::Info, note), |l| PdfLibrary {
-                rename: None,
-                ..l
-            });
-            let state = State {
-                pdf: state
-                    .pdf
-                    .clone()
-                    .filter(|v| !v.path.is_empty() && v.path != path),
-                ..state
-            };
-            (state, vec![load()])
+        LibraryMsg::Renamed(Ok((path, n))) => renamed(state, path, n),
+        LibraryMsg::Renamed(Err(e)) => {
+            say(state, NoticeKind::Error, format!("Could not rename: {e}"));
+            Vec::new()
         }
-        LibraryMsg::Renamed(Err(e)) => (
-            say(state, NoticeKind::Error, format!("Could not rename: {e}")),
-            Vec::new(),
-        ),
     }
 }

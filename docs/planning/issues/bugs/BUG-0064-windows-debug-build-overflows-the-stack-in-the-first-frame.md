@@ -129,3 +129,5 @@ In progress. Bisect not yet done.
 - PDF ink and review (2026-12-04): the stroke state changes are in `pdf_ui/ink/apply.rs` and the review in
   `pdf_ui/review.rs`, both in place. `pdf_ui::ink::update` (about 159 KB) and `pdf_ui::review::update` (about 82 KB)
   are gone; the `pdf_ui::update` router is about 241 KB, still by value for the sub-modules not yet converted.
+- PDF library (2026-12-04): `pdf_library_ui::update` (about 452 KB) is replaced by `pdf_library_ui::apply`, in place,
+  reached from `pdf_ui/apply.rs`.
