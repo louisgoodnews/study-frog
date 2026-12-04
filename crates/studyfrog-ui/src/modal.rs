@@ -9,27 +9,30 @@ pub use crate::modal_types::{
 };
 
 fn click_toast(state: State, i: usize) -> (State, Vec<Effect>) {
-    let Some(toast) = state.toasts.get(i).cloned() else {
-        return (state, Vec::new());
-    };
     let mut state = state;
+    let fx = click_toast_in_place(&mut state, i);
+    (state, fx)
+}
+
+/// The toast at `i` is removed and its action runs in place.
+fn click_toast_in_place(state: &mut State, i: usize) -> Vec<Effect> {
+    let Some(toast) = state.toasts.get(i).cloned() else {
+        return Vec::new();
+    };
     state.toasts.remove(i);
     match toast.action {
-        ToastAction::OpenVaultDialog => state.modal = Some(Modal::Vault),
-        ToastAction::Dismiss => {}
-        ToastAction::OpenCalendar => return crate::nav::navigate(state, Screen::Calendar),
-        ToastAction::UndoMark(snap) => {
-            return (
-                state,
-                vec![Effect::StackMark(
-                    crate::stack_mark_ui::StackMarkEffect::Undo(snap),
-                )],
-            );
+        ToastAction::OpenVaultDialog => {
+            state.modal = Some(Modal::Vault);
+            Vec::new()
         }
-        ToastAction::OpenPdf(path) => return crate::pdf_ui::open(state, path, 0),
-        ToastAction::OpenFolder(_) => return crate::nav::navigate(state, Screen::Folders),
+        ToastAction::Dismiss => Vec::new(),
+        ToastAction::OpenCalendar => crate::nav::navigate_in_place(state, Screen::Calendar),
+        ToastAction::UndoMark(snap) => vec![Effect::StackMark(
+            crate::stack_mark_ui::StackMarkEffect::Undo(snap),
+        )],
+        ToastAction::OpenPdf(path) => crate::pdf_ui::open_in_place(state, path, 0),
+        ToastAction::OpenFolder(_) => crate::nav::navigate_in_place(state, Screen::Folders),
     }
-    (state, Vec::new())
 }
 
 /// Handle the modal and toast messages. The tutorial and the toasts call their own modules by value; the rest are

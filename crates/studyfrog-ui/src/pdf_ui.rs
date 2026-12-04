@@ -32,9 +32,16 @@ pub(crate) fn fail(state: &mut State, text: String) -> Vec<Effect> {
 
 /// Open a PDF file in the viewer.
 pub fn open(state: State, path: String, page: usize) -> (State, Vec<Effect>) {
-    let (mut state, mut effects) = crate::nav::navigate(state, Screen::Pdf);
+    let mut state = state;
+    let fx = open_in_place(&mut state, path, page);
+    (state, fx)
+}
+
+/// [`open`] applied in place.
+pub(crate) fn open_in_place(state: &mut State, path: String, page: usize) -> Vec<Effect> {
+    let mut effects = crate::nav::navigate_in_place(state, Screen::Pdf);
     if state.screen != Screen::Pdf {
-        return (state, effects);
+        return effects;
     }
     let view = PdfView {
         mark_to_delete: None,
@@ -45,8 +52,8 @@ pub fn open(state: State, path: String, page: usize) -> (State, Vec<Effect>) {
         ..PdfView::default()
     };
     effects.push(Effect::Pdf(PdfEffect::Open(path)));
-    set_view(&mut state, view);
-    (state, effects)
+    set_view(state, view);
+    effects
 }
 
 fn page_count(view: &PdfView) -> usize {

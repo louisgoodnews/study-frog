@@ -71,7 +71,7 @@ pub fn navigate(state: State, screen: Screen) -> (State, Vec<Effect>) {
 }
 
 /// [`navigate`] applied in place. Leaving with unsaved work waits for the save first.
-fn navigate_in_place(state: &mut State, screen: Screen) -> Vec<Effect> {
+pub(crate) fn navigate_in_place(state: &mut State, screen: Screen) -> Vec<Effect> {
     if screen != Screen::Editor {
         let then = crate::msg::Msg::Vault(MsgVault::Navigate(screen));
         if let Some(effects) = crate::editor_save::flush_before_in_place(state, then) {
