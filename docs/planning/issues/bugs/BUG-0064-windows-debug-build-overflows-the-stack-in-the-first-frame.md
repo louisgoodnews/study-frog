@@ -206,3 +206,4 @@ In progress. Bisect not yet done.
 - MCP proposals (2026-12-04): `mcp_ui::applied` is 129,504 bytes before; the review, undone and applied steps and the `update` body are in place. Client messages (`mcp_client_ui::update`) stay by value.
 - Planned reviews (2026-12-04): `planner_reviews::update` is 144,656 bytes before; the form, move, moved, undo and show steps are in place. Opening a stack (`nav::navigate`) stays by value.
 - Stack due dates (2026-12-04): `deadline_ui::set_due_date` is 67,136 bytes before and is now in place; `planner::update_one` no longer carries its arm (it is applied by `planner_apply`).
+- Saving (2026-12-04): `editor_save::flush_before` is 128,096 bytes before and `editor_save::save` 115,552; both and the edit, tick, saved and carry-on steps are in place behind by-value wrappers. `nav::navigate` still calls `flush_before` by value, so its frame is unchanged for now.
