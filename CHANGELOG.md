@@ -23,6 +23,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Rehearsal item editing applies in place (`BUG-0064`, TASK-0335, DEC-0027)**: `rehearsal_edit::apply` takes `&mut State`; opening an item still pauses the run by value in `update`. The frame drops from about 224 KB to about 48 KB on the debug build.
 - **Own help pages apply in place (`BUG-0064`, TASK-0335, DEC-0027)**: `help_edit::apply` takes `&mut State` for new, copy, edit, save, delete and cancel; the frame drops from about 194 KB to about 32 KB on the debug build.
 - **Prompts tab applies in place (`BUG-0064`, TASK-0335, DEC-0027)**: `prompts_ui::apply` takes `&mut State`; the run steps still call `prompt_run::update` by value. The frame drops from about 193 KB to about 48 KB on the debug build.
+- **Prompt run steps apply in place (`BUG-0064`, TASK-0335, DEC-0027)**: `prompt_run::apply` takes `&mut State`; opening the import and returning to the agent screen stay by value in `update`. The frame drops from about 193 KB to about 64 KB on the debug build.
 - **Teachers and subjects apply in place (`BUG-0064`, DEC-0027)**: `subjects_ui::apply` takes `&mut State`; `update` wraps it.
 - **Profiles apply in place (`BUG-0064`, DEC-0027)**: `profile_ui::apply` takes `&mut State`; a finished profile switch stays by value.
 - **Performance explorer applies in place (`BUG-0064`, DEC-0027)**: `explorer_ui::apply` takes `&mut State`; practising items and the retention change stay by value.

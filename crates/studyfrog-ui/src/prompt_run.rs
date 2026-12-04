@@ -73,20 +73,18 @@ pub enum PromptRunMsg {
     AskToFix,
 }
 
-fn failed(state: State, why: impl Into<String>) -> (State, Vec<Effect>) {
-    let mut state = state;
+fn failed(state: &mut State, why: impl Into<String>) {
     state.prompt_run.busy = false;
     state.prompt_run.error = Some(why.into());
-    (state, Vec::new())
 }
 
-fn prepared(state: State, file: Attachment) -> (State, Vec<Effect>) {
-    let mut state = state;
+fn prepared(state: &mut State, file: Attachment) -> Vec<Effect> {
     let Some(source) = PROMPTS
         .iter()
         .find(|p| Some(p.id) == state.prompt_run.prompt)
     else {
-        return failed(state, "Choose a prompt first.");
+        failed(state, "Choose a prompt first.");
+        return Vec::new();
     };
     let picks = crate::prompts_ui::pick_refs(&state.prompts_view.picks);
     let content = run_message(&prompt_with(source, &picks), &file.0, &file.1);
@@ -97,60 +95,62 @@ fn prepared(state: State, file: Attachment) -> (State, Vec<Effect>) {
     }]);
     (run.convo, run.reply, run.file, run.busy, run.error) =
         (Vec::new(), None, Some(file), false, None);
-    (state, Vec::new())
+    Vec::new()
 }
 
-fn send(state: State) -> (State, Vec<Effect>) {
+fn send(state: &mut State) -> Vec<Effect> {
     let Some(messages) = state.prompt_run.outgoing.clone() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let Some(provider) = selected_provider(&state.agent) else {
-        return failed(state, "Choose a connection first (the Connections tab).");
+        failed(state, "Choose a connection first (the Connections tab).");
+        return Vec::new();
     };
     if !may_send(&provider) {
         let why = format!(
             "Allow sending text to {} on the Connections tab first.",
             provider.name
         );
-        return failed(state, why);
+        failed(state, why);
+        return Vec::new();
     }
-    let mut state = state;
     let run = &mut state.prompt_run;
     (run.convo, run.outgoing, run.busy, run.error) = (messages.clone(), None, true, None);
-    let effect = Effect::Assistant(EffectAssistant::AgentChat {
+    vec![Effect::Assistant(EffectAssistant::AgentChat {
         provider,
         system: SYSTEM.to_owned(),
         messages,
         purpose: ChatPurpose::Prompt,
-    });
-    (state, vec![effect])
+    })]
 }
 
-fn replied(state: State, result: Result<String, String>) -> (State, Vec<Effect>) {
+fn replied(state: &mut State, result: Result<String, String>) -> Vec<Effect> {
     match result {
         Err(e) => failed(state, e),
         Ok(text) => {
-            let mut state = state;
             let run = &mut state.prompt_run;
             run.convo.push(Message {
                 role: Role::Assistant,
                 content: text.clone(),
             });
             (run.reply, run.busy, run.error) = (Some(text), false, None);
-            (state, Vec::new())
         }
     }
+    Vec::new()
 }
 
-fn import_reply(state: State) -> (State, Vec<Effect>) {
+fn import_reply(state: &mut State) -> Vec<Effect> {
     let reply = state.prompt_run.reply.clone().unwrap_or_default();
     match (csv_of_reply(&reply), problem_of_reply(&reply)) {
-        (Some(csv), _) => (state, vec![Effect::Prompts(PromptsEffect::WriteReply(csv))]),
+        (Some(csv), _) => vec![Effect::Prompts(PromptsEffect::WriteReply(csv))],
         (None, Some(why)) => {
-            let text = format!("The assistant could not do it: {why}");
-            failed(state, text)
+            failed(state, format!("The assistant could not do it: {why}"));
+            Vec::new()
         }
-        (None, None) => failed(state, "The answer holds no CSV block to import."),
+        (None, None) => {
+            failed(state, "The answer holds no CSV block to import.");
+            Vec::new()
+        }
     }
 }
 
@@ -177,10 +177,11 @@ fn ask_to_fix(state: State) -> (State, Vec<Effect>) {
         .and_then(|p| p.csv.as_ref())
         .map(|c| c.problems.clone())
         .unwrap_or_default();
-    if problems.is_empty() || state.prompt_run.convo.is_empty() {
-        return failed(state, "There is nothing to send back.");
-    }
     let mut state = state;
+    if problems.is_empty() || state.prompt_run.convo.is_empty() {
+        failed(&mut state, "There is nothing to send back.");
+        return (state, Vec::new());
+    }
     let mut messages = state.prompt_run.convo.clone();
     messages.push(Message {
         role: Role::User,
@@ -192,41 +193,62 @@ fn ask_to_fix(state: State) -> (State, Vec<Effect>) {
     crate::nav::navigate(state, crate::state::Screen::Agent)
 }
 
-/// Handle the run.
+/// Handle the run. Opening the import and returning to the agent screen call other modules by value,
+/// so they stay here; every other step is applied in place by [`apply`].
 pub fn update(state: State, msg: PromptRunMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
+    match msg {
+        PromptRunMsg::Written(Ok(path)) => open_import(state, path),
+        PromptRunMsg::AskToFix => ask_to_fix(state),
+        other => {
+            let mut state = state;
+            let fx = apply(&mut state, other);
+            (state, fx)
+        }
+    }
+}
+
+/// Applies a run step to the state and returns its effects.
+fn apply(state: &mut State, msg: PromptRunMsg) -> Vec<Effect> {
     match msg {
         PromptRunMsg::Choose(id) => {
-            (state.prompt_run.prompt, state.prompt_run.outgoing) = (Some(id), None)
+            (state.prompt_run.prompt, state.prompt_run.outgoing) = (Some(id), None);
+            Vec::new()
         }
         PromptRunMsg::Path(text) => {
-            (state.prompt_run.path, state.prompt_run.outgoing) = (text, None)
+            (state.prompt_run.path, state.prompt_run.outgoing) = (text, None);
+            Vec::new()
         }
-        PromptRunMsg::Browse => return (state, vec![Effect::Prompts(PromptsEffect::Browse)]),
-        PromptRunMsg::Browsed(Some(path)) => state.prompt_run.path = path,
-        PromptRunMsg::Browsed(None) => {}
+        PromptRunMsg::Browse => vec![Effect::Prompts(PromptsEffect::Browse)],
+        PromptRunMsg::Browsed(Some(path)) => {
+            state.prompt_run.path = path;
+            Vec::new()
+        }
+        PromptRunMsg::Browsed(None) => Vec::new(),
         PromptRunMsg::Prepare => {
             let path = state.prompt_run.path.trim().to_owned();
             if state.prompt_run.prompt.is_none() || path.is_empty() {
-                return failed(state, "Choose a prompt and a file first.");
+                failed(state, "Choose a prompt and a file first.");
+                return Vec::new();
             }
             (state.prompt_run.busy, state.prompt_run.error) = (true, None);
-            return (state, vec![Effect::Prompts(PromptsEffect::Read(path))]);
+            vec![Effect::Prompts(PromptsEffect::Read(path))]
         }
-        PromptRunMsg::Read(Ok(file)) => return prepared(state, file),
+        PromptRunMsg::Read(Ok(file)) => prepared(state, file),
         PromptRunMsg::Read(Err(e))
         | PromptRunMsg::Replied(Err(e))
         | PromptRunMsg::Written(Err(e)) => {
-            return failed(state, e);
+            failed(state, e);
+            Vec::new()
         }
-        PromptRunMsg::Send => return send(state),
-        PromptRunMsg::Cancel => state.prompt_run.outgoing = None,
-        PromptRunMsg::Replied(ok) => return replied(state, ok),
-        PromptRunMsg::ImportReply => return import_reply(state),
-        PromptRunMsg::Written(Ok(path)) => return open_import(state, path),
-        PromptRunMsg::AskToFix => return ask_to_fix(state),
+        PromptRunMsg::Send => send(state),
+        PromptRunMsg::Cancel => {
+            state.prompt_run.outgoing = None;
+            Vec::new()
+        }
+        PromptRunMsg::Replied(ok) => replied(state, ok),
+        PromptRunMsg::ImportReply => import_reply(state),
+        PromptRunMsg::Written(Ok(_)) | PromptRunMsg::AskToFix => Vec::new(), // handled by update
     }
-    (state, Vec::new())
 }
 
 /// Whether the connection chosen is on this computer, for the words above Send.

@@ -176,3 +176,5 @@ In progress. Bisect not yet done.
   `help_edit::apply`. `help_ui::show` still takes the help state by value, so it gets a clone, as before.
 - Prompts tab (2026-12-04): `prompts_ui::update` is 192,736 bytes before and 48,096 bytes after the in-place
   `prompts_ui::apply`. The run steps stay by value in `update` because they call `prompt_run::update`.
+- Prompt run (2026-12-04): `prompt_run::update` is 193,072 bytes before and 63,952 bytes after the in-place
+  `prompt_run::apply`. `open_import` (calls `transfer_ui::update`) and `ask_to_fix` (calls `nav::navigate`) stay by value.
