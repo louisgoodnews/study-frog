@@ -204,3 +204,4 @@ In progress. Bisect not yet done.
 - Library list (2026-12-04): `library_ui::update` is 130,256 bytes before; loaded rows, sort, columns, overview and bulk changes are in place. Search, the stack page and the transfer dialog stay by value because their modules keep some arms by value.
 - Learn mode editor (2026-12-04): `learn_editor::update` is 130,848 bytes before; opening, starting and the editor's messages are in place. Starting a run (`begin_run` and `run_update::error`) stays by value in `started`.
 - MCP proposals (2026-12-04): `mcp_ui::applied` is 129,504 bytes before; the review, undone and applied steps and the `update` body are in place. Client messages (`mcp_client_ui::update`) stay by value.
+- Planned reviews (2026-12-04): `planner_reviews::update` is 144,656 bytes before; the form, move, moved, undo and show steps are in place. Opening a stack (`nav::navigate`) stays by value.

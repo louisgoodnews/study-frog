@@ -100,46 +100,33 @@ fn items_of(p: &Planner, stack: Option<Uid>, day: i64) -> Vec<Uid> {
         .unwrap_or_default()
 }
 
-fn move_to(state: State, stack: Option<Uid>, from: i64, to: i64) -> (State, Vec<Effect>) {
+fn move_to(state: &mut State, stack: Option<Uid>, from: i64, to: i64) -> Vec<Effect> {
     let items = items_of(&state.planner, stack, from);
     let today = date_to_days(state.planner.today);
-    let mut state = state;
     if to < today {
-        notice(
-            &mut state,
-            NoticeKind::Error,
-            "Choose today or a later day.".to_owned(),
-        );
-        return (state, Vec::new());
+        notice(state, NoticeKind::Error, "Choose today or a later day.".to_owned());
+        return Vec::new();
     }
     if from == to || items.is_empty() {
-        return (state, Vec::new());
+        return Vec::new();
     }
-    (
-        state,
-        vec![Effect::Reviews(ReviewEffect::Move(stack, items, to))],
-    )
+    vec![Effect::Reviews(ReviewEffect::Move(stack, items, to))]
 }
 
-fn confirm(state: State) -> (State, Vec<Effect>) {
+fn confirm(state: &mut State) -> Vec<Effect> {
     let Some(form) = state.planner.moving.clone() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     match parse_date(&form.text) {
         Some(date) => move_to(state, form.stack, form.day, date_to_days(date)),
         None => {
-            let mut state = state;
-            notice(
-                &mut state,
-                NoticeKind::Error,
-                "Type the date as 2026-11-20.".to_owned(),
-            );
-            (state, Vec::new())
+            notice(state, NoticeKind::Error, "Type the date as 2026-11-20.".to_owned());
+            Vec::new()
         }
     }
 }
 
-fn moved(mut state: State, result: Result<Box<Moved>, String>) -> (State, Vec<Effect>) {
+fn moved(state: &mut State, result: Result<Box<Moved>, String>) -> Vec<Effect> {
     state.planner.moving = None;
     match result {
         Ok(m) => {
@@ -148,19 +135,14 @@ fn moved(mut state: State, result: Result<Box<Moved>, String>) -> (State, Vec<Ef
                 .as_ref()
                 .map_or(String::new(), |w| format!(" {w}"));
             let text = format!("Moved the reviews of {} item(s).{warn}", m.moved);
-            notice(&mut state, NoticeKind::Info, text);
+            notice(state, NoticeKind::Info, text);
             state.planner.undo = (!m.undo.is_empty()).then_some(m.undo);
             state.library.stale = true;
-            let reload = reload(&state);
-            (state, reload)
+            reload(state)
         }
         Err(e) => {
-            notice(
-                &mut state,
-                NoticeKind::Error,
-                format!("Could not move the reviews: {e}"),
-            );
-            (state, Vec::new())
+            notice(state, NoticeKind::Error, format!("Could not move the reviews: {e}"));
+            Vec::new()
         }
     }
 }
@@ -181,58 +163,77 @@ fn open_stack(state: State, stack: Option<Uid>) -> (State, Vec<Effect>) {
     (state, effects)
 }
 
-/// Handle a message about the planned reviews.
+/// Handle a message about the planned reviews. Opening a stack leaves the screen by value and stays
+/// here; every other message is applied in place by [`apply`].
 pub fn update(state: State, msg: ReviewMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
     match msg {
-        ReviewMsg::Loaded(Ok(reviews)) => state.planner.reviews = reviews,
-        ReviewMsg::Loaded(Err(e)) => notice(&mut state, NoticeKind::Error, e),
+        ReviewMsg::OpenStack(stack) => open_stack(state, stack),
+        msg => {
+            let mut state = state;
+            let fx = apply(&mut state, msg);
+            (state, fx)
+        }
+    }
+}
+
+/// Applies a message about the planned reviews to the state and returns its effects.
+fn apply(state: &mut State, msg: ReviewMsg) -> Vec<Effect> {
+    match msg {
+        ReviewMsg::Loaded(Ok(reviews)) => {
+            state.planner.reviews = reviews;
+            Vec::new()
+        }
+        ReviewMsg::Loaded(Err(e)) => {
+            notice(state, NoticeKind::Error, e);
+            Vec::new()
+        }
         ReviewMsg::OpenMove(stack, day) => {
             let text = format_date(date_from_days(day));
             state.planner.moving = Some(MoveForm { stack, day, text });
+            Vec::new()
         }
         ReviewMsg::MoveText(text) => {
             if let Some(form) = &mut state.planner.moving {
                 form.text = text;
             }
+            Vec::new()
         }
-        ReviewMsg::Confirm => return confirm(state),
-        ReviewMsg::Cancel => state.planner.moving = None,
-        ReviewMsg::Drop { stack, from, to } => return move_to(state, stack, from, to),
-        ReviewMsg::Moved(result) => return moved(state, result),
-        ReviewMsg::Undo => {
-            if let Some(undo) = state.planner.undo.take() {
-                return (state, vec![Effect::Reviews(ReviewEffect::Undo(undo))]);
-            }
+        ReviewMsg::Confirm => confirm(state),
+        ReviewMsg::Cancel => {
+            state.planner.moving = None;
+            Vec::new()
         }
+        ReviewMsg::Drop { stack, from, to } => move_to(state, stack, from, to),
+        ReviewMsg::Moved(result) => moved(state, result),
+        ReviewMsg::Undo => match state.planner.undo.take() {
+            Some(undo) => vec![Effect::Reviews(ReviewEffect::Undo(undo))],
+            None => Vec::new(),
+        },
         ReviewMsg::Undone(Ok(())) => {
-            notice(&mut state, NoticeKind::Info, "Move undone.".to_owned());
+            notice(state, NoticeKind::Info, "Move undone.".to_owned());
             state.library.stale = true;
-            let reload = reload(&state);
-            return (state, reload);
+            reload(state)
         }
-        ReviewMsg::Undone(Err(e)) => notice(
-            &mut state,
-            NoticeKind::Error,
-            format!("Could not undo: {e}"),
-        ),
-        ReviewMsg::OpenStack(stack) => return open_stack(state, stack),
-        ReviewMsg::Show(on) => return show(state, on),
+        ReviewMsg::Undone(Err(e)) => {
+            notice(state, NoticeKind::Error, format!("Could not undo: {e}"));
+            Vec::new()
+        }
+        // Opening a stack is handled by `update`.
+        ReviewMsg::OpenStack(_) => Vec::new(),
+        ReviewMsg::Show(on) => show(state, on),
     }
-    (state, Vec::new())
 }
 
-fn show(state: State, on: bool) -> (State, Vec<Effect>) {
-    let app = studyfrog_core::settings::AppSettings {
+fn show(state: &mut State, on: bool) -> Vec<Effect> {
+    state.app = studyfrog_core::settings::AppSettings {
         calendar_reviews_off: !on,
         ..state.app.clone()
     };
-    let mut effects = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
-    let mut state = State { app, ..state };
+    let mut effects = vec![Effect::Vault(EffectVault::SaveAppSettings(state.app.clone()))];
     if on {
-        effects.extend(reload(&state));
+        effects.extend(reload(state));
     } else {
         state.planner.reviews.clear();
     }
-    (state, effects)
+    effects
 }
