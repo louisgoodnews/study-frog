@@ -143,3 +143,8 @@ In progress. Bisect not yet done.
 - PDF split pane (2026-12-04): the split functions take `&mut State`; the viewer router keeps only `open` and `Close`
   by value. Full `studyfrog-ui` tests: 51 pass, 1 fails (`cli::tests::the_paths_report_names_every_directory_and_both_logs`,
   a Windows path-separator expectation, the GAP-012 class).
+- Mock exam (2026-12-04): `setup::mock_exam::update` (about 469 KB) is about 144 KB; the panel's state changes are in
+  `mock_exam/apply.rs` and the save in `save.rs`, both in place. Still large: `format_modal::update` (about 146 KB),
+  `finish::finish` (about 100 KB) and `clock::tick` (about 97 KB), all by value.
+- Frame scan (2026-12-04, full list, 58 functions over 100 KB before this batch). The helper had a top-10 cap; the
+  count is now exact.
