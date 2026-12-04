@@ -178,19 +178,17 @@ pub fn update(state: State, msg: TutorialMsg) -> (State, Vec<Effect>) {
 
 /// After every update: mark the step done when its goal is reached, and take the session count as the
 /// start once the calendar has been read.
-pub fn sync(state: State) -> State {
-    let Some((t, step)) = current(&state) else {
-        return state;
+pub fn sync(state: &mut State) {
+    let Some((t, step)) = current(state) else {
+        return;
     };
-    let now = facts(&state);
+    let now = facts(state);
     let mut t = t.clone();
     if t.start.sessions.is_none() {
         t.start.sessions = now.sessions;
     }
     t.done = t.done || met(step.goal, &t.start, &now);
-    let mut state = state;
     state.help.tutorial = Some(t);
-    state
 }
 
 /// Whether the tour card shows on Home: a vault is open and the user has not started or declined the tour.

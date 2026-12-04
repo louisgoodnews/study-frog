@@ -195,11 +195,10 @@ fn stack_moved(
 }
 
 /// Read the summary when the Summary tab of a stack is on screen and what is held is for another stack or an older list.
-pub fn sync(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub fn sync(state: &mut State) -> Vec<Effect> {
     let generation = state.library.generation;
-    let Some(folder) = open_folder(&state).map(str::to_owned) else {
-        return (state, Vec::new());
+    let Some(folder) = open_folder(state).map(str::to_owned) else {
+        return Vec::new();
     };
     let held = state
         .library
@@ -218,18 +217,18 @@ pub fn sync(state: State) -> (State, Vec<Effect>) {
         StackTab::Summary | StackTab::Substacks
     );
     if !wants || held || asked || state.library.stale {
-        return (state, Vec::new());
+        return Vec::new();
     }
     state.library.stack_view.loading = Some((folder.clone(), generation));
     let effect = Effect::Library(LibraryEffect::LoadSummary(folder, generation));
-    (state, vec![effect])
+    vec![effect]
 }
 
 /// Read what a tab needs that is not read anywhere else: the sessions for the Calendar, the reports for Reports
 /// and for the exam pacer on Summary.
-pub fn sync_data(state: State) -> (State, Vec<Effect>) {
-    let Some(folder) = open_folder(&state).map(str::to_owned) else {
-        return (state, Vec::new());
+pub fn sync_data(state: &mut State) -> Vec<Effect> {
+    let Some(folder) = open_folder(state).map(str::to_owned) else {
+        return Vec::new();
     };
     let tab = tab_of(&state.app, &folder);
     let effects = match tab {
@@ -241,10 +240,9 @@ pub fn sync_data(state: State) -> (State, Vec<Effect>) {
         }
         _ => Vec::new(),
     };
-    let mut state = state;
     if effects.is_empty() || state.library.stack_view.asked == Some((folder.clone(), tab)) {
-        return (state, Vec::new());
+        return Vec::new();
     }
     state.library.stack_view.asked = Some((folder, tab));
-    (state, effects)
+    effects
 }

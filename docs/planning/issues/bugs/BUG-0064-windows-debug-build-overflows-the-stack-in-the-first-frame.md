@@ -87,3 +87,12 @@ In progress. Bisect not yet done.
 - Sizes: `Effect` 368 bytes, `FoldersMsg` 264 bytes, `FolderEffect` 56 bytes. Leaf arms are not the problem.
 - Next: convert `hooks::around` and `after` to `&mut State`, then the group wrappers in `route.rs`, outermost first, and
   re-measure with the same probes.
+
+## Measurements (DEC-0027 step 2, 2026-12-04)
+
+- Converted to `&mut State`: `hooks::around` runs each follow-up on the state in place (`after`, `history::record`,
+  `appearance_ui::remember_screen`, `editor_leave::after`), and `notify::track`, `view_time::sync`, `library_ui::sync`,
+  `stack_view_ui::sync`/`sync_data`, `stack_goals::sync_goals` and `tutorial::sync` take `&mut State`.
+- Builds, and is rustfmt-clean. `.cargo/config.toml` moved aside (1 MB stack): the app still overflows on the main
+  thread at startup, so the crash is not fixed. The by-value group wrappers and the feature updates still move `State`.
+- Next: the group wrappers in `update/route.rs` and the feature updates in route order (DEC-0027).

@@ -63,9 +63,9 @@ pub(crate) fn goals_saved(
 }
 
 /// Read the goals when the Goals tab of a stack is on screen and the ones held are for another stack.
-pub fn sync_goals(state: State) -> (State, Vec<Effect>) {
-    let Some(folder) = open_folder(&state).map(str::to_owned) else {
-        return (state, Vec::new());
+pub fn sync_goals(state: &mut State) -> Vec<Effect> {
+    let Some(folder) = open_folder(state).map(str::to_owned) else {
+        return Vec::new();
     };
     let held = state
         .library
@@ -74,9 +74,8 @@ pub fn sync_goals(state: State) -> (State, Vec<Effect>) {
         .as_ref()
         .is_some_and(|g| g.folder == folder);
     if tab_of(&state.app, &folder) != StackTab::Goals || held {
-        return (state, Vec::new());
+        return Vec::new();
     }
-    let mut state = state;
     state.library.stack_view.goals = Some(Goals {
         folder: folder.clone(),
         saved: String::new(),
@@ -91,5 +90,5 @@ pub fn sync_goals(state: State) -> (State, Vec<Effect>) {
             .map(|s| s.uid)
     });
     let effect = uid.map(|u| Effect::Library(LibraryEffect::LoadGoals(folder, u)));
-    (state, effect.into_iter().collect())
+    effect.into_iter().collect()
 }

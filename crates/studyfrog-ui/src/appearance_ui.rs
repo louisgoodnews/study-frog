@@ -99,18 +99,17 @@ pub fn on_start(state: State) -> State {
 }
 
 /// Keep the last screen for the next start when that is what the user asked for.
-pub fn remember_screen(state: State) -> (State, Vec<Effect>) {
+pub fn remember_screen(state: &mut State) -> Vec<Effect> {
     let a = &state.app.appearance;
     let key =
         screen_key(state.screen).filter(|_| a.start == StartScreen::Last && state.vault.is_some());
     match key {
         Some(k) if a.last_screen.as_deref() != Some(k) => {
-            let mut state = state;
             state.app.appearance.last_screen = Some(k.to_owned());
             let save = Effect::Vault(EffectVault::SaveAppSettings(state.app.clone()));
-            (state, vec![save])
+            vec![save]
         }
-        _ => (state, Vec::new()),
+        _ => Vec::new(),
     }
 }
 

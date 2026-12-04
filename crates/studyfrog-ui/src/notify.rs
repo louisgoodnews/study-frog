@@ -74,11 +74,21 @@ fn persisting(state: &State) -> bool {
 /// Raise a notification. It is stored when the vault's list has been read.
 pub fn push(
     state: State,
-    (kind, text): (NoticeKind, String),
+    notice: (NoticeKind, String),
     target: Option<NotifyTarget>,
 ) -> (State, Vec<Effect>) {
     let mut state = state;
-    let saving = persisting(&state);
+    let effects = push_in_place(&mut state, notice, target);
+    (state, effects)
+}
+
+/// Adds a notice to the list of the state in place, and returns the effects that store it.
+pub fn push_in_place(
+    state: &mut State,
+    (kind, text): (NoticeKind, String),
+    target: Option<NotifyTarget>,
+) -> Vec<Effect> {
+    let saving = persisting(state);
     let id = state.chrome.next_id.max(1);
     let n = Notification {
         id,
@@ -100,7 +110,7 @@ pub fn push(
             effects.push(Effect::Notifications(NotifyEffect::Prune));
         }
     }
-    (state, effects)
+    effects
 }
 
 /// The effect that writes a notice raised since `before` to the application log, if there is one.
@@ -119,8 +129,8 @@ pub fn log_new(before: &Option<Notice>, state: &State) -> Option<Effect> {
 
 /// Keep every new notice in the list, and read the vault's stored list when a vault has just opened. Call after
 /// each update with the notice from before it.
-pub fn track(before: &Option<Notice>, state: State) -> (State, Vec<Effect>) {
-    let (mut state, mut effects) = (state, Vec::new());
+pub fn track(before: &Option<Notice>, state: &mut State) -> Vec<Effect> {
+    let mut effects = Vec::new();
     let root = state.vault.as_ref().map(|v| v.root.clone());
     if root != state.chrome.notify_vault {
         if state.chrome.notify_vault.is_some() {
@@ -134,16 +144,15 @@ pub fn track(before: &Option<Notice>, state: State) -> (State, Vec<Effect>) {
         state.chrome.notify_vault = root;
     }
     let Some(n) = state.notice.clone().filter(|n| Some(n) != before.as_ref()) else {
-        return (state, effects);
+        return effects;
     };
     let target = state
         .notice_link
         .as_ref()
         .filter(|(text, _)| *text == n.text)
         .map(|(_, uid)| NotifyTarget::Item(*uid));
-    let (state, more) = push(state, (n.kind, n.text), target);
-    effects.extend(more);
-    (state, effects)
+    effects.extend(push_in_place(state, (n.kind, n.text), target));
+    effects
 }
 
 /// The stored list arrived: it comes first and what was raised meanwhile follows, and is stored now.

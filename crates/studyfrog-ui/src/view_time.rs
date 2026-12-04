@@ -125,20 +125,19 @@ fn recorded(t: &ViewTracker) -> Vec<Effect> {
 }
 
 /// Start, end or switch the visit so it matches the item on the page. Call after every update.
-pub fn sync(state: State) -> (State, Vec<Effect>) {
-    let shown = on_page(&state).map(|e| e.uid);
+pub fn sync(state: &mut State) -> Vec<Effect> {
+    let shown = on_page(state).map(|e| e.uid);
     let tracked = state.view.as_ref().map(|t| t.uid);
-    let enabled = tracking(&state);
+    let enabled = tracking(state);
     if shown == tracked && (enabled || tracked.is_none()) {
-        return (state, Vec::new());
+        return Vec::new();
     }
-    let mut state = state;
     let effects = match (&state.view, enabled) {
         (Some(t), true) => recorded(t),
         _ => Vec::new(),
     };
     let now = state.now;
-    state.view = match (on_page(&state), enabled) {
+    state.view = match (on_page(state), enabled) {
         (Some(e), true) => Some(ViewTracker {
             uid: e.uid,
             last_tick: now,
@@ -146,9 +145,9 @@ pub fn sync(state: State) -> (State, Vec<Effect>) {
             active: 0.0,
             opened_hash: e.hash,
             edited: false,
-            expected_ms: reading_time(&state, e),
+            expected_ms: reading_time(state, e),
         }),
         _ => None,
     };
-    (state, effects)
+    effects
 }

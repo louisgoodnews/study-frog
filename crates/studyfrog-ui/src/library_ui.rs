@@ -195,8 +195,7 @@ fn search_key(state: &State) -> String {
 }
 
 /// Ask for the rows when they are stale and the library is on screen, and work out what to show when its inputs changed.
-pub fn sync(state: State, reload: bool) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub fn sync(state: &mut State, reload: bool) -> Vec<Effect> {
     state.library.stale |= reload;
     let mut effects = Vec::new();
     if state.library.stale && state.vault.is_some() && state.screen == crate::state::Screen::Library
@@ -210,7 +209,7 @@ pub fn sync(state: State, reload: bool) -> (State, Vec<Effect>) {
     let key = (
         state.library.generation,
         state.browser.selection.clone(),
-        search_key(&state),
+        search_key(state),
         state.library.sort.clone(),
     );
     if state.library.shown_for.as_ref() != Some(&key) {
@@ -224,7 +223,7 @@ pub fn sync(state: State, reload: bool) -> (State, Vec<Effect>) {
                 .map(|s| s.title.as_str()),
             _ => None,
         };
-        match crate::library_search::effective(&state) {
+        match crate::library_search::effective(state) {
             Ok(q) => {
                 state.library.query_error = None;
                 state.library.shown = run_filtered(&q, &state.library.rows, today, &|r| {
@@ -241,5 +240,5 @@ pub fn sync(state: State, reload: bool) -> (State, Vec<Effect>) {
         state.library.scope_total = scope.count();
         state.library.shown_for = Some(key);
     }
-    (state, effects)
+    effects
 }

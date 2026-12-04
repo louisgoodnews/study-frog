@@ -132,8 +132,7 @@ fn note_title(state: &mut State, place: &Place) {
 }
 
 /// Note the place the user is at now, if it differs from where they were before the update.
-pub fn record(state: State, before: Option<Place>) -> State {
-    let mut state = state;
+pub fn record(state: &mut State, before: Option<Place>) {
     let root = state.vault.as_ref().map(|v| v.root.clone());
     if root != state.history.vault {
         state.history = History {
@@ -141,11 +140,11 @@ pub fn record(state: State, before: Option<Place>) -> State {
             ..History::default()
         };
     }
-    let now = place_of(&state);
+    let now = place_of(state);
     let Some(now) = now.filter(|n| Some(n) != before.as_ref()) else {
-        return state;
+        return;
     };
-    note_title(&mut state, &now);
+    note_title(state, &now);
     let h = &mut state.history;
     if h.skip.as_ref() == Some(&now) {
         h.skip = None;
@@ -156,7 +155,6 @@ pub fn record(state: State, before: Option<Place>) -> State {
         h.entries.drain(..extra);
         h.at = h.entries.len() - 1;
     }
-    state
 }
 
 fn go(state: State, index: usize) -> (State, Vec<Effect>) {

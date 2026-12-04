@@ -21,15 +21,14 @@ pub fn visit(state: &State) -> Option<Visit> {
 }
 
 /// Raise the toast when the visit `before` is over in `state` and it saved something.
-pub fn after(before: Option<Visit>, state: State) -> State {
+pub fn after(before: Option<Visit>, state: &mut State) {
     let Some((uid, saves, title)) = before.filter(|(_, saves, _)| *saves > 0) else {
-        return state;
+        return;
     };
-    let still_there = visit(&state).is_some_and(|(now, _, _)| now == uid);
+    let still_there = visit(state).is_some_and(|(now, _, _)| now == uid);
     if still_there {
-        return state;
+        return;
     }
-    let mut state = state;
     if let Some(e) = state.editor.as_mut().filter(|e| e.uid == uid) {
         e.saves = 0;
     }
@@ -43,7 +42,6 @@ pub fn after(before: Option<Visit>, state: State) -> State {
         action: ToastAction::Dismiss,
         expires_ms: Some(state.wall_ms + TOAST_MS),
     });
-    state
 }
 
 /// Drop the toasts whose time is up.
