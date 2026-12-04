@@ -111,3 +111,6 @@ In progress. Bisect not yet done.
   runs 60 seconds on 1 MB. The Agent screen itself is not run yet.
 - Still open: the other large feature updates (`setup::games::update`, `planner::update_one`, `diary_ui::update_diary`
   and more). The 4 MB config stays until they are converted and each screen is checked.
+- Phase 2 games (2026-12-04): `setup::games::update` is about 64 KB now (was about 620 KB): its helpers take
+  `&mut State`, and `setup::games_load::loaded` too. Only the drill stays by value, because it calls `reports::drill`.
+
