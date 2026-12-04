@@ -59,31 +59,33 @@ pub enum AchievementsMsg {
     DismissUnlock,
 }
 
-/// Handle the achievements messages.
+/// Handle the achievements messages, applied in place by [`apply`].
 pub fn update(state: State, msg: AchievementsMsg) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = apply(&mut state, msg);
+    (state, fx)
+}
+
+/// Applies an achievements message to the state and returns its effects.
+fn apply(state: &mut State, msg: AchievementsMsg) -> Vec<Effect> {
     match msg {
-        AchievementsMsg::Filter(achievements_filter) => (
-            State {
-                achievements_filter,
-                ..state
-            },
-            Vec::new(),
-        ),
-        AchievementsMsg::Wanted if state.achievements.is_none() && !state.achievements_wanted => (
-            State {
-                achievements_wanted: true,
-                ..state
-            },
-            vec![Effect::Reports(EffectReports::CheckAchievements)],
-        ),
-        AchievementsMsg::Wanted => (state, Vec::new()),
+        AchievementsMsg::Filter(achievements_filter) => {
+            state.achievements_filter = achievements_filter;
+            Vec::new()
+        }
+        AchievementsMsg::Wanted if state.achievements.is_none() && !state.achievements_wanted => {
+            state.achievements_wanted = true;
+            vec![Effect::Reports(EffectReports::CheckAchievements)]
+        }
+        AchievementsMsg::Wanted => Vec::new(),
         AchievementsMsg::EquipSkin(skin) => {
             let app = AppSettings {
                 companion_skin: skin,
                 ..state.app.clone()
             };
             let fx = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
-            (State { app, ..state }, fx)
+            state.app = app;
+            fx
         }
         AchievementsMsg::ToggleCompanion(on) => {
             let app = AppSettings {
@@ -91,22 +93,17 @@ pub fn update(state: State, msg: AchievementsMsg) -> (State, Vec<Effect>) {
                 ..state.app.clone()
             };
             let fx = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
-            (State { app, ..state }, fx)
+            state.app = app;
+            fx
         }
         AchievementsMsg::DismissUnlock => {
-            let mut unlock_queue = state.unlock_queue.clone();
+            let unlock_queue = &mut state.unlock_queue;
             unlock_queue.active = if unlock_queue.pending.is_empty() {
                 None
             } else {
                 Some(unlock_queue.pending.remove(0))
             };
-            (
-                State {
-                    unlock_queue,
-                    ..state
-                },
-                Vec::new(),
-            )
+            Vec::new()
         }
     }
 }
@@ -196,9 +193,14 @@ pub fn unlock_text(report: &AchievementReport) -> Option<String> {
 
 /// Keep the report; announce new unlocks. A failed check is reported but never interrupts anything.
 pub fn checked(state: State, result: Result<AchievementReport, String>) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = checked_apply(&mut state, result);
+    (state, fx)
+}
+
+fn checked_apply(state: &mut State, result: Result<AchievementReport, String>) -> Vec<Effect> {
     match result {
         Ok(report) => {
-            let mut unlock_queue = state.unlock_queue.clone();
             for entry in &report.new {
                 let detail = match &entry.stack {
                     Some(stack) => format!("{} ({stack})", entry.description),
@@ -212,34 +214,26 @@ pub fn checked(state: State, result: Result<AchievementReport, String>) -> (Stat
                     cosmetic_id: cosmetic.map(|c| c.id),
                     cosmetic_name: cosmetic.map(|c| c.name),
                 };
-                if unlock_queue.active.is_none() {
-                    unlock_queue.active = Some(reveal);
+                if state.unlock_queue.active.is_none() {
+                    state.unlock_queue.active = Some(reveal);
                 } else {
-                    unlock_queue.pending.push(reveal);
+                    state.unlock_queue.pending.push(reveal);
                 }
             }
-            let notice = unlock_text(&report)
-                .map(|text| Notice {
+            if let Some(text) = unlock_text(&report) {
+                state.notice = Some(Notice {
                     kind: NoticeKind::Info,
                     text,
-                })
-                .or(state.notice.clone());
-            (
-                State {
-                    achievements: Some(report),
-                    unlock_queue,
-                    notice,
-                    ..state
-                },
-                Vec::new(),
-            )
+                });
+            }
+            state.achievements = Some(report);
         }
         Err(e) => {
-            let notice = Some(Notice {
+            state.notice = Some(Notice {
                 kind: NoticeKind::Error,
                 text: format!("Could not check achievements: {e}"),
             });
-            (State { notice, ..state }, Vec::new())
         }
     }
+    Vec::new()
 }

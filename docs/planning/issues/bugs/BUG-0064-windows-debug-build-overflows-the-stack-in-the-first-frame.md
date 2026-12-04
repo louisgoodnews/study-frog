@@ -189,3 +189,5 @@ In progress. Bisect not yet done.
 - Assistant connections (2026-12-04): `agent_ui::calls::connections_group` is 164,864 bytes before and 96,688 bytes after.
   The connection steps are in place. The router still calls `agent_conn_test::update`, `ollama::update`, `mcp_ui::update` and
   `mcp_ui::applied` by value, so converting those four is the next step for this router.
+- Achievements (2026-12-04): `achievements::update` is 100,560 bytes before and 31,952 bytes after the in-place
+  `achievements::apply`. `checked` keeps its signature for the caller and applies in place inside.
