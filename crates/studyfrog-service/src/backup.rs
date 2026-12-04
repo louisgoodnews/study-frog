@@ -12,6 +12,9 @@ use studyfrog_config::backup::{BACKUP_FORMAT, MANIFEST_FILE, Manifest, render_ma
 use crate::session::{ServiceError, VaultSession};
 use crate::tar::{tar_bytes, tar_finish, tar_header, tar_padding};
 
+mod private;
+pub use private::set_private;
+
 const VAULT_PREFIX: &str = "vault/";
 const DATABASE_ENTRY: &str = "database/index.sqlite";
 const SETTINGS_ENTRY: &str = "config/app.toml";
@@ -21,7 +24,7 @@ const PROVIDERS_ENTRY: &str = "config/providers.toml";
 pub const SECRETS_FILE: &str = "secrets.toml";
 const INDEX_DIR: &str = ".studyfrog";
 
-fn io_err(path: &Path, e: std::io::Error) -> ServiceError {
+pub(crate) fn io_err(path: &Path, e: std::io::Error) -> ServiceError {
     ServiceError::Io(format!("{}: {e}", path.display()))
 }
 
@@ -202,10 +205,4 @@ fn write_archive(
         manifest,
         archive_bytes,
     })
-}
-
-/// Only the owner may read the keys.
-pub fn set_private(path: &Path) -> Result<(), ServiceError> {
-    use std::os::unix::fs::PermissionsExt;
-    fs::set_permissions(path, fs::Permissions::from_mode(0o600)).map_err(|e| io_err(path, e))
 }

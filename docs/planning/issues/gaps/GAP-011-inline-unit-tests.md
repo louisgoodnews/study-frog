@@ -2,8 +2,8 @@
 id: GAP-011
 type: gap
 title: "Unit tests are inline instead of in each module's tests/ directory"
-status: open
-resolution: null
+status: resolved
+resolution: delivered
 priority: low
 area: tests
 epic: EPIC-085
@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [tooling]
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # GAP-011: Unit tests are inline instead of in each module's tests/ directory
@@ -37,4 +37,4 @@ Inline tests make files longer (GAP-009) and mix two purposes in one file.
 
 ## Resolution
 
-Open.
+Resolved (2026-12-04). The 22 inline `mod tests` blocks moved to `<module>/tests/mod.rs` with the same module path, so `super::` is unchanged. No check enforces the rule yet; the baseline in `scripts/source/baseline.txt` is unchanged.

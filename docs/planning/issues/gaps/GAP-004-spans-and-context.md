@@ -2,8 +2,8 @@
 id: GAP-004
 type: gap
 title: "Spans and context are not re-exported by the logging crate"
-status: open
-resolution: null
+status: resolved
+resolution: delivered
 priority: medium
 area: logging
 epic: EPIC-085
@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [crate-logging]
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # GAP-004: Spans and context are not re-exported by the logging crate
@@ -37,4 +37,4 @@ Projects either add `tracing` next to this crate, or log without context.
 
 ## Resolution
 
-Open. Re-export the span macros and add a helper for a context span, with a test that an event inside it carries the field.
+Resolved (2026-12-04). `studyfrog_logging` re-exports `span`, `Span` and the level span macros, and provides `request_span` and `command_span`. Tests in `crates/logging/src/context/tests/mod.rs` check that an event inside a request span is inside the request.

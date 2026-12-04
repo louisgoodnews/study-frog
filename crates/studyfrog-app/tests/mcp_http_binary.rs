@@ -1,7 +1,7 @@
-#![cfg(unix)]
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The real binary's `--mcp --mcp-http 127.0.0.1:0`: the token it prints (or the one in
 //! `secrets.toml`) opens the vault's MCP server on the local listener; nothing else does.
+#![cfg(unix)]
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpStream;

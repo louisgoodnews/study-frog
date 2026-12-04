@@ -2,8 +2,8 @@
 id: GAP-003
 type: gap
 title: "Logging configuration cannot be loaded from a file or from cli flags"
-status: open
-resolution: null
+status: resolved
+resolution: delivered
 priority: medium
 area: logging
 epic: EPIC-085
@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [crate-logging]
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # GAP-003: Logging configuration cannot be loaded from a file or from cli flags
@@ -37,4 +37,4 @@ Each project must pass its logging setup through code or the environment. Review
 
 ## Resolution
 
-Open. A file loader and the flags belong in the cli crate, with the same precedence as the prompt.
+Resolved (2026-12-04). `crates/cli/src/logging_config.rs` loads a JSON logging file (`--log-config PATH`) and applies the `STUDYFROG_LOG` environment value and the `--log-level` and `--log-directives` flags. Precedence used: flags over environment over file over defaults (the prompt lists file, environment, flags, which reads as the reverse; the owner should confirm). The `studyfrog` app binary still starts logging from the environment only; that is part of GAP-008. Tested in `logging_config/tests/mod.rs`.

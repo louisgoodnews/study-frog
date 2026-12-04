@@ -1,7 +1,7 @@
 //! The runner against a fake runtime: a shell script that writes a WAV to `--output-filename`. The real binary is
 //! exercised by `read_aloud_bench` (ignored by default). These tests pin the file-handling rules of STORY-0272.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 #![cfg(unix)]
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use std::fs::{self, File};
 use std::io::Write;

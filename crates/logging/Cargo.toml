@@ -15,7 +15,7 @@ workspace = true
 serde.workspace = true
 tracing = "0.1.44"
 tracing-appender = "0.2.5"
-tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "json", "registry", "std"] }
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["ansi", "fmt", "json", "registry", "std"] }
 
 [dev-dependencies]
 serde_json = "1"

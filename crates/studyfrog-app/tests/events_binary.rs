@@ -1,7 +1,7 @@
-#![cfg(unix)]
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The real binary publishes lifecycle events: `studyfrog ctl subscribe` attached to a headless
 //! instance's socket streams the item created through standard input (STORY-0130).
+#![cfg(unix)]
 
 mod bin_common;
 

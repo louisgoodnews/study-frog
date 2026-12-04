@@ -1,8 +1,8 @@
-#![cfg(unix)]
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The example scripts in `examples/scripts/` (STORY-0134), each run with the real binary on a scratch
 //! vault: the health check, the export, the glossary importer, the event-bound tagger and the sample
 //! `scripts.toml`.
+#![cfg(unix)]
 
 mod bin_common;
 

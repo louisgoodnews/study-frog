@@ -5,6 +5,8 @@ fn sample() -> CrashReport {
         version: "0.1.0".into(),
         unix_seconds: 1_700_000_000,
         arguments: vec!["app".into(), "run".into()],
+        config: "{\"level\": \"info\"}".into(),
+        recent: vec!["INFO app: started".into()],
         message: "boom".into(),
         location: "src/main.rs:3:5".into(),
         backtrace: "frame 0".into(),
@@ -17,6 +19,8 @@ fn render_has_the_fixed_layout() {
     assert!(text.starts_with("crash report\nversion: 0.1.0\n"));
     assert!(text.contains("arguments: app run\n"));
     assert!(text.contains("message: boom\n"));
+    assert!(text.contains("config:\n{\"level\": \"info\"}\n"));
+    assert!(text.contains("recent log lines:\nINFO app: started\n"));
     assert!(text.ends_with("backtrace:\nframe 0\n"));
 }
 

@@ -14,6 +14,7 @@ use crate::filter::ScopeFilter;
 use crate::handle::{LogHandle, open};
 use crate::level::parse_level;
 use crate::live::LiveFilter;
+use crate::recent::RecentLayer;
 use crate::sink::open_file;
 
 /// Keeps the file writer alive and gives access to the level rules. Drop it at the end of the
@@ -80,6 +81,7 @@ pub fn init(config: &LogConfig) -> Result<Guard, InitError> {
         .with(console_json)
         .with(file_text)
         .with(file_json)
+        .with(RecentLayer.with_filter(live.clone()))
         .try_init()
         .map_err(|_| InitError::AlreadyInitialised)?;
     Ok(Guard { worker, handle })

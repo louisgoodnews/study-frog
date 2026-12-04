@@ -11,6 +11,7 @@ fn a_panic_writes_a_crash_report_and_still_propagates() {
         report_dir: dir.clone(),
         version: "9.9.9".into(),
         arguments: vec!["app".into(), "run".into()],
+        config: "{}".into(),
     });
 
     let handle = std::thread::spawn(|| -> () { panic!("boom from the hook test") });

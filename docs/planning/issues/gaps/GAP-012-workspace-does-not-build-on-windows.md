@@ -2,8 +2,8 @@
 id: GAP-012
 type: gap
 title: "The workspace does not build on Windows, so the gate cannot run there"
-status: open
-resolution: null
+status: resolved
+resolution: delivered
 priority: medium
 area: build
 epic: EPIC-085
@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [tooling]
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # GAP-012: The workspace does not build on Windows, so the gate cannot run there
@@ -37,4 +37,4 @@ On a Windows machine an agent cannot meet the rule that `scripts/check.sh` passe
 
 ## Resolution
 
-Open.
+Resolved (2026-12-04). `cargo clippy --workspace --all-targets -- -D warnings` passes on Windows. Changes: `#[cfg(unix)]` on the unix-only constant, `set_private` and unix-only test files (the tests move below their crate docs), and a non-unix fallback for `set_private`. Unix-only tests (sockets, signals, shell scripts, permissions) are gated, so they run on Linux (CI) only. The Windows test run is not green: code that reads `/dev/urandom` (`create.rs`, `mcp_http.rs`), backslash paths written into TOML, and Unix process checks fail there. Those are separate gaps, to be filed (see the GitHub issue for the Windows stack overflow). The full Linux gate (`scripts/check.sh`) was not run here.

@@ -127,6 +127,7 @@ fn a_backup_restores_the_files_the_database_and_the_settings_into_a_new_folder()
     let _ = fs::remove_dir_all(&base);
 }
 
+#[cfg(unix)]
 #[test]
 fn keys_are_included_only_on_request_and_restored_private() {
     use std::os::unix::fs::PermissionsExt;
@@ -143,12 +144,19 @@ fn keys_are_included_only_on_request_and_restored_private() {
     fs::write(cfg2.join("secrets.toml"), "old = 1\n").unwrap();
     let r = restore_backup(&report.path, &base.join("restored"), Some(&cfg2)).unwrap();
     assert!(r.keys_restored);
-    let file = cfg2.join("secrets.toml");
     assert_eq!(
-        fs::metadata(&file).unwrap().permissions().mode() & 0o777,
+        fs::metadata(cfg2.join("secrets.toml"))
+            .unwrap()
+            .permissions()
+            .mode()
+            & 0o777,
         0o600
     );
-    assert!(fs::read_to_string(&file).unwrap().contains("sk-secret"));
+    assert!(
+        fs::read_to_string(cfg2.join("secrets.toml"))
+            .unwrap()
+            .contains("sk-secret")
+    );
     assert_eq!(
         fs::read_to_string(cfg2.join("secrets.toml.before-restore")).unwrap(),
         "old = 1\n",

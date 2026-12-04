@@ -37,4 +37,4 @@ A forgotten wrapper leaks a secret into the logs.
 
 ## Resolution
 
-Open. A field-name list in `LogConfig` would need a layer that inspects field values, which is a larger design. Record a decision before building it.
+Open. The options are recorded in DEC-0025 (proposed, 2026-12-04): a field-name list in `LogConfig`, applied by a custom field formatter in each sink. Nothing is built; the decision needs owner acceptance first.

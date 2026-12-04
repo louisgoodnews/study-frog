@@ -15,6 +15,10 @@ pub struct CrashReport {
     pub unix_seconds: u64,
     /// The command-line arguments of the process.
     pub arguments: Vec<String>,
+    /// The logging configuration in effect, as text (JSON).
+    pub config: String,
+    /// The most recent log lines, oldest first.
+    pub recent: Vec<String>,
     /// The panic message.
     pub message: String,
     /// Where the panic happened, as `file:line:column`.
@@ -27,12 +31,18 @@ pub struct CrashReport {
 #[must_use]
 pub fn render(report: &CrashReport) -> String {
     format!(
-        "crash report\nversion: {}\nunix_seconds: {}\narguments: {}\nlocation: {}\nmessage: {}\n\nbacktrace:\n{}\n",
+        "crash report\nversion: {}\nunix_seconds: {}\narguments: {}\nlocation: {}\nmessage: {}\n\nconfig:\n{}\n\nrecent log lines:\n{}\nbacktrace:\n{}\n",
         report.version,
         report.unix_seconds,
         report.arguments.join(" "),
         report.location,
         report.message,
+        report.config,
+        report
+            .recent
+            .iter()
+            .map(|line| format!("{line}\n"))
+            .collect::<String>(),
         report.backtrace,
     )
 }

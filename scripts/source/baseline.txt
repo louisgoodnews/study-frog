@@ -2574,7 +2574,6 @@ lines	crates/studyfrog-core/src/classroom.rs	219
 lines	crates/studyfrog-core/src/classroom_work.rs	189
 lines	crates/studyfrog-core/src/event.rs	168
 lines	crates/studyfrog-core/src/exam.rs	192
-lines	crates/studyfrog-core/src/format_compare.rs	193
 lines	crates/studyfrog-core/src/plan.rs	175
 lines	crates/studyfrog-core/src/query.rs	161
 lines	crates/studyfrog-core/src/query_cond.rs	194
@@ -2629,7 +2628,6 @@ lines	crates/studyfrog-pdf/tests/cache.rs	238
 lines	crates/studyfrog-pdf/tests/crop.rs	163
 lines	crates/studyfrog-pdf/tests/edit.rs	250
 lines	crates/studyfrog-pdf/tests/pdf_writer.rs	195
-lines	crates/studyfrog-rehearsal/src/curriculum.rs	165
 lines	crates/studyfrog-rehearsal/src/curriculum_build.rs	236
 lines	crates/studyfrog-rehearsal/src/curriculum_choices.rs	201
 lines	crates/studyfrog-rehearsal/src/curriculum_templates.rs	200
@@ -2667,7 +2665,6 @@ lines	crates/studyfrog-report/src/confusion.rs	178
 lines	crates/studyfrog-report/src/exam_pacer.rs	169
 lines	crates/studyfrog-report/src/familiarity.rs	177
 lines	crates/studyfrog-report/src/fatigue.rs	184
-lines	crates/studyfrog-report/src/format_compare.rs	181
 lines	crates/studyfrog-report/src/leech.rs	165
 lines	crates/studyfrog-report/src/replay.rs	249
 lines	crates/studyfrog-report/src/retention_gate.rs	238
@@ -2948,7 +2945,6 @@ lines	crates/studyfrog-ui/src/modal_types.rs	229
 lines	crates/studyfrog-ui/src/notify.rs	235
 lines	crates/studyfrog-ui/src/notify_types.rs	156
 lines	crates/studyfrog-ui/src/pdf_arrange_ui.rs	226
-lines	crates/studyfrog-ui/src/pdf_cache.rs	167
 lines	crates/studyfrog-ui/src/pdf_export_types.rs	217
 lines	crates/studyfrog-ui/src/pdf_export_ui.rs	232
 lines	crates/studyfrog-ui/src/pdf_extract_ui.rs	230

@@ -10,7 +10,7 @@ use common::views::{harness, open_model};
 use control_common::*;
 use egui_kittest::kittest::Queryable;
 use studyfrog_ui::console_link::{link_new, poll, submit};
-use studyfrog_ui::console_ui::lines::{entries_of, entry_of};
+use studyfrog_ui::console_ui::lines::entry_of;
 use studyfrog_ui::console_ui::{ConsoleMsg, ConsoleState, EntryKind, apply_console};
 use studyfrog_ui::control_events::bus_new;
 use studyfrog_ui::model::apply;
@@ -130,7 +130,10 @@ fn the_link_brings_back_answers_logs_and_events_from_the_instance() {
     let (inbox, jobs) = channel();
     let mut ctx = conn_ctx(inbox, &logs.path, || {});
     ctx.events = Some(bus);
+    #[cfg(unix)]
     let link = link_new(Some(ctx), None);
+    #[cfg(not(unix))]
+    let link = link_new(Some(ctx));
     let serve = |e: &mut Engine| {
         if let Job::Run(req, reply) = jobs.recv().unwrap() {
             reply.send(handle(e, &req)).unwrap();
@@ -169,61 +172,5 @@ fn the_link_brings_back_answers_logs_and_events_from_the_instance() {
             .iter()
             .any(|x| x.kind == EntryKind::Error && x.text.contains("unknown command bogus")),
         "{entries:?}"
-    );
-}
-
-#[cfg(unix)]
-#[test]
-fn script_run_and_script_list_go_to_the_runner_and_its_output_comes_back() {
-    use studyfrog_ui::script_runner::{Runner, child_pause};
-    let (home, logs) = (temp_dir("console-script"), temp_dir("console-script-logs"));
-    let paths = studyfrog_config::paths::app_paths(&home.path);
-    std::fs::create_dir_all(&paths.scripts).unwrap();
-    let script = paths.scripts.join("hello.sh");
-    std::fs::write(&script, "#!/bin/sh\necho hello from $STUDYFROG_JOB\n").unwrap();
-    std::fs::set_permissions(&script, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
-    let bus = bus_new();
-    let (inbox, _jobs) = channel();
-    let mut ctx = conn_ctx(inbox, &logs.path, || {});
-    ctx.events = Some(bus.clone());
-    let runner = Runner {
-        paths,
-        ctx: ctx.clone(),
-        bus,
-        running: Arc::default(),
-        pause: child_pause,
-    };
-    let link = link_new(Some(ctx), Some(runner));
-    submit(&link, "script run hello.sh");
-    submit(&link, "script run nothing.sh");
-    submit(&link, "script list");
-    let mut texts = Vec::new();
-    for _ in 0..300 {
-        texts.extend(poll(&link).into_iter().flat_map(|m| match m {
-            Msg::Console(ConsoleMsg::Line(l)) => entries_of(&l, 0.0),
-            other => panic!("{other:?}"),
-        }));
-        if texts.iter().any(|e| e.text.contains("hello from hello.sh")) {
-            break;
-        }
-        child_pause();
-    }
-    let all = texts
-        .iter()
-        .map(|e| e.text.as_str())
-        .collect::<Vec<_>>()
-        .join("\n");
-    assert!(all.contains("started hello.sh"), "{all}");
-    assert!(all.contains("no job or script nothing.sh"), "{all}");
-    assert!(
-        all.contains("scripts.toml"),
-        "the list names the file: {all}"
-    );
-    assert!(all.contains("script hello.sh finished"), "{all}");
-    assert!(
-        texts
-            .iter()
-            .any(|e| e.kind == EntryKind::Stdout && e.text == "hello from hello.sh"),
-        "the script's stdout is its own stdout entry: {all}"
     );
 }

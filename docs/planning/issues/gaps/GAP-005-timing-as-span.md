@@ -2,8 +2,8 @@
 id: GAP-005
 type: gap
 title: "Timing emits an event, not a span"
-status: open
-resolution: null
+status: resolved
+resolution: delivered
 priority: low
 area: debugging
 epic: EPIC-085
@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [crate-debugging]
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # GAP-005: Timing emits an event, not a span
@@ -37,4 +37,4 @@ Events inside a timed operation are not grouped under its name.
 
 ## Resolution
 
-Open. Open a span inside `time_it` once GAP-004 provides the span types.
+Resolved (2026-12-04). `time_it` opens a debug span named `timed` with the operation name as a field, and keeps it entered for the operation. Tested in `crates/debugging/src/timing/tests/mod.rs` with a recording subscriber.

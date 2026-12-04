@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The agent's connections, one question to a model, and what the agent reads and writes.
-
+#![cfg(unix)]
 use std::fs;
 use std::path::PathBuf;
 use std::sync::Mutex;

@@ -1,8 +1,8 @@
-#![cfg(unix)]
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The runner's steps with an injected clock (STORY-0132): a scheduled job starts in its minute and
 //! only once, an event starts its jobs but not the job whose end it reports, a running job is not
 //! started twice, and the command line, environment and policy of a run.
+#![cfg(unix)]
 
 mod common;
 mod control_common;

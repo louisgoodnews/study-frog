@@ -6,7 +6,6 @@ use crate::effect::EffectVault;
 use crate::msg::MsgVault;
 
 use std::io::{self, BufReader};
-use std::path::PathBuf;
 use std::sync::mpsc::channel;
 use std::sync::{Arc, Mutex};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
@@ -113,7 +112,7 @@ pub fn engine_new(
 #[cfg(unix)]
 fn serve_socket(ctx: &ConnCtx, vault: Option<&str>) -> Option<crate::control_socket::ControlGuard> {
     use crate::control_socket::{bind, publish, serve};
-    let run: PathBuf = paths()?.run;
+    let run: std::path::PathBuf = paths()?.run;
     let bound = bind(&run).and_then(|l| Ok((l, publish(&run, "headless", vault, wall_ms())?)));
     match bound {
         Ok((listener, guard)) => {

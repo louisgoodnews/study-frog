@@ -1,7 +1,7 @@
-#![cfg(unix)]
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The control protocol over a real Unix socket in a temporary directory: the files under `run/`,
 //! a client session, `studyfrog ctl`'s exchange and a followed log.
+#![cfg(unix)]
 
 mod common;
 mod control_common;

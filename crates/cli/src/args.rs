@@ -5,6 +5,7 @@ use clap_complete::Shell;
 
 use crate::format::OutputFormat;
 use crate::groups::{AppCommand, ConfigCommand, DebugCommand, LogCommand};
+use crate::logging_config::LogFlags;
 
 /// Operate the application from the command line, for debugging and development.
 #[derive(Debug, Parser)]
@@ -13,6 +14,10 @@ pub struct Cli {
     /// How to print the result: `text` for people, `json` for machines.
     #[arg(long, global = true, value_enum, default_value = "text")]
     pub format: OutputFormat,
+
+    /// Logging flags: `--log-config`, `--log-level` and `--log-directives`.
+    #[command(flatten)]
+    pub log: LogFlags,
 
     /// The command to run. With no command, the application greets.
     #[command(subcommand)]

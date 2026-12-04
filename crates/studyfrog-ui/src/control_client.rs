@@ -1,9 +1,12 @@
 //! `studyfrog ctl [--socket PATH] <command> [args...]`: send one control request to a running
 //! instance and print its answer (and, for `logs --follow`, every log event after it) as JSON lines.
 
-use std::io::{self, BufRead, BufReader, Write};
+use std::io::{self, Write};
+#[cfg(unix)]
+use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
 
+#[cfg(unix)]
 use serde_json::Value;
 
 /// The socket to use and the words of the command.
@@ -44,6 +47,7 @@ pub fn request_line(words: &[String]) -> String {
 }
 
 /// Whether a printed line ends the exchange: an answer that does not start a follow.
+#[cfg(unix)]
 fn ends(line: &str) -> Option<bool> {
     let v: Value = serde_json::from_str(line).ok()?;
     let ok = v.get("ok")?.as_bool()?;

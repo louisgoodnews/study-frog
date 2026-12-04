@@ -18,6 +18,8 @@ pub struct HookSettings {
     pub version: String,
     /// Command-line arguments, copied into each report.
     pub arguments: Vec<String>,
+    /// The logging configuration in effect, as text, copied into each report.
+    pub config: String,
 }
 
 /// Installs the panic hook.
@@ -72,6 +74,8 @@ pub fn report_of(info: &PanicHookInfo<'_>, settings: &HookSettings) -> CrashRepo
             .duration_since(UNIX_EPOCH)
             .map_or(0, |elapsed| elapsed.as_secs()),
         arguments: settings.arguments.clone(),
+        config: settings.config.clone(),
+        recent: studyfrog_logging::recent_lines(),
         message,
         location,
         backtrace: std::backtrace::Backtrace::force_capture().to_string(),

@@ -15,12 +15,13 @@ mod error;
 mod exit;
 mod format;
 mod groups;
+mod logging_config;
 
 use std::path::PathBuf;
 
 use clap::Parser;
 use studyfrog_debugging::{HookSettings, install};
-use studyfrog_logging::{InitError, LogConfig, apply_env_value, init};
+use studyfrog_logging::{InitError, LogConfig, init};
 
 use crate::args::{Cli, Command};
 use crate::context::{CRASH_DIR, LOG_ENV, context_of};
@@ -28,6 +29,7 @@ use crate::dispatch::dispatch;
 use crate::exit::{Exit, code};
 use crate::format::{render, render_error};
 use crate::groups::AppCommand;
+use crate::logging_config::{read_file, resolve};
 
 pub use commands::app::greeting;
 
@@ -53,7 +55,14 @@ where
         }
     };
 
-    let config = apply_env_value(LogConfig::default(), std::env::var(LOG_ENV).ok());
+    let file = match cli.log.log_config.as_deref().map(read_file).transpose() {
+        Ok(file) => file,
+        Err(problem) => {
+            eprintln!("error: {problem}");
+            return code(Exit::Usage);
+        }
+    };
+    let config: LogConfig = resolve(file, std::env::var(LOG_ENV).ok(), &cli.log);
     let _guard = match start_logging(&config) {
         Ok(guard) => guard,
         Err(problem) => {
@@ -61,7 +70,7 @@ where
             return code(Exit::Failure);
         }
     };
-    install_hook(arguments);
+    install_hook(arguments, &config);
 
     let context = context_of(config);
     let command = cli.command.unwrap_or(Command::App {
@@ -89,10 +98,11 @@ fn start_logging(config: &LogConfig) -> Result<Option<studyfrog_logging::Guard>,
 }
 
 /// Installs the panic hook, so panics leave a crash report in the crash directory.
-fn install_hook(arguments: Vec<String>) {
+fn install_hook(arguments: Vec<String>, config: &LogConfig) {
     install(HookSettings {
         report_dir: PathBuf::from(CRASH_DIR),
         version: env!("CARGO_PKG_VERSION").to_string(),
         arguments,
+        config: serde_json::to_string_pretty(config).unwrap_or_default(),
     });
 }
