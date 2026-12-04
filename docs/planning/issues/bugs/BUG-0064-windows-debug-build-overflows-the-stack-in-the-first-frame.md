@@ -63,3 +63,15 @@ In progress. Bisect not yet done.
   match arm. Each arm that returns `(State, Vec<Effect>)` gets its own ~16 KB temporary.
 - Fix direction: keep each function's `State`-returning arms few (route by a small enum, then one function per
   group), or reduce `State` (EPIC-086). The `Result`-based split is not the answer, because clippy rejects it.
+
+## Findings (router, 2026-12-04)
+
+- `update::step` now routes by a small function (`update/route.rs`) and calls one group function. With the 4 MB
+  config removed, the crash moved: the router runs, the Folders group runs, and the overflow happens inside
+  `folders_ui::update`, in its first arm's callee.
+- The same pattern is in every feature update: many arms, each building `(State, Vec<Effect>)` by value. In a
+  debug build each arm's `State` temporaries reserve stack space in the function's frame, so a function with about
+  fifteen such arms needs hundreds of kilobytes.
+- So the router only moves the overflow. The fix that removes the cause is to stop moving `State` through
+  update functions: feature updates take `&mut State` and return only the effects. That is EPIC-086, and it needs
+  its decision record before it is built.
