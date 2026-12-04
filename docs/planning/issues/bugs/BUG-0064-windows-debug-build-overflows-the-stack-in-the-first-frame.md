@@ -118,4 +118,6 @@ In progress. Bisect not yet done.
   `planner_rehearse::memory` about 144 KB.
 - Diary (2026-12-04): `diary_ui::update_diary` is about 112 KB (was about 547 KB); the state changes are in
   `diary_apply.rs` and `diary_settings_apply.rs`. The prompt messages stay by value in `diary_ui.rs`.
+- Homework (2026-12-04): `homework_update::update` is about 32 KB (was about 519 KB); every arm is a pure state change,
+  now in `homework_apply.rs` and `homework_submit.rs`.
 
