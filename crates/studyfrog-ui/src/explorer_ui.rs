@@ -101,18 +101,6 @@ pub enum ExplorerMsg {
     RetentionApplied(Result<Box<crate::state::VaultInfo>, String>),
 }
 
-fn ask(state: State, scope: Scope, period: Period) -> (State, Vec<Effect>) {
-    let explorer = ExplorerState {
-        scope: scope.clone(),
-        period,
-        ..state.explorer.clone()
-    };
-    (
-        State { explorer, ..state },
-        vec![Effect::Reports(EffectReports::Explore { scope, period })],
-    )
-}
-
 /// The effect that refreshes the explorer with its current scope and period.
 pub fn refresh(state: &State) -> Effect {
     Effect::Reports(EffectReports::Explore {
@@ -121,72 +109,59 @@ pub fn refresh(state: &State) -> Effect {
     })
 }
 
-/// Handle the explorer's messages.
+fn ask(state: &mut State, scope: Scope, period: Period) -> Vec<Effect> {
+    state.explorer.scope = scope.clone();
+    state.explorer.period = period;
+    vec![Effect::Reports(EffectReports::Explore { scope, period })]
+}
+
+/// Handle the explorer's messages. Practising and the retention change call the reports by value; the rest are
+/// applied in place by [`apply`].
 pub fn update(state: State, msg: ExplorerMsg) -> (State, Vec<Effect>) {
     match msg {
-        ExplorerMsg::Mode(mode) => {
-            let explorer = ExplorerState {
-                mode,
-                ..state.explorer.clone()
-            };
-            (State { explorer, ..state }, Vec::new())
+        ExplorerMsg::Drill(items) => crate::reports::drill(state, items),
+        ExplorerMsg::RetentionApplied(result) => crate::reports::retention_applied(state, result),
+        m => {
+            let mut state = state;
+            let fx = apply(&mut state, m);
+            (state, fx)
         }
+    }
+}
+
+/// Applies one explorer message to the state in place and returns its effects.
+pub fn apply(state: &mut State, msg: ExplorerMsg) -> Vec<Effect> {
+    match msg {
+        ExplorerMsg::Mode(mode) => state.explorer.mode = mode,
         ExplorerMsg::Pause(uid) => {
             let status = Some(studyfrog_core::status::Status::Paused);
             let fx = crate::library_bulk::LibraryEffect::SetStatus(uid, status);
-            (state, vec![Effect::Library(fx)])
+            return vec![Effect::Library(fx)];
         }
-        ExplorerMsg::Drill(items) => crate::reports::drill(state, items),
         ExplorerMsg::ApplyRetention(folder, permille) => {
             let fx = crate::library_bulk::LibraryEffect::ApplyRetention(folder, permille);
-            (state, vec![Effect::Library(fx)])
+            return vec![Effect::Library(fx)];
         }
-        ExplorerMsg::RetentionApplied(result) => crate::reports::retention_applied(state, result),
-        ExplorerMsg::Horizon(days) => {
-            let mut state = state;
-            state.explorer.horizon = days;
-            (state, Vec::new())
-        }
-        ExplorerMsg::Minutes(on) => {
-            let mut state = state;
-            state.explorer.minutes = on;
-            (state, Vec::new())
-        }
-        ExplorerMsg::MinBucket(n) => {
-            let explorer = ExplorerState {
-                min_bucket: n,
-                ..state.explorer.clone()
-            };
-            (State { explorer, ..state }, Vec::new())
-        }
-        ExplorerMsg::Tab(tab) => {
-            let explorer = ExplorerState {
-                tab,
-                ..state.explorer.clone()
-            };
-            (State { explorer, ..state }, Vec::new())
-        }
+        ExplorerMsg::Horizon(days) => state.explorer.horizon = days,
+        ExplorerMsg::Minutes(on) => state.explorer.minutes = on,
+        ExplorerMsg::MinBucket(n) => state.explorer.min_bucket = n,
+        ExplorerMsg::Tab(tab) => state.explorer.tab = tab,
         ExplorerMsg::Open(scope) => {
             let period = state.explorer.period;
-            ask(state, scope, period)
+            return ask(state, scope, period);
         }
         ExplorerMsg::Period(period) => {
             let scope = state.explorer.scope.clone();
-            ask(state, scope, period)
+            return ask(state, scope, period);
         }
-        ExplorerMsg::Loaded(Ok(data)) => {
-            let explorer = ExplorerState {
-                data: Some(data),
-                ..state.explorer.clone()
-            };
-            (State { explorer, ..state }, Vec::new())
-        }
+        ExplorerMsg::Loaded(Ok(data)) => state.explorer.data = Some(data),
         ExplorerMsg::Loaded(Err(e)) => {
-            let notice = Some(Notice {
+            state.notice = Some(Notice {
                 kind: NoticeKind::Error,
                 text: format!("Could not compute the performance: {e}"),
             });
-            (State { notice, ..state }, Vec::new())
         }
+        ExplorerMsg::Drill(_) | ExplorerMsg::RetentionApplied(_) => {}
     }
+    Vec::new()
 }

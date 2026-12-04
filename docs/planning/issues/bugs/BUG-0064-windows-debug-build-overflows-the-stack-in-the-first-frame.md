@@ -156,3 +156,5 @@ In progress. Bisect not yet done.
 - Board (2026-12-04): `kanban::update` (about 272 KB) is `kanban::apply`, in place, about 32 KB now.
 - Link graph (2026-12-04): `graph::update` (about 272 KB) is about 64 KB. The graph's state changes are in
   `graph::apply`, in place. The node click still calls `editor::update` by value, which is most of the remaining frame.
+- Performance explorer (2026-12-04): `explorer_ui::update` (about 242 KB) is about 64 KB. The explorer's state changes are
+  in `explorer_ui::apply`, in place; practising items and the retention change still call `reports` by value.
