@@ -53,3 +53,13 @@ Method: add markers around `view::draw`'s screen dispatch, rebuild the UI crate,
 ## Status
 
 In progress. Bisect not yet done.
+
+## Findings (2026-12-04)
+
+- Tested on the default 1 MB stack, with `.cargo/config.toml` moved out: the clean two-level split still overflows.
+- Earlier "no overflow" runs had the 4 MB config in place, so they say nothing about the default stack.
+- With temporary markers (update, hooks, step), the last marker reached is the one before `step()`'s first line.
+  The overflow is therefore in the entry of `step()` itself, where a debug build reserves the frame for every
+  match arm. Each arm that returns `(State, Vec<Effect>)` gets its own ~16 KB temporary.
+- Fix direction: keep each function's `State`-returning arms few (route by a small enum, then one function per
+  group), or reduce `State` (EPIC-086). The `Result`-based split is not the answer, because clippy rejects it.
