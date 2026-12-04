@@ -3,23 +3,39 @@
 use super::*;
 
 /// Connections, their test and the Ollama and MCP panels, and the proposal's result when it is applied.
+/// The test, Ollama and MCP steps call their modules by value and stay here; the connection steps are
+/// applied in place by [`connections_apply`].
 pub(super) fn connections_group(state: State, msg: AgentMsg) -> (State, Vec<Effect>) {
     match msg {
-        AgentMsg::Loaded(c) => crate::agent_conn::loaded(state, c),
+        AgentMsg::Test(m) => crate::agent_conn_test::update(state, m),
+        AgentMsg::Ollama(m) => crate::agent_types::ollama::update(state, m),
+        AgentMsg::Mcp(m) => crate::mcp_ui::update(state, m),
+        AgentMsg::ProposalApplied(Ok(done)) => crate::mcp_ui::applied(state, *done),
+        other => {
+            let mut state = state;
+            let fx = connections_apply(&mut state, other);
+            (state, fx)
+        }
+    }
+}
+
+/// Applies the connection steps to the state and returns their effects.
+fn connections_apply(state: &mut State, msg: AgentMsg) -> Vec<Effect> {
+    match msg {
+        AgentMsg::Loaded(c) => {
+            crate::agent_conn::loaded(state, c);
+            Vec::new()
+        }
         AgentMsg::Saved(Ok(c)) => {
-            let (mut state, effects) = crate::agent_conn::loaded(state, c);
+            crate::agent_conn::loaded(state, c);
             state.agent = AgentState {
                 form: AgentState::default().form,
                 error: None,
                 ..state.agent.clone()
             };
-            (state, effects)
+            Vec::new()
         }
         AgentMsg::AddConnection => crate::agent_conn::add_connection(state),
-        AgentMsg::Test(m) => crate::agent_conn_test::update(state, m),
-        AgentMsg::Ollama(m) => crate::agent_types::ollama::update(state, m),
-        AgentMsg::Mcp(m) => crate::mcp_ui::update(state, m),
-        AgentMsg::ProposalApplied(Ok(done)) => crate::mcp_ui::applied(state, *done),
         _ => unreachable!("the router sends only this group's messages here"),
     }
 }

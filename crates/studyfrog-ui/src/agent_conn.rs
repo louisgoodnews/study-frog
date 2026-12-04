@@ -7,12 +7,12 @@ use studyfrog_agent::wiki::Change;
 use studyfrog_service::agent::Connections;
 
 use crate::agent_types::{AgentState, ConnForm, FormEdit};
-use crate::agent_ui::{fail, with};
+use crate::agent_ui::{fail_in_place, with_in_place};
 use crate::effect::Effect;
 use crate::state::State;
 
-pub(crate) fn loaded(state: State, c: Connections) -> (State, Vec<Effect>) {
-    with(state, |a| {
+pub(crate) fn loaded(state: &mut State, c: Connections) {
+    with_in_place(state, |a| {
         let keep = a
             .selected
             .clone()
@@ -23,7 +23,7 @@ pub(crate) fn loaded(state: State, c: Connections) -> (State, Vec<Effect>) {
             connections: c,
             ..a
         }
-    })
+    });
 }
 
 /// The model for the form after the protocol changed: the new protocol's first suggestion when the
@@ -54,7 +54,7 @@ pub(crate) fn form_edit(a: AgentState, e: FormEdit) -> AgentState {
     AgentState { form, ..a }
 }
 
-pub(crate) fn add_connection(state: State) -> (State, Vec<Effect>) {
+pub(crate) fn add_connection(state: &mut State) -> Vec<Effect> {
     let f = state.agent.form.clone();
     let p = Provider {
         name: f.name.trim().to_owned(),
@@ -64,23 +64,20 @@ pub(crate) fn add_connection(state: State) -> (State, Vec<Effect>) {
         allowed: false,
     };
     if let Some(why) = provider_problem(&p, &state.agent.connections.providers) {
-        return fail(state, why);
+        return fail_in_place(state, why);
     }
     if !is_local(&p)
         && f.key.trim().is_empty()
         && p.protocol != studyfrog_agent::provider::Protocol::Ollama
     {
-        return fail(state, "A remote connection needs an API key.".to_owned());
+        return fail_in_place(state, "A remote connection needs an API key.".to_owned());
     }
     let key = Some(f.key.trim().to_owned()).filter(|k| !k.is_empty());
-    let (state, _) = with(state, |a| AgentState { error: None, ..a });
-    (
-        state,
-        vec![Effect::Assistant(EffectAssistant::SaveConnection {
-            provider: p,
-            key,
-        })],
-    )
+    with_in_place(state, |a| AgentState { error: None, ..a });
+    vec![Effect::Assistant(EffectAssistant::SaveConnection {
+        provider: p,
+        key,
+    })]
 }
 
 /// The accepted changes of a proposal.

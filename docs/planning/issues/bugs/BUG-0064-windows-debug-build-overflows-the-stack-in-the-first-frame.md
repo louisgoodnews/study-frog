@@ -186,3 +186,6 @@ In progress. Bisect not yet done.
   `stack_view_ui::apply`. Goals save, goals saved, presentation and format switch stay by value.
 - Tool servers (2026-12-04): `mcp_client_ui::update` is 160,176 bytes before and 48,080 bytes after the in-place
   `mcp_client_ui::apply`. The tool-call messages stay by value (they call `mcp_tool_calls::update`).
+- Assistant connections (2026-12-04): `agent_ui::calls::connections_group` is 164,864 bytes before and 96,688 bytes after.
+  The connection steps are in place. The router still calls `agent_conn_test::update`, `ollama::update`, `mcp_ui::update` and
+  `mcp_ui::applied` by value, so converting those four is the next step for this router.
