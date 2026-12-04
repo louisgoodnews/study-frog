@@ -25,6 +25,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Prompts tab applies in place (`BUG-0064`, TASK-0335, DEC-0027)**: `prompts_ui::apply` takes `&mut State`; the run steps still call `prompt_run::update` by value. The frame drops from about 193 KB to about 48 KB on the debug build.
 - **Prompt run steps apply in place (`BUG-0064`, TASK-0335, DEC-0027)**: `prompt_run::apply` takes `&mut State`; opening the import and returning to the agent screen stay by value in `update`. The frame drops from about 193 KB to about 64 KB on the debug build.
 - **Library bulk changes apply in place (`BUG-0064`, TASK-0335, DEC-0027)**: `library_bulk::apply` takes `&mut State` for the selection, the bulk bar, undo and the saved filters; the frame drops from about 196 KB to about 32 KB on the debug build.
+- **Transfer dialog applies in place (`BUG-0064`, TASK-0335, DEC-0027)**: `transfer_ui::apply` takes `&mut State`; the CSV steps stay by value in `update`. The frame drops from about 214 KB to about 48 KB on the debug build.
 - **Teachers and subjects apply in place (`BUG-0064`, DEC-0027)**: `subjects_ui::apply` takes `&mut State`; `update` wraps it.
 - **Profiles apply in place (`BUG-0064`, DEC-0027)**: `profile_ui::apply` takes `&mut State`; a finished profile switch stays by value.
 - **Performance explorer applies in place (`BUG-0064`, DEC-0027)**: `explorer_ui::apply` takes `&mut State`; practising items and the retention change stay by value.

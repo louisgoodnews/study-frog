@@ -180,3 +180,5 @@ In progress. Bisect not yet done.
   `prompt_run::apply`. `open_import` (calls `transfer_ui::update`) and `ask_to_fix` (calls `nav::navigate`) stay by value.
 - Library bulk (2026-12-04): `library_bulk::update` is 195,968 bytes before and 31,984 bytes after the in-place
   `library_bulk::apply`. No arm calls another module by value, so nothing stays in the wrapper.
+- Transfer dialog (2026-12-04): `transfer_ui::update` is 214,048 bytes before and 48,000 bytes after the in-place
+  `transfer_ui::apply`. The CSV steps stay by value (they call `transfer_csv::update`).

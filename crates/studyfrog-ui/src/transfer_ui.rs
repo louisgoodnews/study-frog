@@ -10,7 +10,7 @@ use crate::state::{Notice, NoticeKind, State};
 pub use crate::transfer_types::{
     CsvInfo, Format, Imported, Preview, Tab, TransferJob, TransferState,
 };
-use crate::transfer_types::{finish_import, import_target, refused};
+use crate::transfer_types::{finish_import, import_target};
 
 /// What happened in the dialog.
 #[derive(Debug, Clone, PartialEq)]
@@ -81,9 +81,21 @@ fn say(state: &mut State, text: String, kind: NoticeKind) {
     state.notice = Some(Notice { kind, text });
 }
 
-/// Handle a message of the dialog.
+/// Handle a message of the dialog. The CSV steps call the CSV module by value and stay here; every
+/// other message is applied in place by [`apply`].
 pub fn update(state: State, msg: TransferMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
+    match msg {
+        TransferMsg::Csv(change) => crate::transfer_csv::update(state, change),
+        other => {
+            let mut state = state;
+            let fx = apply(&mut state, other);
+            (state, fx)
+        }
+    }
+}
+
+/// Applies a message of the dialog to the state and returns its effects.
+fn apply(state: &mut State, msg: TransferMsg) -> Vec<Effect> {
     let t = &mut state.transfer;
     match msg {
         TransferMsg::Open(tab, scope) => {
@@ -105,7 +117,7 @@ pub fn update(state: State, msg: TransferMsg) -> (State, Vec<Effect>) {
         TransferMsg::Mode(advanced) => t.scheduling = advanced,
         TransferMsg::Destination(text) => t.destination = text,
         TransferMsg::Path(text) => (t.path, t.preview, t.csv) = (text, None, Default::default()),
-        TransferMsg::Browse(_, folder) => return (state, job(TransferJob::Browse(folder))),
+        TransferMsg::Browse(_, folder) => return job(TransferJob::Browse(folder)),
         TransferMsg::Browsed(folder, Some(p)) => {
             let target = if folder && t.tab == Tab::Export {
                 &mut t.destination
@@ -125,61 +137,48 @@ pub fn update(state: State, msg: TransferMsg) -> (State, Vec<Effect>) {
                 t.format,
                 t.scheduling && t.format == Format::Json,
             );
-            return (
-                state,
-                job(TransferJob::Export {
-                    folder,
-                    scope,
-                    format,
-                    scheduling,
-                }),
-            );
+            return job(TransferJob::Export {
+                folder,
+                scope,
+                format,
+                scheduling,
+            });
         }
-        TransferMsg::ExportReport(choose) => return (state, job(TransferJob::ReportCsv(choose))),
+        TransferMsg::ExportReport(choose) => return job(TransferJob::ReportCsv(choose)),
         TransferMsg::Exported(result) => {
             t.busy = false;
             match result {
-                Ok(path) => say(&mut state, format!("Exported to {path}."), NoticeKind::Info),
-                Err(e) => say(
-                    &mut state,
-                    format!("Could not export: {e}"),
-                    NoticeKind::Error,
-                ),
+                Ok(path) => say(state, format!("Exported to {path}."), NoticeKind::Info),
+                Err(e) => say(state, format!("Could not export: {e}"), NoticeKind::Error),
             }
         }
         TransferMsg::SaveExample(i) => {
             let example = ADAPTERS.get(i).and_then(|a| a.example);
             let Some(ex) = example else {
-                return (state, Vec::new());
+                return Vec::new();
             };
             let folder = t.destination.clone();
-            return (
-                state,
-                job(TransferJob::SaveExample {
-                    folder,
-                    file: ex.file.to_owned(),
-                    text: ex.text.to_owned(),
-                }),
-            );
+            return job(TransferJob::SaveExample {
+                folder,
+                file: ex.file.to_owned(),
+                text: ex.text.to_owned(),
+            });
         }
         TransferMsg::ExampleSaved(result) => match result {
             Ok(path) => say(
-                &mut state,
+                state,
                 format!("Saved the example to {path}."),
                 NoticeKind::Info,
             ),
             Err(e) => say(
-                &mut state,
+                state,
                 format!("Could not save the example: {e}"),
                 NoticeKind::Error,
             ),
         },
-        TransferMsg::Found(list) => crate::transfer_found::found(&mut state, list),
-        TransferMsg::Pick(path) => {
-            let effects = crate::transfer_found::pick(&mut state, path);
-            return (state, effects);
-        }
-        TransferMsg::Csv(change) => return crate::transfer_csv::update(state, change),
+        TransferMsg::Found(list) => crate::transfer_found::found(state, list),
+        TransferMsg::Pick(path) => return crate::transfer_found::pick(state, path),
+        TransferMsg::Csv(_) => return Vec::new(), // handled by update
         TransferMsg::Policy(p) => t.policy = p,
         TransferMsg::WithSchedule(on) => t.with_schedule = on,
         TransferMsg::Preview => {
@@ -189,9 +188,12 @@ pub fn update(state: State, msg: TransferMsg) -> (State, Vec<Effect>) {
             let csv = t.csv.clone();
             let target = match import_target(t) {
                 Ok(target) => target,
-                Err(e) => return refused(state, e),
+                Err(e) => {
+                    t.status = Some(e);
+                    return Vec::new();
+                }
             };
-            return (state, job(TransferJob::Preview(path, target, csv)));
+            return job(TransferJob::Preview(path, target, csv));
         }
         TransferMsg::Previewed(result) => {
             t.busy = false;
@@ -208,33 +210,26 @@ pub fn update(state: State, msg: TransferMsg) -> (State, Vec<Effect>) {
                 Ok(target) => target,
                 Err(e) => {
                     t.busy = false;
-                    return refused(state, e);
+                    t.status = Some(e);
+                    return Vec::new();
                 }
             };
             let (with_schedule, csv) = (t.with_schedule, t.csv.clone());
-            return (
-                state,
-                job(TransferJob::Import {
-                    path,
-                    target,
-                    policy,
-                    with_schedule,
-                    csv,
-                }),
-            );
+            return job(TransferJob::Import {
+                path,
+                target,
+                policy,
+                with_schedule,
+                csv,
+            });
         }
         TransferMsg::Imported(result) => {
             t.busy = false;
             match result {
-                Ok(done) => finish_import(&mut state, *done),
-                Err(e) => say(
-                    &mut state,
-                    format!("Could not import: {e}"),
-                    NoticeKind::Error,
-                ),
+                Ok(done) => finish_import(state, *done),
+                Err(e) => say(state, format!("Could not import: {e}"), NoticeKind::Error),
             }
         }
     }
-    let effects = crate::transfer_found::want(&mut state);
-    (state, effects)
+    crate::transfer_found::want(state)
 }
