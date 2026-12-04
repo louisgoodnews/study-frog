@@ -55,6 +55,9 @@ pub(super) fn apply(state: &mut State, msg: PdfMsg) -> Vec<Effect> {
         PdfMsg::Draft(m) => crate::pdf_draft_ui::apply(state, m),
         PdfMsg::Extract(m) => crate::pdf_extract_ui::apply(state, m),
         PdfMsg::Marks(m) => crate::pdf_marks_ui::apply(state, m),
+        PdfMsg::OpenCrop(a) => crate::pdf_split_ui::open_crop(state, a),
+        PdfMsg::CloseSplit => crate::pdf_split_ui::close_split(state),
+        PdfMsg::SetSplitRatio(r) => crate::pdf_split_ui::set_split_ratio(state, r),
         PdfMsg::ShowSide(side) => {
             if let Some(v) = state.pdf.as_mut() {
                 v.side = side;

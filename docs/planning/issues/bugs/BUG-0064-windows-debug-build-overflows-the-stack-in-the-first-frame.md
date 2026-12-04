@@ -140,3 +140,6 @@ In progress. Bisect not yet done.
 - PDF marks and note-making (2026-12-04): `pdf_marks_ui::update` (about 191 KB) and `pdf_extract_ui::update` (about 207 KB)
   are replaced by `apply` functions, in place. Pictures are in `pdf_extract_pictures.rs`, making marks in
   `pdf_marks_make.rs`. The viewer's remaining by-value calls are `open` and `pdf_split_ui`.
+- PDF split pane (2026-12-04): the split functions take `&mut State`; the viewer router keeps only `open` and `Close`
+  by value. Full `studyfrog-ui` tests: 51 pass, 1 fails (`cli::tests::the_paths_report_names_every_directory_and_both_logs`,
+  a Windows path-separator expectation, the GAP-012 class).

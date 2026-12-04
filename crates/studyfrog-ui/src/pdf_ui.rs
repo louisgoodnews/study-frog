@@ -98,9 +98,6 @@ pub fn update(state: State, msg: PdfMsg) -> (State, Vec<Effect>) {
     match msg {
         PdfMsg::Open(path, p) => open(state, path, p),
         PdfMsg::Close => crate::nav::navigate(State { pdf: None, ..state }, Screen::Library),
-        PdfMsg::OpenCrop(a) => crate::pdf_split_ui::open_crop(state, a),
-        PdfMsg::CloseSplit => crate::pdf_split_ui::close_split(state),
-        PdfMsg::SetSplitRatio(r) => crate::pdf_split_ui::set_split_ratio(state, r),
         m => {
             let mut state = state;
             let fx = apply::apply(&mut state, m);

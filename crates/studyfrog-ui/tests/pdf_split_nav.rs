@@ -64,7 +64,8 @@ fn split_view_state_initialization_and_active_toggle() {
     };
 
     // Open crop initializes split view
-    let (s2, effects) = open_crop(state, anchor.clone());
+    let mut s2 = state;
+    let effects = open_crop(&mut s2, anchor.clone());
     assert!(s2.split_pdf.active);
     assert_eq!(s2.split_pdf.anchor, Some(anchor));
     assert_eq!(s2.split_pdf.split_ratio, 0.5);
@@ -78,18 +79,22 @@ fn split_view_state_initialization_and_active_toggle() {
     assert_eq!(s2.pdf.as_ref().unwrap().page, 14); // 0-based page
 
     // Close split dismisses pane
-    let (s3, effects_close) = close_split(s2.clone());
+    let mut s3 = s2.clone();
+    let effects_close = close_split(&mut s3);
     assert!(!s3.split_pdf.active);
     assert!(effects_close.is_empty());
 
     // Adjusting split ratio clamps between 0.2 and 0.8
-    let (s_ratio1, _) = set_split_ratio(s2.clone(), 0.65);
+    let mut s_ratio1 = s2.clone();
+    set_split_ratio(&mut s_ratio1, 0.65);
     assert_eq!(s_ratio1.split_pdf.split_ratio, 0.65);
 
-    let (s_ratio_high, _) = set_split_ratio(s2.clone(), 0.95);
+    let mut s_ratio_high = s2.clone();
+    set_split_ratio(&mut s_ratio_high, 0.95);
     assert_eq!(s_ratio_high.split_pdf.split_ratio, 0.8);
 
-    let (s_ratio_low, _) = set_split_ratio(s2, 0.05);
+    let mut s_ratio_low = s2;
+    set_split_ratio(&mut s_ratio_low, 0.05);
     assert_eq!(s_ratio_low.split_pdf.split_ratio, 0.2);
 }
 

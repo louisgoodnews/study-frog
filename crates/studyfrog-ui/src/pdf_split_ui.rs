@@ -1,4 +1,4 @@
-//! Split-screen PDF state management, page navigation, and ratio updates.
+//! Split-screen PDF state management, page navigation, and ratio updates. Works on the state in place.
 
 use studyfrog_pdf::crop::PdfCropAnchor;
 
@@ -17,7 +17,7 @@ pub fn clamp_page_index(page: usize, total_pages: usize) -> usize {
 }
 
 /// Activate split-screen PDF pane and synchronize to target page coordinates.
-pub fn open_crop(mut state: State, anchor: PdfCropAnchor) -> (State, Vec<Effect>) {
+pub fn open_crop(state: &mut State, anchor: PdfCropAnchor) -> Vec<Effect> {
     let target_page = (anchor.page.saturating_sub(1)) as usize;
     state.split_pdf = SplitPdfView {
         active: true,
@@ -29,7 +29,7 @@ pub fn open_crop(mut state: State, anchor: PdfCropAnchor) -> (State, Vec<Effect>
         },
         flash_start_now: state.now,
     };
-    if let Some(ref mut view) = state.pdf
+    if let Some(view) = state.pdf.as_mut()
         && view.path == anchor.path
     {
         let total = view.info.as_ref().map_or(0, |i| i.page_count);
@@ -41,33 +41,31 @@ pub fn open_crop(mut state: State, anchor: PdfCropAnchor) -> (State, Vec<Effect>
         view.page = page;
         view.text = None;
         view.selection.clear();
-        let ask = Effect::Pdf(PdfEffect::Text {
+        return vec![Effect::Pdf(PdfEffect::Text {
             path: view.path.clone(),
             page,
-        });
-        return (state, vec![ask]);
+        })];
     }
     let path = anchor.path.clone();
-    let view = PdfView {
+    state.pdf = Some(PdfView {
         mark_to_delete: None,
         title: stem(&path),
         path: path.clone(),
         page: target_page,
         color: "yellow".to_owned(),
         ..PdfView::default()
-    };
-    state.pdf = Some(view);
-    (state, vec![Effect::Pdf(PdfEffect::Open(path))])
+    });
+    vec![Effect::Pdf(PdfEffect::Open(path))]
 }
 
 /// Dismiss the split-screen PDF viewer pane.
-pub fn close_split(mut state: State) -> (State, Vec<Effect>) {
+pub fn close_split(state: &mut State) -> Vec<Effect> {
     state.split_pdf.active = false;
-    (state, Vec::new())
+    Vec::new()
 }
 
 /// Adjust the split pane width ratio (clamped to 0.2..0.8).
-pub fn set_split_ratio(mut state: State, ratio: f32) -> (State, Vec<Effect>) {
+pub fn set_split_ratio(state: &mut State, ratio: f32) -> Vec<Effect> {
     state.split_pdf.split_ratio = ratio.clamp(0.2, 0.8);
-    (state, Vec::new())
+    Vec::new()
 }
