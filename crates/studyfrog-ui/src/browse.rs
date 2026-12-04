@@ -42,99 +42,82 @@ pub fn filter_items<'a>(items: &'a [ItemRow], query: &str) -> Vec<&'a ItemRow> {
         .collect()
 }
 
-/// Handle the browser's messages; anything else is returned unchanged.
+/// Handle the browser's messages; anything else is returned unchanged. Adding from a card type calls
+/// the import module by value and stays here; every other message is applied in place by [`apply`].
 pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
+    match msg {
+        Msg::Browse(MsgBrowse::AddCardClicked) if state.browser.card_type.is_some() => {
+            crate::import_ui::add_from_type(state)
+        }
+        msg => {
+            let mut state = state;
+            let fx = apply(&mut state, msg);
+            (state, fx)
+        }
+    }
+}
+
+/// Applies a browser message to the state and returns its effects.
+fn apply(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
         Msg::Browse(MsgBrowse::Select(sel)) => select(state, sel),
         Msg::Browse(MsgBrowse::SearchEdited(text)) => {
-            with_browser(state, |b| Browser { search: text, ..b })
+            state.browser.search = text;
+            Vec::new()
         }
-        Msg::Browse(MsgBrowse::ItemsLoaded(result)) => items_loaded(state, result),
+        Msg::Browse(MsgBrowse::ItemsLoaded(result)) => {
+            items_loaded(state, result);
+            Vec::new()
+        }
         Msg::Browse(MsgBrowse::StatusCountsLoaded(Ok(status_counts))) => {
-            with_browser(state, |b| Browser { status_counts, ..b })
+            state.browser.status_counts = status_counts;
+            Vec::new()
         }
-        Msg::Browse(MsgBrowse::StatusCountsLoaded(Err(_))) => with_browser(state, |b| Browser {
-            status_counts: Vec::new(),
-            ..b
-        }),
+        Msg::Browse(MsgBrowse::StatusCountsLoaded(Err(_))) => {
+            state.browser.status_counts = Vec::new();
+            Vec::new()
+        }
         Msg::Browse(MsgBrowse::DraftEdited(field, text)) => {
-            with_browser(state, |b| edit_draft(b, field, text))
+            edit_draft(&mut state.browser, field, text);
+            Vec::new()
         }
         Msg::Browse(MsgBrowse::AddCardClicked) => add_card(state),
         Msg::Browse(MsgBrowse::Created(result)) => created(state, result),
-        _ => (state, Vec::new()),
+        _ => Vec::new(),
     }
 }
 
-fn with_browser(state: State, f: impl FnOnce(Browser) -> Browser) -> (State, Vec<Effect>) {
-    let browser = f(state.browser.clone());
-    (State { browser, ..state }, Vec::new())
+fn edit_draft(b: &mut Browser, field: DraftField, text: String) {
+    match field {
+        DraftField::Title => b.draft.title = text,
+        DraftField::Front => b.draft.front = text,
+        DraftField::Back => b.draft.back = text,
+    }
 }
 
-fn edit_draft(b: Browser, field: DraftField, text: String) -> Browser {
-    let d = &b.draft;
-    let draft = match field {
-        DraftField::Title => CardDraft {
-            title: text,
-            ..d.clone()
-        },
-        DraftField::Front => CardDraft {
-            front: text,
-            ..d.clone()
-        },
-        DraftField::Back => CardDraft {
-            back: text,
-            ..d.clone()
-        },
-    };
-    Browser { draft, ..b }
+fn select(state: &mut State, sel: Selection) -> Vec<Effect> {
+    state.browser.selection = sel.clone();
+    state.browser.items = Vec::new();
+    state.browser.search = String::new();
+    reload(&sel)
 }
 
-fn select(state: State, sel: Selection) -> (State, Vec<Effect>) {
-    let browser = Browser {
-        selection: sel.clone(),
-        items: Vec::new(),
-        search: String::new(),
-        ..state.browser.clone()
-    };
-    (State { browser, ..state }, reload(&sel))
-}
-
-fn items_loaded(state: State, result: Result<Vec<ItemRow>, String>) -> (State, Vec<Effect>) {
+fn items_loaded(state: &mut State, result: Result<Vec<ItemRow>, String>) {
     match result {
-        Ok(items) => with_browser(state, |b| Browser { items, ..b }),
-        Err(e) => (
-            State {
-                notice: error(format!("Could not list the items: {e}")),
-                ..state
-            },
-            Vec::new(),
-        ),
+        Ok(items) => state.browser.items = items,
+        Err(e) => state.notice = error(format!("Could not list the items: {e}")),
     }
 }
 
-fn add_card(state: State) -> (State, Vec<Effect>) {
-    if state.browser.card_type.is_some() {
-        return crate::import_ui::add_from_type(state);
-    }
+fn add_card(state: &mut State) -> Vec<Effect> {
     let Selection::Stack(folder) = &state.browser.selection else {
-        return (
-            State {
-                notice: error("Open a stack first."),
-                ..state
-            },
-            Vec::new(),
-        );
+        state.notice = error("Open a stack first.");
+        return Vec::new();
     };
     let d = &state.browser.draft;
     if d.front.trim().is_empty() || d.back.trim().is_empty() {
-        return (
-            State {
-                notice: error("A card needs a front and a back."),
-                ..state
-            },
-            Vec::new(),
-        );
+        state.notice = error("A card needs a front and a back.");
+        return Vec::new();
     }
     let effect = Effect::Import(EffectImport::CreateCard {
         folder: folder.clone(),
@@ -142,43 +125,24 @@ fn add_card(state: State) -> (State, Vec<Effect>) {
         front: d.front.clone(),
         back: d.back.clone(),
     });
-    (
-        State {
-            notice: None,
-            ..state
-        },
-        vec![effect],
-    )
+    state.notice = None;
+    vec![effect]
 }
 
-fn created(state: State, result: Result<crate::state::VaultInfo, String>) -> (State, Vec<Effect>) {
+fn created(state: &mut State, result: Result<crate::state::VaultInfo, String>) -> Vec<Effect> {
     match result {
         Ok(info) => {
-            let browser = Browser {
-                draft: CardDraft::default(),
-                ..state.browser.clone()
-            };
-            let reload = reload(&browser.selection);
-            let notice = Some(Notice {
+            state.browser.draft = CardDraft::default();
+            state.vault = Some(info);
+            state.notice = Some(Notice {
                 kind: NoticeKind::Info,
                 text: "Created.".to_owned(),
             });
-            (
-                State {
-                    vault: Some(info),
-                    browser,
-                    notice,
-                    ..state
-                },
-                reload,
-            )
+            reload(&state.browser.selection)
         }
-        Err(e) => (
-            State {
-                notice: error(format!("Could not create it: {e}")),
-                ..state
-            },
-            Vec::new(),
-        ),
+        Err(e) => {
+            state.notice = error(format!("Could not create it: {e}"));
+            Vec::new()
+        }
     }
 }
