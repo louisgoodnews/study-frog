@@ -165,3 +165,6 @@ In progress. Bisect not yet done.
 - History jumps (2026-12-04): `history::go` is about 225 KB before and 225 KB after the helper change (224,784 bytes now).
   The frame is the by-value `editor_save::flush_before` and `nav::navigate` calls, not the messages. Converting those is
   the real fix; it needs the editor and navigation work.
+- Editor (2026-12-04): `editor::update` is about 225 KB before and 193,376 bytes after the in-place `editor::apply`
+  for keep mine, revert, reload and open-link. Opening, saving and closing stay by value (`flush_before`, the save path).
+  `editor.rs` is 249 lines, above the 150-line limit; split it when the rest of the editor path is converted.

@@ -116,7 +116,8 @@ pub fn has_unsaved_changes(state: &State) -> bool {
 mod link;
 use link::link_resolved;
 
-/// Handle the editor's messages.
+/// Handle the editor's messages. Keep mine, revert, reload and a link to resolve are applied in place by [`apply`];
+/// the rest call their own modules by value.
 pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
     match msg {
         Msg::Browse(MsgBrowse::OpenItem(uid)) => open_item(state, uid),
@@ -130,18 +131,35 @@ pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
         Msg::Editor(MsgEditor::Edit(action)) => crate::editor_edit::edit(state, action),
         Msg::Editor(MsgEditor::SaveClicked) => crate::editor_save::save(state),
         Msg::Editor(MsgEditor::Saved(result)) => crate::editor_save::saved(state, result),
-        Msg::Editor(MsgEditor::KeepMineClicked) => keep_mine(state),
-        Msg::Editor(MsgEditor::RevertClicked) => revert(state),
-        Msg::Editor(MsgEditor::ReloadClicked) => reload(state),
         Msg::Editor(MsgEditor::CloseEditor) => close(state),
-        Msg::Editor(MsgEditor::OpenLink(target)) => (
-            state,
-            vec![Effect::Editor(EffectEditor::ResolveLink(target))],
-        ),
         Msg::Editor(MsgEditor::LinkResolved(target, result)) => {
             link_resolved(state, &target, result)
         }
+        Msg::Editor(
+            MsgEditor::KeepMineClicked | MsgEditor::RevertClicked | MsgEditor::ReloadClicked,
+        )
+        | Msg::Editor(MsgEditor::OpenLink(_)) => {
+            let mut state = state;
+            let fx = apply(&mut state, msg);
+            (state, fx)
+        }
         _ => (state, Vec::new()),
+    }
+}
+
+/// Applies the editor's in-place messages to the state and returns their effects.
+fn apply(state: &mut State, msg: Msg) -> Vec<Effect> {
+    match msg {
+        Msg::Editor(MsgEditor::KeepMineClicked) => keep_mine(state),
+        Msg::Editor(MsgEditor::RevertClicked) => {
+            revert(state);
+            Vec::new()
+        }
+        Msg::Editor(MsgEditor::ReloadClicked) => reload(state),
+        Msg::Editor(MsgEditor::OpenLink(target)) => {
+            vec![Effect::Editor(EffectEditor::ResolveLink(target))]
+        }
+        _ => Vec::new(),
     }
 }
 
@@ -160,16 +178,12 @@ fn open_item(state: State, uid: Uid) -> (State, Vec<Effect>) {
 }
 
 /// "Keep mine" after a conflict: read the file again for its new fingerprint and save the edits over it.
-fn keep_mine(state: State) -> (State, Vec<Effect>) {
-    let Some(e) = state.editor.as_ref().filter(|e| e.conflict) else {
-        return (state, Vec::new());
+fn keep_mine(state: &mut State) -> Vec<Effect> {
+    let Some(e) = state.editor.as_mut().filter(|e| e.conflict) else {
+        return Vec::new();
     };
-    let uid = e.uid;
-    let mut state = state;
-    if let Some(e) = &mut state.editor {
-        e.keep_mine = true;
-    }
-    (state, vec![Effect::Editor(EffectEditor::LoadDocument(uid))])
+    e.keep_mine = true;
+    vec![Effect::Editor(EffectEditor::LoadDocument(e.uid))]
 }
 
 fn loaded(state: State, uid: Uid, result: Result<LoadedDoc, String>) -> (State, Vec<Effect>) {
@@ -204,22 +218,17 @@ fn loaded(state: State, uid: Uid, result: Result<LoadedDoc, String>) -> (State, 
     }
 }
 
-fn revert(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
-    if let Some(e) = &mut state.editor {
+fn revert(state: &mut State) {
+    if let Some(e) = state.editor.as_mut() {
         e.form = e.original.clone();
         e.previews = previews(&e.form);
     }
-    (state, Vec::new())
 }
 
-fn reload(state: State) -> (State, Vec<Effect>) {
+fn reload(state: &State) -> Vec<Effect> {
     match &state.editor {
-        Some(e) => {
-            let uid = e.uid;
-            (state, vec![Effect::Editor(EffectEditor::LoadDocument(uid))])
-        }
-        None => (state, Vec::new()),
+        Some(e) => vec![Effect::Editor(EffectEditor::LoadDocument(e.uid))],
+        None => Vec::new(),
     }
 }
 
