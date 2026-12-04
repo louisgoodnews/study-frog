@@ -174,3 +174,5 @@ In progress. Bisect not yet done.
   `rehearsal_edit::apply`. Opening stays by value (it pauses the run through `run_update::act`).
 - Help pages (2026-12-04): `help_edit::update` is 193,680 bytes before and 31,952 bytes after the in-place
   `help_edit::apply`. `help_ui::show` still takes the help state by value, so it gets a clone, as before.
+- Prompts tab (2026-12-04): `prompts_ui::update` is 192,736 bytes before and 48,096 bytes after the in-place
+  `prompts_ui::apply`. The run steps stay by value in `update` because they call `prompt_run::update`.

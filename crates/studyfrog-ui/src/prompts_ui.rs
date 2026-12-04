@@ -70,58 +70,62 @@ pub enum PromptsEffect {
     WriteReply(String),
 }
 
-fn say(state: State, kind: NoticeKind, text: String) -> (State, Vec<Effect>) {
-    (
-        State {
-            notice: Some(Notice { kind, text }),
-            ..state
-        },
-        Vec::new(),
-    )
+fn say(state: &mut State, kind: NoticeKind, text: String) {
+    state.notice = Some(Notice { kind, text });
 }
 
-/// Handle the Prompts tab.
+/// Handle the Prompts tab. The run steps call the run module by value and stay here; every other
+/// message is applied in place by [`apply`].
 pub fn update(state: State, msg: PromptsMsg) -> (State, Vec<Effect>) {
+    match msg {
+        PromptsMsg::Run(m) => crate::prompt_run::update(state, m),
+        other => {
+            let mut state = state;
+            let fx = apply(&mut state, other);
+            (state, fx)
+        }
+    }
+}
+
+/// Applies a message from the Prompts tab to the state and returns its effects.
+fn apply(state: &mut State, msg: PromptsMsg) -> Vec<Effect> {
     match msg {
         PromptsMsg::Save(id) => {
             let picks = state.prompts_view.picks.clone();
-            (
-                state,
-                vec![Effect::Prompts(PromptsEffect::Export(vec![id], picks))],
-            )
+            vec![Effect::Prompts(PromptsEffect::Export(vec![id], picks))]
         }
         PromptsMsg::SaveAll => {
             let ids = PROMPTS.iter().map(|p| p.id).collect();
             let picks = state.prompts_view.picks.clone();
-            (
-                state,
-                vec![Effect::Prompts(PromptsEffect::Export(ids, picks))],
-            )
+            vec![Effect::Prompts(PromptsEffect::Export(ids, picks))]
         }
         PromptsMsg::Category(category) => {
-            let mut state = state;
             state.prompts_view.category = category;
-            (state, Vec::new())
+            Vec::new()
         }
         PromptsMsg::Query(query) => {
-            let mut state = state;
             state.prompts_view.query = query;
-            (state, Vec::new())
+            Vec::new()
         }
         PromptsMsg::Pick(key, at) => {
-            let mut state = state;
             let picks = &mut state.prompts_view.picks;
             picks.retain(|(k, _)| k != key);
             picks.push((key.to_owned(), at));
-            (state, Vec::new())
+            Vec::new()
         }
-        PromptsMsg::Run(m) => crate::prompt_run::update(state, m),
-        PromptsMsg::Saved(Ok(Some(text))) => say(state, NoticeKind::Info, text),
-        PromptsMsg::Saved(Ok(None)) => (state, Vec::new()),
-        PromptsMsg::Saved(Err(e)) => say(
-            state,
-            NoticeKind::Error,
-            format!("Could not save the prompts: {e}"),
-        ),
+        PromptsMsg::Run(_) => Vec::new(), // handled by update, which runs the run module by value
+        PromptsMsg::Saved(Ok(Some(text))) => {
+            say(state, NoticeKind::Info, text);
+            Vec::new()
+        }
+        PromptsMsg::Saved(Ok(None)) => Vec::new(),
+        PromptsMsg::Saved(Err(e)) => {
+            say(
+                state,
+                NoticeKind::Error,
+                format!("Could not save the prompts: {e}"),
+            );
+            Vec::new()
+        }
     }
 }
