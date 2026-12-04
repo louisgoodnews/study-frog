@@ -186,6 +186,6 @@ pub fn serve<C>(
 /// A fresh token: 32 random bytes from the system, as hex.
 pub fn ephemeral_token() -> std::io::Result<String> {
     let mut bytes = [0u8; 32];
-    std::fs::File::open("/dev/urandom")?.read_exact(&mut bytes)?;
+    getrandom::fill(&mut bytes).map_err(|e| std::io::Error::other(e.to_string()))?;
     Ok(bytes.iter().map(|b| format!("{b:02x}")).collect())
 }

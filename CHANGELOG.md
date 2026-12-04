@@ -39,6 +39,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Fixed
 - **The workspace builds and passes clippy on Windows (`GAP-012`)**: unix-only code and unix-only tests are gated with `cfg(unix)`; the gate's clippy step passes on Windows, the full gate still runs on Linux.
+- **Creating an item works on Windows (`BUG-0066`, `BUG-0065`)**: the random id bytes come from `getrandom` (the system RNG) instead of `/dev/urandom`, which Windows does not have; the same change covers the MCP token.
 
 ### Changed
 - **Folders updates change the state in place (`BUG-0064`, DEC-0027 step 1)**: `folders_ui::apply` takes `&mut State` and returns only the effects, split into `folders_ui/create.rs` and `folders_ui/moves.rs`. Opening an item keeps the by-value path. The stack overflow is not fixed yet.

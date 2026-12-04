@@ -35,6 +35,7 @@ toml.workspace = true
 ron.workspace = true
 zip.workspace = true
 sha2.workspace = true
+getrandom.workspace = true
 
 [dev-dependencies]
 lopdf.workspace = true
