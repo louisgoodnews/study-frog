@@ -1,0 +1,85 @@
+---
+id: TASK-0335
+type: task
+title: "Convert the 51 functions over 100 KB to in-place state updates"
+status: in-progress
+resolution: null
+priority: high
+story: null
+milestone: null
+blocked_by: []
+blocks: []
+relates_to: [BUG-0064, GAP-012]
+duplicate_of: null
+references: [crates/studyfrog-ui/src/chrome.rs, crates/studyfrog-ui/src/editor.rs, crates/studyfrog-ui/src/history.rs, .cargo/config.toml]
+commits: []
+pull_requests: []
+labels: [windows, ui, perf]
+created: 2026-12-04
+updated: 2026-12-04
+---
+
+# TASK-0335: Convert the 51 functions over 100 KB to in-place state updates
+
+Part of BUG-0064. A debug build gives every by-value `State` temporary its own stack slot, so each
+function that passes `State` by value carries a frame of up to about 225 KB. This task converts the
+functions listed below to take `&mut State` (an in-place `apply`) and keeps the wrapper by value where
+the function calls another module by value. The target is the 1 MB main-thread stack run in BUG-0064;
+the 100 KB cutoff is a working threshold, not a measured limit.
+
+Each function is worked on in its own git worktree and merged serially into `merge/agentic-starter`
+after build, clippy and the lib tests pass (52 of 52 at the time of writing).
+
+Functions over 100 KB (measured 2026-12-04, debug build):
+
+- `history::go` (224.8 KB)
+- `rehearsal_edit::update` (223.6 KB)
+- `planner::exam_sched::update_impl` (214.2 KB)
+- `transfer_ui::update` (214.0 KB)
+- `vault::tick` (207.6 KB)
+- `library_bulk::update` (196.0 KB)
+- `stack_view_ui::update` (194.5 KB)
+- `help_edit::update` (193.7 KB)
+- `editor::update` (193.4 KB)
+- `prompt_run::update` (193.1 KB)
+- `prompts_ui::update` (192.7 KB)
+- `nav::navigate` (192.6 KB)
+- `run_update::update` (177.2 KB)
+- `setup::memory::update` (176.4 KB)
+- `modal::update` (176.3 KB)
+- `view::wizard::update::update` (175.7 KB)
+- `vault_ui::vault_opened` (165.3 KB)
+- `agent_ui::calls::connections_group` (164.9 KB)
+- `mcp_client_ui::update` (160.2 KB)
+- `hooks::around` (146.7 KB)
+- `setup::mock_exam::format_modal::update` (146.3 KB)
+- `poll_ui::vault_polled` (145.7 KB)
+- `planner_reviews::update` (144.7 KB)
+- `agent_chat::send_chat_message` (144.5 KB)
+- `browse::update` (144.2 KB)
+- `run_update::choice::update` (144.1 KB)
+- `help_ui::update` (143.7 KB)
+- `planner_rehearse::memory` (143.7 KB)
+- `setup::mock_exam::update` (143.6 KB)
+- `setup::case::check::submit` (131.6 KB)
+- `learn_editor::update` (130.8 KB)
+- `library_ui::update` (130.3 KB)
+- `mcp_ui::applied` (129.5 KB)
+- `agent_run::send_wiki` (129.1 KB)
+- `agent_run::chat` (128.5 KB)
+- `planner::update_one` (128.2 KB)
+- `editor_save::flush_before` (128.1 KB)
+- `reminder_ui::arrived` (127.9 KB)
+- `editor::loaded` (119.9 KB)
+- `editor_save::save` (115.6 KB)
+- `vault::open_group` (113.1 KB)
+- `import_ui::update` (113.0 KB)
+- `modal::click_toast` (112.9 KB)
+- `agent_types::progress::built` (112.9 KB)
+- `planner_reviews::open_stack` (112.5 KB)
+- `agent_ui::update` (112.4 KB)
+- `agent_ui::calls::exam_group` (112.0 KB)
+- `diary_ui::update_diary` (112.0 KB)
+- `chrome::update` (111.8 KB)
+- `setup::case::update` (111.6 KB)
+- `achievements::update` (100.6 KB)
