@@ -93,7 +93,7 @@ fn plural(n: usize) -> String {
     format!("{n} item{}", if n == 1 { "" } else { "s" })
 }
 
-fn done(mut state: State, result: Result<Box<BulkDone>, String>) -> (State, Vec<Effect>) {
+fn done(state: &mut State, result: Result<Box<BulkDone>, String>) -> Vec<Effect> {
     let lib = &mut state.library;
     (lib.confirm_delete, lib.confirm_keys) = (false, false);
     lib.stale = true;
@@ -108,25 +108,24 @@ fn done(mut state: State, result: Result<Box<BulkDone>, String>) -> (State, Vec<
             lib.undo = Some(d.undo);
             state.vault = Some(d.info);
             notice(
-                &mut state,
+                state,
                 NoticeKind::Info,
                 format!("Changed {}{skipped}.", plural(d.changed)),
             );
-            let reload = crate::browse::reload(&state.browser.selection);
-            (state, reload)
+            crate::browse::reload(&state.browser.selection)
         }
         Err(e) => {
             notice(
-                &mut state,
+                state,
                 NoticeKind::Error,
                 format!("Could not change the items: {e}"),
             );
-            (state, Vec::new())
+            Vec::new()
         }
     }
 }
 
-fn open_filter(mut state: State, name: &str) -> State {
+fn open_filter(state: &mut State, name: &str) {
     let found = state
         .library
         .filters
@@ -137,29 +136,37 @@ fn open_filter(mut state: State, name: &str) -> State {
         state.library.search.query = f.query;
         state.library.search.mode = SearchMode::Query;
     }
-    state
 }
 
-fn save_current(mut state: State) -> (State, Vec<Effect>) {
+fn save_current(state: &mut State) -> Vec<Effect> {
     let name = state.library.filter_name.trim().to_owned();
     let query = match state.library.search.mode {
         SearchMode::Query => state.library.search.query.clone(),
         SearchMode::Standard => {
-            let q = crate::library_search::effective(&state).unwrap_or_default();
+            let q = crate::library_search::effective(&*state).unwrap_or_default();
             studyfrog_core::query_print::print_query(&q)
         }
     };
     if let Some(why) = studyfrog_config::filters::name_problem(&name) {
-        notice(&mut state, NoticeKind::Error, format!("Not saved: {why}."));
-        return (state, Vec::new());
+        notice(state, NoticeKind::Error, format!("Not saved: {why}."));
+        return Vec::new();
     }
-    let effect = Effect::Library(LibraryEffect::SaveFilter(SavedFilter { name, query }));
-    (state, vec![effect])
+    vec![Effect::Library(LibraryEffect::SaveFilter(SavedFilter {
+        name,
+        query,
+    }))]
 }
 
-/// Handle a message of the selection, the bulk bar or the saved filters.
+/// Handle a message of the selection, the bulk bar or the saved filters. Every change is applied in
+/// place by [`apply`]; the library's other modules take the state by reference, so none stays here.
 pub fn update(state: State, msg: BulkMsg) -> (State, Vec<Effect>) {
     let mut state = state;
+    let fx = apply(&mut state, msg);
+    (state, fx)
+}
+
+/// Applies a message of the selection, the bulk bar or the saved filters to the state.
+fn apply(state: &mut State, msg: BulkMsg) -> Vec<Effect> {
     match msg {
         BulkMsg::Select(uid, on) => {
             if on {
@@ -167,6 +174,7 @@ pub fn update(state: State, msg: BulkMsg) -> (State, Vec<Effect>) {
             } else {
                 state.library.selected.remove(&uid);
             }
+            Vec::new()
         }
         BulkMsg::SelectAll(on) => {
             let lib = &mut state.library;
@@ -175,71 +183,85 @@ pub fn update(state: State, msg: BulkMsg) -> (State, Vec<Effect>) {
             } else {
                 Default::default()
             };
+            Vec::new()
         }
         BulkMsg::Apply(BulkEdit::Delete) if !state.library.confirm_delete => {
             state.library.confirm_delete = true;
+            Vec::new()
         }
         BulkMsg::Apply(edit) if !state.library.selected.is_empty() => {
-            let effect = Effect::Library(LibraryEffect::Bulk(selected(&state), edit));
-            return (state, vec![effect]);
+            vec![Effect::Library(LibraryEffect::Bulk(selected(state), edit))]
         }
-        BulkMsg::Apply(_) => {}
-        BulkMsg::AskDelete(on) => state.library.confirm_delete = on,
-        BulkMsg::AskAssignKeys(on) => state.library.confirm_keys = on,
+        BulkMsg::Apply(_) => Vec::new(),
+        BulkMsg::AskDelete(on) => {
+            state.library.confirm_delete = on;
+            Vec::new()
+        }
+        BulkMsg::AskAssignKeys(on) => {
+            state.library.confirm_keys = on;
+            Vec::new()
+        }
         BulkMsg::AssignKeys => {
             state.library.confirm_keys = false;
-            return (state, vec![Effect::Library(LibraryEffect::AssignKeys)]);
+            vec![Effect::Library(LibraryEffect::AssignKeys)]
         }
         BulkMsg::MoveOne(uid, edit) => {
-            return (
-                state,
-                vec![Effect::Library(LibraryEffect::Bulk(vec![uid], edit))],
-            );
+            vec![Effect::Library(LibraryEffect::Bulk(vec![uid], edit))]
         }
-        BulkMsg::Done(result) => return done(state, result),
-        BulkMsg::Undo => {
-            if let Some(snapshot) = state.library.undo.take() {
-                return (state, vec![Effect::Library(LibraryEffect::Undo(snapshot))]);
-            }
-        }
+        BulkMsg::Done(result) => done(state, result),
+        BulkMsg::Undo => match state.library.undo.take() {
+            Some(snapshot) => vec![Effect::Library(LibraryEffect::Undo(snapshot))],
+            None => Vec::new(),
+        },
         BulkMsg::Undone(Ok(info)) => {
             state.vault = Some(*info);
             state.library.stale = true;
-            notice(&mut state, NoticeKind::Info, "Undone.".to_owned());
-            let reload = crate::browse::reload(&state.browser.selection);
-            return (state, reload);
+            notice(state, NoticeKind::Info, "Undone.".to_owned());
+            crate::browse::reload(&state.browser.selection)
         }
-        BulkMsg::Undone(Err(e)) => notice(
-            &mut state,
-            NoticeKind::Error,
-            format!("Could not undo: {e}"),
-        ),
+        BulkMsg::Undone(Err(e)) => {
+            notice(state, NoticeKind::Error, format!("Could not undo: {e}"));
+            Vec::new()
+        }
         BulkMsg::FiltersLoaded(Ok((list, why))) => {
             state.library.filters = list;
             state.library.filters_problem = why;
+            Vec::new()
         }
-        BulkMsg::FiltersLoaded(Err(e)) => notice(&mut state, NoticeKind::Error, e),
-        BulkMsg::FilterName(text) => state.library.filter_name = text,
-        BulkMsg::TagInput(text) => state.library.tag_input = text,
-        BulkMsg::SaveFilter => return save_current(state),
+        BulkMsg::FiltersLoaded(Err(e)) => {
+            notice(state, NoticeKind::Error, e);
+            Vec::new()
+        }
+        BulkMsg::FilterName(text) => {
+            state.library.filter_name = text;
+            Vec::new()
+        }
+        BulkMsg::TagInput(text) => {
+            state.library.tag_input = text;
+            Vec::new()
+        }
+        BulkMsg::SaveFilter => save_current(state),
         BulkMsg::DeleteFilter(name) => {
-            return (
-                state,
-                vec![Effect::Library(LibraryEffect::DeleteFilter(name))],
-            );
+            vec![Effect::Library(LibraryEffect::DeleteFilter(name))]
         }
-        BulkMsg::OpenFilter(name) => return (open_filter(state, &name), Vec::new()),
+        BulkMsg::OpenFilter(name) => {
+            open_filter(state, &name);
+            Vec::new()
+        }
         BulkMsg::FiltersSaved(Ok(list)) => {
             state.library.filters = list;
             state.library.filter_name.clear();
+            Vec::new()
         }
-        BulkMsg::FiltersSaved(Err(e)) => notice(
-            &mut state,
-            NoticeKind::Error,
-            format!("Could not save the filter: {e}"),
-        ),
+        BulkMsg::FiltersSaved(Err(e)) => {
+            notice(
+                state,
+                NoticeKind::Error,
+                format!("Could not save the filter: {e}"),
+            );
+            Vec::new()
+        }
     }
-    (state, Vec::new())
 }
 
 /// Keep the selection to rows that still exist after a load.
