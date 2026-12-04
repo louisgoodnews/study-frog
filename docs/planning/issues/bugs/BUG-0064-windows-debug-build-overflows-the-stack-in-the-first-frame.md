@@ -135,3 +135,5 @@ In progress. Bisect not yet done.
   result is in `pdf_export_result.rs`. The duplicated submit code is now the shared `handle_submit`.
 - PDF rearrange (2026-12-04): `pdf_arrange_ui::update` (about 305 KB) is replaced by `pdf_arrange_ui::apply`, in place;
   the plan edits are in `pdf_arrange_edit.rs` and the run outcomes in `pdf_arrange_run.rs`.
+- PDF links and drafts (2026-12-04): `pdf_link_ui::update` (about 128 KB) and `pdf_draft_ui::update` (about 98 KB) are
+  replaced by `apply` functions, in place.

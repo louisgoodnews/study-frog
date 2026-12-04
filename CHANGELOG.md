@@ -17,6 +17,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Changed
 - **PDF rearrange applies in place (`BUG-0064`, DEC-0027)**: `pdf_arrange_ui::apply` takes `&mut State`; the plan edits are in `pdf_arrange_edit.rs` and the run outcomes in `pdf_arrange_run.rs`.
+- **PDF links and drafts apply in place (`BUG-0064`, DEC-0027)**: `pdf_link_ui::apply` and `pdf_draft_ui::apply` take `&mut State`.
 - **PDF export dialog applies in place (`BUG-0064`, DEC-0027)**: `pdf_export_ui::apply` and the export result (`pdf_export_result.rs`) take `&mut State`.
 - **PDF library changes apply in place (`BUG-0064`, DEC-0027)**: `pdf_library_ui::apply` takes `&mut State`.
 - **PDF strokes and handwriting review apply in place (`BUG-0064`, DEC-0027)**: `pdf_ui/ink/apply.rs` and `pdf_ui/review.rs` take `&mut State`; the ink geometry stays in `pdf_ui/ink.rs`.
