@@ -33,6 +33,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Due reminders apply in place (`BUG-0064`, TASK-0335, DEC-0027)**: `reminder_ui::arrived_in_place` takes `&mut State` and uses `notify::push_in_place`; the frame drops from about 128 KB to about 32 KB on the debug build.
 - **Diary prompt applies in place (`BUG-0064`, TASK-0335, DEC-0027)**: `diary_prompt::update_*` take `&mut State` and the diary router applies them in place; the frame drops from about 112 KB to about 32 KB on the debug build.
 - **Notifications and search focus apply in place (`BUG-0064`, TASK-0335, DEC-0027)**: `notify::apply` and `notify::loaded`, and `chrome::focus::apply`, take `&mut State`; `chrome::update` keeps only the quit and history steps by value. The frame drops from about 112 KB to about 64 KB on the debug build.
+- **Help screen applies in place (`BUG-0064`, TASK-0335, DEC-0027)**: `help_ui::apply` and `help_edit::apply` take `&mut State`; leaving the screen and the tutorial stay by value in `update`. The frame drops from about 144 KB to about 64 KB on the debug build.
 - **Teachers and subjects apply in place (`BUG-0064`, DEC-0027)**: `subjects_ui::apply` takes `&mut State`; `update` wraps it.
 - **Profiles apply in place (`BUG-0064`, DEC-0027)**: `profile_ui::apply` takes `&mut State`; a finished profile switch stays by value.
 - **Performance explorer applies in place (`BUG-0064`, DEC-0027)**: `explorer_ui::apply` takes `&mut State`; practising items and the retention change stay by value.

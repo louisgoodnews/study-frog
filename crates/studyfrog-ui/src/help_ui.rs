@@ -73,58 +73,52 @@ pub(crate) fn show(help: HelpState, page: PageRef, remember: bool) -> HelpState 
     }
 }
 
-fn with(state: State, help: HelpState) -> (State, Vec<Effect>) {
-    (State { help, ..state }, Vec::new())
-}
-
 fn load() -> Vec<Effect> {
     vec![Effect::Help(HelpEffect::Load)]
 }
 
 /// Go to the help screen at `page`, remembering where the user came from.
 pub fn open_at(state: State, page: PageRef) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = open_at_in_place(&mut state, page);
+    (state, fx)
+}
+
+fn open_at_in_place(state: &mut State, page: PageRef) -> Vec<Effect> {
     let came_from = match state.screen {
         Screen::Help => state.help.came_from,
         other => Some(other),
     };
-    let help = show(state.help.clone(), page, state.screen == Screen::Help);
-    let help = HelpState { came_from, ..help };
-    let effects = if state.vault.is_some() {
+    let remember = state.screen == Screen::Help;
+    let help = show(state.help.clone(), page, remember);
+    state.help = HelpState { came_from, ..help };
+    state.screen = Screen::Help;
+    if state.vault.is_some() {
         load()
     } else {
         Vec::new()
-    };
-    let state = State {
-        screen: Screen::Help,
-        help,
-        ..state
-    };
-    (state, effects)
+    }
 }
 
-fn link(state: State, target: String) -> (State, Vec<Effect>) {
+fn link(state: &mut State, target: String) -> Vec<Effect> {
     match resolve(&target, &state.help.user) {
-        Some(page) => open_at(state, page),
+        Some(page) => open_at_in_place(state, page),
         None => {
-            let text = format!("No help page is called \"{target}\".");
-            let notice = Some(Notice {
+            state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text,
+                text: format!("No help page is called \"{target}\"."),
             });
-            (State { notice, ..state }, Vec::new())
+            Vec::new()
         }
     }
 }
 
-fn back(state: State) -> (State, Vec<Effect>) {
+fn back(state: &mut State) -> Vec<Effect> {
     let mut help = state.help.clone();
-    match help.back.pop() {
-        Some(page) => {
-            let help = show(help, page, false);
-            with(state, help)
-        }
-        None => (state, Vec::new()),
+    if let Some(page) = help.back.pop() {
+        state.help = show(help, page, false);
     }
+    Vec::new()
 }
 
 fn leave(state: State) -> (State, Vec<Effect>) {
@@ -137,20 +131,13 @@ fn leave(state: State) -> (State, Vec<Effect>) {
     crate::nav::navigate(state, to)
 }
 
-fn searched(state: State, text: String) -> (State, Vec<Effect>) {
+fn searched(state: &mut State, text: String) {
     let hits = search(&text, &state.help.user);
-    let help = HelpState {
-        search: text,
-        hits,
-        ..state.help.clone()
-    };
-    with(state, help)
+    state.help.search = text;
+    state.help.hits = hits;
 }
 
-fn loaded(
-    state: State,
-    result: Result<Vec<studyfrog_service::help::UserPage>, String>,
-) -> (State, Vec<Effect>) {
+fn loaded(state: &mut State, result: Result<Vec<studyfrog_service::help::UserPage>, String>) {
     match result {
         Ok(user) => {
             let help = HelpState {
@@ -159,38 +146,54 @@ fn loaded(
             };
             let page = current(&help);
             let hits = search(&help.search, &help.user);
-            let help = HelpState {
+            state.help = HelpState {
                 hits,
                 ..show(help, page, false)
             };
-            with(state, help)
         }
         Err(e) => {
-            let text = format!("Your help pages could not be read: {e}");
-            let notice = Some(Notice {
+            state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text,
+                text: format!("Your help pages could not be read: {e}"),
             });
-            (State { notice, ..state }, Vec::new())
         }
     }
 }
 
-/// Handle a message of the help screen.
+/// Handle a message of the help screen. Leaving the screen and the tutorial call their modules by
+/// value and stay here; every other message is applied in place by [`apply`].
 pub fn update(state: State, msg: HelpMsg) -> (State, Vec<Effect>) {
     match msg {
-        HelpMsg::ForScreen => {
-            let id = page_for(&state).to_owned();
-            open_at(state, PageRef::Supplied(id))
+        HelpMsg::Leave => leave(state),
+        HelpMsg::Tutorial(m) => crate::tutorial::update(state, m),
+        msg => {
+            let mut state = state;
+            let fx = apply(&mut state, msg);
+            (state, fx)
         }
-        HelpMsg::Open(page) => open_at(state, page),
+    }
+}
+
+/// Applies a message of the help screen to the state and returns its effects.
+fn apply(state: &mut State, msg: HelpMsg) -> Vec<Effect> {
+    match msg {
+        HelpMsg::ForScreen => {
+            let id = page_for(&*state).to_owned();
+            open_at_in_place(state, PageRef::Supplied(id))
+        }
+        HelpMsg::Open(page) => open_at_in_place(state, page),
         HelpMsg::Link(target) => link(state, target),
         HelpMsg::Back => back(state),
-        HelpMsg::Leave => leave(state),
-        HelpMsg::Search(text) => searched(state, text),
-        HelpMsg::Loaded(result) => loaded(state, result),
-        HelpMsg::Tutorial(m) => crate::tutorial::update(state, m),
-        edit => crate::help_edit::update(state, edit),
+        HelpMsg::Search(text) => {
+            searched(state, text);
+            Vec::new()
+        }
+        HelpMsg::Loaded(result) => {
+            loaded(state, result);
+            Vec::new()
+        }
+        HelpMsg::Leave | HelpMsg::Tutorial(_) => Vec::new(), // handled by update
+        edit => crate::help_edit::apply(state, edit),
     }
 }
 

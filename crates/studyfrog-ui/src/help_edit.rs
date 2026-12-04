@@ -8,15 +8,8 @@ use crate::help_types::{HelpEffect, HelpMsg, PageEdit};
 use crate::help_ui::{current, show, text_of};
 use crate::state::{Notice, NoticeKind, State};
 
-/// Handle the messages about writing pages. Every change is applied in place by [`apply`].
-pub fn update(state: State, msg: HelpMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
-}
-
 /// Applies a message about writing pages to the state and returns its effects.
-fn apply(state: &mut State, msg: HelpMsg) -> Vec<Effect> {
+pub(crate) fn apply(state: &mut State, msg: HelpMsg) -> Vec<Effect> {
     match msg {
         HelpMsg::New => new_page(state),
         HelpMsg::Copy => copy_page(state),

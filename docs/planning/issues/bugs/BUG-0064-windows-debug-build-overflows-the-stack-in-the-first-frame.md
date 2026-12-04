@@ -197,3 +197,5 @@ In progress. Bisect not yet done.
   handlers in `diary_prompt` now take `&mut State` and the router applies them in place.
 - Chrome (2026-12-04, second pass): `chrome::update` is 111,760 bytes before and 63,856 bytes after. Notifications and
   search focus are in place. Quit and history stay by value (`flush_before`, `history::go` and `nav::navigate`).
+- Help screen (2026-12-04): `help_ui::update` is 143,744 bytes before and 63,872 bytes after. Leaving the screen
+  (`nav::navigate`) and the tutorial stay by value; the page handlers and `help_edit` are in place.
