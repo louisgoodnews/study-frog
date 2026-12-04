@@ -75,3 +75,15 @@ In progress. Bisect not yet done.
 - So the router only moves the overflow. The fix that removes the cause is to stop moving `State` through
   update functions: feature updates take `&mut State` and return only the effects. That is EPIC-086, and it needs
   its decision record before it is built.
+
+## Measurements (DEC-0027 step 1, 2026-12-04)
+
+- `folders_ui::update` now takes `&mut State` in `apply` (`folders_ui/create.rs`, `folders_ui/moves.rs`). Only `Open`
+  keeps a by-value path. It builds and passes the 1 MB check the same way, so the crash moves again.
+- Stack addresses at each level (a local's address, printed at entry): `update` to `hooks::around` is about 274 KB,
+  `around` to `step` about 28 KB, `step` to the tools group about 72 KB, the tools group to the Folders wrapper about
+  49 KB, and the wrapper to `apply` about 3.5 KB. So `hooks::around`'s own frame, and the by-value wrappers around
+  `step`, are the largest, not the leaves.
+- Sizes: `Effect` 368 bytes, `FoldersMsg` 264 bytes, `FolderEffect` 56 bytes. Leaf arms are not the problem.
+- Next: convert `hooks::around` and `after` to `&mut State`, then the group wrappers in `route.rs`, outermost first, and
+  re-measure with the same probes.

@@ -19,6 +19,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **The workspace builds and passes clippy on Windows (`GAP-012`)**: unix-only code and unix-only tests are gated with `cfg(unix)`; the gate's clippy step passes on Windows, the full gate still runs on Linux.
 
 ### Changed
+- **Folders updates change the state in place (`BUG-0064`, DEC-0027 step 1)**: `folders_ui::apply` takes `&mut State` and returns only the effects, split into `folders_ui/create.rs` and `folders_ui/moves.rs`. Opening an item keeps the by-value path. The stack overflow is not fixed yet.
 - **The update step routes each message to a group function (`BUG-0064`)**: `update/route.rs` picks the group, and `step` makes one call, so `step` no longer holds every arm. The stack overflow is not fixed: it moves into the feature update functions, which still pass `State` by value (EPIC-086).
 - **The update step is split by message family (`BUG-0064`)**: `update::step` routes each family to its own function in `update/vault.rs`, `update/browse.rs`, `update/rehearsal.rs` and `update/import.rs`; the arms are the same as before. The stack overflow in the first debug frame is not fixed yet.
 - **Inline unit tests moved to `tests/` directories (`GAP-011`)**: 22 modules keep their tests in `<module>/tests/mod.rs`, with the same module paths.
