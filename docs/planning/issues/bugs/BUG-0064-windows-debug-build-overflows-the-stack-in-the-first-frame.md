@@ -137,3 +137,6 @@ In progress. Bisect not yet done.
   the plan edits are in `pdf_arrange_edit.rs` and the run outcomes in `pdf_arrange_run.rs`.
 - PDF links and drafts (2026-12-04): `pdf_link_ui::update` (about 128 KB) and `pdf_draft_ui::update` (about 98 KB) are
   replaced by `apply` functions, in place.
+- PDF marks and note-making (2026-12-04): `pdf_marks_ui::update` (about 191 KB) and `pdf_extract_ui::update` (about 207 KB)
+  are replaced by `apply` functions, in place. Pictures are in `pdf_extract_pictures.rs`, making marks in
+  `pdf_marks_make.rs`. The viewer's remaining by-value calls are `open` and `pdf_split_ui`.

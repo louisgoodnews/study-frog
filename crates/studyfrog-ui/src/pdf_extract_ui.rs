@@ -1,31 +1,32 @@
-//! The "make a note from this PDF" form in the viewer. Pure.
+//! The "make a note from this PDF" form in the viewer. Pure; works on the state in place. The pictures and snapshots
+//! are in `pdf_extract_pictures.rs`.
+
+use studyfrog_store::pdf_notes::SourcedItem;
 
 use crate::effect::Effect;
+use crate::pdf_extract_pictures::{ask_pictures, pictures_saved, snapshot, snapshot_saved};
 use crate::pdf_extract_types::{ExtractForm, ExtractMsg, Made};
 use crate::pdf_select::selected_text;
-use crate::pdf_types::{PdfEffect, PdfView};
-use crate::pdf_ui::{fail_value as fail, with};
+use crate::pdf_types::PdfEffect;
+use crate::pdf_ui::fail;
 use crate::state::{Notice, NoticeKind, State};
-use studyfrog_pdf::render::PageRect;
-use studyfrog_store::pdf_notes::SourcedItem;
 
 /// The effect that lists what was made from the PDF.
 pub fn ask_sourced(path: &str) -> Effect {
     Effect::Pdf(PdfEffect::LoadSourced(path.to_owned()))
 }
 
-fn edit(state: State, f: impl FnOnce(ExtractForm) -> ExtractForm) -> (State, Vec<Effect>) {
-    let view = state.pdf.clone().map(|v| PdfView {
-        mark_to_delete: None,
-        extract: f(v.extract.clone()),
-        ..v
-    });
-    (State { pdf: view, ..state }, Vec::new())
+fn edit(state: &mut State, f: impl FnOnce(ExtractForm) -> ExtractForm) -> Vec<Effect> {
+    if let Some(v) = state.pdf.as_mut() {
+        v.mark_to_delete = None;
+        v.extract = f(v.extract.clone());
+    }
+    Vec::new()
 }
 
-fn make(state: State) -> (State, Vec<Effect>) {
-    let Some(view) = state.pdf.clone() else {
-        return (state, Vec::new());
+fn make(state: &mut State) -> Vec<Effect> {
+    let Some(view) = state.pdf.as_ref() else {
+        return Vec::new();
     };
     let form = view.extract.clone();
     if form.folder.is_empty() {
@@ -52,76 +53,57 @@ fn make(state: State) -> (State, Vec<Effect>) {
             Vec::new()
         },
     });
-    let extract = ExtractForm { busy: true, ..form };
-    (with(state, PdfView { extract, ..view }), vec![ask])
+    if let Some(v) = state.pdf.as_mut() {
+        v.extract = ExtractForm { busy: true, ..form };
+    }
+    vec![ask]
 }
 
-fn made(state: State, result: Made) -> (State, Vec<Effect>) {
-    let Some(view) = state.pdf.clone() else {
-        return (state, Vec::new());
+fn made(state: &mut State, result: Made) -> Vec<Effect> {
+    let Some(path) = state.pdf.as_ref().map(|v| v.path.clone()) else {
+        return Vec::new();
     };
-    let extract = ExtractForm {
-        busy: false,
-        ..view.extract.clone()
-    };
+    if let Some(v) = state.pdf.as_mut() {
+        v.extract.busy = false;
+    }
     match result {
         Ok(done) => {
-            let (info, path) = *done;
-            let notice = Some(Notice {
+            let (info, made) = *done;
+            state.vault = Some(info);
+            state.notice = Some(Notice {
                 kind: NoticeKind::Info,
-                text: format!("Made the note {path}."),
+                text: format!("Made the note {made}."),
             });
-            let ask = ask_sourced(&view.path);
-            let state = State {
-                vault: Some(info),
-                notice,
-                ..with(
-                    state,
-                    PdfView {
-                        mark_to_delete: None,
-                        extract: ExtractForm {
-                            title: String::new(),
-                            ..extract
-                        },
-                        ..view
-                    },
-                )
-            };
-            (state, vec![ask])
+            if let Some(v) = state.pdf.as_mut() {
+                v.mark_to_delete = None;
+                v.extract.title = String::new();
+            }
+            vec![ask_sourced(&path)]
         }
-        Err(e) => {
-            let (state, effects) = fail(state, format!("Could not make the note: {e}"));
-            (with(state, PdfView { extract, ..view }), effects)
-        }
+        Err(e) => fail(state, format!("Could not make the note: {e}")),
     }
 }
 
 fn sourced(
-    state: State,
+    state: &mut State,
     path: String,
     result: Result<Vec<SourcedItem>, String>,
-) -> (State, Vec<Effect>) {
-    let Some(view) = state.pdf.clone().filter(|v| v.path == path) else {
-        return (state, Vec::new());
+) -> Vec<Effect> {
+    let Some(v) = state.pdf.as_mut().filter(|v| v.path == path) else {
+        return Vec::new();
     };
     match result {
-        Ok(items) => (
-            with(
-                state,
-                PdfView {
-                    mark_to_delete: None,
-                    sourced: items,
-                    ..view
-                },
-            ),
-            Vec::new(),
-        ),
+        Ok(items) => {
+            v.mark_to_delete = None;
+            v.sourced = items;
+            Vec::new()
+        }
         Err(e) => fail(state, e),
     }
 }
 
-/// Handle the messages about making notes.
-pub fn update(state: State, msg: ExtractMsg) -> (State, Vec<Effect>) {
+/// Applies one note-making message to the state in place and returns its effects.
+pub(crate) fn apply(state: &mut State, msg: ExtractMsg) -> Vec<Effect> {
     match msg {
         ExtractMsg::Folder(f) => edit(state, |x| ExtractForm { folder: f, ..x }),
         ExtractMsg::Last(p) => edit(state, |x| ExtractForm { last: Some(p), ..x }),
@@ -145,86 +127,5 @@ pub fn update(state: State, msg: ExtractMsg) -> (State, Vec<Effect>) {
         ExtractMsg::Make => make(state),
         ExtractMsg::Made(r) => made(state, r),
         ExtractMsg::Sourced(path, r) => sourced(state, path, r),
-    }
-}
-
-fn info(state: State, text: String) -> State {
-    State {
-        notice: Some(Notice {
-            kind: NoticeKind::Info,
-            text,
-        }),
-        ..state
-    }
-}
-
-fn ask_pictures(state: State) -> (State, Vec<Effect>) {
-    let Some(view) = state.pdf.as_ref() else {
-        return (state, Vec::new());
-    };
-    let ask = Effect::Pdf(PdfEffect::SavePictures {
-        path: view.path.clone(),
-        page: view.page,
-    });
-    (state, vec![ask])
-}
-
-fn add_pictures(state: State, mut paths: Vec<String>) -> State {
-    let view = state.pdf.clone().map(|v| {
-        let mut all = v.extract.pictures.clone();
-        paths.retain(|p| !all.contains(p));
-        all.extend(paths);
-        PdfView {
-            mark_to_delete: None,
-            extract: ExtractForm {
-                pictures: all,
-                ..v.extract.clone()
-            },
-            ..v
-        }
-    });
-    State { pdf: view, ..state }
-}
-
-fn pictures_saved(state: State, result: Result<Vec<String>, String>) -> (State, Vec<Effect>) {
-    match result {
-        Ok(paths) if paths.is_empty() => (
-            info(state, "This page has no pictures to save.".to_owned()),
-            Vec::new(),
-        ),
-        Ok(paths) => {
-            let text = format!("Saved {} pictures into assets.", paths.len());
-            (info(add_pictures(state, paths), text), Vec::new())
-        }
-        Err(e) => fail(state, format!("Could not save the pictures: {e}")),
-    }
-}
-
-fn snapshot(state: State, rect: PageRect) -> (State, Vec<Effect>) {
-    let Some(view) = state.pdf.clone() else {
-        return (state, Vec::new());
-    };
-    let extract = ExtractForm {
-        snapshot_mode: false,
-        ..view.extract.clone()
-    };
-    let ask = Effect::Pdf(PdfEffect::SaveRegion {
-        path: view.path.clone(),
-        page: view.page,
-        rect,
-    });
-    (with(state, PdfView { extract, ..view }), vec![ask])
-}
-
-fn snapshot_saved(state: State, result: Result<String, String>) -> (State, Vec<Effect>) {
-    match result {
-        Ok(path) => (
-            info(
-                add_pictures(state, vec![path.clone()]),
-                format!("Saved the snapshot as {path}."),
-            ),
-            Vec::new(),
-        ),
-        Err(e) => fail(state, format!("Could not save the snapshot: {e}")),
     }
 }

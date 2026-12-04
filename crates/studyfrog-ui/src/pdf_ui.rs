@@ -30,26 +30,6 @@ pub(crate) fn fail(state: &mut State, text: String) -> Vec<Effect> {
     Vec::new()
 }
 
-/// By-value forms for the viewer modules not yet applied in place (they import these names).
-pub(crate) fn with(state: State, view: PdfView) -> State {
-    State {
-        pdf: Some(view),
-        ..state
-    }
-}
-
-pub(crate) fn fail_value(state: State, text: String) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = fail(&mut state, text);
-    (state, fx)
-}
-
-pub(crate) fn go_to_value(state: State, page: usize) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = go_to(&mut state, page);
-    (state, fx)
-}
-
 /// Open a PDF file in the viewer.
 pub fn open(state: State, path: String, page: usize) -> (State, Vec<Effect>) {
     let (mut state, mut effects) = crate::nav::navigate(state, Screen::Pdf);
@@ -121,8 +101,6 @@ pub fn update(state: State, msg: PdfMsg) -> (State, Vec<Effect>) {
         PdfMsg::OpenCrop(a) => crate::pdf_split_ui::open_crop(state, a),
         PdfMsg::CloseSplit => crate::pdf_split_ui::close_split(state),
         PdfMsg::SetSplitRatio(r) => crate::pdf_split_ui::set_split_ratio(state, r),
-        PdfMsg::Extract(m) => crate::pdf_extract_ui::update(state, m),
-        PdfMsg::Marks(m) => crate::pdf_marks_ui::update(state, m),
         m => {
             let mut state = state;
             let fx = apply::apply(&mut state, m);

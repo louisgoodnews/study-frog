@@ -1,150 +1,80 @@
-//! Highlights and notes in the viewer: making, editing and removing them. Pure; every change asks
-//! the worker to write the notes file.
+//! Highlights and notes in the viewer: making, editing and removing them. Pure; every change asks the worker to write
+//! the notes file. Works on the state in place; making a mark is in `pdf_marks_make.rs`.
 
-use studyfrog_config::pdf_marks::{MARK_COLORS, MarkKind, MarkRect, PdfMark, next_mark_id};
+use studyfrog_config::pdf_marks::MARK_COLORS;
 
 use crate::effect::Effect;
 use crate::pdf_mark_types::{MarkMsg, MarkSet};
-use crate::pdf_select::{line_rects, selected_text};
-use crate::pdf_types::{PdfEffect, PdfView};
-use crate::pdf_ui::{fail_value as fail, go_to_value as go_to, with};
+use crate::pdf_marks_make::{highlight, place_note};
+use crate::pdf_types::PdfEffect;
+use crate::pdf_ui::{fail, go_to};
 use crate::state::State;
 
 /// Size of the square a note occupies, in points.
 pub const NOTE_SIZE: f32 = 16.0;
 
-fn save(view: &PdfView) -> Vec<Effect> {
-    vec![Effect::Pdf(PdfEffect::SaveMarks {
-        path: view.path.clone(),
-        marks: view.marks.clone(),
-    })]
+/// The effect that saves the open file's marks.
+pub(crate) fn save(state: &State) -> Vec<Effect> {
+    state.pdf.as_ref().map_or_else(Vec::new, |view| {
+        vec![Effect::Pdf(PdfEffect::SaveMarks {
+            path: view.path.clone(),
+            marks: view.marks.clone(),
+        })]
+    })
 }
 
-fn changed(state: State, view: PdfView) -> (State, Vec<Effect>) {
-    let effects = save(&view);
-    (with(state, view), effects)
-}
-
-fn loaded(
-    state: State,
-    path: String,
-    result: Result<Box<MarkSet>, String>,
-) -> (State, Vec<Effect>) {
-    let Some(view) = state.pdf.clone().filter(|v| v.path == path) else {
-        return (state, Vec::new());
+fn loaded(state: &mut State, path: String, result: Result<Box<MarkSet>, String>) -> Vec<Effect> {
+    let Some(view) = state.pdf.as_mut().filter(|v| v.path == path) else {
+        return Vec::new();
     };
     match result {
         Ok(set) => {
             let (marks, marks_now) = *set;
-            (
-                with(
-                    state,
-                    PdfView {
-                        marks,
-                        marks_now,
-                        ..view
-                    },
-                ),
-                Vec::new(),
-            )
+            view.marks = marks;
+            view.marks_now = marks_now;
+            Vec::new()
         }
         Err(e) => fail(state, e),
     }
 }
 
-fn highlight(state: State) -> (State, Vec<Effect>) {
-    let Some(mut view) = state.pdf.clone() else {
-        return (state, Vec::new());
-    };
-    let Some(text) = view.text.clone().filter(|_| !view.selection.is_empty()) else {
-        return (state, Vec::new());
-    };
-    let covered = selected_text(&text.words, &view.selection).replace('\n', " ");
-    let mark = PdfMark {
-        id: next_mark_id(&view.marks),
-        page: view.page,
-        kind: MarkKind::Highlight,
-        color: view.color.clone(),
-        rects: line_rects(&text.words, &view.selection),
-        covered,
-        note: String::new(),
-    };
-    view.marks_now.push(Some(mark.page));
-    view.marks.push(mark);
-    view.selection.clear();
-    view.side = crate::pdf_types::Side::Notes;
-    changed(state, view)
-}
-
-fn place_note(state: State, x: f32, y: f32) -> (State, Vec<Effect>) {
-    let Some(mut view) = state.pdf.clone() else {
-        return (state, Vec::new());
-    };
-    let mark = PdfMark {
-        id: next_mark_id(&view.marks),
-        page: view.page,
-        kind: MarkKind::Note,
-        color: view.color.clone(),
-        rects: vec![MarkRect {
-            x,
-            y,
-            width: NOTE_SIZE,
-            height: NOTE_SIZE,
-        }],
-        covered: String::new(),
-        note: String::new(),
-    };
-    view.marks_now.push(Some(mark.page));
-    view.marks.push(mark);
-    view.placing_note = false;
-    view.side = crate::pdf_types::Side::Notes;
-    changed(state, view)
-}
-
-fn edit(state: State, id: u32, note: String) -> (State, Vec<Effect>) {
-    let Some(mut view) = state.pdf.clone() else {
-        return (state, Vec::new());
+fn edit(state: &mut State, id: u32, note: String) -> Vec<Effect> {
+    let Some(view) = state.pdf.as_mut() else {
+        return Vec::new();
     };
     match view.marks.iter_mut().find(|m| m.id == id) {
         Some(m) if m.note != note => m.note = note,
-        _ => return (state, Vec::new()),
+        _ => return Vec::new(),
     }
-    changed(state, view)
+    save(state)
 }
 
 /// Show or clear the delete confirmation of a mark. Nothing is saved for this.
-fn set_pending(state: State, id: Option<u32>) -> (State, Vec<Effect>) {
-    let Some(mut view) = state.pdf.clone() else {
-        return (state, Vec::new());
-    };
-    view.mark_to_delete = id;
-    (
-        State {
-            pdf: Some(view),
-            ..state
-        },
-        Vec::new(),
-    )
+fn set_pending(state: &mut State, id: Option<u32>) -> Vec<Effect> {
+    if let Some(v) = state.pdf.as_mut() {
+        v.mark_to_delete = id;
+    }
+    Vec::new()
 }
 
-fn delete(state: State, id: u32) -> (State, Vec<Effect>) {
-    let Some(mut view) = state.pdf.clone() else {
-        return (state, Vec::new());
+fn delete(state: &mut State, id: u32) -> Vec<Effect> {
+    let Some(view) = state.pdf.as_mut() else {
+        return Vec::new();
     };
     let Some(at) = view.marks.iter().position(|m| m.id == id) else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     view.mark_to_delete = None;
     view.marks.remove(at);
     if at < view.marks_now.len() {
         view.marks_now.remove(at);
     }
-    changed(state, view)
+    save(state)
 }
 
-fn jump(state: State, id: u32) -> (State, Vec<Effect>) {
+fn jump(state: &mut State, id: u32) -> Vec<Effect> {
     let Some(view) = state.pdf.as_ref() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let at = view.marks.iter().position(|m| m.id == id);
     let page = at.and_then(|i| {
@@ -154,14 +84,35 @@ fn jump(state: State, id: u32) -> (State, Vec<Effect>) {
             .flatten()
             .or(Some(view.marks[i].page))
     });
-    page.map_or((state.clone(), Vec::new()), |p| go_to(state, p))
+    match page {
+        Some(p) => go_to(state, p),
+        None => Vec::new(),
+    }
 }
 
-/// Handle the messages about marks.
-pub fn update(state: State, msg: MarkMsg) -> (State, Vec<Effect>) {
+fn recolor(state: &mut State, name: String) -> Vec<Effect> {
+    if let (true, Some(v)) = (
+        MARK_COLORS.iter().any(|(n, _)| *n == name),
+        state.pdf.as_mut(),
+    ) {
+        v.color = name;
+    }
+    Vec::new()
+}
+
+fn toggle_note_mode(state: &mut State) -> Vec<Effect> {
+    if let Some(v) = state.pdf.as_mut() {
+        v.mark_to_delete = None;
+        v.placing_note = !v.placing_note;
+    }
+    Vec::new()
+}
+
+/// Applies one mark message to the state in place and returns its effects.
+pub(crate) fn apply(state: &mut State, msg: MarkMsg) -> Vec<Effect> {
     match msg {
         MarkMsg::Loaded(path, result) => loaded(state, path, result),
-        MarkMsg::Saved(Ok(())) => (state, Vec::new()),
+        MarkMsg::Saved(Ok(())) => Vec::new(),
         MarkMsg::Saved(Err(e)) => fail(state, format!("Could not save the notes: {e}")),
         MarkMsg::Highlight => highlight(state),
         MarkMsg::Color(name) => recolor(state, name),
@@ -173,21 +124,4 @@ pub fn update(state: State, msg: MarkMsg) -> (State, Vec<Effect>) {
         MarkMsg::Delete(id) => delete(state, id),
         MarkMsg::Jump(id) => jump(state, id),
     }
-}
-
-fn recolor(state: State, name: String) -> (State, Vec<Effect>) {
-    if !MARK_COLORS.iter().any(|(n, _)| *n == name) {
-        return (state, Vec::new());
-    }
-    let view = state.pdf.clone().map(|v| PdfView { color: name, ..v });
-    (State { pdf: view, ..state }, Vec::new())
-}
-
-fn toggle_note_mode(state: State) -> (State, Vec<Effect>) {
-    let view = state.pdf.clone().map(|v| PdfView {
-        mark_to_delete: None,
-        placing_note: !v.placing_note,
-        ..v
-    });
-    (State { pdf: view, ..state }, Vec::new())
 }
