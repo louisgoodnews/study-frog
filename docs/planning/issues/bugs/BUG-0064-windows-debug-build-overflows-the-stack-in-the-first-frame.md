@@ -184,3 +184,5 @@ In progress. Bisect not yet done.
   `transfer_ui::apply`. The CSV steps stay by value (they call `transfer_csv::update`).
 - Stack page (2026-12-04): `stack_view_ui::update` is 194,544 bytes before and 95,936 bytes after the in-place
   `stack_view_ui::apply`. Goals save, goals saved, presentation and format switch stay by value.
+- Tool servers (2026-12-04): `mcp_client_ui::update` is 160,176 bytes before and 48,080 bytes after the in-place
+  `mcp_client_ui::apply`. The tool-call messages stay by value (they call `mcp_tool_calls::update`).
