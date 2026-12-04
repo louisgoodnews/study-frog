@@ -116,4 +116,6 @@ In progress. Bisect not yet done.
 - Calendar (2026-12-04): `planner::update_one` is about 128 KB (was about 597 KB); the state-only messages moved to
   `planner_apply.rs`. Still large: `exam_sched::update_impl` about 214 KB, `planner_reviews::update` about 145 KB,
   `planner_rehearse::memory` about 144 KB.
+- Diary (2026-12-04): `diary_ui::update_diary` is about 112 KB (was about 547 KB); the state changes are in
+  `diary_apply.rs` and `diary_settings_apply.rs`. The prompt messages stay by value in `diary_ui.rs`.
 
