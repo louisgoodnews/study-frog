@@ -1,4 +1,5 @@
-//! Closing the Create dialog without losing what the user wrote: it asks first when something is written. Pure.
+//! Closing the Create dialog without losing what the user wrote: it asks first when something is written. Works on the
+//! state in place.
 
 use studyfrog_core::event::Difficulty;
 use studyfrog_core::priority::Priority;
@@ -17,39 +18,40 @@ pub fn is_dirty(f: &CreateForm) -> bool {
         || f.reminders != [1440]
 }
 
-fn ask(state: State, on: bool) -> (State, Vec<Effect>) {
-    let modal = match &state.modal {
-        Some(Modal::Create(f)) => Some(Modal::Create(CreateForm {
+fn ask(state: &mut State, on: bool) -> Vec<Effect> {
+    if let Some(Modal::Create(f)) = &state.modal {
+        let next = CreateForm {
             confirm_discard: on,
             ..f.clone()
-        })),
-        other => other.clone(),
-    };
-    (State { modal, ..state }, Vec::new())
+        };
+        state.modal = Some(Modal::Create(next));
+    }
+    Vec::new()
 }
 
 /// Close the dialog: at once when nothing is written, else ask; asking again (Escape, the close button)
 /// withdraws the question.
-pub fn close(state: State) -> (State, Vec<Effect>) {
-    match &state.modal {
-        Some(Modal::Create(f)) if f.confirm_discard => ask(state, false),
-        Some(Modal::Create(f)) if !f.busy && is_dirty(f) => ask(state, true),
-        _ => discard(state),
+pub fn close(state: &mut State) -> Vec<Effect> {
+    let (asked, dirty, busy) = match &state.modal {
+        Some(Modal::Create(f)) => (f.confirm_discard, is_dirty(f), f.busy),
+        _ => (false, false, false),
+    };
+    if asked {
+        ask(state, false)
+    } else if !busy && dirty {
+        ask(state, true)
+    } else {
+        discard(state)
     }
 }
 
 /// 'Keep editing': go back to the form.
-pub fn keep_editing(state: State) -> (State, Vec<Effect>) {
+pub fn keep_editing(state: &mut State) -> Vec<Effect> {
     ask(state, false)
 }
 
 /// 'Discard': close the dialog and lose what was written.
-pub fn discard(state: State) -> (State, Vec<Effect>) {
-    (
-        State {
-            modal: None,
-            ..state
-        },
-        Vec::new(),
-    )
+pub fn discard(state: &mut State) -> Vec<Effect> {
+    state.modal = None;
+    Vec::new()
 }

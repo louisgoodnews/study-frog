@@ -1,4 +1,4 @@
-//! Handling modal messages for stack marking and unmarking (ADR 0011, TASK-0217).
+//! Handling modal messages for stack marking and unmarking (ADR 0011, TASK-0217). Works on the state in place.
 
 use studyfrog_service::bulk::Snapshot;
 
@@ -25,31 +25,26 @@ fn toast_info(title: String) -> Toast {
     }
 }
 
-/// Handle stack mark modal messages.
-pub fn update(state: State, msg: ModalMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
+fn error(state: &mut State, text: String) -> Vec<Effect> {
+    state.notice = Some(Notice {
+        kind: NoticeKind::Error,
+        text,
+    });
+    Vec::new()
+}
+
+/// Applies one stack mark modal message to the state in place and returns its effects.
+pub(crate) fn apply(state: &mut State, msg: ModalMsg) -> Vec<Effect> {
     match msg {
-        ModalMsg::AskUnmark(folder) => (
-            state,
-            vec![Effect::StackMark(StackMarkEffect::PlanUnmark(folder))],
-        ),
+        ModalMsg::AskUnmark(folder) => vec![Effect::StackMark(StackMarkEffect::PlanUnmark(folder))],
         ModalMsg::UnmarkPlanLoaded(Ok(plan)) => {
             state.modal = Some(Modal::ConfirmUnmark(plan));
-            (state, Vec::new())
+            Vec::new()
         }
-        ModalMsg::UnmarkPlanLoaded(Err(e)) => {
-            state.notice = Some(Notice {
-                kind: NoticeKind::Error,
-                text: e,
-            });
-            (state, Vec::new())
-        }
+        ModalMsg::UnmarkPlanLoaded(Err(e)) => error(state, e),
         ModalMsg::ConfirmUnmark(folder) => {
             state.modal = None;
-            (
-                state,
-                vec![Effect::StackMark(StackMarkEffect::Unmark(folder))],
-            )
+            vec![Effect::StackMark(StackMarkEffect::Unmark(folder))]
         }
         ModalMsg::Unmarked(Ok((info, snap, plan))) => {
             state.modal = None;
@@ -66,83 +61,58 @@ pub fn update(state: State, msg: ModalMsg) -> (State, Vec<Effect>) {
                 format!("Made \"{}\" a normal folder", plan.title),
                 snap,
             ));
-            (state, Vec::new())
+            Vec::new()
         }
-        ModalMsg::Unmarked(Err(e)) => {
-            state.notice = Some(Notice {
-                kind: NoticeKind::Error,
-                text: e,
-            });
-            (state, Vec::new())
-        }
-        ModalMsg::MarkAsStack(folder) => (
-            state,
-            vec![Effect::StackMark(StackMarkEffect::Mark(folder))],
-        ),
+        ModalMsg::Unmarked(Err(e)) => error(state, e),
+        ModalMsg::MarkAsStack(folder) => vec![Effect::StackMark(StackMarkEffect::Mark(folder))],
         ModalMsg::Marked(Ok((info, snap, created))) => {
             state.vault = Some(info);
             state.toasts.push(toast_undo(
                 format!("Made \"{}\" a stack", created.title),
                 snap,
             ));
-            (state, Vec::new())
+            Vec::new()
         }
-        ModalMsg::Marked(Err(e)) => {
-            state.notice = Some(Notice {
-                kind: NoticeKind::Error,
-                text: e,
-            });
-            (state, Vec::new())
-        }
-        ModalMsg::UndoMark(snap) => (state, vec![Effect::StackMark(StackMarkEffect::Undo(snap))]),
+        ModalMsg::Marked(Err(e)) => error(state, e),
+        ModalMsg::UndoMark(snap) => vec![Effect::StackMark(StackMarkEffect::Undo(snap))],
         ModalMsg::MarkUndone(Ok(info)) => {
             state.vault = Some(info);
             state
                 .toasts
                 .push(toast_info("Reverted folder change".to_owned()));
-            (state, Vec::new())
+            Vec::new()
         }
-        ModalMsg::MarkUndone(Err(e)) => {
-            state.notice = Some(Notice {
-                kind: NoticeKind::Error,
-                text: e,
-            });
-            (state, Vec::new())
-        }
+        ModalMsg::MarkUndone(Err(e)) => error(state, e),
         ModalMsg::CreatedFolder(Ok((info, name))) => {
             state.modal = None;
             state.vault = Some(info);
             state
                 .toasts
                 .push(toast_info(format!("Created folder \"{name}\"")));
-            (state, Vec::new())
+            Vec::new()
         }
-        ModalMsg::CreatedFolder(Err(e)) => {
-            state.notice = Some(Notice {
-                kind: NoticeKind::Error,
-                text: e,
-            });
-            (state, Vec::new())
-        }
+        ModalMsg::CreatedFolder(Err(e)) => error(state, e),
         ModalMsg::SetAnswerType(answer_type) => {
             if let Some(Modal::Create(f)) = &state.modal {
-                state.modal = Some(Modal::Create(crate::modal_types::CreateForm {
+                let next = crate::modal_types::CreateForm {
                     answer_type,
                     error: None,
                     ..f.clone()
-                }));
+                };
+                state.modal = Some(Modal::Create(next));
             }
-            (state, Vec::new())
+            Vec::new()
         }
         ModalMsg::SetIsStack(is_stack) => {
             if let Some(Modal::Create(f)) = &state.modal {
-                state.modal = Some(Modal::Create(crate::modal_types::CreateForm {
+                let next = crate::modal_types::CreateForm {
                     is_stack,
                     ..f.clone()
-                }));
+                };
+                state.modal = Some(Modal::Create(next));
             }
-            (state, Vec::new())
+            Vec::new()
         }
-        _ => (state, Vec::new()),
+        _ => Vec::new(),
     }
 }

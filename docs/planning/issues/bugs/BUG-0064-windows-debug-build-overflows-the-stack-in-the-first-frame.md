@@ -120,4 +120,7 @@ In progress. Bisect not yet done.
   `diary_apply.rs` and `diary_settings_apply.rs`. The prompt messages stay by value in `diary_ui.rs`.
 - Homework (2026-12-04): `homework_update::update` is about 32 KB (was about 519 KB); every arm is a pure state change,
   now in `homework_apply.rs` and `homework_submit.rs`.
+- Modal (2026-12-04): `modal::update` is about 176 KB (was about 515 KB), `modal_mark::update` about 10 KB (was about
+  297 KB), `modal_discard` and the create dialog are in place. The remaining router frame is the tutorial and the toast
+  clicks, which still call their modules by value; each by-value call costs about three `State` copies in a debug build.
 
