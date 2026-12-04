@@ -48,116 +48,102 @@ pub enum SubjectsMsg {
     SetTeacher(String, Option<String>),
 }
 
-fn failed(state: State, text: String) -> (State, Vec<Effect>) {
-    let notice = Some(Notice {
+fn failed(state: &mut State, text: String) -> Vec<Effect> {
+    state.notice = Some(Notice {
         kind: NoticeKind::Error,
         text,
     });
-    (State { notice, ..state }, Vec::new())
+    Vec::new()
 }
 
-/// Store a changed book.
-fn changed(state: State, book: SubjectBook, keep: SubjectsState) -> (State, Vec<Effect>) {
-    let subjects = SubjectsState { ..keep };
-    (
-        State { subjects, ..state },
-        vec![Effect::Vault(EffectVault::SaveSubjects(book))],
-    )
+/// Store a changed book. The state keeps the book it has until the save reads it back.
+fn save(book: SubjectBook) -> Vec<Effect> {
+    vec![Effect::Vault(EffectVault::SaveSubjects(book))]
 }
 
-/// Handle the messages of the subjects section.
-pub fn update(state: State, msg: SubjectsMsg) -> (State, Vec<Effect>) {
-    let s = state.subjects.clone();
-    let mut book = s.book.clone();
+fn add_teacher(state: &mut State) -> Vec<Effect> {
+    let name = state.subjects.teacher_draft.trim().to_owned();
+    if name.is_empty() {
+        return failed(state, "Type the teacher's name first.".to_owned());
+    }
+    let mut book = state.subjects.book.clone();
+    book.teachers.push(name);
+    if let Some(why) = book_problem(&book) {
+        state.subjects.teacher_error = Some(why);
+        return Vec::new();
+    }
+    state.subjects.teacher_draft = String::new();
+    state.subjects.teacher_error = None;
+    save(book)
+}
+
+fn add_subject(state: &mut State) -> Vec<Effect> {
+    let name = state.subjects.subject_draft.trim().to_owned();
+    if name.is_empty() {
+        return failed(state, "Type the subject's name first.".to_owned());
+    }
+    let mut book = state.subjects.book.clone();
+    book.subjects.push(Subject {
+        name,
+        teacher: state.subjects.subject_teacher.clone(),
+    });
+    if let Some(why) = book_problem(&without_unknown_teachers(&book)) {
+        state.subjects.subject_error = Some(why);
+        return Vec::new();
+    }
+    state.subjects.subject_draft = String::new();
+    state.subjects.subject_error = None;
+    save(book)
+}
+
+/// Applies one subjects message to the state in place and returns its effects.
+pub fn apply(state: &mut State, msg: SubjectsMsg) -> Vec<Effect> {
     match msg {
         SubjectsMsg::Loaded(Ok((book, error))) => {
-            let subjects = SubjectsState { book, error, ..s };
-            (State { subjects, ..state }, Vec::new())
+            state.subjects.book = book;
+            state.subjects.error = error;
+            Vec::new()
         }
         SubjectsMsg::Loaded(Err(e)) => failed(state, e),
-        SubjectsMsg::TeacherDraft(t) => draft(
-            state,
-            SubjectsState {
-                teacher_draft: t,
-                teacher_error: None,
-                ..s
-            },
-        ),
-        SubjectsMsg::SubjectDraft(t) => draft(
-            state,
-            SubjectsState {
-                subject_draft: t,
-                subject_error: None,
-                ..s
-            },
-        ),
-        SubjectsMsg::SubjectTeacher(t) => draft(
-            state,
-            SubjectsState {
-                subject_teacher: t,
-                ..s
-            },
-        ),
-        SubjectsMsg::AddTeacher => {
-            let name = s.teacher_draft.trim().to_owned();
-            if name.is_empty() {
-                return failed(state, "Type the teacher's name first.".to_owned());
-            }
-            book.teachers.push(name);
-            if let Some(why) = book_problem(&book) {
-                let teacher_error = Some(why);
-                return draft(state, SubjectsState { teacher_error, ..s });
-            }
-            changed(
-                state,
-                book,
-                SubjectsState {
-                    teacher_draft: String::new(),
-                    teacher_error: None,
-                    ..s
-                },
-            )
+        SubjectsMsg::TeacherDraft(t) => {
+            state.subjects.teacher_draft = t;
+            state.subjects.teacher_error = None;
+            Vec::new()
         }
+        SubjectsMsg::SubjectDraft(t) => {
+            state.subjects.subject_draft = t;
+            state.subjects.subject_error = None;
+            Vec::new()
+        }
+        SubjectsMsg::SubjectTeacher(t) => {
+            state.subjects.subject_teacher = t;
+            Vec::new()
+        }
+        SubjectsMsg::AddTeacher => add_teacher(state),
         SubjectsMsg::RemoveTeacher(name) => {
+            let mut book = state.subjects.book.clone();
             book.teachers.retain(|t| *t != name);
-            changed(state, book, s)
+            save(book)
         }
-        SubjectsMsg::AddSubject => {
-            let name = s.subject_draft.trim().to_owned();
-            if name.is_empty() {
-                return failed(state, "Type the subject's name first.".to_owned());
-            }
-            book.subjects.push(Subject {
-                name,
-                teacher: s.subject_teacher.clone(),
-            });
-            if let Some(why) = book_problem(&without_unknown_teachers(&book)) {
-                let subject_error = Some(why);
-                return draft(state, SubjectsState { subject_error, ..s });
-            }
-            changed(
-                state,
-                book,
-                SubjectsState {
-                    subject_draft: String::new(),
-                    subject_error: None,
-                    ..s
-                },
-            )
-        }
+        SubjectsMsg::AddSubject => add_subject(state),
         SubjectsMsg::RemoveSubject(name) => {
+            let mut book = state.subjects.book.clone();
             book.subjects.retain(|x| x.name != name);
-            changed(state, book, s)
+            save(book)
         }
         SubjectsMsg::SetTeacher(name, teacher) => {
+            let mut book = state.subjects.book.clone();
             if let Some(x) = book.subjects.iter_mut().find(|x| x.name == name) {
                 x.teacher = teacher;
             }
-            changed(state, book, s)
+            save(book)
         }
     }
 }
 
-fn draft(state: State, subjects: SubjectsState) -> (State, Vec<Effect>) {
-    (State { subjects, ..state }, Vec::new())
+/// Handle the messages of the subjects section. The changes are applied in place by [`apply`].
+pub fn update(state: State, msg: SubjectsMsg) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = apply(&mut state, msg);
+    (state, fx)
 }

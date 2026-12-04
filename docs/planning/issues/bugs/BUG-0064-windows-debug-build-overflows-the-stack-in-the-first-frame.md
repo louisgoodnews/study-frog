@@ -160,3 +160,5 @@ In progress. Bisect not yet done.
   in `explorer_ui::apply`, in place; practising items and the retention change still call `reports` by value.
 - Profiles (2026-12-04): `profile_ui::update` (about 242 KB) is about 49 KB. The state changes are in
   `profile_ui::apply`, in place; a finished switch still opens the profile's vault by value.
+- Teachers and subjects (2026-12-04): `subjects_ui::update` (about 227 KB) is about 32 KB, in place via
+  `subjects_ui::apply`. The book is still saved as an effect and kept in state until the save reads it back.
