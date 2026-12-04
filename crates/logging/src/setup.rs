@@ -11,14 +11,19 @@ use crate::config::{Format, LogConfig};
 use crate::directive::parse_directives;
 use crate::error::InitError;
 use crate::filter::ScopeFilter;
+use crate::handle::{LogHandle, open};
 use crate::level::parse_level;
+use crate::live::LiveFilter;
 use crate::sink::open_file;
 
-/// Keeps the file writer alive. Drop it at the end of the program, so pending events are flushed.
+/// Keeps the file writer alive and gives access to the level rules. Drop it at the end of the
+/// program, so pending events are flushed.
 #[must_use = "dropping the guard stops file logging and flushes pending events"]
 pub struct Guard {
     /// The background writer of the file sink, when a file sink is configured.
     pub worker: Option<WorkerGuard>,
+    /// Changes the level rules of the running subscriber.
+    pub handle: LogHandle,
 }
 
 /// Installs the global subscriber for `config`.
@@ -30,9 +35,12 @@ pub struct Guard {
 pub fn init(config: &LogConfig) -> Result<Guard, InitError> {
     let default =
         parse_level(&config.level).ok_or_else(|| InitError::Level(config.level.clone()))?;
-    let filter = ScopeFilter {
+    let handle = open(ScopeFilter {
         rules: parse_directives(&config.directives)?,
         default,
+    });
+    let live = LiveFilter {
+        shared: handle.shared.clone(),
     };
     let (writer, worker) = match &config.file {
         Some(file) => {
@@ -46,13 +54,13 @@ pub fn init(config: &LogConfig) -> Result<Guard, InitError> {
         fmt::layer()
             .with_ansi(io::stderr().is_terminal())
             .with_writer(io::stderr)
-            .with_filter(filter.clone())
+            .with_filter(live.clone())
     });
     let console_json = (config.console && config.format == Format::Json).then(|| {
         fmt::layer()
             .json()
             .with_writer(io::stderr)
-            .with_filter(filter.clone())
+            .with_filter(live.clone())
     });
     let file_text = writer
         .clone()
@@ -61,14 +69,11 @@ pub fn init(config: &LogConfig) -> Result<Guard, InitError> {
             fmt::layer()
                 .with_ansi(false)
                 .with_writer(w)
-                .with_filter(filter.clone())
+                .with_filter(live.clone())
         });
-    let file_json = writer.filter(|_| config.format == Format::Json).map(|w| {
-        fmt::layer()
-            .json()
-            .with_writer(w)
-            .with_filter(filter.clone())
-    });
+    let file_json = writer
+        .filter(|_| config.format == Format::Json)
+        .map(|w| fmt::layer().json().with_writer(w).with_filter(live.clone()));
 
     Registry::default()
         .with(console_text)
@@ -77,5 +82,5 @@ pub fn init(config: &LogConfig) -> Result<Guard, InitError> {
         .with(file_json)
         .try_init()
         .map_err(|_| InitError::AlreadyInitialised)?;
-    Ok(Guard { worker })
+    Ok(Guard { worker, handle })
 }

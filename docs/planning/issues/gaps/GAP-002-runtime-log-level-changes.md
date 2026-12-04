@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [crate-logging, crate-cli]
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # GAP-002: Log levels cannot be changed in a running process
@@ -39,4 +39,9 @@ Diagnosing an intermittent fault means a restart with new settings, which can hi
 
 ## Resolution
 
-Open. It needs a reload handle around the filter layer, and a control channel the cli can reach.
+In progress (2026-12-04). Done: the logging crate has a `LogHandle` (`Guard::handle`) and `set_directives`,
+which change the rules of the running subscriber (DEC-0024; `crates/logging/src/handle.rs`, tests in
+`handle/tests/mod.rs`, including a test that a debug event passes after the change). Still open: a control
+channel the cli can reach, so `studyfrog ctl` or the app can send a directive to the process. Not checked
+on the Linux gate (`scripts/check.sh`), which this Windows session cannot run; the logging crate passes
+`cargo test`, `cargo clippy -D warnings` and `cargo fmt --check` here.

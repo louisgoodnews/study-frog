@@ -7,6 +7,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Added
+- **Log level rules change in a running process (`GAP-002`, DEC-0024, in progress)**: `studyfrog_logging::set_directives` and `Guard::handle` replace the scope rules of the running subscriber; a bad directive changes nothing. The cli control channel is not built yet.
+
 ### Changed
 - **Standard crates from the template replace `studyfrog-log` and `studyfrog-debug` (`TASK-0322`, DEC-0023)**: `crates/logging` (`studyfrog-logging`, on `tracing`, scoped per file, module and crate, JSON or human output, rolling files), `crates/debugging` (`studyfrog-debugging`: crash reports, invariants, snapshots, health checks, plus StudyFrog's scope timers, soft checks, dumps and counters) and `crates/cli` (`studyfrog-cli`, on `clap`: `app`, `config`, `log`, `debug`, `version`, `completions`, text or JSON output). `studyfrog-service` and `studyfrog-ui` log through the `tracing` macros; event targets now follow module paths. The app starts logging at info level on stderr and reads scope directives from `STUDYFROG_LOG`. The template's gaps GAP-001 to GAP-008 came along.
 - **Source checks at the template's limits (`TASK-0321`, DEC-0022)**: `scripts/check.sh` runs `scripts/source/check_source.py`: at most 150 lines per `.rs` file (was 250), a `///` comment and a `docs/src/` page for every top-level item. 5,972 pages were written from existing comments by the new `scripts/source/pages.py`; the 718 oversized files and 2,534 undocumented items that existed on adoption are listed in a shrinking baseline (`scripts/source/baseline.txt`, GAP-009, GAP-010). `scripts/linecount.sh` is removed.
