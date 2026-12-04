@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- **PowerShell gate for Windows (`scripts/check.ps1`, DEC-0026)**: the same steps as `scripts/check.sh`, in the same order, for machines without a Linux shell. The shared build directory is set from DEC-0026 when `CARGO_TARGET_DIR` is unset.
 - **Log level rules change in a running process (`GAP-002`, DEC-0024, in progress)**: `studyfrog_logging::set_directives` and `Guard::handle` replace the scope rules of the running subscriber; a bad directive changes nothing. The cli control channel is not built yet.
 - **Logging configuration from a file and from flags (`GAP-003`)**: `studyfrog --log-config PATH`, `--log-level` and `--log-directives` load and override the logging configuration; flags win over `STUDYFROG_LOG`, which wins over the file.
 - **Span helpers and re-exports in the logging crate (`GAP-004`)**: `request_span` and `command_span` carry an ID into every event inside them; `span`, `Span` and the span macros are re-exported.
