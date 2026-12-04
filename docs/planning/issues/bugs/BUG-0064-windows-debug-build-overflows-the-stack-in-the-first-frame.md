@@ -162,3 +162,6 @@ In progress. Bisect not yet done.
   `profile_ui::apply`, in place; a finished switch still opens the profile's vault by value.
 - Teachers and subjects (2026-12-04): `subjects_ui::update` (about 227 KB) is about 32 KB, in place via
   `subjects_ui::apply`. The book is still saved as an effect and kept in state until the save reads it back.
+- History jumps (2026-12-04): `history::go` is about 225 KB before and 225 KB after the helper change (224,784 bytes now).
+  The frame is the by-value `editor_save::flush_before` and `nav::navigate` calls, not the messages. Converting those is
+  the real fix; it needs the editor and navigation work.

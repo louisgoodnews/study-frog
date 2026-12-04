@@ -157,17 +157,35 @@ pub fn record(state: &mut State, before: Option<Place>) {
     }
 }
 
+/// The message that comes back after the unsaved edits are flushed: go to this place.
+fn go_msg(index: usize) -> Msg {
+    Msg::Chrome(crate::chrome::ChromeMsg::History(HistoryMsg::Go(index)))
+}
+
+/// The message that replays opening a stack once the screen is shown.
+fn replay_stack(folder: String) -> Msg {
+    Msg::Browse(MsgBrowse::Select(Selection::Stack(folder)))
+}
+
+/// The message that replays opening an item once the screen is shown.
+fn replay_item(uid: Uid) -> Msg {
+    Msg::Browse(MsgBrowse::OpenItem(uid))
+}
+
+fn set_replay(state: &mut State, msg: Msg) {
+    state.replay = Some(Box::new(msg));
+}
+
 fn go(state: State, index: usize) -> (State, Vec<Effect>) {
+    let mut state = state;
     let Some(place) = state.history.entries.get(index).cloned() else {
         return (state, Vec::new());
     };
     if place_of(&state).as_ref() == Some(&place) {
-        let mut state = state;
         state.history.at = index;
         return (state, Vec::new());
     }
-    let then = Msg::Chrome(crate::chrome::ChromeMsg::History(HistoryMsg::Go(index)));
-    let (state, waiting) = crate::editor_save::flush_before(state, then);
+    let (state, waiting) = crate::editor_save::flush_before(state, go_msg(index));
     if let Some(effects) = waiting {
         return (state, effects);
     }
@@ -178,13 +196,11 @@ fn go(state: State, index: usize) -> (State, Vec<Effect>) {
         Place::Screen(screen) => crate::nav::navigate(state, screen),
         Place::Stack(folder) => {
             let (mut state, effects) = crate::nav::navigate(state, Screen::Library);
-            state.replay = Some(Box::new(Msg::Browse(MsgBrowse::Select(Selection::Stack(
-                folder,
-            )))));
+            set_replay(&mut state, replay_stack(folder));
             (state, effects)
         }
         Place::Item(uid) => {
-            state.replay = Some(Box::new(Msg::Browse(MsgBrowse::OpenItem(uid))));
+            set_replay(&mut state, replay_item(uid));
             (state, Vec::new())
         }
     }
