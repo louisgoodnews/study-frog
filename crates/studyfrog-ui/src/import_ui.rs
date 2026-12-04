@@ -26,14 +26,10 @@ fn notice(kind: NoticeKind, text: impl Into<String>) -> Option<Notice> {
     })
 }
 
-fn failed(state: State, text: &str) -> (State, Vec<Effect>) {
-    (
-        State {
-            notice: notice(NoticeKind::Error, text),
-            ..state
-        },
-        Vec::new(),
-    )
+/// Sets the error notice and returns no effects.
+fn failed(state: &mut State, text: &str) -> Vec<Effect> {
+    state.notice = notice(NoticeKind::Error, text);
+    Vec::new()
 }
 
 fn stack_of(state: &State) -> Option<String> {
@@ -44,46 +40,40 @@ fn stack_of(state: &State) -> Option<String> {
 }
 
 /// "Add cards" with a registered card type: the text of the front field is the source.
-pub fn add_from_type(state: State) -> (State, Vec<Effect>) {
-    let (Some(folder), Some(type_id)) = (stack_of(&state), state.browser.card_type.clone()) else {
+pub fn add_from_type(mut state: State) -> (State, Vec<Effect>) {
+    let fx = add_from_type_in_place(&mut state);
+    (state, fx)
+}
+
+fn add_from_type_in_place(state: &mut State) -> Vec<Effect> {
+    let (Some(folder), Some(type_id)) = (stack_of(state), state.browser.card_type.clone()) else {
         return failed(state, "Open a stack first.");
     };
     let source = state.browser.draft.front.clone();
     if source.trim().is_empty() {
         return failed(state, "Write the text to make cards from first.");
     }
-    let effect = Effect::Import(EffectImport::CreateFromType {
+    state.notice = None;
+    vec![Effect::Import(EffectImport::CreateFromType {
         folder,
         type_id,
         source,
-    });
-    (
-        State {
-            notice: None,
-            ..state
-        },
-        vec![effect],
-    )
+    })]
 }
 
-fn import_clicked(state: State) -> (State, Vec<Effect>) {
-    let Some(folder) = stack_of(&state) else {
+fn import_clicked(state: &mut State) -> Vec<Effect> {
+    let Some(folder) = stack_of(state) else {
         return failed(state, "Open a stack first.");
     };
     let path = state.browser.import_path.trim().to_owned();
     if path.is_empty() {
         return failed(state, "Choose the file to import first.");
     }
-    (
-        State {
-            notice: None,
-            ..state
-        },
-        vec![Effect::Import(EffectImport::ImportFile { folder, path })],
-    )
+    state.notice = None;
+    vec![Effect::Import(EffectImport::ImportFile { folder, path })]
 }
 
-fn imported(state: State, result: Result<ImportOutcome, String>) -> (State, Vec<Effect>) {
+fn imported(state: &mut State, result: Result<ImportOutcome, String>) -> Vec<Effect> {
     match result {
         Ok(ImportOutcome { info, report }) => {
             let mut text = format!("Created {} card(s).", report.created);
@@ -110,45 +100,42 @@ fn imported(state: State, result: Result<ImportOutcome, String>) -> (State, Vec<
             } else {
                 state.modal.clone()
             };
-            (
-                State {
-                    vault: Some(info),
-                    browser,
-                    modal,
-                    notice: notice(kind, text),
-                    ..state
-                },
-                effects,
-            )
+            state.vault = Some(info);
+            state.browser = browser;
+            state.modal = modal;
+            state.notice = notice(kind, text);
+            effects
         }
         Err(e) => failed(state, &format!("Could not create the cards: {e}")),
     }
 }
 
-/// Handle the import and card-type messages.
-pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
-    let with = |state: State, f: &dyn Fn(Browser) -> Browser| {
-        let browser = f(state.browser.clone());
-        (State { browser, ..state }, Vec::new())
-    };
+/// Handle the import and card-type messages; anything else is returned unchanged.
+pub fn update(mut state: State, msg: Msg) -> (State, Vec<Effect>) {
+    let fx = apply(&mut state, msg);
+    (state, fx)
+}
+
+/// Applies an import or card-type message to the state and returns its effects.
+fn apply(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
-        Msg::Vault(MsgVault::CardTypeChosen(id)) => with(state, &|b| Browser {
-            card_type: id.clone(),
-            ..b
-        }),
-        Msg::Import(MsgImport::ImportPathEdited(path)) => with(state, &|b| Browser {
-            import_path: path.clone(),
-            ..b
-        }),
-        Msg::Import(MsgImport::BrowseImportClicked) => {
-            (state, vec![Effect::Import(EffectImport::PickImportFile)])
+        Msg::Vault(MsgVault::CardTypeChosen(id)) => {
+            state.browser.card_type = id;
+            Vec::new()
         }
-        Msg::Import(MsgImport::ImportFilePicked(Some(path))) => with(state, &|b| Browser {
-            import_path: path.clone(),
-            ..b
-        }),
+        Msg::Import(MsgImport::ImportPathEdited(path)) => {
+            state.browser.import_path = path;
+            Vec::new()
+        }
+        Msg::Import(MsgImport::BrowseImportClicked) => {
+            vec![Effect::Import(EffectImport::PickImportFile)]
+        }
+        Msg::Import(MsgImport::ImportFilePicked(Some(path))) => {
+            state.browser.import_path = path;
+            Vec::new()
+        }
         Msg::Import(MsgImport::ImportClicked) => import_clicked(state),
         Msg::Import(MsgImport::Imported(result)) => imported(state, result),
-        _ => (state, Vec::new()),
+        _ => Vec::new(),
     }
 }

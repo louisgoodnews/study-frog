@@ -200,3 +200,4 @@ In progress. Bisect not yet done.
 - Help screen (2026-12-04): `help_ui::update` is 143,744 bytes before and 63,872 bytes after. Leaving the screen
   (`nav::navigate`) and the tutorial stay by value; the page handlers and `help_edit` are in place.
 - Stack browser (2026-12-04): `browse::update` is 144,160 bytes before and 48,848 after. Selection, search, items, status counts, drafts and the created result are in place (`browse::apply`); adding from a card type stays by value because it calls `import_ui::add_from_type`.
+- Card import (2026-12-04): `import_ui::update` is 112,960 bytes before; the import, card-type and import-result arms are in place. `add_from_type` stays by value because `browse` calls it that way.
