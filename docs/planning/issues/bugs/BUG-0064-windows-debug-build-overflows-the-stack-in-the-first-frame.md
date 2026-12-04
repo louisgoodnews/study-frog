@@ -133,3 +133,5 @@ In progress. Bisect not yet done.
   reached from `pdf_ui/apply.rs`.
 - PDF export (2026-12-04): `pdf_export_ui::update` (about 436 KB) is replaced by `pdf_export_ui::apply`, in place. Its
   result is in `pdf_export_result.rs`. The duplicated submit code is now the shared `handle_submit`.
+- PDF rearrange (2026-12-04): `pdf_arrange_ui::update` (about 305 KB) is replaced by `pdf_arrange_ui::apply`, in place;
+  the plan edits are in `pdf_arrange_edit.rs` and the run outcomes in `pdf_arrange_run.rs`.

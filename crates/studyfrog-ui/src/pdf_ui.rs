@@ -124,7 +124,6 @@ pub fn update(state: State, msg: PdfMsg) -> (State, Vec<Effect>) {
         PdfMsg::Link(m) => crate::pdf_link_ui::update(state, m),
         PdfMsg::Draft(m) => crate::pdf_draft_ui::update(state, m),
         PdfMsg::Extract(m) => crate::pdf_extract_ui::update(state, m),
-        PdfMsg::Arrange(m) => crate::pdf_arrange_ui::update(state, m),
         PdfMsg::Marks(m) => crate::pdf_marks_ui::update(state, m),
         m => {
             let mut state = state;
