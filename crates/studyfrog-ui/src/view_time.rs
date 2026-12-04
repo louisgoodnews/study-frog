@@ -64,8 +64,7 @@ pub fn activity(state: State) -> (State, Vec<Effect>) {
 }
 
 /// A tick passed: add the time since the last one if the user is not idle, and notice edits.
-pub fn tick(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub fn tick(state: &mut State) {
     let now = state.now;
     let edited = state
         .editor
@@ -80,7 +79,6 @@ pub fn tick(state: State) -> (State, Vec<Effect>) {
         t.last_tick = now;
         t.edited |= edited;
     }
-    (state, Vec::new())
 }
 
 /// How long the item's text should take to read at the user's reading speed; `None` for an item without words.

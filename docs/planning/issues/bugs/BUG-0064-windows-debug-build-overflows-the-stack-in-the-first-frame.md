@@ -96,3 +96,16 @@ In progress. Bisect not yet done.
 - Builds, and is rustfmt-clean. `.cargo/config.toml` moved aside (1 MB stack): the app still overflows on the main
   thread at startup, so the crash is not fixed. The by-value group wrappers and the feature updates still move `State`.
 - Next: the group wrappers in `update/route.rs` and the feature updates in route order (DEC-0027).
+
+## Measurements (tick chain, 2026-12-04)
+
+- Frame sizes come from the disassembly of `studyfrog_ui`'s rlib: `llvm-objdump -d` (from rustup `llvm-tools`), reading
+  the `movl $N, %eax` / `subq %rax, %rsp` pair in each prologue. The largest frames are the feature updates, not the
+  leaves: `agent_ui::update` 1,062,576 bytes, `setup::games::update` 622,800, `planner::update_one` 597,248,
+  `diary_ui::update_diary` 546,896, `vault::tick` 414,576 (before this change), `nav::screen_effects` 316,912.
+- `vault::tick` now takes four of its nine callees in place: `poll_ui`, `reminder_ui`, `view_time`, `focus_ui`, plus
+  `editor_leave::expire`. Run on the 1 MB stack (`.cargo/config.toml` moved aside), the app ran 60 seconds with no
+  overflow; before this change it overflowed at startup.
+- Still open: `agent_ui::update` alone reserves about 1 MB, so opening the Agent screen should overflow the 1 MB stack.
+  It is 249 lines (over the 150-line rule) and its arms use by-value `with(state, ...)`. The 4 MB config stays until the
+  large feature updates are converted and each screen is checked.

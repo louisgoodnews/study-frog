@@ -55,23 +55,17 @@ pub fn homework_text(r: &DueHomeworkReminder) -> String {
 
 /// Count ticks while a vault is open and ask for a calendar check on the first and every
 /// [`CHECK_EVERY`]th one.
-pub fn tick(state: State) -> (State, Vec<Effect>) {
+pub fn tick(state: &mut State) -> Vec<Effect> {
     if state.vault.is_none() {
-        return (state, Vec::new());
+        return Vec::new();
     }
     let due_now = state.reminder_ticks.is_multiple_of(CHECK_EVERY);
-    let state = State {
-        reminder_ticks: state.reminder_ticks.wrapping_add(1),
-        ..state
-    };
-    (
-        state,
-        if due_now {
-            vec![Effect::Vault(EffectVault::CheckReminders)]
-        } else {
-            Vec::new()
-        },
-    )
+    state.reminder_ticks = state.reminder_ticks.wrapping_add(1);
+    if due_now {
+        vec![Effect::Vault(EffectVault::CheckReminders)]
+    } else {
+        Vec::new()
+    }
 }
 
 /// Show what came due: a toast and a notification each. A failure is shown too, so a broken

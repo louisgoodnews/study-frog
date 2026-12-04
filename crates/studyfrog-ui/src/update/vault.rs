@@ -72,13 +72,14 @@ pub(super) fn tick_group(state: State, msg: Msg) -> (State, Vec<Effect>) {
 
 /// One tick of every clock in the app. Their effects are gathered in the order they were produced.
 fn tick(state: State) -> (State, Vec<Effect>) {
-    let (state, _) = crate::setup::memory::tick(state);
-    let (state, polled) = crate::poll_ui::tick(state);
-    let (state, more) = crate::reminder_ui::tick(state);
-    let (state, _) = crate::view_time::tick(state);
-    let (state, ended) = crate::run_clock::tick(state);
-    let (state, saved) = crate::editor_save::tick(crate::editor_leave::expire(state));
-    let (state, focus) = crate::focus_ui::tick(state);
+    let (mut state, _) = crate::setup::memory::tick(state);
+    let polled = crate::poll_ui::tick(&mut state);
+    let more = crate::reminder_ui::tick(&mut state);
+    crate::view_time::tick(&mut state);
+    let (mut state, ended) = crate::run_clock::tick(state);
+    crate::editor_leave::expire(&mut state);
+    let (mut state, saved) = crate::editor_save::tick(state);
+    let focus = crate::focus_ui::tick(&mut state);
     let (state, timed) = crate::setup::mock_exam::clock::tick(state);
     (state, [polled, more, ended, saved, focus, timed].concat())
 }

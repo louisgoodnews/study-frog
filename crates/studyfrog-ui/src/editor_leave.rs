@@ -45,11 +45,9 @@ pub fn after(before: Option<Visit>, state: &mut State) {
 }
 
 /// Drop the toasts whose time is up.
-pub fn expire(state: State) -> State {
+pub fn expire(state: &mut State) {
     let now = state.wall_ms;
-    let mut state = state;
     state
         .toasts
         .retain(|t| t.expires_ms.is_none_or(|at| at > now));
-    state
 }

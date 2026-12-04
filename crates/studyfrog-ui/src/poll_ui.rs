@@ -13,17 +13,12 @@ fn notice(kind: NoticeKind, text: impl Into<String>) -> Option<Notice> {
 }
 
 /// About once a second: check the open vault for changes unless a check is running.
-pub fn tick(state: State) -> (State, Vec<Effect>) {
+pub fn tick(state: &mut State) -> Vec<Effect> {
     if state.vault.is_some() && !state.polling {
-        (
-            State {
-                polling: true,
-                ..state
-            },
-            vec![Effect::Vault(EffectVault::PollVault)],
-        )
+        state.polling = true;
+        vec![Effect::Vault(EffectVault::PollVault)]
     } else {
-        (state, Vec::new())
+        Vec::new()
     }
 }
 

@@ -49,22 +49,15 @@ fn record(log: FocusLog) -> Effect {
 }
 
 /// Advance the timer on the clock tick; a finished block is recorded.
-pub fn tick(mut state: State) -> (State, Vec<Effect>) {
+pub fn tick(state: &mut State) -> Vec<Effect> {
     let (now, wall) = (state.now, state.wall_ms);
     let was = state.recall.focus.phase;
     let done = ft::tick(&mut state.recall.focus, now, wall);
     if was != Phase::Work && state.recall.focus.phase == Phase::Work {
-        notice(
-            &mut state,
-            NoticeKind::Info,
-            "The break is over.".to_owned(),
-        );
+        notice(state, NoticeKind::Info, "The break is over.".to_owned());
     }
     let open = state.vault.is_some();
-    (
-        state,
-        done.filter(|_| open).map(record).into_iter().collect(),
-    )
+    done.filter(|_| open).map(record).into_iter().collect()
 }
 
 /// Handle one message.
