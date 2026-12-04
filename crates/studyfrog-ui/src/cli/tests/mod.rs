@@ -56,8 +56,11 @@ fn only_what_was_added_is_read_and_a_rotated_log_is_read_again() {
 
 #[test]
 fn the_paths_report_names_every_directory_and_both_logs() {
-    let report = paths_report(&app_paths(Path::new("/s")));
-    assert!(report.contains("config    /s/config\n"));
-    assert!(report.contains("json log  /s/logs/console.jsonl\n"));
+    let root = Path::new("/s");
+    let report = paths_report(&app_paths(root));
+    let config = root.join("config");
+    let json_log = root.join("logs").join("console.jsonl");
+    assert!(report.contains(&format!("config    {}\n", config.display())));
+    assert!(report.contains(&format!("json log  {}\n", json_log.display())));
     assert_eq!(report.lines().count(), 9);
 }
