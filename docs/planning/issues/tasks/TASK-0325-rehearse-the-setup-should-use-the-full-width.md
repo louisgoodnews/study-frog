@@ -1,0 +1,39 @@
+---
+id: TASK-0325
+type: task
+title: "Rehearse: the setup should use the full width"
+status: backlog
+resolution: null
+priority: medium
+story: null
+milestone: null
+blocked_by: []
+blocks: []
+relates_to: [TASK-0323, TASK-0324]
+duplicate_of: null
+references: []
+commits: []
+pull_requests: []
+labels: [ui]
+created: 2026-12-04
+updated: 2026-12-04
+---
+
+# TASK-0325: Rehearse: the setup should use the full width
+
+## Description
+
+In the Rehearse setup, the content leaves empty borders on the left and right. The setup should populate the full X extent of the window.
+
+Area: `crates/studyfrog-ui/src/view/rehearse*`. Use the same full-width layout as TASK-0323 and TASK-0324.
+
+## Definition of done
+
+- [ ] Code implemented
+- [ ] Unit and integration tests added or updated where the layout is testable
+- [ ] `scripts/check.sh` passes
+- [ ] Screenshots checked at phone and desktop widths
+
+## Resolution
+
+When closed: what was delivered, with links to commits or PRs. When dropped: why.

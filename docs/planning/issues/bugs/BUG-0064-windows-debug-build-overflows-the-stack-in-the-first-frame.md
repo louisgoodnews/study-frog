@@ -1,0 +1,55 @@
+---
+id: BUG-0064
+type: bug
+title: "Windows debug builds overflow the 1 MB main-thread stack in the first UI frame"
+status: in-progress
+resolution: null
+severity: major
+priority: high
+epic: EPIC-085
+story: null
+task: null
+milestone: null
+blocked_by: []
+blocks: []
+relates_to: [GAP-012]
+duplicate_of: null
+references: [crates/studyfrog-ui/src/model.rs, crates/studyfrog-ui/src/view/mod.rs, .cargo/config.toml]
+commits: [6ddc0e5e]
+pull_requests: []
+labels: [windows, ui, perf]
+estimate: 3
+created: 2026-12-04
+updated: 2026-12-04
+---
+
+# BUG-0064: Windows debug builds overflow the 1 MB main-thread stack in the first UI frame
+
+## Steps to reproduce
+
+1. On Windows 11 with the MSVC toolchain (rustc 1.99.1), run `cargo build -p studyfrog-app`.
+2. Run `target\debug\studyfrog.exe`.
+3. The process prints `thread 'main' has overflowed its stack` and exits with `STATUS_STACK_OVERFLOW` (0xc00000fd).
+
+## Evidence
+
+- Logging starts; the CLI and the window setup start; `app_new_with` completes (markers A1 to A6 all printed).
+- The first call into `app_ui` prints, and the overflow happens during that first frame's drawing.
+- The app state structs are small (`Model` 15,952 bytes, `StudyFrogApp` 16,976 bytes), so copying them does not explain it.
+- The starting commit of the logging work (`133ad295`), with only the Windows `cfg` fix in `backup.rs` applied, overflows the same way.
+- A 16 MB and a 4 MB main-thread stack (`/STACK`) both run: the window stays open. So the cause is stack depth in the draw path, not unbounded recursion.
+- The egui harness test `studyfrog-ui --test console` overflows its 2 MB test thread in `the_screen_shows_the_transcript_and_sends_what_is_typed`, which runs the same drawing code.
+
+## Interim fix (committed)
+
+`.cargo/config.toml` reserves a 4 MB stack for `x86_64-pc-windows-msvc` (commit `6ddc0e5e`). This is a workaround: it hides the frame size.
+
+## Real fix (to do)
+
+Find the function or view in the first draw (`model::frame` → `view::draw`) that holds the large frame, shrink it (move large locals to the heap, or split the function), and then remove the interim setting. The target is a clean run with the default 1 MB stack.
+
+Method: add markers around `view::draw`'s screen dispatch, rebuild the UI crate, and bisect until the last marker printed names the frame.
+
+## Status
+
+In progress. Bisect not yet done.

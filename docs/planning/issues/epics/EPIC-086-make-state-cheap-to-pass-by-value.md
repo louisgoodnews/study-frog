@@ -1,0 +1,55 @@
+---
+id: EPIC-086
+type: epic
+title: "Make State cheaper to pass by value"
+status: backlog
+resolution: null
+priority: high
+milestone: null
+blocked_by: []
+blocks: [BUG-0064]
+relates_to: [BUG-0064, GAP-012]
+duplicate_of: null
+references: [crates/studyfrog-ui/src/state.rs, crates/studyfrog-ui/src/update.rs, docs/planning/issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md]
+commits: []
+pull_requests: []
+labels: [windows, ui, perf, architecture]
+created: 2026-12-04
+updated: 2026-12-04
+---
+
+# EPIC-086: Make State cheaper to pass by value
+
+## Summary
+
+The UI state `State` (`crates/studyfrog-ui/src/state.rs`) is about 15.9 KB and has 53 inline fields. Every
+update function takes it by value and returns it, and a debug build copies it at each call and each match arm.
+The first frame on Windows debug builds therefore overflows the 1 MB main-thread stack (BUG-0064). The
+interim fix is a 4 MB stack; this epic removes the cause.
+
+Measured on 2026-12-04: `rehearse` 2752 B, `editor` 1536 B, `agent` 1416 B, `planner` 1360 B, `pdf` 1000 B,
+then `reports` 744 B and smaller fields. Boxing only those five saves about 6 KB and needs about 158 call-site
+changes, so the design needs a decision before work starts.
+
+## Acceptance criteria
+
+- [ ] A decision record in `docs/decisions/` (DEC-NNNN) chooses the approach, with the measured trade-offs
+- [ ] `State` is small enough that the first frame of a debug build runs on the default 1 MB stack on Windows
+- [ ] The interim 4 MB stack in `.cargo/config.toml` is removed
+- [ ] BUG-0064 is closed with a resolution that cites the measurements
+- [ ] Hot paths (update, draw) are measured before and after, per the performance rules
+
+## Resolution
+
+When closed: what was delivered. When dropped: why the work is no longer wanted.
+
+## Notes
+
+Options to weigh in the decision record:
+
+1. Box the large sub-states and keep the by-value update signatures (broad mechanical change).
+2. Pass `&mut State` into update functions instead of moving and returning it (changes every update signature).
+3. Split `State` into sub-states that each update function touches, so a call copies only what it uses.
+
+The 23-group split of `update()` in the working tree does not fix the overflow (group 6 still overflows) and is
+not part of this epic's approach.

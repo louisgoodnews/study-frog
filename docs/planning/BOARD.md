@@ -2,12 +2,16 @@
 
 # Board
 
-749 work items. Closed items stay in the Closed column so their resolution is visible.
+813 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (11)
+## Backlog (74)
 
+- [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
+- [BUG-0065](issues/bugs/BUG-0065-board-view-never-loads-no-randomness-available-error.md) Board view never loads: 'no randomness available' error · bug · high
+- [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
 - [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
+- [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · epic · medium
 - [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
 - [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) Redaction works by type only, not by field name · gap · medium
 - [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 718 source files are over the 150-line limit · gap · medium
@@ -15,15 +19,75 @@
 - [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules · story · medium
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 - [STORY-0271](issues/stories/STORY-0271-adr-speech-runtime.md) ADR: speech runtime, candle against sherpa-onnx · story · medium
+- [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) Ask to keep or discard when cancelling a create dialog · story · medium
+- [STORY-0274](issues/stories/STORY-0274-localize-studyfrog-into-english.md) Localize StudyFrog into English · story · medium
+- [STORY-0275](issues/stories/STORY-0275-localize-studyfrog-into-german.md) Localize StudyFrog into German · story · medium
+- [STORY-0276](issues/stories/STORY-0276-localize-studyfrog-into-french.md) Localize StudyFrog into French · story · medium
+- [STORY-0277](issues/stories/STORY-0277-localize-studyfrog-into-spanish.md) Localize StudyFrog into Spanish · story · medium
+- [STORY-0278](issues/stories/STORY-0278-localize-studyfrog-into-italian.md) Localize StudyFrog into Italian · story · medium
+- [STORY-0279](issues/stories/STORY-0279-localize-studyfrog-into-portuguese.md) Localize StudyFrog into Portuguese · story · medium
+- [STORY-0280](issues/stories/STORY-0280-localize-studyfrog-into-dutch.md) Localize StudyFrog into Dutch · story · medium
+- [STORY-0281](issues/stories/STORY-0281-localize-studyfrog-into-polish.md) Localize StudyFrog into Polish · story · medium
+- [STORY-0282](issues/stories/STORY-0282-localize-studyfrog-into-czech.md) Localize StudyFrog into Czech · story · medium
+- [STORY-0283](issues/stories/STORY-0283-localize-studyfrog-into-slovak.md) Localize StudyFrog into Slovak · story · medium
+- [STORY-0284](issues/stories/STORY-0284-localize-studyfrog-into-hungarian.md) Localize StudyFrog into Hungarian · story · medium
+- [STORY-0285](issues/stories/STORY-0285-localize-studyfrog-into-romanian.md) Localize StudyFrog into Romanian · story · medium
+- [STORY-0286](issues/stories/STORY-0286-localize-studyfrog-into-bulgarian.md) Localize StudyFrog into Bulgarian · story · medium
+- [STORY-0287](issues/stories/STORY-0287-localize-studyfrog-into-greek.md) Localize StudyFrog into Greek · story · medium
+- [STORY-0288](issues/stories/STORY-0288-localize-studyfrog-into-swedish.md) Localize StudyFrog into Swedish · story · medium
+- [STORY-0289](issues/stories/STORY-0289-localize-studyfrog-into-danish.md) Localize StudyFrog into Danish · story · medium
+- [STORY-0290](issues/stories/STORY-0290-localize-studyfrog-into-norwegian.md) Localize StudyFrog into Norwegian · story · medium
+- [STORY-0291](issues/stories/STORY-0291-localize-studyfrog-into-finnish.md) Localize StudyFrog into Finnish · story · medium
+- [STORY-0292](issues/stories/STORY-0292-localize-studyfrog-into-russian.md) Localize StudyFrog into Russian · story · medium
+- [STORY-0293](issues/stories/STORY-0293-localize-studyfrog-into-ukrainian.md) Localize StudyFrog into Ukrainian · story · medium
+- [STORY-0294](issues/stories/STORY-0294-localize-studyfrog-into-turkish.md) Localize StudyFrog into Turkish · story · medium
+- [STORY-0295](issues/stories/STORY-0295-localize-studyfrog-into-arabic.md) Localize StudyFrog into Arabic · story · medium
+- [STORY-0296](issues/stories/STORY-0296-localize-studyfrog-into-hebrew.md) Localize StudyFrog into Hebrew · story · medium
+- [STORY-0297](issues/stories/STORY-0297-localize-studyfrog-into-persian.md) Localize StudyFrog into Persian · story · medium
+- [STORY-0298](issues/stories/STORY-0298-localize-studyfrog-into-hindi.md) Localize StudyFrog into Hindi · story · medium
+- [STORY-0299](issues/stories/STORY-0299-localize-studyfrog-into-bengali.md) Localize StudyFrog into Bengali · story · medium
+- [STORY-0300](issues/stories/STORY-0300-localize-studyfrog-into-urdu.md) Localize StudyFrog into Urdu · story · medium
+- [STORY-0301](issues/stories/STORY-0301-localize-studyfrog-into-chinese-simplified.md) Localize StudyFrog into Chinese (Simplified) · story · medium
+- [STORY-0302](issues/stories/STORY-0302-localize-studyfrog-into-chinese-traditional.md) Localize StudyFrog into Chinese (Traditional) · story · medium
+- [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) Localize StudyFrog into Japanese · story · medium
+- [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) Localize StudyFrog into Korean · story · medium
+- [STORY-0305](issues/stories/STORY-0305-localize-studyfrog-into-vietnamese.md) Localize StudyFrog into Vietnamese · story · medium
+- [STORY-0306](issues/stories/STORY-0306-localize-studyfrog-into-thai.md) Localize StudyFrog into Thai · story · medium
+- [STORY-0307](issues/stories/STORY-0307-localize-studyfrog-into-indonesian.md) Localize StudyFrog into Indonesian · story · medium
+- [STORY-0308](issues/stories/STORY-0308-localize-studyfrog-into-malay.md) Localize StudyFrog into Malay · story · medium
+- [STORY-0309](issues/stories/STORY-0309-localize-studyfrog-into-filipino.md) Localize StudyFrog into Filipino · story · medium
+- [STORY-0310](issues/stories/STORY-0310-localize-studyfrog-into-swahili.md) Localize StudyFrog into Swahili · story · medium
+- [STORY-0311](issues/stories/STORY-0311-localize-studyfrog-into-croatian.md) Localize StudyFrog into Croatian · story · medium
+- [STORY-0312](issues/stories/STORY-0312-localize-studyfrog-into-serbian.md) Localize StudyFrog into Serbian · story · medium
+- [STORY-0313](issues/stories/STORY-0313-localize-studyfrog-into-slovenian.md) Localize StudyFrog into Slovenian · story · medium
+- [STORY-0314](issues/stories/STORY-0314-localize-studyfrog-into-lithuanian.md) Localize StudyFrog into Lithuanian · story · medium
+- [STORY-0315](issues/stories/STORY-0315-localize-studyfrog-into-latvian.md) Localize StudyFrog into Latvian · story · medium
+- [STORY-0316](issues/stories/STORY-0316-localize-studyfrog-into-estonian.md) Localize StudyFrog into Estonian · story · medium
+- [STORY-0317](issues/stories/STORY-0317-localize-studyfrog-into-catalan.md) Localize StudyFrog into Catalan · story · medium
+- [STORY-0318](issues/stories/STORY-0318-localize-studyfrog-into-icelandic.md) Localize StudyFrog into Icelandic · story · medium
+- [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) Explain or rename the Achievements filter tabs (All, Global, stack tabs) · story · medium
+- [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) Rehearse: the setup should use the full width · task · medium
+- [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) Homework: the two panels should expand in Y · task · medium
+- [TASK-0327](issues/tasks/TASK-0327-errors-should-show-an-error-toast-notification.md) Errors should show an error toast notification · task · medium
+- [TASK-0328](issues/tasks/TASK-0328-reports-tab-views-should-expand-in-x-within-the-tabs.md) Reports: tab views should expand in X within the tabs · task · medium
+- [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) Achievements: tab views should expand in X within the tabs · task · medium
+- [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) Prompts: the panels should expand in X · task · medium
+- [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) Settings: the panels in each tab should expand in X · task · medium
+- [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) Help: panels and content should expand in X, with more padding from the scrollbar · task · medium
+- [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) Home: the 'first steps' panel should expand in X · task · medium
+- [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) Hovering the focus timer shows two hints · bug · low
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 - [GAP-008](issues/gaps/GAP-008-app-run-loop.md) The app group only greets; there is no run loop to drive · gap · low
+- [TASK-0323](issues/tasks/TASK-0323-folders-items-in-view-panel-spans-the-full-width.md) Folders: the 'x items in view' panel should span the full width · task · low
+- [TASK-0324](issues/tasks/TASK-0324-items-empty-state-fills-and-centres.md) Items: the 'No items here yet' panel should fill the space and centre its text · task · low
 
 ## Ready (1)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (4)
+## In Progress (5)
 
+- [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
 - [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options · story · high
 - [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) Convert handwriting to a reviewed Markdown note · story · high

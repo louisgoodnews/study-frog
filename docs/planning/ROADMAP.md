@@ -235,4 +235,5 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 
 ## Unscheduled epics
 
-_None._
+- [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · backlog · 0/0 stories closed
+- [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · backlog · 0/46 stories closed
