@@ -20,6 +20,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **History jumps build their messages in helpers (`BUG-0064`, DEC-0027)**: `history::go` builds its replay messages in small helpers; the frame barely changes because the flush and the navigation stay by value.
 - **Editor keep, revert, reload and open-link apply in place (`BUG-0064`, DEC-0027)**: `editor::apply` takes `&mut State`; `update` stays by value for opening, saving and closing, which call `flush_before` and the save path.
 - **Chrome changes apply in place (`BUG-0064`, DEC-0027)**: `chrome::apply` takes `&mut State` for sidebar, zen, menus, search and its results; focus, notify, quit, history and notifications stay by value in `update`.
+- **Rehearsal item editing applies in place (`BUG-0064`, TASK-0335, DEC-0027)**: `rehearsal_edit::apply` takes `&mut State`; opening an item still pauses the run by value in `update`. The frame drops from about 224 KB to about 48 KB on the debug build.
 - **Teachers and subjects apply in place (`BUG-0064`, DEC-0027)**: `subjects_ui::apply` takes `&mut State`; `update` wraps it.
 - **Profiles apply in place (`BUG-0064`, DEC-0027)**: `profile_ui::apply` takes `&mut State`; a finished profile switch stays by value.
 - **Performance explorer applies in place (`BUG-0064`, DEC-0027)**: `explorer_ui::apply` takes `&mut State`; practising items and the retention change stay by value.

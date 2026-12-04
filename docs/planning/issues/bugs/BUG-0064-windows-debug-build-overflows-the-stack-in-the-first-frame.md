@@ -170,3 +170,5 @@ In progress. Bisect not yet done.
   `editor.rs` is 249 lines, above the 150-line limit; split it when the rest of the editor path is converted.
 - Chrome (2026-12-04): `chrome::update` is about 225 KB before and 111,760 bytes after the in-place `chrome::apply`.
   Focus, notify, quit, history and notifications stay by value. Still over 100 KB; the rest of the first-draw path is not yet summed.
+- Rehearsal edit (2026-12-04): `rehearsal_edit::update` is 223,600 bytes before and 47,968 bytes after the in-place
+  `rehearsal_edit::apply`. Opening stays by value (it pauses the run through `run_update::act`).

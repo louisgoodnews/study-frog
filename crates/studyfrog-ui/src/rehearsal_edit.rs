@@ -81,76 +81,95 @@ pub enum RehearsalEditEffect {
 
 pub use crate::rehearsal_edit_doc::{apply_to_doc, from_loaded};
 
-/// Handle messages for in-rehearsal quick card editing.
+/// Handle messages for in-rehearsal quick card editing. Opening pauses the run first, which takes
+/// the state by value; every other message is applied in place by [`apply`].
 pub fn update(state: State, msg: RehearsalEditMsg) -> (State, Vec<Effect>) {
     match msg {
         RehearsalEditMsg::Open(uid) => open_edit(state, uid),
-        RehearsalEditMsg::Loaded(uid, res) => doc_loaded(state, uid, *res),
-        RehearsalEditMsg::EditTitle(t) => with_modal(state, |mut m| {
-            m.title = t;
-            m
-        }),
-        RehearsalEditMsg::EditText(t) => with_modal(state, |mut m| {
-            m.text = t;
-            m
-        }),
-        RehearsalEditMsg::EditAnswer(a) => with_modal(state, |mut m| {
-            m.answer = a;
-            m
-        }),
-        RehearsalEditMsg::EditTags(t) => with_modal(state, |mut m| {
-            m.tags = t;
-            m
-        }),
+        other => {
+            let mut state = state;
+            let fx = apply(&mut state, other);
+            (state, fx)
+        }
+    }
+}
+
+/// Applies a rehearsal edit message to the state and returns its effects. `Open` never reaches here:
+/// [`update`] handles it, because it pauses the run by value first.
+fn apply(state: &mut State, msg: RehearsalEditMsg) -> Vec<Effect> {
+    match msg {
+        RehearsalEditMsg::Open(_) => Vec::new(),
+        RehearsalEditMsg::Loaded(uid, res) => {
+            doc_loaded(state, uid, *res);
+            Vec::new()
+        }
+        RehearsalEditMsg::EditTitle(t) => {
+            with_modal(state, |m| m.title = t);
+            Vec::new()
+        }
+        RehearsalEditMsg::EditText(t) => {
+            with_modal(state, |m| m.text = t);
+            Vec::new()
+        }
+        RehearsalEditMsg::EditAnswer(a) => {
+            with_modal(state, |m| m.answer = a);
+            Vec::new()
+        }
+        RehearsalEditMsg::EditTags(t) => {
+            with_modal(state, |m| m.tags = t);
+            Vec::new()
+        }
         RehearsalEditMsg::Save => save_edit(state),
         RehearsalEditMsg::Saved(res) => edit_saved(state, res),
-        RehearsalEditMsg::Close => close_edit(state),
+        RehearsalEditMsg::Close => {
+            state.modal = None;
+            Vec::new()
+        }
         RehearsalEditMsg::ToggleComments => {
-            let mut state = state;
             if let Some(run) = &mut state.rehearse.run {
                 run.show_comments = !run.show_comments;
             }
-            (state, Vec::new())
+            Vec::new()
         }
         RehearsalEditMsg::DraftComment(t) => {
-            let mut state = state;
             if let Some(run) = &mut state.rehearse.run {
                 run.comment_draft = t;
             }
-            (state, Vec::new())
+            Vec::new()
         }
         RehearsalEditMsg::SubmitComment(uid) => submit_comment(state, uid),
     }
 }
 
-fn submit_comment(mut state: State, uid: Uid) -> (State, Vec<Effect>) {
+fn submit_comment(state: &mut State, uid: Uid) -> Vec<Effect> {
     let Some(run) = &mut state.rehearse.run else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let text = run.comment_draft.trim().to_owned();
     if text.is_empty() {
-        return (state, Vec::new());
+        return Vec::new();
     }
     run.comment_draft.clear();
     let now = (state.now * 1000.0) as i64;
     let cid = format!("c_{}", now);
     let author = state.profiles.list.current.clone();
     let comment = studyfrog_core::comment::new_comment(cid, author, now, text);
-    if let Some(c) = run.content.get_mut(&uid) {
+    if let Some(run) = &mut state.rehearse.run
+        && let Some(c) = run.content.get_mut(&uid)
+    {
         c.comments.push(comment.clone());
     }
-    let eff = Effect::RehearsalEdit(RehearsalEditEffect::AppendComment(uid, comment));
-    (state, vec![eff])
+    vec![Effect::RehearsalEdit(RehearsalEditEffect::AppendComment(
+        uid, comment,
+    ))]
 }
 
-fn with_modal(
-    mut state: State,
-    f: impl FnOnce(EditCardModal) -> EditCardModal,
-) -> (State, Vec<Effect>) {
-    if let Some(Modal::EditItem(m)) = state.modal.take() {
-        state.modal = Some(Modal::EditItem(Box::new(f(*m))));
+/// Edits the open item dialog in place. A modal that is not an item dialog is dropped, as before.
+fn with_modal(state: &mut State, f: impl FnOnce(&mut EditCardModal)) {
+    if let Some(Modal::EditItem(mut m)) = state.modal.take() {
+        f(&mut m);
+        state.modal = Some(Modal::EditItem(m));
     }
-    (state, Vec::new())
 }
 
 fn open_edit(state: State, uid: Uid) -> (State, Vec<Effect>) {
@@ -168,46 +187,43 @@ fn open_edit(state: State, uid: Uid) -> (State, Vec<Effect>) {
     (state, effects)
 }
 
-fn doc_loaded(mut state: State, uid: Uid, res: Result<LoadedDoc, String>) -> (State, Vec<Effect>) {
+fn doc_loaded(state: &mut State, uid: Uid, res: Result<LoadedDoc, String>) {
     match res {
         Ok(loaded) => {
             state.modal = Some(Modal::EditItem(Box::new(from_loaded(loaded, uid))));
-            (state, Vec::new())
         }
         Err(e) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
                 text: format!("Could not load card for editing: {e}"),
             });
-            (state, Vec::new())
         }
     }
 }
 
-fn save_edit(mut state: State) -> (State, Vec<Effect>) {
-    let Some(Modal::EditItem(ref mut m)) = state.modal else {
-        return (state, Vec::new());
+fn save_edit(state: &mut State) -> Vec<Effect> {
+    let Some(Modal::EditItem(m)) = state.modal.as_mut() else {
+        return Vec::new();
     };
     if m.busy {
-        return (state, Vec::new());
+        return Vec::new();
     }
     if m.title.trim().is_empty() {
         m.error = Some("title cannot be empty".to_owned());
-        return (state, Vec::new());
+        return Vec::new();
     }
     m.busy = true;
     m.error = None;
     let doc = apply_to_doc(m);
-    let effect = Effect::RehearsalEdit(RehearsalEditEffect::Save(
+    vec![Effect::RehearsalEdit(RehearsalEditEffect::Save(
         m.uid,
         m.path.clone(),
         Box::new(doc),
         m.hash,
-    ));
-    (state, vec![effect])
+    ))]
 }
 
-fn edit_saved(mut state: State, res: Result<Uid, String>) -> (State, Vec<Effect>) {
+fn edit_saved(state: &mut State, res: Result<Uid, String>) -> Vec<Effect> {
     match res {
         Ok(uid) => {
             state.modal = None;
@@ -215,22 +231,14 @@ fn edit_saved(mut state: State, res: Result<Uid, String>) -> (State, Vec<Effect>
                 kind: NoticeKind::Info,
                 text: "Item updated".to_owned(),
             });
-            (
-                state,
-                vec![Effect::Rehearsal(EffectRehearsal::LoadItem(uid))],
-            )
+            vec![Effect::Rehearsal(EffectRehearsal::LoadItem(uid))]
         }
         Err(e) => {
-            if let Some(Modal::EditItem(ref mut m)) = state.modal {
+            if let Some(Modal::EditItem(m)) = state.modal.as_mut() {
                 m.busy = false;
                 m.error = Some(e);
             }
-            (state, Vec::new())
+            Vec::new()
         }
     }
-}
-
-fn close_edit(mut state: State) -> (State, Vec<Effect>) {
-    state.modal = None;
-    (state, Vec::new())
 }
