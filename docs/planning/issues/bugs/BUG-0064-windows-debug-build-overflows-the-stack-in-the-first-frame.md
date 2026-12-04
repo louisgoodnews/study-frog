@@ -153,3 +153,4 @@ In progress. Bisect not yet done.
 - Bio (2026-12-04): `setup::bio::update` (about 324 KB) is `setup::bio::apply`, in place, about 32 KB now.
 - Case study (2026-12-04): `setup::case::update` (about 303 KB) is about 112 KB. The in-place arms are in
   `setup::case::apply`; `open`, `check::submit` and the run arms are still by value and make up the rest.
+- Board (2026-12-04): `kanban::update` (about 272 KB) is `kanban::apply`, in place, about 32 KB now.

@@ -32,45 +32,34 @@ fn mode(k: &Kanban) -> MoveMode {
     }
 }
 
-fn with(state: State, kanban: Kanban) -> (State, Vec<Effect>) {
-    (State { kanban, ..state }, Vec::new())
+fn command(op: BoardOp) -> Vec<Effect> {
+    vec![Effect::Planner(EffectPlanner::BoardCommand(op))]
 }
 
-fn command(state: State, op: BoardOp) -> (State, Vec<Effect>) {
-    (
-        state,
-        vec![Effect::Planner(EffectPlanner::BoardCommand(op))],
-    )
+fn fail(state: &mut State, text: String) -> Vec<Effect> {
+    state.notice = Some(Notice {
+        kind: NoticeKind::Error,
+        text,
+    });
+    Vec::new()
 }
 
-fn loaded(state: State, result: Result<Board, String>) -> (State, Vec<Effect>) {
+fn loaded(state: &mut State, result: Result<Board, String>) -> Vec<Effect> {
     match result {
         Ok(board) => {
-            let edit = state
+            state.kanban.edit = state
                 .kanban
                 .edit
-                .clone()
+                .take()
                 .filter(|e| find_card(&board, e.card).is_some());
-            with(
-                state.clone(),
-                Kanban {
-                    board: Some(board),
-                    edit,
-                    ..state.kanban
-                },
-            )
+            state.kanban.board = Some(board);
+            Vec::new()
         }
-        Err(text) => {
-            let notice = Some(Notice {
-                kind: NoticeKind::Error,
-                text,
-            });
-            (State { notice, ..state }, Vec::new())
-        }
+        Err(text) => fail(state, text),
     }
 }
 
-fn add(state: State) -> (State, Vec<Effect>) {
+fn add(state: &mut State) -> Vec<Effect> {
     let first = state
         .kanban
         .board
@@ -78,12 +67,12 @@ fn add(state: State) -> (State, Vec<Effect>) {
         .and_then(|b| b.columns.first().map(|c| c.id));
     match first {
         Some(column) => add_in(state, column),
-        None => (state, Vec::new()),
+        None => Vec::new(),
     }
 }
 
 /// The card goes to the column with this name (the first one matching, ignoring case).
-fn add_to(state: State, name: &str) -> (State, Vec<Effect>) {
+fn add_to(state: &mut State, name: &str) -> Vec<Effect> {
     let found = state.kanban.board.as_ref().and_then(|b| {
         b.columns
             .iter()
@@ -92,139 +81,103 @@ fn add_to(state: State, name: &str) -> (State, Vec<Effect>) {
     });
     match found {
         Some(column) => add_in(state, column),
-        None => {
-            let text = format!("No column named {}.", name.trim());
-            let notice = Some(Notice {
-                kind: NoticeKind::Error,
-                text,
-            });
-            (State { notice, ..state }, Vec::new())
-        }
+        None => fail(state, format!("No column named {}.", name.trim())),
     }
 }
 
 /// Add the card titled in the new-card field to `column`; an empty title adds nothing.
-fn add_in(state: State, column: Uid) -> (State, Vec<Effect>) {
+fn add_in(state: &mut State, column: Uid) -> Vec<Effect> {
     let title = state.kanban.new_title.trim().to_owned();
     if title.is_empty() {
-        return (state, Vec::new());
+        return Vec::new();
     }
-    let kanban = Kanban {
-        new_title: String::new(),
-        ..state.kanban.clone()
-    };
-    let op = BoardOp::AddCard { column, title };
-    command(State { kanban, ..state }, op)
+    state.kanban.new_title = String::new();
+    command(BoardOp::AddCard { column, title })
 }
 
-fn open(state: State, id: Uid) -> (State, Vec<Effect>) {
-    let card = state
+fn open(state: &mut State, id: Uid) -> Vec<Effect> {
+    state.kanban.edit = state
         .kanban
         .board
         .as_ref()
-        .and_then(|b| b.columns.iter().flat_map(|c| &c.cards).find(|c| c.id == id));
-    let edit = card.map(|c| CardEdit {
-        card: c.id,
-        title: c.title.clone(),
-        notes: c.notes.clone(),
-        stack: c.stack,
-        points: c.points.map(|p| p.to_string()).unwrap_or_default(),
-    });
-    with(
-        state.clone(),
-        Kanban {
-            edit,
-            ..state.kanban
-        },
-    )
+        .and_then(|b| b.columns.iter().flat_map(|c| &c.cards).find(|c| c.id == id))
+        .map(|c| CardEdit {
+            card: c.id,
+            title: c.title.clone(),
+            notes: c.notes.clone(),
+            stack: c.stack,
+            points: c.points.map(|p| p.to_string()).unwrap_or_default(),
+        });
+    Vec::new()
 }
 
-fn save_card(state: State) -> (State, Vec<Effect>) {
+fn save_card(state: &mut State) -> Vec<Effect> {
     let Some(e) = state.kanban.edit.clone() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let points = match e.points.trim() {
         "" => Ok(None),
         text => text.parse::<u32>().map(Some),
     };
     let Ok(points) = points else {
-        let notice = Some(Notice {
-            kind: NoticeKind::Error,
-            text: "The estimate must be a whole number.".to_owned(),
-        });
-        return (State { notice, ..state }, Vec::new());
+        return fail(state, "The estimate must be a whole number.".to_owned());
     };
-    let op = BoardOp::Update {
+    state.kanban.edit = None;
+    command(BoardOp::Update {
         card: e.card,
         title: e.title,
         notes: e.notes,
         stack: e.stack,
         points,
-    };
-    let kanban = Kanban {
-        edit: None,
-        ..state.kanban.clone()
-    };
-    command(State { kanban, ..state }, op)
+    })
 }
 
-fn edit_field(state: State, f: impl FnOnce(CardEdit) -> CardEdit) -> (State, Vec<Effect>) {
-    let edit = state.kanban.edit.clone().map(f);
-    with(
-        state.clone(),
-        Kanban {
-            edit,
-            ..state.kanban
-        },
-    )
+fn edit_field(state: &mut State, f: impl FnOnce(CardEdit) -> CardEdit) -> Vec<Effect> {
+    state.kanban.edit = state.kanban.edit.take().map(f);
+    Vec::new()
 }
 
-/// Handle the board messages.
-pub fn update(state: State, msg: BoardMsg) -> (State, Vec<Effect>) {
+/// Applies one board message to the state in place and returns its effects.
+pub fn apply(state: &mut State, msg: BoardMsg) -> Vec<Effect> {
     let m = mode(&state.kanban);
     match msg {
         BoardMsg::Loaded(result) => loaded(state, result),
-        BoardMsg::Force(force) => with(
-            state.clone(),
-            Kanban {
-                force,
-                ..state.kanban
-            },
-        ),
-        BoardMsg::NewTitle(new_title) => with(
-            state.clone(),
-            Kanban {
-                new_title,
-                ..state.kanban
-            },
-        ),
+        BoardMsg::Force(force) => {
+            state.kanban.force = force;
+            Vec::new()
+        }
+        BoardMsg::NewTitle(new_title) => {
+            state.kanban.new_title = new_title;
+            Vec::new()
+        }
         BoardMsg::Add => add(state),
         BoardMsg::AddTo(name) => add_to(state, &name),
-        BoardMsg::Move { card, to, index } => command(
-            state,
-            BoardOp::Move {
-                card,
-                to,
-                index,
-                mode: m,
-            },
-        ),
-        BoardMsg::Push(id) => command(state, BoardOp::Push(id, m)),
-        BoardMsg::Pull(id) => command(state, BoardOp::Pull(id, m)),
-        BoardMsg::Shift(id, by) => command(state, BoardOp::Shift(id, by)),
-        BoardMsg::Remove(id) => command(state, BoardOp::Remove(id)),
+        BoardMsg::Move { card, to, index } => command(BoardOp::Move {
+            card,
+            to,
+            index,
+            mode: m,
+        }),
+        BoardMsg::Push(id) => command(BoardOp::Push(id, m)),
+        BoardMsg::Pull(id) => command(BoardOp::Pull(id, m)),
+        BoardMsg::Shift(id, by) => command(BoardOp::Shift(id, by)),
+        BoardMsg::Remove(id) => command(BoardOp::Remove(id)),
         BoardMsg::Open(id) => open(state, id),
-        BoardMsg::CloseCard => with(
-            state.clone(),
-            Kanban {
-                edit: None,
-                ..state.kanban
-            },
-        ),
+        BoardMsg::CloseCard => {
+            state.kanban.edit = None;
+            Vec::new()
+        }
         BoardMsg::EditTitle(title) => edit_field(state, |e| CardEdit { title, ..e }),
         BoardMsg::EditNotes(notes) => edit_field(state, |e| CardEdit { notes, ..e }),
         BoardMsg::EditStack(stack) => edit_field(state, |e| CardEdit { stack, ..e }),
         BoardMsg::EditPoints(points) => edit_field(state, |e| CardEdit { points, ..e }),
         BoardMsg::SaveCard => save_card(state),
     }
+}
+
+/// Handle the board messages. The changes are applied in place by [`apply`].
+pub fn update(state: State, msg: BoardMsg) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = apply(&mut state, msg);
+    (state, fx)
 }
