@@ -172,3 +172,5 @@ In progress. Bisect not yet done.
   Focus, notify, quit, history and notifications stay by value. Still over 100 KB; the rest of the first-draw path is not yet summed.
 - Rehearsal edit (2026-12-04): `rehearsal_edit::update` is 223,600 bytes before and 47,968 bytes after the in-place
   `rehearsal_edit::apply`. Opening stays by value (it pauses the run through `run_update::act`).
+- Help pages (2026-12-04): `help_edit::update` is 193,680 bytes before and 31,952 bytes after the in-place
+  `help_edit::apply`. `help_ui::show` still takes the help state by value, so it gets a clone, as before.
