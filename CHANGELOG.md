@@ -40,6 +40,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Learn mode editor applies in place (`BUG-0064`, DEC-0027)**: `learn_editor::apply` takes `&mut State` for opening and starting a mode and for the editor's messages; starting a run keeps its run module calls by value in `started`.
 - **MCP proposal changes apply in place (`BUG-0064`, DEC-0027)**: `mcp_ui::apply` takes `&mut State` for the staged list, the undo list, reviewing, undone and applied proposals; the client messages stay by value in `update`.
 - **Planned reviews apply in place (`BUG-0064`, DEC-0027)**: `planner_reviews::apply` takes `&mut State` for loading, the move form, moving, undo and the show setting; opening a stack stays by value in `update` because it leaves the screen.
+- **Stack due dates apply in place (`BUG-0064`, DEC-0027)**: `deadline_ui::set_due_date` takes `&mut State`; the calendar's update applies the set, change and clear messages in place.
 - **Teachers and subjects apply in place (`BUG-0064`, DEC-0027)**: `subjects_ui::apply` takes `&mut State`; `update` wraps it.
 - **Profiles apply in place (`BUG-0064`, DEC-0027)**: `profile_ui::apply` takes `&mut State`; a finished profile switch stays by value.
 - **Performance explorer applies in place (`BUG-0064`, DEC-0027)**: `explorer_ui::apply` takes `&mut State`; practising items and the retention change stay by value.

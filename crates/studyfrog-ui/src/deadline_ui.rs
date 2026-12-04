@@ -56,11 +56,11 @@ pub fn open(state: State, stack: Uid) -> (State, Vec<Effect>) {
 
 /// Set, update or clear a stack's due date directly without leaving the current screen.
 pub fn set_due_date(
-    state: State,
+    state: &mut State,
     stack: Uid,
     date: Option<Date>,
     mut reminders: Vec<u32>,
-) -> (State, Vec<Effect>) {
+) -> Vec<Effect> {
     let existing = deadline_of(&state.planner.sessions, stack).cloned();
     match (existing, date) {
         (Some(mut session), Some(d)) => {
@@ -68,10 +68,7 @@ pub fn set_due_date(
             reminders.dedup();
             session.start.date = d;
             session.reminders = reminders;
-            (
-                state,
-                vec![Effect::Planner(EffectPlanner::SaveSession(session))],
-            )
+            vec![Effect::Planner(EffectPlanner::SaveSession(session))]
         }
         (None, Some(d)) => {
             if reminders.is_empty() {
@@ -101,15 +98,9 @@ pub fn set_due_date(
                 kind: EventKind::Deadline,
                 reminders,
             };
-            (
-                state,
-                vec![Effect::Planner(EffectPlanner::SaveSession(session))],
-            )
+            vec![Effect::Planner(EffectPlanner::SaveSession(session))]
         }
-        (Some(entry), None) => (
-            state,
-            vec![Effect::Planner(EffectPlanner::DeleteSession(entry.id))],
-        ),
-        (None, None) => (state, Vec::new()),
+        (Some(entry), None) => vec![Effect::Planner(EffectPlanner::DeleteSession(entry.id))],
+        (None, None) => Vec::new(),
     }
 }

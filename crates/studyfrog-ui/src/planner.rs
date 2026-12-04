@@ -126,11 +126,6 @@ pub fn update(state: State, msg: PlanMsg) -> (State, Vec<Effect>) {
 fn update_one(state: State, msg: PlanMsg) -> (State, Vec<Effect>) {
     match msg {
         PlanMsg::StackDeadline(stack) => crate::deadline_ui::open(state, stack),
-        PlanMsg::SetStackDueDate {
-            stack,
-            date,
-            reminders,
-        } => crate::deadline_ui::set_due_date(state, stack, date, reminders),
         PlanMsg::Rehearse(id) => crate::planner_rehearse::rehearse(state, id),
         PlanMsg::Memory(stack) => crate::planner_rehearse::memory(state, stack),
         PlanMsg::Reviews(m) => crate::planner_reviews::update(state, m),

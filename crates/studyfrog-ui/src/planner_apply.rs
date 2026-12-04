@@ -120,6 +120,11 @@ pub(super) fn apply(state: &mut State, msg: PlanMsg) -> Vec<Effect> {
             vec![Effect::Planner(EffectPlanner::CancelOccurrence(id, date))]
         }
         PlanMsg::Changed(result) => changed(state, result),
+        PlanMsg::SetStackDueDate {
+            stack,
+            date,
+            reminders,
+        } => crate::deadline_ui::set_due_date(state, stack, date, reminders),
         _ => unreachable!("planner.rs sends the messages that call other modules elsewhere"),
     }
 }
