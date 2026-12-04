@@ -141,38 +141,42 @@ pub fn current(state: &State) -> Option<(&Tutorial, &'static Step)> {
     FIRST_STEPS.get(t.step).map(|s| (t, s))
 }
 
-fn begin(state: State, step: usize) -> (State, Vec<Effect>) {
+fn begin(state: &mut State, step: usize) -> Vec<Effect> {
     let Some(s) = FIRST_STEPS.get(step) else {
         return stop(state);
     };
-    let tutorial = Tutorial {
+    state.help.tutorial = Some(Tutorial {
         step,
-        start: facts(&state),
+        start: facts(state),
         done: false,
-    };
-    let mut state = state;
-    state.help.tutorial = Some(tutorial);
-    crate::nav::navigate(state, s.screen)
+    });
+    crate::nav::navigate_in_place(state, s.screen)
 }
 
-fn stop(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
+fn stop(state: &mut State) -> Vec<Effect> {
     state.help.tutorial = None;
-    (state, Vec::new())
+    Vec::new()
 }
 
 /// Handle what the user did with the tutorial.
 pub fn update(state: State, msg: TutorialMsg) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = apply(&mut state, msg);
+    (state, fx)
+}
+
+/// Applies what the user did with the tutorial to the state and returns its effects.
+pub(crate) fn apply(state: &mut State, msg: TutorialMsg) -> Vec<Effect> {
     let step = state.help.tutorial.as_ref().map(|t| t.step);
     match (msg, step) {
         (TutorialMsg::Start, _) if state.vault.is_some() => begin(state, 0),
         (TutorialMsg::Show, Some(i)) => {
             let screen = FIRST_STEPS.get(i).map_or(Screen::Home, |s| s.screen);
-            crate::nav::navigate(state, screen)
+            crate::nav::navigate_in_place(state, screen)
         }
         (TutorialMsg::Next, Some(i)) => begin(state, i + 1),
         (TutorialMsg::Stop, _) => stop(state),
-        _ => (state, Vec::new()),
+        _ => Vec::new(),
     }
 }
 
@@ -198,9 +202,7 @@ pub fn offered(state: &State) -> bool {
 
 /// The user answered the offer (started or declined it): it is not offered again. The caller saves the
 /// app settings that remember it.
-pub fn answered(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub(crate) fn answered_in_place(state: &mut State) -> Vec<Effect> {
     state.app.tutorial_offered = true;
-    let save = Effect::Vault(EffectVault::SaveAppSettings(state.app.clone()));
-    (state, vec![save])
+    vec![Effect::Vault(EffectVault::SaveAppSettings(state.app.clone()))]
 }

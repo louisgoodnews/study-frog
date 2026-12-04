@@ -44,6 +44,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Saving the open document applies in place (`BUG-0064`, DEC-0027)**: `editor_save` takes `&mut State` for the save, the edit clock, the tick, the saved result and the wait before leaving; the by-value entry points stay as thin wrappers for the editor and the navigation.
 - **Changing screens applies in place (`BUG-0064`, DEC-0027)**: `nav::navigate` runs on `&mut State` with the save wait, the setup reset, the rehearse preview, the canvas entry and the help page applied in place; the by-value entry points stay as wrappers.
 - **Toast actions apply in place (`BUG-0064`, DEC-0027)**: `modal::click_toast_in_place` runs the action on `&mut State`; `pdf_ui::open_in_place` opens a document in place; the by-value entry points stay as wrappers.
+- **Modal and tour messages apply in place (`BUG-0064`, DEC-0027)**: `modal::update` applies its messages on `&mut State`; the tour start and decline and the toasts run in place, and `tutorial::apply` runs the tour's steps in place.
 - **Teachers and subjects apply in place (`BUG-0064`, DEC-0027)**: `subjects_ui::apply` takes `&mut State`; `update` wraps it.
 - **Profiles apply in place (`BUG-0064`, DEC-0027)**: `profile_ui::apply` takes `&mut State`; a finished profile switch stays by value.
 - **Performance explorer applies in place (`BUG-0064`, DEC-0027)**: `explorer_ui::apply` takes `&mut State`; practising items and the retention change stay by value.

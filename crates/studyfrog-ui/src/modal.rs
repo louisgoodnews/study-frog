@@ -8,12 +8,6 @@ pub use crate::modal_types::{
     CreateForm, CreateOutcome, Field, Modal, ModalMsg, Toast, ToastAction, problem, stack_labels,
 };
 
-fn click_toast(state: State, i: usize) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = click_toast_in_place(&mut state, i);
-    (state, fx)
-}
-
 /// The toast at `i` is removed and its action runs in place.
 fn click_toast_in_place(state: &mut State, i: usize) -> Vec<Effect> {
     let Some(toast) = state.toasts.get(i).cloned() else {
@@ -35,22 +29,26 @@ fn click_toast_in_place(state: &mut State, i: usize) -> Vec<Effect> {
     }
 }
 
-/// Handle the modal and toast messages. The tutorial and the toasts call their own modules by value; the rest are
-/// applied in place.
+/// Handle the modal and toast messages. Every change is applied in place by [`apply`].
 pub fn update(state: State, msg: ModalMsg) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = apply(&mut state, msg);
+    (state, fx)
+}
+
+/// Applies a modal or toast message to the state and returns its effects.
+fn apply(state: &mut State, msg: ModalMsg) -> Vec<Effect> {
     match msg {
         ModalMsg::TourStart => {
-            let (state, mut fx) = crate::tutorial::answered(state);
-            let (state, more) = crate::tutorial::update(state, crate::tutorial::TutorialMsg::Start);
-            fx.extend(more);
-            (state, fx)
+            let mut fx = crate::tutorial::answered_in_place(state);
+            fx.extend(crate::tutorial::apply(
+                state,
+                crate::tutorial::TutorialMsg::Start,
+            ));
+            fx
         }
-        ModalMsg::TourDecline => crate::tutorial::answered(state),
-        ModalMsg::ToastClicked(i) => click_toast(state, i),
-        m => {
-            let mut state = state;
-            let fx = crate::modal_apply::apply(&mut state, m);
-            (state, fx)
-        }
+        ModalMsg::TourDecline => crate::tutorial::answered_in_place(state),
+        ModalMsg::ToastClicked(i) => click_toast_in_place(state, i),
+        m => crate::modal_apply::apply(state, m),
     }
 }

@@ -210,3 +210,4 @@ In progress. Bisect not yet done.
 - Changing screens (2026-12-04): `nav::navigate` is 192,640 bytes before. It now runs in place, calling `flush_before_in_place`, `start_setup_in_place`, `refresh_preview_in_place`, `canvas::flow::enter_in_place` and `help_ui::open_at_in_place`; the by-value wrappers remain for callers outside the navigation.
 - Toast actions (2026-12-04): `modal::click_toast` is 112,944 bytes before; the action runs in place, and `pdf_ui::open` has an in-place variant that `navigate_in_place` feeds.
 - Toast actions, measured: `modal::click_toast` is 31,920 bytes after (was 112,944). `modal::update` stays at 176,320 because its tour arms call `tutorial::answered` and `tutorial::update` by value.
+- Modal and tour (2026-12-05): `modal::update` was 176,320 bytes before. Its tour arms and the toasts now run in place through `tutorial::apply`, `answered_in_place` and `click_toast_in_place`.
