@@ -55,13 +55,6 @@ pub(crate) fn fail(state: State, why: String) -> (State, Vec<Effect>) {
     (state, fx)
 }
 
-/// [`notice_in_place`] for the callers that pass the state on by value.
-pub(crate) fn notice(state: State, text: String) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = notice_in_place(&mut state, text);
-    (state, fx)
-}
-
 pub(crate) fn need_provider(a: &AgentState) -> Result<Provider, String> {
     let p = selected_provider(a).ok_or("Choose a connection first (the Connections tab).")?;
     if a.folders.is_empty() {

@@ -8,34 +8,38 @@ use studyfrog_service::session::VaultInfo;
 
 use crate::agent_mcp_types::{AgentEffect, McpMsg, McpUi};
 use crate::agent_types::{AgentState, Reviewing};
-use crate::agent_ui::{fail, notice, with};
+use crate::agent_ui::{fail_in_place, notice_in_place, with_in_place};
 use crate::effect::Effect;
 use crate::state::State;
 
-fn undone(state: State, info: VaultInfo) -> (State, Vec<Effect>) {
-    let state = State {
-        vault: Some(info),
-        ..state
-    };
-    let (state, _) = notice(state, "The change was undone.".to_owned());
-    (state, vec![Effect::Agent(AgentEffect::LoadMcp)])
+fn undone(state: &mut State, info: VaultInfo) -> Vec<Effect> {
+    state.vault = Some(info);
+    let _ = notice_in_place(state, "The change was undone.".to_owned());
+    vec![Effect::Agent(AgentEffect::LoadMcp)]
 }
 
 /// Handle the MCP messages of the assistant. The state is edited in place: it is large, and copies
-/// of it fill the stack.
-pub fn update(mut state: State, msg: McpMsg) -> (State, Vec<Effect>) {
+/// of it fill the stack. Messages of the client module are handed on by value and stay here.
+pub fn update(state: State, msg: McpMsg) -> (State, Vec<Effect>) {
     if crate::mcp_client_ui::handles(&msg) {
         return crate::mcp_client_ui::update(state, msg);
     }
-    let m = &mut state.agent.mcp;
+    let mut state = state;
+    let fx = apply(&mut state, msg);
+    (state, fx)
+}
+
+/// Applies an MCP message to the state and returns its effects.
+fn apply(state: &mut State, msg: McpMsg) -> Vec<Effect> {
     let effect = match msg {
-        McpMsg::Loaded(Err(e)) | McpMsg::Undone(Err(e)) => return fail(state, e),
+        McpMsg::Loaded(Err(e)) | McpMsg::Undone(Err(e)) => return fail_in_place(state, e),
         McpMsg::Loaded(Ok((staged, undo))) => {
-            (m.staged, m.undo) = (staged, undo);
+            (state.agent.mcp.staged, state.agent.mcp.undo) = (staged, undo);
             None
         }
         McpMsg::Review(id) => return review(state, &id),
         McpMsg::Discard(id) => {
+            let m = &mut state.agent.mcp;
             m.reviewing = m.reviewing.take().filter(|r| *r != id);
             Some(AgentEffect::RemoveStaged(id))
         }
@@ -43,13 +47,13 @@ pub fn update(mut state: State, msg: McpMsg) -> (State, Vec<Effect>) {
         McpMsg::Undone(Ok(info)) => return undone(state, *info),
         _ => None,
     };
-    (state, effect.map(Effect::Agent).into_iter().collect())
+    effect.map(Effect::Agent).into_iter().collect()
 }
 
 /// Show a staged proposal in the review card, every change accepted.
-fn review(state: State, id: &str) -> (State, Vec<Effect>) {
+fn review(state: &mut State, id: &str) -> Vec<Effect> {
     let Some(staged) = state.agent.mcp.staged.iter().find(|s| s.proposal.id == id) else {
-        return fail(state, "That proposal is gone.".to_owned());
+        return fail_in_place(state, "That proposal is gone.".to_owned());
     };
     let p = &staged.proposal;
     let proposal = Proposal {
@@ -59,7 +63,7 @@ fn review(state: State, id: &str) -> (State, Vec<Effect>) {
     };
     let accepted = vec![true; proposal.changes.len()];
     let id = id.to_owned();
-    with(state, |a| AgentState {
+    with_in_place(state, |a| AgentState {
         reviewing: Some(Reviewing { proposal, accepted }),
         applied: None,
         error: None,
@@ -74,6 +78,12 @@ fn review(state: State, id: &str) -> (State, Vec<Effect>) {
 
 /// A proposal was applied: say so, refresh, and remove it if it was a staged one.
 pub fn applied(state: State, (applied, info): (Applied, VaultInfo)) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = applied_in_place(&mut state, applied, info);
+    (state, fx)
+}
+
+fn applied_in_place(state: &mut State, applied: Applied, info: VaultInfo) -> Vec<Effect> {
     let text = format!(
         "Applied: {} created, {} updated, {} failed.",
         applied.created,
@@ -81,7 +91,7 @@ pub fn applied(state: State, (applied, info): (Applied, VaultInfo)) -> (State, V
         applied.failed.len()
     );
     let staged = state.agent.mcp.reviewing.clone();
-    let (state, _) = with(state, |a| AgentState {
+    let _ = with_in_place(state, |a| AgentState {
         busy: false,
         applied: Some(applied),
         reviewing: None,
@@ -91,12 +101,9 @@ pub fn applied(state: State, (applied, info): (Applied, VaultInfo)) -> (State, V
         },
         ..a
     });
-    let state = State {
-        vault: Some(info),
-        ..state
-    };
-    let (state, mut effects) = notice(state, text);
+    state.vault = Some(info);
+    let mut effects = notice_in_place(state, text);
     effects.push(Effect::Help(crate::help_types::HelpEffect::Load));
     effects.extend(staged.map(|id| Effect::Agent(AgentEffect::RemoveStaged(id))));
-    (state, effects)
+    effects
 }
