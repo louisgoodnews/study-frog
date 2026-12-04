@@ -13,7 +13,7 @@ use studyfrog_config::pdf_ink_pointer::PointerKind;
 use crate::effect::Effect;
 use crate::pdf_types::{PdfEffect, PdfView};
 use crate::pdf_ui::ink_types::{InkMode, InkMsg};
-use crate::pdf_ui::{fail, with};
+use crate::pdf_ui::{fail_value as fail, with};
 use crate::state::State;
 
 /// How far from a stroke's line, in points beyond half its width, a click still erases it.

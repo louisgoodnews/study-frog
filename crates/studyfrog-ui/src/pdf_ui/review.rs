@@ -3,7 +3,7 @@
 use crate::effect::Effect;
 use crate::pdf_types::{PdfEffect, PdfView};
 use crate::pdf_ui::review_types::{Review, ReviewJob, ReviewMade, ReviewMsg};
-use crate::pdf_ui::{fail, with};
+use crate::pdf_ui::{fail_value as fail, with};
 use crate::state::{Notice, NoticeKind, State};
 
 fn open(state: State) -> (State, Vec<Effect>) {

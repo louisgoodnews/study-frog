@@ -4,7 +4,7 @@ use crate::effect::Effect;
 use crate::pdf_extract_types::{ExtractForm, ExtractMsg, Made};
 use crate::pdf_select::selected_text;
 use crate::pdf_types::{PdfEffect, PdfView};
-use crate::pdf_ui::{fail, with};
+use crate::pdf_ui::{fail_value as fail, with};
 use crate::state::{Notice, NoticeKind, State};
 use studyfrog_pdf::render::PageRect;
 use studyfrog_store::pdf_notes::SourcedItem;

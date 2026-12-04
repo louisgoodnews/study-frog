@@ -5,36 +5,37 @@ use std::sync::Arc;
 use crate::effect::Effect;
 use crate::pdf_cache::trim;
 use crate::pdf_types::{PageKey, PdfEffect, PdfView, is_thumb};
-use crate::pdf_ui::{fail, go_to, with};
+use crate::pdf_ui::{fail, go_to, set_view};
 use crate::state::State;
 use studyfrog_pdf::render::Pixels;
 
-pub(crate) fn need(state: State, key: PageKey) -> (State, Vec<Effect>) {
+pub(crate) fn need(state: &mut State, key: PageKey) -> Vec<Effect> {
     let Some(mut view) = state.pdf.clone() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let known = view.pictures.iter().any(|(k, _)| *k == key)
         || view.requested.contains(&key)
         || view.failed.contains(&key);
     if known {
-        return (state, Vec::new());
+        return Vec::new();
     }
     view.requested.push(key);
     let ask = Effect::Pdf(PdfEffect::Render {
         path: view.path.clone(),
         key,
     });
-    (with(state, view), vec![ask])
+    set_view(state, view);
+    vec![ask]
 }
 
 pub(crate) fn rendered(
-    state: State,
+    state: &mut State,
     path: String,
     key: PageKey,
     result: Result<Arc<Pixels>, String>,
-) -> (State, Vec<Effect>) {
+) -> Vec<Effect> {
     let Some(mut view) = state.pdf.clone().filter(|v| v.path == path) else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     view.requested.retain(|k| *k != key);
     match result {
@@ -42,41 +43,41 @@ pub(crate) fn rendered(
             view.pictures.retain(|(k, _)| *k != key);
             view.pictures.push((key, px));
             trim(&mut view.pictures);
-            (with(state, view), Vec::new())
         }
         Err(e) => {
             view.failed.push(key);
             view.error = (!is_thumb(key)).then_some(e);
-            (with(state, view), Vec::new())
         }
     }
+    set_view(state, view);
+    Vec::new()
 }
 
 pub(crate) fn text_loaded(
-    state: State,
+    state: &mut State,
     path: String,
     page: usize,
     result: Result<Arc<studyfrog_pdf::text::PageText>, String>,
-) -> (State, Vec<Effect>) {
+) -> Vec<Effect> {
     let Some(view) = state
         .pdf
         .clone()
         .filter(|v| v.path == path && v.page == page)
     else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     match result {
-        Ok(text) => (
-            with(
+        Ok(text) => {
+            set_view(
                 state,
                 PdfView {
                     mark_to_delete: None,
                     text: Some(text),
                     ..view
                 },
-            ),
-            Vec::new(),
-        ),
+            );
+            Vec::new()
+        }
         Err(e) => fail(
             state,
             format!("Could not read the text of page {}: {e}", page + 1),
@@ -84,9 +85,9 @@ pub(crate) fn text_loaded(
     }
 }
 
-pub(crate) fn query(state: State, text: String) -> (State, Vec<Effect>) {
+pub(crate) fn query(state: &mut State, text: String) -> Vec<Effect> {
     let Some(view) = state.pdf.clone() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let q = text.trim().to_owned();
     let ask = (!q.is_empty()).then(|| {
@@ -100,32 +101,30 @@ pub(crate) fn query(state: State, text: String) -> (State, Vec<Effect>) {
     } else {
         view.found.clone()
     };
-    (
-        with(
-            state,
-            PdfView {
-                mark_to_delete: None,
-                query: text,
-                found,
-                ..view
-            },
-        ),
-        ask.into_iter().collect(),
-    )
+    set_view(
+        state,
+        PdfView {
+            mark_to_delete: None,
+            query: text,
+            found,
+            ..view
+        },
+    );
+    ask.into_iter().collect()
 }
 
 pub(crate) fn found(
-    state: State,
+    state: &mut State,
     path: String,
     q: String,
     result: Result<Vec<usize>, String>,
-) -> (State, Vec<Effect>) {
+) -> Vec<Effect> {
     let Some(view) = state
         .pdf
         .clone()
         .filter(|v| v.path == path && v.query.trim() == q)
     else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     match result {
         Ok(pages) => {
@@ -134,7 +133,7 @@ pub(crate) fn found(
                 .copied()
                 .find(|p| *p >= view.page)
                 .or(pages.first().copied());
-            let state = with(
+            set_view(
                 state,
                 PdfView {
                     mark_to_delete: None,
@@ -142,15 +141,15 @@ pub(crate) fn found(
                     ..view
                 },
             );
-            jump.map_or((state.clone(), Vec::new()), |p| go_to(state, p))
+            jump.map_or_else(Vec::new, |p| go_to(state, p))
         }
         Err(e) => fail(state, format!("Search failed: {e}")),
     }
 }
 
-pub(crate) fn hit(state: State, forward: bool) -> (State, Vec<Effect>) {
+pub(crate) fn hit(state: &mut State, forward: bool) -> Vec<Effect> {
     let Some(view) = state.pdf.clone() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let target = if forward {
         view.found
@@ -166,5 +165,5 @@ pub(crate) fn hit(state: State, forward: bool) -> (State, Vec<Effect>) {
             .find(|p| *p < view.page)
             .or(view.found.last().copied())
     };
-    target.map_or((state.clone(), Vec::new()), |p| go_to(state, p))
+    target.map_or_else(Vec::new, |p| go_to(state, p))
 }

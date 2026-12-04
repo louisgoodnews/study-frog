@@ -5,7 +5,7 @@ use studyfrog_pdf::links::LinkTarget;
 use crate::effect::Effect;
 use crate::pdf_link_types::LinkMsg;
 use crate::pdf_types::PdfView;
-use crate::pdf_ui::{fail, go_to, with};
+use crate::pdf_ui::{fail_value as fail, go_to_value as go_to, with};
 use crate::state::State;
 
 /// Kinds of address that may be offered for opening.

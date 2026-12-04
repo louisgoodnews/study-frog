@@ -7,7 +7,7 @@ use crate::effect::Effect;
 use crate::pdf_mark_types::{MarkMsg, MarkSet};
 use crate::pdf_select::{line_rects, selected_text};
 use crate::pdf_types::{PdfEffect, PdfView};
-use crate::pdf_ui::{fail, go_to, with};
+use crate::pdf_ui::{fail_value as fail, go_to_value as go_to, with};
 use crate::state::State;
 
 /// Size of the square a note occupies, in points.

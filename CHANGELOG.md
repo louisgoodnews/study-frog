@@ -15,6 +15,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Timing opens a span (`GAP-005`)**: `time_it` runs its operation inside a debug span named `timed`.
 - **Crash reports hold the configuration and recent log lines (`GAP-006`)**: the last 200 lines and the effective logging configuration are written into each report.
 
+### Changed
+- **PDF viewer state changes apply in place (`BUG-0064`, DEC-0027)**: the viewer's page, zoom, search, selection and load results take `&mut State` (`pdf_ui/apply.rs`, `pdf_load.rs`, `pdf_cache.rs`); `pdf_ui::update` drops from about 505 KB to about 257 KB of frame on the debug build.
+
 ### Fixed
 - **The workspace builds and passes clippy on Windows (`GAP-012`)**: unix-only code and unix-only tests are gated with `cfg(unix)`; the gate's clippy step passes on Windows, the full gate still runs on Linux.
 

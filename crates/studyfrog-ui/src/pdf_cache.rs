@@ -13,7 +13,6 @@ use studyfrog_pdf::render::Pixels;
 
 use crate::effect::Effect;
 use crate::pdf_types::{MAX_PAGE_PICTURES, MAX_THUMB_PICTURES, PageKey, PdfView, is_thumb};
-use crate::pdf_ui::with;
 use crate::state::State;
 
 /// The pictures of the cache, least recently used first.
@@ -71,12 +70,13 @@ pub fn touch(pictures: &mut Pictures, key: PageKey) {
 }
 
 /// `PdfMsg::Used`: the view drew these pictures.
-pub(crate) fn used(state: State, keys: Vec<PageKey>) -> (State, Vec<Effect>) {
+pub(crate) fn used(state: &mut State, keys: Vec<PageKey>) -> Vec<Effect> {
     let Some(mut view) = state.pdf.clone() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     keys.into_iter().for_each(|k| touch(&mut view.pictures, k));
-    (with(state, view), Vec::new())
+    crate::pdf_ui::set_view(state, view);
+    Vec::new()
 }
 
 #[cfg(test)]

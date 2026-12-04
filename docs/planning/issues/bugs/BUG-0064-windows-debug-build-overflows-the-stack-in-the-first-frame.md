@@ -123,4 +123,6 @@ In progress. Bisect not yet done.
 - Modal (2026-12-04): `modal::update` is about 176 KB (was about 515 KB), `modal_mark::update` about 10 KB (was about
   297 KB), `modal_discard` and the create dialog are in place. The remaining router frame is the tutorial and the toast
   clicks, which still call their modules by value; each by-value call costs about three `State` copies in a debug build.
-
+- PDF viewer (2026-12-04): `pdf_ui::update` is about 257 KB (was about 505 KB). Its state changes are in
+  `pdf_ui/apply.rs`, and `pdf_load` / `pdf_cache` take `&mut State`. The viewer's sub-modules are still by value:
+  `pdf_ui::ink::update` about 159 KB and `pdf_ui::review::update` about 82 KB, both still to convert.
