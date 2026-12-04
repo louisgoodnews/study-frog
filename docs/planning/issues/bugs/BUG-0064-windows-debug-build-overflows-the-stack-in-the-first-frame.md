@@ -158,3 +158,5 @@ In progress. Bisect not yet done.
   `graph::apply`, in place. The node click still calls `editor::update` by value, which is most of the remaining frame.
 - Performance explorer (2026-12-04): `explorer_ui::update` (about 242 KB) is about 64 KB. The explorer's state changes are
   in `explorer_ui::apply`, in place; practising items and the retention change still call `reports` by value.
+- Profiles (2026-12-04): `profile_ui::update` (about 242 KB) is about 49 KB. The state changes are in
+  `profile_ui::apply`, in place; a finished switch still opens the profile's vault by value.

@@ -40,66 +40,59 @@ pub enum ProfileMsg {
     Changed(Result<Box<(Profiles, AppSettings)>, String>),
 }
 
-fn failed(state: State, text: String) -> (State, Vec<Effect>) {
-    let notice = Some(Notice {
+fn failed(state: &mut State, text: String) -> Vec<Effect> {
+    state.notice = Some(Notice {
         kind: NoticeKind::Error,
         text,
     });
-    (State { notice, ..state }, Vec::new())
+    Vec::new()
 }
 
-fn with(state: State, f: impl FnOnce(ProfileState) -> ProfileState) -> (State, Vec<Effect>) {
-    let profiles = f(state.profiles.clone());
-    (State { profiles, ..state }, Vec::new())
-}
-
-/// Handle the profile messages.
+/// Handle the profile messages. A finished switch opens the profile's vault by value; the rest are applied in place
+/// by [`apply`].
 pub fn update(state: State, msg: ProfileMsg) -> (State, Vec<Effect>) {
     match msg {
-        ProfileMsg::Loaded(list) => with(state, |p| ProfileState { list, ..p }),
-        ProfileMsg::Draft(draft) => with(state, |p| ProfileState { draft, ..p }),
-        ProfileMsg::Create => {
-            let name = state.profiles.draft.trim().to_owned();
-            match name_problem(&name, &state.profiles.list.names) {
-                Some(why) => failed(state, why),
-                None => (
-                    state,
-                    vec![Effect::Backup(EffectBackup::CreateProfile(name))],
-                ),
-            }
-        }
-        ProfileMsg::Switch(name) if name == state.profiles.list.current => (state, Vec::new()),
-        ProfileMsg::Switch(name) => (
-            state,
-            vec![Effect::Backup(EffectBackup::SwitchProfile(name))],
-        ),
-        ProfileMsg::AskDelete(name) => with(state, |p| ProfileState {
-            confirm_delete: Some(name),
-            ..p
-        }),
-        ProfileMsg::CancelDelete => with(state, |p| ProfileState {
-            confirm_delete: None,
-            ..p
-        }),
-        ProfileMsg::ConfirmDelete => match state.profiles.confirm_delete.clone() {
-            Some(name) => {
-                let (state, _) = with(state, |p| ProfileState {
-                    confirm_delete: None,
-                    ..p
-                });
-                (
-                    state,
-                    vec![Effect::Backup(EffectBackup::DeleteProfile(name))],
-                )
-            }
-            None => (state, Vec::new()),
-        },
-        ProfileMsg::Changed(Err(e)) => failed(state, format!("The profile change failed: {e}")),
         ProfileMsg::Changed(Ok(both)) => {
             let (list, app) = *both;
             changed(state, list, app)
         }
+        m => {
+            let mut state = state;
+            let fx = apply(&mut state, m);
+            (state, fx)
+        }
     }
+}
+
+/// Applies one profile message to the state in place and returns its effects.
+pub fn apply(state: &mut State, msg: ProfileMsg) -> Vec<Effect> {
+    match msg {
+        ProfileMsg::Loaded(list) => state.profiles.list = list,
+        ProfileMsg::Draft(draft) => state.profiles.draft = draft,
+        ProfileMsg::Create => {
+            let name = state.profiles.draft.trim().to_owned();
+            return match name_problem(&name, &state.profiles.list.names) {
+                Some(why) => failed(state, why),
+                None => vec![Effect::Backup(EffectBackup::CreateProfile(name))],
+            };
+        }
+        ProfileMsg::Switch(name) if name == state.profiles.list.current => {}
+        ProfileMsg::Switch(name) => {
+            return vec![Effect::Backup(EffectBackup::SwitchProfile(name))];
+        }
+        ProfileMsg::AskDelete(name) => state.profiles.confirm_delete = Some(name),
+        ProfileMsg::CancelDelete => state.profiles.confirm_delete = None,
+        ProfileMsg::ConfirmDelete => {
+            if let Some(name) = state.profiles.confirm_delete.take() {
+                return vec![Effect::Backup(EffectBackup::DeleteProfile(name))];
+            }
+        }
+        ProfileMsg::Changed(Err(e)) => {
+            return failed(state, format!("The profile change failed: {e}"));
+        }
+        ProfileMsg::Changed(Ok(_)) => {}
+    }
+    Vec::new()
 }
 
 /// The profile in use changed (or only the list did): close the vault when the settings changed and
