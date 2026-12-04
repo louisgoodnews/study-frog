@@ -67,30 +67,45 @@ pub struct CaseUi {
     pub error: Option<String>,
 }
 
-/// Handle a case-study message.
+/// Handle a case-study message. Opening, checking and the run's answers call their own modules by value; the rest
+/// are applied in place by [`apply`].
 pub fn update(state: State, msg: CaseMsg) -> (State, Vec<Effect>) {
     match msg {
         CaseMsg::Open => open(state),
-        CaseMsg::Loaded(result) => (map(state, |cs| loaded(cs, result)), Vec::new()),
-        CaseMsg::Pick(i, on) => (map(state, |cs| pick(cs, i, on)), Vec::new()),
-        CaseMsg::Rationale(text) => (
-            map(state, |cs| CaseUi {
-                rationale: text,
-                ..cs
-            }),
-            Vec::new(),
-        ),
         CaseMsg::Submit => check::submit(state),
-        CaseMsg::ModelReplied(result) => (
-            map(state, |cs| check::model_replied(cs, result)),
-            Vec::new(),
-        ),
-        CaseMsg::Next => (map(state, next), Vec::new()),
         CaseMsg::RunPick(i, on) => (run::pick(state, i, on), Vec::new()),
         CaseMsg::RunCheck => run::check(state),
-        CaseMsg::Recorded(result) => (recorded(state, result), Vec::new()),
-        CaseMsg::Close => (with_case(state, None), Vec::new()),
+        m => {
+            let mut state = state;
+            let fx = apply(&mut state, m);
+            (state, fx)
+        }
     }
+}
+
+/// Replaces the open case view with `f` of it. Does nothing when no case view is open.
+fn edit(state: &mut State, f: impl FnOnce(CaseUi) -> CaseUi) {
+    if let Some(cs) = state.rehearse.case_study.take() {
+        state.rehearse.case_study = Some(f(cs));
+    }
+}
+
+/// Applies one case-study message to the state in place and returns its effects.
+fn apply(state: &mut State, msg: CaseMsg) -> Vec<Effect> {
+    match msg {
+        CaseMsg::Loaded(result) => edit(state, |cs| loaded(cs, result)),
+        CaseMsg::Pick(i, on) => edit(state, |cs| pick(cs, i, on)),
+        CaseMsg::Rationale(text) => edit(state, |cs| CaseUi {
+            rationale: text,
+            ..cs
+        }),
+        CaseMsg::ModelReplied(result) => edit(state, |cs| check::model_replied(cs, result)),
+        CaseMsg::Next => edit(state, next),
+        CaseMsg::Recorded(result) => recorded(state, result),
+        CaseMsg::Close => state.rehearse.case_study = None,
+        _ => {}
+    }
+    Vec::new()
 }
 
 /// The options ticked in the current case, by name.
@@ -113,14 +128,6 @@ pub(super) fn with_case(state: State, case: Option<CaseUi>) -> State {
             ..state.rehearse.clone()
         },
         ..state
-    }
-}
-
-/// Apply `f` to the case view if it is open.
-fn map(state: State, f: impl FnOnce(CaseUi) -> CaseUi) -> State {
-    match state.rehearse.case_study.clone() {
-        Some(cs) => with_case(state, Some(f(cs))),
-        None => state,
     }
 }
 
@@ -187,16 +194,12 @@ fn pick(cs: CaseUi, i: usize, on: bool) -> CaseUi {
 }
 
 /// Say when a case's score could not be stored; a stored score needs no word.
-fn recorded(state: State, result: Result<(), String>) -> State {
-    match result {
-        Ok(()) => state,
-        Err(e) => State {
-            notice: Some(crate::state::Notice {
-                kind: crate::state::NoticeKind::Error,
-                text: format!("The case's score was not saved: {e}"),
-            }),
-            ..state
-        },
+fn recorded(state: &mut State, result: Result<(), String>) {
+    if let Err(e) = result {
+        state.notice = Some(crate::state::Notice {
+            kind: crate::state::NoticeKind::Error,
+            text: format!("The case's score was not saved: {e}"),
+        });
     }
 }
 

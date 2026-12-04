@@ -151,3 +151,5 @@ In progress. Bisect not yet done.
 - Backup (2026-12-04): `backup_ui::update` (about 385 KB) is `backup_ui::apply`, in place; `update` is a by-value wrapper
   for its one caller.
 - Bio (2026-12-04): `setup::bio::update` (about 324 KB) is `setup::bio::apply`, in place, about 32 KB now.
+- Case study (2026-12-04): `setup::case::update` (about 303 KB) is about 112 KB. The in-place arms are in
+  `setup::case::apply`; `open`, `check::submit` and the run arms are still by value and make up the rest.
