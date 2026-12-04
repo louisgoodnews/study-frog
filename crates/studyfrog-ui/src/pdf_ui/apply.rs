@@ -46,6 +46,8 @@ pub(super) fn apply(state: &mut State, msg: PdfMsg) -> Vec<Effect> {
             Vec::new()
         }
         PdfMsg::Scanned(path, r) => scanned(state, path, r),
+        PdfMsg::Ink(m) => crate::pdf_ui::ink::apply::apply(state, m),
+        PdfMsg::Review(m) => crate::pdf_ui::review::apply(state, m),
         PdfMsg::ShowSide(side) => {
             if let Some(v) = state.pdf.as_mut() {
                 v.side = side;

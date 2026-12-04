@@ -126,3 +126,6 @@ In progress. Bisect not yet done.
 - PDF viewer (2026-12-04): `pdf_ui::update` is about 257 KB (was about 505 KB). Its state changes are in
   `pdf_ui/apply.rs`, and `pdf_load` / `pdf_cache` take `&mut State`. The viewer's sub-modules are still by value:
   `pdf_ui::ink::update` about 159 KB and `pdf_ui::review::update` about 82 KB, both still to convert.
+- PDF ink and review (2026-12-04): the stroke state changes are in `pdf_ui/ink/apply.rs` and the review in
+  `pdf_ui/review.rs`, both in place. `pdf_ui::ink::update` (about 159 KB) and `pdf_ui::review::update` (about 82 KB)
+  are gone; the `pdf_ui::update` router is about 241 KB, still by value for the sub-modules not yet converted.
