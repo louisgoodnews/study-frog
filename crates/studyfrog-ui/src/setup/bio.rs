@@ -57,73 +57,72 @@ pub struct BioSnapshotRef(pub BioSnapshot);
 
 impl Eq for BioSnapshotRef {}
 
-fn with_bio(state: State, bio: BioUiState) -> State {
-    State { bio, ..state }
+fn notice(state: &mut State, text: impl Into<String>, kind: NoticeKind) {
+    state.notice = Some(Notice {
+        kind,
+        text: text.into(),
+    });
 }
 
-fn with_notice(state: State, text: impl Into<String>, kind: NoticeKind) -> State {
-    State {
-        notice: Some(Notice {
-            kind,
-            text: text.into(),
-        }),
-        ..state
-    }
-}
-
-/// Apply one [`BioMsg`] to [`State`].
-pub fn update(state: State, msg: BioMsg) -> (State, Vec<Effect>) {
+/// Applies one [`BioMsg`] to [`State`] in place and returns its effects.
+pub fn apply(state: &mut State, msg: BioMsg) -> Vec<Effect> {
     match msg {
         BioMsg::Load => {
-            let mut bio = state.bio.clone();
-            bio.loaded = true;
-            (
-                with_bio(state, bio),
-                vec![Effect::Browse(EffectBrowse::LoadBio)],
-            )
+            state.bio.loaded = true;
+            vec![Effect::Browse(EffectBrowse::LoadBio)]
         }
         BioMsg::Loaded(Ok(snap)) => {
-            let mut bio = state.bio.clone();
-            bio.snapshot = Some(snap.0);
-            bio.loaded = true;
-            (with_bio(state, bio), Vec::new())
+            state.bio.snapshot = Some(snap.0);
+            state.bio.loaded = true;
+            Vec::new()
         }
-        BioMsg::Loaded(Err(e)) => (with_notice(state, e, NoticeKind::Error), Vec::new()),
+        BioMsg::Loaded(Err(e)) => {
+            notice(state, e, NoticeKind::Error);
+            Vec::new()
+        }
         BioMsg::LogQuick {
             kind,
             ago_minutes,
             duration_min,
             label,
-        } => (
-            state,
-            vec![Effect::Browse(EffectBrowse::LogBio {
-                kind,
-                ago_minutes,
-                duration_min,
-                label,
-            })],
-        ),
-        BioMsg::Recorded(Ok(_)) => (
-            with_notice(state, "Bio event recorded.", NoticeKind::Info),
-            vec![Effect::Browse(EffectBrowse::LoadBio)],
-        ),
-        BioMsg::Recorded(Err(e)) => (with_notice(state, e, NoticeKind::Error), Vec::new()),
-        BioMsg::Delete(uid) => (state, vec![Effect::Browse(EffectBrowse::DeleteBio(uid))]),
-        BioMsg::Deleted(Ok(_)) => (
-            with_notice(state, "Bio event removed.", NoticeKind::Info),
-            vec![Effect::Browse(EffectBrowse::LoadBio)],
-        ),
-        BioMsg::Deleted(Err(e)) => (with_notice(state, e, NoticeKind::Error), Vec::new()),
+        } => vec![Effect::Browse(EffectBrowse::LogBio {
+            kind,
+            ago_minutes,
+            duration_min,
+            label,
+        })],
+        BioMsg::Recorded(Ok(_)) => {
+            notice(state, "Bio event recorded.", NoticeKind::Info);
+            vec![Effect::Browse(EffectBrowse::LoadBio)]
+        }
+        BioMsg::Recorded(Err(e)) => {
+            notice(state, e, NoticeKind::Error);
+            Vec::new()
+        }
+        BioMsg::Delete(uid) => vec![Effect::Browse(EffectBrowse::DeleteBio(uid))],
+        BioMsg::Deleted(Ok(_)) => {
+            notice(state, "Bio event removed.", NoticeKind::Info);
+            vec![Effect::Browse(EffectBrowse::LoadBio)]
+        }
+        BioMsg::Deleted(Err(e)) => {
+            notice(state, e, NoticeKind::Error);
+            Vec::new()
+        }
         BioMsg::SetTiming(timing) => {
-            let mut bio = state.bio.clone();
-            bio.timing = timing;
-            bio.dismissed = false;
-            (with_bio(state, bio), Vec::new())
+            state.bio.timing = timing;
+            state.bio.dismissed = false;
+            Vec::new()
         }
         BioMsg::DismissPrompt => {
-            let mut bio = state.bio.clone();
-            bio.dismissed = true;
-            (with_bio(state, bio), Vec::new())
+            state.bio.dismissed = true;
+            Vec::new()
         }
     }
+}
+
+/// Apply one [`BioMsg`] to [`State`]. The changes are applied in place by [`apply`].
+pub fn update(state: State, msg: BioMsg) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = apply(&mut state, msg);
+    (state, fx)
 }
