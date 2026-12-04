@@ -68,44 +68,62 @@ pub(crate) fn open_folder(state: &State) -> Option<&str> {
     }
 }
 
-fn select(state: State, tab: StackTab) -> (State, Vec<Effect>) {
-    let Some(folder) = open_folder(&state).map(str::to_owned) else {
-        return (state, Vec::new());
+fn select(state: &mut State, tab: StackTab) -> Vec<Effect> {
+    let Some(folder) = open_folder(state).map(str::to_owned) else {
+        return Vec::new();
     };
     let app = remembered(&state.app, &folder, tab);
     let effects = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
-    (State { app, ..state }, effects)
+    state.app = app;
+    effects
 }
 
 fn notice(state: &mut State, kind: NoticeKind, text: String) {
     state.notice = Some(Notice { kind, text });
 }
 
-/// Handle a message of the stack page.
+/// Handle a message of the stack page. The goals and the presentation steps call other modules by
+/// value and stay here; every other message is applied in place by [`apply`].
 pub fn update(state: State, msg: StackViewMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
     match msg {
-        StackViewMsg::Select(tab) => return select(state, tab),
+        StackViewMsg::GoalsSave => crate::stack_goals::save_goals(state),
+        StackViewMsg::GoalsSaved(result) => crate::stack_goals::goals_saved(state, result),
+        StackViewMsg::Presentation(m) => presentation::update(state, m),
+        StackViewMsg::FormatSwitch(m) => format_switch::update(state, m),
+        other => {
+            let mut state = state;
+            let fx = apply(&mut state, other);
+            (state, fx)
+        }
+    }
+}
+
+/// Applies a message of the stack page to the state and returns its effects.
+fn apply(state: &mut State, msg: StackViewMsg) -> Vec<Effect> {
+    match msg {
+        StackViewMsg::Select(tab) => select(state, tab),
         StackViewMsg::Step(by) => {
-            let at = open_folder(&state).map_or(0, |f| {
+            let at = open_folder(state).map_or(0, |f| {
                 TABS.iter()
                     .position(|(t, _, _)| *t == tab_of(&state.app, f))
                     .unwrap_or(0)
             });
             let next = (at as i32 + by).rem_euclid(TABS.len() as i32) as usize;
-            return select(state, TABS[next].0);
+            select(state, TABS[next].0)
         }
         StackViewMsg::Loaded(folder, generation, Ok(summary)) => {
             state.library.stack_view.loading = None;
             state.library.stack_view.summary = Some((folder, generation, summary));
+            Vec::new()
         }
         StackViewMsg::Loaded(_, _, Err(e)) => {
             state.library.stack_view.loading = None;
             notice(
-                &mut state,
+                state,
                 NoticeKind::Error,
                 format!("Could not read the summary: {e}"),
             );
+            Vec::new()
         }
         StackViewMsg::GoalsLoaded(folder, Ok(text)) => {
             let goals = Goals {
@@ -115,54 +133,55 @@ pub fn update(state: State, msg: StackViewMsg) -> (State, Vec<Effect>) {
                 saving: false,
             };
             state.library.stack_view.goals = Some(goals);
+            Vec::new()
         }
-        StackViewMsg::GoalsLoaded(_, Err(e)) => notice(
-            &mut state,
-            NoticeKind::Error,
-            format!("Could not read the goals: {e}"),
-        ),
+        StackViewMsg::GoalsLoaded(_, Err(e)) => {
+            notice(
+                state,
+                NoticeKind::Error,
+                format!("Could not read the goals: {e}"),
+            );
+            Vec::new()
+        }
         StackViewMsg::GoalsEdited(text) => {
             if let Some(g) = &mut state.library.stack_view.goals {
                 g.draft = text;
             }
+            Vec::new()
         }
-        StackViewMsg::GoalsSave => return crate::stack_goals::save_goals(state),
-        StackViewMsg::GoalsSaved(result) => return crate::stack_goals::goals_saved(state, result),
-        StackViewMsg::Zoom(zoom) => state.library.stack_view.zoom = zoom,
+        StackViewMsg::Zoom(zoom) => {
+            state.library.stack_view.zoom = zoom;
+            Vec::new()
+        }
         StackViewMsg::SetStatus(uid, status) => {
-            return (
-                state,
-                vec![Effect::Library(LibraryEffect::SetStatus(uid, status))],
-            );
+            vec![Effect::Library(LibraryEffect::SetStatus(uid, status))]
         }
         StackViewMsg::StatusSet(Ok(info)) => {
             state.vault = Some(*info);
             state.library.stale = true;
-            let reload = crate::browse::reload(&state.browser.selection);
-            return (state, reload);
+            crate::browse::reload(&state.browser.selection)
         }
-        StackViewMsg::StatusSet(Err(e)) => notice(
-            &mut state,
-            NoticeKind::Error,
-            format!("Could not set the status: {e}"),
-        ),
-        StackViewMsg::MoveStack(src, dst) => {
-            return (
+        StackViewMsg::StatusSet(Err(e)) => {
+            notice(
                 state,
-                vec![Effect::Library(LibraryEffect::MoveStack(src, dst))],
+                NoticeKind::Error,
+                format!("Could not set the status: {e}"),
             );
+            Vec::new()
         }
-        StackViewMsg::Moved(result) => return stack_moved(state, result),
-        StackViewMsg::Presentation(m) => return presentation::update(state, m),
-        StackViewMsg::FormatSwitch(m) => return format_switch::update(state, m),
+        StackViewMsg::MoveStack(src, dst) => {
+            vec![Effect::Library(LibraryEffect::MoveStack(src, dst))]
+        }
+        StackViewMsg::Moved(result) => stack_moved(state, result),
+        StackViewMsg::GoalsSave | StackViewMsg::GoalsSaved(_) => Vec::new(), // handled by update
+        StackViewMsg::Presentation(_) | StackViewMsg::FormatSwitch(_) => Vec::new(), // handled by update
     }
-    (state, Vec::new())
 }
 
 fn stack_moved(
-    mut state: State,
+    state: &mut State,
     result: Result<Box<(VaultInfo, String, String)>, String>,
-) -> (State, Vec<Effect>) {
+) -> Vec<Effect> {
     match result {
         Ok(boxed) => {
             let (info, src, dst) = *boxed;
@@ -180,16 +199,15 @@ fn stack_moved(
             {
                 e.path = format!("{dst}/{rest}");
             }
-            let reload = crate::browse::reload(&state.browser.selection);
-            (state, reload)
+            crate::browse::reload(&state.browser.selection)
         }
         Err(e) => {
             notice(
-                &mut state,
+                state,
                 NoticeKind::Error,
                 format!("Could not move the stack: {e}"),
             );
-            (state, Vec::new())
+            Vec::new()
         }
     }
 }
