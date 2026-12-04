@@ -126,46 +126,63 @@ pub fn wants_reload(msg: &crate::msg::Msg) -> bool {
     )
 }
 
-/// Handle a library message.
+/// Handle a library message. The search bar, the stack page and the import and export dialog are
+/// called by value and stay here; every other message is applied in place by [`apply`].
 pub fn update(state: State, msg: LibraryMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let lib = &mut state.library;
+    match msg {
+        LibraryMsg::Search(m) => (crate::library_search::update(state, m), Vec::new()),
+        LibraryMsg::Stack(m) => crate::stack_view_ui::update(state, m),
+        LibraryMsg::Transfer(m) => crate::transfer_ui::update(state, m),
+        msg => {
+            let mut state = state;
+            let fx = apply(&mut state, msg);
+            (state, fx)
+        }
+    }
+}
+
+/// Applies a library message to the state and returns its effects.
+fn apply(state: &mut State, msg: LibraryMsg) -> Vec<Effect> {
     match msg {
         LibraryMsg::Loaded(Ok(items)) => {
-            lib.rows = items.iter().map(|i| i.row.clone()).collect();
-            lib.items = items;
-            lib.generation += 1;
-            crate::library_bulk::prune_selection(&mut state);
+            state.library.rows = items.iter().map(|i| i.row.clone()).collect();
+            state.library.items = items;
+            state.library.generation += 1;
+            crate::library_bulk::prune_selection(state);
+            Vec::new()
         }
         LibraryMsg::Loaded(Err(e)) => {
             state.notice = Some(crate::state::Notice {
                 kind: crate::state::NoticeKind::Error,
                 text: format!("Could not read the library: {e}"),
             });
+            Vec::new()
         }
         LibraryMsg::Sort(c, add) => {
             if let Some(f) = column_field(c) {
-                lib.sort = sorted_by(&lib.sort, f, add);
+                state.library.sort = sorted_by(&state.library.sort, f, add);
             }
+            Vec::new()
         }
-        LibraryMsg::ToggleColumn(Column::Title) => {}
+        LibraryMsg::ToggleColumn(Column::Title) => Vec::new(),
         LibraryMsg::ToggleColumn(c) => {
-            lib.columns = toggle(&lib.columns, c);
+            state.library.columns = toggle(&state.library.columns, c);
             let app = studyfrog_core::settings::AppSettings {
                 library_columns: Some(columns_to_text(&state.library.columns)),
                 ..state.app.clone()
             };
             let effects = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
             state.app = app;
-            return (state, effects);
+            effects
         }
-        LibraryMsg::Overview(on) => lib.show_overview = on,
-        LibraryMsg::Search(m) => return (crate::library_search::update(state, m), Vec::new()),
-        LibraryMsg::Bulk(m) => return crate::library_bulk::update(state, m),
-        LibraryMsg::Stack(m) => return crate::stack_view_ui::update(state, m),
-        LibraryMsg::Transfer(m) => return crate::transfer_ui::update(state, m),
+        LibraryMsg::Overview(on) => {
+            state.library.show_overview = on;
+            Vec::new()
+        }
+        LibraryMsg::Bulk(m) => crate::library_bulk::apply(state, m),
+        // The search bar, the stack page and the dialog are handled by `update`.
+        LibraryMsg::Search(_) | LibraryMsg::Stack(_) | LibraryMsg::Transfer(_) => Vec::new(),
     }
-    (state, Vec::new())
 }
 
 fn in_scope(row: &Row, selection: &Selection, stack_title: Option<&str>) -> bool {

@@ -201,3 +201,4 @@ In progress. Bisect not yet done.
   (`nav::navigate`) and the tutorial stay by value; the page handlers and `help_edit` are in place.
 - Stack browser (2026-12-04): `browse::update` is 144,160 bytes before and 48,848 after. Selection, search, items, status counts, drafts and the created result are in place (`browse::apply`); adding from a card type stays by value because it calls `import_ui::add_from_type`.
 - Card import (2026-12-04): `import_ui::update` is 112,960 bytes before; the import, card-type and import-result arms are in place. `add_from_type` stays by value because `browse` calls it that way.
+- Library list (2026-12-04): `library_ui::update` is 130,256 bytes before; loaded rows, sort, columns, overview and bulk changes are in place. Search, the stack page and the transfer dialog stay by value because their modules keep some arms by value.

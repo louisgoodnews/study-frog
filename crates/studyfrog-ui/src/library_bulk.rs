@@ -166,7 +166,7 @@ pub fn update(state: State, msg: BulkMsg) -> (State, Vec<Effect>) {
 }
 
 /// Applies a message of the selection, the bulk bar or the saved filters to the state.
-fn apply(state: &mut State, msg: BulkMsg) -> Vec<Effect> {
+pub(crate) fn apply(state: &mut State, msg: BulkMsg) -> Vec<Effect> {
     match msg {
         BulkMsg::Select(uid, on) => {
             if on {
