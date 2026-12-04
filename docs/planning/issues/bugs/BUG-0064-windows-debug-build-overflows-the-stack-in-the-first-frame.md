@@ -168,3 +168,5 @@ In progress. Bisect not yet done.
 - Editor (2026-12-04): `editor::update` is about 225 KB before and 193,376 bytes after the in-place `editor::apply`
   for keep mine, revert, reload and open-link. Opening, saving and closing stay by value (`flush_before`, the save path).
   `editor.rs` is 249 lines, above the 150-line limit; split it when the rest of the editor path is converted.
+- Chrome (2026-12-04): `chrome::update` is about 225 KB before and 111,760 bytes after the in-place `chrome::apply`.
+  Focus, notify, quit, history and notifications stay by value. Still over 100 KB; the rest of the first-draw path is not yet summed.

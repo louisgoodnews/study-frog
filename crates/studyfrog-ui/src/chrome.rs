@@ -114,32 +114,17 @@ pub enum ChromeMsg {
     History(crate::history::HistoryMsg),
 }
 
-fn with(state: State, chrome: Chrome) -> (State, Vec<Effect>) {
-    (State { chrome, ..state }, Vec::new())
+fn toggle_menu(state: &mut State, menu: Menu) {
+    let opening = state.chrome.menu != Some(menu);
+    state.chrome.menu = opening.then_some(menu);
 }
 
-fn toggle_menu(state: State, menu: Menu) -> (State, Vec<Effect>) {
-    let c = state.chrome.clone();
-    let opening = c.menu != Some(menu);
-    with(
-        state,
-        Chrome {
-            menu: opening.then_some(menu),
-            ..c
-        },
-    )
-}
-
-fn search_edited(state: State, text: String) -> (State, Vec<Effect>) {
+fn search_edited(state: &mut State, text: String) -> Vec<Effect> {
     let query = text.trim().to_owned();
-    let (results, pdf_results) = if query.is_empty() {
-        (Vec::new(), Vec::new())
-    } else {
-        (
-            state.chrome.results.clone(),
-            state.chrome.pdf_results.clone(),
-        )
-    };
+    if query.is_empty() {
+        state.chrome.results.clear();
+        state.chrome.pdf_results.clear();
+    }
     let effects = if query.is_empty() || state.vault.is_none() {
         Vec::new()
     } else {
@@ -148,99 +133,89 @@ fn search_edited(state: State, text: String) -> (State, Vec<Effect>) {
             Effect::Pdf(PdfEffect::Search(query)),
         ]
     };
-    let c = Chrome {
-        search: text,
-        results,
-        pdf_results,
-        ..state.chrome.clone()
-    };
-    (State { chrome: c, ..state }, effects)
+    state.chrome.search = text;
+    effects
 }
 
-fn search_results(
-    state: State,
-    query: String,
-    result: Result<Vec<ItemRow>, String>,
-) -> (State, Vec<Effect>) {
+fn search_results(state: &mut State, query: String, result: Result<Vec<ItemRow>, String>) {
     if query != state.chrome.search.trim() {
-        return (state, Vec::new()); // an answer to something typed since
+        return; // an answer to something typed since
     }
     match result {
-        Ok(results) => with(
-            state.clone(),
-            Chrome {
-                results,
-                ..state.chrome
-            },
-        ),
+        Ok(results) => state.chrome.results = results,
         Err(e) => {
-            let notice = Some(Notice {
+            state.notice = Some(Notice {
                 kind: NoticeKind::Error,
                 text: format!("Search failed: {e}"),
             });
-            (State { notice, ..state }, Vec::new())
         }
     }
 }
 
 fn pdf_results(
-    state: State,
+    state: &mut State,
     query: String,
     result: Result<Vec<studyfrog_store::pdf_search::PdfHit>, String>,
-) -> (State, Vec<Effect>) {
-    if query != state.chrome.search.trim() {
-        return (state, Vec::new());
+) {
+    if query == state.chrome.search.trim() {
+        state.chrome.pdf_results = result.unwrap_or_default();
     }
-    let pdf_results = result.unwrap_or_default();
-    let c = Chrome {
-        pdf_results,
-        ..state.chrome.clone()
-    };
-    with(state, c)
 }
 
-/// Handle the chrome's messages.
+/// Handle the chrome's messages. Its own changes are applied in place by [`apply`]; the messages
+/// that call another module by value stay here.
 pub fn update(state: State, msg: ChromeMsg) -> (State, Vec<Effect>) {
     match msg {
-        ChromeMsg::ToggleSidebar => {
-            let c = Chrome {
-                sidebar_hidden: !state.chrome.sidebar_hidden,
-                ..state.chrome.clone()
-            };
-            with(state, c)
-        }
-        ChromeMsg::ToggleZen => {
-            let mut state = state;
-            state.chrome.zen = Some(!crate::zen::active(&state));
-            (state, Vec::new())
-        }
-        ChromeMsg::ToggleMenu(menu) => toggle_menu(state, menu),
-        ChromeMsg::CloseMenu => {
-            let c = Chrome {
-                menu: None,
-                ..state.chrome.clone()
-            };
-            with(state, c)
-        }
-        ChromeMsg::SearchEdited(text) => search_edited(state, text),
         ChromeMsg::SearchFocus | ChromeMsg::SearchFocusTaken(_) | ChromeMsg::SearchFocusLeft => {
             focus::update(state, msg)
         }
-        ChromeMsg::SearchResults(query, result) => search_results(state, query, result),
-        ChromeMsg::PdfResults(query, result) => pdf_results(state, query, result),
         ChromeMsg::Notify(m) => crate::notify::update(state, m),
         ChromeMsg::Quit(m) => crate::quit_ui::update(state, m),
         ChromeMsg::History(m) => crate::history::update(state, m),
         ChromeMsg::NotificationsLoaded(r) => crate::notify::loaded(state, r),
-        ChromeMsg::SearchClear => {
-            let c = Chrome {
-                search: String::new(),
-                results: Vec::new(),
-                pdf_results: Vec::new(),
-                ..state.chrome.clone()
-            };
-            with(state, c)
+        _ => {
+            let mut state = state;
+            let fx = apply(&mut state, msg);
+            (state, fx)
         }
+    }
+}
+
+/// Applies the chrome's own messages to the state and returns their effects.
+fn apply(state: &mut State, msg: ChromeMsg) -> Vec<Effect> {
+    match msg {
+        ChromeMsg::ToggleSidebar => {
+            state.chrome.sidebar_hidden = !state.chrome.sidebar_hidden;
+            Vec::new()
+        }
+        ChromeMsg::ToggleZen => {
+            state.chrome.zen = Some(!crate::zen::active(state));
+            Vec::new()
+        }
+        ChromeMsg::ToggleMenu(menu) => {
+            toggle_menu(state, menu);
+            Vec::new()
+        }
+        ChromeMsg::CloseMenu => {
+            state.chrome.menu = None;
+            Vec::new()
+        }
+        ChromeMsg::SearchEdited(text) => search_edited(state, text),
+        ChromeMsg::SearchResults(query, result) => {
+            search_results(state, query, result);
+            Vec::new()
+        }
+        ChromeMsg::PdfResults(query, result) => {
+            pdf_results(state, query, result);
+            Vec::new()
+        }
+        ChromeMsg::SearchClear => {
+            state.chrome.search.clear();
+            state.chrome.results.clear();
+            state.chrome.pdf_results.clear();
+            Vec::new()
+        }
+        _ => Vec::new(),
     }
 }
 
