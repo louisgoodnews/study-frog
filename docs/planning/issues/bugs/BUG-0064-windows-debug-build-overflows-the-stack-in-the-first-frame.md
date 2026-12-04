@@ -113,4 +113,7 @@ In progress. Bisect not yet done.
   and more). The 4 MB config stays until they are converted and each screen is checked.
 - Phase 2 games (2026-12-04): `setup::games::update` is about 64 KB now (was about 620 KB): its helpers take
   `&mut State`, and `setup::games_load::loaded` too. Only the drill stays by value, because it calls `reports::drill`.
+- Calendar (2026-12-04): `planner::update_one` is about 128 KB (was about 597 KB); the state-only messages moved to
+  `planner_apply.rs`. Still large: `exam_sched::update_impl` about 214 KB, `planner_reviews::update` about 145 KB,
+  `planner_rehearse::memory` about 144 KB.
 

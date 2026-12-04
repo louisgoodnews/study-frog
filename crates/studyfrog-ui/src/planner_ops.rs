@@ -13,23 +13,18 @@ use crate::state::{Notice, NoticeKind, State};
 use crate::timetable_form::timetable_from_form;
 
 /// Return error notice state.
-pub fn failed(state: State, text: String) -> (State, Vec<Effect>) {
-    let notice = Some(Notice {
+pub fn failed(state: &mut State, text: String) -> Vec<Effect> {
+    state.notice = Some(Notice {
         kind: NoticeKind::Error,
         text,
     });
-    (State { notice, ..state }, Vec::new())
+    Vec::new()
 }
 
 /// Transition state with a new planner value.
-pub fn with(state: State, p: Planner) -> (State, Vec<Effect>) {
-    (
-        State {
-            planner: p,
-            ..state
-        },
-        Vec::new(),
-    )
+pub fn with(state: &mut State, p: Planner) -> Vec<Effect> {
+    state.planner = p;
+    Vec::new()
 }
 
 /// Replace sessions and update visible occurrences.
@@ -127,12 +122,12 @@ pub fn loaded(p: Planner, sessions: Vec<Session>, today: Date) -> Planner {
 }
 
 /// Save session from form.
-pub fn save(state: State) -> (State, Vec<Effect>) {
+pub fn save(state: &mut State) -> Vec<Effect> {
     let Some(form) = &state.planner.form else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     match session_from_form(form) {
-        Ok(s) => (state, vec![Effect::Planner(EffectPlanner::SaveSession(s))]),
+        Ok(s) => vec![Effect::Planner(EffectPlanner::SaveSession(s))],
         Err(e) => {
             let planner = Planner {
                 form_error: Some(e),
@@ -144,15 +139,12 @@ pub fn save(state: State) -> (State, Vec<Effect>) {
 }
 
 /// Save timetable entry from form.
-pub fn save_timetable(state: State) -> (State, Vec<Effect>) {
+pub fn save_timetable(state: &mut State) -> Vec<Effect> {
     let Some(form) = &state.planner.timetable_form else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     match timetable_from_form(form) {
-        Ok(entry) => (
-            state,
-            vec![Effect::Planner(EffectPlanner::SaveTimetable(entry))],
-        ),
+        Ok(entry) => vec![Effect::Planner(EffectPlanner::SaveTimetable(entry))],
         Err(e) => {
             let planner = Planner {
                 timetable_error: Some(e),
@@ -164,7 +156,7 @@ pub fn save_timetable(state: State) -> (State, Vec<Effect>) {
 }
 
 /// Handle result of sessions save or delete.
-pub fn changed(state: State, result: Result<Vec<Session>, String>) -> (State, Vec<Effect>) {
+pub fn changed(state: &mut State, result: Result<Vec<Session>, String>) -> Vec<Effect> {
     match result {
         Ok(sessions) => {
             let p = Planner {

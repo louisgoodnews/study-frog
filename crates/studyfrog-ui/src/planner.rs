@@ -1,14 +1,10 @@
 //! The calendar screen: state and update logic (STORY-0141, STORY-0142).
 use crate::calendar_mode::CalendarViewMode;
-use crate::effect::{Effect, EffectPlanner, EffectVault};
+use crate::effect::Effect;
 pub use crate::plan_msg::PlanMsg;
-use crate::planner_ops::{
-    changed, failed, loaded, month_of, save, save_timetable, shift_month, shift_period, show_month,
-    with, with_sessions,
-};
-use crate::session_form::{SessionForm, apply_form_edit, form_from, form_new};
+use crate::session_form::SessionForm;
 use crate::state::State;
-use crate::timetable_form::{TimetableForm, timetable_form_from, timetable_form_new};
+use crate::timetable_form::TimetableForm;
 use studyfrog_calendar::homework::HomeworkItem;
 use studyfrog_calendar::session::{Occurrence, Session};
 use studyfrog_calendar::timetable::TimetableEntry;
@@ -16,6 +12,9 @@ use studyfrog_core::civil::{Date, LocalTime, Weekday, month_grid};
 
 #[path = "planner_exam.rs"]
 pub mod exam_sched;
+
+#[path = "planner_apply.rs"]
+mod apply;
 
 /// The week starts on Monday.
 pub const WEEK_START: Weekday = Weekday::Mon;
@@ -123,128 +122,23 @@ pub fn update(state: State, msg: PlanMsg) -> (State, Vec<Effect>) {
     (state, effects)
 }
 
+/// Sends each calendar message to its group: the state changes in place, the others call their own modules.
 fn update_one(state: State, msg: PlanMsg) -> (State, Vec<Effect>) {
-    let p = state.planner.clone();
     match msg {
-        PlanMsg::Loaded(Ok((sessions, today))) => with(state, loaded(p, sessions, today)),
-        PlanMsg::Loaded(Err(e)) => failed(state, e),
-        PlanMsg::SetViewMode(view_mode) => with(state, Planner { view_mode, ..p }),
-        PlanMsg::ShiftPeriod(delta) => with(state, shift_period(p, delta)),
-        PlanMsg::TimetableLoaded(Ok(timetable)) => with(state, Planner { timetable, ..p }),
-        PlanMsg::TimetableLoaded(Err(e)) => failed(state, e),
-        PlanMsg::HomeworkLoaded(Ok((homework, now))) => with(
-            state,
-            Planner {
-                homework,
-                homework_now: Some(now),
-                ..p
-            },
-        ),
-        PlanMsg::HomeworkLoaded(Err(e)) => failed(state, e),
-        PlanMsg::PeekDue => (state, vec![Effect::Vault(EffectVault::PeekReminders)]),
-        PlanMsg::DuePeeked(Ok(due)) => with(
-            state,
-            Planner {
-                due_peek: Some(due),
-                ..p
-            },
-        ),
-        PlanMsg::DuePeeked(Err(e)) => failed(state, e),
-        PlanMsg::OpenTimetableForm(entry) => {
-            let form = entry
-                .as_ref()
-                .map(timetable_form_from)
-                .unwrap_or_else(|| timetable_form_new(0));
-            with(
-                state,
-                Planner {
-                    timetable_form: Some(form),
-                    timetable_error: None,
-                    ..p
-                },
-            )
-        }
-        PlanMsg::CloseTimetableForm => with(
-            state,
-            Planner {
-                timetable_form: None,
-                timetable_error: None,
-                ..p
-            },
-        ),
-        PlanMsg::SaveTimetable(_) => save_timetable(state),
-        PlanMsg::DeleteTimetable(id) => (
-            state,
-            vec![Effect::Planner(EffectPlanner::DeleteTimetable(id))],
-        ),
-        PlanMsg::TimetableChanged(Ok(timetable)) => {
-            let planner = Planner {
-                timetable,
-                timetable_form: None,
-                timetable_error: None,
-                ..p
-            };
-            (
-                State { planner, ..state },
-                vec![Effect::Planner(EffectPlanner::LoadSessions)],
-            )
-        }
-        PlanMsg::TimetableChanged(Err(e)) => failed(state, e),
-        PlanMsg::Month(delta) => with(state, shift_month(p, delta)),
-        PlanMsg::ShowMonth(day) => with(state, show_month(p, day)),
-        PlanMsg::Today => {
-            let sessions = p.sessions.clone();
-            let p = Planner {
-                month: month_of(p.today),
-                selected: p.today,
-                ..p
-            };
-            with(state, with_sessions(p, sessions))
-        }
-        PlanMsg::Select(selected) => with(state, Planner { selected, ..p }),
-        PlanMsg::New => with(
-            state,
-            Planner {
-                form: Some(form_new(p.selected)),
-                form_error: None,
-                ..p
-            },
-        ),
         PlanMsg::StackDeadline(stack) => crate::deadline_ui::open(state, stack),
         PlanMsg::SetStackDueDate {
             stack,
             date,
             reminders,
         } => crate::deadline_ui::set_due_date(state, stack, date, reminders),
-        PlanMsg::Edit(id) => {
-            let form = p.sessions.iter().find(|s| s.id == id).map(form_from);
-            with(state, Planner { form, ..p })
-        }
-        PlanMsg::CloseForm => with(
-            state,
-            Planner {
-                form: None,
-                form_error: None,
-                ..p
-            },
-        ),
-        PlanMsg::Form(edit) => {
-            let form = p.form.clone().map(|f| apply_form_edit(f, edit));
-            with(state, Planner { form, ..p })
-        }
-        PlanMsg::Save => save(state),
-        PlanMsg::Delete(id) => (
-            state,
-            vec![Effect::Planner(EffectPlanner::DeleteSession(id))],
-        ),
-        PlanMsg::Skip(id, date) => (
-            state,
-            vec![Effect::Planner(EffectPlanner::CancelOccurrence(id, date))],
-        ),
-        PlanMsg::Changed(result) => changed(state, result),
         PlanMsg::Rehearse(id) => crate::planner_rehearse::rehearse(state, id),
         PlanMsg::Memory(stack) => crate::planner_rehearse::memory(state, stack),
         PlanMsg::Reviews(m) => crate::planner_reviews::update(state, m),
         PlanMsg::ExamSched(m) => exam_sched::update(state, m),
+        m => {
+            let mut state = state;
+            let fx = apply::apply(&mut state, m);
+            (state, fx)
+        }
     }
 }
