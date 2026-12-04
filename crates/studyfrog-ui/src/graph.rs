@@ -94,62 +94,56 @@ fn carry_positions(layout: &mut Layout, graph: &LinkGraph, old: &GraphState) {
     }
 }
 
-fn error(state: State, text: String) -> (State, Vec<Effect>) {
-    (
-        State {
-            notice: Some(Notice {
-                kind: NoticeKind::Error,
-                text,
-            }),
-            ..state
-        },
-        Vec::new(),
-    )
+fn error_notice(state: &mut State, text: String) {
+    state.notice = Some(Notice {
+        kind: NoticeKind::Error,
+        text,
+    });
 }
 
-/// Handle the graph messages.
+/// Handle the graph messages. A click opens the node's item by value; the rest are applied in place by [`apply`].
 pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
-    let mut state = state;
     match msg {
-        Msg::Graph(MsgGraph::GraphLoaded(Ok(graph))) => {
-            let unchanged = state.graph.as_ref().is_some_and(|g| g.graph == graph);
-            if !unchanged {
-                state.graph = Some(graph_state(graph, 1, state.graph.as_ref()));
-            }
-            (state, Vec::new())
-        }
-        Msg::Graph(MsgGraph::GraphLoaded(Err(e))) => {
-            error(state, format!("Could not load the graph: {e}"))
-        }
-        Msg::Graph(MsgGraph::GraphFrame { width, height }) => {
-            (frame(state, width, height), Vec::new())
-        }
-        Msg::Graph(MsgGraph::GraphPan(dx, dy)) => {
-            (with_graph(state, |g| pan(g, dx, dy)), Vec::new())
-        }
-        Msg::Graph(MsgGraph::GraphZoom(factor)) => {
-            (with_graph(state, |g| zoom(g, factor)), Vec::new())
-        }
-        Msg::Graph(MsgGraph::GraphHover(node)) => {
-            (with_graph(state, |g| g.hovered = node), Vec::new())
-        }
-        Msg::Graph(MsgGraph::GraphRestart) => (with_graph(state, restart), Vec::new()),
-        Msg::Graph(MsgGraph::Section(section)) => {
-            (with_graph(state, |g| g.section = section), Vec::new())
-        }
         Msg::Graph(MsgGraph::GraphClick(i)) => click(state, i),
+        Msg::Graph(m) => {
+            let mut state = state;
+            let fx = apply(&mut state, m);
+            (state, fx)
+        }
         _ => (state, Vec::new()),
     }
 }
 
-fn with_graph(mut state: State, f: impl FnOnce(&mut GraphState)) -> State {
-    if let Some(g) = &mut state.graph {
-        f(g);
+/// Applies one graph message to the state in place and returns its effects.
+pub fn apply(state: &mut State, msg: MsgGraph) -> Vec<Effect> {
+    match msg {
+        MsgGraph::GraphLoaded(Ok(graph)) => {
+            let unchanged = state.graph.as_ref().is_some_and(|g| g.graph == graph);
+            if !unchanged {
+                state.graph = Some(graph_state(graph, 1, state.graph.as_ref()));
+            }
+        }
+        MsgGraph::GraphLoaded(Err(e)) => {
+            error_notice(state, format!("Could not load the graph: {e}"))
+        }
+        MsgGraph::GraphFrame { width, height } => frame(state, width, height),
+        MsgGraph::GraphPan(dx, dy) => with_graph(state, |g| pan(g, dx, dy)),
+        MsgGraph::GraphZoom(factor) => with_graph(state, |g| zoom(g, factor)),
+        MsgGraph::GraphHover(node) => with_graph(state, |g| g.hovered = node),
+        MsgGraph::GraphRestart => with_graph(state, restart),
+        MsgGraph::Section(section) => with_graph(state, |g| g.section = section),
+        _ => {}
     }
-    state
+    Vec::new()
 }
 
-fn frame(state: State, width: f32, height: f32) -> State {
+fn with_graph(state: &mut State, f: impl FnOnce(&mut GraphState)) {
+    if let Some(g) = state.graph.as_mut() {
+        f(g);
+    }
+}
+
+fn frame(state: &mut State, width: f32, height: f32) {
     with_graph(state, |g| {
         if !g.fitted && width > 0.0 && height > 0.0 {
             g.view = view_fit(&g.layout, width, height);
@@ -159,7 +153,7 @@ fn frame(state: State, width: f32, height: f32) -> State {
             advance(g);
         }
         project(&g.layout, &g.view, 0.0, 0.0, &mut g.sx, &mut g.sy);
-    })
+    });
 }
 
 fn advance(g: &mut GraphState) {

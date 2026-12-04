@@ -17,6 +17,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Changed
 - **PDF rearrange applies in place (`BUG-0064`, DEC-0027)**: `pdf_arrange_ui::apply` takes `&mut State`; the plan edits are in `pdf_arrange_edit.rs` and the run outcomes in `pdf_arrange_run.rs`.
+- **Link graph applies in place (`BUG-0064`, DEC-0027)**: `graph::apply` takes `&mut State`; the click that opens a node stays by value.
 - **Board screen applies in place (`BUG-0064`, DEC-0027)**: `kanban::apply` takes `&mut State`; `update` wraps it.
 - **Case-study view applies in place (`BUG-0064`, DEC-0027)**: `setup::case::apply` takes `&mut State`; opening, checking and the run arms stay by value.
 - **Bio recording applies in place (`BUG-0064`, DEC-0027)**: `setup::bio::apply` takes `&mut State`; `update` wraps it.

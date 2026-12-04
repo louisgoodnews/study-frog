@@ -154,3 +154,5 @@ In progress. Bisect not yet done.
 - Case study (2026-12-04): `setup::case::update` (about 303 KB) is about 112 KB. The in-place arms are in
   `setup::case::apply`; `open`, `check::submit` and the run arms are still by value and make up the rest.
 - Board (2026-12-04): `kanban::update` (about 272 KB) is `kanban::apply`, in place, about 32 KB now.
+- Link graph (2026-12-04): `graph::update` (about 272 KB) is about 64 KB. The graph's state changes are in
+  `graph::apply`, in place. The node click still calls `editor::update` by value, which is most of the remaining frame.
