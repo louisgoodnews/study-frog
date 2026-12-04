@@ -40,3 +40,7 @@ The board loads.
 
 Same root cause as BUG-0066: code reads `/dev/urandom` (`crates/studyfrog-service/src/create.rs`,
 `crates/studyfrog-net/src/mcp_http.rs`), which does not exist on Windows. Use the OS random source instead.
+
+## Note
+
+Same root cause as BUG-0066, fixed in 1eaa74ba. Not yet checked in the running app; close this once the board loads.

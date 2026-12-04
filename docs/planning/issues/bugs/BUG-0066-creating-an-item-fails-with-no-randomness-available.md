@@ -14,7 +14,7 @@ blocks: []
 relates_to: [BUG-0065, GAP-012]
 duplicate_of: null
 references: []
-commits: []
+commits: [1eaa74ba]
 pull_requests: []
 labels: [windows, ui, randomness]
 created: 2026-12-04
@@ -40,3 +40,7 @@ The item is created.
 ## Notes
 
 Same root cause as BUG-0065: `/dev/urandom` is read in `crates/studyfrog-service/src/create.rs`.
+
+## Resolution
+
+Fixed in 1eaa74ba: `fresh_id_source` and the MCP ephemeral token read the system RNG through `getrandom::fill`, not `/dev/urandom`. The create tests pass 5 of 5 on Windows.
