@@ -31,6 +31,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Connections apply in place (`BUG-0064`, TASK-0335, DEC-0027)**: `agent_conn::loaded` and `add_connection` take `&mut State`, and the connection arms of the assistant router call them in place. The router frame drops from about 165 KB to about 97 KB on the debug build; the test, Ollama and tool-server arms still call their modules by value.
 - **Achievements apply in place (`BUG-0064`, TASK-0335, DEC-0027)**: `achievements::apply` and `checked_apply` take `&mut State`; the frame drops from about 101 KB to about 32 KB on the debug build.
 - **Due reminders apply in place (`BUG-0064`, TASK-0335, DEC-0027)**: `reminder_ui::arrived_in_place` takes `&mut State` and uses `notify::push_in_place`; the frame drops from about 128 KB to about 32 KB on the debug build.
+- **Diary prompt applies in place (`BUG-0064`, TASK-0335, DEC-0027)**: `diary_prompt::update_*` take `&mut State` and the diary router applies them in place; the frame drops from about 112 KB to about 32 KB on the debug build.
 - **Teachers and subjects apply in place (`BUG-0064`, DEC-0027)**: `subjects_ui::apply` takes `&mut State`; `update` wraps it.
 - **Profiles apply in place (`BUG-0064`, DEC-0027)**: `profile_ui::apply` takes `&mut State`; a finished profile switch stays by value.
 - **Performance explorer applies in place (`BUG-0064`, DEC-0027)**: `explorer_ui::apply` takes `&mut State`; practising items and the retention change stay by value.

@@ -4,18 +4,20 @@ use crate::diary_msg::DiaryMsg;
 use crate::effect::Effect;
 use crate::state::State;
 
-/// Update diary state in response to a [`DiaryMsg`].
+/// Update diary state in response to a [`DiaryMsg`]. Every message is applied in place.
 pub fn update_diary(state: State, msg: DiaryMsg) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = apply(&mut state, msg);
+    (state, fx)
+}
+
+fn apply(state: &mut State, msg: DiaryMsg) -> Vec<Effect> {
     match msg {
         DiaryMsg::PromptRating(scale, val) => crate::diary_prompt::update_rating(state, scale, val),
         DiaryMsg::PromptNote(note) => crate::diary_prompt::update_note(state, note),
         DiaryMsg::PromptSkip => crate::diary_prompt::update_skip(state),
         DiaryMsg::PromptSubmit => crate::diary_prompt::update_submit(state),
         DiaryMsg::PromptExpand => crate::diary_prompt::update_expand(state),
-        msg => {
-            let mut state = state;
-            let fx = crate::diary_apply::apply(&mut state, msg);
-            (state, fx)
-        }
+        msg => crate::diary_apply::apply(state, msg),
     }
 }

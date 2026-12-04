@@ -193,3 +193,5 @@ In progress. Bisect not yet done.
   `achievements::apply`. `checked` keeps its signature for the caller and applies in place inside.
 - Due reminders (2026-12-04): `reminder_ui::arrived` is 127,920 bytes before and 31,968 bytes after the in-place
   `arrived_in_place`. The notification steps use the existing `notify::push_in_place`.
+- Diary prompt (2026-12-04): `diary_ui::update_diary` is 111,968 bytes before and 32,048 bytes after; the five prompt
+  handlers in `diary_prompt` now take `&mut State` and the router applies them in place.
