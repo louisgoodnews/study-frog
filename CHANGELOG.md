@@ -42,6 +42,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Planned reviews apply in place (`BUG-0064`, DEC-0027)**: `planner_reviews::apply` takes `&mut State` for loading, the move form, moving, undo and the show setting; opening a stack stays by value in `update` because it leaves the screen.
 - **Stack due dates apply in place (`BUG-0064`, DEC-0027)**: `deadline_ui::set_due_date` takes `&mut State`; the calendar's update applies the set, change and clear messages in place.
 - **Saving the open document applies in place (`BUG-0064`, DEC-0027)**: `editor_save` takes `&mut State` for the save, the edit clock, the tick, the saved result and the wait before leaving; the by-value entry points stay as thin wrappers for the editor and the navigation.
+- **Changing screens applies in place (`BUG-0064`, DEC-0027)**: `nav::navigate` runs on `&mut State` with the save wait, the setup reset, the rehearse preview, the canvas entry and the help page applied in place; the by-value entry points stay as wrappers.
 - **Teachers and subjects apply in place (`BUG-0064`, DEC-0027)**: `subjects_ui::apply` takes `&mut State`; `update` wraps it.
 - **Profiles apply in place (`BUG-0064`, DEC-0027)**: `profile_ui::apply` takes `&mut State`; a finished profile switch stays by value.
 - **Performance explorer applies in place (`BUG-0064`, DEC-0027)**: `explorer_ui::apply` takes `&mut State`; practising items and the retention change stay by value.

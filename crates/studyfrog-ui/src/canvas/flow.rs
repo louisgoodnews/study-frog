@@ -16,18 +16,24 @@ use crate::state::{NoticeKind, Screen, State};
 /// The Canvas screen was opened. A layout that has not been saved yet is saved again; otherwise the stack used
 /// last is loaded.
 pub fn enter(state: State) -> (State, Vec<Effect>) {
-    let fx = match state
+    let mut state = state;
+    let fx = enter_in_place(&mut state);
+    (state, fx)
+}
+
+/// [`enter`] applied in place.
+pub(crate) fn enter_in_place(state: &mut State) -> Vec<Effect> {
+    match state
         .canvas
         .as_ref()
         .filter(|c| c.dirty && c.status == CanvasStatus::Ready)
     {
         Some(canvas) => vec![save_effect(canvas)],
         None => vec![Effect::Canvas(CanvasEffect::Open {
-            preferred: last_stack(&state),
-            stacks: stack_folders(&state),
+            preferred: last_stack(state),
+            stacks: stack_folders(state),
         })],
-    };
-    (state, fx)
+    }
 }
 
 /// The stack folder the user was in most recently, from the history.

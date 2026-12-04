@@ -65,38 +65,41 @@ fn screen_effects(state: &mut State, screen: Screen) -> Vec<Effect> {
 
 /// Go to `screen` if allowed, asking for whatever data it shows.
 pub fn navigate(state: State, screen: Screen) -> (State, Vec<Effect>) {
-    let state = if screen == Screen::Editor {
-        state
-    } else {
+    let mut state = state;
+    let fx = navigate_in_place(&mut state, screen);
+    (state, fx)
+}
+
+/// [`navigate`] applied in place. Leaving with unsaved work waits for the save first.
+fn navigate_in_place(state: &mut State, screen: Screen) -> Vec<Effect> {
+    if screen != Screen::Editor {
         let then = crate::msg::Msg::Vault(MsgVault::Navigate(screen));
-        let (state, waiting) = crate::editor_save::flush_before(state, then);
-        if let Some(effects) = waiting {
-            return (state, effects);
+        if let Some(effects) = crate::editor_save::flush_before_in_place(state, then) {
+            return effects;
         }
-        state
-    };
+    }
     let allowed = (screen == Screen::Welcome || screen == Screen::Help || state.vault.is_some())
-        && (screen == Screen::Editor || !crate::editor::has_unsaved_changes(&state));
+        && (screen == Screen::Editor || !crate::editor::has_unsaved_changes(state));
     if !allowed {
-        return (state, Vec::new());
+        return Vec::new();
     }
     // Entering the rehearse screen from another one is a new setup, which starts from Spaced (BUG-0054).
-    let state = if screen == Screen::Rehearse && state.screen != Screen::Rehearse {
-        crate::setup::start_setup(state)
-    } else {
-        state
-    };
+    if screen == Screen::Rehearse && state.screen != Screen::Rehearse {
+        crate::setup::start_setup_in_place(state);
+    }
     match screen {
-        Screen::Canvas => crate::canvas::flow::enter(State { screen, ..state }),
+        Screen::Canvas => {
+            state.screen = screen;
+            crate::canvas::flow::enter_in_place(state)
+        }
         Screen::Help => {
             let page = crate::help_ui::current(&state.help);
-            crate::help_ui::open_at(state, page)
+            crate::help_ui::open_at_in_place(state, page)
         }
-        Screen::Rehearse => crate::setup::refresh_preview(State { screen, ..state }),
-        _ => {
-            let mut state = state;
-            let fx = screen_effects(&mut state, screen);
-            (state, fx)
+        Screen::Rehearse => {
+            state.screen = screen;
+            crate::setup::refresh_preview_in_place(state)
         }
+        _ => screen_effects(state, screen),
     }
 }

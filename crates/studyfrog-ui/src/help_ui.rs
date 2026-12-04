@@ -84,7 +84,7 @@ pub fn open_at(state: State, page: PageRef) -> (State, Vec<Effect>) {
     (state, fx)
 }
 
-fn open_at_in_place(state: &mut State, page: PageRef) -> Vec<Effect> {
+pub(crate) fn open_at_in_place(state: &mut State, page: PageRef) -> Vec<Effect> {
     let came_from = match state.screen {
         Screen::Help => state.help.came_from,
         other => Some(other),

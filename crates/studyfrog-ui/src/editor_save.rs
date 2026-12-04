@@ -195,7 +195,7 @@ pub fn flush_before(state: State, then: Msg) -> (State, Option<Vec<Effect>>) {
     (state, waiting)
 }
 
-fn flush_before_in_place(state: &mut State, then: Msg) -> Option<Vec<Effect>> {
+pub(crate) fn flush_before_in_place(state: &mut State, then: Msg) -> Option<Vec<Effect>> {
     let busy = state
         .editor
         .as_ref()

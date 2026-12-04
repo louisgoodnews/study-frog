@@ -83,25 +83,22 @@ pub struct Rehearse {
 
 /// Ask for a fresh count (or show why the form is invalid).
 pub fn refresh_preview(state: State) -> (State, Vec<Effect>) {
-    let form = &state.rehearse.form;
-    match plan_from_form(form, 0) {
+    let mut state = state;
+    let fx = refresh_preview_in_place(&mut state);
+    (state, fx)
+}
+
+/// [`refresh_preview`] applied in place.
+pub(crate) fn refresh_preview_in_place(state: &mut State) -> Vec<Effect> {
+    let mode = state.rehearse.form.mode;
+    match plan_from_form(&state.rehearse.form, 0) {
         Ok(plan) => {
-            let effect = Effect::Rehearsal(EffectRehearsal::PreviewQueue {
-                plan,
-                mode: form.mode,
-            });
-            let rehearse = Rehearse {
-                preview: Preview::Counting,
-                ..state.rehearse.clone()
-            };
-            (State { rehearse, ..state }, vec![effect])
+            state.rehearse.preview = Preview::Counting;
+            vec![Effect::Rehearsal(EffectRehearsal::PreviewQueue { plan, mode })]
         }
         Err(reason) => {
-            let rehearse = Rehearse {
-                preview: Preview::Invalid(reason),
-                ..state.rehearse.clone()
-            };
-            (State { rehearse, ..state }, Vec::new())
+            state.rehearse.preview = Preview::Invalid(reason);
+            Vec::new()
         }
     }
 }
@@ -177,15 +174,15 @@ pub fn preset_of(f: &SetupForm) -> Option<Preset> {
 /// A new setup starts from Spaced (BUG-0054): the preset is reset, and the stacks, kinds and tags
 /// chosen before are kept.
 pub fn start_setup(state: State) -> State {
-    let form = apply_edit(
+    let mut state = state;
+    start_setup_in_place(&mut state);
+    state
+}
+
+/// [`start_setup`] applied in place.
+pub(crate) fn start_setup_in_place(state: &mut State) {
+    state.rehearse.form = apply_edit(
         state.rehearse.form.clone(),
         SetupEdit::Preset(Preset::Spaced),
     );
-    State {
-        rehearse: Rehearse {
-            form,
-            ..state.rehearse.clone()
-        },
-        ..state
-    }
 }
