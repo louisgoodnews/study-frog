@@ -106,6 +106,8 @@ In progress. Bisect not yet done.
 - `vault::tick` now takes four of its nine callees in place: `poll_ui`, `reminder_ui`, `view_time`, `focus_ui`, plus
   `editor_leave::expire`. Run on the 1 MB stack (`.cargo/config.toml` moved aside), the app ran 60 seconds with no
   overflow; before this change it overflowed at startup.
-- Still open: `agent_ui::update` alone reserves about 1 MB, so opening the Agent screen should overflow the 1 MB stack.
-  It is 249 lines (over the 150-line rule) and its arms use by-value `with(state, ...)`. The 4 MB config stays until the
-  large feature updates are converted and each screen is checked.
+- Agent (2026-12-04): `agent_ui` is split into `apply.rs`, `exam.rs` (in place) and `calls.rs` (by-value groups).
+  Its largest frame is `calls::connections_group` (about 165 KB); the router `update` is about 112 KB. Startup still
+  runs 60 seconds on 1 MB. The Agent screen itself is not run yet.
+- Still open: the other large feature updates (`setup::games::update`, `planner::update_one`, `diary_ui::update_diary`
+  and more). The 4 MB config stays until they are converted and each screen is checked.

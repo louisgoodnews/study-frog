@@ -1,35 +1,65 @@
 //! The assistant screen's update logic: connections, wiki proposals and exams. Pure.
-use crate::effect::EffectAssistant;
-
+//! The messages that only change the assistant's state are in `agent_ui/apply.rs` and `agent_ui/exam.rs`; they work
+//! on the state in place. The messages that call other modules are here and take the state by value.
 use studyfrog_agent::exam::exam_opening;
 use studyfrog_agent::provider::{Message, Provider, Role, may_send};
 use studyfrog_agent::wiki::parse_proposal;
 
-use crate::agent_mcp_types::AgentEffect;
 pub use crate::agent_types::*;
 use crate::effect::Effect;
 use crate::state::{Notice, NoticeKind, State};
 
-pub(crate) fn with(state: State, f: impl FnOnce(AgentState) -> AgentState) -> (State, Vec<Effect>) {
-    let agent = f(state.agent.clone());
-    (State { agent, ..state }, Vec::new())
+mod apply;
+mod calls;
+mod exam;
+
+/// Replaces the assistant's part of the state with what `f` makes of it. Returns no effects.
+pub(crate) fn with_in_place(
+    state: &mut State,
+    f: impl FnOnce(AgentState) -> AgentState,
+) -> Vec<Effect> {
+    state.agent = f(state.agent.clone());
+    Vec::new()
 }
 
-pub(crate) fn fail(state: State, why: String) -> (State, Vec<Effect>) {
-    let agent = AgentState {
+/// Stops the assistant's work and shows `why` as its error. Returns no effects.
+pub(crate) fn fail_in_place(state: &mut State, why: String) -> Vec<Effect> {
+    state.agent = AgentState {
         busy: false,
         error: Some(why),
         ..state.agent.clone()
     };
-    (State { agent, ..state }, Vec::new())
+    Vec::new()
 }
 
-pub(crate) fn notice(state: State, text: String) -> (State, Vec<Effect>) {
-    let notice = Some(Notice {
+/// Shows `text` as an info notice. Returns no effects.
+pub(crate) fn notice_in_place(state: &mut State, text: String) -> Vec<Effect> {
+    state.notice = Some(Notice {
         kind: NoticeKind::Info,
         text,
     });
-    (State { notice, ..state }, Vec::new())
+    Vec::new()
+}
+
+/// [`with_in_place`] for the callers that pass the state on by value.
+pub(crate) fn with(state: State, f: impl FnOnce(AgentState) -> AgentState) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = with_in_place(&mut state, f);
+    (state, fx)
+}
+
+/// [`fail_in_place`] for the callers that pass the state on by value.
+pub(crate) fn fail(state: State, why: String) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = fail_in_place(&mut state, why);
+    (state, fx)
+}
+
+/// [`notice_in_place`] for the callers that pass the state on by value.
+pub(crate) fn notice(state: State, text: String) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = notice_in_place(&mut state, text);
+    (state, fx)
 }
 
 pub(crate) fn need_provider(a: &AgentState) -> Result<Provider, String> {
@@ -46,196 +76,33 @@ pub(crate) fn need_provider(a: &AgentState) -> Result<Provider, String> {
     Ok(p)
 }
 
-/// Handle the assistant's messages.
+/// Handle the assistant's messages: each one goes to the group that handles it.
 pub fn update(state: State, msg: AgentMsg) -> (State, Vec<Effect>) {
     match msg {
-        AgentMsg::Loaded(c) => crate::agent_conn::loaded(state, c),
-        AgentMsg::Saved(Ok(c)) => {
-            let (state, effects) = crate::agent_conn::loaded(state, c);
-            let agent = AgentState {
-                form: AgentState::default().form,
-                error: None,
-                ..state.agent.clone()
-            };
-            (State { agent, ..state }, effects)
+        AgentMsg::Loaded(_)
+        | AgentMsg::Saved(Ok(_))
+        | AgentMsg::AddConnection
+        | AgentMsg::Test(_)
+        | AgentMsg::Ollama(_)
+        | AgentMsg::Mcp(_)
+        | AgentMsg::ProposalApplied(Ok(_)) => calls::connections_group(state, msg),
+        AgentMsg::WikiPrepared(_) | AgentMsg::SendWiki | AgentMsg::WikiReplied(_) => {
+            calls::wiki_group(state, msg)
         }
-        AgentMsg::Saved(Err(e)) => fail(state, e),
-        AgentMsg::Tab(tab) => with(state, |a| AgentState { tab, ..a }),
-        AgentMsg::Select(n) => with(state, |a| AgentState {
-            selected: Some(n),
-            pending: None,
-            ..a
-        }),
-        AgentMsg::Folder(f, on) => with(state, |a| {
-            let mut folders: Vec<String> = a.folders.iter().filter(|x| **x != f).cloned().collect();
-            if on {
-                folders.push(f);
-            }
-            AgentState { folders, ..a }
-        }),
-        AgentMsg::Form(e) => with(state, |a| crate::agent_conn::form_edit(a, e)),
-        AgentMsg::AddConnection => crate::agent_conn::add_connection(state),
-        AgentMsg::Test(m) => crate::agent_conn_test::update(state, m),
-        AgentMsg::Ollama(m) => crate::agent_types::ollama::update(state, m),
-        AgentMsg::RemoveConnection(n) => {
-            (state, vec![Effect::Agent(AgentEffect::RemoveConnection(n))])
+        AgentMsg::StartExam | AgentMsg::ExamSend | AgentMsg::ExamReplied(_) => {
+            calls::exam_group(state, msg)
         }
-        AgentMsg::Allow(n, on) => (
-            state,
-            vec![Effect::Agent(AgentEffect::AllowConnection(n, on))],
-        ),
-        AgentMsg::Mcp(m) => crate::mcp_ui::update(state, m),
-        AgentMsg::Instruction(t) => with(state, |a| AgentState {
-            instruction: t,
-            ..a
-        }),
-        AgentMsg::UsePdfPages(path, first, last) => with(state, |a| AgentState {
-            pdf_pages: Some((path, first, last)),
-            tab: crate::agent_types::AgentTab::Wiki,
-            ..a
-        }),
-        AgentMsg::UseHelpPages(on) => with(state, |a| AgentState {
-            help_pages: on,
-            tab: crate::agent_types::AgentTab::Wiki,
-            ..a
-        }),
-        AgentMsg::ClearPdfPages => with(state, |a| AgentState {
-            pdf_pages: None,
-            ..a
-        }),
-        AgentMsg::PrepareWiki => match need_provider(&state.agent) {
-            Err(e) => fail(state, e),
-            Ok(_) => {
-                let folders = state.agent.folders.clone();
-                let pdf = state.agent.pdf_pages.clone();
-                let (state, _) = with(state, |a| AgentState {
-                    busy: true,
-                    error: None,
-                    ..a
-                });
-                (
-                    state,
-                    vec![Effect::Assistant(EffectAssistant::PrepareWiki {
-                        folders,
-                        pdf,
-                    })],
-                )
-            }
-        },
-        AgentMsg::WikiPrepared(r) => {
-            let (state, _) = with(state, |a| AgentState { busy: false, ..a });
-            crate::agent_run::prepared(state, r)
+        AgentMsg::ExamPrepared(Ok(ref items)) if !items.is_empty() => calls::exam_group(state, msg),
+        AgentMsg::ChatSend
+        | AgentMsg::ChatReplied(_)
+        | AgentMsg::ProgressRequest
+        | AgentMsg::ProgressBuilt(_)
+        | AgentMsg::ProgressReplied(_) => calls::chat_group(state, msg),
+        m => {
+            let mut state = state;
+            let fx = apply::apply(&mut state, m);
+            (state, fx)
         }
-        AgentMsg::SendWiki => crate::agent_run::send_wiki(state),
-        AgentMsg::WikiReplied(r) => crate::agent_run::wiki_replied(state, r),
-        AgentMsg::Accept(i, on) => with(state, |a| {
-            let reviewing = a.reviewing.clone().map(|mut r| {
-                if let Some(slot) = r.accepted.get_mut(i) {
-                    *slot = on;
-                }
-                r
-            });
-            AgentState { reviewing, ..a }
-        }),
-        AgentMsg::ApplyProposal => match state
-            .agent
-            .reviewing
-            .as_ref()
-            .map(accepted_changes)
-            .filter(|c| !c.is_empty())
-        {
-            Some(changes) => {
-                let (state, _) = with(state, |a| AgentState { busy: true, ..a });
-                (
-                    state,
-                    vec![Effect::Assistant(EffectAssistant::ApplyChanges(changes))],
-                )
-            }
-            None => fail(state, "Accept at least one change first.".to_owned()),
-        },
-        AgentMsg::ProposalApplied(Err(e)) => fail(state, e),
-        AgentMsg::ProposalApplied(Ok(done)) => crate::mcp_ui::applied(state, *done),
-        AgentMsg::Discard => with(state, |a| AgentState {
-            pending: None,
-            reviewing: None,
-            error: None,
-            ..a
-        }),
-        AgentMsg::ExamCount(t) => with(state, |a| AgentState { exam_count: t, ..a }),
-        AgentMsg::StartExam => crate::agent_run::start_exam(state),
-        AgentMsg::ExamPrepared(Err(e)) => fail(state, e),
-        AgentMsg::ExamPrepared(Ok(items)) if items.is_empty() => fail(
-            state,
-            "The chosen stacks have no cards or questions to ask.".to_owned(),
-        ),
-        AgentMsg::ExamPrepared(Ok(items)) => {
-            let (state, _) = with(state, |a| AgentState {
-                exam: ExamState {
-                    items,
-                    ..ExamState::default()
-                },
-                ..a
-            });
-            crate::agent_run::chat(
-                state,
-                vec![Message {
-                    role: Role::User,
-                    content: exam_opening(),
-                }],
-            )
-        }
-        AgentMsg::ExamInput(t) => with(state, |a| AgentState {
-            exam: ExamState { input: t, ..a.exam },
-            ..a
-        }),
-        AgentMsg::ExamSend => {
-            let text = state.agent.exam.input.trim().to_owned();
-            if text.is_empty() || state.agent.busy {
-                return (state, Vec::new());
-            }
-            let mut messages = state.agent.exam.chat.clone();
-            messages.push(Message {
-                role: Role::User,
-                content: text,
-            });
-            let (state, _) = with(state, |a| AgentState {
-                exam: ExamState {
-                    input: String::new(),
-                    ..a.exam
-                },
-                ..a
-            });
-            crate::agent_run::chat(state, messages)
-        }
-        AgentMsg::ExamReplied(r) => crate::agent_run::exam_replied(state, r),
-        AgentMsg::RecordExam => match state.agent.exam.results.clone() {
-            Some(r) if state.agent.exam.recorded.is_none() => (
-                state,
-                vec![Effect::Assistant(EffectAssistant::RecordExam(r))],
-            ),
-            _ => (state, Vec::new()),
-        },
-        AgentMsg::ExamRecorded(Err(e)) => fail(state, e),
-        AgentMsg::ExamRecorded(Ok(n)) => with(state, |a| AgentState {
-            exam: ExamState {
-                recorded: Some(n),
-                ..a.exam
-            },
-            ..a
-        }),
-        AgentMsg::ChatInput(text) => with(state, |a| AgentState {
-            chat_input: text,
-            ..a
-        }),
-        AgentMsg::ChatSend => crate::agent_chat::send_chat_message(state),
-        AgentMsg::ChatReplied(r) => crate::agent_chat::chat_replied(state, r),
-        AgentMsg::ProgressRequest => crate::agent_types::progress::request(state),
-        AgentMsg::ProgressBuilt(r) => crate::agent_types::progress::built(state, r),
-        AgentMsg::ProgressReplied(r) => crate::agent_types::progress::replied(state, r),
-        AgentMsg::ChatClear => with(state, |a| AgentState {
-            chat_messages: Vec::new(),
-            ..a
-        }),
     }
 }
 
