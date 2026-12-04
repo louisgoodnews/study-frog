@@ -148,3 +148,5 @@ In progress. Bisect not yet done.
   `finish::finish` (about 100 KB) and `clock::tick` (about 97 KB), all by value.
 - Frame scan (2026-12-04, full list, 58 functions over 100 KB before this batch). The helper had a top-10 cap; the
   count is now exact.
+- Backup (2026-12-04): `backup_ui::update` (about 385 KB) is `backup_ui::apply`, in place; `update` is a by-value wrapper
+  for its one caller.

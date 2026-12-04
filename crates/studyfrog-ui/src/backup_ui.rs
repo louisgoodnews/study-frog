@@ -54,84 +54,71 @@ pub enum BackupMsg {
     Dismiss,
 }
 
-fn failed(state: State, what: &str, e: String) -> (State, Vec<Effect>) {
-    let backup = BackupState {
-        busy: false,
-        ..state.backup.clone()
-    };
-    let notice = Some(Notice {
+/// Shows the failure as an error notice and clears the busy flag.
+fn failed(state: &mut State, what: &str, e: String) -> Vec<Effect> {
+    state.backup.busy = false;
+    state.notice = Some(Notice {
         kind: NoticeKind::Error,
         text: format!("{what}: {e}"),
     });
-    (
-        State {
-            backup,
-            notice,
-            ..state
-        },
-        Vec::new(),
-    )
+    Vec::new()
 }
 
-fn with(state: State, f: impl FnOnce(BackupState) -> BackupState) -> (State, Vec<Effect>) {
-    let backup = f(state.backup.clone());
-    (State { backup, ..state }, Vec::new())
-}
-
-/// Handle the messages of the backup section.
-pub fn update(state: State, msg: BackupMsg) -> (State, Vec<Effect>) {
+/// Applies one backup message to the state in place and returns its effects.
+pub fn apply(state: &mut State, msg: BackupMsg) -> Vec<Effect> {
     match msg {
-        BackupMsg::IncludeKeys(on) => with(state, |b| BackupState {
-            include_keys: on,
-            ..b
-        }),
-        BackupMsg::RestoreSettings(on) => with(state, |b| BackupState {
-            restore_settings: on,
-            ..b
-        }),
-        BackupMsg::Dismiss => with(state, |b| BackupState { chosen: None, ..b }),
-        BackupMsg::Start if state.backup.busy || state.vault.is_none() => (state, Vec::new()),
+        BackupMsg::IncludeKeys(on) => state.backup.include_keys = on,
+        BackupMsg::RestoreSettings(on) => state.backup.restore_settings = on,
+        BackupMsg::Dismiss => state.backup.chosen = None,
+        BackupMsg::Start if state.backup.busy || state.vault.is_none() => {}
         BackupMsg::Start => {
-            let keys = state.backup.include_keys;
-            let (state, _) = with(state, |b| BackupState { busy: true, ..b });
-            (
-                state,
-                vec![Effect::Backup(EffectBackup::Backup { include_keys: keys })],
-            )
+            state.backup.busy = true;
+            return vec![Effect::Backup(EffectBackup::Backup {
+                include_keys: state.backup.include_keys,
+            })];
         }
-        BackupMsg::Done(Ok(last)) => with(state, |b| BackupState {
-            busy: false,
-            last: last.or(b.last),
-            ..b
-        }),
-        BackupMsg::Done(Err(e)) => failed(state, "The backup failed", e),
-        BackupMsg::Choose => (state, vec![Effect::Backup(EffectBackup::ChooseBackup)]),
-        BackupMsg::Chosen(Ok(chosen)) => with(state, |b| BackupState {
-            chosen: chosen.or(b.chosen),
-            ..b
-        }),
-        BackupMsg::Chosen(Err(e)) => failed(state, "That is not a usable backup", e),
-        BackupMsg::Restore => match (&state.backup.chosen, state.backup.busy) {
-            (Some(c), false) => {
-                let effect = Effect::Backup(EffectBackup::Restore {
+        BackupMsg::Done(Ok(last)) => {
+            state.backup.busy = false;
+            if last.is_some() {
+                state.backup.last = last;
+            }
+        }
+        BackupMsg::Done(Err(e)) => return failed(state, "The backup failed", e),
+        BackupMsg::Choose => return vec![Effect::Backup(EffectBackup::ChooseBackup)],
+        BackupMsg::Chosen(Ok(chosen)) => {
+            if chosen.is_some() {
+                state.backup.chosen = chosen;
+            }
+        }
+        BackupMsg::Chosen(Err(e)) => return failed(state, "That is not a usable backup", e),
+        BackupMsg::Restore => {
+            let effect = match (&state.backup.chosen, state.backup.busy) {
+                (Some(c), false) => Some(Effect::Backup(EffectBackup::Restore {
                     archive: c.path.clone(),
                     with_settings: state.backup.restore_settings,
-                });
-                let (state, _) = with(state, |b| BackupState { busy: true, ..b });
-                (state, vec![effect])
+                })),
+                _ => None,
+            };
+            if let Some(effect) = effect {
+                state.backup.busy = true;
+                return vec![effect];
             }
-            _ => (state, Vec::new()),
-        },
-        BackupMsg::Restored(Ok(None)) => with(state, |b| BackupState { busy: false, ..b }),
-        BackupMsg::Restored(Ok(Some(folder))) => {
-            let (state, _) = with(state, |b| BackupState {
-                busy: false,
-                chosen: None,
-                last: Some(format!("Restored into {folder}")),
-                ..b
-            });
-            (state, vec![Effect::Vault(EffectVault::OpenVault(folder))])
         }
-        BackupMsg::Restored(Err(e)) => failed(state, "The restore failed", e),
+        BackupMsg::Restored(Ok(None)) => state.backup.busy = false,
+        BackupMsg::Restored(Ok(Some(folder))) => {
+            state.backup.busy = false;
+            state.backup.chosen = None;
+            state.backup.last = Some(format!("Restored into {folder}"));
+            return vec![Effect::Vault(EffectVault::OpenVault(folder))];
+        }
+        BackupMsg::Restored(Err(e)) => return failed(state, "The restore failed", e),
     }
+    Vec::new()
+}
+
+/// Handle the messages of the backup section. The state changes are applied in place by [`apply`].
+pub fn update(state: State, msg: BackupMsg) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = apply(&mut state, msg);
+    (state, fx)
 }

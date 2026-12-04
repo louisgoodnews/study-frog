@@ -17,6 +17,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Changed
 - **PDF rearrange applies in place (`BUG-0064`, DEC-0027)**: `pdf_arrange_ui::apply` takes `&mut State`; the plan edits are in `pdf_arrange_edit.rs` and the run outcomes in `pdf_arrange_run.rs`.
+- **Backup section applies in place (`BUG-0064`, DEC-0027)**: `backup_ui::apply` takes `&mut State`; `update` wraps it.
 - **Mock exam panel applies in place (`BUG-0064`, DEC-0027)**: the generated exam, answers, timer, grading and save take `&mut State` (`setup/mock_exam/apply.rs`, `save.rs`); `mock_exam::update` drops from about 469 KB to about 144 KB.
 - **PDF split pane applies in place (`BUG-0064`, DEC-0027)**: `open_crop`, `close_split` and `set_split_ratio` take `&mut State`.
 - **PDF marks and note-making apply in place (`BUG-0064`, DEC-0027)**: `pdf_marks_ui::apply` and `pdf_extract_ui::apply` take `&mut State`; pictures and snapshots are in `pdf_extract_pictures.rs`, making marks in `pdf_marks_make.rs`.
