@@ -2,13 +2,14 @@
 
 # Board
 
-823 work items. Closed items stay in the Closed column so their resolution is visible.
+824 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (75)
+## Backlog (76)
 
 - [BUG-0068](issues/bugs/BUG-0068-ollama-model-fit-cannot-be-determined-on-local-hardware.md) Local Ollama agents: the model fit for this computer cannot be determined · bug · high
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0321](issues/stories/STORY-0321-speech-model-downloads-in-the-first-run-wizard.md) Download the speech models in the first-run wizard, with size, source, SHA-256 and retry · story · high
+- [STORY-0323](issues/stories/STORY-0323-push-to-talk-microphone-recording.md) Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter · story · high
 - [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) Implement a hardware survey for macOS · task · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
 - [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
