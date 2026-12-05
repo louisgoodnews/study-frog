@@ -68,16 +68,19 @@ fn fetched(mut state: State, index: usize, result: Result<(), String>) -> (State
 
 /// Writes the answer into the item: a success clears the error and asks for a fresh probe, a failure keeps its reason.
 fn settle(item: &mut SpeechItem, index: usize, result: Result<(), String>) -> Vec<Effect> {
-    match result {
+    let effects = match result {
         Ok(()) => {
-            studyfrog_logging::info!("speech model {index} downloaded and its files checked");
             item.error = None;
             vec![Effect::Wizard(WizardEffect::Probe)]
         }
         Err(e) => {
-            studyfrog_logging::warn!("speech model {index} download failed: {e}");
             item.error = Some(e);
             Vec::new()
         }
-    }
+    };
+    studyfrog_logging::info!(
+        "speech model {index} answer recorded, failed={}",
+        item.error.is_some()
+    );
+    effects
 }
