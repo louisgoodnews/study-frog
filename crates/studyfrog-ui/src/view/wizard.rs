@@ -4,6 +4,8 @@
 pub mod installed;
 pub mod pull;
 pub mod pull_view;
+pub mod speech;
+pub mod speech_view;
 pub mod steps;
 pub mod types;
 pub mod update;
@@ -41,6 +43,10 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                     steps::body(state, &current, &installed, ui, out);
                 });
                 ui.add_space(12.0);
+                if flow::current(&current) == Step::Minilm {
+                    home_hero::card(ui, |ui| speech_view::section(state, ui, out));
+                    ui.add_space(12.0);
+                }
                 nav(&current, ui, out);
             });
         });

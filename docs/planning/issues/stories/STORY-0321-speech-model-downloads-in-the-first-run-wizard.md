@@ -2,7 +2,7 @@
 id: STORY-0321
 type: story
 title: "Download the speech models in the first-run wizard, with size, source, SHA-256 and retry"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-083
