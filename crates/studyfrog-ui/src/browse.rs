@@ -58,7 +58,7 @@ pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
 }
 
 /// Applies a browser message to the state and returns its effects.
-fn apply(state: &mut State, msg: Msg) -> Vec<Effect> {
+pub(crate) fn apply(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
         Msg::Browse(MsgBrowse::Select(sel)) => select(state, sel),
         Msg::Browse(MsgBrowse::SearchEdited(text)) => {

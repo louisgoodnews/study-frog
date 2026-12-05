@@ -147,7 +147,7 @@ fn moved(state: &mut State, result: Result<Box<Moved>, String>) -> Vec<Effect> {
     }
 }
 
-fn open_stack(state: State, stack: Option<Uid>) -> (State, Vec<Effect>) {
+fn open_stack(state: &mut State, stack: Option<Uid>) -> Vec<Effect> {
     let folder = state.vault.as_ref().and_then(|v| {
         v.overview
             .stacks
@@ -156,24 +156,19 @@ fn open_stack(state: State, stack: Option<Uid>) -> (State, Vec<Effect>) {
             .map(|s| s.folder.clone())
     });
     let selection = folder.map_or(Selection::Inbox, Selection::Stack);
-    let (state, mut effects) = crate::nav::navigate(state, Screen::Library);
-    let (state, more) =
-        crate::browse::update(state, crate::msg::Msg::Browse(MsgBrowse::Select(selection)));
-    effects.extend(more);
-    (state, effects)
+    let mut effects = crate::nav::navigate_in_place(state, Screen::Library);
+    effects.extend(crate::browse::apply(
+        state,
+        crate::msg::Msg::Browse(MsgBrowse::Select(selection)),
+    ));
+    effects
 }
 
-/// Handle a message about the planned reviews. Opening a stack leaves the screen by value and stays
-/// here; every other message is applied in place by [`apply`].
+/// Handle a message about the planned reviews. Every change is applied in place by [`apply`].
 pub fn update(state: State, msg: ReviewMsg) -> (State, Vec<Effect>) {
-    match msg {
-        ReviewMsg::OpenStack(stack) => open_stack(state, stack),
-        msg => {
-            let mut state = state;
-            let fx = apply(&mut state, msg);
-            (state, fx)
-        }
-    }
+    let mut state = state;
+    let fx = apply(&mut state, msg);
+    (state, fx)
 }
 
 /// Applies a message about the planned reviews to the state and returns its effects.
@@ -218,8 +213,7 @@ fn apply(state: &mut State, msg: ReviewMsg) -> Vec<Effect> {
             notice(state, NoticeKind::Error, format!("Could not undo: {e}"));
             Vec::new()
         }
-        // Opening a stack is handled by `update`.
-        ReviewMsg::OpenStack(_) => Vec::new(),
+        ReviewMsg::OpenStack(stack) => open_stack(state, stack),
         ReviewMsg::Show(on) => show(state, on),
     }
 }

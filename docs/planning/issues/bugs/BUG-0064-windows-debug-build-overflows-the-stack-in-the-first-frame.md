@@ -211,3 +211,4 @@ In progress. Bisect not yet done.
 - Toast actions (2026-12-04): `modal::click_toast` is 112,944 bytes before; the action runs in place, and `pdf_ui::open` has an in-place variant that `navigate_in_place` feeds.
 - Toast actions, measured: `modal::click_toast` is 31,920 bytes after (was 112,944). `modal::update` stays at 176,320 because its tour arms call `tutorial::answered` and `tutorial::update` by value.
 - Modal and tour (2026-12-05): `modal::update` was 176,320 bytes before. Its tour arms and the toasts now run in place through `tutorial::apply`, `answered_in_place` and `click_toast_in_place`.
+- Opening a stack from the reviews (2026-12-05): `planner_reviews::update` was 48,032 bytes before this step and `open_stack` 112,512; the open now runs in place through `navigate_in_place` and `browse::apply`, and `update` has no by-value call left.
