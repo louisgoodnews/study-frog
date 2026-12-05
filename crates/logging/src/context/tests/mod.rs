@@ -12,16 +12,16 @@ use crate::{Level, command_span, request_span};
 #[derive(Clone, Default)]
 struct Log(Arc<Mutex<Vec<String>>>);
 
-impl Log {
-    fn push(&self, line: String) {
-        if let Ok(mut lines) = self.0.lock() {
-            lines.push(line);
-        }
+/// Appends one line to the log.
+fn push(log: &Log, line: String) {
+    if let Ok(mut lines) = log.0.lock() {
+        lines.push(line);
     }
+}
 
-    fn lines(&self) -> Vec<String> {
-        self.0.lock().map(|lines| lines.clone()).unwrap_or_default()
-    }
+/// The lines recorded so far.
+fn recorded(log: &Log) -> Vec<String> {
+    log.0.lock().map(|lines| lines.clone()).unwrap_or_default()
 }
 
 impl<S> Layer<S> for Log
@@ -31,7 +31,7 @@ where
     fn on_new_span(&self, attrs: &Attributes<'_>, _id: &Id, _cx: Context<'_, S>) {
         let name = attrs.metadata().name();
         if name == "request" || name == "command" {
-            self.push(format!("span {name}"));
+            push(self, format!("span {name}"));
         }
     }
 
@@ -40,7 +40,7 @@ where
             .event_scope(event)
             .is_some_and(|scope| scope.from_root().any(|span| span.name() == "request"));
         if inside {
-            self.push("event in request".to_string());
+            push(self, "event in request".to_string());
         }
     }
 }
@@ -54,7 +54,7 @@ fn an_event_inside_a_request_span_is_inside_the_request() {
         let _guard = span.enter();
         tracing::event!(Level::INFO, "handled");
     });
-    assert_eq!(log.lines(), vec!["span request", "event in request"]);
+    assert_eq!(recorded(&log), vec!["span request", "event in request"]);
 }
 
 #[test]
@@ -64,7 +64,7 @@ fn an_event_outside_any_request_span_is_not_inside_one() {
     tracing::subscriber::with_default(subscriber, || {
         tracing::event!(Level::INFO, "no request here");
     });
-    assert!(log.lines().is_empty());
+    assert!(recorded(&log).is_empty());
 }
 
 #[test]
@@ -74,5 +74,5 @@ fn command_spans_are_recorded_too() {
     tracing::subscriber::with_default(subscriber, || {
         let _span = command_span("c-1").entered();
     });
-    assert_eq!(log.lines(), vec!["span command"]);
+    assert_eq!(recorded(&log), vec!["span command"]);
 }

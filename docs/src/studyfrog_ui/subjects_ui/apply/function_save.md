@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/subjects_ui.rs:60`
+- **Source:** `src/subjects_ui/apply.rs:11`
 - **Visibility:** private
 
 ## Purpose

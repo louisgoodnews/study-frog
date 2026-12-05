@@ -1,13 +1,14 @@
-# `apply`
+# `add_teacher`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/subjects_ui.rs:104`
-- **Visibility:** `pub`
+- **Source:** `src/subjects_ui/apply.rs:17`
+- **Visibility:** private
 
 ## Purpose
 
-Applies one subjects message to the state in place and returns its effects.
+Adds the typed teacher to the book and saves it. An empty name fails with a notice; a book that
+does not validate keeps its problem on the teacher field.
 
 ## Notes
 

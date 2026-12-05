@@ -68,11 +68,29 @@ fn a_change_reaches_a_running_subscriber() {
         shared: handle.shared.clone(),
     };
     let subscriber = Registry::default().with(Count(hits.clone()).with_filter(live));
-    tracing::subscriber::with_default(subscriber, || {
-        tracing::debug!("filtered at start-up");
-        assert_eq!(hits.load(Ordering::SeqCst), 0);
-        set_directives(&handle, "studyfrog_logging=debug").expect("valid directive");
-        tracing::debug!("passes after the change");
-        assert_eq!(hits.load(Ordering::SeqCst), 1);
-    });
+    tracing::subscriber::with_default(subscriber, || change_reaches(&handle, &hits));
+}
+
+/// Logs before and after a directive change, checking the count after each.
+fn change_reaches(handle: &crate::LogHandle, hits: &AtomicUsize) {
+    log_filtered_event();
+    assert_hits(hits, 0);
+    set_directives(handle, "studyfrog_logging=debug").expect("valid directive");
+    log_passing_event();
+    assert_hits(hits, 1);
+}
+
+/// Emits the debug event that the start-up rules filter out.
+fn log_filtered_event() {
+    tracing::debug!("filtered at start-up");
+}
+
+/// Emits the debug event that passes once the directive is set.
+fn log_passing_event() {
+    tracing::debug!("passes after the change");
+}
+
+/// Checks how many events the counting layer has seen.
+fn assert_hits(hits: &AtomicUsize, expected: usize) {
+    assert_eq!(hits.load(Ordering::SeqCst), expected);
 }

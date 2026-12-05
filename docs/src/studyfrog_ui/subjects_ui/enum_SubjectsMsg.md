@@ -2,7 +2,7 @@
 
 - **Kind:** enum
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/subjects_ui.rs:30`
+- **Source:** `src/subjects_ui.rs:31`
 - **Visibility:** `pub`
 
 ## Purpose
