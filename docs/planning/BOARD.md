@@ -2,7 +2,7 @@
 
 # Board
 
-816 work items. Closed items stay in the Closed column so their resolution is visible.
+820 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (74)
 
@@ -85,28 +85,31 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (5)
+## In Progress (6)
 
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
 - [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options · story · high
 - [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) Convert handwriting to a reviewed Markdown note · story · high
 - [STORY-0272](issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) Feature: read cards aloud in English (TTS only) · story · high
 - [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) Convert the 51 functions over 100 KB to in-place state updates · task · high
+- [TASK-0338](issues/tasks/TASK-0338-decide-whisper-small-int8-or-fp32-for-first-release.md) Decide Whisper small int8 or fp32 for the first release, from the int8 quality measurement · task · high
 
 ## Blocked (0)
 
 _None._
 
-## Closed (736)
+## Closed (739)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
 - [BUG-0065](issues/bugs/BUG-0065-board-view-never-loads-no-randomness-available-error.md) Board view never loads: 'no randomness available' error · bug · high
 - [EPIC-085](issues/epics/EPIC-085-adopt-the-agentic-starter-structure.md) Adopt the agentic starter structure · epic · high
+- [GAP-013](issues/gaps/GAP-013-piper-voice-licence-conflict.md) The Piper German voice has conflicting licence statements (CC0 model card, MIT repository tag) · gap · high
 - [TASK-0319](issues/tasks/TASK-0319-move-planning-to-docs-planning.md) Move planning to docs/planning with generated views · task · high
 - [TASK-0320](issues/tasks/TASK-0320-adopt-rules-and-agent-contract.md) Adopt the template rules and agent contract · task · high
 - [TASK-0321](issues/tasks/TASK-0321-per-item-source-docs-and-line-limit.md) Per-item source docs and the 150-line limit · task · high
 - [TASK-0322](issues/tasks/TASK-0322-reconcile-standard-crates.md) Adopt the template's standard crates · task · high
+- [TASK-0337](issues/tasks/TASK-0337-add-the-kokoro-voice-file-to-the-setup-download-list.md) Add the Kokoro voice file to the setup download list, alongside the other models · task · high
 - [BUG-0001](issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used · bug · medium
 - [BUG-0002](issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge · bug · medium
 - [BUG-0003](issues/bugs/BUG-0003-create-dialog-header-is-crowded-when-the-dialog-is-small.md) Create dialog header is crowded when the dialog is small · bug · medium
@@ -833,6 +836,7 @@ _None._
 - [TASK-0316](issues/tasks/TASK-0316-match-mode-debrief-and-missed-item-drill.md) Match Mode serious-game loop: stealth mismatch logging, mastery-first debrief, due-first vault pool and missed-item drill · task · medium
 - [TASK-0317](issues/tasks/TASK-0317-reconcile-status-records-and-fix-the-line-count-gate.md) Reconcile the status records with the issue files and stop the line-count gate scanning linked worktrees · task · medium
 - [TASK-0318](issues/tasks/TASK-0318-epics-do-not-count-against-the-wip-limit.md) Epics do not count against the WIP limit · task · medium
+- [TASK-0336](issues/tasks/TASK-0336-record-the-sherpa-onnx-windows-size-in-attributions.md) Record the sherpa-onnx Windows size and the extracted-size gap in ATTRIBUTIONS.md · task · medium
 - [GAP-005](issues/gaps/GAP-005-timing-as-span.md) Timing emits an event, not a span · gap · low
 - [GAP-011](issues/gaps/GAP-011-inline-unit-tests.md) Unit tests are inline instead of in each module's tests/ directory · gap · low
 
