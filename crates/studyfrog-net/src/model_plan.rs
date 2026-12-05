@@ -74,6 +74,23 @@ pub fn minilm_plan() -> Plan {
     }
 }
 
+/// The Kokoro English voice file `voices.bin` (the sherpa-onnx export), which holds every voice including `af_heart`
+/// (DEC-0032). Size and digest are the Hugging Face LFS values, matching the spike's extracted copy. The
+/// `espeak-ng-data` folder of the archive is not in this plan (DEC-0031).
+pub fn kokoro_voices_plan() -> Plan {
+    Plan {
+        title: "Kokoro English voices (voices.bin)".to_string(),
+        source_host: "huggingface.co".to_string(),
+        files: vec![PlanFile {
+            name: "voices.bin".to_string(),
+            url: "https://huggingface.co/csukuangfj/kokoro-multi-lang-v1_0/resolve/main/voices.bin"
+                .to_string(),
+            expected_bytes: 28_200_960,
+            sha256: "1c5a5b983d3d50d8586d437a51f3faa2da7919ce76a013c081e65671a3447c29".to_string(),
+        }],
+    }
+}
+
 /// A catalog GGUF model as a plan with one file, named after the entry's id.
 pub fn gguf_plan(entry: &GgufModelEntry) -> Plan {
     let source_host = host_of(&entry.download_url).unwrap_or_default();
