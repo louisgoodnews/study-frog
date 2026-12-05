@@ -125,6 +125,8 @@ pub(super) fn apply(state: &mut State, msg: PlanMsg) -> Vec<Effect> {
             date,
             reminders,
         } => crate::deadline_ui::set_due_date(state, stack, date, reminders),
+        PlanMsg::StackDeadline(stack) => crate::deadline_ui::open_in_place(state, stack),
+        PlanMsg::Rehearse(id) => crate::planner_rehearse::rehearse_in_place(state, id),
         _ => unreachable!("planner.rs sends the messages that call other modules elsewhere"),
     }
 }

@@ -212,3 +212,4 @@ In progress. Bisect not yet done.
 - Toast actions, measured: `modal::click_toast` is 31,920 bytes after (was 112,944). `modal::update` stays at 176,320 because its tour arms call `tutorial::answered` and `tutorial::update` by value.
 - Modal and tour (2026-12-05): `modal::update` was 176,320 bytes before. Its tour arms and the toasts now run in place through `tutorial::apply`, `answered_in_place` and `click_toast_in_place`.
 - Opening a stack from the reviews (2026-12-05): `planner_reviews::update` was 48,032 bytes before this step and `open_stack` 112,512; the open now runs in place through `navigate_in_place` and `browse::apply`, and `update` has no by-value call left.
+- Deadline and rehearse entries (2026-12-05): `planner::update_one` was 112,176 bytes before. `deadline_ui::open` and `planner_rehearse::rehearse` now run in place from the calendar's apply step; the by-value wrappers were removed because nothing called them.

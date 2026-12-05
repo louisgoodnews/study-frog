@@ -46,6 +46,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Toast actions apply in place (`BUG-0064`, DEC-0027)**: `modal::click_toast_in_place` runs the action on `&mut State`; `pdf_ui::open_in_place` opens a document in place; the by-value entry points stay as wrappers.
 - **Modal and tour messages apply in place (`BUG-0064`, DEC-0027)**: `modal::update` applies its messages on `&mut State`; the tour start and decline and the toasts run in place, and `tutorial::apply` runs the tour's steps in place.
 - **Opening a stack from the reviews applies in place (`BUG-0064`, DEC-0027)**: `planner_reviews::apply` opens the stack on `&mut State` through `navigate_in_place` and `browse::apply`, so `update` no longer calls anything by value.
+- **Deadline and rehearse entries apply in place (`BUG-0064`, DEC-0027)**: `deadline_ui::open_in_place` and `planner_rehearse::rehearse_in_place` run on `&mut State` through the calendar's apply step, so `planner::update_one` no longer calls them by value.
 - **Teachers and subjects apply in place (`BUG-0064`, DEC-0027)**: `subjects_ui::apply` takes `&mut State`; `update` wraps it.
 - **Profiles apply in place (`BUG-0064`, DEC-0027)**: `profile_ui::apply` takes `&mut State`; a finished profile switch stays by value.
 - **Performance explorer applies in place (`BUG-0064`, DEC-0027)**: `explorer_ui::apply` takes `&mut State`; practising items and the retention change stay by value.

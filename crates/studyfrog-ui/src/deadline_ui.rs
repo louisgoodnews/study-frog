@@ -7,7 +7,7 @@ use studyfrog_core::civil::{Date, add_days};
 use studyfrog_core::uid::Uid;
 
 use crate::effect::Effect;
-use crate::nav::navigate;
+use crate::nav::navigate_in_place;
 use crate::planner::Planner;
 use crate::session_form::{SessionForm, form_from, form_new};
 use crate::state::{Screen, State};
@@ -40,18 +40,18 @@ fn blank(state: &State, stack: Uid, today: Date) -> SessionForm {
 }
 
 /// Go to the calendar with the stack's deadline in the form.
-pub fn open(state: State, stack: Uid) -> (State, Vec<Effect>) {
+pub(crate) fn open_in_place(state: &mut State, stack: Uid) -> Vec<Effect> {
     let today = state.home.as_ref().map_or(state.planner.today, |h| h.today);
     let form = match deadline_of(&state.planner.sessions, stack) {
         Some(s) => form_from(s),
-        None => blank(&state, stack, today),
+        None => blank(state, stack, today),
     };
-    let planner = Planner {
+    state.planner = Planner {
         form: Some(form),
         form_error: None,
         ..state.planner.clone()
     };
-    navigate(State { planner, ..state }, Screen::Calendar)
+    navigate_in_place(state, Screen::Calendar)
 }
 
 /// Set, update or clear a stack's due date directly without leaving the current screen.

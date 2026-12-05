@@ -4,11 +4,13 @@ use studyfrog_core::uid::Uid;
 
 use crate::effect::Effect;
 use crate::setup::memory::MemoryMsg;
-use crate::setup::{Preset, Rehearse, SetupEdit, apply_edit, form_for_preset, refresh_preview};
+use crate::setup::{
+    Preset, Rehearse, SetupEdit, apply_edit, form_for_preset, refresh_preview_in_place,
+};
 use crate::state::{Screen, State};
 
 /// Open the rehearse screen with the session's stack or the stack directly as the filter.
-pub fn rehearse(state: State, id: Uid) -> (State, Vec<Effect>) {
+pub(crate) fn rehearse_in_place(state: &mut State, id: Uid) -> Vec<Effect> {
     let session = state.planner.sessions.iter().find(|s| s.id == id);
     let stack_uid = session.and_then(|s| s.stack).or_else(|| {
         state.vault.as_ref().and_then(|v| {
@@ -41,16 +43,14 @@ pub fn rehearse(state: State, id: Uid) -> (State, Vec<Effect>) {
             .unwrap_or_else(|| vec![uid]);
         form = apply_edit(form, SetupEdit::Stacks(uids, true));
     }
-    refresh_preview(State {
-        screen: Screen::Rehearse,
-        rehearse: Rehearse {
-            form,
-            run: None,
-            memory: None,
-            ..state.rehearse.clone()
-        },
-        ..state
-    })
+    state.screen = Screen::Rehearse;
+    state.rehearse = Rehearse {
+        form,
+        run: None,
+        memory: None,
+        ..state.rehearse.clone()
+    };
+    refresh_preview_in_place(state)
 }
 
 /// Open the rehearse screen and start a memory game with the cards of `stack`, as the stack page does.
