@@ -2,7 +2,7 @@
 id: STORY-0271
 type: story
 title: "ADR: speech runtime, candle against sherpa-onnx"
-status: backlog
+status: review
 epic: EPIC-083
 parents: ['EPIC-083']
 estimate: 2
