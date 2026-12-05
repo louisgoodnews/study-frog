@@ -226,3 +226,42 @@ In progress. Bisect not yet done.
   and so on) still needs a run on the 1 MB stack before the 4 MB config is removed.
 - The 4 MB config is kept in place. Removing it is a decision for the user, because it changes the stack of every
   screen not yet checked. The bug stays in-progress until that decision is made.
+
+## Verification per screen (2026-12-05, 1 MB stack, debug, commit 0cfa597e)
+
+Setup: `.cargo/config.toml` moved aside in the worktree (restored afterwards), `studyfrog-app` debug build, scratch
+`STUDYFROG_HOME` with a test vault (stacks `fr` and `bio`, two cards, one note, a one-page PDF). The app was run
+windowed and driven through Windows UI Automation (clicks on the navigation menu and sidebar). Each screen passes when
+the process is still alive after the click and about 20 seconds of drawing, and stderr has no "overflow" line.
+
+| Screen | Result | Notes |
+|---|---|---|
+| Home | pass | Vault open, dashboard drawn |
+| Library (Items) | pass | Opened from the navigation menu |
+| Folders | pass | Vault folder grid drawn |
+| Rehearse | pass | |
+| Rehearse run (Start today's rehearsal) | pass | Clicked from Home; that a run started was not checked |
+| Match | pass | |
+| Classroom | pass | |
+| Calendar | pass | |
+| Homework | pass | |
+| Board | pass | |
+| Reports | pass | |
+| Diary | pass | First batch run logged no result line; a rerun passed |
+| Achievements | pass | |
+| Graph | pass | Opened from the sidebar |
+| Canvas | pass | Opened from the sidebar |
+| Assistant (agent) | pass | Opened from the sidebar |
+| Prompts | pass | |
+| Console | pass | |
+| Settings | pass | |
+| Help | pass | |
+| PDF viewer (small.pdf) | pass | Opened from the PDF list; page 1 rendered |
+| Stack view (French) | not run | The click did not open the stack page; the Items list was shown |
+| Item page (card) | not run | The click on a card title did not open the item page |
+
+Also run: `--screenshot FILE --screen NAME` for every screen name the app accepts. All exited 0 with no overflow line,
+but without a vault open they only draw the welcome screen, so those runs are not evidence for any screen.
+
+Not verified: the stack view and item page (above), PDF ink mode, the exam, focus and run screens reached only by
+screen name, and the windowed run for a long time (only about 20 seconds per screen). The 4 MB config is still in place.
