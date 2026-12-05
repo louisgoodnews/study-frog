@@ -22,6 +22,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Line limit documented as 150 everywhere (`GAP-009`)**: `STATUS.md`, `README.md`, `docs/specs/frogscript.md` and `docs/research/mcp-architecture.md` no longer say 250; the GAP-009 file count is corrected to 699.
 - **PDF rearrange applies in place (`BUG-0064`, DEC-0027)**: `pdf_arrange_ui::apply` takes `&mut State`; the plan edits are in `pdf_arrange_edit.rs` and the run outcomes in `pdf_arrange_run.rs`.
 - **History jumps build their messages in helpers (`BUG-0064`, DEC-0027)**: `history::go` builds its replay messages in small helpers; the frame barely changes because the flush and the navigation stay by value.
+- **History jumps apply in place (`TASK-0335`, `BUG-0064`, DEC-0027)**: `history::apply` and `go_in_place` take `&mut State`, using the in-place flush and navigation; `history::update` stays by value.
 - **Editor keep, revert, reload and open-link apply in place (`BUG-0064`, DEC-0027)**: `editor::apply` takes `&mut State`; `update` stays by value for opening, saving and closing, which call `flush_before` and the save path.
 - **Chrome changes apply in place (`BUG-0064`, DEC-0027)**: `chrome::apply` takes `&mut State` for sidebar, zen, menus, search and its results; focus, notify, quit, history and notifications stay by value in `update`.
 - **Stale source-check baseline entries removed (`GAP-009`)**: 127 entries in `scripts/source/baseline.txt` (112 doc or page, 15 lines) whose items or files are now fixed are deleted; no entry was added or raised.

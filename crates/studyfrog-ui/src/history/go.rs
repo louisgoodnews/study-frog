@@ -5,32 +5,29 @@ use crate::effect::Effect;
 use crate::state::{Screen, State};
 
 /// Moves the history cursor to the entry at `index`, first saving pending edits when leaving a document.
-pub(super) fn go(state: State, index: usize) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub(super) fn go_in_place(state: &mut State, index: usize) -> Vec<Effect> {
     let Some(place) = state.history.entries.get(index).cloned() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
-    if place_of(&state).as_ref() == Some(&place) {
+    if place_of(state).as_ref() == Some(&place) {
         state.history.at = index;
-        return (state, Vec::new());
+        return Vec::new();
     }
-    let (state, waiting) = crate::editor_save::flush_before(state, go_msg(index));
-    if let Some(effects) = waiting {
-        return (state, effects);
+    if let Some(effects) = crate::editor_save::flush_before_in_place(state, go_msg(index)) {
+        return effects;
     }
-    let mut state = state;
     state.history.at = index;
     state.history.skip = Some(place.clone());
     match place {
-        Place::Screen(screen) => crate::nav::navigate(state, screen),
+        Place::Screen(screen) => crate::nav::navigate_in_place(state, screen),
         Place::Stack(folder) => {
-            let (mut state, effects) = crate::nav::navigate(state, Screen::Library);
-            set_replay(&mut state, replay_stack(folder));
-            (state, effects)
+            let effects = crate::nav::navigate_in_place(state, Screen::Library);
+            set_replay(state, replay_stack(folder));
+            effects
         }
         Place::Item(uid) => {
-            set_replay(&mut state, replay_item(uid));
-            (state, Vec::new())
+            set_replay(state, replay_item(uid));
+            Vec::new()
         }
     }
 }
