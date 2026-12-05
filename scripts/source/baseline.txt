@@ -1262,7 +1262,6 @@ doc	crates/studyfrog-ui/src/edit_form.rs	tags_of
 doc	crates/studyfrog-ui/src/edit_form.rs	text
 doc	crates/studyfrog-ui/src/editor.rs	close
 doc	crates/studyfrog-ui/src/editor.rs	editor_new
-doc	crates/studyfrog-ui/src/editor.rs	loaded
 doc	crates/studyfrog-ui/src/editor.rs	notice
 doc	crates/studyfrog-ui/src/editor.rs	open_item
 doc	crates/studyfrog-ui/src/editor.rs	previews
@@ -1371,7 +1370,6 @@ doc	crates/studyfrog-ui/src/help_ui.rs	load
 doc	crates/studyfrog-ui/src/help_ui.rs	loaded
 doc	crates/studyfrog-ui/src/help_ui.rs	searched
 doc	crates/studyfrog-ui/src/help_ui.rs	with
-doc	crates/studyfrog-ui/src/history.rs	go
 doc	crates/studyfrog-ui/src/history.rs	note_title
 doc	crates/studyfrog-ui/src/home_ui.rs	rehearse_stack
 doc	crates/studyfrog-ui/src/home_ui.rs	start_today
@@ -1489,7 +1487,6 @@ doc	crates/studyfrog-ui/src/modal_mark.rs	toast_undo
 doc	crates/studyfrog-ui/src/msg/import.rs	MsgImport
 doc	crates/studyfrog-ui/src/nav.rs	screen_effects
 doc	crates/studyfrog-ui/src/notify.rs	local_date
-doc	crates/studyfrog-ui/src/notify.rs	open
 doc	crates/studyfrog-ui/src/notify.rs	persisting
 doc	crates/studyfrog-ui/src/notify.rs	stored
 doc	crates/studyfrog-ui/src/notify_types.rs	SCREENS
@@ -1581,7 +1578,6 @@ doc	crates/studyfrog-ui/src/planner_exam_update.rs	edit_form
 doc	crates/studyfrog-ui/src/planner_exam_update.rs	fx
 doc	crates/studyfrog-ui/src/planner_exam_update.rs	set_form
 doc	crates/studyfrog-ui/src/planner_reviews.rs	confirm
-doc	crates/studyfrog-ui/src/planner_reviews.rs	move_to
 doc	crates/studyfrog-ui/src/planner_reviews.rs	moved
 doc	crates/studyfrog-ui/src/planner_reviews.rs	notice
 doc	crates/studyfrog-ui/src/planner_reviews.rs	open_stack
@@ -1612,7 +1608,6 @@ doc	crates/studyfrog-ui/src/rehearsal_edit.rs	close_edit
 doc	crates/studyfrog-ui/src/rehearsal_edit.rs	doc_loaded
 doc	crates/studyfrog-ui/src/rehearsal_edit.rs	edit_saved
 doc	crates/studyfrog-ui/src/rehearsal_edit.rs	open_edit
-doc	crates/studyfrog-ui/src/rehearsal_edit.rs	save_edit
 doc	crates/studyfrog-ui/src/rehearsal_edit.rs	submit_comment
 doc	crates/studyfrog-ui/src/rehearsal_edit.rs	with_modal
 doc	crates/studyfrog-ui/src/reminder_ui.rs	show_homework
@@ -1646,7 +1641,6 @@ doc	crates/studyfrog-ui/src/session_form.rs	repeat_of
 doc	crates/studyfrog-ui/src/setup/bio.rs	with_bio
 doc	crates/studyfrog-ui/src/setup/bio.rs	with_notice
 doc	crates/studyfrog-ui/src/setup/case.rs	loaded
-doc	crates/studyfrog-ui/src/setup/case.rs	next
 doc	crates/studyfrog-ui/src/setup/case.rs	open
 doc	crates/studyfrog-ui/src/setup/case.rs	options_of
 doc	crates/studyfrog-ui/src/setup/case.rs	pick
@@ -4498,7 +4492,6 @@ page	crates/studyfrog-ui/src/edit_form.rs	tags_of
 page	crates/studyfrog-ui/src/edit_form.rs	text
 page	crates/studyfrog-ui/src/editor.rs	close
 page	crates/studyfrog-ui/src/editor.rs	editor_new
-page	crates/studyfrog-ui/src/editor.rs	loaded
 page	crates/studyfrog-ui/src/editor.rs	notice
 page	crates/studyfrog-ui/src/editor.rs	open_item
 page	crates/studyfrog-ui/src/editor.rs	previews
@@ -4607,7 +4600,6 @@ page	crates/studyfrog-ui/src/help_ui.rs	load
 page	crates/studyfrog-ui/src/help_ui.rs	loaded
 page	crates/studyfrog-ui/src/help_ui.rs	searched
 page	crates/studyfrog-ui/src/help_ui.rs	with
-page	crates/studyfrog-ui/src/history.rs	go
 page	crates/studyfrog-ui/src/history.rs	note_title
 page	crates/studyfrog-ui/src/home_ui.rs	rehearse_stack
 page	crates/studyfrog-ui/src/home_ui.rs	start_today
@@ -4725,7 +4717,6 @@ page	crates/studyfrog-ui/src/modal_mark.rs	toast_undo
 page	crates/studyfrog-ui/src/msg/import.rs	MsgImport
 page	crates/studyfrog-ui/src/nav.rs	screen_effects
 page	crates/studyfrog-ui/src/notify.rs	local_date
-page	crates/studyfrog-ui/src/notify.rs	open
 page	crates/studyfrog-ui/src/notify.rs	persisting
 page	crates/studyfrog-ui/src/notify.rs	stored
 page	crates/studyfrog-ui/src/notify_types.rs	SCREENS
@@ -4817,7 +4808,6 @@ page	crates/studyfrog-ui/src/planner_exam_update.rs	edit_form
 page	crates/studyfrog-ui/src/planner_exam_update.rs	fx
 page	crates/studyfrog-ui/src/planner_exam_update.rs	set_form
 page	crates/studyfrog-ui/src/planner_reviews.rs	confirm
-page	crates/studyfrog-ui/src/planner_reviews.rs	move_to
 page	crates/studyfrog-ui/src/planner_reviews.rs	moved
 page	crates/studyfrog-ui/src/planner_reviews.rs	notice
 page	crates/studyfrog-ui/src/planner_reviews.rs	open_stack
@@ -4848,7 +4838,6 @@ page	crates/studyfrog-ui/src/rehearsal_edit.rs	close_edit
 page	crates/studyfrog-ui/src/rehearsal_edit.rs	doc_loaded
 page	crates/studyfrog-ui/src/rehearsal_edit.rs	edit_saved
 page	crates/studyfrog-ui/src/rehearsal_edit.rs	open_edit
-page	crates/studyfrog-ui/src/rehearsal_edit.rs	save_edit
 page	crates/studyfrog-ui/src/rehearsal_edit.rs	submit_comment
 page	crates/studyfrog-ui/src/rehearsal_edit.rs	with_modal
 page	crates/studyfrog-ui/src/reminder_ui.rs	show_homework
@@ -4882,7 +4871,6 @@ page	crates/studyfrog-ui/src/session_form.rs	repeat_of
 page	crates/studyfrog-ui/src/setup/bio.rs	with_bio
 page	crates/studyfrog-ui/src/setup/bio.rs	with_notice
 page	crates/studyfrog-ui/src/setup/case.rs	loaded
-page	crates/studyfrog-ui/src/setup/case.rs	next
 page	crates/studyfrog-ui/src/setup/case.rs	open
 page	crates/studyfrog-ui/src/setup/case.rs	options_of
 page	crates/studyfrog-ui/src/setup/case.rs	pick

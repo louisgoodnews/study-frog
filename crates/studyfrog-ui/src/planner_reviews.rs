@@ -11,6 +11,10 @@ use crate::effect::Effect;
 use crate::planner::{Planner, grid_of};
 use crate::state::{Notice, NoticeKind, Screen, Selection, State};
 
+/// Moving a planned item between days in the review.
+mod move_to;
+use move_to::move_to;
+
 /// The entry being moved with the date field of the side panel.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MoveForm {
@@ -98,23 +102,6 @@ fn items_of(p: &Planner, stack: Option<Uid>, day: i64) -> Vec<Uid> {
         .find(|e| e.stack == stack && e.day == day)
         .map(|e| e.items.clone())
         .unwrap_or_default()
-}
-
-fn move_to(state: &mut State, stack: Option<Uid>, from: i64, to: i64) -> Vec<Effect> {
-    let items = items_of(&state.planner, stack, from);
-    let today = date_to_days(state.planner.today);
-    if to < today {
-        notice(
-            state,
-            NoticeKind::Error,
-            "Choose today or a later day.".to_owned(),
-        );
-        return Vec::new();
-    }
-    if from == to || items.is_empty() {
-        return Vec::new();
-    }
-    vec![Effect::Reviews(ReviewEffect::Move(stack, items, to))]
 }
 
 fn confirm(state: &mut State) -> Vec<Effect> {

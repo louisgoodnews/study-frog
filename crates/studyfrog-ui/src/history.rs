@@ -9,6 +9,10 @@ use crate::effect::Effect;
 use crate::msg::Msg;
 use crate::state::{Screen, Selection, State};
 
+/// Moving through the navigation history.
+mod go;
+use go::go;
+
 /// Most places kept; the oldest go first.
 pub const MAX: usize = 50;
 
@@ -174,36 +178,6 @@ fn replay_item(uid: Uid) -> Msg {
 
 fn set_replay(state: &mut State, msg: Msg) {
     state.replay = Some(Box::new(msg));
-}
-
-fn go(state: State, index: usize) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let Some(place) = state.history.entries.get(index).cloned() else {
-        return (state, Vec::new());
-    };
-    if place_of(&state).as_ref() == Some(&place) {
-        state.history.at = index;
-        return (state, Vec::new());
-    }
-    let (state, waiting) = crate::editor_save::flush_before(state, go_msg(index));
-    if let Some(effects) = waiting {
-        return (state, effects);
-    }
-    let mut state = state;
-    state.history.at = index;
-    state.history.skip = Some(place.clone());
-    match place {
-        Place::Screen(screen) => crate::nav::navigate(state, screen),
-        Place::Stack(folder) => {
-            let (mut state, effects) = crate::nav::navigate(state, Screen::Library);
-            set_replay(&mut state, replay_stack(folder));
-            (state, effects)
-        }
-        Place::Item(uid) => {
-            set_replay(&mut state, replay_item(uid));
-            (state, Vec::new())
-        }
-    }
 }
 
 /// Handle Back, Forward and a jump.

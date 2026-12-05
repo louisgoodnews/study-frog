@@ -1,5 +1,4 @@
 //! The editor: state and update logic. Pure.
-use crate::effect::EffectBrowse;
 use crate::effect::EffectEditor;
 use crate::msg::MsgBrowse;
 use crate::msg::MsgEditor;
@@ -116,6 +115,10 @@ pub fn has_unsaved_changes(state: &State) -> bool {
 mod link;
 use link::link_resolved;
 
+/// Loading a document into the editor.
+mod loaded;
+use loaded::loaded;
+
 /// Handle the editor's messages. Keep mine, revert, reload and a link to resolve are applied in place by [`apply`];
 /// the rest call their own modules by value.
 pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
@@ -184,38 +187,6 @@ fn keep_mine(state: &mut State) -> Vec<Effect> {
     };
     e.keep_mine = true;
     vec![Effect::Editor(EffectEditor::LoadDocument(e.uid))]
-}
-
-fn loaded(state: State, uid: Uid, result: Result<LoadedDoc, String>) -> (State, Vec<Effect>) {
-    match result {
-        Ok(doc) => {
-            let mut editor = editor_new(doc, uid);
-            let mine = state
-                .editor
-                .as_ref()
-                .filter(|e| e.uid == uid && e.keep_mine)
-                .map(|e| e.form.clone());
-            let kept = mine.is_some();
-            if let Some(form) = mine {
-                editor.previews = previews(&form);
-                (editor.form, editor.dirty_since) = (form, Some(state.wall_ms));
-            }
-            let ask = Effect::Browse(EffectBrowse::LoadBacklinks(uid, editor.form.title.clone()));
-            let state = State {
-                editor: Some(editor),
-                screen: Screen::Editor,
-                notice: None,
-                ..state
-            };
-            if !kept {
-                return (state, vec![ask]);
-            }
-            let (state, mut effects) = crate::editor_save::save(state);
-            effects.push(ask);
-            (state, effects)
-        }
-        Err(e) => notice(state, NoticeKind::Error, format!("Could not open it: {e}")),
-    }
 }
 
 fn revert(state: &mut State) {

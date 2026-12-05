@@ -13,31 +13,21 @@ use crate::msg::Msg;
 use crate::state::{Notice, NoticeKind, State};
 use studyfrog_service::document::Saved;
 
+/// Carrying on after a save finishes.
+mod carry_on;
+use carry_on::carry_on_in_place;
+
+/// Flushing the editor's pending save before a message runs.
+mod flush;
+pub use flush::flush_before;
+
+/// Token completion checks for the editor's save flow.
+mod token;
+
 /// Unsaved text is saved at the latest this long after the first edit, in milliseconds.
 pub const SAVE_AFTER_MS: i64 = 5_000;
 /// The start of the service's refusal when the file changed outside StudyFrog.
 const CONFLICT_MARK: &str = "was changed outside StudyFrog";
-
-/// True when typing turned `old` into `new` and the last character put in is a whitespace or a line break, so a
-/// token (a word) is finished. A deletion never finishes one.
-pub fn token_done(old: &str, new: &str) -> bool {
-    let (old_len, new_len) = (old.chars().count(), new.chars().count());
-    let prefix = old
-        .chars()
-        .zip(new.chars())
-        .take_while(|(a, b)| a == b)
-        .count();
-    let room = old_len.min(new_len) - prefix;
-    let suffix = old
-        .chars()
-        .rev()
-        .zip(new.chars().rev())
-        .take(room)
-        .take_while(|(a, b)| a == b)
-        .count();
-    let end = new_len - suffix;
-    end > prefix && new.chars().nth(end - 1).is_some_and(char::is_whitespace)
-}
 
 /// Sets the notice; there is no effect to ask for.
 fn notice_in_place(state: &mut State, kind: NoticeKind, text: impl Into<String>) {
@@ -165,34 +155,6 @@ fn saved_in_place(state: &mut State, result: Result<Saved, String>) -> Vec<Effec
             Vec::new()
         }
     }
-}
-
-/// After a save: save what was typed meanwhile, or do what was waiting for the file to be safe.
-fn carry_on_in_place(state: &mut State, more: bool) -> Vec<Effect> {
-    let dirty = state.editor.as_ref().is_some_and(is_dirty);
-    if dirty && more {
-        return save_in_place(state);
-    }
-    let waiting = state.editor.as_mut().and_then(|e| e.after.take());
-    match (dirty, waiting) {
-        (false, Some(then)) => {
-            state.replay = Some(then);
-        }
-        (_, waiting) => {
-            if let Some(e) = &mut state.editor {
-                e.after = waiting;
-            }
-        }
-    }
-    Vec::new()
-}
-
-/// Before leaving: when there is something unsaved or a save is running, save and then replay `then`.
-/// `None` means there is nothing to wait for and the state is untouched; `Some` is the work to wait for.
-pub fn flush_before(state: State, then: Msg) -> (State, Option<Vec<Effect>>) {
-    let mut state = state;
-    let waiting = flush_before_in_place(&mut state, then);
-    (state, waiting)
 }
 
 pub(crate) fn flush_before_in_place(state: &mut State, then: Msg) -> Option<Vec<Effect>> {

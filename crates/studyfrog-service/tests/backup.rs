@@ -2,46 +2,16 @@
 //! Backups and restores of a vault, its database and the settings.
 
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
-use studyfrog_core::uid::Uid;
-use studyfrog_md::ulid::format_ulid;
+mod backup_common;
+use backup_common::{make_vault, scratch};
 use studyfrog_service::backup::{BackupOptions, create_backup};
 use studyfrog_service::create::IdSource;
 use studyfrog_service::kanban::board_or_default;
 use studyfrog_service::restore::{read_manifest, restore_backup};
 use studyfrog_service::session::open_vault;
 use studyfrog_service::tar::{tar_bytes, tar_finish};
-
-fn scratch(label: &str) -> PathBuf {
-    let d = std::env::temp_dir().join(format!("studyfrog-backup-{label}-{}", std::process::id()));
-    let _ = fs::remove_dir_all(&d);
-    fs::create_dir_all(&d).unwrap();
-    d
-}
-
-fn make_vault(base: &Path) -> PathBuf {
-    let v = base.join("my vault");
-    fs::create_dir_all(v.join("deck")).unwrap();
-    fs::create_dir_all(v.join("assets")).unwrap();
-    let id = |n: u128| format_ulid(Uid(n));
-    fs::write(
-        v.join("deck/_stack.md"),
-        format!("---\nid: {}\nkind: stack\ntitle: Deck\n---\n", id(1)),
-    )
-    .unwrap();
-    fs::write(
-        v.join("deck/c1.md"),
-        format!(
-            "---\nid: {}\nkind: card\ntitle: C1\n---\nq\n???\na\n",
-            id(2)
-        ),
-    )
-    .unwrap();
-    fs::write(v.join("assets/p.png"), vec![7_u8; 1000]).unwrap();
-    fs::write(v.join("subjects.toml"), "").unwrap();
-    v
-}
 
 fn opts<'a>(cfg: Option<&'a Path>, keys: bool) -> BackupOptions<'a> {
     BackupOptions {

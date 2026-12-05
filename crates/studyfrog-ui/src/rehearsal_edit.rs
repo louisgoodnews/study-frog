@@ -79,7 +79,11 @@ pub enum RehearsalEditEffect {
     AppendComment(Uid, studyfrog_core::comment::ItemComment),
 }
 
-pub use crate::rehearsal_edit_doc::{apply_to_doc, from_loaded};
+pub use crate::rehearsal_edit_doc::from_loaded;
+
+/// Saving an edited rehearsal card.
+mod save;
+use save::save_edit;
 
 /// Handle messages for in-rehearsal quick card editing. Opening pauses the run first, which takes
 /// the state by value; every other message is applied in place by [`apply`].
@@ -199,28 +203,6 @@ fn doc_loaded(state: &mut State, uid: Uid, res: Result<LoadedDoc, String>) {
             });
         }
     }
-}
-
-fn save_edit(state: &mut State) -> Vec<Effect> {
-    let Some(Modal::EditItem(m)) = state.modal.as_mut() else {
-        return Vec::new();
-    };
-    if m.busy {
-        return Vec::new();
-    }
-    if m.title.trim().is_empty() {
-        m.error = Some("title cannot be empty".to_owned());
-        return Vec::new();
-    }
-    m.busy = true;
-    m.error = None;
-    let doc = apply_to_doc(m);
-    vec![Effect::RehearsalEdit(RehearsalEditEffect::Save(
-        m.uid,
-        m.path.clone(),
-        Box::new(doc),
-        m.hash,
-    ))]
 }
 
 fn edit_saved(state: &mut State, res: Result<Uid, String>) -> Vec<Effect> {

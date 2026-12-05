@@ -15,6 +15,10 @@ use crate::effect::Effect;
 use crate::setup::stack_source::{StackSource, stack_source};
 use crate::state::State;
 
+/// Moving the case-study setup to its next step.
+mod next;
+use next::next;
+
 /// Messages of the case-study view.
 #[derive(Debug, Clone, PartialEq)]
 pub enum CaseMsg {
@@ -200,22 +204,5 @@ fn recorded(state: &mut State, result: Result<(), String>) {
             kind: crate::state::NoticeKind::Error,
             text: format!("The case's score was not saved: {e}"),
         });
-    }
-}
-
-fn next(cs: CaseUi) -> CaseUi {
-    if cs.cases.is_empty() {
-        return cs;
-    }
-    let current = (cs.current + 1) % cs.cases.len();
-    CaseUi {
-        current,
-        picked: vec![false; options_of(&cs.cases, current)],
-        rationale: String::new(),
-        report: None,
-        checked_by_model: false,
-        note: None,
-        pending: false,
-        ..cs
     }
 }

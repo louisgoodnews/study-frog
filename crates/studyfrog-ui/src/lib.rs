@@ -65,33 +65,20 @@ pub mod editor_save;
 pub mod effect;
 pub mod exam_ui;
 pub mod exec;
-pub mod exec_agent;
-pub mod exec_backup;
-pub mod exec_diary;
-pub mod exec_doc;
-pub mod exec_exam;
-pub mod exec_folders;
-pub mod exec_help;
-pub mod exec_homework;
-pub mod exec_import;
-pub mod exec_items;
-pub mod exec_learn;
-pub mod exec_library;
-pub mod exec_log;
-pub mod exec_mark;
-pub mod exec_mcp;
-pub mod exec_pdf;
-pub mod exec_pdf_export;
-pub mod exec_pdf_items;
-pub mod exec_pdf_library;
-pub mod exec_plan;
-pub mod exec_profile;
-pub mod exec_prompts;
-pub mod exec_recall;
-pub mod exec_report_csv;
-pub mod exec_run;
-pub mod exec_transfer;
-pub mod exec_worker;
+/// Declares the modules in the list, several to a line, so the crate root stays short.
+macro_rules! modules {
+    ($($vis:vis mod $name:ident;)*) => { $($vis mod $name;)* };
+}
+
+modules! {
+    pub mod exec_agent; pub mod exec_backup; pub mod exec_diary; pub mod exec_doc;
+    pub mod exec_exam; pub mod exec_folders; pub mod exec_help; pub mod exec_homework;
+    pub mod exec_import; pub mod exec_items; pub mod exec_learn; pub mod exec_library;
+    pub mod exec_log; pub mod exec_mark; pub mod exec_mcp; pub mod exec_pdf;
+    pub mod exec_pdf_export; pub mod exec_pdf_items; pub mod exec_pdf_library; pub mod exec_plan;
+    pub mod exec_profile; pub mod exec_prompts; pub mod exec_recall; pub mod exec_report_csv;
+    pub mod exec_run; pub mod exec_transfer; pub mod exec_worker;
+}
 pub mod explorer_ui;
 pub mod focus_timer;
 pub mod focus_ui;

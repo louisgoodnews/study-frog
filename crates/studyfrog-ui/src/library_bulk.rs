@@ -7,6 +7,10 @@ use studyfrog_config::filters::SavedFilter;
 use studyfrog_core::uid::Uid;
 use studyfrog_service::bulk::{BulkDone, BulkEdit, Snapshot};
 
+/// The bulk actions on the library selection.
+mod apply;
+pub(crate) use apply::apply;
+
 /// What the library asks the worker to do besides reading the rows.
 #[derive(Debug, Clone, PartialEq)]
 pub enum LibraryEffect {
@@ -163,105 +167,6 @@ pub fn update(state: State, msg: BulkMsg) -> (State, Vec<Effect>) {
     let mut state = state;
     let fx = apply(&mut state, msg);
     (state, fx)
-}
-
-/// Applies a message of the selection, the bulk bar or the saved filters to the state.
-pub(crate) fn apply(state: &mut State, msg: BulkMsg) -> Vec<Effect> {
-    match msg {
-        BulkMsg::Select(uid, on) => {
-            if on {
-                state.library.selected.insert(uid);
-            } else {
-                state.library.selected.remove(&uid);
-            }
-            Vec::new()
-        }
-        BulkMsg::SelectAll(on) => {
-            let lib = &mut state.library;
-            lib.selected = if on {
-                lib.shown.iter().map(|i| lib.items[*i].uid).collect()
-            } else {
-                Default::default()
-            };
-            Vec::new()
-        }
-        BulkMsg::Apply(BulkEdit::Delete) if !state.library.confirm_delete => {
-            state.library.confirm_delete = true;
-            Vec::new()
-        }
-        BulkMsg::Apply(edit) if !state.library.selected.is_empty() => {
-            vec![Effect::Library(LibraryEffect::Bulk(selected(state), edit))]
-        }
-        BulkMsg::Apply(_) => Vec::new(),
-        BulkMsg::AskDelete(on) => {
-            state.library.confirm_delete = on;
-            Vec::new()
-        }
-        BulkMsg::AskAssignKeys(on) => {
-            state.library.confirm_keys = on;
-            Vec::new()
-        }
-        BulkMsg::AssignKeys => {
-            state.library.confirm_keys = false;
-            vec![Effect::Library(LibraryEffect::AssignKeys)]
-        }
-        BulkMsg::MoveOne(uid, edit) => {
-            vec![Effect::Library(LibraryEffect::Bulk(vec![uid], edit))]
-        }
-        BulkMsg::Done(result) => done(state, result),
-        BulkMsg::Undo => match state.library.undo.take() {
-            Some(snapshot) => vec![Effect::Library(LibraryEffect::Undo(snapshot))],
-            None => Vec::new(),
-        },
-        BulkMsg::Undone(Ok(info)) => {
-            state.vault = Some(*info);
-            state.library.stale = true;
-            notice(state, NoticeKind::Info, "Undone.".to_owned());
-            crate::browse::reload(&state.browser.selection)
-        }
-        BulkMsg::Undone(Err(e)) => {
-            notice(state, NoticeKind::Error, format!("Could not undo: {e}"));
-            Vec::new()
-        }
-        BulkMsg::FiltersLoaded(Ok((list, why))) => {
-            state.library.filters = list;
-            state.library.filters_problem = why;
-            Vec::new()
-        }
-        BulkMsg::FiltersLoaded(Err(e)) => {
-            notice(state, NoticeKind::Error, e);
-            Vec::new()
-        }
-        BulkMsg::FilterName(text) => {
-            state.library.filter_name = text;
-            Vec::new()
-        }
-        BulkMsg::TagInput(text) => {
-            state.library.tag_input = text;
-            Vec::new()
-        }
-        BulkMsg::SaveFilter => save_current(state),
-        BulkMsg::DeleteFilter(name) => {
-            vec![Effect::Library(LibraryEffect::DeleteFilter(name))]
-        }
-        BulkMsg::OpenFilter(name) => {
-            open_filter(state, &name);
-            Vec::new()
-        }
-        BulkMsg::FiltersSaved(Ok(list)) => {
-            state.library.filters = list;
-            state.library.filter_name.clear();
-            Vec::new()
-        }
-        BulkMsg::FiltersSaved(Err(e)) => {
-            notice(
-                state,
-                NoticeKind::Error,
-                format!("Could not save the filter: {e}"),
-            );
-            Vec::new()
-        }
-    }
 }
 
 /// Keep the selection to rows that still exist after a load.

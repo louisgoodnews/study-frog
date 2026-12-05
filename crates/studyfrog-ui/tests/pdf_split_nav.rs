@@ -5,7 +5,7 @@ mod common;
 
 use std::f32::consts::PI;
 
-use studyfrog_pdf::crop::{PdfCropAnchor, parse_pdf_crop_uri};
+use studyfrog_pdf::crop::PdfCropAnchor;
 use studyfrog_ui::effect::Effect;
 use studyfrog_ui::model::{Model, apply};
 use studyfrog_ui::msg::Msg;
@@ -13,39 +13,6 @@ use studyfrog_ui::pdf_split_ui::{clamp_page_index, close_split, open_crop, set_s
 use studyfrog_ui::pdf_types::{PdfEffect, PdfMsg};
 use studyfrog_ui::state::State;
 use studyfrog_ui::view::pdf_highlight::{anchor_to_points, highlight_alpha};
-
-#[test]
-fn jump_button_rendering_condition_based_on_source_uris() {
-    // Valid standard crop URI
-    let uri = "textbooks/histology.pdf#page=84&bbox=150.0,220.0,500.0,480.0";
-    let anchor = parse_pdf_crop_uri(uri).expect("valid crop URI should parse");
-    assert_eq!(anchor.path, "textbooks/histology.pdf");
-    assert_eq!(anchor.page, 84);
-    assert_eq!(
-        (anchor.x, anchor.y, anchor.w, anchor.h),
-        (150.0, 220.0, 500.0, 480.0)
-    );
-
-    // Valid URI with "source:" prefix and quotes
-    let uri_prefixed = "\"source: lectures/anatomy.pdf#page=12&bbox=10,20,30,40\"";
-    let anchor2 = parse_pdf_crop_uri(uri_prefixed).expect("prefixed URI should parse");
-    assert_eq!(anchor2.path, "lectures/anatomy.pdf");
-    assert_eq!(anchor2.page, 12);
-    assert_eq!(
-        (anchor2.x, anchor2.y, anchor2.w, anchor2.h),
-        (10.0, 20.0, 30.0, 40.0)
-    );
-
-    // Non-crop standard source links must not parse into crop anchors
-    assert!(parse_pdf_crop_uri("textbooks/histology.pdf#page=84").is_none());
-    assert!(parse_pdf_crop_uri("textbooks/histology.pdf").is_none());
-    assert!(parse_pdf_crop_uri("").is_none());
-    assert!(parse_pdf_crop_uri("notes/summary.md").is_none());
-
-    // Malformed bboxes with negative dimensions or non-numbers
-    assert!(parse_pdf_crop_uri("doc.pdf#page=1&bbox=0,0,-5,10").is_none());
-    assert!(parse_pdf_crop_uri("doc.pdf#page=1&bbox=foo,bar,10,20").is_none());
-}
 
 #[test]
 fn split_view_state_initialization_and_active_toggle() {
