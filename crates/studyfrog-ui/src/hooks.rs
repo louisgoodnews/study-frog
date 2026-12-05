@@ -39,7 +39,7 @@ pub fn after(state: &mut State, before: &Option<Notice>, reload: bool) -> Vec<Ef
     effects.extend(crate::view_time::sync(state));
     effects.extend(crate::library_ui::sync(state, reload));
     effects.extend(crate::stack_view_ui::sync(state));
-    effects.extend(crate::stack_view_ui::sync_goals(state));
+    effects.extend(crate::stack_goals::sync_goals(state));
     effects.extend(crate::stack_view_ui::sync_data(state));
     crate::tutorial::sync(state);
     effects

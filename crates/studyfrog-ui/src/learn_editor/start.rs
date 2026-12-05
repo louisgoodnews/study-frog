@@ -1,6 +1,6 @@
 //! Starting the learn-mode editor: opening the saved layout for a new or existing graph.
 
-use super::{LearnEditor, LearnEffect};
+use super::LearnEffect;
 use crate::effect::Effect;
 use crate::modal::Modal;
 use crate::state::State;

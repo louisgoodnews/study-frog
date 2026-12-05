@@ -9,6 +9,7 @@ use studyfrog_service::stack_summary::StackSummary;
 
 use crate::library_bulk::LibraryEffect;
 pub use crate::stack_goals::Goals;
+pub(crate) use crate::stack_tabs::TABS;
 use crate::stack_tabs::remembered;
 pub use crate::stack_tabs::{StackTab, tab_of};
 use crate::state::{Notice, NoticeKind, Screen, Selection, State, VaultInfo};

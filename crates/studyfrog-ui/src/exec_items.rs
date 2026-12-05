@@ -61,7 +61,8 @@ pub fn record_view(w: &Worker, v: crate::view_time::ViewRecord, now_ns: i64) -> 
 
 /// Store a change to the notifications, or read the list. A failed write is not reported: the list on screen is right.
 pub fn notifications(w: &Worker, op: crate::notify::NotifyEffect, now_ns: i64) -> Vec<Msg> {
-    use crate::notify::{MAX_AGE_MS, MAX_NOTIFICATIONS, NotifyEffect, from_stored, to_stored};
+    use crate::notify::{MAX_AGE_MS, MAX_NOTIFICATIONS, NotifyEffect};
+    use crate::notify_types::{from_stored, to_stored};
     use studyfrog_store::notifications as db;
     if let NotifyEffect::Log(kind, text, at_ms) = op {
         crate::exec_log::log_notice(w, kind, text, at_ms);

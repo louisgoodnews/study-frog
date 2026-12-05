@@ -3,7 +3,6 @@
 use super::save;
 use crate::effect::Effect;
 use crate::pdf_ui::fail;
-use crate::pdf_ui::ink_types::{InkMode, InkMsg};
 use crate::state::State;
 use std::mem;
 use std::sync::Arc;

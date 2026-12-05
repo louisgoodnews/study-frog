@@ -4,7 +4,6 @@ use super::{PromptRunMsg, failed, import_reply, prepared, replied, send};
 use crate::effect::Effect;
 use crate::prompts_ui::PromptsEffect;
 use crate::state::State;
-use crate::transfer_ui::{Tab, TransferMsg};
 
 /// Applies a run step to the state and returns its effects.
 pub(super) fn apply(state: &mut State, msg: PromptRunMsg) -> Vec<Effect> {

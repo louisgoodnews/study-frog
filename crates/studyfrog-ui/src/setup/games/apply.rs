@@ -5,19 +5,14 @@ use super::{
     put_session, with_notice,
 };
 use crate::effect::{Effect, EffectBrowse};
-use crate::setup::stack_source::{StackSource, stack_source};
-use crate::state::{Notice, NoticeKind, State};
+use crate::state::{NoticeKind, State};
 use studyfrog_rehearsal::blitz_gate::BlitzEligibility;
 use studyfrog_rehearsal::encode_gate::{
     proceed_to_gate, reveal_scaffold, skip_encode_phase, submit_gate_result,
 };
 use studyfrog_rehearsal::quiz_grid::{answer_cell, pick_cell, reveal_cell};
-use studyfrog_rehearsal::sequence::{
-    SequenceSession, SequenceStep, submit_sequence, swap_sequence,
-};
-use studyfrog_rehearsal::survival::{
-    SurvivalItem, SurvivalSession, rate_survival, reveal_survival,
-};
+use studyfrog_rehearsal::sequence::{submit_sequence, swap_sequence};
+use studyfrog_rehearsal::survival::{rate_survival, reveal_survival};
 
 /// Applies one Phase 2 message to the state in place and returns its effects.
 pub(super) fn apply(state: &mut State, msg: Phase2Msg) -> Vec<Effect> {
@@ -27,7 +22,7 @@ pub(super) fn apply(state: &mut State, msg: Phase2Msg) -> Vec<Effect> {
             chosen_stack(state),
         ))],
         Phase2Msg::Loaded(payload) => {
-            crate::games_load::loaded(state, payload);
+            crate::setup::games_load::loaded(state, payload);
             Vec::new()
         }
         Phase2Msg::EncodeReveal => map_done(|| map_encode(state, reveal_scaffold)),

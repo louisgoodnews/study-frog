@@ -1,6 +1,6 @@
 //! Handles a document that finished loading: the editor opens it, or reports why it could not.
 
-use super::{Editor, editor_new, keep_mine, notice, previews};
+use super::{editor_new, notice, previews};
 use crate::effect::Effect;
 use crate::effect::EffectBrowse;
 use crate::state::{NoticeKind, Screen, State};

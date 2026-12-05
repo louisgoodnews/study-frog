@@ -6,10 +6,7 @@ use crate::effect::Effect;
 use crate::msg::Msg;
 use crate::msg::MsgBrowse;
 use crate::msg::MsgVault;
-use crate::notify_types::{
-    MAX_AGE_MS, MAX_NOTIFICATIONS, Notification, NotifyEffect, NotifyFilter, NotifyMsg,
-    NotifyTarget, from_stored, target_text, to_stored,
-};
+use crate::notify_types::{NotifyMsg, NotifyTarget};
 use crate::state::State;
 
 /// Opens a notification: marks it read, closes the menu and follows the notification's target.

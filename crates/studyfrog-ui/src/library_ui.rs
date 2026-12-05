@@ -10,6 +10,9 @@ use studyfrog_service::library_rows::LibraryItem;
 use crate::effect::Effect;
 use crate::state::{Selection, State};
 
+pub(crate) use crate::library_columns::{
+    COLUMNS, cell, column_field, column_label, columns_from_text,
+};
 pub use crate::library_columns::{Column, DEFAULT_COLUMNS};
 
 /// Applying the library's messages to the state.

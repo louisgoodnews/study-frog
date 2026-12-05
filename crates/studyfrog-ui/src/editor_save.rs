@@ -20,7 +20,7 @@ mod flush;
 pub use flush::flush_before;
 
 /// Token completion checks for the editor's save flow.
-mod token;
+pub(crate) mod token;
 
 /// Unsaved text is saved at the latest this long after the first edit, in milliseconds.
 pub const SAVE_AFTER_MS: i64 = 5_000;

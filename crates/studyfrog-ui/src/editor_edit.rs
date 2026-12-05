@@ -5,7 +5,7 @@ use studyfrog_core::uid::Uid;
 use studyfrog_md::blocks::parse_blocks;
 
 use crate::editor::notice;
-use crate::editor_save::token_done;
+use crate::editor_save::token::token_done;
 use crate::effect::Effect;
 use crate::msg::EditAction;
 use crate::state::{NoticeKind, State};
