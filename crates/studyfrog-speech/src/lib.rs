@@ -11,6 +11,12 @@ pub mod choice_text;
 pub mod model;
 pub mod playback;
 pub mod runner;
+pub mod stt_args;
+pub mod stt_background;
+pub mod stt_error;
+pub mod stt_model;
+pub mod stt_parse;
+pub mod stt_run;
 pub mod wav;
 
 pub use model::{ModelState, check_installed};

@@ -2,7 +2,7 @@
 id: STORY-0322
 type: story
 title: "Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-083

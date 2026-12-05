@@ -4,12 +4,11 @@
 
 823 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (76)
+## Backlog (75)
 
 - [BUG-0068](issues/bugs/BUG-0068-ollama-model-fit-cannot-be-determined-on-local-hardware.md) Local Ollama agents: the model fit for this computer cannot be determined · bug · high
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0321](issues/stories/STORY-0321-speech-model-downloads-in-the-first-run-wizard.md) Download the speech models in the first-run wizard, with size, source, SHA-256 and retry · story · high
-- [STORY-0322](issues/stories/STORY-0322-speech-to-text-integration-through-sherpa-onnx.md) Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx · story · high
 - [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) Implement a hardware survey for macOS · task · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
 - [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
@@ -87,12 +86,13 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (5)
+## In Progress (6)
 
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
 - [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options · story · high
 - [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) Convert handwriting to a reviewed Markdown note · story · high
 - [STORY-0272](issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) Feature: read cards aloud in English (TTS only) · story · high
+- [STORY-0322](issues/stories/STORY-0322-speech-to-text-integration-through-sherpa-onnx.md) Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx · story · high
 - [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) Convert the 51 functions over 100 KB to in-place state updates · task · high
 
 ## Blocked (1)
