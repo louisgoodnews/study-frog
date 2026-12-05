@@ -2,8 +2,8 @@
 id: BUG-0066
 type: bug
 title: "Creating an item fails with 'no randomness available'"
-status: open
-resolution: null
+status: fixed
+resolution: fixed
 severity: critical
 priority: high
 story: null
@@ -18,6 +18,7 @@ commits: [1eaa74ba]
 pull_requests: []
 labels: [windows, ui, randomness]
 created: 2026-12-04
+updated: 2026-12-05
 updated: 2026-12-04
 ---
 
