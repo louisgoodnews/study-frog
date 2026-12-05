@@ -38,3 +38,8 @@ Agents and readers cannot find what a private helper is for without reading its 
 ## Resolution
 
 Open.
+
+## Progress (2026-12-05)
+
+The missing doc comments and docs/src pages that the source check reported are added (37 comments,
+162 pages). The items still exempt in the baseline stay open until their entries are removed (DEC-0028).

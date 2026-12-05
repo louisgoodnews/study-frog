@@ -38,3 +38,9 @@ Long files are harder to review and to keep single-purpose. Until each is split,
 ## Resolution
 
 Open.
+
+## Progress (2026-12-05)
+
+The regressions in DEC-0029 are cleared: the over-limit files are split under their ceilings, the stale
+baseline entries are removed, and the source check passes (2158 files). The burn-down of the remaining
+exempt baseline entries stays open under DEC-0028.
