@@ -2,6 +2,7 @@
 //! The Console's `script run` and `script list` go to the runner, and their output comes back (STORY-0133).
 #![cfg(unix)]
 
+mod common;
 mod control_common;
 
 use control_common::*;
