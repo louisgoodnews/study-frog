@@ -1,6 +1,8 @@
 //! The speech downloads never leave a file in use unless its SHA-256 matches (STORY-0321): a wrong digest is discarded,
 //! a partial `.part` file resumes and is then checked, and the final name appears only after the check.
 
+#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
+
 use std::fs;
 use std::io::{Read, Write};
 use std::net::TcpListener;
