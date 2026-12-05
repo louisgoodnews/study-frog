@@ -1,6 +1,6 @@
 # State-of-the-Art Model Context Protocol (MCP) Architecture for StudyFrog
 
-Architectural analysis and specification for integrating the **Model Context Protocol (MCP)** into StudyFrog in a future-proof, extensible, and safety-first manner that respects all workspace guardrails ([DESIGN_PRINCIPLES](../rules/studyfrog.md): P1 zero inherent `impl` blocks, P2 ≤ 250 lines per file, P3 strict crate layering, P9 `unsafe_code = "forbid"`).
+Architectural analysis and specification for integrating the **Model Context Protocol (MCP)** into StudyFrog in a future-proof, extensible, and safety-first manner that respects all workspace guardrails ([DESIGN_PRINCIPLES](../rules/studyfrog.md): P1 zero inherent `impl` blocks, P2 ≤ 150 lines per file, P3 strict crate layering, P9 `unsafe_code = "forbid"`).
 
 ---
 
@@ -43,7 +43,7 @@ A future-proof MCP implementation must separate **protocol framing**, **capabili
 ```
 
 ### 2.1 Why a Plain-Data Registry (`studyfrog-ext` Pattern) Is Future-Proof
-Many Rust MCP SDKs rely heavily on deeply nested async trait hierarchies and procedural macros, which conflict with StudyFrog's **Rule P1** (zero inherent `impl` blocks) and **Rule P2** (≤ 250 lines per file) and couple business logic to specific async runtimes.
+Many Rust MCP SDKs rely heavily on deeply nested async trait hierarchies and procedural macros, which conflict with StudyFrog's **Rule P1** (zero inherent `impl` blocks) and **Rule P2** (≤ 150 lines per file) and couple business logic to specific async runtimes.
 
 Instead, StudyFrog applies the exact data-oriented pattern proven in `studyfrog-ext`:
 - Every **MCP Tool**, **MCP Resource Template**, and **MCP Prompt** is a **plain data struct** containing static metadata, a JSON Schema (`2020-12`) value, MCP `ToolAnnotations`, and a **pure function pointer**:

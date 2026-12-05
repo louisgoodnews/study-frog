@@ -45,7 +45,7 @@ For a complete guide to everything StudyFrog offers today, see **[FEATURES.md](F
   [0.4.2](docs/RELEASE_NOTES_0.4.2.md), [0.4.1](docs/RELEASE_NOTES_0.4.1.md), [0.4.0](docs/RELEASE_NOTES_0.4.0.md),
   [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), and [0.1.0](docs/RELEASE_NOTES_0.1.0.md).
 - **Open points** — see **[PLANNED_FEATURES.md](PLANNED_FEATURES.md)**: All planned epics and stories through Phase M13 are built and verified.
-- **Verification:** all 10 automated repository gates in `scripts/check.sh` (formatting, `repo-lint`, `clippy`, unit/integration/UI tests, doc-tests, 250-line file limit, crate layering, zero inherent `impl` blocks, issue lint, and `BOARD.md` sync) pass. OCR for scanned PDFs, cloud sync, and non-Linux platforms are not planned for now.
+- **Verification:** all 10 automated repository gates in `scripts/check.sh` (formatting, `repo-lint`, `clippy`, unit/integration/UI tests, doc-tests, 150-line file limit, crate layering, zero inherent `impl` blocks, issue lint, and `BOARD.md` sync) pass. OCR for scanned PDFs, cloud sync, and non-Linux platforms are not planned for now.
 
 Live work: [BOARD.md](docs/planning/BOARD.md) and [PRIORITY-LIST.md](docs/planning/PRIORITY-LIST.md). Feature reference:
 [FEATURES.md](FEATURES.md) and [PLANNED_FEATURES.md](PLANNED_FEATURES.md). Where the project stands: [STATUS.md](STATUS.md). History:

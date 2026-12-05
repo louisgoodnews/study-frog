@@ -6,7 +6,7 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
 ## What exists
 - A Cargo workspace of crates under `crates/` plus an example extension under `examples/` (layering enforced by `scripts/check-deps.sh`, ADR 0001), including the standard crates `crates/cli`, `crates/logging` and `crates/debugging` (DEC-0023), which replaced `studyfrog-log` and `studyfrog-debug`:
   `core`, `config`, `md`, `store`, `srs`, `rehearsal`, `calendar`, `board`, `graph`, `slm`, `candle`,
-  `report`, `achieve`, `ext`, `script`, `agent`, `net`, `pdf`, `service`, `ui`, `app`. No inherent `impl` blocks; files are at most 250 lines.
+  `report`, `achieve`, `ext`, `script`, `agent`, `net`, `pdf`, `service`, `ui`, `app`. No inherent `impl` blocks; files are at most 150 lines ([principles](docs/rules/principles.md)).
 - The app (`cargo run -p studyfrog-app`): vault of Markdown notes, cards and questions with links and a graph;
   FSRS-6 and SM-2 scheduling per stack; rehearsal runs in any order with latency capture, difficulty marks, a
   reading-speed baseline and a review after each run; typed answers compared offline (language model or word

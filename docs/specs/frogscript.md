@@ -214,7 +214,7 @@ macro quick_quiz(question, answer):
 
 ### 7.1 Parser & Evaluator Integration
 - **Zero-Dependency Evaluator:** The FrogScript parser and tree-walk / bytecode interpreter is implemented in pure Rust within `crates/studyfrog-service` and `crates/studyfrog-ui`.
-- **Strict P1 & P2 Compliance:** Modular architecture with no inherent `impl` blocks and every `.rs` file kept under 250 lines.
+- **Strict P1 & P2 Compliance:** Modular architecture with no inherent `impl` blocks and every `.rs` file kept at most 150 lines.
 
 ### 7.2 Safety & Resource Limits
 - **Step Cap:** Scripts are constrained to a default execution quota of 100,000 operations per run to prevent infinite loops.

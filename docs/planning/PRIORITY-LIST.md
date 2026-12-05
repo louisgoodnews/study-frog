@@ -23,7 +23,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 15 | [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) | Localize StudyFrog into many languages | epic | medium | - | backlog | - |
 | 16 | [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) | Log levels cannot be changed in a running process | gap | medium | - | open | - |
 | 17 | [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) | Redaction works by type only, not by field name | gap | medium | - | open | - |
-| 18 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 718 source files are over the 150-line limit | gap | medium | - | open | - |
+| 18 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 699 source files are over the 150-line limit | gap | medium | - | open | - |
 | 19 | [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) | 2,534 top-level items have no doc comment or source page | gap | medium | - | open | - |
 | 20 | [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) | Opt-in cloud handwriting recognition under the provider rules | story | medium | - | backlog | - |
 | 21 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | backlog | - |
