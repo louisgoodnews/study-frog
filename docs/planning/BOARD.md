@@ -4,11 +4,10 @@
 
 821 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (75)
+## Backlog (74)
 
 - [BUG-0068](issues/bugs/BUG-0068-ollama-model-fit-cannot-be-determined-on-local-hardware.md) Local Ollama agents: the model fit for this computer cannot be determined · bug · high
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
-- [STORY-0320](issues/stories/STORY-0320-speech-model-chooser-in-the-gui.md) Let the user choose the speech-to-text model in the GUI, Parakeet recommended, Whisper as alternative and fallback · story · high
 - [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) Implement a hardware survey for macOS · task · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
 - [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
@@ -94,9 +93,9 @@
 - [STORY-0272](issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) Feature: read cards aloud in English (TTS only) · story · high
 - [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) Convert the 51 functions over 100 KB to in-place state updates · task · high
 
-## Blocked (0)
+## Blocked (1)
 
-_None._
+- [STORY-0320](issues/stories/STORY-0320-speech-model-chooser-in-the-gui.md) Let the user choose the speech-to-text model in the GUI, Parakeet recommended, Whisper as alternative and fallback · story · high
 
 ## Closed (740)
 

@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added the speech-to-text model choice (`STORY-0320`, DEC-0035) as pure rules in `studyfrog-speech`: Parakeet TDT v3 recommended, Whisper small as the fallback when the chosen model cannot load, the chooser text without a Parakeet memory figure or a latency budget, and the in-use message. The GUI chooser and persistence are not built yet.
 - Added `ATTRIBUTIONS.md` (third-party licences and notice duties for the speech stack, with open items) and DEC-0030 (sherpa-onnx for speech, both speech-to-text models shipped, Piper route kept behind a licence check).
 - Added DEC-0031: `espeak-ng-data` is downloaded on first use and never redistributed; ATTRIBUTIONS.md updated.
 - Added the Kokoro voice file `voices.bin` to the model download plan (`TASK-0337`, DEC-0032): fetched from Hugging Face with its size and SHA-256; `espeak-ng-data` is left out (DEC-0031).
