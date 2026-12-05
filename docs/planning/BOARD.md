@@ -85,9 +85,8 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (6)
+## In Progress (5)
 
-- [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
 - [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options · story · high
 - [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) Convert handwriting to a reviewed Markdown note · story · high
@@ -98,9 +97,10 @@
 
 _None._
 
-## Closed (735)
+## Closed (736)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
+- [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
 - [BUG-0065](issues/bugs/BUG-0065-board-view-never-loads-no-randomness-available-error.md) Board view never loads: 'no randomness available' error · bug · high
 - [EPIC-085](issues/epics/EPIC-085-adopt-the-agentic-starter-structure.md) Adopt the agentic starter structure · epic · high
 - [TASK-0319](issues/tasks/TASK-0319-move-planning-to-docs-planning.md) Move planning to docs/planning with generated views · task · high

@@ -2,8 +2,8 @@
 id: BUG-0064
 type: bug
 title: "Windows debug builds overflow the 1 MB main-thread stack in the first UI frame"
-status: in-progress
-resolution: null
+status: fixed
+resolution: fixed
 severity: major
 priority: high
 epic: EPIC-085
@@ -265,3 +265,11 @@ but without a vault open they only draw the welcome screen, so those runs are no
 
 Not verified: the stack view and item page (above), PDF ink mode, the exam, focus and run screens reached only by
 screen name, and the windowed run for a long time (only about 20 seconds per screen). The 4 MB config is still in place.
+
+## Resolution (2026-12-05)
+
+The 4 MB main-thread stack setting in `.cargo/config.toml` is removed on the owner's decision. Screens
+checked on the 1 MB stack: Home, Library, Folders, Rehearse, Match, Classroom, Calendar, Homework, Board,
+Reports, Diary, Achievements, Graph, Canvas, Assistant, Prompts, Console, Settings, Help, the PDF viewer,
+the stack view, the stack menu and the item page. Not checked over time or after clicks: the PDF ink, exam,
+focus and run screens (reached by name only), and longer sessions.
