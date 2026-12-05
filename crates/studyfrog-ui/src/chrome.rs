@@ -166,7 +166,6 @@ fn pdf_results(
 /// that call another module by value stay here.
 pub fn update(state: State, msg: ChromeMsg) -> (State, Vec<Effect>) {
     match msg {
-        ChromeMsg::Quit(m) => crate::quit_ui::update(state, m),
         ChromeMsg::History(m) => crate::history::update(state, m),
         _ => {
             let mut state = state;
@@ -179,6 +178,7 @@ pub fn update(state: State, msg: ChromeMsg) -> (State, Vec<Effect>) {
 /// Applies the chrome's own messages to the state and returns their effects.
 fn apply(state: &mut State, msg: ChromeMsg) -> Vec<Effect> {
     match msg {
+        ChromeMsg::Quit(m) => crate::quit_ui::apply(state, m),
         ChromeMsg::ToggleSidebar => {
             state.chrome.sidebar_hidden = !state.chrome.sidebar_hidden;
             Vec::new()
