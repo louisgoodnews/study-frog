@@ -2,7 +2,7 @@
 id: STORY-0323
 type: story
 title: "Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-083
@@ -42,3 +42,18 @@ As a learner answering a card aloud, I want to hold a key or button to record my
 - Microphone capture is a hard general problem. Use an existing audio-input crate (for example `cpal`) and record the
   comparison in the task, per the build-vs-buy rule (P10).
 - Keep the recorder in its own module, with no UI code, so the speech crate stays free of GUI dependencies.
+
+## Build vs buy (P10)
+
+Capture uses `cpal` 0.17 (Apache-2.0, WASAPI on Windows), the backend rodio already uses. The recorder, mixing,
+resampling and WAV writer are ours. Rejected: `rodio` (playback only), `hound` (the fixed 16-bit mono header is about
+30 lines), `rubato` (not needed at this stage). Decision: DEC-0036.
+
+## Verification
+
+- Automated: `cargo test -p studyfrog-speech` covers the WAV header and samples, the 0.2 s discard rule (including
+  48 kHz input), and the no-device and denied-device error values, through a fake source.
+- Manual, on the reference machine (not in CI, which has no microphone): with the Windows default input set to the
+  microphone, run the recorder from a small harness, hold for about 2 s, and check that the WAV is 16 kHz mono 16-bit
+  and plays back the spoken words. Release within 0.1 s and check that no file is written. Disable the microphone in
+  Windows privacy settings and check that a `Device` error is returned. Result: **not yet run**.

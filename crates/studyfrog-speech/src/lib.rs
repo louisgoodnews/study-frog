@@ -10,6 +10,12 @@ pub mod choice;
 pub mod choice_text;
 pub mod model;
 pub mod playback;
+pub mod record_background;
+pub mod record_error;
+pub mod record_format;
+pub mod record_outcome;
+pub mod record_resample;
+pub mod record_wav;
 pub mod runner;
 pub mod stt_args;
 pub mod stt_background;
@@ -18,6 +24,9 @@ pub mod stt_model;
 pub mod stt_parse;
 pub mod stt_run;
 pub mod wav;
+
+mod record_capture;
+mod record_stream;
 
 pub use model::{ModelState, check_installed};
 pub use runner::{SpeechError, SpeechPaths, synthesise};

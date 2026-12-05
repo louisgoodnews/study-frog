@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added the push-to-talk recorder (`STORY-0323`, DEC-0036) in `studyfrog-speech`: it captures the default microphone with `cpal` 0.17 on its own thread while the key is held, resamples to 16 kHz mono, writes a 16-bit PCM WAV for the speech-to-text adapter, and discards recordings under 0.2 s. No microphone or a denied device is an error value. The GUI push-to-talk control is not wired yet.
 - Added the speech-to-text adapter (`STORY-0322`, ADR 0016, DEC-0030, DEC-0034, DEC-0035) in `studyfrog-speech`: it runs the sherpa-onnx offline recognizer as a child process for the chosen model, or the fallback when the chosen model's files are missing, in German or English (Whisper takes the language; Parakeet detects it), and runs off the caller's thread with the result sent on a channel. A missing model or recording is an error value. The GUI push-to-talk control is not wired yet.
 - Added the speech-to-text model choice (`STORY-0320`, DEC-0035) as pure rules in `studyfrog-speech`: Parakeet TDT v3 recommended, Whisper small as the fallback when the chosen model cannot load, the chooser text without a Parakeet memory figure or a latency budget, and the in-use message. The GUI chooser and persistence are not built yet.
 - Added `ATTRIBUTIONS.md` (third-party licences and notice duties for the speech stack, with open items) and DEC-0030 (sherpa-onnx for speech, both speech-to-text models shipped, Piper route kept behind a licence check).

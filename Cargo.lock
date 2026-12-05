@@ -5674,6 +5674,7 @@ dependencies = [
 name = "studyfrog-speech"
 version = "1.4.0"
 dependencies = [
+ "cpal",
  "rodio",
  "serde_json",
  "sha2",
