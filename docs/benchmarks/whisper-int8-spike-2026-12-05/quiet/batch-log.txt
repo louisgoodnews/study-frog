@@ -1,0 +1,14 @@
+﻿powershell : sherpa-onnx exited  for int8 de run 1
+In Zeile:2 Zeichen:1
++ powershell -NoProfile -ExecutionPolicy Bypass -File "$S\run-batch.ps1 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (sherpa-onnx exited  for int8 de run 1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+In C:\Users\LouisGoodnews\AppData\Local\Temp\claude\a9aff4030e95e179\fb9b573a-5947-567f-a1b3-317f98009898\scratchpad\wh
+isper-int8\run-batch.ps1:49 Zeichen:22
++ ... de -ne 0) { throw "sherpa-onnx exited $code for $prec $lang run $i" } ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (sherpa-onnx exited  for int8 de run 1:String) [], RuntimeException
+    + FullyQualifiedErrorId : sherpa-onnx exited  for int8 de run 1
+ 
