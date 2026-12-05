@@ -2,8 +2,8 @@
 id: TASK-0337
 type: task
 title: "Add the Kokoro voice file to the setup download list, alongside the other models"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: high
 story: null
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [STORY-0272, STORY-0212, EPIC-083]
 duplicate_of: null
 references: [docs/decisions/DEC-0030-speech-runtime-and-models.md, docs/decisions/DEC-0031-espeak-ng-data-download-on-first-use.md, docs/decisions/DEC-0032-kokoro-voices-download-at-setup.md, crates/studyfrog-net/src/model_plan.rs, crates/studyfrog-speech/src/model.rs]
-commits: []
+commits: [bb6f749f]
 pull_requests: []
 labels: [speech, setup, wizard]
 created: 2026-12-05
@@ -39,7 +39,9 @@ from the download (DEC-0031).
 
 ## Resolution
 
-Open.
+Delivered in bb6f749f: `kokoro_voices_plan()` in crates/studyfrog-net/src/model_plan.rs lists voices.bin (28,200,960 bytes, SHA-256 1c5a5b98...47c29, from the Hugging Face LFS record). espeak-ng-data is excluded (DEC-0031). Tests in tests/model_plan.rs cover the entry and the exclusion. Gate: GitHub Actions run 47559364342 (workflow_dispatch) passed for check and appimage.
+
+The wizard listing (model.onnx, tokens.txt, lexicon-us-en.txt) is outside this item's scope and is not in the plan yet.
 
 ## Notes
 
