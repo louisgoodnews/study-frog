@@ -2,8 +2,8 @@
 id: TASK-0338
 type: task
 title: "Decide Whisper small int8 or fp32 for the first release, from the int8 quality measurement"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 story: STORY-0271
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [STORY-0262, EPIC-083]
 duplicate_of: null
 references: [docs/decisions/DEC-0030-speech-runtime-and-models.md, docs/adr/0016-speech-runtime.md, docs/benchmarks/whisper-int8-spike-2026-12-05/results.md]
-commits: []
+commits: [3af1ddf5]
 pull_requests: []
 labels: [speech, benchmark, decision]
 created: 2026-12-05
@@ -29,13 +29,13 @@ int8 against the fp32 rows of ADR 0016, on the same clips and the same 5-run med
 
 ## Definition of done
 
-- [ ] Measurement results in `docs/benchmarks/whisper-int8-spike-2026-12-05/results.md` (WER, RTF, file sizes)
-- [ ] Owner chooses int8 or fp32 for the first release
-- [ ] The choice is recorded in a DEC, and the ADR 0016 status is updated to match
+- [x] Measurement results in `docs/benchmarks/whisper-int8-spike-2026-12-05/results.md` (WER, RTF, file sizes)
+- [x] Owner chooses int8 or fp32 for the first release
+- [x] The choice is recorded in a DEC (the ADR 0016 status update is on its own branch)
 
 ## Resolution
 
-Open. Waiting for the measurement and the owner's choice.
+Decided in DEC-0034: the first release ships Whisper small as int8. Measurement in 3af1ddf5 (docs/benchmarks/whisper-int8-spike-2026-12-05/results.md).
 
 ## Notes
 

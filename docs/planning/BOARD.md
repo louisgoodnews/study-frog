@@ -85,20 +85,19 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (6)
+## In Progress (5)
 
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
 - [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options · story · high
 - [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) Convert handwriting to a reviewed Markdown note · story · high
 - [STORY-0272](issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) Feature: read cards aloud in English (TTS only) · story · high
 - [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) Convert the 51 functions over 100 KB to in-place state updates · task · high
-- [TASK-0338](issues/tasks/TASK-0338-decide-whisper-small-int8-or-fp32-for-first-release.md) Decide Whisper small int8 or fp32 for the first release, from the int8 quality measurement · task · high
 
 ## Blocked (0)
 
 _None._
 
-## Closed (739)
+## Closed (740)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -110,6 +109,7 @@ _None._
 - [TASK-0321](issues/tasks/TASK-0321-per-item-source-docs-and-line-limit.md) Per-item source docs and the 150-line limit · task · high
 - [TASK-0322](issues/tasks/TASK-0322-reconcile-standard-crates.md) Adopt the template's standard crates · task · high
 - [TASK-0337](issues/tasks/TASK-0337-add-the-kokoro-voice-file-to-the-setup-download-list.md) Add the Kokoro voice file to the setup download list, alongside the other models · task · high
+- [TASK-0338](issues/tasks/TASK-0338-decide-whisper-small-int8-or-fp32-for-first-release.md) Decide Whisper small int8 or fp32 for the first release, from the int8 quality measurement · task · high
 - [BUG-0001](issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used · bug · medium
 - [BUG-0002](issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge · bug · medium
 - [BUG-0003](issues/bugs/BUG-0003-create-dialog-header-is-crowded-when-the-dialog-is-small.md) Create dialog header is crowded when the dialog is small · bug · medium
