@@ -47,9 +47,13 @@ fn log_through_rules() {
 /// The text of every file in `dir`, joined in directory order.
 fn read_all(dir: &Path) -> String {
     let mut text = String::new();
-    for entry in std::fs::read_dir(dir).expect("directory exists") {
-        let path = entry.expect("readable entry").path();
-        text.push_str(&std::fs::read_to_string(path).expect("readable file"));
+    let entries = std::fs::read_dir(dir).unwrap_or_else(|e| panic!("directory exists: {e}"));
+    for entry in entries {
+        let path = entry
+            .unwrap_or_else(|e| panic!("readable entry: {e}"))
+            .path();
+        let body = std::fs::read_to_string(path).unwrap_or_else(|e| panic!("readable file: {e}"));
+        text.push_str(&body);
     }
     text
 }
