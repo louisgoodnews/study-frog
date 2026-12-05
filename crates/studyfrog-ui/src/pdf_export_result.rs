@@ -21,6 +21,7 @@ pub(crate) fn exported(
     fx
 }
 
+/// Clears the busy flag and records an export outcome: on success it shows the exported file and a toast.
 fn record(
     state: &mut State,
     form: &mut PdfExportState,

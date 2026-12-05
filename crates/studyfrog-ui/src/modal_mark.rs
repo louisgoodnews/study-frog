@@ -25,6 +25,7 @@ fn toast_info(title: String) -> Toast {
     }
 }
 
+/// Shows `text` as an error notice and returns no effects.
 fn error(state: &mut State, text: String) -> Vec<Effect> {
     state.notice = Some(Notice {
         kind: NoticeKind::Error,

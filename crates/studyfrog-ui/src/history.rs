@@ -172,6 +172,7 @@ fn replay_item(uid: Uid) -> Msg {
     Msg::Browse(MsgBrowse::OpenItem(uid))
 }
 
+/// Stores `msg` to be replayed later, replacing any message already waiting.
 fn set_replay(state: &mut State, msg: Msg) {
     state.replay = Some(Box::new(msg));
 }

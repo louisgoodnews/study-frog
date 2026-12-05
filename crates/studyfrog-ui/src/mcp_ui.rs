@@ -83,6 +83,7 @@ pub fn applied(state: State, (applied, info): (Applied, VaultInfo)) -> (State, V
     (state, fx)
 }
 
+/// Shows the counts of an MCP apply (created, updated, failed), stops the reviewing state and stores the vault info.
 fn applied_in_place(state: &mut State, applied: Applied, info: VaultInfo) -> Vec<Effect> {
     let text = format!(
         "Applied: {} created, {} updated, {} failed.",

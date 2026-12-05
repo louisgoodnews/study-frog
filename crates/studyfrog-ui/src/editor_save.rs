@@ -54,6 +54,7 @@ pub fn save(state: State) -> (State, Vec<Effect>) {
     (state, fx)
 }
 
+/// Starts a save of the open document if it is unsaved. While a save runs, it asks for another save after it.
 fn save_in_place(state: &mut State) -> Vec<Effect> {
     let Some(e) = &state.editor else {
         return Vec::new();
@@ -93,6 +94,7 @@ pub fn edited(state: State, finished: bool) -> (State, Vec<Effect>) {
     (state, fx)
 }
 
+/// Starts the unsaved-edit clock, stops it when nothing differs, and saves at once when the edit is finished.
 fn edited_in_place(state: &mut State, finished: bool) -> Vec<Effect> {
     let now = state.wall_ms;
     let Some(e) = &mut state.editor else {
@@ -117,6 +119,7 @@ pub fn tick(state: State) -> (State, Vec<Effect>) {
     (state, fx)
 }
 
+/// Saves when the unsaved edit is older than `SAVE_AFTER_MS`, no save is running and there is no conflict.
 fn tick_in_place(state: &mut State) -> Vec<Effect> {
     let now = state.wall_ms;
     let due = state.editor.as_ref().is_some_and(|e| {
@@ -139,6 +142,7 @@ pub fn saved(state: State, result: Result<Saved, String>) -> (State, Vec<Effect>
     (state, fx)
 }
 
+/// Applies the answer of a save: success adopts the saved document and hash, failure keeps the error and any conflict.
 fn saved_in_place(state: &mut State, result: Result<Saved, String>) -> Vec<Effect> {
     let now = state.wall_ms;
     let Some(e) = &mut state.editor else {
@@ -195,6 +199,8 @@ pub fn flush_before(state: State, then: Msg) -> (State, Option<Vec<Effect>>) {
     (state, waiting)
 }
 
+/// Saves unsaved edits, queuing `then` to run after the save. `None` means nothing was pending.
+/// On a conflict it shows an error notice, queues nothing and returns no effects.
 pub(crate) fn flush_before_in_place(state: &mut State, then: Msg) -> Option<Vec<Effect>> {
     let busy = state
         .editor

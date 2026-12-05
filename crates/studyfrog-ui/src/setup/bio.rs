@@ -57,6 +57,7 @@ pub struct BioSnapshotRef(pub BioSnapshot);
 
 impl Eq for BioSnapshotRef {}
 
+/// Sets the state's notice to `text` of the given kind.
 fn notice(state: &mut State, text: impl Into<String>, kind: NoticeKind) {
     state.notice = Some(Notice {
         kind,

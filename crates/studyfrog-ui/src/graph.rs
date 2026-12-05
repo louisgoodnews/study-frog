@@ -94,6 +94,7 @@ fn carry_positions(layout: &mut Layout, graph: &LinkGraph, old: &GraphState) {
     }
 }
 
+/// Shows `text` as an error notice in the state.
 fn error_notice(state: &mut State, text: String) {
     state.notice = Some(Notice {
         kind: NoticeKind::Error,

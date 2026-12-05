@@ -76,6 +76,7 @@ pub fn arrived(state: State, result: Result<DueAll, String>) -> (State, Vec<Effe
     (state, fx)
 }
 
+/// Shows the due sessions and homework. A failed check becomes an error notice.
 fn arrived_in_place(state: &mut State, result: Result<DueAll, String>) -> Vec<Effect> {
     match result {
         Ok(all) => {

@@ -36,6 +36,7 @@ fn command(op: BoardOp) -> Vec<Effect> {
     vec![Effect::Planner(EffectPlanner::BoardCommand(op))]
 }
 
+/// Shows `text` as an error notice and returns no effects.
 fn fail(state: &mut State, text: String) -> Vec<Effect> {
     state.notice = Some(Notice {
         kind: NoticeKind::Error,
