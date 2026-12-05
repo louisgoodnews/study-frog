@@ -58,20 +58,26 @@ fn confirm(mut state: State, index: usize) -> (State, Vec<Effect>) {
 
 /// Records the answer. A success probes the files again; a failure keeps its reason for the retry.
 fn fetched(mut state: State, index: usize, result: Result<(), String>) -> (State, Vec<Effect>) {
-    if index >= state.wizard.speech.len() {
+    let Some(item) = state.wizard.speech.get_mut(index) else {
         return (state, Vec::new());
-    }
-    state.wizard.speech[index].downloading = false;
+    };
+    item.downloading = false;
+    let effects = settle(item, index, result);
+    (state, effects)
+}
+
+/// Writes the answer into the item: a success clears the error and asks for a fresh probe, a failure keeps its reason.
+fn settle(item: &mut SpeechItem, index: usize, result: Result<(), String>) -> Vec<Effect> {
     match result {
         Ok(()) => {
             studyfrog_logging::info!("speech model {index} downloaded and its files checked");
-            state.wizard.speech[index].error = None;
-            (state, vec![Effect::Wizard(WizardEffect::Probe)])
+            item.error = None;
+            vec![Effect::Wizard(WizardEffect::Probe)]
         }
         Err(e) => {
             studyfrog_logging::warn!("speech model {index} download failed: {e}");
-            state.wizard.speech[index].error = Some(e);
-            (state, Vec::new())
+            item.error = Some(e);
+            Vec::new()
         }
     }
 }
