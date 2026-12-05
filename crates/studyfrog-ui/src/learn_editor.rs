@@ -10,6 +10,11 @@ use crate::effect::Effect;
 use crate::modal::Modal;
 use crate::state::State;
 
+/// Starting a learn-mode graph editor.
+mod start;
+use start::start;
+use start::started;
+
 /// Every kind of node, in the order the form offers them.
 pub const KINDS: [NodeKind; 8] = [
     NodeKind::Start,
@@ -158,27 +163,6 @@ pub enum LearnMsg {
     Started(Result<(studyfrog_core::run::Run, LearnGraph), String>),
 }
 
-/// Start the open mode: only a saved mode with no reasons can run. The dialog closes; the run view takes over.
-fn start(state: &mut State) -> Vec<Effect> {
-    let file = match state.modal.as_ref() {
-        Some(Modal::LearnEditor(e)) if e.reasons.is_empty() => e.file.clone(),
-        _ => None,
-    };
-    match file {
-        Some(file) => {
-            state.modal = None;
-            state.rehearse.starting = true;
-            vec![Effect::Learn(LearnEffect::Start(file))]
-        }
-        None => {
-            if let Some(Modal::LearnEditor(e)) = state.modal.as_mut() {
-                e.notice = Some("Save the mode before it can run.".to_owned());
-            }
-            Vec::new()
-        }
-    }
-}
-
 /// Handle a learn message. Starting a run calls the run module by value and stays here; every other
 /// message is applied in place by [`apply`].
 pub fn update(state: State, msg: LearnMsg) -> (State, Vec<Effect>) {
@@ -188,27 +172,6 @@ pub fn update(state: State, msg: LearnMsg) -> (State, Vec<Effect>) {
             let mut state = state;
             let fx = apply(&mut state, msg);
             (state, fx)
-        }
-    }
-}
-
-/// The run of a learn mode is made: it begins, or the error is shown.
-fn started(
-    state: State,
-    result: Result<(studyfrog_core::run::Run, LearnGraph), String>,
-) -> (State, Vec<Effect>) {
-    match result {
-        Ok((run, graph)) => {
-            let started = crate::msg::rehearsal::StartedRun {
-                run,
-                formats: Default::default(),
-            };
-            crate::run_update::begin_run(state, started, Some(graph))
-        }
-        Err(why) => {
-            let mut state = state;
-            state.rehearse.starting = false;
-            crate::run_update::error(state, format!("Could not start the run: {why}"))
         }
     }
 }

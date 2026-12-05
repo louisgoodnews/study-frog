@@ -4,39 +4,15 @@ use studyfrog_md::blocks::parse_blocks;
 use studyfrog_service::help::{PAGES, PageRef, resolve, search, supplied};
 
 use crate::effect::Effect;
-pub use crate::help_types::{HelpEffect, HelpMsg, HelpState, PageEdit};
-use crate::state::{Notice, NoticeKind, Screen, Selection, State};
+pub use crate::help_types::{HelpEffect, HelpMsg, HelpState};
+use crate::state::{Notice, NoticeKind, Screen, State};
+
+/// Chooses the help page for the current screen.
+mod page_for;
+pub use page_for::page_for;
 
 /// The page opened when help has no page yet.
 pub const FIRST_PAGE: &str = "getting-started";
-
-/// The supplied page that explains `screen` (the stack page while a stack is open in the library).
-pub fn page_for(state: &State) -> &'static str {
-    match state.screen {
-        Screen::Welcome | Screen::Help => FIRST_PAGE,
-        Screen::Home => "home",
-        Screen::Folders => "library",
-        Screen::Library if matches!(state.browser.selection, Selection::Stack(_)) => "stack-page",
-        Screen::Library => "library",
-        Screen::Rehearse => "rehearse",
-        Screen::Settings => "settings",
-        Screen::Editor => "item-page",
-        Screen::Graph => "graph",
-        Screen::Calendar => "calendar",
-        Screen::Board => "board",
-        Screen::Achievements => "achievements",
-        Screen::Reports => "reports",
-        Screen::Diary => "reports",
-        Screen::Homework => "calendar",
-        Screen::Agent => "assistant",
-        Screen::Prompts => "assistant",
-        Screen::Console => "scripting",
-        Screen::Pdf => "pdf",
-        Screen::Canvas => "graph",
-        Screen::Match => "rehearse",
-        Screen::Classroom => "rehearse",
-    }
-}
 
 /// The Markdown of a page, or `None` when it no longer exists.
 pub fn text_of<'a>(help: &'a HelpState, page: &PageRef) -> Option<&'a str> {

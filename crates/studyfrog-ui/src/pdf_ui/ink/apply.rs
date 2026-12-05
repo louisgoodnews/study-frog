@@ -1,13 +1,8 @@
 //! The strokes' state changes, applied in place: writing, erasing, undoing and clearing them.
 
-use std::mem;
 use std::sync::Arc;
 
-use studyfrog_config::pdf_ink::{
-    DEFAULT_INK_COLOR, DEFAULT_INK_WIDTH, InkPoint, MAX_POINTS, MAX_STROKES, MAX_STROKES_PER_PAGE,
-    Stroke,
-};
-use studyfrog_config::pdf_ink_pointer::PointerKind;
+use studyfrog_config::pdf_ink::{InkPoint, MAX_POINTS, Stroke};
 
 use super::{ERASE_REACH, near};
 use crate::effect::Effect;
@@ -15,6 +10,10 @@ use crate::pdf_types::{PdfEffect, PdfView};
 use crate::pdf_ui::fail;
 use crate::pdf_ui::ink_types::{InkMode, InkMsg};
 use crate::state::State;
+
+/// Finishes a drawn stroke and stores it on the page.
+mod finish;
+use finish::finish;
 
 /// Applies one stroke message to the state in place and returns its effects.
 pub(crate) fn apply(state: &mut State, msg: InkMsg) -> Vec<Effect> {
@@ -83,41 +82,6 @@ fn point(state: &mut State, x: f32, y: f32) -> Vec<Effect> {
         v.ink_draft.push(InkPoint { x, y, ms: None });
     }
     Vec::new()
-}
-
-/// Completes the drawn stroke and saves the ink. Fails with a notice when the page or the file is full.
-fn finish(state: &mut State, pointer: Option<PointerKind>) -> Vec<Effect> {
-    let Some(view) = state.pdf.as_mut().filter(|v| !v.ink_draft.is_empty()) else {
-        return Vec::new();
-    };
-    let points = mem::take(&mut view.ink_draft);
-    let on_page = view.ink.iter().filter(|s| s.page == view.page).count();
-    if on_page >= MAX_STROKES_PER_PAGE {
-        return fail(
-            state,
-            format!(
-                "This page already holds {MAX_STROKES_PER_PAGE} strokes, the most one page can hold. Erase some to write more."
-            ),
-        );
-    }
-    if view.ink.len() >= MAX_STROKES {
-        return fail(
-            state,
-            format!(
-                "This PDF already holds {MAX_STROKES} strokes, the most one file can hold. Erase some to write more."
-            ),
-        );
-    }
-    let id = view.ink.iter().map(|s| s.id).max().map_or(1, |m| m + 1);
-    Arc::make_mut(&mut view.ink).push(Stroke {
-        id,
-        page: view.page,
-        color: DEFAULT_INK_COLOR.to_owned(),
-        width: DEFAULT_INK_WIDTH,
-        points,
-        pointer,
-    });
-    save(view)
 }
 
 /// In erase mode, removes the topmost stroke near (x, y) on the current page and saves the ink.

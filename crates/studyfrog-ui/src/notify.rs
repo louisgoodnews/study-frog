@@ -1,20 +1,20 @@
 //! The notification center: the bell's list as records the user can read, delete and filter, kept in the vault's
 //! database so they survive a restart. Pure: the clock is `state.wall_ms`, storage is an effect.
-use crate::msg::MsgBrowse;
-use crate::msg::MsgVault;
 
 use studyfrog_core::civil::{Date, days_between, format_date, utc_to_local};
 use studyfrog_core::time::UnixMs;
 
-use crate::chrome::Menu;
 use crate::effect::Effect;
-use crate::msg::Msg;
 use crate::state::{Notice, NoticeKind, State};
 
 pub use crate::notify_types::{
     MAX_AGE_MS, MAX_NOTIFICATIONS, Notification, NotifyEffect, NotifyFilter, NotifyMsg,
-    NotifyTarget, from_stored, target_text, to_stored,
+    NotifyTarget,
 };
+
+/// Opening a notification from the list.
+mod open;
+use open::open;
 
 /// How many are not yet read.
 pub fn unread_count(list: &[Notification]) -> usize {
@@ -219,24 +219,4 @@ pub fn apply(state: &mut State, msg: NotifyMsg) -> Vec<Effect> {
         }
         NotifyMsg::Open(id) => open(state, id),
     }
-}
-
-fn open(state: &mut State, id: u64) -> Vec<Effect> {
-    let target = state
-        .chrome
-        .notifications
-        .iter()
-        .find(|n| n.id == id)
-        .and_then(|n| n.target);
-    let effects = apply(state, NotifyMsg::MarkRead(id, true));
-    state.chrome.menu = state.chrome.menu.filter(|m| *m != Menu::Notifications);
-    let follow = match target {
-        Some(NotifyTarget::Screen(s)) => Some(Msg::Vault(MsgVault::Navigate(s))),
-        Some(NotifyTarget::Item(uid)) => Some(Msg::Browse(MsgBrowse::OpenItem(uid))),
-        None => None,
-    };
-    if let Some(msg) = follow {
-        state.replay = Some(Box::new(msg));
-    }
-    effects
 }

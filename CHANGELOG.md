@@ -18,6 +18,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- **Line-limit regressions cleared (`GAP-009`, DEC-0029)**: the files over their baseline ceiling and `pdf_ui/ink/apply.rs` are split into sibling modules, each with one purpose; no ceiling was raised and no entry was added.
 - **Line limit documented as 150 everywhere (`GAP-009`)**: `STATUS.md`, `README.md`, `docs/specs/frogscript.md` and `docs/research/mcp-architecture.md` no longer say 250; the GAP-009 file count is corrected to 699.
 - **PDF rearrange applies in place (`BUG-0064`, DEC-0027)**: `pdf_arrange_ui::apply` takes `&mut State`; the plan edits are in `pdf_arrange_edit.rs` and the run outcomes in `pdf_arrange_run.rs`.
 - **History jumps build their messages in helpers (`BUG-0064`, DEC-0027)**: `history::go` builds its replay messages in small helpers; the frame barely changes because the flush and the navigation stay by value.
