@@ -12,7 +12,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 4 | [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) | Research: stroke format and handwriting recognition options | story | high | - | in-progress | - |
 | 5 | [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) | Convert handwriting to a reviewed Markdown note | story | high | - | in-progress | - |
 | 6 | [STORY-0272](issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) | Feature: read cards aloud in English (TTS only) | story | high | - | in-progress | - |
-| 7 | [STORY-0320](issues/stories/STORY-0320-speech-model-chooser-in-the-gui.md) | Let the user choose the speech-to-text model in the GUI, Parakeet recommended, Whisper as alternative and fallback | story | high | - | backlog | - |
+| 7 | [STORY-0320](issues/stories/STORY-0320-speech-model-chooser-in-the-gui.md) | Let the user choose the speech-to-text model in the GUI, Parakeet recommended, Whisper as alternative and fallback | story | high | - | blocked | - |
 | 8 | [STORY-0321](issues/stories/STORY-0321-speech-model-downloads-in-the-first-run-wizard.md) | Download the speech models in the first-run wizard, with size, source, SHA-256 and retry | story | high | - | backlog | - |
 | 9 | [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) | Implement a hardware survey for macOS | task | high | - | backlog | - |
 | 10 | [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) | Convert the 51 functions over 100 KB to in-place state updates | task | high | - | in-progress | - |
