@@ -684,13 +684,6 @@ doc	crates/studyfrog-service/src/mcp_undo.rs	sm2_of
 doc	crates/studyfrog-service/src/mcp_undo.rs	unhex
 doc	crates/studyfrog-service/src/ollama/audit_parse.rs	MIB
 doc	crates/studyfrog-service/src/ollama/audit_parse.rs	mib
-doc	crates/studyfrog-service/src/ollama/audit_probe.rs	Hardware
-doc	crates/studyfrog-service/src/ollama/audit_probe.rs	amd_card
-doc	crates/studyfrog-service/src/ollama/audit_probe.rs	disk_free_at
-doc	crates/studyfrog-service/src/ollama/audit_probe.rs	is_card
-doc	crates/studyfrog-service/src/ollama/audit_probe.rs	linux_hardware
-doc	crates/studyfrog-service/src/ollama/audit_probe.rs	mac_hardware
-doc	crates/studyfrog-service/src/ollama/audit_probe.rs	read_u64
 doc	crates/studyfrog-service/src/ollama/catalog.rs	RawCatalog
 doc	crates/studyfrog-service/src/ollama/catalog.rs	RawModel
 doc	crates/studyfrog-service/src/ollama/client.rs	installed_of
@@ -2661,7 +2654,6 @@ lines	crates/studyfrog-service/src/library_rows.rs	196
 lines	crates/studyfrog-service/src/match_pairs.rs	178
 lines	crates/studyfrog-service/src/mcp_client_io.rs	238
 lines	crates/studyfrog-service/src/mcp_undo.rs	171
-lines	crates/studyfrog-service/src/ollama/audit_probe.rs	162
 lines	crates/studyfrog-service/src/ollama/client.rs	162
 lines	crates/studyfrog-service/src/pdf_export_doc.rs	195
 lines	crates/studyfrog-service/src/pdf_export_exec.rs	181
@@ -3838,13 +3830,6 @@ page	crates/studyfrog-service/src/mcp_undo.rs	sm2_of
 page	crates/studyfrog-service/src/mcp_undo.rs	unhex
 page	crates/studyfrog-service/src/ollama/audit_parse.rs	MIB
 page	crates/studyfrog-service/src/ollama/audit_parse.rs	mib
-page	crates/studyfrog-service/src/ollama/audit_probe.rs	Hardware
-page	crates/studyfrog-service/src/ollama/audit_probe.rs	amd_card
-page	crates/studyfrog-service/src/ollama/audit_probe.rs	disk_free_at
-page	crates/studyfrog-service/src/ollama/audit_probe.rs	is_card
-page	crates/studyfrog-service/src/ollama/audit_probe.rs	linux_hardware
-page	crates/studyfrog-service/src/ollama/audit_probe.rs	mac_hardware
-page	crates/studyfrog-service/src/ollama/audit_probe.rs	read_u64
 page	crates/studyfrog-service/src/ollama/catalog.rs	RawCatalog
 page	crates/studyfrog-service/src/ollama/catalog.rs	RawModel
 page	crates/studyfrog-service/src/ollama/client.rs	installed_of

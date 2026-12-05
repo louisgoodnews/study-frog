@@ -8,7 +8,7 @@ pub enum Os {
     Linux,
     /// macOS.
     MacOs,
-    /// Windows (the audit reads no values there yet).
+    /// Windows (memory from PowerShell, NVIDIA video memory from `nvidia-smi`).
     Windows,
     /// Anything else.
     #[default]
@@ -64,4 +64,6 @@ pub struct Audit {
     pub models_dir: Option<String>,
     /// Free bytes on the disk that holds the models folder.
     pub disk_free: Option<u64>,
+    /// One line per probe that failed or gave nothing, saying why (empty when every probe read).
+    pub notes: Vec<String>,
 }

@@ -2,7 +2,7 @@
 id: BUG-0068
 type: bug
 title: "Local Ollama agents: the model fit for this computer cannot be determined"
-status: open
+status: in-progress
 resolution: null
 severity: major
 priority: high
@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [windows, agent, ollama, hardware]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # BUG-0068: Local Ollama agents: the model fit for this computer cannot be determined

@@ -6,7 +6,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 
 | # | ID | Title | Type | Priority | Severity | Status | Blocked by |
 |---|----|-------|------|----------|----------|--------|------------|
-| 1 | [BUG-0068](issues/bugs/BUG-0068-ollama-model-fit-cannot-be-determined-on-local-hardware.md) | Local Ollama agents: the model fit for this computer cannot be determined | bug | high | major | open | - |
+| 1 | [BUG-0068](issues/bugs/BUG-0068-ollama-model-fit-cannot-be-determined-on-local-hardware.md) | Local Ollama agents: the model fit for this computer cannot be determined | bug | high | major | in-progress | - |
 | 2 | [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) | Make State cheaper to pass by value | epic | high | - | backlog | - |
 | 3 | [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) | Provisional budgets replaced by measured baselines on the owner's machine | story | high | - | in-progress | - |
 | 4 | [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) | Research: stroke format and handwriting recognition options | story | high | - | in-progress | - |

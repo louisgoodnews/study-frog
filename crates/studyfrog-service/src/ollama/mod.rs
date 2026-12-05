@@ -3,9 +3,12 @@
 //! pure; the probes read files and run commands with a timeout; the HTTP probe is supplied by the
 //! host, so this crate links no network library.
 
+pub mod audit_gpu;
 pub mod audit_parse;
 pub mod audit_probe;
+pub mod audit_sysfs;
 pub mod audit_types;
+pub mod audit_windows;
 pub mod catalog;
 pub mod client;
 pub mod fit;

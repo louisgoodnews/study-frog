@@ -1,13 +1,13 @@
-# `sysfs_gpus`
+# `disk_free_at`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/ollama/audit_probe.rs:88`
+- **Source:** `src/ollama/audit_probe.rs:135`
 - **Visibility:** private
 
 ## Purpose
 
-AMD cards (and Intel ones, without memory figures) listed under `/sys/class/drm`.
+The free bytes on the disk that holds `path`, from `df -Pk`.
 
 ## Notes
 

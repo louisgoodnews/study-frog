@@ -42,6 +42,7 @@ fn audit_value(a: &Audit) -> Value {
             "vram_free_bytes": g.vram_free, "shares_memory": g.shared,
         })).collect::<Vec<Value>>(),
         "disk": {"models_dir": a.models_dir, "free_bytes": a.disk_free},
+        "notes": a.notes,
     })
 }
 
