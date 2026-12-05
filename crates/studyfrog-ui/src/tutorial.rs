@@ -204,5 +204,7 @@ pub fn offered(state: &State) -> bool {
 /// app settings that remember it.
 pub(crate) fn answered_in_place(state: &mut State) -> Vec<Effect> {
     state.app.tutorial_offered = true;
-    vec![Effect::Vault(EffectVault::SaveAppSettings(state.app.clone()))]
+    vec![Effect::Vault(EffectVault::SaveAppSettings(
+        state.app.clone(),
+    ))]
 }

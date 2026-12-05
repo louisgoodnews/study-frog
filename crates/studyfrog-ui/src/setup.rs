@@ -94,7 +94,10 @@ pub(crate) fn refresh_preview_in_place(state: &mut State) -> Vec<Effect> {
     match plan_from_form(&state.rehearse.form, 0) {
         Ok(plan) => {
             state.rehearse.preview = Preview::Counting;
-            vec![Effect::Rehearsal(EffectRehearsal::PreviewQueue { plan, mode })]
+            vec![Effect::Rehearsal(EffectRehearsal::PreviewQueue {
+                plan,
+                mode,
+            })]
         }
         Err(reason) => {
             state.rehearse.preview = Preview::Invalid(reason);

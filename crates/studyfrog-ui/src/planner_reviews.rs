@@ -104,7 +104,11 @@ fn move_to(state: &mut State, stack: Option<Uid>, from: i64, to: i64) -> Vec<Eff
     let items = items_of(&state.planner, stack, from);
     let today = date_to_days(state.planner.today);
     if to < today {
-        notice(state, NoticeKind::Error, "Choose today or a later day.".to_owned());
+        notice(
+            state,
+            NoticeKind::Error,
+            "Choose today or a later day.".to_owned(),
+        );
         return Vec::new();
     }
     if from == to || items.is_empty() {
@@ -120,7 +124,11 @@ fn confirm(state: &mut State) -> Vec<Effect> {
     match parse_date(&form.text) {
         Some(date) => move_to(state, form.stack, form.day, date_to_days(date)),
         None => {
-            notice(state, NoticeKind::Error, "Type the date as 2026-11-20.".to_owned());
+            notice(
+                state,
+                NoticeKind::Error,
+                "Type the date as 2026-11-20.".to_owned(),
+            );
             Vec::new()
         }
     }
@@ -141,7 +149,11 @@ fn moved(state: &mut State, result: Result<Box<Moved>, String>) -> Vec<Effect> {
             reload(state)
         }
         Err(e) => {
-            notice(state, NoticeKind::Error, format!("Could not move the reviews: {e}"));
+            notice(
+                state,
+                NoticeKind::Error,
+                format!("Could not move the reviews: {e}"),
+            );
             Vec::new()
         }
     }
@@ -223,7 +235,9 @@ fn show(state: &mut State, on: bool) -> Vec<Effect> {
         calendar_reviews_off: !on,
         ..state.app.clone()
     };
-    let mut effects = vec![Effect::Vault(EffectVault::SaveAppSettings(state.app.clone()))];
+    let mut effects = vec![Effect::Vault(EffectVault::SaveAppSettings(
+        state.app.clone(),
+    ))];
     if on {
         effects.extend(reload(state));
     } else {
