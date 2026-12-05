@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added `ATTRIBUTIONS.md` (third-party licences and notice duties for the speech stack, with open items) and DEC-0030 (sherpa-onnx for speech, both speech-to-text models shipped, Piper route kept behind a licence check).
 - **Proposed plan for the line-limit baseline (`GAP-009`, DEC-0028, proposed)**: options for burning down the 699 over-limit files and the 15 stale or grown baseline entries, for the owner to decide. No rule or check changed.
 - **PowerShell gate for Windows (`scripts/check.ps1`, DEC-0026)**: the same steps as `scripts/check.sh`, in the same order, for machines without a Linux shell. The shared build directory is set from DEC-0026 when `CARGO_TARGET_DIR` is unset.
 - **Log level rules change in a running process (`GAP-002`, DEC-0024, in progress)**: `studyfrog_logging::set_directives` and `Guard::handle` replace the scope rules of the running subscriber; a bad directive changes nothing. The cli control channel is not built yet.
