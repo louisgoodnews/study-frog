@@ -2,12 +2,13 @@
 
 # Board
 
-819 work items. Closed items stay in the Closed column so their resolution is visible.
+820 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (75)
+## Backlog (76)
 
 - [BUG-0068](issues/bugs/BUG-0068-ollama-model-fit-cannot-be-determined-on-local-hardware.md) Local Ollama agents: the model fit for this computer cannot be determined · bug · high
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
+- [GAP-013](issues/gaps/GAP-013-piper-voice-licence-conflict.md) The Piper German voice has conflicting licence statements (CC0 model card, MIT repository tag) · gap · high
 - [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) Implement a hardware survey for macOS · task · high
 - [TASK-0337](issues/tasks/TASK-0337-add-the-kokoro-voice-file-to-the-setup-download-list.md) Add the Kokoro voice file to the setup download list, alongside the other models · task · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium

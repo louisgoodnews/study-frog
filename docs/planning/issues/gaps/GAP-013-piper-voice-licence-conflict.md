@@ -11,7 +11,7 @@ story: STORY-0270
 milestone: null
 blocked_by: []
 blocks: [TASK-0337]
-relates_to: [DEC-0030]
+relates_to: []
 duplicate_of: null
 references: [ATTRIBUTIONS.md, docs/decisions/DEC-0030-speech-runtime-and-models.md, docs/decisions/DEC-0032-kokoro-voices-download-at-setup.md]
 commits: []
