@@ -53,6 +53,7 @@ fn set_option(state: &mut State, f: impl FnOnce(&mut PdfExportState)) -> Vec<Eff
     })
 }
 
+/// Opens the export dialog for `target` with its default destination, and requests its preview.
 fn open(state: &mut State, target: studyfrog_service::pdf_export::ExportTarget) -> Vec<Effect> {
     let dest = default_destination(state, &target);
     let mut form = default_pdf_export_state(target, dest);

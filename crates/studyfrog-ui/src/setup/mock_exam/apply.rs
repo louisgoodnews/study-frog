@@ -13,6 +13,7 @@ pub(super) fn edit(state: &mut State, f: impl FnOnce(MockExamUi) -> MockExamUi) 
     }
 }
 
+/// Stores a generated mock exam with blank answers, or the error when generation failed.
 fn generated(
     state: &mut State,
     result: Result<Box<studyfrog_service::exam_gen::Generated>, String>,

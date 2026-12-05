@@ -32,6 +32,7 @@ pub(crate) fn apply(state: &mut State, msg: InkMsg) -> Vec<Effect> {
     }
 }
 
+/// The page count of the open PDF, or 0 while its info is not loaded.
 fn pages(view: &PdfView) -> usize {
     view.info.as_ref().map_or(0, |i| i.page_count)
 }
@@ -45,6 +46,7 @@ fn save(view: &PdfView) -> Vec<Effect> {
     })]
 }
 
+/// Stores the strokes read from the ink file if it is still the open PDF. A read error becomes an error notice.
 fn loaded(state: &mut State, path: String, result: Result<Vec<Stroke>, String>) -> Vec<Effect> {
     let Some(view) = state.pdf.as_mut().filter(|v| v.path == path) else {
         return Vec::new();
@@ -58,6 +60,7 @@ fn loaded(state: &mut State, path: String, result: Result<Vec<Stroke>, String>) 
     }
 }
 
+/// Switches to `mode`, or turns ink off when `mode` is already active. Clears the unfinished stroke.
 fn set_mode(state: &mut State, mode: InkMode) -> Vec<Effect> {
     if let Some(v) = state.pdf.as_mut() {
         v.ink_mode = if v.ink_mode == mode {
@@ -70,6 +73,7 @@ fn set_mode(state: &mut State, mode: InkMode) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Adds a point to the stroke being drawn, in write mode and while it has fewer than `MAX_POINTS` points.
 fn point(state: &mut State, x: f32, y: f32) -> Vec<Effect> {
     if let Some(v) = state
         .pdf
@@ -81,6 +85,7 @@ fn point(state: &mut State, x: f32, y: f32) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Completes the drawn stroke and saves the ink. Fails with a notice when the page or the file is full.
 fn finish(state: &mut State, pointer: Option<PointerKind>) -> Vec<Effect> {
     let Some(view) = state.pdf.as_mut().filter(|v| !v.ink_draft.is_empty()) else {
         return Vec::new();
@@ -115,6 +120,7 @@ fn finish(state: &mut State, pointer: Option<PointerKind>) -> Vec<Effect> {
     save(view)
 }
 
+/// In erase mode, removes the topmost stroke near (x, y) on the current page and saves the ink.
 fn erase(state: &mut State, x: f32, y: f32) -> Vec<Effect> {
     let Some(view) = state.pdf.as_mut().filter(|v| v.ink_mode == InkMode::Erase) else {
         return Vec::new();
@@ -130,6 +136,7 @@ fn erase(state: &mut State, x: f32, y: f32) -> Vec<Effect> {
     save(view)
 }
 
+/// Removes the last stroke on the current page and saves the ink.
 fn undo(state: &mut State) -> Vec<Effect> {
     let Some(view) = state.pdf.as_mut() else {
         return Vec::new();
@@ -141,6 +148,7 @@ fn undo(state: &mut State) -> Vec<Effect> {
     save(view)
 }
 
+/// Removes every stroke on the current page and saves the ink, when there were any.
 fn clear_page(state: &mut State) -> Vec<Effect> {
     let Some(view) = state.pdf.as_mut() else {
         return Vec::new();

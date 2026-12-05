@@ -22,11 +22,13 @@ fn rename_to(state: &State) -> Option<(String, String)> {
         .filter(|(_, n)| !n.trim().is_empty())
 }
 
+/// Starts renaming the file at `path`, with its file name as the text to edit.
 fn start_rename(state: &mut State, path: String) {
     let name = path.rsplit('/').next().unwrap_or(&path).to_owned();
     state.pdf_library.rename = Some((path, name));
 }
 
+/// Shows the new path and how many files that mentioned it were updated, then ends the rename.
 fn renamed(state: &mut State, path: String, n: usize) -> Vec<Effect> {
     say(
         state,

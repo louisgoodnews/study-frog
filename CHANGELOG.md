@@ -15,6 +15,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Span helpers and re-exports in the logging crate (`GAP-004`)**: `request_span` and `command_span` carry an ID into every event inside them; `span`, `Span` and the span macros are re-exported.
 - **Timing opens a span (`GAP-005`)**: `time_it` runs its operation inside a debug span named `timed`.
 - **Crash reports hold the configuration and recent log lines (`GAP-006`)**: the last 200 lines and the effective logging configuration are written into each report.
+- **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
 - **Line limit documented as 150 everywhere (`GAP-009`)**: `STATUS.md`, `README.md`, `docs/specs/frogscript.md` and `docs/research/mcp-architecture.md` no longer say 250; the GAP-009 file count is corrected to 699.

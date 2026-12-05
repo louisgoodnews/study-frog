@@ -4230,9 +4230,7 @@ page	crates/studyfrog-ui/src/agent_run.rs	wiki_replied
 page	crates/studyfrog-ui/src/agent_types/ollama.rs	choose
 page	crates/studyfrog-ui/src/agent_types/ollama.rs	local_set
 page	crates/studyfrog-ui/src/agent_types/ollama.rs	tested
-page	crates/studyfrog-ui/src/agent_ui.rs	fail
 page	crates/studyfrog-ui/src/agent_ui.rs	need_provider
-page	crates/studyfrog-ui/src/agent_ui.rs	with
 page	crates/studyfrog-ui/src/app_settings_ui.rs	KEYS
 page	crates/studyfrog-ui/src/app_settings_ui.rs	entry
 page	crates/studyfrog-ui/src/app_settings_ui.rs	select
@@ -4244,7 +4242,6 @@ page	crates/studyfrog-ui/src/app_shot/recall.rs	focus
 page	crates/studyfrog-ui/src/appearance_ui.rs	changed
 page	crates/studyfrog-ui/src/appearance_ui.rs	screen_key
 page	crates/studyfrog-ui/src/appearance_ui.rs	window_after
-page	crates/studyfrog-ui/src/backup_ui.rs	failed
 page	crates/studyfrog-ui/src/browse.rs	add_card
 page	crates/studyfrog-ui/src/browse.rs	created
 page	crates/studyfrog-ui/src/browse.rs	edit_draft
@@ -4529,7 +4526,6 @@ page	crates/studyfrog-ui/src/home_ui.rs	rehearse_stack
 page	crates/studyfrog-ui/src/home_ui.rs	start_today
 page	crates/studyfrog-ui/src/image_ui.rs	insert_into
 page	crates/studyfrog-ui/src/image_ui.rs	into_create
-page	crates/studyfrog-ui/src/import_ui.rs	failed
 page	crates/studyfrog-ui/src/import_ui.rs	import_clicked
 page	crates/studyfrog-ui/src/import_ui.rs	imported
 page	crates/studyfrog-ui/src/import_ui.rs	notice
@@ -4629,7 +4625,6 @@ page	crates/studyfrog-ui/src/modal_form.rs	toggled
 page	crates/studyfrog-ui/src/modal_mark.rs	toast_info
 page	crates/studyfrog-ui/src/modal_mark.rs	toast_undo
 page	crates/studyfrog-ui/src/msg/import.rs	MsgImport
-page	crates/studyfrog-ui/src/nav.rs	screen_effects
 page	crates/studyfrog-ui/src/notify.rs	local_date
 page	crates/studyfrog-ui/src/notify.rs	open
 page	crates/studyfrog-ui/src/notify.rs	persisting
@@ -4674,13 +4669,10 @@ page	crates/studyfrog-ui/src/pdf_marks_ui.rs	edit
 page	crates/studyfrog-ui/src/pdf_marks_ui.rs	jump
 page	crates/studyfrog-ui/src/pdf_marks_ui.rs	loaded
 page	crates/studyfrog-ui/src/pdf_marks_ui.rs	recolor
-page	crates/studyfrog-ui/src/pdf_marks_ui.rs	save
 page	crates/studyfrog-ui/src/pdf_marks_ui.rs	toggle_note_mode
 page	crates/studyfrog-ui/src/pdf_names.rs	stem
 page	crates/studyfrog-ui/src/pdf_select.rs	overlaps
 page	crates/studyfrog-ui/src/pdf_split_ui.rs	stem
-page	crates/studyfrog-ui/src/pdf_ui.rs	fail
-page	crates/studyfrog-ui/src/pdf_ui.rs	go_to
 page	crates/studyfrog-ui/src/pdf_ui.rs	page_count
 page	crates/studyfrog-ui/src/pdf_ui.rs	stem
 page	crates/studyfrog-ui/src/pdf_ui.rs	zoom_step
@@ -4688,7 +4680,6 @@ page	crates/studyfrog-ui/src/pdf_ui/review.rs	open
 page	crates/studyfrog-ui/src/pdf_ui/review.rs	save
 page	crates/studyfrog-ui/src/pdf_ui/review.rs	saved
 page	crates/studyfrog-ui/src/pdf_ui/review.rs	text
-page	crates/studyfrog-ui/src/planner.rs	update_one
 page	crates/studyfrog-ui/src/planner_exam.rs	build_plan_from_form
 page	crates/studyfrog-ui/src/planner_exam.rs	preview_effect
 page	crates/studyfrog-ui/src/planner_exam.rs	toggle_target
@@ -4727,7 +4718,6 @@ page	crates/studyfrog-ui/src/rehearsal_edit.rs	edit_saved
 page	crates/studyfrog-ui/src/rehearsal_edit.rs	open_edit
 page	crates/studyfrog-ui/src/rehearsal_edit.rs	save_edit
 page	crates/studyfrog-ui/src/rehearsal_edit.rs	submit_comment
-page	crates/studyfrog-ui/src/rehearsal_edit.rs	with_modal
 page	crates/studyfrog-ui/src/reminder_ui.rs	show_homework
 page	crates/studyfrog-ui/src/reminder_ui.rs	show_sessions
 page	crates/studyfrog-ui/src/run_results.rs	error
@@ -4780,8 +4770,6 @@ page	crates/studyfrog-ui/src/setup/memory_deck.rs	loaded
 page	crates/studyfrog-ui/src/setup/mock_exam.rs	with_ui
 page	crates/studyfrog-ui/src/setup/mock_exam/format_modal.rs	confirm
 page	crates/studyfrog-ui/src/setup/mock_exam/format_modal.rs	with_modal
-page	crates/studyfrog-ui/src/setup/mock_exam/save.rs	save
-page	crates/studyfrog-ui/src/setup/mock_exam/save.rs	saved
 page	crates/studyfrog-ui/src/setup/stack_source.rs	ticked_stack
 page	crates/studyfrog-ui/src/setup_fam.rs	limit
 page	crates/studyfrog-ui/src/setup_fam.rs	number

@@ -33,6 +33,7 @@ pub(crate) fn finished(state: &mut State, text: Result<String, String>) -> Vec<E
     Vec::new()
 }
 
+/// One sentence describing a saved copy: its page count and path, and how many marks on turned pages were left out.
 pub(crate) fn saved_text(s: &studyfrog_service::pdf_ops::SavedCopy) -> String {
     let skipped = if s.skipped_marks > 0 {
         format!(" {} marks on turned pages were left out.", s.skipped_marks)

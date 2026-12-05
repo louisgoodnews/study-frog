@@ -7,6 +7,7 @@ use crate::pdf_types::PdfEffect;
 use crate::pdf_ui::fail;
 use crate::state::{Notice, NoticeKind, State};
 
+/// Shows `text` as an info notice.
 fn info(state: &mut State, text: String) {
     state.notice = Some(Notice {
         kind: NoticeKind::Info,
@@ -34,6 +35,7 @@ pub(crate) fn add_pictures(state: &mut State, mut paths: Vec<String>) {
     }
 }
 
+/// Handles the result of saving a page's pictures: adds the saved ones and shows a notice, or shows the error.
 pub(crate) fn pictures_saved(
     state: &mut State,
     result: Result<Vec<String>, String>,
@@ -66,6 +68,7 @@ pub(crate) fn snapshot(state: &mut State, rect: PageRect) -> Vec<Effect> {
     })]
 }
 
+/// Adds the saved snapshot as a picture and shows its path in an info notice. A failure becomes an error notice.
 pub(crate) fn snapshot_saved(state: &mut State, result: Result<String, String>) -> Vec<Effect> {
     match result {
         Ok(path) => {

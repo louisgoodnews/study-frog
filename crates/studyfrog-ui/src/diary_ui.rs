@@ -11,6 +11,7 @@ pub fn update_diary(state: State, msg: DiaryMsg) -> (State, Vec<Effect>) {
     (state, fx)
 }
 
+/// Routes a diary message: prompt messages go to the prompt module, all others to `diary_apply`.
 fn apply(state: &mut State, msg: DiaryMsg) -> Vec<Effect> {
     match msg {
         DiaryMsg::PromptRating(scale, val) => crate::diary_prompt::update_rating(state, scale, val),

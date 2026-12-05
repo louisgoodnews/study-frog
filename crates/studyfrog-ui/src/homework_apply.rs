@@ -28,6 +28,7 @@ fn today_of(state: &State) -> Date {
         .map_or(state.planner.today, |now| now.date)
 }
 
+/// Wraps one homework effect as the list of app effects it produces.
 pub(crate) fn effect(e: HomeworkEffect) -> Vec<Effect> {
     vec![Effect::Homework(e)]
 }

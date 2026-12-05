@@ -45,6 +45,8 @@ pub fn add_from_type(mut state: State) -> (State, Vec<Effect>) {
     (state, fx)
 }
 
+/// Asks for cards to be made from the draft text with the chosen card type in the open stack. Fails with
+/// a notice when no stack or type is open, or the text is blank.
 fn add_from_type_in_place(state: &mut State) -> Vec<Effect> {
     let (Some(folder), Some(type_id)) = (stack_of(state), state.browser.card_type.clone()) else {
         return failed(state, "Open a stack first.");

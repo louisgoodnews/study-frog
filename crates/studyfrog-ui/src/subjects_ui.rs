@@ -61,6 +61,8 @@ fn save(book: SubjectBook) -> Vec<Effect> {
     vec![Effect::Vault(EffectVault::SaveSubjects(book))]
 }
 
+/// Adds the typed teacher to the book and saves it. An empty name fails with a notice; a book that
+/// does not validate keeps its problem on the teacher field.
 fn add_teacher(state: &mut State) -> Vec<Effect> {
     let name = state.subjects.teacher_draft.trim().to_owned();
     if name.is_empty() {
@@ -77,6 +79,8 @@ fn add_teacher(state: &mut State) -> Vec<Effect> {
     save(book)
 }
 
+/// Adds the typed subject, with its chosen teacher, to the book and saves it. An empty name fails with
+/// a notice; a book that does not validate keeps its problem on the subject field.
 fn add_subject(state: &mut State) -> Vec<Effect> {
     let name = state.subjects.subject_draft.trim().to_owned();
     if name.is_empty() {

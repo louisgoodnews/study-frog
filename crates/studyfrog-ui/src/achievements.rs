@@ -198,6 +198,8 @@ pub fn checked(state: State, result: Result<AchievementReport, String>) -> (Stat
     (state, fx)
 }
 
+/// Applies an achievement check to the state: queues an unlock reveal per new entry, shows the unlock text
+/// as info, and stores the report. An error becomes an error notice.
 fn checked_apply(state: &mut State, result: Result<AchievementReport, String>) -> Vec<Effect> {
     match result {
         Ok(report) => {

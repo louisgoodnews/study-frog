@@ -88,6 +88,7 @@ fn saved(state: &mut State, result: ReviewMade) -> Vec<Effect> {
     }
 }
 
+/// Closes the review of the open PDF by clearing it.
 fn cancel(state: &mut State) -> Vec<Effect> {
     if let Some(v) = state.pdf.as_mut() {
         v.review = None;
