@@ -13,9 +13,9 @@ use studyfrog_ui::effect::Effect;
 use studyfrog_ui::model::{Model, apply};
 use studyfrog_ui::msg::Msg;
 use studyfrog_ui::notify::{
-    Notification, NotifyEffect, NotifyFilter, NotifyMsg, NotifyTarget, by_day, from_stored,
-    to_stored, visible,
+    Notification, NotifyEffect, NotifyFilter, NotifyMsg, NotifyTarget, by_day, visible,
 };
+use studyfrog_ui::notify_types::{from_stored, to_stored};
 use studyfrog_ui::state::{NoticeKind, Screen};
 
 const NOW: i64 = 1_800_000_000_000;
