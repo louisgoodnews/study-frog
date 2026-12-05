@@ -7,6 +7,8 @@ pub mod model_download;
 pub mod model_fetch;
 pub mod model_plan;
 pub mod sidecar_client;
+pub mod speech_plan;
+pub mod speech_stt_plan;
 
 use std::io::ErrorKind;
 use std::time::Duration;

@@ -27,6 +27,7 @@ pub fn update(state: State, msg: WizardMsg) -> (State, Vec<Effect>) {
         WizardMsg::Fetched(result) => fetched(state, result),
         WizardMsg::ConfirmPull => pull::confirm_pull(state),
         WizardMsg::Pulled(result) => pull::pulled(state, result),
+        WizardMsg::Speech(msg) => crate::view::wizard::speech::update(state, msg),
     }
 }
 
@@ -149,6 +150,7 @@ fn confirm_minilm(mut state: State) -> (State, Vec<Effect>) {
 fn probed(mut state: State, probe: Probe) -> (State, Vec<Effect>) {
     state.wizard.minilm_installed = probe.minilm_installed;
     state.wizard.plan = probe.plan;
+    state.wizard.speech = crate::view::wizard::speech::merge(&state.wizard.speech, probe.speech);
     studyfrog_debugging::dump("ui.wizard", "installed", &installed_of(&state));
     (state, Vec::new())
 }

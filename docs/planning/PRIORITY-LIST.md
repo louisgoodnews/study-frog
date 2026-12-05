@@ -13,7 +13,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 5 | [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) | Convert handwriting to a reviewed Markdown note | story | high | - | in-progress | - |
 | 6 | [STORY-0272](issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) | Feature: read cards aloud in English (TTS only) | story | high | - | in-progress | - |
 | 7 | [STORY-0320](issues/stories/STORY-0320-speech-model-chooser-in-the-gui.md) | Let the user choose the speech-to-text model in the GUI, Parakeet recommended, Whisper as alternative and fallback | story | high | - | blocked | - |
-| 8 | [STORY-0321](issues/stories/STORY-0321-speech-model-downloads-in-the-first-run-wizard.md) | Download the speech models in the first-run wizard, with size, source, SHA-256 and retry | story | high | - | backlog | - |
+| 8 | [STORY-0321](issues/stories/STORY-0321-speech-model-downloads-in-the-first-run-wizard.md) | Download the speech models in the first-run wizard, with size, source, SHA-256 and retry | story | high | - | in-progress | - |
 | 9 | [STORY-0322](issues/stories/STORY-0322-speech-to-text-integration-through-sherpa-onnx.md) | Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx | story | high | - | in-progress | - |
 | 10 | [STORY-0323](issues/stories/STORY-0323-push-to-talk-microphone-recording.md) | Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter | story | high | - | backlog | - |
 | 11 | [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) | Implement a hardware survey for macOS | task | high | - | backlog | - |
