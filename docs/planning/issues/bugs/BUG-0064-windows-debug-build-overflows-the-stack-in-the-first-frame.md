@@ -20,7 +20,7 @@ pull_requests: []
 labels: [windows, ui, perf]
 estimate: 3
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # BUG-0064: Windows debug builds overflow the 1 MB main-thread stack in the first UI frame
@@ -213,3 +213,16 @@ In progress. Bisect not yet done.
 - Modal and tour (2026-12-05): `modal::update` was 176,320 bytes before. Its tour arms and the toasts now run in place through `tutorial::apply`, `answered_in_place` and `click_toast_in_place`.
 - Opening a stack from the reviews (2026-12-05): `planner_reviews::update` was 48,032 bytes before this step and `open_stack` 112,512; the open now runs in place through `navigate_in_place` and `browse::apply`, and `update` has no by-value call left.
 - Deadline and rehearse entries (2026-12-05): `planner::update_one` was 112,176 bytes before. `deadline_ui::open` and `planner_rehearse::rehearse` now run in place from the calendar's apply step; the by-value wrappers were removed because nothing called them.
+
+## Verification (2026-12-05, Windows 11, MSVC, rustc 1.99.1, debug)
+
+- Built `studyfrog-app` at `c92c707c` (merge/agentic-starter) with `.cargo/config.toml` moved aside, so the main thread has
+  the default 1 MB stack. The build finished with no errors.
+- `studyfrog.exe --smoke-frames 1` exits 0. `--smoke-frames 300` exits 0. A windowed run (no smoke flag) stayed up for 20
+  seconds until the timeout stopped it, with no stack overflow message.
+- `cargo test -p studyfrog-ui --test console` passes 5 of 5. This is the test that overflowed its 2 MB test thread before
+  (`the_screen_shows_the_transcript_and_sends_what_is_typed`).
+- Not verified: the other screens. Smoke frames draw only the default screen. Each screen (Agent, Calendar, PDF viewer
+  and so on) still needs a run on the 1 MB stack before the 4 MB config is removed.
+- The 4 MB config is kept in place. Removing it is a decision for the user, because it changes the stack of every
+  screen not yet checked. The bug stays in-progress until that decision is made.
