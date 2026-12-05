@@ -14,7 +14,7 @@ the component.
 | Kokoro-82M v1.0 (voice af_heart) | English read-aloud | Apache License 2.0 | Apache notice | https://huggingface.co/hexgrad/Kokoro-82M |
 | Piper voice de_DE-thorsten-medium | German read-aloud (planned, not shipped) | CC0 (model card) | None required | https://huggingface.co/rhasspy/piper-voices |
 | eSpeak-ng (program) | phonemes for Kokoro and Piper | GPL-3.0 or later | GPL source-offer duty if distributed | https://github.com/espeak-ng/espeak-ng/blob/master/COPYING |
-| eSpeak-ng data (espeak-ng-data) | phonemes for Kokoro and Piper | **unknown** (no primary statement found) | **unknown**. Blocks shipping German speech output and the Kokoro archive until resolved | https://github.com/espeak-ng/espeak-ng |
+| eSpeak-ng data (espeak-ng-data) | phonemes for Kokoro and Piper | **unknown** (no primary statement found; the program is GPL-3.0 or later) | Not shipped. Downloaded on first use from upstream, with its licence shown to the user (DEC-0031) | https://github.com/espeak-ng/espeak-ng |
 
 ## Language, search and other components
 
@@ -31,6 +31,6 @@ the component.
 ## Open items
 
 - sherpa-onnx Windows binary size (not yet recorded).
-- eSpeak-ng data licence.
+- eSpeak-ng data licence (the download and licence screen must show it until a primary statement exists).
 - OpenAI statement on the Whisper weights licence.
 - Licences for candle and MiniLM.
