@@ -7,7 +7,11 @@ pub(super) fn link_resolved(
     result: Result<Option<Uid>, String>,
 ) -> (State, Vec<Effect>) {
     match result {
-        Ok(Some(uid)) => open_item(state, uid),
+        Ok(Some(uid)) => {
+            let mut state = state;
+            let fx = open_item(&mut state, uid);
+            (state, fx)
+        }
         Ok(None) => notice(
             state,
             NoticeKind::Error,

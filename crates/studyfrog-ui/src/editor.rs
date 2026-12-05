@@ -123,7 +123,6 @@ use loaded::loaded;
 /// the rest call their own modules by value.
 pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
     match msg {
-        Msg::Browse(MsgBrowse::OpenItem(uid)) => open_item(state, uid),
         Msg::Editor(MsgEditor::DocumentLoaded(uid, result)) => loaded(state, uid, result),
         Msg::Browse(MsgBrowse::FamCurveLoaded(uid, Ok(curve))) => {
             crate::editor_edit::curve(state, uid, curve)
@@ -134,14 +133,14 @@ pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
         Msg::Editor(MsgEditor::Edit(action)) => crate::editor_edit::edit(state, action),
         Msg::Editor(MsgEditor::SaveClicked) => crate::editor_save::save(state),
         Msg::Editor(MsgEditor::Saved(result)) => crate::editor_save::saved(state, result),
-        Msg::Editor(MsgEditor::CloseEditor) => close(state),
         Msg::Editor(MsgEditor::LinkResolved(target, result)) => {
             link_resolved(state, &target, result)
         }
         Msg::Editor(
             MsgEditor::KeepMineClicked | MsgEditor::RevertClicked | MsgEditor::ReloadClicked,
         )
-        | Msg::Editor(MsgEditor::OpenLink(_)) => {
+        | Msg::Editor(MsgEditor::OpenLink(_) | MsgEditor::CloseEditor)
+        | Msg::Browse(MsgBrowse::OpenItem(_)) => {
             let mut state = state;
             let fx = apply(&mut state, msg);
             (state, fx)
@@ -162,22 +161,21 @@ fn apply(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Editor(MsgEditor::OpenLink(target)) => {
             vec![Effect::Editor(EffectEditor::ResolveLink(target))]
         }
+        Msg::Editor(MsgEditor::CloseEditor) => close(state),
+        Msg::Browse(MsgBrowse::OpenItem(uid)) => open_item(state, uid),
         _ => Vec::new(),
     }
 }
 
-fn open_item(state: State, uid: Uid) -> (State, Vec<Effect>) {
-    let state = if state.editor.as_ref().is_some_and(|e| e.uid != uid) {
-        let (state, waiting) =
-            crate::editor_save::flush_before(state, Msg::Browse(MsgBrowse::OpenItem(uid)));
-        if let Some(effects) = waiting {
-            return (state, effects);
+/// Opens another item: unsaved edits to the open one are saved first.
+fn open_item(state: &mut State, uid: Uid) -> Vec<Effect> {
+    if state.editor.as_ref().is_some_and(|e| e.uid != uid) {
+        let then = Msg::Browse(MsgBrowse::OpenItem(uid));
+        if let Some(effects) = crate::editor_save::flush_before_in_place(state, then) {
+            return effects;
         }
-        state
-    } else {
-        state
-    };
-    (state, vec![Effect::Editor(EffectEditor::LoadDocument(uid))])
+    }
+    vec![Effect::Editor(EffectEditor::LoadDocument(uid))]
 }
 
 /// "Keep mine" after a conflict: read the file again for its new fingerprint and save the edits over it.
@@ -203,18 +201,14 @@ fn reload(state: &State) -> Vec<Effect> {
     }
 }
 
-fn close(state: State) -> (State, Vec<Effect>) {
-    let (state, waiting) =
-        crate::editor_save::flush_before(state, Msg::Editor(MsgEditor::CloseEditor));
-    if let Some(effects) = waiting {
-        return (state, effects);
+/// Closes the editor after unsaved edits are saved, then shows the library.
+fn close(state: &mut State) -> Vec<Effect> {
+    if let Some(effects) =
+        crate::editor_save::flush_before_in_place(state, Msg::Editor(MsgEditor::CloseEditor))
+    {
+        return effects;
     }
-    (
-        State {
-            editor: None,
-            screen: Screen::Library,
-            ..state
-        },
-        Vec::new(),
-    )
+    state.editor = None;
+    state.screen = Screen::Library;
+    Vec::new()
 }
