@@ -2,18 +2,18 @@
 id: GAP-013
 type: gap
 title: "The Piper German voice has conflicting licence statements (CC0 model card, MIT repository tag)"
-status: open
-resolution: null
+status: resolved
+resolution: delivered
 priority: high
 area: licensing
 epic: EPIC-083
 story: STORY-0270
 milestone: null
 blocked_by: []
-blocks: [TASK-0337]
+blocks: []
 relates_to: []
 duplicate_of: null
-references: [ATTRIBUTIONS.md, docs/decisions/DEC-0030-speech-runtime-and-models.md, docs/decisions/DEC-0032-kokoro-voices-download-at-setup.md]
+references: [ATTRIBUTIONS.md, docs/decisions/DEC-0033-piper-voice-licence-and-credit-notice.md, docs/decisions/DEC-0030-speech-runtime-and-models.md, docs/decisions/DEC-0032-kokoro-voices-download-at-setup.md]
 commits: []
 pull_requests: []
 labels: [licence, speech, german]
@@ -40,11 +40,9 @@ unresolved.
 - The German read-aloud voice (STORY-0270) cannot be shipped or offered for download.
 - The download screen must show a licence string, and this one is not settled.
 
-## Next steps
-
-- Research the licence of the voice model and its training dataset from primary sources (research agent, 2026-12-05).
-- Record the outcome in a DEC, and update ATTRIBUTIONS.md's Piper row and open items to match.
-
 ## Resolution
 
-Open.
+Research (2026-12-05) found the conflict is mostly a misreading: CC0 is the licence of the training dataset, and MIT
+is the repository's licence for the code. Recorded in DEC-0033: the voice's per-file licence is unknown, and the app
+shows a credit notice (Thorsten Müller, CC0-1.0; Piper, MIT) before the download. ATTRIBUTIONS.md is updated to match.
+The per-file licence stays unknown until the upstream maintainer states one.
