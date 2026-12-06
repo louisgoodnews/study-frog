@@ -1,13 +1,13 @@
-# `rect_intersects`
+# `extract_llama_token`
 
 - **Kind:** function
-- **Crate:** `studyfrog_graph`
-- **Source:** `src/quadtree.rs:61`
+- **Crate:** `studyfrog_net`
+- **Source:** `src/sidecar_client/extract.rs:4`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Returns true if two axis-aligned rectangles intersect (inclusive of touching boundaries).
+Extracts a token string from a llama-server or OpenAI-compatible JSON chunk.
 
 ## Notes
 

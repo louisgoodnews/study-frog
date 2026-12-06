@@ -1,13 +1,13 @@
-# `extract_llama_token`
+# `rect_contains_rect`
 
 - **Kind:** function
-- **Crate:** `studyfrog_net`
-- **Source:** `src/sidecar_client.rs:21`
+- **Crate:** `studyfrog_graph`
+- **Source:** `src/quadtree/rect.rs:27`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Extracts a token string from a llama-server or OpenAI-compatible JSON chunk.
+Returns true if `outer` completely contains `inner` (inclusive of boundaries).
 
 ## Notes
 

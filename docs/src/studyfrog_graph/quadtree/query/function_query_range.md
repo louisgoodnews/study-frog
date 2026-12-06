@@ -1,13 +1,15 @@
-# `subdivide`
+# `query_range`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/quadtree.rs:128`
-- **Visibility:** private
+- **Source:** `src/quadtree/query.rs:8`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Subdivides a leaf node into 4 quadrant children [NW, NE, SW, SE] and pushes down items.
+Queries all spatial items whose bounding rectangles intersect `range`.
+
+Appends references to matching items into `results` without allocating tree nodes.
 
 ## Notes
 

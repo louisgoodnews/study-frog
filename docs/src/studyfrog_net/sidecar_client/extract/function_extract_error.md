@@ -1,13 +1,13 @@
-# `rect_contains_rect`
+# `extract_error`
 
 - **Kind:** function
-- **Crate:** `studyfrog_graph`
-- **Source:** `src/quadtree.rs:77`
-- **Visibility:** `pub`
+- **Crate:** `studyfrog_net`
+- **Source:** `src/sidecar_client/extract.rs:62`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Returns true if `outer` completely contains `inner` (inclusive of boundaries).
+The error message of a chunk, if it carries one.
 
 ## Notes
 
