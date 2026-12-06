@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_net`
-- **Source:** `src/http_req.rs:135`
+- **Source:** `src/http_req/response.rs:25`
 - **Visibility:** `pub`
 
 ## Purpose
