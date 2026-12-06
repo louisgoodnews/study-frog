@@ -976,10 +976,7 @@ doc	crates/studyfrog-store/src/library.rs	push_stacks
 doc	crates/studyfrog-store/src/library.rs	stack_of
 doc	crates/studyfrog-store/src/link_graph.rs	item_titles
 doc	crates/studyfrog-store/src/migrate.rs	apply
-doc	crates/studyfrog-store/src/overview.rs	STACKS_SQL
 doc	crates/studyfrog-store/src/overview.rs	problems
-doc	crates/studyfrog-store/src/overview.rs	stack_row
-doc	crates/studyfrog-store/src/overview.rs	stacks
 doc	crates/studyfrog-store/src/pdf_search.rs	like
 doc	crates/studyfrog-store/src/poll.rs	newest_mtime
 doc	crates/studyfrog-store/src/reindex.rs	Processed
@@ -2695,7 +2692,6 @@ lines	crates/studyfrog-store/src/exam_plan.rs	228
 lines	crates/studyfrog-store/src/format_compare.rs	194
 lines	crates/studyfrog-store/src/homework.rs	238
 lines	crates/studyfrog-store/src/items.rs	234
-lines	crates/studyfrog-store/src/overview.rs	195
 lines	crates/studyfrog-store/src/rag_store.rs	188
 lines	crates/studyfrog-store/src/reindex.rs	241
 lines	crates/studyfrog-store/src/reviews.rs	214
@@ -4032,10 +4028,7 @@ page	crates/studyfrog-store/src/library.rs	push_stacks
 page	crates/studyfrog-store/src/library.rs	stack_of
 page	crates/studyfrog-store/src/link_graph.rs	item_titles
 page	crates/studyfrog-store/src/migrate.rs	apply
-page	crates/studyfrog-store/src/overview.rs	STACKS_SQL
 page	crates/studyfrog-store/src/overview.rs	problems
-page	crates/studyfrog-store/src/overview.rs	stack_row
-page	crates/studyfrog-store/src/overview.rs	stacks
 page	crates/studyfrog-store/src/pdf_search.rs	like
 page	crates/studyfrog-store/src/poll.rs	newest_mtime
 page	crates/studyfrog-store/src/reindex.rs	Processed

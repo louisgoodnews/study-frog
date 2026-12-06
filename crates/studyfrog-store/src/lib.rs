@@ -45,6 +45,7 @@ pub mod link_graph;
 pub mod migrate;
 pub mod notifications;
 pub mod overview;
+mod overview_stacks;
 pub mod pdf_index;
 mod pdf_index_marks;
 pub mod pdf_notes;

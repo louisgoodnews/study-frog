@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/overview.rs:106`
+- **Source:** `src/overview_stacks.rs:52`
 - **Visibility:** private
 
 ## Purpose
