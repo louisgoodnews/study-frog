@@ -1,13 +1,13 @@
-# `query_range`
+# `query_point`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/quadtree.rs:186`
+- **Source:** `src/quadtree/query.rs:33`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Queries all spatial items whose bounding rectangles intersect `range`.
+Queries all spatial items whose bounding rectangles contain the 2D point `(px, py)`.
 
 Appends references to matching items into `results` without allocating tree nodes.
 

@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/quadtree.rs:47`
+- **Source:** `src/quadtree/rect.rs:6`
 - **Visibility:** `pub`
 
 ## Purpose

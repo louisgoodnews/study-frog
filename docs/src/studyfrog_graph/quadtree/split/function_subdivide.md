@@ -1,15 +1,13 @@
-# `query_point`
+# `subdivide`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/quadtree.rs:211`
-- **Visibility:** `pub`
+- **Source:** `src/quadtree/split.rs:6`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Queries all spatial items whose bounding rectangles contain the 2D point `(px, py)`.
-
-Appends references to matching items into `results` without allocating tree nodes.
+Subdivides a leaf node into 4 quadrant children [NW, NE, SW, SE] and pushes down items.
 
 ## Notes
 
