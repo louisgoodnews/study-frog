@@ -94,3 +94,12 @@ check passes (2294 files) and `cargo check -p studyfrog-ui --all-targets` passes
 `source.rs` (`SlideChoice`, `ExamSource`), `effect.rs` (`MockExamEffect`) and `ui.rs` (`MockExamUi`), with public
 paths kept through `pub use` from the module root. Its `lines` baseline entry is removed. Source check passes
 (2298 files); `cargo check -p studyfrog-ui --all-targets` passes on Windows. Status stays open.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, test files)
+
+Three 151-line integration test files are split: `tests/chrome.rs` keeps the sidebar, menu and notice tests
+and `tests/chrome/search.rs` the search test; `tests/tooltips.rs` keeps the tooltip text tests and
+`tests/tooltips/hover.rs` the hover and click tests; `tests/reports_ui.rs` keeps the screen tests and
+`tests/reports_ui/executor.rs` the executor test. The child modules are declared with `#[path]`, since a test
+crate root resolves `mod` relative to `tests/`. Their three `lines` baseline entries are removed. The source
+check passes (2301 files) and `cargo check -p studyfrog-ui --all-targets` passes on Windows.
