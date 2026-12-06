@@ -1,13 +1,13 @@
-# `plan_count`
+# `resolved_mix_total`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:72`
+- **Source:** `src/exam_format_mix/plan.rs:38`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Read the planned count for `format` from `plan`.
+Total questions implied by `mix` (sum of enabled counts in Counts mode, or `total_questions` in Weights mode).
 
 ## Notes
 

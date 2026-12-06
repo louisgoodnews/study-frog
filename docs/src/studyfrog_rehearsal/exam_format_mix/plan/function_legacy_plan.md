@@ -1,13 +1,13 @@
-# `default_format_mix`
+# `legacy_plan`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:57`
+- **Source:** `src/exam_format_mix/plan.rs:50`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Sensible default format mix: all 6 formats enabled, 10 questions total.
+Legacy 40/30/30 plan across OpenQuestion, CaseScenario, and Calculation.
 
 ## Notes
 

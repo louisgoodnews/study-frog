@@ -1,13 +1,13 @@
-# `DEFAULT_EXAM_QUESTIONS`
+# `validate_format_mix`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:9`
+- **Source:** `src/exam_format_mix/validate.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Default total question count for a generated mock exam.
+Validate a user-configured [`ExamFormatMix`].
 
 ## Notes
 

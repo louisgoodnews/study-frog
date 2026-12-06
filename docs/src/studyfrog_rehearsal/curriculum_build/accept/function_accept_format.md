@@ -1,13 +1,13 @@
-# `set_plan_count`
+# `accept_format`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:77`
-- **Visibility:** `pub`
+- **Source:** `src/curriculum_build/accept.rs:49`
+- **Visibility:** private
 
 ## Purpose
 
-Set the planned count for `format` inside `plan`.
+Format rules: options and correct indices for selects, and gap answers and blanks for gap questions.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `resolved_mix_total`
+# `short_note`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:87`
+- **Source:** `src/curriculum_build/shortfall.rs:24`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Total questions implied by `mix` (sum of enabled counts in Counts mode, or `total_questions` in Weights mode).
+The line the exam shows for a short part: how many it has, and what the notes lack.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `MixMode`
+# `default_format_mix`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:13`
+- **Source:** `src/exam_format_mix/plan.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-How the user specifies the item format mix in the modal.
+Sensible default format mix: all 6 formats enabled, 10 questions total.
 
 ## Notes
 

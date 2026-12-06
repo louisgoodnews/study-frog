@@ -1,13 +1,13 @@
-# `MAX_EXAM_QUESTIONS`
+# `resolve_format_plan`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:6`
+- **Source:** `src/exam_format_mix/validate.rs:52`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Maximum number of questions in one generated mock exam.
+Resolve `mix` into exact per-format counts using Hamilton's largest-remainder method for weights.
 
 ## Notes
 
