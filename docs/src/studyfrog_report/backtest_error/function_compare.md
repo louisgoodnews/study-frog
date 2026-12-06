@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_report`
-- **Source:** `src/backtest.rs:130`
+- **Source:** `src/backtest_error.rs:17`
 - **Visibility:** `pub`
 
 ## Purpose
