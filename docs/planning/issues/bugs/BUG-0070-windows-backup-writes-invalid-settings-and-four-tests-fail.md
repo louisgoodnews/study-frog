@@ -2,8 +2,8 @@
 id: BUG-0070
 type: bug
 title: "On Windows, backup writes settings with unescaped backslashes, and four service tests fail"
-status: in-progress
-resolution: null
+status: fixed
+resolution: fixed
 priority: high
 area: windows
 epic: null
@@ -14,7 +14,7 @@ blocks: []
 relates_to: [BUG-0069, BUG-0068]
 duplicate_of: null
 references: [crates/studyfrog-service]
-commits: []
+commits: [ad1f8b05]
 pull_requests: []
 labels: [windows, backup, tests]
 severity: major
@@ -50,4 +50,4 @@ updated: 2026-12-06
 
 ## Resolution
 
-Open.
+Fixed in ad1f8b05 on `fix/bug-0070-windows-backup`. The settings writer already escapes paths (`toml_string`); the backup test fixture did not, and is fixed, with a new round-trip test (`tests/backup_settings_paths.rs`). The four tests failed on real Windows defects: PDF export checked a `/` prefix (`pdf_export_exec.rs`), vault file lists used `\` so link rewrites were skipped (`folder_ops_walk.rs`), the Obsidian fixture wrote unescaped paths, and the XDG test used `/data`. The whole `studyfrog-service` crate passes on Windows; the Linux gate (CI run 47641376820) passes.
