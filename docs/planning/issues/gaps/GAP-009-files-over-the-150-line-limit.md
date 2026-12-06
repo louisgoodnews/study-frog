@@ -77,3 +77,60 @@ into modules at or under 150 lines with public paths kept:
 The 10 `lines` entries, and the 18 doc and page entries for `delimited.rs`, are removed. Over-limit
 files remaining in the tree: 685 (685 `lines` entries). GAP-009 stays open until `studyfrog-ui` and the
 other crates are done.
+
+## Progress (2026-12-06, DEC-0028 burn-down, crate `studyfrog-ui`, started)
+
+Crate `studyfrog-ui` had 362 over-limit `.rs` files (including `tests/`) when this pass began. First
+slice: `src/view_time.rs` (151 lines) is split into the `view_time/` directory: `limits.rs` (consts),
+`types.rs` (`ViewRecord`, `ViewTracker`), `clock.rs` (`activity`, `tick`) and `visit.rs` (`sync` and its
+private helpers, which gained `///` comments). Public paths are kept with `pub use` from the module
+root. Its `lines` entry, and the 2 `doc` and 2 `page` entries for the helpers, are removed. Source
+check passes (2294 files) and `cargo check -p studyfrog-ui --all-targets` passes on Windows. The other
+361 `studyfrog-ui` files stay open.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 2)
+
+`src/setup/mock_exam/types.rs` (151 lines) is split into the `types/` directory: `msg.rs` (`MockExamMsg`),
+`source.rs` (`SlideChoice`, `ExamSource`), `effect.rs` (`MockExamEffect`) and `ui.rs` (`MockExamUi`), with public
+paths kept through `pub use` from the module root. Its `lines` baseline entry is removed. Source check passes
+(2298 files); `cargo check -p studyfrog-ui --all-targets` passes on Windows. Status stays open.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, test files)
+
+Three 151-line integration test files are split: `tests/chrome.rs` keeps the sidebar, menu and notice tests
+and `tests/chrome/search.rs` the search test; `tests/tooltips.rs` keeps the tooltip text tests and
+`tests/tooltips/hover.rs` the hover and click tests; `tests/reports_ui.rs` keeps the screen tests and
+`tests/reports_ui/executor.rs` the executor test. The child modules are declared with `#[path]`, since a test
+crate root resolves `mod` relative to `tests/`. Their three `lines` baseline entries are removed. The source
+check passes (2301 files) and `cargo check -p studyfrog-ui --all-targets` passes on Windows.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, three more test files)
+
+`tests/lifecycle_events_ui.rs` (rehearsal, backup and focus events move to `lifecycle_events_ui/raised.rs`),
+`tests/mcp_analytics.rs` (the retention test moves to `mcp_analytics/retention.rs`) and
+`tests/stack_tabs_scoped.rs` (the stack Reports tab test moves to `stack_tabs_scoped/reports.rs`) are each at
+most 125 lines. Their three `lines` baseline entries are removed. Source check passes (2304 files) and
+`cargo check -p studyfrog-ui --all-targets` passes on Windows.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, test helpers)
+
+`tests/home_columns.rs` (fixture in `home_columns/summary.rs`), `tests/mcp_common/mod.rs` (snapshot helpers in
+`mcp_common/index.rs`) and `tests/control_socket.rs` (ctl argument test in `control_socket/ctl_args.rs`) are each at
+most 122 lines. Their three `lines` baseline entries are removed. `control_socket` is Unix-only and is checked by
+the Linux CI run; the Windows check does not compile it.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, two view files)
+
+`src/view/case_view.rs` (153 lines) keeps the case view and moves the evaluation view (`verdict`, `report_view`) to
+`case_view/report.rs`; `src/view/home_hero.rs` (153 lines) moves the statistic ring (`ring_card`, `RING_SIZE`,
+`RING_WIDTH`) to `home_hero/ring.rs`. The moved items gained `///` comments and pages, and their `doc`, `page` and
+`lines` baseline entries are removed. Source check passes (2309 files); `cargo check -p studyfrog-ui --all-targets`
+passes on Windows.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, three more source files)
+
+`view/wizard/steps.rs` (153 lines) moves the summary step to `steps/summary.rs`; `view/md_editor/mod.rs` (153 lines)
+moves the macro expansion to `md_editor/macros.rs`; `script_launch.rs` (154 lines, ceiling 160) moves
+`command_for` to `script_launch/command.rs` and keeps it public through `pub use`. Their `lines` entries, and the
+`doc` and `page` entries for `status_word` and `status_color` (now documented), are removed. Source check passes
+(2312 files) and `cargo check -p studyfrog-ui --all-targets` passes on Windows.

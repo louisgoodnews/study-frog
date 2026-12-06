@@ -1,20 +1,19 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The reports screen.
 use studyfrog_ui::effect::EffectReports;
-use studyfrog_ui::effect::EffectVault;
 use studyfrog_ui::msg::MsgReports;
 use studyfrog_ui::msg::MsgVault;
 
 mod common;
+#[path = "reports_ui/executor.rs"]
+mod executor;
 
 use common::reports::{bundle, no_replay};
 
 use common::views::{assert_all_named, harness, open_model};
-use common::{NOW_NS, sample_vault};
 use egui_kittest::kittest::Queryable;
 use studyfrog_service::reports::{BacktestReport, ReportBundle};
 use studyfrog_ui::effect::Effect;
-use studyfrog_ui::exec::{execute, worker_new};
 use studyfrog_ui::model::apply;
 use studyfrog_ui::msg::Msg;
 use studyfrog_ui::state::{NoticeKind, Screen};
@@ -127,25 +126,4 @@ fn an_empty_history_says_so_and_still_draws() {
         h.query_by_label("The forecast could not be checked yet.")
             .is_some()
     );
-}
-
-#[test]
-fn the_executor_computes_reports_for_a_real_vault() {
-    let vault = sample_vault("reports");
-    let mut worker = worker_new(None);
-    execute(
-        &mut worker,
-        Effect::Vault(EffectVault::OpenVault(vault.path.display().to_string())),
-        NOW_NS,
-    );
-    let msgs = execute(
-        &mut worker,
-        Effect::Reports(EffectReports::BuildReports),
-        NOW_NS,
-    );
-    let Msg::Reports(MsgReports::ReportsBuilt(Ok(r))) = &msgs[0] else {
-        panic!("{:?}", msgs[0])
-    };
-    assert_eq!((r.reviews, r.forecast.len()), (0, 30));
-    assert!(r.backtest.simulated && r.backtest.error.is_some());
 }

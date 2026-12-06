@@ -1,7 +1,9 @@
 //! The Home headline and statistic ring in the redesign style (EPIC-070, STORY-0214). The same figures and the same
 //! actions as before; only the drawing changes.
 
-use eframe::egui::{self, Align2, FontId, RichText, Sense, Stroke};
+mod ring;
+
+use eframe::egui::{self, RichText, Stroke};
 use studyfrog_core::count::counted;
 use studyfrog_service::home::HomeSummary;
 
@@ -11,11 +13,10 @@ use crate::state::Screen;
 use crate::theme::palette_of;
 use crate::theme::style::{CARD_RADIUS, style_of};
 use crate::theme_space::rhythm_of;
-use crate::view::{gradient_panel, home_ring, kit};
+use crate::view::{gradient_panel, kit};
+use ring::ring_card;
 
 const HEADLINE_HEIGHT: f32 = 220.0;
-const RING_SIZE: f32 = 150.0;
-const RING_WIDTH: f32 = 10.0;
 
 /// A card in the redesign style: the surface fill, the outline and the card radius.
 pub(super) fn card(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
@@ -115,39 +116,6 @@ fn figures_card(h: &HomeSummary, items: usize, width: f32, ui: &mut egui::Ui) {
             kit::stat(ui, &h.ready_today.to_string(), "items ready for today");
             kit::stat(ui, &counted(h.streak_days, "day", "days"), "Streak");
             kit::stat(ui, &items.to_string(), "Items in your vault");
-        });
-    });
-}
-
-fn ring_card(h: &HomeSummary, width: f32, ui: &mut egui::Ui) {
-    let p = palette_of(ui);
-    let s = style_of(&p);
-    card(ui, |ui| {
-        ui.set_width(width - 2.0 * rhythm_of(ui).card);
-        ui.vertical_centered(|ui| {
-            let fraction = home_ring::fraction(
-                h.reviews_today,
-                h.reviews_today + u32::try_from(h.ready_today).unwrap_or(u32::MAX),
-            );
-            let (rect, _) =
-                ui.allocate_exact_size(egui::vec2(RING_SIZE, RING_SIZE), Sense::hover());
-            let centre = rect.center();
-            let radius = RING_SIZE / 2.0 - RING_WIDTH;
-            let number_size = crate::typo::size(ui, crate::typo::Tier::Heading);
-            let painter = ui.painter();
-            painter.circle_stroke(centre, radius, Stroke::new(RING_WIDTH, s.ring_track));
-            painter.add(egui::Shape::line(
-                home_ring::arc_points(centre, radius, fraction, 64),
-                Stroke::new(RING_WIDTH, s.ring_fill),
-            ));
-            painter.text(
-                centre,
-                Align2::CENTER_CENTER,
-                h.reviews_today.to_string(),
-                FontId::proportional(number_size),
-                p.text,
-            );
-            ui.label(RichText::new("Reviews today").color(p.text_weak));
         });
     });
 }
