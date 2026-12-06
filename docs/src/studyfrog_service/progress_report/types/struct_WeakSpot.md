@@ -2,7 +2,7 @@
 
 - **Kind:** struct
 - **Crate:** `studyfrog_service`
-- **Source:** `src/progress_report.rs:30`
+- **Source:** `src/progress_report/types.rs:19`
 - **Visibility:** `pub`
 
 ## Purpose

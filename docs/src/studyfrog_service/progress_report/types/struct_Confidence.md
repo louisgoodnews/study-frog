@@ -1,13 +1,13 @@
-# `BusyStack`
+# `Confidence`
 
 - **Kind:** struct
 - **Crate:** `studyfrog_service`
-- **Source:** `src/progress_report.rs:39`
+- **Source:** `src/progress_report/types.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A stack with reviews waiting.
+How well the self-ratings agreed with the measured recall.
 
 ## Notes
 

@@ -615,7 +615,6 @@ doc	crates/studyfrog-service/src/folder_ops_path.rs	RESERVED_NAMES
 doc	crates/studyfrog-service/src/folder_ops_path.rs	invalid
 doc	crates/studyfrog-service/src/folder_ops_plan.rs	io_err
 doc	crates/studyfrog-service/src/folder_ops_walk.rs	io_err
-doc	crates/studyfrog-service/src/folder_ops_walk.rs	walk_dir_inner
 doc	crates/studyfrog-service/src/goals.rs	stack_body
 doc	crates/studyfrog-service/src/help.rs	cut
 doc	crates/studyfrog-service/src/help.rs	first_line
@@ -2590,7 +2589,6 @@ lines	crates/studyfrog-service/src/familiarity.rs	205
 lines	crates/studyfrog-service/src/folder_ops_exec.rs	241
 lines	crates/studyfrog-service/src/folder_ops_links.rs	202
 lines	crates/studyfrog-service/src/folder_ops_plan.rs	228
-lines	crates/studyfrog-service/src/folder_ops_walk.rs	161
 lines	crates/studyfrog-service/src/format_compare.rs	171
 lines	crates/studyfrog-service/src/fsrs_optimize.rs	183
 lines	crates/studyfrog-service/src/help.rs	189
@@ -2608,7 +2606,6 @@ lines	crates/studyfrog-service/src/pdf_export_exec.rs	181
 lines	crates/studyfrog-service/src/pdf_export_scope.rs	187
 lines	crates/studyfrog-service/src/pdf_notes.rs	236
 lines	crates/studyfrog-service/src/pdf_ops.rs	190
-lines	crates/studyfrog-service/src/progress_report.rs	161
 lines	crates/studyfrog-service/src/prompts.rs	159
 lines	crates/studyfrog-service/src/queue.rs	181
 lines	crates/studyfrog-service/src/rag_pipeline.rs	244
@@ -3683,7 +3680,6 @@ page	crates/studyfrog-service/src/folder_ops_path.rs	RESERVED_NAMES
 page	crates/studyfrog-service/src/folder_ops_path.rs	invalid
 page	crates/studyfrog-service/src/folder_ops_plan.rs	io_err
 page	crates/studyfrog-service/src/folder_ops_walk.rs	io_err
-page	crates/studyfrog-service/src/folder_ops_walk.rs	walk_dir_inner
 page	crates/studyfrog-service/src/goals.rs	stack_body
 page	crates/studyfrog-service/src/help.rs	cut
 page	crates/studyfrog-service/src/help.rs	first_line

@@ -1,13 +1,13 @@
-# `ProgressMetrics`
+# `BusyStack`
 
 - **Kind:** struct
 - **Crate:** `studyfrog_service`
-- **Source:** `src/progress_report.rs:48`
+- **Source:** `src/progress_report/types.rs:28`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Every number the analysis may quote. Empty or `None` means the vault has no such data yet.
+A stack with reviews waiting.
 
 ## Notes
 
