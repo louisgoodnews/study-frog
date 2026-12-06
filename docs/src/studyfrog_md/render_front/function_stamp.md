@@ -1,13 +1,13 @@
-# `CPP`
+# `stamp`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/highlight_words.rs:123`
-- **Visibility:** `pub(crate)`
+- **Source:** `src/render_front.rs:67`
+- **Visibility:** private
 
 ## Purpose
 
-Keywords of cpp.
+Format an optional instant as RFC 3339 text, failing when it is out of range.
 
 ## Notes
 

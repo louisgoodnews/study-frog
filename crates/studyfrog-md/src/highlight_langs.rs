@@ -87,12 +87,12 @@ pub const LANGS: &[Lang] = &[
     },
     Lang {
         names: &["java"],
-        keywords: crate::highlight_words::JAVA,
+        keywords: crate::highlight_words_c::JAVA,
         ..C_LIKE
     },
     Lang {
         names: &["cpp", "c++", "cc", "cxx", "c", "h", "hpp"],
-        keywords: crate::highlight_words::CPP,
+        keywords: crate::highlight_words_c::CPP,
         ..C_LIKE
     },
     Lang {

@@ -2,69 +2,17 @@
 
 use studyfrog_core::items::DEFAULT_MIN_SCORE;
 use studyfrog_core::meta::Meta;
-use studyfrog_core::time::UnixMs;
 
+use crate::build_check::{invalid, list, text_ok, timestamp, unit_interval};
 use crate::doc::{CardDoc, Doc, Kind, NoteDoc, QuestionDoc, RawEntry, StackDoc};
 use crate::error::{ParseError, ParseErrorKind};
 use crate::fence::Block;
-use crate::parse::{fail, key_line};
+use crate::parse::fail;
 use crate::raw::RawFront;
-use crate::rfc3339::parse_rfc3339;
 use crate::sections::split_card_body;
 use crate::ulid::parse_ulid;
 
-/// Characters that would break single-line values: controls and Unicode line breaks.
-fn is_unsafe(c: char) -> bool {
-    c.is_control() || matches!(c, '\u{2028}' | '\u{2029}')
-}
-
-fn invalid(blocks: &[Block], key: &str, reason: &str) -> ParseError {
-    let kind = ParseErrorKind::InvalidValue {
-        key: key.to_owned(),
-        reason: reason.to_owned(),
-    };
-    fail(key_line(blocks, key), kind)
-}
-
-fn text_ok(blocks: &[Block], key: &str, value: &str) -> Result<(), ParseError> {
-    if value.chars().any(is_unsafe) {
-        return Err(invalid(
-            blocks,
-            key,
-            "must not contain control or line-break characters",
-        ));
-    }
-    Ok(())
-}
-
-fn list(
-    blocks: &[Block],
-    key: &str,
-    items: Option<Vec<String>>,
-) -> Result<Vec<String>, ParseError> {
-    let items = items.unwrap_or_default();
-    for item in &items {
-        if item.trim().is_empty() {
-            return Err(invalid(blocks, key, "entries must not be empty"));
-        }
-        text_ok(blocks, key, item)?;
-    }
-    Ok(items)
-}
-
-fn timestamp(
-    blocks: &[Block],
-    key: &str,
-    value: Option<String>,
-) -> Result<Option<UnixMs>, ParseError> {
-    value
-        .map(|v| {
-            parse_rfc3339(&v)
-                .ok_or_else(|| invalid(blocks, key, "not an RFC 3339 timestamp (years 0000-9999)"))
-        })
-        .transpose()
-}
-
+/// The metadata of a document, taken from front-matter (id and title are required).
 fn build_meta(raw: &mut RawFront, blocks: &[Block]) -> Result<Meta, ParseError> {
     let id = raw
         .id
@@ -89,19 +37,7 @@ fn build_meta(raw: &mut RawFront, blocks: &[Block]) -> Result<Meta, ParseError> 
     })
 }
 
-fn unit_interval(blocks: &[Block], key: &str, value: f32, open: bool) -> Result<f32, ParseError> {
-    let ok = if open {
-        value > 0.0 && value < 1.0
-    } else {
-        (0.0..=1.0).contains(&value)
-    };
-    if ok {
-        Ok(value)
-    } else {
-        Err(invalid(blocks, key, "must be between 0 and 1"))
-    }
-}
-
+/// A stack: its description and body, with no validation beyond the metadata.
 fn build_stack(meta: Meta, raw: RawFront, extra: Vec<RawEntry>, body: &str) -> Doc {
     Doc::Stack(StackDoc {
         meta,
@@ -111,6 +47,7 @@ fn build_stack(meta: Meta, raw: RawFront, extra: Vec<RawEntry>, body: &str) -> D
     })
 }
 
+/// A question: prompt and reference from the body, with its accepted answers and score.
 fn build_question(
     meta: Meta,
     raw: RawFront,

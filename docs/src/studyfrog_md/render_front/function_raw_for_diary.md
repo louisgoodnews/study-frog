@@ -1,13 +1,13 @@
-# `JAVA`
+# `raw_for_diary`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/highlight_words.rs:74`
+- **Source:** `src/render_front.rs:34`
 - **Visibility:** `pub(crate)`
 
 ## Purpose
 
-Keywords of java.
+Front-matter of a diary entry.
 
 ## Notes
 
