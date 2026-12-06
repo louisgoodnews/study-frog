@@ -103,6 +103,12 @@ fn a_full_hold_and_release_ends_with_the_transcript_in_done() {
     let state = step(&PttState::Idle, PttEvent::Pressed, &mut rec, &mut tr);
     assert_eq!(state, PttState::Recording);
     let state = step(&state, PttEvent::Released, &mut rec, &mut tr);
-    assert!(matches!(&state, PttState::Done { text, model, .. }
-        if text == "the answer" && *model == CHOSEN));
+    assert_eq!(
+        state,
+        PttState::Done {
+            text: "the answer".to_owned(),
+            model: CHOSEN,
+            fallback: false,
+        }
+    );
 }
