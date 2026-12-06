@@ -1,77 +1,13 @@
 //! PDF content stream generator converting layout primitives to graphic operators.
 
-use super::palette::{
-    COLOR_BG_CODE, COLOR_BG_INLINE_CODE, COLOR_BORDER_SUBTLE, COLOR_MUTED, COLOR_RULE, Rgb,
-    rgb_to_floats,
-};
-use super::pdf_fonts::select_font;
+use super::palette::{COLOR_BG_CODE, COLOR_BORDER_SUBTLE, COLOR_MUTED, COLOR_RULE, rgb_to_floats};
 use super::primitives::{
-    LayoutCodeBlock, LayoutImage, LayoutItem, LayoutPage, LayoutTable, LayoutTaskCheckbox, TextLine,
+    LayoutCodeBlock, LayoutImage, LayoutItem, LayoutPage, LayoutTable, LayoutTaskCheckbox,
 };
+use super::stream_ops::{emit_text_line, push_line_stroke, push_rect_fill, push_rect_stroke};
 use super::to_unicode::{bytes_to_pdf_hex, encode_text_winansi};
 
-fn push_rect_fill(s: &mut String, x: f32, y_pdf: f32, w: f32, h: f32, color: Rgb) {
-    let (r, g, b) = rgb_to_floats(color);
-    s.push_str(&format!(
-        "q {r:.3} {g:.3} {b:.3} rg {x:.2} {y_pdf:.2} {w:.2} {h:.2} re f Q\n"
-    ));
-}
-
-#[allow(clippy::too_many_arguments)]
-fn push_rect_stroke(s: &mut String, x: f32, y_pdf: f32, w: f32, h: f32, color: Rgb, lw: f32) {
-    let (r, g, b) = rgb_to_floats(color);
-    s.push_str(&format!(
-        "q {lw:.2} w {r:.3} {g:.3} {b:.3} RG {x:.2} {y_pdf:.2} {w:.2} {h:.2} re S Q\n"
-    ));
-}
-
-#[allow(clippy::too_many_arguments)]
-fn push_line_stroke(s: &mut String, x1: f32, y1: f32, x2: f32, y2: f32, color: Rgb, lw: f32) {
-    let (r, g, b) = rgb_to_floats(color);
-    s.push_str(&format!(
-        "q {lw:.2} w {r:.3} {g:.3} {b:.3} RG {x1:.2} {y1:.2} m {x2:.2} {y2:.2} l S Q\n"
-    ));
-}
-
-fn emit_text_line(s: &mut String, line: &TextLine, page_h: f32) {
-    let mut cur_x = line.x;
-    let y_base = page_h - (line.y + line.baseline);
-
-    for run in &line.runs {
-        let (r, g, b) = rgb_to_floats(run.color);
-        let font_tag = select_font(run.bold, run.italic, run.code);
-
-        if run.code {
-            let pill_y = page_h - (line.y + line.height);
-            push_rect_fill(
-                s,
-                cur_x - 1.0,
-                pill_y,
-                run.width + 2.0,
-                line.height,
-                COLOR_BG_INLINE_CODE,
-            );
-        }
-
-        let encoded = encode_text_winansi(&run.text);
-        let hex_str = bytes_to_pdf_hex(&encoded);
-        s.push_str(&format!(
-            "BT /{font_tag} {sz:.2} Tf {r:.3} {g:.3} {b:.3} rg 1 0 0 1 {cur_x:.2} {y_base:.2} Tm {hex_str} Tj ET\n",
-            sz = run.font_size
-        ));
-
-        if run.underline {
-            let uy = y_base - 1.5;
-            push_line_stroke(s, cur_x, uy, cur_x + run.width, uy, run.color, 0.6);
-        }
-        if run.strike {
-            let sy = y_base + run.font_size * 0.3;
-            push_line_stroke(s, cur_x, sy, cur_x + run.width, sy, run.color, 0.6);
-        }
-        cur_x += run.width;
-    }
-}
-
+/// Draw a code box: its background, its border and its lines of text.
 fn emit_code_box(s: &mut String, cb: &LayoutCodeBlock, page_h: f32) {
     let y_pdf = page_h - (cb.y + cb.height);
     push_rect_fill(s, cb.x, y_pdf, cb.width, cb.height, COLOR_BG_CODE);
@@ -89,6 +25,7 @@ fn emit_code_box(s: &mut String, cb: &LayoutCodeBlock, page_h: f32) {
     }
 }
 
+/// Draw a table: each cell's background, border and text.
 fn emit_table(s: &mut String, tbl: &LayoutTable, page_h: f32) {
     for cell in &tbl.cells {
         let y_pdf = page_h - (cell.y + cell.height);
@@ -110,6 +47,7 @@ fn emit_table(s: &mut String, tbl: &LayoutTable, page_h: f32) {
     }
 }
 
+/// Draw a task checkbox, with a tick when it is checked.
 fn emit_task_checkbox(s: &mut String, tc: &LayoutTaskCheckbox, page_h: f32) {
     let y_pdf = page_h - (tc.y + tc.size);
     push_rect_stroke(s, tc.x, y_pdf, tc.size, tc.size, [70, 75, 80], 0.7);
@@ -138,6 +76,7 @@ fn emit_task_checkbox(s: &mut String, tc: &LayoutTaskCheckbox, page_h: f32) {
     }
 }
 
+/// Draw the placeholder box of a picture, labelled with its alt text or path.
 fn emit_image(s: &mut String, img: &LayoutImage, page_h: f32) {
     let y_pdf = page_h - (img.y + img.height);
     push_rect_fill(s, img.x, y_pdf, img.width, img.height, COLOR_BG_CODE);
