@@ -1,7 +1,6 @@
 //! The numbers behind the plain-language progress analysis (STORY-0254). They are read from the local reports
 //! and the home summary of the open vault and reduced to plain data, so the prompt can only quote what was measured.
 
-use studyfrog_report::calibration_types::CalibrationBias;
 use studyfrog_report::retention::RetentionBucket;
 
 use studyfrog_core::time::UnixMs;
@@ -11,68 +10,12 @@ use crate::reports::{ReportBundle, build_reports_local};
 use crate::session::{ServiceError, VaultSession};
 use crate::timezone::{local_day_window, local_offset_minutes};
 
+pub use self::types::{BusyStack, Confidence, ProgressMetrics, WeakSpot};
+
+mod types;
+
 /// How many stubborn items, weak spots and busy stacks the analysis names.
 pub const TOP_N: usize = 3;
-
-/// How well the self-ratings agreed with the measured recall.
-#[derive(Debug, Clone, PartialEq)]
-pub struct Confidence {
-    /// Too sure, too unsure, or about right.
-    pub bias: CalibrationBias,
-    /// The average self-rating, in percent, when there were any.
-    pub self_percent: Option<f32>,
-    /// The share of reviews remembered, in percent, when there were any.
-    pub measured_percent: Option<f32>,
-}
-
-/// An item the user knows least.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct WeakSpot {
-    /// Its title.
-    pub title: String,
-    /// How familiar the user is with it, in percent.
-    pub familiar_percent: u8,
-}
-
-/// A stack with reviews waiting.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct BusyStack {
-    /// Its title.
-    pub title: String,
-    /// Items due now.
-    pub due: usize,
-}
-
-/// Every number the analysis may quote. Empty or `None` means the vault has no such data yet.
-#[derive(Debug, Clone, PartialEq, Default)]
-pub struct ProgressMetrics {
-    /// Reviews in the whole history.
-    pub reviews_total: usize,
-    /// Reviews made today.
-    pub reviews_today: u32,
-    /// Consecutive days with a review.
-    pub streak_days: u32,
-    /// Items due now.
-    pub due_now: usize,
-    /// Items never reviewed.
-    pub new_items: usize,
-    /// Items in today's run (due plus the new ones the limits allow).
-    pub ready_today: usize,
-    /// The share of reviews remembered when asked again after a gap, in percent.
-    pub recall_percent: Option<f32>,
-    /// Reviews expected over the next seven days.
-    pub expected_next_week: f32,
-    /// Self-rating against measured recall, when there is enough data.
-    pub confidence: Option<Confidence>,
-    /// Items that keep being forgotten or take far too long, strongest first.
-    pub stubborn_total: usize,
-    /// The first few of those, by title.
-    pub stubborn: Vec<String>,
-    /// The items the user knows least.
-    pub weak_spots: Vec<WeakSpot>,
-    /// The stacks with the most due items.
-    pub busy_stacks: Vec<BusyStack>,
-}
 
 /// The share of all reviews remembered, over every gap bucket that has reviews.
 pub fn recall_of(buckets: &[RetentionBucket]) -> Option<f32> {

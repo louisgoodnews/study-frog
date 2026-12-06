@@ -1,13 +1,13 @@
-# `Confidence`
+# `ProgressMetrics`
 
 - **Kind:** struct
 - **Crate:** `studyfrog_service`
-- **Source:** `src/progress_report.rs:19`
+- **Source:** `src/progress_report/types.rs:37`
 - **Visibility:** `pub`
 
 ## Purpose
 
-How well the self-ratings agreed with the measured recall.
+Every number the analysis may quote. Empty or `None` means the vault has no such data yet.
 
 ## Notes
 

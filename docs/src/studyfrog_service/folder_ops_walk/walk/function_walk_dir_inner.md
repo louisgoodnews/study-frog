@@ -1,13 +1,13 @@
-# `walk_rel_files`
+# `walk_dir_inner`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/folder_ops_walk.rs:25`
-- **Visibility:** `pub`
+- **Source:** `src/folder_ops_walk/walk.rs:22`
+- **Visibility:** private
 
 ## Purpose
 
-Recursively list all files relative to `root` under directory `rel_dir`.
+Add the files under `dir` to `files`, as paths relative to `root`; hidden folders and `.studyfrog/` are skipped.
 
 ## Notes
 
