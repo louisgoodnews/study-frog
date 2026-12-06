@@ -1,13 +1,13 @@
-# `validate_session`
+# `rebalance_exam_schedule`
 
 - **Kind:** function
 - **Crate:** `studyfrog_calendar`
-- **Source:** `src/session.rs:134`
+- **Source:** `src/exam_schedule/rebalance.rs:12`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Why a session is not acceptable, in words for the user.
+Re-balance remaining exam blocks from `today` forward, preserving completed past blocks and carrying missed items.
 
 ## Notes
 

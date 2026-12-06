@@ -2434,9 +2434,7 @@ lines	crates/studyfrog-agent/tests/wire_providers.rs	161
 lines	crates/studyfrog-app/tests/providers_fake_server.rs	222
 lines	crates/studyfrog-app/tests/script_binary.rs	182
 lines	crates/studyfrog-app/tests/script_examples.rs	221
-lines	crates/studyfrog-calendar/src/exam_schedule.rs	171
 lines	crates/studyfrog-calendar/src/homework_query.rs	191
-lines	crates/studyfrog-calendar/src/session.rs	169
 lines	crates/studyfrog-calendar/tests/homework_query.rs	196
 lines	crates/studyfrog-config/src/app.rs	213
 lines	crates/studyfrog-config/src/app_appearance.rs	180
@@ -2483,7 +2481,6 @@ lines	crates/studyfrog-md/tests/roundtrip.rs	154
 lines	crates/studyfrog-net/src/mcp_http.rs	191
 lines	crates/studyfrog-net/src/model_download.rs	249
 lines	crates/studyfrog-net/src/sidecar_client.rs	213
-lines	crates/studyfrog-net/tests/mcp_http.rs	169
 lines	crates/studyfrog-net/tests/model_download.rs	200
 lines	crates/studyfrog-pdf/src/annotate.rs	182
 lines	crates/studyfrog-pdf/src/cache.rs	227
