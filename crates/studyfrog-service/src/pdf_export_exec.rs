@@ -46,13 +46,12 @@ fn is_hostile_path(dest: &Path, session: &VaultSession) -> Result<(), PdfExportE
         )));
     }
 
-    if let Ok(rel) = dest.strip_prefix(&session.root) {
-        let rel_str = rel.to_string_lossy();
-        if rel_str == ".studyfrog" || rel_str.starts_with(".studyfrog/") {
-            return Err(PdfExportError::HostilePath(
-                "cannot write into internal index directory".to_string(),
-            ));
-        }
+    if let Ok(rel) = dest.strip_prefix(&session.root)
+        && rel.starts_with(".studyfrog")
+    {
+        return Err(PdfExportError::HostilePath(
+            "cannot write into internal index directory".to_string(),
+        ));
     }
 
     Ok(())

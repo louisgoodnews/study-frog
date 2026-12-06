@@ -6,6 +6,7 @@ use std::path::Path;
 
 mod backup_common;
 use backup_common::{make_vault, scratch};
+use studyfrog_config::app::parse_app_settings;
 use studyfrog_service::backup::{BackupOptions, create_backup};
 use studyfrog_service::create::IdSource;
 use studyfrog_service::kanban::board_or_default;
@@ -30,7 +31,10 @@ fn a_backup_restores_the_files_the_database_and_the_settings_into_a_new_folder()
     fs::create_dir_all(&cfg).unwrap();
     fs::write(
         cfg.join("app.toml"),
-        format!("vault = \"{}\"\nreading_wpm = 300\n", vault.display()),
+        format!(
+            "vault = \"{}\"\nreading_wpm = 300\n",
+            vault.display().to_string().replace('\\', "\\\\")
+        ),
     )
     .unwrap();
     fs::write(cfg.join("secrets.toml"), "openai = \"sk-secret\"\n").unwrap();
@@ -85,7 +89,9 @@ fn a_backup_restores_the_files_the_database_and_the_settings_into_a_new_folder()
     );
     let settings = fs::read_to_string(new_cfg.join("app.toml")).unwrap();
     assert!(
-        settings.contains("reading_wpm = 300") && settings.contains(&target.display().to_string()),
+        settings.contains("reading_wpm = 300")
+            && parse_app_settings(&settings).ok().and_then(|s| s.vault)
+                == Some(target.display().to_string()),
         "{settings}"
     );
     let (restored, _) = open_vault(target.to_str().unwrap()).unwrap();

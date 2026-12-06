@@ -4,9 +4,8 @@
 
 830 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (73)
+## Backlog (72)
 
-- [BUG-0070](issues/bugs/BUG-0070-windows-backup-writes-invalid-settings-and-four-tests-fail.md) On Windows, backup writes settings with unescaped backslashes, and four service tests fail · bug · high
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) Implement a hardware survey for macOS · task · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
@@ -101,12 +100,13 @@
 
 _None._
 
-## Closed (746)
+## Closed (747)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
 - [BUG-0065](issues/bugs/BUG-0065-board-view-never-loads-no-randomness-available-error.md) Board view never loads: 'no randomness available' error · bug · high
 - [BUG-0069](issues/bugs/BUG-0069-six-ui-tests-fail-on-windows-paths-and-picture-uris.md) Six studyfrog-ui tests fail on Windows: backslash paths in control lines and picture URIs · bug · high
+- [BUG-0070](issues/bugs/BUG-0070-windows-backup-writes-invalid-settings-and-four-tests-fail.md) On Windows, backup writes settings with unescaped backslashes, and four service tests fail · bug · high
 - [EPIC-085](issues/epics/EPIC-085-adopt-the-agentic-starter-structure.md) Adopt the agentic starter structure · epic · high
 - [GAP-013](issues/gaps/GAP-013-piper-voice-licence-conflict.md) The Piper German voice has conflicting licence statements (CC0 model card, MIT repository tag) · gap · high
 - [STORY-0320](issues/stories/STORY-0320-speech-model-chooser-in-the-gui.md) Let the user choose the speech-to-text model in the GUI, Parakeet recommended, Whisper as alternative and fallback · story · high

@@ -52,7 +52,7 @@ fn walk_dir_inner(root: &Path, dir: &Path, files: &mut Vec<String>) -> Result<()
                 .strip_prefix(root)
                 .map_err(|e| ServiceError::Io(e.to_string()))?
                 .to_string_lossy()
-                .into_owned();
+                .replace(std::path::MAIN_SEPARATOR, "/");
             if !rel.starts_with(".studyfrog/") {
                 files.push(rel);
             }
