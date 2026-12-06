@@ -2522,7 +2522,6 @@ lines	crates/studyfrog-rehearsal/tests/exam_format.rs	152
 lines	crates/studyfrog-rehearsal/tests/learn_graph.rs	244
 lines	crates/studyfrog-rehearsal/tests/match_debrief.rs	213
 lines	crates/studyfrog-rehearsal/tests/match_mode.rs	205
-lines	crates/studyfrog-rehearsal/tests/memory.rs	175
 lines	crates/studyfrog-rehearsal/tests/pacing.rs	250
 lines	crates/studyfrog-rehearsal/tests/phase2_modes.rs	174
 lines	crates/studyfrog-rehearsal/tests/queue_orders.rs	172
