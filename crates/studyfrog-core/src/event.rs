@@ -6,36 +6,9 @@
 use crate::review::{Rating, rating_from_value, rating_value};
 use crate::uid::Uid;
 
-/// How hard the user found an item, marked while it is on screen. Separate from the rating, which
-/// is about recall; this is about how the item felt.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Difficulty {
-    /// Easy.
-    Easy,
-    /// Neither.
-    Medium,
-    /// Difficult.
-    Difficult,
-}
+mod difficulty;
 
-/// Persisted and displayed name of a difficulty mark.
-pub fn difficulty_name(d: Difficulty) -> &'static str {
-    match d {
-        Difficulty::Easy => "easy",
-        Difficulty::Medium => "medium",
-        Difficulty::Difficult => "difficult",
-    }
-}
-
-/// Parse a persisted difficulty name.
-pub fn difficulty_from_name(name: &str) -> Option<Difficulty> {
-    match name {
-        "easy" => Some(Difficulty::Easy),
-        "medium" => Some(Difficulty::Medium),
-        "difficult" => Some(Difficulty::Difficult),
-        _ => None,
-    }
-}
+pub use difficulty::{Difficulty, difficulty_from_name, difficulty_name};
 
 /// What happened. Payloads are only where the spec needs them.
 #[derive(Debug, Clone, PartialEq)]

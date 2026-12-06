@@ -1,6 +1,15 @@
 //! How the application looks and starts: theme, size, density, colours, motion, the start screen and the window.
 //! Plain data kept per user in `app.toml`; the names are the words written there.
 
+mod defaults;
+mod names;
+
+pub use defaults::appearance_default;
+pub use names::{
+    ACCENT_LIST, accent_from_name, accent_name, density_from_name, density_name, start_from_name,
+    start_name, theme_from_name, theme_name,
+};
+
 /// Which theme to use.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ThemeChoice {
@@ -110,31 +119,6 @@ pub const ZOOM_RANGE: std::ops::RangeInclusive<u16> = 50..=300;
 /// What the config file accepts for the text size, in percent.
 pub const TEXT_RANGE: std::ops::RangeInclusive<u16> = 70..=200;
 
-/// The defaults: the system's theme, 100 percent, comfortable, blue, Home.
-pub fn appearance_default() -> Appearance {
-    Appearance {
-        theme: ThemeChoice::default(),
-        zoom: 100,
-        text: 100,
-        density: Density::default(),
-        accent: Accent::default(),
-        high_contrast: false,
-        reduced_motion: false,
-        start: StartScreen::default(),
-        last_screen: None,
-        sidebar_folded: false,
-        zen_in_runs: false,
-        remember_window: true,
-        window: None,
-    }
-}
-
-impl Default for Appearance {
-    fn default() -> Self {
-        appearance_default()
-    }
-}
-
 /// The step before (`-1`) or after (`1`) `current` in `steps`; stays at the ends and snaps to the nearest step
 /// when `current` is not one of them.
 pub fn step_of(steps: &[u16], current: u16, by: i8) -> u16 {
@@ -147,82 +131,4 @@ pub fn step_of(steps: &[u16], current: u16, by: i8) -> u16 {
         .saturating_add_signed(isize::from(by))
         .min(steps.len() - 1);
     steps[at]
-}
-
-fn pick<T: Copy>(names: &[(T, &str)], name: &str) -> Option<T> {
-    names.iter().find(|(_, n)| *n == name).map(|(v, _)| *v)
-}
-
-fn word<T: Copy + PartialEq>(names: &[(T, &'static str)], value: T) -> &'static str {
-    names
-        .iter()
-        .find(|(v, _)| *v == value)
-        .map_or("", |(_, n)| n)
-}
-
-const THEMES: [(ThemeChoice, &str); 3] = [
-    (ThemeChoice::System, "system"),
-    (ThemeChoice::Dark, "dark"),
-    (ThemeChoice::Light, "light"),
-];
-const DENSITIES: [(Density, &str); 3] = [
-    (Density::Compact, "compact"),
-    (Density::Comfortable, "comfortable"),
-    (Density::Spacious, "spacious"),
-];
-const ACCENTS: [(Accent, &str); 6] = [
-    (Accent::Blue, "blue"),
-    (Accent::Green, "green"),
-    (Accent::Purple, "purple"),
-    (Accent::Orange, "orange"),
-    (Accent::Pink, "pink"),
-    (Accent::Teal, "teal"),
-];
-const STARTS: [(StartScreen, &str); 3] = [
-    (StartScreen::Home, "home"),
-    (StartScreen::Library, "library"),
-    (StartScreen::Last, "last"),
-];
-
-/// Every accent, in the order they are offered.
-pub const ACCENT_LIST: [Accent; 6] = [
-    Accent::Blue,
-    Accent::Green,
-    Accent::Purple,
-    Accent::Orange,
-    Accent::Pink,
-    Accent::Teal,
-];
-
-/// The word written in `app.toml`.
-pub fn theme_name(v: ThemeChoice) -> &'static str {
-    word(&THEMES, v)
-}
-/// The theme for a word.
-pub fn theme_from_name(n: &str) -> Option<ThemeChoice> {
-    pick(&THEMES, n)
-}
-/// The word written in `app.toml`.
-pub fn density_name(v: Density) -> &'static str {
-    word(&DENSITIES, v)
-}
-/// The density for a word.
-pub fn density_from_name(n: &str) -> Option<Density> {
-    pick(&DENSITIES, n)
-}
-/// The word written in `app.toml`.
-pub fn accent_name(v: Accent) -> &'static str {
-    word(&ACCENTS, v)
-}
-/// The accent for a word.
-pub fn accent_from_name(n: &str) -> Option<Accent> {
-    pick(&ACCENTS, n)
-}
-/// The word written in `app.toml`.
-pub fn start_name(v: StartScreen) -> &'static str {
-    word(&STARTS, v)
-}
-/// The start screen for a word.
-pub fn start_from_name(n: &str) -> Option<StartScreen> {
-    pick(&STARTS, n)
 }
