@@ -2,7 +2,7 @@
 
 - **Kind:** const
 - **Crate:** `repo_lint`
-- **Source:** `src/bench_compare.rs:14`
+- **Source:** `src/bench_compare.rs:26`
 - **Visibility:** `pub`
 
 ## Purpose

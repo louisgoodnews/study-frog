@@ -1,13 +1,13 @@
-# `verdict_of`
+# `next_index`
 
 - **Kind:** function
 - **Crate:** `repo_lint`
-- **Source:** `src/bench_compare.rs:128`
-- **Visibility:** `pub`
+- **Source:** `src/bench_compare/bootstrap.rs:33`
+- **Visibility:** private
 
 ## Purpose
 
-The decision, given the ratio, its interval and the effect-size floor.
+xorshift64* step, returning an index below `len`. `state` must not be zero.
 
 ## Notes
 
