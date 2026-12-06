@@ -958,8 +958,6 @@ doc	crates/studyfrog-store/src/homework_toml.rs	Step
 doc	crates/studyfrog-store/src/homework_toml.rs	corrupt
 doc	crates/studyfrog-store/src/homework_toml.rs	entry_of
 doc	crates/studyfrog-store/src/homework_toml.rs	item_of
-doc	crates/studyfrog-store/src/index.rs	UPSERT_FILE
-doc	crates/studyfrog-store/src/index.rs	has_diary
 doc	crates/studyfrog-store/src/index_item.rs	write_item
 doc	crates/studyfrog-store/src/index_item.rs	write_links
 doc	crates/studyfrog-store/src/index_item.rs	write_tags
@@ -2701,7 +2699,6 @@ lines	crates/studyfrog-store/src/diary_query.rs	231
 lines	crates/studyfrog-store/src/exam_plan.rs	228
 lines	crates/studyfrog-store/src/format_compare.rs	194
 lines	crates/studyfrog-store/src/homework.rs	238
-lines	crates/studyfrog-store/src/index.rs	170
 lines	crates/studyfrog-store/src/items.rs	234
 lines	crates/studyfrog-store/src/overview.rs	195
 lines	crates/studyfrog-store/src/pdf_index.rs	188
@@ -4029,8 +4026,6 @@ page	crates/studyfrog-store/src/homework_toml.rs	Step
 page	crates/studyfrog-store/src/homework_toml.rs	corrupt
 page	crates/studyfrog-store/src/homework_toml.rs	entry_of
 page	crates/studyfrog-store/src/homework_toml.rs	item_of
-page	crates/studyfrog-store/src/index.rs	UPSERT_FILE
-page	crates/studyfrog-store/src/index.rs	has_diary
 page	crates/studyfrog-store/src/index_item.rs	write_item
 page	crates/studyfrog-store/src/index_item.rs	write_links
 page	crates/studyfrog-store/src/index_item.rs	write_tags
