@@ -1,13 +1,13 @@
-# `insert_outcome_row`
+# `kind_name`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/format_compare.rs:125`
-- **Visibility:** `pub`
+- **Source:** `src/format_outcome.rs:21`
+- **Visibility:** private
 
 ## Purpose
 
-Log one outcome.
+The persisted word of an outcome kind.
 
 ## Notes
 

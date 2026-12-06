@@ -1,13 +1,13 @@
-# `kind_name`
+# `insert_outcome`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/format_compare.rs:93`
-- **Visibility:** private
+- **Source:** `src/format_outcome.rs:74`
+- **Visibility:** `pub`
 
 ## Purpose
 
-The persisted word of an outcome kind.
+Record whether an item was right on the first try in its assigned format, with no run and no latency.
 
 ## Notes
 

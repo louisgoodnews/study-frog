@@ -2,7 +2,7 @@
 
 - **Kind:** enum
 - **Crate:** `studyfrog_store`
-- **Source:** `src/format_compare.rs:85`
+- **Source:** `src/format_outcome.rs:13`
 - **Visibility:** `pub`
 
 ## Purpose

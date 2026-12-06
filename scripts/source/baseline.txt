@@ -2689,7 +2689,6 @@ lines	crates/studyfrog-store/src/classroom_read.rs	228
 lines	crates/studyfrog-store/src/classroom_write.rs	205
 lines	crates/studyfrog-store/src/diary_query.rs	231
 lines	crates/studyfrog-store/src/exam_plan.rs	228
-lines	crates/studyfrog-store/src/format_compare.rs	194
 lines	crates/studyfrog-store/src/homework.rs	238
 lines	crates/studyfrog-store/src/items.rs	234
 lines	crates/studyfrog-store/src/rag_store.rs	188

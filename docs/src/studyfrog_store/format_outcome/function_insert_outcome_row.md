@@ -1,13 +1,13 @@
-# `insert_outcome`
+# `insert_outcome_row`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/format_compare.rs:146`
+- **Source:** `src/format_outcome.rs:53`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Record whether an item was right on the first try in its assigned format, with no run and no latency.
+Log one outcome.
 
 ## Notes
 
