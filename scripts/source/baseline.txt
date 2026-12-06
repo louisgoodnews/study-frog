@@ -223,7 +223,6 @@ doc	crates/studyfrog-md/src/build_diary.rs	parse_standard_ratings
 doc	crates/studyfrog-md/src/build_diary.rs	text_ok
 doc	crates/studyfrog-md/src/build_diary.rs	timestamp
 doc	crates/studyfrog-md/src/build_diary.rs	uid_list
-doc	crates/studyfrog-md/src/cloze.rs	highlight
 doc	crates/studyfrog-md/src/comments.rs	RawComment
 doc	crates/studyfrog-md/src/comments.rs	RawCommentsWrapper
 doc	crates/studyfrog-md/src/comments.rs	entries
@@ -2474,7 +2473,6 @@ lines	crates/studyfrog-graph/tests/quadtree.rs	196
 lines	crates/studyfrog-md/src/blocks_build.rs	241
 lines	crates/studyfrog-md/src/build.rs	175
 lines	crates/studyfrog-md/src/build_diary.rs	249
-lines	crates/studyfrog-md/src/cloze.rs	160
 lines	crates/studyfrog-md/src/doc.rs	232
 lines	crates/studyfrog-md/src/highlight.rs	203
 lines	crates/studyfrog-md/src/highlight_words.rs	173
@@ -2482,10 +2480,8 @@ lines	crates/studyfrog-md/src/inline_cards.rs	212
 lines	crates/studyfrog-md/src/occlusion.rs	226
 lines	crates/studyfrog-md/src/render.rs	160
 lines	crates/studyfrog-md/tests/blocks.rs	230
-lines	crates/studyfrog-md/tests/cloze.rs	152
 lines	crates/studyfrog-md/tests/diary.rs	210
 lines	crates/studyfrog-md/tests/parse.rs	229
-lines	crates/studyfrog-md/tests/roundtrip.rs	154
 lines	crates/studyfrog-net/src/http_req.rs	160
 lines	crates/studyfrog-net/src/mcp_http.rs	191
 lines	crates/studyfrog-net/src/model_download.rs	249
@@ -3302,7 +3298,6 @@ page	crates/studyfrog-md/src/build_diary.rs	parse_standard_ratings
 page	crates/studyfrog-md/src/build_diary.rs	text_ok
 page	crates/studyfrog-md/src/build_diary.rs	timestamp
 page	crates/studyfrog-md/src/build_diary.rs	uid_list
-page	crates/studyfrog-md/src/cloze.rs	highlight
 page	crates/studyfrog-md/src/comments.rs	RawComment
 page	crates/studyfrog-md/src/comments.rs	RawCommentsWrapper
 page	crates/studyfrog-md/src/comments.rs	entries
