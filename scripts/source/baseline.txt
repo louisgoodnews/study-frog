@@ -2466,8 +2466,6 @@ lines	crates/studyfrog-calendar/src/session.rs	169
 lines	crates/studyfrog-calendar/tests/homework_query.rs	196
 lines	crates/studyfrog-calendar/tests/recurrence_examples.rs	162
 lines	crates/studyfrog-calendar/tests/timetable.rs	156
-lines	crates/studyfrog-candle/tests/common/mod.rs	245
-lines	crates/studyfrog-candle/tests/minilm.rs	197
 lines	crates/studyfrog-config/src/app.rs	213
 lines	crates/studyfrog-config/src/app_appearance.rs	180
 lines	crates/studyfrog-config/src/pdf_ink.rs	244
