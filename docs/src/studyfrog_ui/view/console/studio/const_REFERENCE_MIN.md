@@ -1,13 +1,13 @@
-# `save_rehearsal_doc_msg`
+# `REFERENCE_MIN`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/exec_doc.rs:45`
-- **Visibility:** `pub`
+- **Source:** `src/view/console/studio.rs:17`
+- **Visibility:** private
 
 ## Purpose
 
-Write an edited document from rehearsal.
+The least width the reference panel takes when it is resized.
 
 ## Notes
 

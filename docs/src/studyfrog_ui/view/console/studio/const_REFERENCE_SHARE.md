@@ -2,7 +2,7 @@
 
 - **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/console.rs:93`
+- **Source:** `src/view/console/studio.rs:15`
 - **Visibility:** private
 
 ## Purpose

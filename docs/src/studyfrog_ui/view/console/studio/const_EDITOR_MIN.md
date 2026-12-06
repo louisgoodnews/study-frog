@@ -1,13 +1,13 @@
-# `STUDIO_MIN_HEIGHT`
+# `EDITOR_MIN`
 
 - **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/console.rs:91`
+- **Source:** `src/view/console/studio.rs:19`
 - **Visibility:** private
 
 ## Purpose
 
-The least height of the editor and reference band, so the editor still shows a few lines.
+The least width the editor keeps beside the reference.
 
 ## Notes
 

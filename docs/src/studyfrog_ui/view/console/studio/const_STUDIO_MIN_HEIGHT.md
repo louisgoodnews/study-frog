@@ -1,13 +1,13 @@
-# `append_rehearsal_comment_msg`
+# `STUDIO_MIN_HEIGHT`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/exec_doc.rs:63`
-- **Visibility:** `pub`
+- **Source:** `src/view/console/studio.rs:13`
+- **Visibility:** private
 
 ## Purpose
 
-Append a comment to an item during rehearsal.
+The least height of the editor and reference band, so the editor still shows a few lines.
 
 ## Notes
 

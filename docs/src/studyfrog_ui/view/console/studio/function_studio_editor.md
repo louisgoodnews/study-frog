@@ -2,8 +2,8 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/console.rs:101`
-- **Visibility:** private
+- **Source:** `src/view/console/studio.rs:24`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 

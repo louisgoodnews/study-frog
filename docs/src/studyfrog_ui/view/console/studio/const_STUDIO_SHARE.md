@@ -1,13 +1,13 @@
-# `load_rehearsal_doc_msg`
+# `STUDIO_SHARE`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/exec_doc.rs:33`
-- **Visibility:** `pub`
+- **Source:** `src/view/console/studio.rs:11`
+- **Visibility:** private
 
 ## Purpose
 
-Read a document for editing during rehearsal.
+The share of the height the editor and the reference take; the output pane below keeps the rest.
 
 ## Notes
 

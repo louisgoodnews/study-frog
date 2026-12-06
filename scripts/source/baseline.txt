@@ -1764,8 +1764,6 @@ doc	crates/studyfrog-ui/src/view/classroom_tasks.rs	section
 doc	crates/studyfrog-ui/src/view/classroom_tasks.rs	send
 doc	crates/studyfrog-ui/src/view/console.rs	DESCRIPTION
 doc	crates/studyfrog-ui/src/view/console.rs	HINT
-doc	crates/studyfrog-ui/src/view/console.rs	REFERENCE_MIN
-doc	crates/studyfrog-ui/src/view/console.rs	editor_column
 doc	crates/studyfrog-ui/src/view/console.rs	singleline_input
 doc	crates/studyfrog-ui/src/view/console.rs	studio_tab_bar
 doc	crates/studyfrog-ui/src/view/console/code/layout.rs	colour
@@ -2773,7 +2771,6 @@ lines	crates/studyfrog-ui/src/exec/areas.rs	187
 lines	crates/studyfrog-ui/src/exec/classroom.rs	209
 lines	crates/studyfrog-ui/src/exec_agent.rs	233
 lines	crates/studyfrog-ui/src/exec_diary.rs	170
-lines	crates/studyfrog-ui/src/exec_doc.rs	157
 lines	crates/studyfrog-ui/src/exec_folders.rs	222
 lines	crates/studyfrog-ui/src/exec_import.rs	178
 lines	crates/studyfrog-ui/src/exec_pdf.rs	248
@@ -2863,7 +2860,6 @@ lines	crates/studyfrog-ui/src/view/choice_editor.rs	229
 lines	crates/studyfrog-ui/src/view/classroom_chat.rs	186
 lines	crates/studyfrog-ui/src/view/classroom_drawer.rs	209
 lines	crates/studyfrog-ui/src/view/classroom_tasks.rs	158
-lines	crates/studyfrog-ui/src/view/console.rs	157
 lines	crates/studyfrog-ui/src/view/console/code.rs	176
 lines	crates/studyfrog-ui/src/view/console/jobs.rs	231
 lines	crates/studyfrog-ui/src/view/contrast.rs	179
@@ -4834,8 +4830,6 @@ page	crates/studyfrog-ui/src/view/classroom_tasks.rs	section
 page	crates/studyfrog-ui/src/view/classroom_tasks.rs	send
 page	crates/studyfrog-ui/src/view/console.rs	DESCRIPTION
 page	crates/studyfrog-ui/src/view/console.rs	HINT
-page	crates/studyfrog-ui/src/view/console.rs	REFERENCE_MIN
-page	crates/studyfrog-ui/src/view/console.rs	editor_column
 page	crates/studyfrog-ui/src/view/console.rs	singleline_input
 page	crates/studyfrog-ui/src/view/console.rs	studio_tab_bar
 page	crates/studyfrog-ui/src/view/console/code/layout.rs	colour
