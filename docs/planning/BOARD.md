@@ -4,7 +4,7 @@
 
 829 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (74)
+## Backlog (73)
 
 - [BUG-0068](issues/bugs/BUG-0068-ollama-model-fit-cannot-be-determined-on-local-hardware.md) Local Ollama agents: the model fit for this computer cannot be determined · bug · high
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
@@ -18,7 +18,6 @@
 - [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) 2,534 top-level items have no doc comment or source page · gap · medium
 - [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules · story · medium
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
-- [STORY-0271](issues/stories/STORY-0271-adr-speech-runtime.md) ADR: speech runtime, candle against sherpa-onnx · story · medium
 - [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) Ask to keep or discard when cancelling a create dialog · story · medium
 - [STORY-0274](issues/stories/STORY-0274-localize-studyfrog-into-english.md) Localize StudyFrog into English · story · medium
 - [STORY-0275](issues/stories/STORY-0275-localize-studyfrog-into-german.md) Localize StudyFrog into German · story · medium
@@ -102,7 +101,7 @@
 
 _None._
 
-## Closed (744)
+## Closed (745)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -530,6 +529,7 @@ _None._
 - [STORY-0265](issues/stories/STORY-0265-pinch-zoom-and-pan-on-the-pdf-viewer.md) Pinch zoom and one-finger pan on the PDF viewer · story · medium
 - [STORY-0266](issues/stories/STORY-0266-writing-mode-with-touch-and-pen.md) Writing mode: pen or finger writes without scrolling the page · story · medium
 - [STORY-0269](issues/stories/STORY-0269-spike-parakeet-tdt-v3-through-sherpa-onnx.md) Spike: Parakeet TDT v3 through sherpa-onnx · story · medium
+- [STORY-0271](issues/stories/STORY-0271-adr-speech-runtime.md) ADR: speech runtime, candle against sherpa-onnx · story · medium
 - [TASK-0001](issues/tasks/TASK-0001-convert-to-cargo-workspace.md) Convert to Cargo workspace · task · medium
 - [TASK-0002](issues/tasks/TASK-0002-create-crate-skeletons-with-doc-comments.md) Create crate skeletons with doc comments · task · medium
 - [TASK-0003](issues/tasks/TASK-0003-dependency-direction-check-script.md) Dependency-direction check script · task · medium

@@ -110,6 +110,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **`scripts/board.sh`, `scripts/priority-list.sh`, `scripts/check-issues.sh` and the matching `tools/repo-lint` modules (`TASK-0319`)**: replaced by `scripts/planning/planning.py`.
 
 ### Changed
+- **Speech runtime ADR revised, still Proposed (`STORY-0271`, `docs/adr/0016-speech-runtime.md`)**: the product now runs sherpa-onnx for English read-aloud, so the "nothing calls the runtime" claim is corrected; the push-to-talk latency is stated as RTF times with no budget set; the German WER point is left open with the measurement that would settle it; the speech output figures cite the English Kokoro results.
 - **The work-in-progress limit is ten items, not three (DEC-0017)**: `tools/repo-lint` counts stories, tasks, subtasks and bugs in `in_progress` against ten; epics stay outside the count (DEC-0001). `BOARD.md` headings read `(n/10)`.
 
 ### Added

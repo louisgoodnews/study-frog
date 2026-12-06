@@ -223,7 +223,7 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 - Target: not set
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · ready · 4/5 stories closed
-- [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · backlog · 3/11 stories closed
+- [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · backlog · 4/11 stories closed
 - [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · backlog · 3/6 stories closed
 
 ## [MS-023](milestones/MS-023-agentic-starter-structure.md) Agentic starter structure
