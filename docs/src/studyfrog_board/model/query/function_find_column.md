@@ -1,13 +1,13 @@
-# `MoveMode`
+# `find_column`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:42`
+- **Source:** `src/model/query.rs:15`
 - **Visibility:** `pub`
 
 ## Purpose
 
-How strictly WIP limits are applied when cards enter a column.
+Index of a column.
 
 ## Notes
 

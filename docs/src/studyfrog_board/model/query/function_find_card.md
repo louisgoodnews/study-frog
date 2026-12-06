@@ -1,13 +1,13 @@
-# `card_new`
+# `find_card`
 
 - **Kind:** function
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:109`
+- **Source:** `src/model/query.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A new card with no notes, stack or estimate.
+Locate a card.
 
 ## Notes
 

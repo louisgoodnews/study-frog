@@ -1,13 +1,13 @@
-# `over_limit`
+# `BoardError`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:100`
+- **Source:** `src/model/types.rs:51`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Ids of the columns that are over their limit.
+Why an operation was refused. The board is unchanged.
 
 ## Notes
 

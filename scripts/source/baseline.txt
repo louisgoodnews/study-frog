@@ -2460,8 +2460,6 @@ lines	crates/studyfrog-agent/tests/wire_providers.rs	161
 lines	crates/studyfrog-app/tests/providers_fake_server.rs	222
 lines	crates/studyfrog-app/tests/script_binary.rs	182
 lines	crates/studyfrog-app/tests/script_examples.rs	221
-lines	crates/studyfrog-board/src/model.rs	158
-lines	crates/studyfrog-board/tests/board.rs	220
 lines	crates/studyfrog-calendar/src/exam_schedule.rs	171
 lines	crates/studyfrog-calendar/src/homework_query.rs	191
 lines	crates/studyfrog-calendar/src/session.rs	169

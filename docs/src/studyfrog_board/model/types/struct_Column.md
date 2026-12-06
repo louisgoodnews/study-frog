@@ -1,13 +1,13 @@
-# `BoardError`
+# `Column`
 
-- **Kind:** enum
+- **Kind:** struct
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:51`
+- **Source:** `src/model/types.rs:22`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Why an operation was refused. The board is unchanged.
+A column and the cards in it, top first.
 
 ## Notes
 

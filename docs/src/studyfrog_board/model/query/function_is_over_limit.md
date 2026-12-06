@@ -1,13 +1,13 @@
-# `Column`
+# `is_over_limit`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:22`
+- **Source:** `src/model/query.rs:25`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A column and the cards in it, top first.
+True when the column holds more cards than its limit.
 
 ## Notes
 

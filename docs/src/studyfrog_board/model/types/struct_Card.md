@@ -2,7 +2,7 @@
 
 - **Kind:** struct
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:7`
+- **Source:** `src/model/types.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose

@@ -1,13 +1,13 @@
-# `Place`
+# `board_default`
 
-- **Kind:** type
+- **Kind:** function
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:74`
+- **Source:** `src/model/build.rs:18`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Where a card is: (column index, index in the column).
+The default board: Backlog, Doing (limit 3), Review, Done. `ids` names the four columns.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `Board`
+# `describe_error`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:35`
+- **Source:** `src/model/describe.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A kanban board: columns from left to right.
+A refusal in words for the user.
 
 ## Notes
 

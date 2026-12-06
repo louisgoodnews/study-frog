@@ -1,13 +1,13 @@
-# `board_default`
+# `MoveMode`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:120`
+- **Source:** `src/model/types.rs:42`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The default board: Backlog, Doing (limit 3), Review, Done. `ids` names the four columns.
+How strictly WIP limits are applied when cards enter a column.
 
 ## Notes
 

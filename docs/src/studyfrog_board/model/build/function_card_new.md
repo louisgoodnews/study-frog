@@ -1,13 +1,13 @@
-# `describe_error`
+# `card_new`
 
 - **Kind:** function
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:138`
+- **Source:** `src/model/build.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A refusal in words for the user.
+A new card with no notes, stack or estimate.
 
 ## Notes
 

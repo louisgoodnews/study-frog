@@ -1,13 +1,13 @@
-# `find_card`
+# `over_limit`
 
 - **Kind:** function
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:77`
+- **Source:** `src/model/query.rs:30`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Locate a card.
+Ids of the columns that are over their limit.
 
 ## Notes
 

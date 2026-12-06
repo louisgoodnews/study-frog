@@ -1,13 +1,13 @@
-# `find_column`
+# `Place`
 
-- **Kind:** function
+- **Kind:** type
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:85`
+- **Source:** `src/model/types.rs:74`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Index of a column.
+Where a card is: (column index, index in the column).
 
 ## Notes
 

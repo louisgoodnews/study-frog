@@ -1,13 +1,13 @@
-# `is_over_limit`
+# `card_count`
 
 - **Kind:** function
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:95`
+- **Source:** `src/model/query.rs:20`
 - **Visibility:** `pub`
 
 ## Purpose
 
-True when the column holds more cards than its limit.
+Total number of cards.
 
 ## Notes
 

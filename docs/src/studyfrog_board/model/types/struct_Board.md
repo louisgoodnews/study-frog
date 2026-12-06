@@ -1,13 +1,13 @@
-# `card_count`
+# `Board`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_board`
-- **Source:** `src/model.rs:90`
+- **Source:** `src/model/types.rs:35`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Total number of cards.
+A kanban board: columns from left to right.
 
 ## Notes
 
