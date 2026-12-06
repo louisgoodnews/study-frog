@@ -1,13 +1,13 @@
-# `Installed`
+# `installed_of`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/ollama/client.rs:29`
-- **Visibility:** `pub`
+- **Source:** `src/ollama/client/parse.rs:35`
+- **Visibility:** private
 
 ## Purpose
 
-A model the service has.
+One model from an entry of the `models` list; `None` when the entry has no name.
 
 ## Notes
 

@@ -681,7 +681,6 @@ doc	crates/studyfrog-service/src/ollama/audit_parse.rs	MIB
 doc	crates/studyfrog-service/src/ollama/audit_parse.rs	mib
 doc	crates/studyfrog-service/src/ollama/catalog.rs	RawCatalog
 doc	crates/studyfrog-service/src/ollama/catalog.rs	RawModel
-doc	crates/studyfrog-service/src/ollama/client.rs	installed_of
 doc	crates/studyfrog-service/src/ollama/fit.rs	reason_of
 doc	crates/studyfrog-service/src/ollama/fit.rs	share
 doc	crates/studyfrog-service/src/ollama/guide.rs	step
@@ -776,7 +775,6 @@ doc	crates/studyfrog-service/src/stack_mark.rs	io
 doc	crates/studyfrog-service/src/stack_mark.rs	walk_normal
 doc	crates/studyfrog-service/src/stack_mark_plan.rs	count_goals
 doc	crates/studyfrog-service/src/stack_summary.rs	DAY_MS
-doc	crates/studyfrog-service/src/stack_summary.rs	feed
 doc	crates/studyfrog-service/src/stack_summary.rs	status_of
 doc	crates/studyfrog-service/src/stack_tree.rs	DAY_MS
 doc	crates/studyfrog-service/src/stack_tree.rs	own_deadlines
@@ -2600,7 +2598,6 @@ lines	crates/studyfrog-service/src/library_rows.rs	196
 lines	crates/studyfrog-service/src/match_pairs.rs	178
 lines	crates/studyfrog-service/src/mcp_client_io.rs	238
 lines	crates/studyfrog-service/src/mcp_undo.rs	171
-lines	crates/studyfrog-service/src/ollama/client.rs	162
 lines	crates/studyfrog-service/src/pdf_export_doc.rs	195
 lines	crates/studyfrog-service/src/pdf_export_exec.rs	181
 lines	crates/studyfrog-service/src/pdf_export_scope.rs	187
@@ -2618,7 +2615,6 @@ lines	crates/studyfrog-service/src/scripting/config.rs	181
 lines	crates/studyfrog-service/src/scripting/jobs.rs	201
 lines	crates/studyfrog-service/src/session.rs	162
 lines	crates/studyfrog-service/src/stack_mark.rs	174
-lines	crates/studyfrog-service/src/stack_summary.rs	164
 lines	crates/studyfrog-service/src/track.rs	244
 lines	crates/studyfrog-service/src/xfer_adapters.rs	242
 lines	crates/studyfrog-service/src/xfer_anki.rs	193
@@ -3746,7 +3742,6 @@ page	crates/studyfrog-service/src/ollama/audit_parse.rs	MIB
 page	crates/studyfrog-service/src/ollama/audit_parse.rs	mib
 page	crates/studyfrog-service/src/ollama/catalog.rs	RawCatalog
 page	crates/studyfrog-service/src/ollama/catalog.rs	RawModel
-page	crates/studyfrog-service/src/ollama/client.rs	installed_of
 page	crates/studyfrog-service/src/ollama/fit.rs	reason_of
 page	crates/studyfrog-service/src/ollama/fit.rs	share
 page	crates/studyfrog-service/src/ollama/guide.rs	step
@@ -3841,7 +3836,6 @@ page	crates/studyfrog-service/src/stack_mark.rs	io
 page	crates/studyfrog-service/src/stack_mark.rs	walk_normal
 page	crates/studyfrog-service/src/stack_mark_plan.rs	count_goals
 page	crates/studyfrog-service/src/stack_summary.rs	DAY_MS
-page	crates/studyfrog-service/src/stack_summary.rs	feed
 page	crates/studyfrog-service/src/stack_summary.rs	status_of
 page	crates/studyfrog-service/src/stack_tree.rs	DAY_MS
 page	crates/studyfrog-service/src/stack_tree.rs	own_deadlines

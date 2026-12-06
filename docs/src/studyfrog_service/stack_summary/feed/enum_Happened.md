@@ -2,7 +2,7 @@
 
 - **Kind:** enum
 - **Crate:** `studyfrog_service`
-- **Source:** `src/stack_summary.rs:27`
+- **Source:** `src/stack_summary/feed.rs:13`
 - **Visibility:** `pub`
 
 ## Purpose

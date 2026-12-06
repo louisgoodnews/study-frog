@@ -1,13 +1,13 @@
-# `parse_tags`
+# `FEED`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_service`
-- **Source:** `src/ollama/client.rs:77`
+- **Source:** `src/stack_summary/feed.rs:9`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The models from `/api/tags`.
+Most entries of the activity feed.
 
 ## Notes
 
