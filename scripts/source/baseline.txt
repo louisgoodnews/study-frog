@@ -2533,7 +2533,6 @@ lines	crates/studyfrog-rehearsal/tests/queue_orders.rs	172
 lines	crates/studyfrog-rehearsal/tests/queue_priority.rs	152
 lines	crates/studyfrog-rehearsal/tests/reading.rs	176
 lines	crates/studyfrog-report/benches/analytics.rs	210
-lines	crates/studyfrog-report/src/backtest.rs	156
 lines	crates/studyfrog-report/src/bio.rs	184
 lines	crates/studyfrog-report/src/calibration.rs	184
 lines	crates/studyfrog-report/src/calibration_types.rs	179

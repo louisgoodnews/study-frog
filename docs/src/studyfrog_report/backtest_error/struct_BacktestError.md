@@ -2,7 +2,7 @@
 
 - **Kind:** struct
 - **Crate:** `studyfrog_report`
-- **Source:** `src/backtest.rs:25`
+- **Source:** `src/backtest_error.rs:5`
 - **Visibility:** `pub`
 
 ## Purpose
