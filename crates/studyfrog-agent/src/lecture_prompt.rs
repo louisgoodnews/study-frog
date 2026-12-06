@@ -3,6 +3,11 @@
 //! Each builder returns exactly one system message (the persona and task) and one user message
 //! (the material and conversation). The system text never carries another persona's instructions.
 
+mod context;
+
+pub(crate) use context::render_context;
+use context::{or_none, push_lines, push_material};
+
 /// Who a prompt message is addressed to.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PromptRole {
@@ -82,6 +87,7 @@ pub fn summary_messages(
     ]
 }
 
+/// The system text for one teacher turn: the persona, the classroom rules and the task for `step`.
 fn teacher_system(teacher: &str, step: TeacherMove) -> String {
     let task = match step {
         TeacherMove::NextSegment => {
@@ -102,49 +108,7 @@ fn teacher_system(teacher: &str, step: TeacherMove) -> String {
     )
 }
 
-/// The shared user-message body: material, summary and recent conversation. Used by every builder
-/// that reads the lecture, so each persona sees the same facts.
-pub(crate) fn render_context(material: &[&str], summary: &str, turns: &[Line<'_>]) -> String {
-    let mut out = String::from("Lecture material:\n");
-    push_material(&mut out, material);
-    out.push_str("\n\nSummary so far:\n");
-    out.push_str(or_none(summary));
-    out.push_str("\n\nRecent conversation:\n");
-    push_lines(&mut out, turns);
-    out
-}
-
-fn push_material(out: &mut String, material: &[&str]) {
-    let parts: Vec<&str> = material.iter().copied().filter(|m| !m.is_empty()).collect();
-    if parts.is_empty() {
-        out.push_str("(no material)");
-    } else {
-        out.push_str(&parts.join("\n---\n"));
-    }
-}
-
-fn push_lines(out: &mut String, turns: &[Line<'_>]) {
-    if turns.is_empty() {
-        out.push_str("(none yet)");
-    }
-    for (i, t) in turns.iter().enumerate() {
-        if i > 0 {
-            out.push('\n');
-        }
-        out.push_str(t.speaker);
-        out.push_str(": ");
-        out.push_str(t.text);
-    }
-}
-
-fn or_none(text: &str) -> &str {
-    if text.trim().is_empty() {
-        "(none yet)"
-    } else {
-        text
-    }
-}
-
+/// Wraps a role and text into a [`PromptMessage`].
 fn message(role: PromptRole, content: String) -> PromptMessage {
     PromptMessage { role, content }
 }

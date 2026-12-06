@@ -1,13 +1,13 @@
-# `fallback_task`
+# `or_none`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/lecture_task.rs:107`
-- **Visibility:** `pub`
+- **Source:** `src/lecture_prompt/context.rs:43`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-A fixed task about `topic`, used when the model's reply does not parse. Same input, same task.
+The text itself, or a placeholder when it is blank.
 
 ## Notes
 

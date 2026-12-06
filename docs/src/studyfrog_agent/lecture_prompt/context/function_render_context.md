@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/lecture_prompt.rs:107`
+- **Source:** `src/lecture_prompt/context.rs:7`
 - **Visibility:** `pub(crate)`
 
 ## Purpose

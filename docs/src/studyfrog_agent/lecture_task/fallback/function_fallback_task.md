@@ -1,13 +1,13 @@
-# `COSMETIC_CATALOG`
+# `fallback_task`
 
-- **Kind:** const
-- **Crate:** `studyfrog_achieve`
-- **Source:** `src/companion.rs:45`
+- **Kind:** function
+- **Crate:** `studyfrog_agent`
+- **Source:** `src/lecture_task/fallback.rs:6`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Built-in vector companion cosmetics mapped to mastery/milestone achievements.
+A fixed task about `topic`, used when the model's reply does not parse. Same input, same task.
 
 ## Notes
 
