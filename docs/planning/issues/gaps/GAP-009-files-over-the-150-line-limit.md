@@ -103,3 +103,11 @@ and `tests/chrome/search.rs` the search test; `tests/tooltips.rs` keeps the tool
 `tests/reports_ui/executor.rs` the executor test. The child modules are declared with `#[path]`, since a test
 crate root resolves `mod` relative to `tests/`. Their three `lines` baseline entries are removed. The source
 check passes (2301 files) and `cargo check -p studyfrog-ui --all-targets` passes on Windows.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, three more test files)
+
+`tests/lifecycle_events_ui.rs` (rehearsal, backup and focus events move to `lifecycle_events_ui/raised.rs`),
+`tests/mcp_analytics.rs` (the retention test moves to `mcp_analytics/retention.rs`) and
+`tests/stack_tabs_scoped.rs` (the stack Reports tab test moves to `stack_tabs_scoped/reports.rs`) are each at
+most 125 lines. Their three `lines` baseline entries are removed. Source check passes (2304 files) and
+`cargo check -p studyfrog-ui --all-targets` passes on Windows.

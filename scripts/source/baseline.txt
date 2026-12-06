@@ -3026,9 +3026,7 @@ lines	crates/studyfrog-ui/tests/learn_editor.rs	210
 lines	crates/studyfrog-ui/tests/library_bulk.rs	214
 lines	crates/studyfrog-ui/tests/library_list.rs	239
 lines	crates/studyfrog-ui/tests/library_search.rs	182
-lines	crates/studyfrog-ui/tests/lifecycle_events_ui.rs	151
 lines	crates/studyfrog-ui/tests/match_debrief_ui.rs	246
-lines	crates/studyfrog-ui/tests/mcp_analytics.rs	151
 lines	crates/studyfrog-ui/tests/mcp_authoring.rs	225
 lines	crates/studyfrog-ui/tests/mcp_client_ui.rs	247
 lines	crates/studyfrog-ui/tests/mcp_common/mod.rs	155
@@ -3083,7 +3081,6 @@ lines	crates/studyfrog-ui/tests/script_studio_tests.rs	178
 lines	crates/studyfrog-ui/tests/setup_steps.rs	199
 lines	crates/studyfrog-ui/tests/stack_mark_ui.rs	209
 lines	crates/studyfrog-ui/tests/stack_roadmap.rs	174
-lines	crates/studyfrog-ui/tests/stack_tabs_scoped.rs	151
 lines	crates/studyfrog-ui/tests/stack_view.rs	233
 lines	crates/studyfrog-ui/tests/status_views.rs	172
 lines	crates/studyfrog-ui/tests/subjects.rs	171
