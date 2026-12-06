@@ -1,13 +1,13 @@
-# `rate`
+# `BacktestError`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_report`
-- **Source:** `src/sim_engine.rs:46`
-- **Visibility:** private
+- **Source:** `src/backtest_error.rs:5`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Rate `card` on `day` and give its next due day.
+How far a forecast was from what happened.
 
 ## Notes
 

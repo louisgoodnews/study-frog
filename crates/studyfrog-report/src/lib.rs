@@ -2,6 +2,7 @@
 //! backtest of that projection. All pure; the service layer reads the history and calls these.
 
 pub mod backtest;
+mod backtest_error;
 pub mod bio;
 pub mod calibration;
 pub mod calibration_types;
@@ -26,6 +27,7 @@ pub mod retention_gate;
 pub mod retention_survival;
 pub mod session_log;
 pub mod sim_engine;
+mod sim_review;
 mod sim_types;
 pub mod simulate;
 mod survival_types;

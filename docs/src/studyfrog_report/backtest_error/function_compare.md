@@ -1,13 +1,13 @@
-# `BacktestError`
+# `compare`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_report`
-- **Source:** `src/backtest.rs:25`
+- **Source:** `src/backtest_error.rs:17`
 - **Visibility:** `pub`
 
 ## Purpose
 
-How far a forecast was from what happened.
+Compare a forecast with the real counts.
 
 ## Notes
 

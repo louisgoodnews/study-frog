@@ -1,13 +1,13 @@
-# `compare`
+# `learn`
 
 - **Kind:** function
 - **Crate:** `studyfrog_report`
-- **Source:** `src/backtest.rs:130`
-- **Visibility:** `pub`
+- **Source:** `src/sim_review.rs:83`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-Compare a forecast with the real counts.
+First learning of a new `card` on `day`: count it and return its next due day.
 
 ## Notes
 

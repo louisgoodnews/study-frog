@@ -31,6 +31,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- Changed: split over-limit `studyfrog-md`, `studyfrog-script`, `studyfrog-app`, `studyfrog-pdf` and `studyfrog-report` source and test files under the 150-line limit (GAP-009); public paths are unchanged.
 - **Line-limit burn-down, crate `studyfrog-ui` (`view_time`)** (`GAP-009`): `src/view_time.rs` is split into the `view_time` module directory (`limits`, `types`, `clock`, `visit`), each file at most 150 lines, with public paths unchanged.
 - **Line-limit burn-down, crate `studyfrog-ui` (`mock_exam` types)** (`GAP-009`): `src/setup/mock_exam/types.rs` is split into `types/` modules (`msg`, `source`, `effect`, `ui`), each at most 150 lines, with public paths unchanged.
 - **Line-limit burn-down, crate `studyfrog-ui` (test files)** (`GAP-009`): `tests/chrome.rs` (search tests), `tests/tooltips.rs` (hover tests) and `tests/reports_ui.rs` (executor test) move their groups into child modules, each file at most 150 lines; no test changed.
