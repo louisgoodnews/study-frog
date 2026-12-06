@@ -1,13 +1,13 @@
-# `render_app_settings`
+# `find_frame`
 
 - **Kind:** function
-- **Crate:** `studyfrog_config`
-- **Source:** `src/app.rs:174`
+- **Crate:** `studyfrog_graph`
+- **Source:** `src/canvas/ops.rs:58`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Render settings as `app.toml`.
+Finds a frame by id.
 
 ## Notes
 

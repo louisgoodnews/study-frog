@@ -1,13 +1,13 @@
-# `remove_frame`
+# `empty_canvas_doc`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/canvas.rs:191`
+- **Source:** `src/canvas/ops.rs:6`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Removes a frame by id and returns it, if found.
+Returns an empty canvas document with the current schema version.
 
 ## Notes
 

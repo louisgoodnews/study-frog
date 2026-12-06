@@ -1,13 +1,13 @@
-# `find_edge`
+# `render_app_settings`
 
 - **Kind:** function
-- **Crate:** `studyfrog_graph`
-- **Source:** `src/canvas.rs:175`
+- **Crate:** `studyfrog_config`
+- **Source:** `src/app/render.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Finds an edge by id.
+Render settings as `app.toml`.
 
 ## Notes
 

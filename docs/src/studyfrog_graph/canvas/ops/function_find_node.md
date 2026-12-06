@@ -1,13 +1,13 @@
-# `add_edge`
+# `find_node`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/canvas.rs:154`
+- **Source:** `src/canvas/ops.rs:36`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Adds an edge to the canvas document.
+Finds a node by id.
 
 ## Notes
 

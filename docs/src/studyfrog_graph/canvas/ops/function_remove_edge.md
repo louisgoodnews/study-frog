@@ -1,13 +1,13 @@
-# `find_node`
+# `remove_edge`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/canvas.rs:164`
+- **Source:** `src/canvas/ops.rs:52`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Finds a node by id.
+Removes an edge by id and returns it, if found.
 
 ## Notes
 

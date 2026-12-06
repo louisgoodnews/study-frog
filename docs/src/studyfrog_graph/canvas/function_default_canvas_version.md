@@ -1,13 +1,13 @@
-# `new_canvas_doc`
+# `default_canvas_version`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/canvas.rs:144`
-- **Visibility:** `pub`
+- **Source:** `src/canvas.rs:20`
+- **Visibility:** private
 
 ## Purpose
 
-Creates a new canvas document with default settings.
+The schema version of a document that does not state one.
 
 ## Notes
 

@@ -187,7 +187,6 @@ doc	crates/studyfrog-core/src/query_values.rs	relative
 doc	crates/studyfrog-core/src/query_values.rs	text_of
 doc	crates/studyfrog-core/src/query_values.rs	whole
 doc	crates/studyfrog-ext/src/registry.rs	id_problem
-doc	crates/studyfrog-graph/src/canvas.rs	default_canvas_version
 doc	crates/studyfrog-md/src/blocks_build.rs	Builder
 doc	crates/studyfrog-md/src/blocks_build.rs	Frame
 doc	crates/studyfrog-md/src/blocks_build.rs	clear_break
@@ -2426,7 +2425,6 @@ lines	crates/studyfrog-agent/tests/wire_providers.rs	161
 lines	crates/studyfrog-app/tests/providers_fake_server.rs	222
 lines	crates/studyfrog-app/tests/script_binary.rs	182
 lines	crates/studyfrog-app/tests/script_examples.rs	221
-lines	crates/studyfrog-config/src/app.rs	213
 lines	crates/studyfrog-config/src/pdf_ink.rs	244
 lines	crates/studyfrog-config/src/pdf_marks.rs	250
 lines	crates/studyfrog-config/tests/config.rs	247
@@ -2446,7 +2444,6 @@ lines	crates/studyfrog-core/src/tests/civil.rs	157
 lines	crates/studyfrog-core/src/tests/classroom_assign.rs	170
 lines	crates/studyfrog-core/tests/query_eval.rs	239
 lines	crates/studyfrog-core/tests/query_parse.rs	210
-lines	crates/studyfrog-graph/src/canvas.rs	204
 lines	crates/studyfrog-graph/src/quadtree.rs	249
 lines	crates/studyfrog-graph/tests/canvas.rs	218
 lines	crates/studyfrog-md/src/blocks_build.rs	241
@@ -3240,7 +3237,6 @@ page	crates/studyfrog-core/src/query_values.rs	relative
 page	crates/studyfrog-core/src/query_values.rs	text_of
 page	crates/studyfrog-core/src/query_values.rs	whole
 page	crates/studyfrog-ext/src/registry.rs	id_problem
-page	crates/studyfrog-graph/src/canvas.rs	default_canvas_version
 page	crates/studyfrog-md/src/blocks_build.rs	Builder
 page	crates/studyfrog-md/src/blocks_build.rs	Frame
 page	crates/studyfrog-md/src/blocks_build.rs	clear_break
