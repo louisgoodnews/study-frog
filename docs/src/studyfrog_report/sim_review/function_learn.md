@@ -1,13 +1,13 @@
-# `rate`
+# `learn`
 
 - **Kind:** function
 - **Crate:** `studyfrog_report`
-- **Source:** `src/sim_engine.rs:46`
-- **Visibility:** private
+- **Source:** `src/sim_review.rs:83`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-Rate `card` on `day` and give its next due day.
+First learning of a new `card` on `day`: count it and return its next due day.
 
 ## Notes
 
