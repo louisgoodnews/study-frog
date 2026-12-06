@@ -1,13 +1,13 @@
-# `SIMILARITY_WEIGHT`
+# `verdict_for`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_slm`
-- **Source:** `src/score.rs:32`
+- **Source:** `src/score/verdict.rs:27`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Weight of the reference similarity when a rubric is present.
+The verdict for a score and a minimum.
 
 ## Notes
 

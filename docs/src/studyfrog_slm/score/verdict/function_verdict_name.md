@@ -1,14 +1,13 @@
-# `score_from_embeddings`
+# `verdict_name`
 
 - **Kind:** function
 - **Crate:** `studyfrog_slm`
-- **Source:** `src/score.rs:84`
+- **Source:** `src/score/verdict.rs:15`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Combine embeddings into a score. `candidates` are the reference and the accepted answers,
-`points` the rubric; each slice holds vectors already computed for those texts.
+Persisted name of a verdict.
 
 ## Notes
 

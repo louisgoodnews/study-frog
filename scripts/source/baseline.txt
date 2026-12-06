@@ -2721,8 +2721,6 @@ lines	crates/studyfrog-service/tests/xfer.rs	221
 lines	crates/studyfrog-service/tests/xfer_anki.rs	157
 lines	crates/studyfrog-service/tests/xfer_formats.rs	157
 lines	crates/studyfrog-service/tests/xfer_obsidian.rs	163
-lines	crates/studyfrog-slm/src/score.rs	151
-lines	crates/studyfrog-slm/tests/score.rs	222
 lines	crates/studyfrog-srs/src/optimizer.rs	223
 lines	crates/studyfrog-srs/tests/priority_slice.rs	198
 lines	crates/studyfrog-store/src/classroom_markdown.rs	158

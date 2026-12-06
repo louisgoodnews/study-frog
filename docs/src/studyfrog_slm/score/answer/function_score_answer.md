@@ -1,14 +1,14 @@
-# `calibrate`
+# `score_answer`
 
 - **Kind:** function
 - **Crate:** `studyfrog_slm`
-- **Source:** `src/score.rs:73`
+- **Source:** `src/score/answer.rs:11`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Stretch a cosine similarity so that `pivot` becomes 0.7, 0 stays 0 and 1 stays 1 (two straight
-pieces). Monotone, so the order of answers never changes.
+Embed everything with `runtime` and score the answer. An empty answer scores 0 without
+calling the runtime.
 
 ## Notes
 

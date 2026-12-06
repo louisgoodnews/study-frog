@@ -1,13 +1,13 @@
-# `verdict_name`
+# `PARTIAL_MARGIN`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_slm`
-- **Source:** `src/score.rs:19`
+- **Source:** `src/score/verdict.rs:24`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Persisted name of a verdict.
+How far below the minimum score still counts as partly right.
 
 ## Notes
 

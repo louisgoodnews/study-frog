@@ -1,14 +1,13 @@
-# `score_answer`
+# `SIMILARITY_WEIGHT`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_slm`
-- **Source:** `src/score.rs:116`
+- **Source:** `src/score/combine.rs:11`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Embed everything with `runtime` and score the answer. An empty answer scores 0 without
-calling the runtime.
+Weight of the reference similarity when a rubric is present.
 
 ## Notes
 

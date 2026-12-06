@@ -1,13 +1,14 @@
-# `POINT_THRESHOLD`
+# `calibrate`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_slm`
-- **Source:** `src/score.rs:30`
+- **Source:** `src/score/calibrate.rs:5`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Cosine at which a rubric point counts as covered.
+Stretch a cosine similarity so that `pivot` becomes 0.7, 0 stays 0 and 1 stays 1 (two straight
+pieces). Monotone, so the order of answers never changes.
 
 ## Notes
 

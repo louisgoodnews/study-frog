@@ -1,13 +1,14 @@
-# `verdict_for`
+# `score_from_embeddings`
 
 - **Kind:** function
 - **Crate:** `studyfrog_slm`
-- **Source:** `src/score.rs:61`
+- **Source:** `src/score/combine.rs:15`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The verdict for a score and a minimum.
+Combine embeddings into a score. `candidates` are the reference and the accepted answers,
+`points` the rubric; each slice holds vectors already computed for those texts.
 
 ## Notes
 

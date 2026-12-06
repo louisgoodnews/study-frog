@@ -1,13 +1,13 @@
-# `PARTIAL_MARGIN`
+# `POINT_THRESHOLD`
 
 - **Kind:** const
 - **Crate:** `studyfrog_slm`
-- **Source:** `src/score.rs:28`
+- **Source:** `src/score/combine.rs:9`
 - **Visibility:** `pub`
 
 ## Purpose
 
-How far below the minimum score still counts as partly right.
+Cosine at which a rubric point counts as covered.
 
 ## Notes
 

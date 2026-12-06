@@ -1,13 +1,13 @@
-# `Verdict`
+# `Comparison`
 
-- **Kind:** enum
+- **Kind:** struct
 - **Crate:** `studyfrog_slm`
-- **Source:** `src/score.rs:9`
+- **Source:** `src/score/types.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The overall judgement.
+What is compared.
 
 ## Notes
 

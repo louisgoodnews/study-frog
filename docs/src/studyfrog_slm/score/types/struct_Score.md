@@ -2,7 +2,7 @@
 
 - **Kind:** struct
 - **Crate:** `studyfrog_slm`
-- **Source:** `src/score.rs:51`
+- **Source:** `src/score/types.rs:22`
 - **Visibility:** `pub`
 
 ## Purpose
