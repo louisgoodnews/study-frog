@@ -566,8 +566,6 @@ doc	crates/studyfrog-service/src/classroom_task.rs	solo_kind
 doc	crates/studyfrog-service/src/content.rs	content_of
 doc	crates/studyfrog-service/src/contrast_save.rs	hints
 doc	crates/studyfrog-service/src/contrast_save.rs	io
-doc	crates/studyfrog-service/src/contrast_save.rs	note
-doc	crates/studyfrog-service/src/contrast_save.rs	note_body
 doc	crates/studyfrog-service/src/create.rs	invalid
 doc	crates/studyfrog-service/src/create.rs	meta
 doc	crates/studyfrog-service/src/create.rs	render_error
@@ -627,7 +625,6 @@ doc	crates/studyfrog-service/src/home.rs	upcoming
 doc	crates/studyfrog-service/src/homework.rs	load_item_or_err
 doc	crates/studyfrog-service/src/images.rs	EXTENSIONS
 doc	crates/studyfrog-service/src/images.rs	invalid
-doc	crates/studyfrog-service/src/inline_sync.rs	entry_of
 doc	crates/studyfrog-service/src/inline_sync_apply.rs	create_one
 doc	crates/studyfrog-service/src/inline_sync_apply.rs	new_doc
 doc	crates/studyfrog-service/src/inline_sync_apply.rs	update_one
@@ -763,7 +760,6 @@ doc	crates/studyfrog-service/src/scripting/jobs.rs	advance_minute
 doc	crates/studyfrog-service/src/session.rs	INDEX_FILE
 doc	crates/studyfrog-service/src/session.rs	store
 doc	crates/studyfrog-service/src/stack_mark.rs	io
-doc	crates/studyfrog-service/src/stack_mark.rs	walk_normal
 doc	crates/studyfrog-service/src/stack_mark_plan.rs	count_goals
 doc	crates/studyfrog-service/src/stack_summary.rs	DAY_MS
 doc	crates/studyfrog-service/src/stack_summary.rs	status_of
@@ -2564,7 +2560,6 @@ lines	crates/studyfrog-service/src/classroom_group.rs	170
 lines	crates/studyfrog-service/src/classroom_turns.rs	178
 lines	crates/studyfrog-service/src/cognitive_report.rs	184
 lines	crates/studyfrog-service/src/content.rs	215
-lines	crates/studyfrog-service/src/contrast_save.rs	176
 lines	crates/studyfrog-service/src/create.rs	243
 lines	crates/studyfrog-service/src/create_more.rs	227
 lines	crates/studyfrog-service/src/exam_gen.rs	178
@@ -2579,7 +2574,6 @@ lines	crates/studyfrog-service/src/folder_ops_plan.rs	228
 lines	crates/studyfrog-service/src/fsrs_optimize.rs	183
 lines	crates/studyfrog-service/src/help.rs	189
 lines	crates/studyfrog-service/src/home.rs	246
-lines	crates/studyfrog-service/src/inline_sync.rs	176
 lines	crates/studyfrog-service/src/learn_mode_store.rs	223
 lines	crates/studyfrog-service/src/lib.rs	180
 lines	crates/studyfrog-service/src/library_rows.rs	196
@@ -2598,7 +2592,6 @@ lines	crates/studyfrog-service/src/reports.rs	234
 lines	crates/studyfrog-service/src/restore.rs	197
 lines	crates/studyfrog-service/src/scripting/config.rs	181
 lines	crates/studyfrog-service/src/scripting/jobs.rs	201
-lines	crates/studyfrog-service/src/stack_mark.rs	174
 lines	crates/studyfrog-service/src/track.rs	244
 lines	crates/studyfrog-service/src/xfer_adapters.rs	242
 lines	crates/studyfrog-service/src/xfer_anki.rs	193
@@ -3611,8 +3604,6 @@ page	crates/studyfrog-service/src/classroom_task.rs	solo_kind
 page	crates/studyfrog-service/src/content.rs	content_of
 page	crates/studyfrog-service/src/contrast_save.rs	hints
 page	crates/studyfrog-service/src/contrast_save.rs	io
-page	crates/studyfrog-service/src/contrast_save.rs	note
-page	crates/studyfrog-service/src/contrast_save.rs	note_body
 page	crates/studyfrog-service/src/create.rs	invalid
 page	crates/studyfrog-service/src/create.rs	meta
 page	crates/studyfrog-service/src/create.rs	render_error
@@ -3672,7 +3663,6 @@ page	crates/studyfrog-service/src/home.rs	upcoming
 page	crates/studyfrog-service/src/homework.rs	load_item_or_err
 page	crates/studyfrog-service/src/images.rs	EXTENSIONS
 page	crates/studyfrog-service/src/images.rs	invalid
-page	crates/studyfrog-service/src/inline_sync.rs	entry_of
 page	crates/studyfrog-service/src/inline_sync_apply.rs	create_one
 page	crates/studyfrog-service/src/inline_sync_apply.rs	new_doc
 page	crates/studyfrog-service/src/inline_sync_apply.rs	update_one
@@ -3808,7 +3798,6 @@ page	crates/studyfrog-service/src/scripting/jobs.rs	advance_minute
 page	crates/studyfrog-service/src/session.rs	INDEX_FILE
 page	crates/studyfrog-service/src/session.rs	store
 page	crates/studyfrog-service/src/stack_mark.rs	io
-page	crates/studyfrog-service/src/stack_mark.rs	walk_normal
 page	crates/studyfrog-service/src/stack_mark_plan.rs	count_goals
 page	crates/studyfrog-service/src/stack_summary.rs	DAY_MS
 page	crates/studyfrog-service/src/stack_summary.rs	status_of

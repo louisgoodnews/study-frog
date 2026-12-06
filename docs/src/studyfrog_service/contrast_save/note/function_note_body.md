@@ -1,13 +1,13 @@
-# `existing_note`
+# `note_body`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/contrast_save.rs:92`
+- **Source:** `src/contrast_save/note.rs:19`
 - **Visibility:** private
 
 ## Purpose
 
-The comparison note of the folder that compares exactly `key`, if there is one.
+The body of a comparison note: the linked items, the distinction, then each item's question and answer.
 
 ## Notes
 

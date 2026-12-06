@@ -1,13 +1,13 @@
-# `extracted_items`
+# `existing_note`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/inline_sync.rs:85`
+- **Source:** `src/contrast_save/note.rs:38`
 - **Visibility:** private
 
 ## Purpose
 
-The items of `folder` extracted from the note with the id `from`: (key, uid, path, answer).
+The comparison note of the folder that compares exactly `key`, if there is one.
 
 ## Notes
 
