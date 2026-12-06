@@ -1,13 +1,13 @@
-# `load_sm2_state_in`
+# `mem_of`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/schedule.rs:111`
-- **Visibility:** `pub`
+- **Source:** `src/schedule_mem.rs:18`
+- **Visibility:** private
 
 ## Purpose
 
-The SM-2 state of one item in one stack, if it has been scheduled there with SM-2.
+Builds a stored memory state from one row.
 
 ## Notes
 

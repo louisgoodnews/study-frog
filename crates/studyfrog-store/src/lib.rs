@@ -66,6 +66,8 @@ pub mod runs;
 pub mod scan;
 mod scan_read;
 pub mod schedule;
+mod schedule_mem;
+mod schedule_sm2;
 mod schedule_primary;
 pub mod schedule_stacks;
 pub mod schema;

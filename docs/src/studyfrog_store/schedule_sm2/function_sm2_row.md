@@ -1,13 +1,13 @@
-# `save_sm2_state_in`
+# `sm2_row`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/schedule.rs:138`
-- **Visibility:** `pub`
+- **Source:** `src/schedule_sm2.rs:30`
+- **Visibility:** private
 
 ## Purpose
 
-Insert or replace the SM-2 state of an item in one stack.
+Reads one SM-2 row (ease, repetitions, interval, due and last review) into a stored state.
 
 ## Notes
 
