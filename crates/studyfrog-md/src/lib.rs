@@ -10,6 +10,8 @@ mod blocks_text;
 pub mod build;
 mod build_check;
 pub mod build_diary;
+mod diary_entry;
+mod diary_ratings;
 pub mod choice;
 pub mod cloze;
 mod cloze_show;

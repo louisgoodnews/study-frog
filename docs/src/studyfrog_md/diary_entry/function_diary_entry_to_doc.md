@@ -1,13 +1,13 @@
-# `diary_doc_to_entry`
+# `diary_entry_to_doc`
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/build_diary.rs:202`
+- **Source:** `src/diary_entry.rs:28`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Convert a [`DiaryDoc`] to a domain [`studyfrog_core::diary::DiaryEntry`].
+Convert a domain [`studyfrog_core::diary::DiaryEntry`] and unknown extra keys into a [`DiaryDoc`].
 
 ## Notes
 
