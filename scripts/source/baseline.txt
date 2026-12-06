@@ -2984,7 +2984,6 @@ lines	crates/studyfrog-ui/tests/calendar_timetable.rs	202
 lines	crates/studyfrog-ui/tests/canvas_edit.rs	189
 lines	crates/studyfrog-ui/tests/canvas_open_save.rs	200
 lines	crates/studyfrog-ui/tests/case_study_ui.rs	206
-lines	crates/studyfrog-ui/tests/chrome.rs	151
 lines	crates/studyfrog-ui/tests/chrome_views.rs	158
 lines	crates/studyfrog-ui/tests/classroom_saved_ui.rs	203
 lines	crates/studyfrog-ui/tests/classroom_ui.rs	161
@@ -3074,7 +3073,6 @@ lines	crates/studyfrog-ui/tests/reading_test_ui.rs	180
 lines	crates/studyfrog-ui/tests/recall_contrast_ui.rs	231
 lines	crates/studyfrog-ui/tests/references_ui.rs	201
 lines	crates/studyfrog-ui/tests/reminders.rs	241
-lines	crates/studyfrog-ui/tests/reports_ui.rs	151
 lines	crates/studyfrog-ui/tests/review_ui.rs	180
 lines	crates/studyfrog-ui/tests/run_clock.rs	249
 lines	crates/studyfrog-ui/tests/run_diary_prompt.rs	189
@@ -3090,7 +3088,6 @@ lines	crates/studyfrog-ui/tests/stack_view.rs	233
 lines	crates/studyfrog-ui/tests/status_views.rs	172
 lines	crates/studyfrog-ui/tests/subjects.rs	171
 lines	crates/studyfrog-ui/tests/text_button_tooltips.rs	247
-lines	crates/studyfrog-ui/tests/tooltips.rs	151
 lines	crates/studyfrog-ui/tests/transfer_ui.rs	207
 lines	crates/studyfrog-ui/tests/typed_sample_ui.rs	160
 lines	crates/studyfrog-ui/tests/typography.rs	164
