@@ -2646,15 +2646,12 @@ lines	crates/studyfrog-service/src/xfer_plan.rs	234
 lines	crates/studyfrog-service/tests/agent.rs	248
 lines	crates/studyfrog-service/tests/backup.rs	246
 lines	crates/studyfrog-service/tests/bulk.rs	183
-lines	crates/studyfrog-service/tests/choice_answer.rs	177
 lines	crates/studyfrog-service/tests/classroom_common/mod.rs	199
 lines	crates/studyfrog-service/tests/classroom_grade_refusals.rs	196
 lines	crates/studyfrog-service/tests/classroom_group.rs	193
 lines	crates/studyfrog-service/tests/classroom_task.rs	247
-lines	crates/studyfrog-service/tests/contrast.rs	176
 lines	crates/studyfrog-service/tests/create.rs	180
 lines	crates/studyfrog-service/tests/create_item.rs	226
-lines	crates/studyfrog-service/tests/e2e.rs	178
 lines	crates/studyfrog-service/tests/exam_gen.rs	201
 lines	crates/studyfrog-service/tests/fam_support/mod.rs	186
 lines	crates/studyfrog-service/tests/folder_ops.rs	243
@@ -2672,7 +2669,6 @@ lines	crates/studyfrog-service/tests/pdf_export.rs	216
 lines	crates/studyfrog-service/tests/pdf_export_docs.rs	184
 lines	crates/studyfrog-service/tests/pdf_export_safety.rs	197
 lines	crates/studyfrog-service/tests/pdf_notes.rs	205
-lines	crates/studyfrog-service/tests/pdf_ops.rs	175
 lines	crates/studyfrog-service/tests/planning.rs	228
 lines	crates/studyfrog-service/tests/priority_queue.rs	196
 lines	crates/studyfrog-service/tests/prompts.rs	187
