@@ -1457,8 +1457,6 @@ doc	crates/studyfrog-ui/src/msg/import.rs	MsgImport
 doc	crates/studyfrog-ui/src/notify.rs	local_date
 doc	crates/studyfrog-ui/src/notify.rs	persisting
 doc	crates/studyfrog-ui/src/notify.rs	stored
-doc	crates/studyfrog-ui/src/notify_types.rs	SCREENS
-doc	crates/studyfrog-ui/src/notify_types.rs	target_from
 doc	crates/studyfrog-ui/src/pdf_arrange_plan.rs	added
 doc	crates/studyfrog-ui/src/pdf_arrange_plan.rs	change
 doc	crates/studyfrog-ui/src/pdf_arrange_plan.rs	default_name
@@ -2740,7 +2738,6 @@ lines	crates/studyfrog-ui/src/app.rs	239
 lines	crates/studyfrog-ui/src/app/frame_times.rs	161
 lines	crates/studyfrog-ui/src/app_settings_ui.rs	188
 lines	crates/studyfrog-ui/src/app_shot.rs	250
-lines	crates/studyfrog-ui/src/app_shot/pdf.rs	177
 lines	crates/studyfrog-ui/src/app_shot/recall.rs	240
 lines	crates/studyfrog-ui/src/app_shot/recall/mock.rs	213
 lines	crates/studyfrog-ui/src/appearance_ui.rs	171
@@ -2812,7 +2809,6 @@ lines	crates/studyfrog-ui/src/md_macros_more.rs	167
 lines	crates/studyfrog-ui/src/modal_form.rs	194
 lines	crates/studyfrog-ui/src/modal_types.rs	229
 lines	crates/studyfrog-ui/src/notify.rs	235
-lines	crates/studyfrog-ui/src/notify_types.rs	156
 lines	crates/studyfrog-ui/src/pdf_export_types.rs	217
 lines	crates/studyfrog-ui/src/pdf_load.rs	170
 lines	crates/studyfrog-ui/src/pdf_types.rs	225
@@ -2868,7 +2864,6 @@ lines	crates/studyfrog-ui/src/view/choice_body.rs	184
 lines	crates/studyfrog-ui/src/view/choice_editor.rs	229
 lines	crates/studyfrog-ui/src/view/classroom_chat.rs	186
 lines	crates/studyfrog-ui/src/view/classroom_drawer.rs	209
-lines	crates/studyfrog-ui/src/view/classroom_setup.rs	154
 lines	crates/studyfrog-ui/src/view/classroom_tasks.rs	158
 lines	crates/studyfrog-ui/src/view/console.rs	157
 lines	crates/studyfrog-ui/src/view/console/code.rs	176
@@ -4536,8 +4531,6 @@ page	crates/studyfrog-ui/src/msg/import.rs	MsgImport
 page	crates/studyfrog-ui/src/notify.rs	local_date
 page	crates/studyfrog-ui/src/notify.rs	persisting
 page	crates/studyfrog-ui/src/notify.rs	stored
-page	crates/studyfrog-ui/src/notify_types.rs	SCREENS
-page	crates/studyfrog-ui/src/notify_types.rs	target_from
 page	crates/studyfrog-ui/src/pdf_arrange_plan.rs	added
 page	crates/studyfrog-ui/src/pdf_arrange_plan.rs	change
 page	crates/studyfrog-ui/src/pdf_arrange_plan.rs	default_name

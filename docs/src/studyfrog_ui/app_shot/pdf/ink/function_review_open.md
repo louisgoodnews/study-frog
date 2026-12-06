@@ -1,13 +1,13 @@
-# `ink_setup`
+# `review_open`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot/pdf.rs:94`
+- **Source:** `src/app_shot/pdf/ink.rs:61`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Open the viewer as `pdf-ink:<path>[@<zoom>]` asks: the `pdf:` name, then write mode.
+Open the review of the page's handwriting once the `pdf-review:` stroke is drawn, with sample text.
 
 ## Notes
 

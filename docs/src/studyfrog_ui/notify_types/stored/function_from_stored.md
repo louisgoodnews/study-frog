@@ -1,14 +1,13 @@
-# `ink_draw`
+# `from_stored`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot/pdf.rs:103`
+- **Source:** `src/notify_types/stored.rs:61`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Draw the `pdf-ink:` stroke with the pointer messages a drag sends, once the page's text has arrived
-(the strokes of the file arrive with it, so they cannot replace the new one). Empty afterwards.
+The notification for a stored record.
 
 ## Notes
 

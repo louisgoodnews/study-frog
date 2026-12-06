@@ -1,13 +1,13 @@
-# `SHOT_STROKE`
+# `SHOT_REVIEW`
 
 - **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot/pdf.rs:84`
+- **Source:** `src/app_shot/pdf/ink.rs:57`
 - **Visibility:** private
 
 ## Purpose
 
-The stroke `pdf-ink:` draws, in points from the page's top left (a wave across the upper part).
+The text the `pdf-review:` screen types into the review (German and English, as a sample).
 
 ## Notes
 

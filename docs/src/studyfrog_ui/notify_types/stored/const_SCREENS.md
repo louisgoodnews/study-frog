@@ -1,13 +1,13 @@
-# `from_stored`
+# `SCREENS`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/notify_types.rs:143`
-- **Visibility:** `pub`
+- **Source:** `src/notify_types/stored.rs:10`
+- **Visibility:** private
 
 ## Purpose
 
-The notification for a stored record.
+The screens a notification can open, with the keys stored for them.
 
 ## Notes
 

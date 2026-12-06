@@ -1,13 +1,13 @@
-# `SHOT_REVIEW`
+# `sources`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot/pdf.rs:129`
-- **Visibility:** private
+- **Source:** `src/view/classroom_setup/sources.rs:14`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-The text the `pdf-review:` screen types into the review (German and English, as a sample).
+The stacks and PDFs to tick. Notes are not offered yet.
 
 ## Notes
 

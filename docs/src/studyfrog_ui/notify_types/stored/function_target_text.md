@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/notify_types.rs:104`
+- **Source:** `src/notify_types/stored.rs:21`
 - **Visibility:** `pub`
 
 ## Purpose
