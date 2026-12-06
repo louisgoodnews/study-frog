@@ -2380,7 +2380,6 @@ doc	tools/speech-spike/src/mel.rs	mel_filters
 doc	tools/speech-spike/src/mel.rs	mel_to_hz
 lines	crates/studyfrog-agent/src/mcp_route.rs	247
 lines	crates/studyfrog-agent/src/sidecar_types.rs	246
-lines	crates/studyfrog-agent/tests/sidecar_idle.rs	189
 lines	crates/studyfrog-agent/tests/sidecar_process.rs	240
 lines	crates/studyfrog-app/tests/providers_fake_server.rs	222
 lines	crates/studyfrog-app/tests/script_binary.rs	182
