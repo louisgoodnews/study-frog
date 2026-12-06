@@ -1,13 +1,13 @@
-# `meaning_of`
+# `Pool`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/curriculum_templates.rs:172`
-- **Visibility:** `pub`
+- **Source:** `src/curriculum_templates/plan.rs:63`
+- **Visibility:** private
 
 ## Purpose
 
-The meaning of a definition line: the text after its term, without the final full stop.
+The offline question pools, one list per format.
 
 ## Notes
 

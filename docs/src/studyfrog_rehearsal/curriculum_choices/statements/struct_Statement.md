@@ -1,13 +1,13 @@
-# `single_select_pool`
+# `Statement`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/curriculum_choices.rs:55`
-- **Visibility:** `pub`
+- **Source:** `src/curriculum_choices/statements.rs:10`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Build deterministic offline single-select items from chunk definitions and statements.
+One candidate statement: a definition's meaning, or a sentence of the notes.
 
 ## Notes
 

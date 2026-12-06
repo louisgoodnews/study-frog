@@ -1,13 +1,13 @@
-# `term_of`
+# `clip_prompt`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/curriculum_templates.rs:189`
-- **Visibility:** `pub`
+- **Source:** `src/curriculum_choices/statements.rs:51`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-The term of a definition line: the text before the colon, or the first words before " ist "/" is ".
+A prompt cut to the length an exam question can show.
 
 ## Notes
 

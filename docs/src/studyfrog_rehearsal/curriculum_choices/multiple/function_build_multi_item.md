@@ -1,13 +1,13 @@
-# `multiple_select_pool`
+# `build_multi_item`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/curriculum_choices.rs:101`
-- **Visibility:** `pub`
+- **Source:** `src/curriculum_choices/multiple.rs:72`
+- **Visibility:** private
 
 ## Purpose
 
-Build deterministic offline multiple-select items from chunk definitions and statements.
+One multiple-select item: the positives are the correct options, rotated among the distractors.
 
 ## Notes
 
