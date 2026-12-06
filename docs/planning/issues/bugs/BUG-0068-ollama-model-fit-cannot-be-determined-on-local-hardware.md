@@ -60,7 +60,19 @@ video memory, in memory, or too large.
 
 ## Acceptance criteria
 
-- [ ] On Windows, the audit reports RAM total and free, and any NVIDIA card's video memory
-- [ ] Each suggestion shows a fit (video, memory or too large) on a machine where the probes succeed
-- [ ] Where a probe fails, the setup says which one, instead of marking every model unknown
+- [x] On Windows, the audit reports RAM total and free (checked 2026-12-06: 16.66 GB total, 5.61 GB free); NVIDIA video memory is NOT checked, because `nvidia-smi` is not on this machine's PATH and no NVIDIA card is confirmed
+- [x] Each suggestion shows a fit (video, memory or too large) on a machine where the probes succeed (checked 2026-12-06: 10 suggestions with memory or too-large fit)
+- [x] Where a probe fails, the setup says which one, instead of marking every model unknown (checked 2026-12-06: the audit notes name the failed NVIDIA probe and say AMD and Intel are unknown on Windows, DEC-0042)
 - [ ] Tests cover the Windows parsers with recorded command output; no test needs a real GPU
+
+## Audit run, 2026-12-06 (control protocol)
+
+Run with the built binary: `studyfrog --control-stdio --no-control-socket`, requests `audit`, `ollama suggest`, `ollama status`.
+
+- Memory: 16,657,473,536 bytes total, 5,613,170,688 bytes free. Disk free for models: 280 GB.
+- Graphics: none reported. Notes: "NVIDIA video memory: nvidia-smi did not run (the program was not found)." and "AMD and Intel video memory is not read on Windows, so those cards stay unknown."
+- Suggestions: ten ranked models, all `fit: memory` for the seven smallest and `fit: too_large` for the larger ones, with the reason text. Because no graphics memory was read, every fit is a processor fit.
+- Ollama: running (version 0.40.21), three models installed.
+
+Still open: the NVIDIA video-memory probe needs a machine with an NVIDIA card and `nvidia-smi`. BUG-0068 stays open until that is checked.
+
