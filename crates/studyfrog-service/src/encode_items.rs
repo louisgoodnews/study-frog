@@ -8,10 +8,14 @@ use studyfrog_core::time::UnixMs;
 use studyfrog_md::doc::Doc;
 use studyfrog_rehearsal::encode_gate::{EncodeItem, ScaffoldKind};
 
+mod cue;
+
 use crate::content::load_doc;
 use crate::library_rows::{LibraryItem, load_library_rows};
 use crate::match_text::strip_markdown;
 use crate::session::{ServiceError, VaultSession};
+
+use self::cue::first_clause;
 
 /// Default maximum batch size for an Initial Learning (`Encode`) session.
 pub const DEFAULT_ENCODE_LIMIT: usize = 8;
@@ -76,24 +80,6 @@ fn build_encode_item(item: &LibraryItem, doc: &Doc) -> Option<EncodeItem> {
             })
         }
         Doc::Stack(_) | Doc::Diary(_) => None,
-    }
-}
-
-fn first_clause(text: &str) -> String {
-    let trimmed = text.trim();
-    let end = trimmed
-        .char_indices()
-        .take(10)
-        .last()
-        .map(|(i, c)| i + c.len_utf8())
-        .unwrap_or(trimmed.len());
-    let words: Vec<&str> = trimmed.split_whitespace().take(8).collect();
-    if words.is_empty() {
-        trimmed[..end].to_owned()
-    } else if trimmed.split_whitespace().count() > 8 {
-        format!("{}...", words.join(" "))
-    } else {
-        words.join(" ")
     }
 }
 

@@ -580,7 +580,6 @@ doc	crates/studyfrog-service/src/create_more.rs	doc_of
 doc	crates/studyfrog-service/src/create_more.rs	parent_dir
 doc	crates/studyfrog-service/src/document.rs	io
 doc	crates/studyfrog-service/src/document.rs	with_updated
-doc	crates/studyfrog-service/src/encode_items.rs	first_clause
 doc	crates/studyfrog-service/src/encode_items.rs	in_stack
 doc	crates/studyfrog-service/src/exam_gen.rs	balance
 doc	crates/studyfrog-service/src/exam_gen.rs	counts_of
@@ -652,7 +651,6 @@ doc	crates/studyfrog-service/src/learn_mode_store.rs	NodeDoc
 doc	crates/studyfrog-service/src/learn_mode_store.rs	first_version
 doc	crates/studyfrog-service/src/learn_mode_store.rs	kind_of
 doc	crates/studyfrog-service/src/learn_mode_store.rs	to_toml_at
-doc	crates/studyfrog-service/src/learn_run.rs	append
 doc	crates/studyfrog-service/src/library_rows.rs	DAY_MS
 doc	crates/studyfrog-service/src/library_rows.rs	day_of
 doc	crates/studyfrog-service/src/library_rows.rs	events_of
@@ -2587,7 +2585,6 @@ lines	crates/studyfrog-service/src/content.rs	215
 lines	crates/studyfrog-service/src/contrast_save.rs	176
 lines	crates/studyfrog-service/src/create.rs	243
 lines	crates/studyfrog-service/src/create_more.rs	227
-lines	crates/studyfrog-service/src/encode_items.rs	152
 lines	crates/studyfrog-service/src/exam_gen.rs	178
 lines	crates/studyfrog-service/src/exam_scheduler.rs	199
 lines	crates/studyfrog-service/src/explore.rs	204
@@ -2600,12 +2597,10 @@ lines	crates/studyfrog-service/src/folder_ops_plan.rs	228
 lines	crates/studyfrog-service/src/folder_ops_walk.rs	161
 lines	crates/studyfrog-service/src/format_compare.rs	171
 lines	crates/studyfrog-service/src/fsrs_optimize.rs	183
-lines	crates/studyfrog-service/src/game_pool.rs	154
 lines	crates/studyfrog-service/src/help.rs	189
 lines	crates/studyfrog-service/src/home.rs	246
 lines	crates/studyfrog-service/src/inline_sync.rs	176
 lines	crates/studyfrog-service/src/learn_mode_store.rs	223
-lines	crates/studyfrog-service/src/learn_run.rs	153
 lines	crates/studyfrog-service/src/lib.rs	180
 lines	crates/studyfrog-service/src/library_rows.rs	196
 lines	crates/studyfrog-service/src/match_pairs.rs	178
@@ -3659,7 +3654,6 @@ page	crates/studyfrog-service/src/create_more.rs	doc_of
 page	crates/studyfrog-service/src/create_more.rs	parent_dir
 page	crates/studyfrog-service/src/document.rs	io
 page	crates/studyfrog-service/src/document.rs	with_updated
-page	crates/studyfrog-service/src/encode_items.rs	first_clause
 page	crates/studyfrog-service/src/encode_items.rs	in_stack
 page	crates/studyfrog-service/src/exam_gen.rs	balance
 page	crates/studyfrog-service/src/exam_gen.rs	counts_of
@@ -3731,7 +3725,6 @@ page	crates/studyfrog-service/src/learn_mode_store.rs	NodeDoc
 page	crates/studyfrog-service/src/learn_mode_store.rs	first_version
 page	crates/studyfrog-service/src/learn_mode_store.rs	kind_of
 page	crates/studyfrog-service/src/learn_mode_store.rs	to_toml_at
-page	crates/studyfrog-service/src/learn_run.rs	append
 page	crates/studyfrog-service/src/library_rows.rs	DAY_MS
 page	crates/studyfrog-service/src/library_rows.rs	day_of
 page	crates/studyfrog-service/src/library_rows.rs	events_of
