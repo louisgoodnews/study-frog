@@ -1,14 +1,13 @@
-# `Difficulty`
+# `difficulty_name`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/event.rs:12`
+- **Source:** `src/event/difficulty.rs:16`
 - **Visibility:** `pub`
 
 ## Purpose
 
-How hard the user found an item, marked while it is on screen. Separate from the rating, which
-is about recall; this is about how the item felt.
+Persisted and displayed name of a difficulty mark.
 
 ## Notes
 
