@@ -2,7 +2,7 @@
 id: BUG-0070
 type: bug
 title: "On Windows, backup writes settings with unescaped backslashes, and four service tests fail"
-status: open
+status: in-progress
 resolution: null
 priority: high
 area: windows

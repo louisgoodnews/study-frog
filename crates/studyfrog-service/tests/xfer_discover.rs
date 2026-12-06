@@ -13,6 +13,11 @@ fn home(label: &str) -> PathBuf {
     dir
 }
 
+/// A path as JSON text: backslashes (Windows) must be escaped inside a string.
+fn json_path(p: &std::path::Path) -> String {
+    p.display().to_string().replace('\\', "\\\\")
+}
+
 #[test]
 fn nothing_installed_finds_nothing_and_does_not_fail() {
     let h = home("none");
@@ -35,8 +40,8 @@ fn obsidian_vaults_packages_and_anki_profiles_are_found_with_counts() {
         h.join(".config/obsidian/obsidian.json"),
         format!(
             r#"{{"vaults":{{"1":{{"path":"{}","ts":1}},"2":{{"path":"{}"}},"3":{{"path":"relative/x"}}}}}}"#,
-            vault.display(),
-            missing.display()
+            json_path(&vault),
+            json_path(&missing)
         ),
     )
     .unwrap();
@@ -71,8 +76,9 @@ fn obsidian_vaults_packages_and_anki_profiles_are_found_with_counts() {
 #[test]
 fn xdg_variables_are_used_when_absolute_and_ignored_otherwise() {
     let h = home("xdg");
-    let p = places(&h, Some("/data"), Some("relative"));
-    assert_eq!(p.data, PathBuf::from("/data"));
+    let data = std::env::temp_dir().join("xdg-data");
+    let p = places(&h, data.to_str(), Some("relative"));
+    assert_eq!(p.data, data);
     assert_eq!(p.config, h.join(".config"));
     let _ = fs::remove_dir_all(&h);
 }
