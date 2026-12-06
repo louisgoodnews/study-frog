@@ -2,6 +2,10 @@
 //! or group task as a JSON object, the parser that reads the reply, and a deterministic template used
 //! when the reply does not parse. Pure: nothing here calls a model.
 
+mod fallback;
+
+pub use fallback::fallback_task;
+
 use serde::Deserialize;
 
 use crate::lecture_prompt::{Line, PromptMessage, PromptRole, render_context};
@@ -103,36 +107,6 @@ pub fn parse_task(reply: &str, expected: TaskMode) -> Result<GeneratedTask, Stri
     })
 }
 
-/// A fixed task about `topic`, used when the model's reply does not parse. Same input, same task.
-pub fn fallback_task(topic: &str, mode: TaskMode) -> GeneratedTask {
-    let topic = match topic.trim() {
-        "" => "this lecture",
-        named => named,
-    };
-    let prompt = match mode {
-        TaskMode::Solo => format!(
-            "In your own words, explain the main idea of {topic}. Give one example from the material."
-        ),
-        TaskMode::Group => format!(
-            "Together, explain the main idea of {topic}. Give one example from the material and say \
-             how each member's part fits in."
-        ),
-    };
-    GeneratedTask {
-        title: format!("Explain {topic}"),
-        prompt,
-        rubric: [
-            "States the main idea correctly",
-            "Gives one example from the material",
-            "Explains why the idea matters",
-        ]
-        .iter()
-        .map(|point| (*point).to_owned())
-        .collect(),
-        mode,
-    }
-}
-
 /// The mode a name stands for, or `None` for any other word.
 fn parse_mode(name: &str) -> Option<TaskMode> {
     match name.trim().to_ascii_lowercase().as_str() {
@@ -142,6 +116,7 @@ fn parse_mode(name: &str) -> Option<TaskMode> {
     }
 }
 
+/// The lowercase word for a mode, as the prompt asks the model to write it back.
 fn mode_name(mode: TaskMode) -> &'static str {
     match mode {
         TaskMode::Solo => "solo",
@@ -149,6 +124,7 @@ fn mode_name(mode: TaskMode) -> &'static str {
     }
 }
 
+/// One sentence telling the model who will work on the task.
 fn mode_hint(mode: TaskMode) -> &'static str {
     match mode {
         TaskMode::Solo => "One student will work on it alone.",
