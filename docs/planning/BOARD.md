@@ -2,7 +2,7 @@
 
 # Board
 
-825 work items. Closed items stay in the Closed column so their resolution is visible.
+827 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (74)
 
@@ -100,7 +100,7 @@
 
 - [STORY-0320](issues/stories/STORY-0320-speech-model-chooser-in-the-gui.md) Let the user choose the speech-to-text model in the GUI, Parakeet recommended, Whisper as alternative and fallback · story · high
 
-## Closed (741)
+## Closed (743)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -114,6 +114,7 @@
 - [TASK-0322](issues/tasks/TASK-0322-reconcile-standard-crates.md) Adopt the template's standard crates · task · high
 - [TASK-0337](issues/tasks/TASK-0337-add-the-kokoro-voice-file-to-the-setup-download-list.md) Add the Kokoro voice file to the setup download list, alongside the other models · task · high
 - [TASK-0338](issues/tasks/TASK-0338-decide-whisper-small-int8-or-fp32-for-first-release.md) Decide Whisper small int8 or fp32 for the first release, from the int8 quality measurement · task · high
+- [TASK-0340](issues/tasks/TASK-0340-load-downloaded-speech-models-from-the-wizard-folder.md) Make the speech-to-text adapter read the folders the wizard downloads speech models into · task · high
 - [BUG-0001](issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used · bug · medium
 - [BUG-0002](issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge · bug · medium
 - [BUG-0003](issues/bugs/BUG-0003-create-dialog-header-is-crowded-when-the-dialog-is-small.md) Create dialog header is crowded when the dialog is small · bug · medium
@@ -841,6 +842,7 @@
 - [TASK-0317](issues/tasks/TASK-0317-reconcile-status-records-and-fix-the-line-count-gate.md) Reconcile the status records with the issue files and stop the line-count gate scanning linked worktrees · task · medium
 - [TASK-0318](issues/tasks/TASK-0318-epics-do-not-count-against-the-wip-limit.md) Epics do not count against the WIP limit · task · medium
 - [TASK-0336](issues/tasks/TASK-0336-record-the-sherpa-onnx-windows-size-in-attributions.md) Record the sherpa-onnx Windows size and the extracted-size gap in ATTRIBUTIONS.md · task · medium
+- [TASK-0339](issues/tasks/TASK-0339-split-the-wizard-update-module-under-150-lines.md) Split the wizard update module under 150 lines, with no behaviour change · task · medium
 - [GAP-005](issues/gaps/GAP-005-timing-as-span.md) Timing emits an event, not a span · gap · low
 - [GAP-011](issues/gaps/GAP-011-inline-unit-tests.md) Unit tests are inline instead of in each module's tests/ directory · gap · low
 

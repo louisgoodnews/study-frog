@@ -1,10 +1,10 @@
 //! Where the speech-to-text model files live, and which files each model needs (DEC-0034, DEC-0035).
-//! Each model has its own directory under the models root, named by its stored name. Only presence is checked
-//! here; sizes and hashes are the download step's check (STORY-0321).
+//! Each model has its own folder under the models root, the folder the setup wizard downloads it into (STORY-0321).
+//! Only presence is checked here; sizes and hashes are the download step's check (STORY-0321).
 
 use std::path::PathBuf;
 
-use crate::choice::{SpeechModel, model_name};
+use crate::choice::SpeechModel;
 
 /// Parakeet TDT v3 int8 encoder, as the sherpa-onnx export names it.
 pub const PARAKEET_ENCODER: &str = "encoder.int8.onnx";
@@ -38,13 +38,22 @@ pub struct SttPaths {
     pub binary: PathBuf,
     /// `lib/` of the same release, put on `LD_LIBRARY_PATH` for the run.
     pub lib_dir: PathBuf,
-    /// Holds one directory per model, named by [`model_name`].
+    /// The models folder the setup wizard downloads into. Each model sits in the folder [`model_folder`] names.
     pub models_root: PathBuf,
+}
+
+/// The folder, relative to the models root, that holds one model's files. These are the folders the setup
+/// wizard's speech downloads land in (`studyfrog_net::speech_stt_plan`), so a download is found here.
+pub fn model_folder(model: SpeechModel) -> &'static str {
+    match model {
+        SpeechModel::Parakeet => "speech/parakeet-tdt-0.6b-v3-int8",
+        SpeechModel::Whisper => "speech/whisper-small-int8",
+    }
 }
 
 /// The directory that holds one model's files.
 pub fn model_dir(paths: &SttPaths, model: SpeechModel) -> PathBuf {
-    paths.models_root.join(model_name(model))
+    paths.models_root.join(model_folder(model))
 }
 
 /// The file names a model needs, as they are in its directory.

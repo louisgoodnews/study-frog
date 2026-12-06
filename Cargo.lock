@@ -5678,6 +5678,7 @@ dependencies = [
  "rodio",
  "serde_json",
  "sha2",
+ "studyfrog-net",
 ]
 
 [[package]]

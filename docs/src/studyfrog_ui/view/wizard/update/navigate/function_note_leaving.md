@@ -1,13 +1,13 @@
-# `log_fetch_failed`
+# `note_leaving`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/wizard/update.rs:173`
-- **Visibility:** private
+- **Source:** `src/view/wizard/update/navigate.rs:59`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Logs a failed MiniLM download. One log call per function keeps `fetched` simple.
+The user leaves the MiniLM step without a download: that is a decline, and it is logged as one.
 
 ## Notes
 
