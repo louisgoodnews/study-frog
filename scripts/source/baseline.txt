@@ -2438,8 +2438,6 @@ lines	crates/studyfrog-calendar/src/exam_schedule.rs	171
 lines	crates/studyfrog-calendar/src/homework_query.rs	191
 lines	crates/studyfrog-calendar/src/session.rs	169
 lines	crates/studyfrog-calendar/tests/homework_query.rs	196
-lines	crates/studyfrog-calendar/tests/recurrence_examples.rs	162
-lines	crates/studyfrog-calendar/tests/timetable.rs	156
 lines	crates/studyfrog-config/src/app.rs	213
 lines	crates/studyfrog-config/src/app_appearance.rs	180
 lines	crates/studyfrog-config/src/pdf_ink.rs	244
@@ -2482,7 +2480,6 @@ lines	crates/studyfrog-md/tests/cloze.rs	152
 lines	crates/studyfrog-md/tests/diary.rs	210
 lines	crates/studyfrog-md/tests/parse.rs	229
 lines	crates/studyfrog-md/tests/roundtrip.rs	154
-lines	crates/studyfrog-net/src/http_req.rs	160
 lines	crates/studyfrog-net/src/mcp_http.rs	191
 lines	crates/studyfrog-net/src/model_download.rs	249
 lines	crates/studyfrog-net/src/sidecar_client.rs	213

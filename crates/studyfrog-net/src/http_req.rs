@@ -2,7 +2,11 @@
 //! connection, a body only by `Content-Length`, and limits on every part. Written in-house because
 //! the listener needs a few dozen lines of HTTP, not a server framework (P10).
 
-use std::io::{self, BufRead, Read, Write};
+use std::io::{BufRead, Read};
+
+mod response;
+
+pub use response::{status_text, write_response};
 
 /// Longest request line or header line accepted.
 pub const MAX_LINE: usize = 8 * 1024;
@@ -110,51 +114,4 @@ pub fn read_request(input: &mut impl BufRead) -> Result<HttpReq, Refusal> {
         .read_exact(&mut req.body)
         .map_err(|_| refuse(400, "the body ended early"))?;
     Ok(req)
-}
-
-/// The reason phrase of the statuses this listener sends.
-pub fn status_text(status: u16) -> &'static str {
-    match status {
-        200 => "OK",
-        202 => "Accepted",
-        400 => "Bad Request",
-        401 => "Unauthorized",
-        403 => "Forbidden",
-        404 => "Not Found",
-        405 => "Method Not Allowed",
-        413 => "Content Too Large",
-        415 => "Unsupported Media Type",
-        431 => "Request Header Fields Too Large",
-        501 => "Not Implemented",
-        505 => "HTTP Version Not Supported",
-        _ => "Error",
-    }
-}
-
-/// Write a whole response and close the exchange; `extra` are more header lines (`Name: value`).
-pub fn write_response(
-    out: &mut impl Write,
-    status: u16,
-    content_type: &str,
-    extra: &[String],
-    body: &str,
-) -> io::Result<()> {
-    write!(out, "HTTP/1.1 {status} {}\r\n", status_text(status))?;
-    if !body.is_empty() {
-        write!(out, "Content-Type: {content_type}\r\n")?;
-    }
-    write!(
-        out,
-        "Content-Length: {}\r\nConnection: close\r\n",
-        body.len()
-    )?;
-    write!(
-        out,
-        "Cache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n"
-    )?;
-    for h in extra {
-        write!(out, "{h}\r\n")?;
-    }
-    write!(out, "\r\n{body}")?;
-    out.flush()
 }
