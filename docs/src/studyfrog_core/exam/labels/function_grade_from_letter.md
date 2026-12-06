@@ -1,13 +1,13 @@
-# `grade_badge`
+# `grade_from_letter`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/exam.rs:115`
+- **Source:** `src/exam/labels.rs:21`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The badge text, `A- / 1.3`.
+Inverse of [`grade_letter`].
 
 ## Notes
 

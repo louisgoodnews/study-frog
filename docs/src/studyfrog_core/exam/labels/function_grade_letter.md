@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/exam.rs:65`
+- **Source:** `src/exam/labels.rs:6`
 - **Visibility:** `pub`
 
 ## Purpose

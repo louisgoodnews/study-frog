@@ -1,13 +1,13 @@
-# `grade_words`
+# `grade_badge`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/exam.rs:103`
+- **Source:** `src/exam/labels.rs:56`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The grade in words, German first.
+The badge text, `A- / 1.3`.
 
 ## Notes
 

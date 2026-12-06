@@ -137,8 +137,6 @@ doc	crates/studyfrog-core/src/query_cond.rs	comparison
 doc	crates/studyfrog-core/src/query_cond.rs	comparison_op
 doc	crates/studyfrog-core/src/query_cond.rs	expect_value
 doc	crates/studyfrog-core/src/query_cond.rs	field_of
-doc	crates/studyfrog-core/src/query_cond.rs	in_list
-doc	crates/studyfrog-core/src/query_cond.rs	is_empty
 doc	crates/studyfrog-core/src/query_cursor.rs	Parsed
 doc	crates/studyfrog-core/src/query_cursor.rs	fail
 doc	crates/studyfrog-core/src/query_cursor.rs	is_sym
@@ -2448,8 +2446,6 @@ lines	crates/studyfrog-config/tests/config.rs	247
 lines	crates/studyfrog-core/src/appearance.rs	228
 lines	crates/studyfrog-core/src/civil.rs	215
 lines	crates/studyfrog-core/src/classroom.rs	219
-lines	crates/studyfrog-core/src/exam.rs	192
-lines	crates/studyfrog-core/src/query_cond.rs	194
 lines	crates/studyfrog-core/src/query_eval.rs	245
 lines	crates/studyfrog-core/tests/query_eval.rs	239
 lines	crates/studyfrog-core/tests/query_parse.rs	210
@@ -3204,8 +3200,6 @@ page	crates/studyfrog-core/src/query_cond.rs	comparison
 page	crates/studyfrog-core/src/query_cond.rs	comparison_op
 page	crates/studyfrog-core/src/query_cond.rs	expect_value
 page	crates/studyfrog-core/src/query_cond.rs	field_of
-page	crates/studyfrog-core/src/query_cond.rs	in_list
-page	crates/studyfrog-core/src/query_cond.rs	is_empty
 page	crates/studyfrog-core/src/query_cursor.rs	Parsed
 page	crates/studyfrog-core/src/query_cursor.rs	fail
 page	crates/studyfrog-core/src/query_cursor.rs	is_sym
