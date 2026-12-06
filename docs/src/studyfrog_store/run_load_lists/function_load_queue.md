@@ -1,13 +1,13 @@
-# `load_events`
+# `load_queue`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/run_load.rs:162`
-- **Visibility:** `pub`
+- **Source:** `src/run_load_lists.rs:53`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-The event log of a run in sequence order.
+The item queue of a run, in play order.
 
 ## Notes
 

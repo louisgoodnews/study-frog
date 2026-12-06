@@ -1,13 +1,13 @@
-# `load_list`
+# `load_tags`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/run_load.rs:113`
-- **Visibility:** private
+- **Source:** `src/run_load_lists.rs:48`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-Ordered text column of a `run_filter_*` table.
+The tags of a run's filter, in stored order.
 
 ## Notes
 
