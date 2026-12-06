@@ -1403,8 +1403,6 @@ doc	crates/studyfrog-ui/src/mcp_prompts.rs	COMMON
 doc	crates/studyfrog-ui/src/mcp_prompts.rs	EXAM
 doc	crates/studyfrog-ui/src/mcp_prompts.rs	EXPLAIN
 doc	crates/studyfrog-ui/src/mcp_prompts.rs	FILE
-doc	crates/studyfrog-ui/src/mcp_prompts.rs	GETS
-doc	crates/studyfrog-ui/src/mcp_prompts.rs	PromptFn
 doc	crates/studyfrog-ui/src/mcp_prompts.rs	STACK
 doc	crates/studyfrog-ui/src/mcp_prompts.rs	messages_of
 doc	crates/studyfrog-ui/src/mcp_reports.rs	analytics
@@ -1677,7 +1675,6 @@ doc	crates/studyfrog-ui/src/view/board.rs	stack_name
 doc	crates/studyfrog-ui/src/view/board/card_parts.rs	card_buttons
 doc	crates/studyfrog-ui/src/view/board/card_parts.rs	card_editor
 doc	crates/studyfrog-ui/src/view/board/card_parts.rs	stack_picker
-doc	crates/studyfrog-ui/src/view/burger_menu.rs	SCREENS
 doc	crates/studyfrog-ui/src/view/calendar.rs	SIDE_WIDTH
 doc	crates/studyfrog-ui/src/view/calendar.rs	draw_month_layout
 doc	crates/studyfrog-ui/src/view/calendar_day.rs	END_HOUR
@@ -2794,7 +2791,6 @@ lines	crates/studyfrog-ui/src/library_columns.rs	166
 lines	crates/studyfrog-ui/src/library_search.rs	186
 lines	crates/studyfrog-ui/src/library_ui.rs	245
 lines	crates/studyfrog-ui/src/match_ui/mod.rs	237
-lines	crates/studyfrog-ui/src/mcp_prompts.rs	159
 lines	crates/studyfrog-ui/src/mcp_reports.rs	204
 lines	crates/studyfrog-ui/src/mcp_vault_read.rs	217
 lines	crates/studyfrog-ui/src/mcp_write.rs	218
@@ -2845,7 +2841,6 @@ lines	crates/studyfrog-ui/src/view/agent_prompts.rs	158
 lines	crates/studyfrog-ui/src/view/agent_servers.rs	176
 lines	crates/studyfrog-ui/src/view/agent_wiki.rs	213
 lines	crates/studyfrog-ui/src/view/board.rs	197
-lines	crates/studyfrog-ui/src/view/burger_menu.rs	159
 lines	crates/studyfrog-ui/src/view/calendar_day.rs	207
 lines	crates/studyfrog-ui/src/view/calendar_grid.rs	221
 lines	crates/studyfrog-ui/src/view/calendar_reviews.rs	247
@@ -4469,8 +4464,6 @@ page	crates/studyfrog-ui/src/mcp_prompts.rs	COMMON
 page	crates/studyfrog-ui/src/mcp_prompts.rs	EXAM
 page	crates/studyfrog-ui/src/mcp_prompts.rs	EXPLAIN
 page	crates/studyfrog-ui/src/mcp_prompts.rs	FILE
-page	crates/studyfrog-ui/src/mcp_prompts.rs	GETS
-page	crates/studyfrog-ui/src/mcp_prompts.rs	PromptFn
 page	crates/studyfrog-ui/src/mcp_prompts.rs	STACK
 page	crates/studyfrog-ui/src/mcp_prompts.rs	messages_of
 page	crates/studyfrog-ui/src/mcp_reports.rs	analytics
@@ -4743,7 +4736,6 @@ page	crates/studyfrog-ui/src/view/board.rs	stack_name
 page	crates/studyfrog-ui/src/view/board/card_parts.rs	card_buttons
 page	crates/studyfrog-ui/src/view/board/card_parts.rs	card_editor
 page	crates/studyfrog-ui/src/view/board/card_parts.rs	stack_picker
-page	crates/studyfrog-ui/src/view/burger_menu.rs	SCREENS
 page	crates/studyfrog-ui/src/view/calendar.rs	SIDE_WIDTH
 page	crates/studyfrog-ui/src/view/calendar.rs	draw_month_layout
 page	crates/studyfrog-ui/src/view/calendar_day.rs	END_HOUR

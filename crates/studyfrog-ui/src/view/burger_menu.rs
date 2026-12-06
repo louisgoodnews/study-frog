@@ -4,47 +4,12 @@ use crate::msg::MsgVault;
 use eframe::egui::{self, Pos2, RichText, Sense, vec2};
 
 use crate::msg::Msg;
-use crate::state::{Screen, State};
+use crate::state::State;
 use crate::theme::palette_of;
 use crate::view::kit;
 
-const SCREENS: &[(Screen, &str, &str)] = &[
-    (Screen::Home, "Home", "Overview & daily queues"),
-    (Screen::Library, "Library", "All cards, notes & questions"),
-    (Screen::Folders, "Folders", "Vault hierarchy & items"),
-    (
-        Screen::Rehearse,
-        "Rehearse",
-        "Active spaced-repetition recall",
-    ),
-    (
-        Screen::Calendar,
-        "Calendar",
-        "Multi-view schedule & timetable",
-    ),
-    (Screen::Homework, "Homework", "Assignments with due dates"),
-    (Screen::Board, "Board", "Kanban study workflow"),
-    (Screen::Reports, "Reports", "Analytics & memory retention"),
-    (
-        Screen::Prompts,
-        "Prompts",
-        "Interactive AI content templates",
-    ),
-    (Screen::Diary, "Diary", "Metacognitive study journal"),
-    (Screen::Pdf, "PDF", "Document reader & extracts"),
-    (
-        Screen::Console,
-        "Console",
-        "ScriptStudio & FrogScript workbench",
-    ),
-    (
-        Screen::Achievements,
-        "Achievements",
-        "Progression & milestones",
-    ),
-    (Screen::Settings, "Settings", "Preferences & appearance"),
-    (Screen::Help, "Help", "Documentation & guides"),
-];
+mod screens;
+use screens::SCREENS;
 
 /// Height the floating button takes up at the bottom of the window, with its margin (points). The sidebar
 /// keeps this room clear so that no screen item sits under the button.
