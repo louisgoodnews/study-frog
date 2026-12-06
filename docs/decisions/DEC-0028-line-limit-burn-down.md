@@ -1,8 +1,8 @@
 # DEC-0028: How to burn down the line-limit baseline
 
-- **Status:** proposed
+- **Status:** accepted (option C, per-crate plan, 2026-12-06)
 - **Date:** 2026-12-05
-- **Decided by:** owner (pending)
+- **Decided by:** the owner, recorded by the coordinator
 - **Research:** counts from `git ls-files '*.rs'` and `scripts/source/check_source.py` on commit 0cfa597e; options from the research report summarized in this file
 - **Items affected:** GAP-009, TASK-0321, DEC-0021, DEC-0022
 - **ADR:** none (no change to the crate layout)
@@ -94,3 +94,11 @@ in `check_source.py` stays on.
   slow on this machine). The `doc` and `page` entries (2,524 and 2,523) were not re-counted.
 - The count of 22 undocumented items is taken from the research brief; GAP-010 holds the list.
 - The 53% share of excess lines for `studyfrog-ui` is taken from the research brief.
+
+## Decision (2026-12-06)
+
+The owner chose **option C**: a per-crate burn-down. The limit stays at 150 lines (DEC-0021). Each crate is worked on in
+turn, smallest first, and `studyfrog-ui` last. A file is split into modules of at most 150 lines with no behaviour change.
+Ceilings in `scripts/source/baseline.txt` only shrink. The 200-line and date targets of option B were not chosen, so no
+milestone dates are set here; the per-crate counts are tracked in GAP-009.
+
