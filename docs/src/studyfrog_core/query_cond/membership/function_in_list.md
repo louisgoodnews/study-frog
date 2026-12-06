@@ -1,13 +1,13 @@
-# `grade_german`
+# `in_list`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/exam.rs:88`
-- **Visibility:** `pub`
+- **Source:** `src/query_cond/membership.rs:10`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-The German university grade: `1+` ... `5.0`.
+Read the values of `field IN (...)` after the `IN` word; `negated` for `NOT IN`.
 
 ## Notes
 

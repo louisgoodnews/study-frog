@@ -1,13 +1,13 @@
-# `grade_from_letter`
+# `grade_german`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/exam.rs:80`
+- **Source:** `src/exam/labels.rs:29`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Inverse of [`grade_letter`].
+The German university grade: `1+` ... `5.0`.
 
 ## Notes
 
