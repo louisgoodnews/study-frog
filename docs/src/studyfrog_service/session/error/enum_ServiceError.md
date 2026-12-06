@@ -1,13 +1,13 @@
-# `csv_of_reply`
+# `ServiceError`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_service`
-- **Source:** `src/prompts.rs:140`
+- **Source:** `src/session/error.rs:9`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The CSV in an assistant's reply: the first csv code block, or else a code block that starts with the header.
+Why a vault could not be opened or checked.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `ServiceError`
+# `describe_service_error`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/session.rs:27`
+- **Source:** `src/session/error.rs:23`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Why a vault could not be opened or checked.
+Human-readable description.
 
 ## Notes
 
