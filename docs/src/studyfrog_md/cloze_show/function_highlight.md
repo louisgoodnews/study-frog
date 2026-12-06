@@ -1,13 +1,13 @@
-# `blank_cloze`
+# `highlight`
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/cloze.rs:158`
-- **Visibility:** `pub`
+- **Source:** `src/cloze_show.rs:42`
+- **Visibility:** private
 
 ## Purpose
 
-Every gap as a plain `[...]`, for a title that gives nothing away.
+The gap's words in bold green when `on` (plain when the gap is off or fenced).
 
 ## Notes
 

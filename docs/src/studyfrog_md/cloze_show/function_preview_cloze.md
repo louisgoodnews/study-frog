@@ -1,14 +1,13 @@
-# `mask_cloze`
+# `preview_cloze`
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/cloze.rs:109`
+- **Source:** `src/cloze_show.rs:37`
 - **Visibility:** `pub`
 
 ## Purpose
 
-What a run shows before the answer: the gaps of `active` as `[...]` (or `[hint]`), set off as
-code, the other gaps as their words.
+Every gap shown with its words highlighted (the editor's preview).
 
 ## Notes
 

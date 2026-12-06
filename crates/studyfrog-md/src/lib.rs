@@ -10,6 +10,7 @@ pub mod build;
 pub mod build_diary;
 pub mod choice;
 pub mod cloze;
+mod cloze_show;
 pub mod codeblock;
 pub mod comments;
 pub mod doc;

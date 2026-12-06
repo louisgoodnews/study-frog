@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/cloze.rs:95`
+- **Source:** `src/cloze_show.rs:7`
 - **Visibility:** private
 
 ## Purpose
