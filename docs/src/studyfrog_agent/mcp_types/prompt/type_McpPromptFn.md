@@ -1,13 +1,13 @@
-# `register_tool`
+# `McpPromptFn`
 
-- **Kind:** function
+- **Kind:** type
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_types.rs:180`
+- **Source:** `src/mcp_types/prompt.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The registry with this tool added (a tool of the same name is replaced).
+Makes the messages of a prompt from its arguments.
 
 ## Notes
 

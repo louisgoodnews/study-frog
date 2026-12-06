@@ -1,13 +1,13 @@
-# `register_prompt`
+# `McpPolicy`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_types.rs:198`
+- **Source:** `src/mcp_types/policy.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The registry with this prompt added (one of the same name is replaced).
+What the server lets through without asking: changes and deletions are off unless allowed.
 
 ## Notes
 

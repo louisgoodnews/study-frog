@@ -1,13 +1,13 @@
-# `change_json`
+# `diary_json`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_stage.rs:141`
-- **Visibility:** `pub`
+- **Source:** `src/mcp_stage/write.rs:9`
+- **Visibility:** private
 
 ## Purpose
 
-A change as the action object it is staged as.
+A diary change as its `log_diary` action object.
 
 ## Notes
 

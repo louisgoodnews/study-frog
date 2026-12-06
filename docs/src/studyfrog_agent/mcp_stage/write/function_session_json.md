@@ -1,13 +1,13 @@
-# `staged_json`
+# `session_json`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_stage.rs:179`
-- **Visibility:** `pub`
+- **Source:** `src/mcp_stage/write.rs:20`
+- **Visibility:** private
 
 ## Purpose
 
-The text of a staged proposal's file.
+A calendar change as its `plan_session` action object, with the start written as `HH:MM`.
 
 ## Notes
 

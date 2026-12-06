@@ -1,13 +1,13 @@
-# `register_resource`
+# `McpPromptArgument`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_types.rs:187`
+- **Source:** `src/mcp_types/prompt.rs:12`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The registry with this resource added (one of the same address pattern is replaced).
+An argument of a prompt.
 
 ## Notes
 

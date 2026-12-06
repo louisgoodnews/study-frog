@@ -1,13 +1,13 @@
-# `registry_new`
+# `register_resource`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_types.rs:169`
+- **Source:** `src/mcp_types/registry.rs:39`
 - **Visibility:** `pub`
 
 ## Purpose
 
-An empty registry for a server of this name and version.
+The registry with this resource added (one of the same address pattern is replaced).
 
 ## Notes
 

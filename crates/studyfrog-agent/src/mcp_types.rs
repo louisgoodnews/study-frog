@@ -3,6 +3,14 @@
 //! adding an entry; nothing here is a trait object. `C` is whatever the functions need to work with
 //! (the open vault, for the application).
 
+mod policy;
+mod prompt;
+mod registry;
+
+pub use policy::{McpPolicy, tool_allowed, tool_permitted};
+pub use prompt::{McpPrompt, McpPromptArgument, McpPromptFn, McpPromptMessage};
+pub use registry::{McpRegistry, register_prompt, register_resource, register_tool, registry_new};
+
 use serde_json::Value;
 
 /// The protocol version the server speaks.
@@ -59,9 +67,6 @@ pub type McpToolFn<C> = fn(&mut C, &Value) -> Result<McpContent, McpError>;
 pub type McpReadFn<C> =
     fn(&mut C, &str, &[(String, String)]) -> Result<McpResourceContent, McpError>;
 
-/// Makes the messages of a prompt from its arguments.
-pub type McpPromptFn<C> = fn(&mut C, &Value) -> Result<Vec<McpPromptMessage>, McpError>;
-
 /// A function the model can call.
 #[derive(Debug, Clone, Copy)]
 pub struct McpTool<C> {
@@ -106,110 +111,6 @@ pub struct McpResourceTemplate<C> {
     pub mime_type: &'static str,
     /// Read it; the parts of the address that matched `{name}` are passed as (name, value).
     pub read: McpReadFn<C>,
-}
-
-/// An argument of a prompt.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct McpPromptArgument {
-    /// Its name.
-    pub name: &'static str,
-    /// What it is for.
-    pub description: &'static str,
-    /// The prompt cannot be made without it.
-    pub required: bool,
-}
-
-/// One message of a prompt: `user` or `assistant`, and its text.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct McpPromptMessage {
-    /// Who says it.
-    pub role: &'static str,
-    /// What is said.
-    pub text: String,
-}
-
-/// A ready-made conversation start a client can offer to its user.
-#[derive(Debug, Clone, Copy)]
-pub struct McpPrompt<C> {
-    /// Unique name.
-    pub name: &'static str,
-    /// What it is for.
-    pub description: &'static str,
-    /// What it takes.
-    pub arguments: &'static [McpPromptArgument],
-    /// Make the messages from the arguments.
-    pub get: McpPromptFn<C>,
-}
-
-/// Everything a server offers.
-#[derive(Debug, Clone)]
-pub struct McpRegistry<C> {
-    /// The server's name, for `initialize`.
-    pub name: &'static str,
-    /// The server's version, for `initialize`.
-    pub version: &'static str,
-    /// The tools.
-    pub tools: Vec<McpTool<C>>,
-    /// The resources.
-    pub resources: Vec<McpResourceTemplate<C>>,
-    /// The prompts.
-    pub prompts: Vec<McpPrompt<C>>,
-}
-
-/// What the server lets through without asking: changes and deletions are off unless allowed.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct McpPolicy {
-    /// Tools that change the vault may be called.
-    pub allow_write: bool,
-    /// Tools that may delete or overwrite may be called (needs `allow_write` too).
-    pub allow_destructive: bool,
-}
-
-/// An empty registry for a server of this name and version.
-pub fn registry_new<C>(name: &'static str, version: &'static str) -> McpRegistry<C> {
-    McpRegistry {
-        name,
-        version,
-        tools: Vec::new(),
-        resources: Vec::new(),
-        prompts: Vec::new(),
-    }
-}
-
-/// The registry with this tool added (a tool of the same name is replaced).
-pub fn register_tool<C>(mut reg: McpRegistry<C>, tool: McpTool<C>) -> McpRegistry<C> {
-    reg.tools.retain(|t| t.name != tool.name);
-    reg.tools.push(tool);
-    reg
-}
-
-/// The registry with this resource added (one of the same address pattern is replaced).
-pub fn register_resource<C>(
-    mut reg: McpRegistry<C>,
-    resource: McpResourceTemplate<C>,
-) -> McpRegistry<C> {
-    reg.resources
-        .retain(|r| r.uri_template != resource.uri_template);
-    reg.resources.push(resource);
-    reg
-}
-
-/// The registry with this prompt added (one of the same name is replaced).
-pub fn register_prompt<C>(mut reg: McpRegistry<C>, prompt: McpPrompt<C>) -> McpRegistry<C> {
-    reg.prompts.retain(|p| p.name != prompt.name);
-    reg.prompts.push(prompt);
-    reg
-}
-
-/// Whether the policy lets a tool with these annotations be listed and called.
-pub fn tool_allowed(policy: &McpPolicy, a: &McpToolAnnotations) -> bool {
-    a.read_only_hint || (policy.allow_write && (!a.destructive_hint || policy.allow_destructive))
-}
-
-/// Whether the policy lets this tool be listed and called: a staging tool always may, since it
-/// changes nothing until the user applies what it staged.
-pub fn tool_permitted<C>(policy: &McpPolicy, tool: &McpTool<C>) -> bool {
-    tool.staged || tool_allowed(policy, &tool.annotations)
 }
 
 /// An error with a code and a sentence.

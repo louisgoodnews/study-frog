@@ -1,13 +1,14 @@
-# `tool_allowed`
+# `tool_permitted`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_types.rs:205`
+- **Source:** `src/mcp_types/policy.rs:21`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Whether the policy lets a tool with these annotations be listed and called.
+Whether the policy lets this tool be listed and called: a staging tool always may, since it
+changes nothing until the user applies what it staged.
 
 ## Notes
 

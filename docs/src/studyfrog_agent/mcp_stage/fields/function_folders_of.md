@@ -1,13 +1,13 @@
-# `McpPromptMessage`
+# `folders_of`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_types.rs:124`
-- **Visibility:** `pub`
+- **Source:** `src/mcp_stage/fields.rs:37`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-One message of a prompt: `user` or `assistant`, and its text.
+The non-empty, trimmed strings of the list under `key`.
 
 ## Notes
 

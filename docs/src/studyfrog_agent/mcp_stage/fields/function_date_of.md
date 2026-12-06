@@ -1,13 +1,13 @@
-# `McpRegistry`
+# `date_of`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_types.rs:146`
-- **Visibility:** `pub`
+- **Source:** `src/mcp_stage/fields.rs:9`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Everything a server offers.
+The text under `key` when it is a `YYYY-MM-DD` date.
 
 ## Notes
 

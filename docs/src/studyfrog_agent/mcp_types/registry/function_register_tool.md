@@ -1,13 +1,13 @@
-# `McpPrompt`
+# `register_tool`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_types.rs:133`
+- **Source:** `src/mcp_types/registry.rs:32`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A ready-made conversation start a client can offer to its user.
+The registry with this tool added (a tool of the same name is replaced).
 
 ## Notes
 
