@@ -2397,11 +2397,8 @@ lines	crates/studyfrog-agent/src/sidecar_types.rs	246
 lines	crates/studyfrog-agent/src/wire.rs	218
 lines	crates/studyfrog-agent/tests/lecture_grade.rs	179
 lines	crates/studyfrog-agent/tests/mcp_client.rs	165
-lines	crates/studyfrog-agent/tests/mcp_common/mod.rs	161
 lines	crates/studyfrog-agent/tests/sidecar_idle.rs	189
 lines	crates/studyfrog-agent/tests/sidecar_process.rs	240
-lines	crates/studyfrog-agent/tests/wire.rs	190
-lines	crates/studyfrog-agent/tests/wire_providers.rs	161
 lines	crates/studyfrog-app/tests/providers_fake_server.rs	222
 lines	crates/studyfrog-app/tests/script_binary.rs	182
 lines	crates/studyfrog-app/tests/script_examples.rs	221
