@@ -1,13 +1,13 @@
-# `check_scope_blitz_eligibility`
+# `first_clause`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/game_pool.rs:135`
-- **Visibility:** `pub`
+- **Source:** `src/encode_items/cue.rs:4`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Evaluate Guardrail G2 `Blitz` eligibility on the current scope (`New` vs `Learned` counts).
+The first eight words of `text`, followed by `...` when the text has more words.
 
 ## Notes
 
