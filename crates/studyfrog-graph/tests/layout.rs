@@ -1,10 +1,13 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! Correctness of the layout: the grid against a brute-force oracle, convergence, bounds.
 
-use proptest::prelude::*;
+#[path = "layout/projection.rs"]
+mod projection;
+#[path = "layout/properties.rs"]
+mod properties;
+
 use studyfrog_graph::layout::{Layout, layout_new, layout_step};
 use studyfrog_graph::params::{Params, params_default};
-use studyfrog_graph::view::{View, nearest, project, view_fit};
 
 fn run(n: usize, edges: &[(u32, u32)], steps: usize, seed: u64, p: &Params) -> Layout {
     let mut l = layout_new(n, seed, p);
@@ -130,43 +133,5 @@ fn degenerate_layouts_do_not_panic() {
     for n in [0, 1, 2] {
         let l = run(n, &[], 5, 1, &p);
         assert_eq!(l.x.len(), n);
-    }
-}
-
-#[test]
-fn projection_and_picking() {
-    let p = params_default();
-    let l = run(3, &[(0, 1)], 20, 1, &p);
-    let v = View {
-        zoom: 2.0,
-        center_x: l.x[0],
-        center_y: l.y[0],
-    };
-    let (mut sx, mut sy) = (vec![0.0; 3], vec![0.0; 3]);
-    project(&l, &v, 100.0, 50.0, &mut sx, &mut sy);
-    assert_eq!(
-        (sx[0], sy[0]),
-        (100.0, 50.0),
-        "the centred node lands on the origin"
-    );
-    assert_eq!(nearest(&sx, &sy, 101.0, 51.0, 5.0), Some(0));
-    assert_eq!(nearest(&sx, &sy, -9999.0, 0.0, 5.0), None);
-    assert!(view_fit(&l, 800.0, 600.0).zoom > 0.0);
-}
-
-proptest! {
-    #[test]
-    fn positions_stay_finite_and_inside_the_square(
-        n in 0_usize..60,
-        edges in prop::collection::vec((0_u32..60, 0_u32..60), 0..120),
-        seed in any::<u64>(),
-    ) {
-        let p = params_default();
-        let edges: Vec<_> = edges.into_iter().filter(|(a, b)| (*a as usize) < n && (*b as usize) < n).collect();
-        let l = run(n, &edges, 80, seed, &p);
-        for i in 0..n {
-            prop_assert!(l.x[i].is_finite() && l.y[i].is_finite());
-            prop_assert!(l.x[i].abs() <= l.extent && l.y[i].abs() <= l.extent);
-        }
     }
 }

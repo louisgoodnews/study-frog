@@ -1,13 +1,13 @@
-# `repel`
+# `bin_nodes`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/layout.rs:101`
-- **Visibility:** private
+- **Source:** `src/layout/grid.rs:12`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Push apart every pair closer than the cutoff, found through the grid (each pair once).
+Sort node indices into grid cells (counting sort into preallocated arrays).
 
 ## Notes
 

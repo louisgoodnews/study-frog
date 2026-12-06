@@ -1,13 +1,13 @@
-# `bin_nodes`
+# `unit`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/layout.rs:78`
+- **Source:** `src/layout.rs:45`
 - **Visibility:** private
 
 ## Purpose
 
-Sort node indices into grid cells (counting sort into preallocated arrays).
+A pseudo-random number in `[0, 1)` from the seeded state.
 
 ## Notes
 
