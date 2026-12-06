@@ -1,13 +1,13 @@
-# `is_unsafe`
+# `non_empty`
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/build.rs:17`
-- **Visibility:** private
+- **Source:** `src/render_front.rs:13`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-Characters that would break single-line values: controls and Unicode line breaks.
+The list as an owned vector, or `None` when it is empty (the key is then omitted).
 
 ## Notes
 
