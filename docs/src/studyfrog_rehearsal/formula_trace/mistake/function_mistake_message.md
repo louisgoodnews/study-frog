@@ -1,13 +1,13 @@
-# `normalize_gap`
+# `mistake_message`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_answer_grade.rs:19`
+- **Source:** `src/formula_trace/mistake.rs:19`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Normalize a gap fill for comparison: trim, collapse whitespace, lowercase, strip trailing punctuation.
+The sentence the student reads for a mistake.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `grade_objective`
+# `StepOp`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_answer_grade.rs:126`
+- **Source:** `src/formula_trace/trace.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Grade an objective format (`FillInGaps`, `SingleSelect`, `MultipleSelect`), returning `None` for open/calc/case.
+One operation of the trace.
 
 ## Notes
 

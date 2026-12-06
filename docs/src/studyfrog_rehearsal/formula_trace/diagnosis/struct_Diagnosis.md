@@ -1,13 +1,13 @@
-# `CORRECT_TOL`
+# `Diagnosis`
 
-- **Kind:** const
+- **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/formula_trace.rs:54`
-- **Visibility:** private
+- **Source:** `src/formula_trace/diagnosis.rs:8`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Relative tolerance for a value to count as correct.
+The result of checking a student's working.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `Verdict`
+# `grade_fill_in_gaps`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/formula_trace.rs:139`
+- **Source:** `src/exam_answer_grade/gaps.rs:19`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The headline of a drill result. Praise only when the answer and every working row are right.
+Deterministic per-gap grading using [`normalize_gap`].
 
 ## Notes
 

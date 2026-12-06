@@ -1,13 +1,13 @@
-# `verdict`
+# `se_trace`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/formula_trace.rs:149`
+- **Source:** `src/formula_trace/trace.rs:26`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The verdict for a result: `rows_right` is true when no submitted working row deviates.
+The three steps of the standard error of measurement, with their values.
 
 ## Notes
 

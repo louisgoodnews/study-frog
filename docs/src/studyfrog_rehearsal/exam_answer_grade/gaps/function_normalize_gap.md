@@ -1,13 +1,13 @@
-# `grade_fill_in_gaps`
+# `normalize_gap`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_answer_grade.rs:94`
+- **Source:** `src/exam_answer_grade/gaps.rs:6`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Deterministic per-gap grading using [`normalize_gap`].
+Normalize a gap fill for comparison: trim, collapse whitespace, lowercase, strip trailing punctuation.
 
 ## Notes
 

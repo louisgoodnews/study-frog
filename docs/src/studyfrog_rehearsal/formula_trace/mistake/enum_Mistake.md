@@ -2,7 +2,7 @@
 
 - **Kind:** enum
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/formula_trace.rs:29`
+- **Source:** `src/formula_trace/mistake.rs:5`
 - **Visibility:** `pub`
 
 ## Purpose

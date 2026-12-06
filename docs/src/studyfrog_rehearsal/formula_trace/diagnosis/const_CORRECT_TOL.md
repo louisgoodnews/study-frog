@@ -1,13 +1,13 @@
-# `classify`
+# `CORRECT_TOL`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/formula_trace.rs:83`
+- **Source:** `src/formula_trace/diagnosis.rs:18`
 - **Visibility:** private
 
 ## Purpose
 
-The mistake behind a wrong value at step `index`, judged against the other candidate forms.
+Relative tolerance for a value to count as correct.
 
 ## Notes
 
