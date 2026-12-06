@@ -77,3 +77,13 @@ into modules at or under 150 lines with public paths kept:
 The 10 `lines` entries, and the 18 doc and page entries for `delimited.rs`, are removed. Over-limit
 files remaining in the tree: 685 (685 `lines` entries). GAP-009 stays open until `studyfrog-ui` and the
 other crates are done.
+
+## Progress (2026-12-06, DEC-0028 burn-down, crate `studyfrog-ui`, started)
+
+Crate `studyfrog-ui` had 362 over-limit `.rs` files (including `tests/`) when this pass began. First
+slice: `src/view_time.rs` (151 lines) is split into the `view_time/` directory: `limits.rs` (consts),
+`types.rs` (`ViewRecord`, `ViewTracker`), `clock.rs` (`activity`, `tick`) and `visit.rs` (`sync` and its
+private helpers, which gained `///` comments). Public paths are kept with `pub use` from the module
+root. Its `lines` entry, and the 2 `doc` and 2 `page` entries for the helpers, are removed. Source
+check passes (2294 files) and `cargo check -p studyfrog-ui --all-targets` passes on Windows. The other
+361 `studyfrog-ui` files stay open.
