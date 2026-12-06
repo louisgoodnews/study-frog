@@ -1,13 +1,13 @@
-# `plan_sequential`
+# `plan_shuffled`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/plan.rs:149`
+- **Source:** `src/plan/presets.rs:47`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Run through every item once in library order.
+Run through every item once in a reproducible random order.
 
 ## Notes
 

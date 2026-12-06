@@ -125,7 +125,6 @@ doc	crates/studyfrog-core/src/classroom_work.rs	find_assignment
 doc	crates/studyfrog-core/src/classroom_work.rs	find_submission
 doc	crates/studyfrog-core/src/item_color.rs	hex_rgb
 doc	crates/studyfrog-core/src/item_color.rs	palette_word
-doc	crates/studyfrog-core/src/plan.rs	plan
 doc	crates/studyfrog-core/src/plan_names.rs	ORDERS
 doc	crates/studyfrog-core/src/plan_names.rs	STATES
 doc	crates/studyfrog-core/src/query_complete.rs	DIFFICULTIES
@@ -2454,11 +2453,9 @@ lines	crates/studyfrog-core/src/civil.rs	215
 lines	crates/studyfrog-core/src/classroom.rs	219
 lines	crates/studyfrog-core/src/classroom_work.rs	189
 lines	crates/studyfrog-core/src/exam.rs	192
-lines	crates/studyfrog-core/src/plan.rs	175
 lines	crates/studyfrog-core/src/query_cond.rs	194
 lines	crates/studyfrog-core/src/query_eval.rs	245
 lines	crates/studyfrog-core/src/query_parse.rs	186
-lines	crates/studyfrog-core/src/settings.rs	174
 lines	crates/studyfrog-core/tests/query_eval.rs	239
 lines	crates/studyfrog-core/tests/query_parse.rs	210
 lines	crates/studyfrog-graph/src/canvas.rs	204
@@ -3200,7 +3197,6 @@ page	crates/studyfrog-core/src/classroom_work.rs	find_assignment
 page	crates/studyfrog-core/src/classroom_work.rs	find_submission
 page	crates/studyfrog-core/src/item_color.rs	hex_rgb
 page	crates/studyfrog-core/src/item_color.rs	palette_word
-page	crates/studyfrog-core/src/plan.rs	plan
 page	crates/studyfrog-core/src/plan_names.rs	ORDERS
 page	crates/studyfrog-core/src/plan_names.rs	STATES
 page	crates/studyfrog-core/src/query_complete.rs	DIFFICULTIES

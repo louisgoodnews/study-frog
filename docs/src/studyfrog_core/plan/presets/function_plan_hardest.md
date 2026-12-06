@@ -1,13 +1,13 @@
-# `plan_stalest`
+# `plan_hardest`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/plan.rs:168`
+- **Source:** `src/plan/presets.rs:56`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Review what has not been seen for the longest time.
+Drill the hardest items first.
 
 ## Notes
 

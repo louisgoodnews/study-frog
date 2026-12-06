@@ -1,13 +1,13 @@
-# `answer_engine_from_name`
+# `answer_engine_name`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/settings.rs:86`
+- **Source:** `src/settings/answer_engine.rs:14`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Parse an answer engine choice.
+Persisted name of an answer engine choice.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `AnswerEngine`
+# `plan`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/settings.rs:69`
-- **Visibility:** `pub`
+- **Source:** `src/plan/presets.rs:22`
+- **Visibility:** private
 
 ## Purpose
 
-How typed answers are compared with the reference.
+A plan with the given order, effect and requeue rule; every other field takes its default.
 
 ## Notes
 

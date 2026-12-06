@@ -1,13 +1,13 @@
-# `MAX_REQUEUES`
+# `plan_stalest`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/plan.rs:114`
+- **Source:** `src/plan/presets.rs:61`
 - **Visibility:** `pub`
 
 ## Purpose
 
-How often one item may be requeued within a run.
+Review what has not been seen for the longest time.
 
 ## Notes
 

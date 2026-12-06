@@ -5,6 +5,9 @@ use crate::choice_grading::ChoiceGrading;
 use crate::presentation::Presentation;
 use crate::scheduler::Scheduler;
 
+mod answer_engine;
+pub use answer_engine::{AnswerEngine, answer_engine_from_name, answer_engine_name};
+
 /// Per-stack settings from `_stack.toml`. Every field is optional: `None` means "use the vault default".
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct StackSettings {
@@ -63,33 +66,6 @@ pub const MAX_RECENT_VAULTS: usize = 8;
 pub const MIN_READING_WPM: u32 = 50;
 /// Fastest accepted reading speed, in words per minute.
 pub const MAX_READING_WPM: u32 = 1000;
-
-/// How typed answers are compared with the reference.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum AnswerEngine {
-    /// The language model when it is installed, else word matching.
-    #[default]
-    Auto,
-    /// Word matching only; the language model is never loaded.
-    Words,
-}
-
-/// Persisted name of an answer engine choice.
-pub fn answer_engine_name(e: AnswerEngine) -> &'static str {
-    match e {
-        AnswerEngine::Auto => "auto",
-        AnswerEngine::Words => "words",
-    }
-}
-
-/// Parse an answer engine choice.
-pub fn answer_engine_from_name(name: &str) -> Option<AnswerEngine> {
-    match name {
-        "auto" => Some(AnswerEngine::Auto),
-        "words" => Some(AnswerEngine::Words),
-        _ => None,
-    }
-}
 
 /// The user's overrides of the reading-speed thresholds (see the rehearsal spec); `None` keeps the
 /// built-in value.

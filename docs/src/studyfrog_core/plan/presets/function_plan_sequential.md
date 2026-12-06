@@ -1,13 +1,13 @@
-# `plan_hardest`
+# `plan_sequential`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/plan.rs:163`
+- **Source:** `src/plan/presets.rs:42`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Drill the hardest items first.
+Run through every item once in library order.
 
 ## Notes
 

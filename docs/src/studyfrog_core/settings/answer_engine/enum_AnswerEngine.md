@@ -1,13 +1,13 @@
-# `plan_spaced`
+# `AnswerEngine`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_core`
-- **Source:** `src/plan.rs:144`
+- **Source:** `src/settings/answer_engine.rs:5`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Spaced repetition: due-first, updates the schedule, lapses come back in the same run.
+How typed answers are compared with the reference.
 
 ## Notes
 
