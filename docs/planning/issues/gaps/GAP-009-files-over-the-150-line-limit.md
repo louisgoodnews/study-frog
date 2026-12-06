@@ -57,3 +57,23 @@ passes.
 
 Over-limit files remaining: 0 in `repo-lint`, 362 in `studyfrog-ui` (last, per DEC-0028), and 695 in the
 whole tree (695 `lines` entries, so every remaining over-limit file is still recorded).
+
+## Progress (2026-12-06, DEC-0028 burn-down, crates `studyfrog-board`, `studyfrog-candle`, `studyfrog-slm`, `studyfrog-srs`, `examples/studyfrog-ext-example`)
+
+Done, one commit per crate, smallest first. Each crate had 2 `lines` entries, and all 10 files are split
+into modules at or under 150 lines with public paths kept:
+- `studyfrog-board`: `model.rs` (root over `types`, `query`, `build`, `describe`), `tests/board.rs`
+  (moved to `tests/board/main.rs` with `limits`, `moves`, `columns`).
+- `studyfrog-candle`: `tests/common/mod.rs` (`class`, `facts_a`, `facts_b`, `set`), `tests/minilm.rs`
+  (moved to `tests/minilm/main.rs` with `labelled`, `quality`, `latency`, `wiring`, `support`).
+- `studyfrog-slm`: `src/score.rs` (`verdict`, `types`, `calibrate`, `combine`, `answer`), `tests/score.rs`
+  (moved to `tests/score/main.rs` with `runtimes`, `contract`, `bands`, `properties`).
+- `studyfrog-srs`: `src/optimizer.rs` (`adam`, `bounds`, `curve`, `loss`, `records`),
+  `tests/priority_slice.rs` (moved to `tests/priority_slice/main.rs` with `weights`, `ordering`, `properties`).
+- `examples/studyfrog-ext-example`: `src/delimited.rs` (root over `sniff`, `rows`, `header`, `repair`,
+  `cells`), `tests/example.rs` (moved to `tests/example/main.rs` with `registry`, `tabular`, `bugs`,
+  `cloze`, `properties`).
+
+The 10 `lines` entries, and the 18 doc and page entries for `delimited.rs`, are removed. Over-limit
+files remaining in the tree: 685 (685 `lines` entries). GAP-009 stays open until `studyfrog-ui` and the
+other crates are done.

@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ext_example`
-- **Source:** `src/delimited.rs:208`
+- **Source:** `src/delimited.rs:18`
 - **Visibility:** `pub`
 
 ## Purpose
