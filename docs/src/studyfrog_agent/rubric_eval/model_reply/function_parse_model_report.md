@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/rubric_eval.rs:139`
+- **Source:** `src/rubric_eval/model_reply.rs:28`
 - **Visibility:** `pub`
 
 ## Purpose

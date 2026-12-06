@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/lecture_grade.rs:79`
+- **Source:** `src/lecture_grade/parse.rs:27`
 - **Visibility:** `pub`
 
 ## Purpose

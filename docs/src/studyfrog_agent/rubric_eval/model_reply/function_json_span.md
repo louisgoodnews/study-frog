@@ -1,13 +1,13 @@
-# `source_of`
+# `json_span`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/wiki.rs:97`
-- **Visibility:** private
+- **Source:** `src/rubric_eval/model_reply.rs:65`
+- **Visibility:** `pub`
 
 ## Purpose
 
-The `source` of a new item: only an id the model was shown, and only a PDF page.
+The part of a model reply that is the JSON object: from its first `{` to its last `}`.
 
 ## Notes
 

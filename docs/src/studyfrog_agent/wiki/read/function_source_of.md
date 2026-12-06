@@ -1,13 +1,13 @@
-# `Wire`
+# `source_of`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/lecture_grade.rs:63`
+- **Source:** `src/wiki/read.rs:25`
 - **Visibility:** private
 
 ## Purpose
 
-The JSON reply as the wire carries it.
+The `source` of a new item: only an id the model was shown, and only a PDF page.
 
 ## Notes
 
