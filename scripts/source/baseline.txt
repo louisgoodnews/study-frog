@@ -372,8 +372,6 @@ doc	crates/studyfrog-rehearsal/src/match_debrief.rs	record_mismatch
 doc	crates/studyfrog-rehearsal/src/match_mode.rs	handle_pair
 doc	crates/studyfrog-rehearsal/src/match_mode.rs	next_xorshift64
 doc	crates/studyfrog-rehearsal/src/match_mode.rs	push_tile
-doc	crates/studyfrog-rehearsal/src/memory.rs	is_complete
-doc	crates/studyfrog-rehearsal/src/memory.rs	with_state
 doc	crates/studyfrog-rehearsal/src/mock_exam.rs	validate_question_format
 doc	crates/studyfrog-rehearsal/src/mock_nav.rs	indices_where
 doc	crates/studyfrog-rehearsal/src/queue/filter.rs	difficulty_ok
@@ -2518,11 +2516,8 @@ lines	crates/studyfrog-rehearsal/src/formula_trace.rs	176
 lines	crates/studyfrog-rehearsal/src/learn_graph.rs	204
 lines	crates/studyfrog-rehearsal/src/match_debrief.rs	238
 lines	crates/studyfrog-rehearsal/src/match_mode.rs	245
-lines	crates/studyfrog-rehearsal/src/memory.rs	166
-lines	crates/studyfrog-rehearsal/src/quiz_grid.rs	154
 lines	crates/studyfrog-rehearsal/src/reading.rs	214
 lines	crates/studyfrog-rehearsal/src/step.rs	245
-lines	crates/studyfrog-rehearsal/src/survival.rs	169
 lines	crates/studyfrog-rehearsal/tests/curriculum_build.rs	197
 lines	crates/studyfrog-rehearsal/tests/distractor.rs	182
 lines	crates/studyfrog-rehearsal/tests/engine.rs	215
@@ -3451,8 +3446,6 @@ page	crates/studyfrog-rehearsal/src/match_debrief.rs	record_mismatch
 page	crates/studyfrog-rehearsal/src/match_mode.rs	handle_pair
 page	crates/studyfrog-rehearsal/src/match_mode.rs	next_xorshift64
 page	crates/studyfrog-rehearsal/src/match_mode.rs	push_tile
-page	crates/studyfrog-rehearsal/src/memory.rs	is_complete
-page	crates/studyfrog-rehearsal/src/memory.rs	with_state
 page	crates/studyfrog-rehearsal/src/mock_exam.rs	validate_question_format
 page	crates/studyfrog-rehearsal/src/mock_nav.rs	indices_where
 page	crates/studyfrog-rehearsal/src/queue/filter.rs	difficulty_ok
