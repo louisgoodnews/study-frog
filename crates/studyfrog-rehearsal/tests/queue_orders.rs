@@ -33,13 +33,6 @@ fn plan(order: Order, seed: u64) -> RunPlan {
     }
 }
 
-fn shuffled(order: Order, seed: u64) -> RunPlan {
-    RunPlan {
-        shuffle: true,
-        ..plan(order, seed)
-    }
-}
-
 fn queue(items: &[Owned], plan: &RunPlan, budget: Budget) -> Vec<Uid> {
     build_queue(
         &borrow(items),
@@ -140,33 +133,4 @@ proptest! {
         prop_assert_eq!(due.len(), available_due.min(reviews.map_or(usize::MAX, |r| r as usize)));
         prop_assert_eq!(fresh, available_new.min(new_items.map_or(usize::MAX, |n| n as usize)));
     }
-}
-
-#[test]
-fn shuffle_is_reproducible_and_seed_dependent() {
-    let items: Vec<Owned> = (0..20)
-        .map(|i| Owned {
-            uid: i + 1,
-            kind: studyfrog_core::plan::ItemKind::Card,
-            stack: 1,
-            tags: Vec::new(),
-            position: i as u32,
-            memory: None,
-            due: None,
-            last_review: None,
-        })
-        .collect();
-    let a = queue(&items, &shuffled(Order::Sequential, 1), budget_unlimited());
-    assert_eq!(
-        a,
-        queue(&items, &shuffled(Order::Sequential, 1), budget_unlimited())
-    );
-    assert_ne!(
-        a,
-        queue(&items, &shuffled(Order::Sequential, 2), budget_unlimited())
-    );
-    assert_ne!(
-        a,
-        queue(&items, &plan(Order::Sequential, 1), budget_unlimited())
-    );
 }

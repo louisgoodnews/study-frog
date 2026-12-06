@@ -2523,8 +2523,6 @@ lines	crates/studyfrog-rehearsal/tests/learn_graph.rs	244
 lines	crates/studyfrog-rehearsal/tests/match_debrief.rs	213
 lines	crates/studyfrog-rehearsal/tests/match_mode.rs	205
 lines	crates/studyfrog-rehearsal/tests/pacing.rs	250
-lines	crates/studyfrog-rehearsal/tests/phase2_modes.rs	174
-lines	crates/studyfrog-rehearsal/tests/queue_orders.rs	172
 lines	crates/studyfrog-rehearsal/tests/queue_priority.rs	152
 lines	crates/studyfrog-rehearsal/tests/reading.rs	176
 lines	crates/studyfrog-report/benches/analytics.rs	210
