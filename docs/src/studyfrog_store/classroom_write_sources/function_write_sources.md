@@ -1,13 +1,13 @@
-# `source_kind_name`
+# `write_sources`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/classroom_write.rs:39`
-- **Visibility:** private
+- **Source:** `src/classroom_write_sources.rs:10`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-The name a source kind is stored under.
+The sources a session draws on, in their order.
 
 ## Notes
 
