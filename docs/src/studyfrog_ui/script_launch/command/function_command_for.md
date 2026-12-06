@@ -1,13 +1,14 @@
-# `summary`
+# `command_for`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/wizard/steps.rs:114`
-- **Visibility:** private
+- **Source:** `src/script_launch/command.rs:13`
+- **Visibility:** `pub`
 
 ## Purpose
 
-What is set up and what was skipped, one row per step.
+The program, arguments and environment of a run: `.py` scripts run with `python`, others are
+started themselves (they must be executable).
 
 ## Notes
 

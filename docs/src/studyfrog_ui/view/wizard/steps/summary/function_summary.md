@@ -1,13 +1,13 @@
-# `macro_at_caret`
+# `summary`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/md_editor/mod.rs:24`
-- **Visibility:** private
+- **Source:** `src/view/wizard/steps/summary.rs:9`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-A macro whose closing brace was just typed: the new text, the selection and whether to choose a picture.
+What is set up and what was skipped, one row per step.
 
 ## Notes
 
