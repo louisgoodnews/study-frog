@@ -1,13 +1,14 @@
-# `json_span`
+# `change_of`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/rubric_eval.rs:176`
-- **Visibility:** `pub`
+- **Source:** `src/wiki/read.rs:31`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-The part of a model reply that is the JSON object: from its first `{` to its last `}`.
+Reads one change of the model's list. `uids` are the items the model was shown and `stacks`
+the folders it may write to; an error names the action and what is wrong with it.
 
 ## Notes
 

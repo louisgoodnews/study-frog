@@ -1,13 +1,13 @@
-# `criterion_from`
+# `STOPWORDS`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/lecture_grade.rs:107`
+- **Source:** `src/rubric_eval.rs:65`
 - **Visibility:** private
 
 ## Purpose
 
-The result of one rubric point, from the model's judgement of it, or not met when there is none.
+Common English words that carry no rubric meaning, so they never count as a match.
 
 ## Notes
 
