@@ -9,6 +9,7 @@ use studyfrog_md::choice::ChoiceBlock;
 use studyfrog_rehearsal::reading::{ReadingParams, reading_params_default};
 use studyfrog_rehearsal::session::Session;
 pub use studyfrog_service::compare::Scored;
+use studyfrog_speech::ptt_state::{PttCommand, PttState};
 
 pub mod choice;
 pub use studyfrog_service::content::ItemContent;
@@ -62,6 +63,8 @@ pub struct RunView {
     pub choices: HashMap<Uid, ChoiceBlock>,
     /// The options picked on the current choice item.
     pub choice: choice::ChoiceSelection,
+    /// The push-to-talk button beside the answer field (STORY-0324).
+    pub speech: PttState,
 }
 
 /// A fresh view of a not-yet-started session.
@@ -86,6 +89,7 @@ pub fn run_view_new(session: Session, started_time: f64) -> RunView {
         case_run: Default::default(),
         choices: HashMap::new(),
         choice: Default::default(),
+        speech: PttState::default(),
     }
 }
 
@@ -131,4 +135,6 @@ pub enum AnswerEffect {
         /// The grading scheme the settings choose (STORY-0231).
         scheme: studyfrog_core::choice_grading::ChoiceGrading,
     },
+    /// Push-to-talk: start the recording, or stop it and transcribe what it captured (STORY-0324).
+    Speech(PttCommand),
 }

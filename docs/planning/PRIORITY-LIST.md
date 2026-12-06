@@ -15,7 +15,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 7 | [STORY-0321](issues/stories/STORY-0321-speech-model-downloads-in-the-first-run-wizard.md) | Download the speech models in the first-run wizard, with size, source, SHA-256 and retry | story | high | - | in-progress | - |
 | 8 | [STORY-0322](issues/stories/STORY-0322-speech-to-text-integration-through-sherpa-onnx.md) | Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx | story | high | - | in-progress | - |
 | 9 | [STORY-0323](issues/stories/STORY-0323-push-to-talk-microphone-recording.md) | Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter | story | high | - | in-progress | - |
-| 10 | [STORY-0324](issues/stories/STORY-0324-push-to-talk-button-and-transcript.md) | Push-to-talk button: record while held, transcribe with the chosen model, show the transcript | story | high | - | backlog | - |
+| 10 | [STORY-0324](issues/stories/STORY-0324-push-to-talk-button-and-transcript.md) | Push-to-talk button: record while held, transcribe with the chosen model, show the transcript | story | high | - | in-progress | - |
 | 11 | [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) | Implement a hardware survey for macOS | task | high | - | backlog | - |
 | 12 | [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) | Convert the 51 functions over 100 KB to in-place state updates | task | high | - | in-progress | - |
 | 13 | [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) | Performance benchmarking and continuous improvement | epic | medium | - | ready | - |

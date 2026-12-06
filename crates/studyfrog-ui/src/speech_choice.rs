@@ -1,6 +1,8 @@
 //! The speech-to-text model the user chose (STORY-0320, DEC-0035): read from the app settings, and the model in use
 //! after the fallback rule. Pure: the presence of the model files is read by the wizard's probe, not here.
 
+pub mod ptt;
+
 use std::path::Path;
 
 use studyfrog_core::settings::AppSettings;

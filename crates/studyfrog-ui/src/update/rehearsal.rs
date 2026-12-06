@@ -25,6 +25,9 @@ pub(super) fn rehearsal_group(state: State, msg: Msg) -> (State, Vec<Effect>) {
             | MsgRehearsal::StepRecorded(_)
             | MsgRehearsal::LeaveRun),
         ) => crate::run_update::update(state, Msg::Rehearsal(m)),
+        Msg::Rehearsal(MsgRehearsal::Speech(event)) => {
+            crate::speech_choice::ptt::update(state, event)
+        }
         _ => unreachable!("the router sends only this group's messages here"),
     }
 }

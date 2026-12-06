@@ -2,6 +2,8 @@
 use super::*;
 use crate::msg::MsgRehearsal;
 
+mod answer;
+
 pub(super) fn mark_row(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let chosen = crate::review::current_mark(run);
     ui.horizontal(|ui| {
@@ -36,23 +38,10 @@ pub(super) fn source_link(content: &ItemContent, ui: &mut egui::Ui, out: &mut Ve
     }
 }
 
-pub(super) fn reveal_controls(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(super) fn reveal_controls(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let answering = is_item_typed(run) && !is_case_item(run) && !super::choice::pending(run);
     if answering {
-        if let Some(text) = text_field(ui, "Your answer", &run.answer, "type your answer", 3) {
-            out.push(Msg::Rehearsal(MsgRehearsal::AnswerEdited(text)));
-        }
-        let ready = !run.answer.trim().is_empty();
-        if ui
-            .add_enabled_ui(ready, |ui| {
-                kit::primary_button(ui, "Submit answer").on_hover_text("Checks your typed answer.")
-            })
-            .inner
-            .clicked()
-        {
-            act(out, Action::SubmitAnswer(run.answer.clone()));
-        }
-        ui.add_space(4.0);
+        answer::draw(run, ready, ui, out);
     }
 }
 

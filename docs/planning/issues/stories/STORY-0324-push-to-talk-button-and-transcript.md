@@ -2,7 +2,7 @@
 id: STORY-0324
 type: story
 title: "Push-to-talk button: record while held, transcribe with the chosen model, show the transcript"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-083
@@ -11,7 +11,7 @@ blocked_by: []
 blocks: []
 relates_to: [STORY-0322, STORY-0323, STORY-0320, STORY-0321]
 duplicate_of: null
-references: [crates/studyfrog-speech/src/stt_run.rs, crates/studyfrog-speech/src/stt_background.rs, crates/studyfrog-speech/src/record_background.rs, docs/decisions/DEC-0035-speech-model-choice-in-the-gui.md]
+references: [crates/studyfrog-speech/src/stt_run.rs, crates/studyfrog-speech/src/stt_background.rs, crates/studyfrog-speech/src/record_background.rs, crates/studyfrog-speech/src/ptt_state.rs, docs/decisions/DEC-0035-speech-model-choice-in-the-gui.md, docs/decisions/DEC-0040-push-to-talk-flow-and-runtime-location.md]
 commits: []
 pull_requests: []
 labels: [speech, ui]

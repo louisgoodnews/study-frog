@@ -87,14 +87,14 @@ fn rating_row_height(ui: &egui::Ui) -> f32 {
 
 /// The item's text, in an area of its own that scrolls, so a long item never pushes the rating buttons off
 /// the screen; the buttons follow the area.
-pub(crate) fn item_scroll(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(crate) fn item_scroll(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let fixed = ITEM_CHROME + rating_row_height(ui);
     let height = (ui.ctx().content_rect().height() - fixed).max(ITEM_MIN);
     let rating = egui::ScrollArea::vertical()
         .id_salt("rehearsal-item-scroll")
         .max_height(height)
         .auto_shrink([false, false])
-        .show(ui, |ui| item(run, ui, out))
+        .show(ui, |ui| item(run, ready, ui, out))
         .inner;
     if rating {
         rating_buttons(run, ui, out);
@@ -105,7 +105,7 @@ pub(crate) fn item_scroll(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
 }
 
 /// Draws the item's text and marks. Returns whether the rating buttons follow it.
-pub(crate) fn item(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) -> bool {
+pub(crate) fn item(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) -> bool {
     let Some((uid, content)) =
         current_item(&run.session).and_then(|uid| run.content.get(&uid).map(|c| (uid, c)))
     else {
@@ -149,7 +149,7 @@ pub(crate) fn item(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) -> bool
         if let Some(case) = content.case.as_deref() {
             case_controls(run, case, ui, out);
         }
-        reveal_controls(run, ui, out);
+        reveal_controls(run, ready, ui, out);
     } else if awaiting_rating(run) {
         ui.separator();
         ui.add_space(6.0);
