@@ -1,13 +1,13 @@
-# `load_reviews_timed_in`
+# `load_reviews_timed`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/reviews.rs:182`
+- **Source:** `src/reviews_timed.rs:17`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The reviews an item has in one stack, oldest first, each with its timing when it was recorded.
+The reviews of an item, oldest first, each with its timing when it was recorded.
 
 ## Notes
 
