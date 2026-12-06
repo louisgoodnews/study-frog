@@ -4,11 +4,14 @@ use serde::Deserialize;
 use studyfrog_core::choice_grading::{ChoiceGrading, choice_grading_from_name};
 use studyfrog_core::settings::{
     AnswerEngine, AppSettings, MAX_READING_WPM as MAX_WPM, MIN_READING_WPM as MIN_WPM, MemoryBest,
-    ReadingTuning, answer_engine_from_name, answer_engine_name,
+    ReadingTuning, answer_engine_from_name,
 };
 
 use crate::error::{ConfigError, config_error, from_toml, line_of_key};
-use crate::values::toml_string;
+
+mod render;
+
+pub use render::render_app_settings;
 
 /// File name inside the user's StudyFrog config directory.
 pub const APP_CONFIG_FILE: &str = "app.toml";
@@ -144,70 +147,4 @@ pub fn parse_app_settings(text: &str) -> Result<AppSettings, ConfigError> {
         touch_seen: raw.touch_seen == Some(true),
         speech_model: raw.speech_model,
     })
-}
-
-/// Render settings as `app.toml`.
-pub fn render_app_settings(s: &AppSettings) -> String {
-    let mut out = String::from("# StudyFrog application settings (this machine and user).\n");
-    if let Some(v) = &s.vault {
-        out.push_str(&format!("vault = {}\n", toml_string(v)));
-    }
-    if !s.recent.is_empty() {
-        let items: Vec<String> = s.recent.iter().map(|p| toml_string(p)).collect();
-        out.push_str(&format!("recent = [{}]\n", items.join(", ")));
-    }
-    out.push_str(&crate::app_lines::choice_grading_line(s.choice_grading));
-    if s.answer_engine != AnswerEngine::default() {
-        out.push_str(&format!(
-            "answer_engine = \"{}\"\n",
-            answer_engine_name(s.answer_engine)
-        ));
-    }
-    for (key, value) in [
-        ("reading_fast_percent", s.reading.fast_percent),
-        ("reading_slow_percent", s.reading.slow_percent),
-        ("reading_min_words", s.reading.min_words),
-    ] {
-        if let Some(v) = value {
-            out.push_str(&format!("{key} = {v}\n"));
-        }
-    }
-    if let Some(w) = s.reading_wpm {
-        out.push_str(&format!("reading_wpm = {w}\n"));
-    }
-    if s.views_untracked {
-        out.push_str("track_views = false\n");
-    }
-    if !s.stack_tabs.is_empty() {
-        let items: Vec<String> = s.stack_tabs.iter().map(|t| toml_string(t)).collect();
-        out.push_str(&format!("stack_tabs = [{}]\n", items.join(", ")));
-    }
-    if s.tutorial_offered {
-        out.push_str("tutorial_offered = true\n");
-    }
-    if s.calendar_reviews_off {
-        out.push_str("calendar_reviews = false\n");
-    }
-    if s.slow_answer_notice_off {
-        out.push_str("slow_answer_notice = false\n");
-    }
-    out.push_str(&crate::app_lines::companion_lines(s));
-    out.push_str(&crate::app_lines::speech_line(s));
-    if let Some(columns) = &s.library_columns {
-        out.push_str(&format!("library_columns = {}\n", toml_string(columns)));
-    }
-    if let Some(tab) = &s.settings_tab {
-        out.push_str(&format!("settings_tab = {}\n", toml_string(tab)));
-    }
-    out.push_str(&crate::app_appearance::render(&s.appearance));
-    // Tables come last: keys after a table header would belong to it.
-    for b in &s.memory_best {
-        out.push_str(&format!(
-            "\n[[memory_best]]\nvault = {}\nstack = {}\nbest_ms = {}\n",
-            toml_string(&b.vault),
-            toml_string(&b.stack),
-            b.best_ms
-        ));
-    }
-    out
 }

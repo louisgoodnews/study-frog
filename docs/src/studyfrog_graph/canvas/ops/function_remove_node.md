@@ -1,13 +1,13 @@
-# `add_frame`
+# `remove_node`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/canvas.rs:159`
+- **Source:** `src/canvas/ops.rs:41`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Adds a frame to the canvas document.
+Removes a node by id and returns it, if found.
 
 ## Notes
 

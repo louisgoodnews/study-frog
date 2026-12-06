@@ -1,13 +1,13 @@
-# `find_frame`
+# `add_frame`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/canvas.rs:186`
+- **Source:** `src/canvas/ops.rs:31`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Finds a frame by id.
+Adds a frame to the canvas document.
 
 ## Notes
 

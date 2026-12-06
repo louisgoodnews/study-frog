@@ -1,13 +1,13 @@
-# `remove_node`
+# `new_canvas_doc`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/canvas.rs:169`
+- **Source:** `src/canvas/ops.rs:16`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Removes a node by id and returns it, if found.
+Creates a new canvas document with default settings.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `remove_edge`
+# `add_edge`
 
 - **Kind:** function
 - **Crate:** `studyfrog_graph`
-- **Source:** `src/canvas.rs:180`
+- **Source:** `src/canvas/ops.rs:26`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Removes an edge by id and returns it, if found.
+Adds an edge to the canvas document.
 
 ## Notes
 
