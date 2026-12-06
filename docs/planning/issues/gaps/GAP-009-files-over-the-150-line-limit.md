@@ -153,3 +153,7 @@ gained `///` comments, lose their `doc` and `page` entries. Source check passes 
 ## Progress (2026-12-06, crate `studyfrog-ui`, batch 5)
 
 `exec_doc.rs` (157 lines) moves the rehearsal document effects to `exec_doc/rehearsal.rs` (`pub use` keeps them public); `view/console.rs` (157 lines) moves the ScriptStudio editor band to `console/studio.rs`. The `lines` entries are removed; `REFERENCE_MIN` and `editor_column` gained `///` comments, so their `doc` and `page` entries are removed. Source check passes (2319 files).
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 6)
+
+`mcp_prompts.rs` (159 lines) moves the eleven prompt getters and their type to `mcp_prompts/gets.rs`; `view/burger_menu.rs` (159 lines) moves the screen list to `burger_menu/screens.rs`. The `lines` entries are removed; `GETS`, `PromptFn` and `SCREENS` gained `///` comments, so their `doc` and `page` entries are removed. Source check passes (2321 files).

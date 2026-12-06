@@ -17,6 +17,9 @@ use crate::mcp_vault::{VaultCtx, arg_str, internal, invalid};
 use crate::mcp_vault_read::find_stack;
 use crate::mcp_write::stacks;
 
+mod gets;
+use gets::GETS;
+
 const FILE: McpPromptArgument = McpPromptArgument {
     name: "file_path",
     description: "A file in the vault (such as notes/cells.md) whose text is attached",
@@ -114,28 +117,6 @@ fn summaries() -> &'static [String] {
             .collect()
     })
 }
-
-macro_rules! prompt_fn {
-    ($name:ident, $at:expr) => {
-        fn $name(ctx: &mut VaultCtx, args: &Value) -> Result<Vec<McpPromptMessage>, McpError> {
-            messages_of(ctx, &PROMPTS[$at], args)
-        }
-    };
-}
-prompt_fn!(p0, 0);
-prompt_fn!(p1, 1);
-prompt_fn!(p2, 2);
-prompt_fn!(p3, 3);
-prompt_fn!(p4, 4);
-prompt_fn!(p5, 5);
-prompt_fn!(p6, 6);
-prompt_fn!(p7, 7);
-prompt_fn!(p8, 8);
-prompt_fn!(p9, 9);
-prompt_fn!(p10, 10);
-
-type PromptFn = fn(&mut VaultCtx, &Value) -> Result<Vec<McpPromptMessage>, McpError>;
-const GETS: [PromptFn; 11] = [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10];
 
 /// Register every standard prompt.
 pub fn register(mut reg: McpRegistry<VaultCtx>) -> McpRegistry<VaultCtx> {
