@@ -3,11 +3,10 @@
 //! new cards started at a steady pace (STORY-0105). Pure and seeded.
 
 use studyfrog_core::memory::MemState;
-use studyfrog_core::review::Rating;
-use studyfrog_srs::fsrs::{initial_state, interval_days, next_state, retrievability};
+use studyfrog_srs::fsrs::retrievability;
 use studyfrog_srs::params::Params;
-use studyfrog_srs::sm2::{sm2_initial, sm2_next};
 
+use crate::sim_review::{learn, review};
 pub use crate::sim_types::*;
 use crate::simulate::next_random;
 
@@ -31,85 +30,6 @@ pub fn recall_on(card: &SimCard, day: i64, p: &Params) -> Option<f32> {
         difficulty: 5.0,
     };
     Some(retrievability(&s, (day - card.last_day) as f32, p))
-}
-
-fn rating(recalled: bool, mix: &RatingMix, roll: f32) -> Rating {
-    match (recalled, roll) {
-        (false, _) => Rating::Again,
-        (true, r) if r < mix.hard => Rating::Hard,
-        (true, r) if r < mix.hard + mix.good => Rating::Good,
-        (true, _) => Rating::Easy,
-    }
-}
-
-/// Rate `card` on `day` and give its next due day.
-fn rate(card: &mut SimCard, day: i64, r: Rating, p: &Params) -> i64 {
-    let elapsed = (day - card.last_day) as f32;
-    let (memory, interval) = match card.memory {
-        Some(SimMemory::Fsrs(s)) => {
-            let n = next_state(&s, r, elapsed, p);
-            (SimMemory::Fsrs(n), interval_days(&n, p))
-        }
-        Some(SimMemory::Sm2(s)) => {
-            let n = sm2_next(&s, r, p.maximum_interval_days);
-            (SimMemory::Sm2(n), n.interval_days.max(1))
-        }
-        None if card.sm2 => {
-            let n = sm2_next(&sm2_initial(), r, p.maximum_interval_days);
-            (SimMemory::Sm2(n), n.interval_days.max(1))
-        }
-        None => {
-            let n = initial_state(r, p);
-            (SimMemory::Fsrs(n), interval_days(&n, p))
-        }
-    };
-    (card.memory, card.last_day, card.relearning) = (Some(memory), day, r == Rating::Again);
-    day + i64::from(interval)
-}
-
-fn pace_of(s: &SimSetup, card: &SimCard) -> Pace {
-    s.paces
-        .get(usize::from(card.pace))
-        .copied()
-        .unwrap_or_else(pace_default)
-}
-
-fn review(
-    card: &mut SimCard,
-    day: i64,
-    s: &SimSetup,
-    p: &Params,
-    rng: &mut u64,
-    count: &mut DayCount,
-) -> i64 {
-    let pace = pace_of(s, card);
-    let recall = recall_on(card, day, p).unwrap_or(1.0);
-    let mature = card.memory.is_some_and(|m| stability_of(&m) >= MATURE_DAYS);
-    match (card.relearning, mature) {
-        (true, _) => count.learning += 1,
-        (false, true) => count.mature += 1,
-        (false, false) => count.young += 1,
-    }
-    count.seconds += if card.relearning {
-        pace.learn_s
-    } else {
-        pace.review_s
-    };
-    let recalled = next_random(rng) < recall;
-    rate(card, day, rating(recalled, &s.mix, next_random(rng)), p)
-}
-
-fn learn(
-    card: &mut SimCard,
-    day: i64,
-    s: &SimSetup,
-    p: &Params,
-    rng: &mut u64,
-    count: &mut DayCount,
-) -> i64 {
-    (count.new, count.seconds) = (count.new + 1, count.seconds + pace_of(s, card).new_s);
-    let recalled = next_random(rng) >= s.mix.first_again;
-    rate(card, day, rating(recalled, &s.mix, next_random(rng)), p)
 }
 
 fn schedule(buckets: &mut [Vec<u32>], today: i64, due: i64, idx: u32) {

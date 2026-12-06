@@ -463,10 +463,6 @@ doc	crates/studyfrog-report/src/session_log.rs	RunClock
 doc	crates/studyfrog-report/src/session_log.rs	active
 doc	crates/studyfrog-report/src/session_log.rs	on_event
 doc	crates/studyfrog-report/src/session_log.rs	rated
-doc	crates/studyfrog-report/src/sim_engine.rs	learn
-doc	crates/studyfrog-report/src/sim_engine.rs	pace_of
-doc	crates/studyfrog-report/src/sim_engine.rs	rating
-doc	crates/studyfrog-report/src/sim_engine.rs	review
 doc	crates/studyfrog-report/src/sim_engine.rs	schedule
 doc	crates/studyfrog-report/src/simulate.rs	Sim
 doc	crates/studyfrog-report/src/simulate.rs	rating_of
@@ -2550,7 +2546,6 @@ lines	crates/studyfrog-report/src/leech.rs	165
 lines	crates/studyfrog-report/src/replay.rs	249
 lines	crates/studyfrog-report/src/retention_gate.rs	238
 lines	crates/studyfrog-report/src/retention_survival.rs	176
-lines	crates/studyfrog-report/src/sim_engine.rs	166
 lines	crates/studyfrog-report/tests/calibration.rs	212
 lines	crates/studyfrog-report/tests/familiarity_rules.rs	189
 lines	crates/studyfrog-report/tests/familiarity_validation.rs	222
@@ -3539,10 +3534,6 @@ page	crates/studyfrog-report/src/session_log.rs	RunClock
 page	crates/studyfrog-report/src/session_log.rs	active
 page	crates/studyfrog-report/src/session_log.rs	on_event
 page	crates/studyfrog-report/src/session_log.rs	rated
-page	crates/studyfrog-report/src/sim_engine.rs	learn
-page	crates/studyfrog-report/src/sim_engine.rs	pace_of
-page	crates/studyfrog-report/src/sim_engine.rs	rating
-page	crates/studyfrog-report/src/sim_engine.rs	review
 page	crates/studyfrog-report/src/sim_engine.rs	schedule
 page	crates/studyfrog-report/src/simulate.rs	Sim
 page	crates/studyfrog-report/src/simulate.rs	rating_of

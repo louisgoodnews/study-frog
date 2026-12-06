@@ -26,6 +26,7 @@ pub mod retention_gate;
 pub mod retention_survival;
 pub mod session_log;
 pub mod sim_engine;
+mod sim_review;
 mod sim_types;
 pub mod simulate;
 mod survival_types;
