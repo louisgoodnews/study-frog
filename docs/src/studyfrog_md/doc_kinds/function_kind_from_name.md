@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/doc.rs:149`
+- **Source:** `src/doc_kinds.rs:32`
 - **Visibility:** `pub`
 
 ## Purpose

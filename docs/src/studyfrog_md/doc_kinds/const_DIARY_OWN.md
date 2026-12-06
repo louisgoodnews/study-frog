@@ -1,13 +1,13 @@
-# `kind_name`
+# `DIARY_OWN`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_md`
-- **Source:** `src/doc.rs:138`
-- **Visibility:** `pub`
+- **Source:** `src/doc_kinds.rs:61`
+- **Visibility:** private
 
 ## Purpose
 
-Name as written in front-matter.
+Front-matter keys only diary entries understand.
 
 ## Notes
 

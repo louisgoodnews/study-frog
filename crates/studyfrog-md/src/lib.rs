@@ -15,6 +15,7 @@ mod cloze_show;
 pub mod codeblock;
 pub mod comments;
 pub mod doc;
+mod doc_kinds;
 pub mod error;
 pub mod extra;
 pub mod fence;
