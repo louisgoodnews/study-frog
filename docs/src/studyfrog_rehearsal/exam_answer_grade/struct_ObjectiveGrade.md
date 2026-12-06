@@ -2,7 +2,7 @@
 
 - **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_answer_grade.rs:9`
+- **Source:** `src/exam_answer_grade.rs:13`
 - **Visibility:** `pub`
 
 ## Purpose

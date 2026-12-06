@@ -1,13 +1,13 @@
-# `grade_single_select`
+# `ROUNDING_TOL`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_answer_grade.rs:32`
-- **Visibility:** `pub`
+- **Source:** `src/formula_trace/diagnosis.rs:20`
+- **Visibility:** private
 
 ## Purpose
 
-Deterministic all-or-nothing grading for single-select questions.
+Relative tolerance inside which a deviation is blamed on rounding.
 
 ## Notes
 

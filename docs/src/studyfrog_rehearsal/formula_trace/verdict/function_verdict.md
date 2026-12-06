@@ -1,13 +1,13 @@
-# `TraceStep`
+# `verdict`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/formula_trace.rs:20`
+- **Source:** `src/formula_trace/verdict.rs:15`
 - **Visibility:** `pub`
 
 ## Purpose
 
-One step with the value it produces.
+The verdict for a result: `rows_right` is true when no submitted working row deviates.
 
 ## Notes
 

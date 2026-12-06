@@ -1,13 +1,13 @@
-# `mistake_message`
+# `TraceStep`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/formula_trace.rs:117`
+- **Source:** `src/formula_trace/trace.rs:18`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The sentence the student reads for a mistake.
+One step with the value it produces.
 
 ## Notes
 

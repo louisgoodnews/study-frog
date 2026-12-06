@@ -1,13 +1,13 @@
-# `ROUNDING_TOL`
+# `Verdict`
 
-- **Kind:** const
+- **Kind:** enum
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/formula_trace.rs:56`
-- **Visibility:** private
+- **Source:** `src/formula_trace/verdict.rs:5`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Relative tolerance inside which a deviation is blamed on rounding.
+The headline of a drill result. Praise only when the answer and every working row are right.
 
 ## Notes
 

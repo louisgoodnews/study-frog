@@ -1,13 +1,13 @@
-# `se_trace`
+# `close`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/formula_trace.rs:59`
-- **Visibility:** `pub`
+- **Source:** `src/formula_trace/diagnosis.rs:23`
+- **Visibility:** private
 
 ## Purpose
 
-The three steps of the standard error of measurement, with their values.
+True when `submitted` is within the relative tolerance `tol` of `expected`.
 
 ## Notes
 

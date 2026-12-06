@@ -1,14 +1,13 @@
-# `diagnose_se`
+# `classify`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/formula_trace.rs:159`
-- **Visibility:** `pub`
+- **Source:** `src/formula_trace/diagnosis.rs:27`
+- **Visibility:** private
 
 ## Purpose
 
-Check the student's submitted intermediate values, in trace order, against the correct trace.
-Steps after the first deviation are not judged, since they depend on it.
+The mistake behind a wrong value at step `index`, judged against the other candidate forms.
 
 ## Notes
 

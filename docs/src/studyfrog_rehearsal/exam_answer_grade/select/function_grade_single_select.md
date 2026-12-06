@@ -1,13 +1,13 @@
-# `StepOp`
+# `grade_single_select`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/formula_trace.rs:9`
+- **Source:** `src/exam_answer_grade/select.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-One operation of the trace.
+Deterministic all-or-nothing grading for single-select questions.
 
 ## Notes
 

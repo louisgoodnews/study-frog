@@ -1,13 +1,13 @@
-# `Diagnosis`
+# `grade_objective`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/formula_trace.rs:44`
+- **Source:** `src/exam_answer_grade/dispatch.rs:12`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The result of checking a student's working.
+Grade an objective format (`FillInGaps`, `SingleSelect`, `MultipleSelect`), returning `None` for open/calc/case.
 
 ## Notes
 
