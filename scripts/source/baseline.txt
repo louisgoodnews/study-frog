@@ -244,13 +244,6 @@ doc	crates/studyfrog-md/src/names.rs	plain_names
 doc	crates/studyfrog-md/src/names.rs	push_name
 doc	crates/studyfrog-md/src/names.rs	quote
 doc	crates/studyfrog-md/src/names.rs	quoted_names
-doc	crates/studyfrog-md/src/occlusion.rs	entries
-doc	crates/studyfrog-md/src/occlusion.rs	fraction
-doc	crates/studyfrog-md/src/occlusion.rs	mode_name
-doc	crates/studyfrog-md/src/occlusion.rs	parse_fraction
-doc	crates/studyfrog-md/src/occlusion.rs	parse_mask
-doc	crates/studyfrog-md/src/occlusion.rs	quote
-doc	crates/studyfrog-md/src/occlusion.rs	unquote
 doc	crates/studyfrog-md/src/parse.rs	KindOnly
 doc	crates/studyfrog-md/src/parse.rs	partition
 doc	crates/studyfrog-md/src/parse.rs	read_kind
@@ -2450,7 +2443,6 @@ lines	crates/studyfrog-graph/tests/quadtree.rs	196
 lines	crates/studyfrog-md/src/blocks_build.rs	241
 lines	crates/studyfrog-md/src/build_diary.rs	249
 lines	crates/studyfrog-md/src/doc.rs	232
-lines	crates/studyfrog-md/src/occlusion.rs	226
 lines	crates/studyfrog-md/tests/blocks.rs	230
 lines	crates/studyfrog-md/tests/diary.rs	210
 lines	crates/studyfrog-md/tests/parse.rs	229
@@ -3291,13 +3283,6 @@ page	crates/studyfrog-md/src/names.rs	plain_names
 page	crates/studyfrog-md/src/names.rs	push_name
 page	crates/studyfrog-md/src/names.rs	quote
 page	crates/studyfrog-md/src/names.rs	quoted_names
-page	crates/studyfrog-md/src/occlusion.rs	entries
-page	crates/studyfrog-md/src/occlusion.rs	fraction
-page	crates/studyfrog-md/src/occlusion.rs	mode_name
-page	crates/studyfrog-md/src/occlusion.rs	parse_fraction
-page	crates/studyfrog-md/src/occlusion.rs	parse_mask
-page	crates/studyfrog-md/src/occlusion.rs	quote
-page	crates/studyfrog-md/src/occlusion.rs	unquote
 page	crates/studyfrog-md/src/parse.rs	KindOnly
 page	crates/studyfrog-md/src/parse.rs	partition
 page	crates/studyfrog-md/src/parse.rs	read_kind

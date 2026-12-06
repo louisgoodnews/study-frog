@@ -31,6 +31,7 @@ mod inline_line;
 pub mod links;
 pub mod names;
 pub mod occlusion;
+mod occlusion_text;
 pub mod parse;
 pub mod raw;
 pub mod refs;

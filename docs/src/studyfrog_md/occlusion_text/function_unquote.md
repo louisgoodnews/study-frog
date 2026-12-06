@@ -1,13 +1,13 @@
-# `parse_occlusion`
+# `unquote`
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/occlusion.rs:149`
-- **Visibility:** `pub`
+- **Source:** `src/occlusion_text.rs:24`
+- **Visibility:** private
 
 ## Purpose
 
-The block read back from its front-matter text; `None` when it is not a well-formed block.
+The text without its surrounding quotes, unescaped (unquoted text is kept as it is).
 
 ## Notes
 
