@@ -1,13 +1,13 @@
-# `Expr`
+# `highlight`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_script`
-- **Source:** `src/ast.rs:74`
+- **Source:** `src/editor/highlight.rs:29`
 - **Visibility:** `pub`
 
 ## Purpose
 
-An expression producing a value.
+The coloured pieces of `src`, in order, covering the whole text. A text that does not lex is all `Plain`.
 
 ## Notes
 

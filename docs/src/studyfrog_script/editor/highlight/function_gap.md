@@ -1,13 +1,13 @@
-# `Part`
+# `gap`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_script`
-- **Source:** `src/editor.rs:43`
-- **Visibility:** `pub`
+- **Source:** `src/editor/highlight.rs:52`
+- **Visibility:** private
 
 ## Purpose
 
-What a piece of the text is, for its colour.
+Between two tokens there is whitespace, and maybe a comment (which runs to the line's end).
 
 ## Notes
 

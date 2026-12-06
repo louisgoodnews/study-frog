@@ -36,7 +36,7 @@ fn every_standard_library_function_has_an_entry() {
 
 #[test]
 fn every_keyword_has_an_entry() {
-    let keywords: BTreeSet<String> = include_str!("../src/token.rs")
+    let keywords: BTreeSet<String> = include_str!("../src/token_keyword.rs")
         .lines()
         .filter(|l| l.contains("=> Some(Token::"))
         .filter_map(|l| {

@@ -1,13 +1,13 @@
-# `PipeStage`
+# `parse_equality`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_script`
-- **Source:** `src/ast.rs:150`
-- **Visibility:** `pub`
+- **Source:** `src/expr_parser_binary.rs:11`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-Individual stages in a pipeline expression (`| ...`).
+Parse equality operators (`==`, `!=`) around relational expressions.
 
 ## Notes
 

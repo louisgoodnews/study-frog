@@ -4,26 +4,37 @@
 //! active-recall queue steering, closure transformations, and dedicated execution logging.
 
 pub mod ast;
+mod ast_expr;
+mod ast_ops;
 pub mod cookbook;
 pub mod editor;
 pub mod env;
 pub mod error;
 pub mod eval;
 pub mod eval_expr;
+mod eval_ops;
 pub mod eval_pipe;
+mod eval_pipe_stages;
 pub mod eval_stdlib;
 pub mod expr_parser;
+mod expr_parser_binary;
 pub mod lexer;
 pub mod lexer_scan;
+mod lexer_symbol;
 pub mod log_stream;
 pub mod parser;
+mod parser_control;
 pub mod parser_state;
 pub mod pipe_parser;
+mod primary_atoms;
 pub mod primary_parser;
 pub mod token;
+mod token_display;
+mod token_keyword;
 pub mod val;
 pub mod wiki;
 pub mod wiki_topics;
+mod wiki_topics_control;
 pub mod wiki_topics_events;
 pub mod wiki_topics_library;
 

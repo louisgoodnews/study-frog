@@ -1,13 +1,13 @@
-# `Literal`
+# `parse_program`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_script`
-- **Source:** `src/ast.rs:190`
-- **Visibility:** `pub`
+- **Source:** `src/parser.rs:20`
+- **Visibility:** private
 
 ## Purpose
 
-Literal values in FrogScript.
+Parse every statement of the token stream, separated by newlines or semicolons.
 
 ## Notes
 

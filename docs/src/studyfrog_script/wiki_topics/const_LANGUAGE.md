@@ -7,7 +7,7 @@
 
 ## Purpose
 
-The syntax, operator and control-flow entries.
+The syntax entries.
 
 ## Notes
 
