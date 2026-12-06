@@ -1,13 +1,13 @@
-# `diary_entry_to_doc`
+# `uid_list`
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/build_diary.rs:221`
-- **Visibility:** `pub`
+- **Source:** `src/build_diary.rs:18`
+- **Visibility:** private
 
 ## Purpose
 
-Convert a domain [`studyfrog_core::diary::DiaryEntry`] and unknown extra keys into a [`DiaryDoc`].
+The ULIDs of a list of linked items; an invalid one fails the whole key.
 
 ## Notes
 

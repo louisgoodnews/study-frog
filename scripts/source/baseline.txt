@@ -201,13 +201,6 @@ doc	crates/studyfrog-graph/src/layout.rs	unit
 doc	crates/studyfrog-md/src/blocks_table.rs	align
 doc	crates/studyfrog-md/src/blocks_table.rs	format_of
 doc	crates/studyfrog-md/src/blocks_text.rs	style
-doc	crates/studyfrog-md/src/build_diary.rs	extract_custom_ratings
-doc	crates/studyfrog-md/src/build_diary.rs	invalid
-doc	crates/studyfrog-md/src/build_diary.rs	list
-doc	crates/studyfrog-md/src/build_diary.rs	parse_standard_ratings
-doc	crates/studyfrog-md/src/build_diary.rs	text_ok
-doc	crates/studyfrog-md/src/build_diary.rs	timestamp
-doc	crates/studyfrog-md/src/build_diary.rs	uid_list
 doc	crates/studyfrog-md/src/comments.rs	RawComment
 doc	crates/studyfrog-md/src/comments.rs	RawCommentsWrapper
 doc	crates/studyfrog-md/src/comments.rs	entries
@@ -2431,7 +2424,6 @@ lines	crates/studyfrog-graph/src/quadtree.rs	249
 lines	crates/studyfrog-graph/tests/canvas.rs	218
 lines	crates/studyfrog-graph/tests/layout.rs	172
 lines	crates/studyfrog-graph/tests/quadtree.rs	196
-lines	crates/studyfrog-md/src/build_diary.rs	249
 lines	crates/studyfrog-md/tests/blocks.rs	230
 lines	crates/studyfrog-md/tests/diary.rs	210
 lines	crates/studyfrog-md/tests/parse.rs	229
@@ -3229,13 +3221,6 @@ page	crates/studyfrog-graph/src/layout.rs	unit
 page	crates/studyfrog-md/src/blocks_table.rs	align
 page	crates/studyfrog-md/src/blocks_table.rs	format_of
 page	crates/studyfrog-md/src/blocks_text.rs	style
-page	crates/studyfrog-md/src/build_diary.rs	extract_custom_ratings
-page	crates/studyfrog-md/src/build_diary.rs	invalid
-page	crates/studyfrog-md/src/build_diary.rs	list
-page	crates/studyfrog-md/src/build_diary.rs	parse_standard_ratings
-page	crates/studyfrog-md/src/build_diary.rs	text_ok
-page	crates/studyfrog-md/src/build_diary.rs	timestamp
-page	crates/studyfrog-md/src/build_diary.rs	uid_list
 page	crates/studyfrog-md/src/comments.rs	RawComment
 page	crates/studyfrog-md/src/comments.rs	RawCommentsWrapper
 page	crates/studyfrog-md/src/comments.rs	entries
