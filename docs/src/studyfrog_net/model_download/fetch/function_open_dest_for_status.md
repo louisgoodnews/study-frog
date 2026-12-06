@@ -1,13 +1,13 @@
-# `get_download_progress`
+# `open_dest_for_status`
 
 - **Kind:** function
 - **Crate:** `studyfrog_net`
-- **Source:** `src/model_download.rs:161`
-- **Visibility:** `pub`
+- **Source:** `src/model_download/fetch.rs:14`
+- **Visibility:** private
 
 ## Purpose
 
-Returns progress for the given download state.
+Opens the destination for the response: appended to when resuming (206), created afresh on success, else an error.
 
 ## Notes
 

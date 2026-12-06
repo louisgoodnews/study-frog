@@ -270,8 +270,6 @@ doc	crates/studyfrog-net/src/http_req.rs	line
 doc	crates/studyfrog-net/src/http_req.rs	refuse
 doc	crates/studyfrog-net/src/lib.rs	describe
 doc	crates/studyfrog-net/src/mcp_http.rs	is_local_name
-doc	crates/studyfrog-net/src/model_download.rs	hex_string
-doc	crates/studyfrog-net/src/model_download.rs	open_dest_for_status
 doc	crates/studyfrog-net/src/model_plan.rs	MINILM_BASE
 doc	crates/studyfrog-pdf/src/annotate.rs	annotation
 doc	crates/studyfrog-pdf/src/annotate.rs	attach
@@ -2447,7 +2445,6 @@ lines	crates/studyfrog-md/tests/cloze.rs	152
 lines	crates/studyfrog-md/tests/diary.rs	210
 lines	crates/studyfrog-md/tests/parse.rs	229
 lines	crates/studyfrog-md/tests/roundtrip.rs	154
-lines	crates/studyfrog-net/src/model_download.rs	249
 lines	crates/studyfrog-pdf/src/annotate.rs	182
 lines	crates/studyfrog-pdf/src/cache.rs	227
 lines	crates/studyfrog-pdf/src/crop.rs	216
@@ -3305,8 +3302,6 @@ page	crates/studyfrog-net/src/http_req.rs	line
 page	crates/studyfrog-net/src/http_req.rs	refuse
 page	crates/studyfrog-net/src/lib.rs	describe
 page	crates/studyfrog-net/src/mcp_http.rs	is_local_name
-page	crates/studyfrog-net/src/model_download.rs	hex_string
-page	crates/studyfrog-net/src/model_download.rs	open_dest_for_status
 page	crates/studyfrog-net/src/model_plan.rs	MINILM_BASE
 page	crates/studyfrog-pdf/src/annotate.rs	annotation
 page	crates/studyfrog-pdf/src/annotate.rs	attach

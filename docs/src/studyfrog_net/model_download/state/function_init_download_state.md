@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_net`
-- **Source:** `src/model_download.rs:138`
+- **Source:** `src/model_download/state.rs:6`
 - **Visibility:** `pub`
 
 ## Purpose
