@@ -2,10 +2,11 @@
 
 # Board
 
-829 work items. Closed items stay in the Closed column so their resolution is visible.
+830 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (72)
+## Backlog (73)
 
+- [BUG-0070](issues/bugs/BUG-0070-windows-backup-writes-invalid-settings-and-four-tests-fail.md) On Windows, backup writes settings with unescaped backslashes, and four service tests fail · bug · high
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) Implement a hardware survey for macOS · task · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
