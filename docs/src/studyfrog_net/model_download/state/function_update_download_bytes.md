@@ -1,13 +1,13 @@
-# `download_resumable`
+# `update_download_bytes`
 
 - **Kind:** function
 - **Crate:** `studyfrog_net`
-- **Source:** `src/model_download.rs:195`
+- **Source:** `src/model_download/state.rs:19`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Downloads a remote file to `dest` with HTTP Range resumption and SHA-256 verification.
+Updates bytes downloaded and recalculates status.
 
 ## Notes
 

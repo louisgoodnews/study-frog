@@ -3,12 +3,17 @@
 //! Handles chunked downloading of large GGUF weights, HTTP `Range` resumption,
 //! and streaming SHA-256 checksum computation.
 
-use std::fs::{self, File, OpenOptions};
-use std::io::{self, Read, Write};
+use std::fs::File;
+use std::io::{self, Read};
 use std::path::Path;
-use std::time::Duration;
 
 use sha2::{Digest, Sha256};
+
+mod fetch;
+mod state;
+
+pub use fetch::download_resumable;
+pub use state::{get_download_progress, init_download_state, update_download_bytes};
 
 /// Progress metrics for an ongoing or completed model download.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -91,6 +96,7 @@ pub fn parse_content_range(header_val: &str) -> Option<(u64, u64)> {
     ))
 }
 
+/// Lower-case hexadecimal of `bytes`, two digits per byte.
 fn hex_string(bytes: &[u8]) -> String {
     bytes
         .iter()
@@ -132,118 +138,4 @@ pub fn compute_file_sha256_hex(path: &Path) -> Result<String, io::Error> {
 pub fn verify_file_sha256(path: &Path, expected_hex: &str) -> Result<bool, io::Error> {
     let actual = compute_file_sha256_hex(path)?;
     Ok(actual.eq_ignore_ascii_case(expected_hex.trim()))
-}
-
-/// Initializes a new download state.
-pub fn init_download_state(id: &str, url: &str, target: &str, total_bytes: u64) -> DownloadState {
-    DownloadState {
-        model_id: id.to_string(),
-        url: url.to_string(),
-        target_path: target.to_string(),
-        total_bytes,
-        downloaded_bytes: 0,
-        status: DownloadStatus::Idle,
-        error: None,
-    }
-}
-
-/// Updates bytes downloaded and recalculates status.
-pub fn update_download_bytes(state: &mut DownloadState, downloaded: u64) {
-    state.downloaded_bytes = downloaded;
-    state.status = if state.total_bytes > 0 && downloaded >= state.total_bytes {
-        DownloadStatus::Completed
-    } else {
-        DownloadStatus::Downloading
-    };
-}
-
-/// Returns progress for the given download state.
-pub fn get_download_progress(state: &DownloadState) -> DownloadProgress {
-    calculate_download_progress(state.downloaded_bytes, state.total_bytes)
-}
-
-fn open_dest_for_status(
-    status: u16,
-    dest: &Path,
-    content_range: Option<&str>,
-    content_length: Option<&str>,
-    existing_len: u64,
-) -> Result<(File, u64, u64), String> {
-    if status == 206 {
-        let f = OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open(dest)
-            .map_err(|e| format!("cannot open {dest:?}: {e}"))?;
-        let total = content_range
-            .and_then(parse_content_range)
-            .map(|(_, tot)| tot)
-            .unwrap_or(existing_len);
-        Ok((f, existing_len, total))
-    } else if (200..300).contains(&status) {
-        let f = File::create(dest).map_err(|e| format!("cannot create {dest:?}: {e}"))?;
-        let total = content_length
-            .and_then(|v| v.parse::<u64>().ok())
-            .unwrap_or(0);
-        Ok((f, 0, total))
-    } else {
-        Err(format!("unexpected HTTP {status}"))
-    }
-}
-
-/// Downloads a remote file to `dest` with HTTP Range resumption and SHA-256 verification.
-pub fn download_resumable<F>(
-    url: &str,
-    dest: &Path,
-    expected_sha256: Option<&str>,
-    mut on_progress: F,
-) -> Result<DownloadProgress, String>
-where
-    F: FnMut(DownloadProgress),
-{
-    let existing_len = fs::metadata(dest).map(|m| m.len()).unwrap_or(0);
-    let agent: ureq::Agent = ureq::Agent::config_builder()
-        .timeout_global(Some(Duration::from_secs(60)))
-        .http_status_as_error(false)
-        .build()
-        .into();
-    let mut req = agent.get(url);
-    if existing_len > 0 {
-        req = req.header("Range", &format_range_header(existing_len));
-    }
-    let mut resp = req.call().map_err(|e| format!("GET {url} failed: {e}"))?;
-    let status = resp.status().as_u16();
-    let content_range = resp
-        .headers()
-        .get("content-range")
-        .and_then(|v| v.to_str().ok());
-    let content_length = resp
-        .headers()
-        .get("content-length")
-        .and_then(|v| v.to_str().ok());
-    let (mut file, mut current, total) =
-        open_dest_for_status(status, dest, content_range, content_length, existing_len)?;
-    let mut reader = resp.body_mut().as_reader();
-    let mut buf = [0u8; 32 * 1024];
-    loop {
-        let read = reader
-            .read(&mut buf)
-            .map_err(|e| format!("read error: {e}"))?;
-        if read == 0 {
-            break;
-        }
-        file.write_all(&buf[..read])
-            .map_err(|e| format!("write error: {e}"))?;
-        current += read as u64;
-        on_progress(calculate_download_progress(current, total.max(current)));
-    }
-    file.flush().map_err(|e| format!("flush error: {e}"))?;
-    if let Some(expected) = expected_sha256 {
-        let ok = verify_file_sha256(dest, expected).map_err(|e| format!("checksum error: {e}"))?;
-        if !ok {
-            let _ = fs::remove_file(dest);
-            return Err(format!("checksum mismatch for {dest:?}"));
-        }
-    }
-    Ok(calculate_download_progress(current, total.max(current)))
 }
