@@ -1024,7 +1024,6 @@ doc	crates/studyfrog-store/src/sessions.rs	raw
 doc	crates/studyfrog-store/src/sessions.rs	reminders_of
 doc	crates/studyfrog-store/src/sessions.rs	repeat_columns
 doc	crates/studyfrog-store/src/sessions.rs	session_of
-doc	crates/studyfrog-store/src/settings.rs	COUNTS_SQL
 doc	crates/studyfrog-store/src/settings.rs	home_of_row
 doc	crates/studyfrog-store/src/settings.rs	scheduler_of
 doc	crates/studyfrog-store/src/settings.rs	uid_of
@@ -2712,7 +2711,6 @@ lines	crates/studyfrog-store/src/schedule.rs	211
 lines	crates/studyfrog-store/src/schema.rs	217
 lines	crates/studyfrog-store/src/schema_later.rs	231
 lines	crates/studyfrog-store/src/sessions.rs	245
-lines	crates/studyfrog-store/src/settings.rs	177
 lines	crates/studyfrog-store/tests/diary.rs	192
 lines	crates/studyfrog-store/tests/migrate.rs	233
 lines	crates/studyfrog-store/tests/rag_store.rs	178
@@ -4090,7 +4088,6 @@ page	crates/studyfrog-store/src/sessions.rs	raw
 page	crates/studyfrog-store/src/sessions.rs	reminders_of
 page	crates/studyfrog-store/src/sessions.rs	repeat_columns
 page	crates/studyfrog-store/src/sessions.rs	session_of
-page	crates/studyfrog-store/src/settings.rs	COUNTS_SQL
 page	crates/studyfrog-store/src/settings.rs	home_of_row
 page	crates/studyfrog-store/src/settings.rs	scheduler_of
 page	crates/studyfrog-store/src/settings.rs	uid_of

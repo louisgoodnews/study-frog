@@ -2,13 +2,14 @@
 
 use std::collections::HashMap;
 
-use rusqlite::{Connection, params};
+use rusqlite::Connection;
 use studyfrog_core::scheduler::{Scheduler, scheduler_from_name};
-use studyfrog_core::time::UnixMs;
 use studyfrog_core::uid::Uid;
 use studyfrog_md::ulid::parse_ulid;
 
 use crate::error::{StoreError, sql_err};
+
+pub use crate::settings_daily::{DailyCounts, daily_counts};
 
 /// The stack an item belongs to and that stack's scheduling settings.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -32,16 +33,7 @@ pub struct StackLimits {
     pub reviews: Option<u32>,
 }
 
-/// What a stack has already done within a day window.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct DailyCounts {
-    /// Distinct items whose very first review happened in the window.
-    pub new_done: u32,
-    /// Distinct items reviewed in the window that had been reviewed before it.
-    pub reviews_done: u32,
-}
-
-fn uid_of(text: &str) -> Result<Uid, StoreError> {
+pub(crate) fn uid_of(text: &str) -> Result<Uid, StoreError> {
     parse_ulid(text).ok_or_else(|| StoreError::Corrupt(format!("ulid: {text:?}")))
 }
 
@@ -104,48 +96,6 @@ pub fn stack_limits(conn: &Connection) -> Result<HashMap<Uid, StackLimits>, Stor
         limits.insert(uid_of(&stack)?, StackLimits { new_items, reviews });
     }
     Ok(limits)
-}
-
-const COUNTS_SQL: &str = "
-WITH first AS (SELECT item_uid, stack_uid, MIN(at_ms) AS first_at FROM review GROUP BY item_uid, stack_uid)
-SELECT s.uid,
-       COUNT(DISTINCT CASE WHEN f.first_at >= ?1 THEN r.item_uid END),
-       COUNT(DISTINCT CASE WHEN f.first_at < ?1 THEN r.item_uid END)
-FROM review r
-JOIN first f ON f.item_uid = r.item_uid AND f.stack_uid = r.stack_uid
-JOIN stack_setting s ON s.uid = r.stack_uid
-WHERE r.at_ms >= ?1 AND r.at_ms < ?2
-GROUP BY s.uid";
-
-/// Per-stack activity within `[start, end)`, from the review history. Practice-only runs write no
-/// reviews and so never count.
-pub fn daily_counts(
-    conn: &Connection,
-    start: UnixMs,
-    end: UnixMs,
-) -> Result<HashMap<Uid, DailyCounts>, StoreError> {
-    let mut stmt = conn.prepare(COUNTS_SQL).map_err(sql_err)?;
-    let rows = stmt
-        .query_map(params![start.0, end.0], |r| {
-            Ok((
-                r.get::<_, String>(0)?,
-                r.get::<_, u32>(1)?,
-                r.get::<_, u32>(2)?,
-            ))
-        })
-        .map_err(sql_err)?;
-    let mut counts = HashMap::new();
-    for row in rows {
-        let (stack, new_done, reviews_done) = row.map_err(sql_err)?;
-        counts.insert(
-            uid_of(&stack)?,
-            DailyCounts {
-                new_done,
-                reviews_done,
-            },
-        );
-    }
-    Ok(counts)
 }
 
 /// A row of `stack_setting`: the stack, its scheduler name, retention override and familiarity switch.

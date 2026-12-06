@@ -1,14 +1,13 @@
-# `daily_counts`
+# `COUNTS_SQL`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_store`
-- **Source:** `src/settings.rs:122`
-- **Visibility:** `pub`
+- **Source:** `src/settings_daily.rs:22`
+- **Visibility:** private
 
 ## Purpose
 
-Per-stack activity within `[start, end)`, from the review history. Practice-only runs write no
-reviews and so never count.
+The query behind [`daily_counts`]: first review per item and stack, then the window's reviews.
 
 ## Notes
 
