@@ -1864,7 +1864,6 @@ doc	crates/studyfrog-ui/src/view/folders/toolbar.rs	draw_view_switcher
 doc	crates/studyfrog-ui/src/view/folders/toolbar.rs	sort_label
 doc	crates/studyfrog-ui/src/view/folders/tree.rs	check_keys
 doc	crates/studyfrog-ui/src/view/folders/tree.rs	visible_rows
-doc	crates/studyfrog-ui/src/view/folders/tree_menu.rs	draw_file_menu
 doc	crates/studyfrog-ui/src/view/folders/tree_menu.rs	draw_folder_menu
 doc	crates/studyfrog-ui/src/view/folders/tree_row.rs	draw_badge
 doc	crates/studyfrog-ui/src/view/folders/tree_row.rs	draw_chevron
@@ -2756,7 +2755,6 @@ lines	crates/studyfrog-ui/src/control_window/ui.rs	163
 lines	crates/studyfrog-ui/src/control_words.rs	249
 lines	crates/studyfrog-ui/src/diary_prompt.rs	185
 lines	crates/studyfrog-ui/src/diary_scales.rs	246
-lines	crates/studyfrog-ui/src/diary_scales_more.rs	162
 lines	crates/studyfrog-ui/src/diary_types.rs	206
 lines	crates/studyfrog-ui/src/edit_form.rs	242
 lines	crates/studyfrog-ui/src/editor.rs	240
@@ -2870,7 +2868,6 @@ lines	crates/studyfrog-ui/src/view/folders/grid.rs	196
 lines	crates/studyfrog-ui/src/view/folders/icons.rs	163
 lines	crates/studyfrog-ui/src/view/folders/list.rs	220
 lines	crates/studyfrog-ui/src/view/folders/toolbar.rs	218
-lines	crates/studyfrog-ui/src/view/folders/tree_menu.rs	158
 lines	crates/studyfrog-ui/src/view/games/bio.rs	237
 lines	crates/studyfrog-ui/src/view/games/companion.rs	161
 lines	crates/studyfrog-ui/src/view/games/modes.rs	169
@@ -4922,7 +4919,6 @@ page	crates/studyfrog-ui/src/view/folders/toolbar.rs	draw_view_switcher
 page	crates/studyfrog-ui/src/view/folders/toolbar.rs	sort_label
 page	crates/studyfrog-ui/src/view/folders/tree.rs	check_keys
 page	crates/studyfrog-ui/src/view/folders/tree.rs	visible_rows
-page	crates/studyfrog-ui/src/view/folders/tree_menu.rs	draw_file_menu
 page	crates/studyfrog-ui/src/view/folders/tree_menu.rs	draw_folder_menu
 page	crates/studyfrog-ui/src/view/folders/tree_row.rs	draw_badge
 page	crates/studyfrog-ui/src/view/folders/tree_row.rs	draw_chevron

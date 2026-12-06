@@ -2,7 +2,7 @@
 
 - **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/diary_scales_more.rs:90`
+- **Source:** `src/diary_scales_more/wellbeing.rs:6`
 - **Visibility:** `pub`
 
 ## Purpose

@@ -1,13 +1,13 @@
-# `MOTIVATION`
+# `SLEEP`
 
 - **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/diary_scales_more.rs:116`
+- **Source:** `src/diary_scales_more/wellbeing.rs:58`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Motivation scale.
+Restedness & Sleep scale.
 
 ## Notes
 

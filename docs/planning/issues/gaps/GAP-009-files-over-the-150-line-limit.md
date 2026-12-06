@@ -161,3 +161,7 @@ gained `///` comments, lose their `doc` and `page` entries. Source check passes 
 ## Progress (2026-12-06, crate `studyfrog-ui`, batch 7)
 
 `view/agent_prompts.rs` (158 lines) moves the prompt card and its options to `agent_prompts/entry.rs`; `view/classroom_tasks.rs` (158 lines) moves the badges to `classroom_tasks/badges.rs` (`pub use` keeps `status_badge`). The `lines` entries are removed, and `entry` (now documented) loses its `doc` and `page` entries. Source check passes (2323 files).
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 8)
+
+`view/folders/tree_menu.rs` (158 lines) moves the file menu to `tree_menu/file_menu.rs`; `diary_scales_more.rs` (162 lines) moves the stress, motivation and sleep scales to `diary_scales_more/wellbeing.rs` (`pub use` keeps the public constants). The `lines` entries are removed; `draw_file_menu` gained a `///` comment and loses its `doc` and `page` entries. Source check passes (2325 files).
