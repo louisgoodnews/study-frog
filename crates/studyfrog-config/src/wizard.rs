@@ -2,6 +2,10 @@
 //! (STORY-0212, TASK-0297). Pure: the caller reports what is installed; nothing here touches files, the network or
 //! the screen.
 
+mod display;
+
+pub use display::{Status, status};
+
 /// A step of the wizard, in order. The vault is chosen before the wizard starts, so it is shown as done.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Step {
@@ -44,19 +48,6 @@ pub struct Installed {
 pub struct Wizard {
     position: usize,
     skipped: Vec<Step>,
-}
-
-/// How a step is shown.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Status {
-    /// The step the wizard is on.
-    Current,
-    /// Already set up.
-    Done,
-    /// The user skipped it.
-    Skipped,
-    /// Not yet visited and not set up.
-    Pending,
 }
 
 /// The wizard at its first optional step, after the vault. Used at first boot and when reopened from Settings.
@@ -121,33 +112,12 @@ pub fn goto(w: &Wizard, step: Step) -> Wizard {
     }
 }
 
-/// How `step` is shown: the current step first, then done when already set up, then skipped, else pending.
-pub fn status(step: Step, installed: &Installed, w: &Wizard) -> Status {
-    if step == current(w) {
-        Status::Current
-    } else if satisfied(step, installed) {
-        Status::Done
-    } else if w.skipped.contains(&step) {
-        Status::Skipped
-    } else {
-        Status::Pending
-    }
-}
-
-fn satisfied(step: Step, installed: &Installed) -> bool {
-    match step {
-        Step::Vault => installed.vault,
-        Step::LocalModel => installed.local_model,
-        Step::RemoteProvider => installed.remote_provider,
-        Step::Minilm => installed.minilm,
-        Step::Summary => false,
-    }
-}
-
+/// The position of `step` in [`STEPS`], or the vault's position when it is missing.
 fn position_of(step: Step) -> usize {
     STEPS.iter().position(|s| *s == step).unwrap_or(0)
 }
 
+/// The position of the last step in [`STEPS`].
 fn last_position() -> usize {
     STEPS.len() - 1
 }

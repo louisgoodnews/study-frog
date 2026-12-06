@@ -109,9 +109,6 @@ doc	crates/studyfrog-config/src/subjects.rs	RawTeacher
 doc	crates/studyfrog-config/src/vault.rs	RawSrs
 doc	crates/studyfrog-config/src/vault.rs	RawVault
 doc	crates/studyfrog-config/src/vault.rs	weights_value
-doc	crates/studyfrog-config/src/wizard.rs	last_position
-doc	crates/studyfrog-config/src/wizard.rs	position_of
-doc	crates/studyfrog-config/src/wizard.rs	satisfied
 doc	crates/studyfrog-core/src/appearance.rs	ACCENTS
 doc	crates/studyfrog-core/src/appearance.rs	DENSITIES
 doc	crates/studyfrog-core/src/appearance.rs	STARTS
@@ -2447,7 +2444,6 @@ lines	crates/studyfrog-config/src/app.rs	213
 lines	crates/studyfrog-config/src/app_appearance.rs	180
 lines	crates/studyfrog-config/src/pdf_ink.rs	244
 lines	crates/studyfrog-config/src/pdf_marks.rs	250
-lines	crates/studyfrog-config/src/wizard.rs	153
 lines	crates/studyfrog-config/tests/config.rs	247
 lines	crates/studyfrog-core/src/appearance.rs	228
 lines	crates/studyfrog-core/src/civil.rs	215
@@ -3188,9 +3184,6 @@ page	crates/studyfrog-config/src/subjects.rs	RawTeacher
 page	crates/studyfrog-config/src/vault.rs	RawSrs
 page	crates/studyfrog-config/src/vault.rs	RawVault
 page	crates/studyfrog-config/src/vault.rs	weights_value
-page	crates/studyfrog-config/src/wizard.rs	last_position
-page	crates/studyfrog-config/src/wizard.rs	position_of
-page	crates/studyfrog-config/src/wizard.rs	satisfied
 page	crates/studyfrog-core/src/appearance.rs	ACCENTS
 page	crates/studyfrog-core/src/appearance.rs	DENSITIES
 page	crates/studyfrog-core/src/appearance.rs	STARTS
