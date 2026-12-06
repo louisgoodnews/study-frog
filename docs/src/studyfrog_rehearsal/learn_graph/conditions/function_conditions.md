@@ -1,13 +1,13 @@
-# `loops_without_stop`
+# `conditions`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/learn_graph.rs:172`
-- **Visibility:** private
+- **Source:** `src/learn_graph/conditions.rs:8`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-One refusal per cycle group that has no stop: no stop node in it, and no branch in it that can leave it.
+The condition rules: every wire's condition is a known word, and every branch has a default way on.
 
 ## Notes
 

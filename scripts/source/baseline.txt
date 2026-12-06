@@ -2494,12 +2494,9 @@ lines	crates/studyfrog-pdf/tests/cache.rs	238
 lines	crates/studyfrog-pdf/tests/crop.rs	163
 lines	crates/studyfrog-pdf/tests/edit.rs	250
 lines	crates/studyfrog-pdf/tests/pdf_writer.rs	195
-lines	crates/studyfrog-rehearsal/src/learn_graph.rs	204
 lines	crates/studyfrog-rehearsal/src/match_debrief.rs	238
 lines	crates/studyfrog-rehearsal/src/match_mode.rs	245
 lines	crates/studyfrog-rehearsal/src/step.rs	245
-lines	crates/studyfrog-rehearsal/tests/curriculum_build.rs	197
-lines	crates/studyfrog-rehearsal/tests/distractor.rs	182
 lines	crates/studyfrog-rehearsal/tests/engine.rs	215
 lines	crates/studyfrog-rehearsal/tests/exam_format.rs	152
 lines	crates/studyfrog-rehearsal/tests/learn_graph.rs	244

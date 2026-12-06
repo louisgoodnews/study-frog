@@ -1,13 +1,13 @@
-# `CONDITIONS`
+# `NodeKind`
 
-- **Kind:** const
+- **Kind:** enum
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/learn_graph.rs:64`
+- **Source:** `src/learn_graph/types.rs:5`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The conditions a branch wire may carry: the four ratings, and `default` for any other.
+What a node does in a run: one pure step the engine can test.
 
 ## Notes
 

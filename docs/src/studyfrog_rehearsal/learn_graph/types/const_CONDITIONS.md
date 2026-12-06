@@ -1,13 +1,13 @@
-# `LearnGraph`
+# `CONDITIONS`
 
-- **Kind:** struct
+- **Kind:** const
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/learn_graph.rs:54`
+- **Source:** `src/learn_graph/types.rs:58`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A custom learn mode.
+The conditions a branch wire may carry: the four ratings, and `default` for any other.
 
 ## Notes
 

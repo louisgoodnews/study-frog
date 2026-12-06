@@ -1,13 +1,13 @@
-# `adjacency`
+# `check`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/learn_graph.rs:146`
-- **Visibility:** private
+- **Source:** `src/learn_graph/check.rs:11`
+- **Visibility:** `pub`
 
 ## Purpose
 
-The wires that leave each node, by the ids they enter. Wires to unknown nodes are left out.
+Every reason the graph cannot run, in a stable order; empty when it can.
 
 ## Notes
 
