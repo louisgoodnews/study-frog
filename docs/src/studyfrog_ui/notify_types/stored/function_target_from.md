@@ -1,13 +1,13 @@
-# `to_stored`
+# `target_from`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/notify_types.rs:126`
-- **Visibility:** `pub`
+- **Source:** `src/notify_types/stored.rs:32`
+- **Visibility:** private
 
 ## Purpose
 
-The record to store.
+The target a stored key names, if it is still known.
 
 ## Notes
 

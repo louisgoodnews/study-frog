@@ -1,13 +1,13 @@
-# `review_open`
+# `SHOT_STROKE`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot/pdf.rs:133`
-- **Visibility:** `pub`
+- **Source:** `src/app_shot/pdf/ink.rs:12`
+- **Visibility:** private
 
 ## Purpose
 
-Open the review of the page's handwriting once the `pdf-review:` stroke is drawn, with sample text.
+The stroke `pdf-ink:` draws, in points from the page's top left (a wave across the upper part).
 
 ## Notes
 

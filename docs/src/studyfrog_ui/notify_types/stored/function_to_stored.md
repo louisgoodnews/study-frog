@@ -1,13 +1,13 @@
-# `sources`
+# `to_stored`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/classroom_setup.rs:70`
-- **Visibility:** private
+- **Source:** `src/notify_types/stored.rs:44`
+- **Visibility:** `pub`
 
 ## Purpose
 
-The stacks and PDFs to tick. Notes are not offered yet.
+The record to store.
 
 ## Notes
 

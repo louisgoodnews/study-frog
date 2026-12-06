@@ -134,3 +134,12 @@ moves the macro expansion to `md_editor/macros.rs`; `script_launch.rs` (154 line
 `command_for` to `script_launch/command.rs` and keeps it public through `pub use`. Their `lines` entries, and the
 `doc` and `page` entries for `status_word` and `status_color` (now documented), are removed. Source check passes
 (2312 files) and `cargo check -p studyfrog-ui --all-targets` passes on Windows.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 3)
+
+`view/classroom_setup.rs` (154 lines) moves the source list to `classroom_setup/sources.rs`; `app_shot/pdf.rs` (155 lines)
+moves the ink and review shots to `app_shot/pdf/ink.rs` (`pub use` keeps `ink_setup`, `ink_draw` and `review_open`);
+`notify_types.rs` (156 lines) moves the stored-record helpers to `notify_types/stored.rs` (`pub use` keeps `to_stored`,
+`from_stored` and `target_text`). Their `lines` entries are removed; the undocumented `SCREENS` and `target_from` gained
+`///` comments and pages, so their `doc` and `page` entries are removed too. Source check passes (2315 files) and
+`cargo check -p studyfrog-ui --all-targets` passes on Windows.
