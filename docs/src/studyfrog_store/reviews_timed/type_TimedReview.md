@@ -1,13 +1,13 @@
-# `load_reviews_timed`
+# `TimedReview`
 
-- **Kind:** function
+- **Kind:** type
 - **Crate:** `studyfrog_store`
-- **Source:** `src/reviews.rs:110`
+- **Source:** `src/reviews_timed.rs:14`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The reviews of an item, oldest first, each with its timing when it was recorded.
+A review with its timing: the time the answer was on screen and the time it should take to read.
 
 ## Notes
 
