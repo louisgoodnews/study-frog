@@ -1,13 +1,13 @@
-# `Order`
+# `Cond`
 
-- **Kind:** struct
+- **Kind:** enum
 - **Crate:** `studyfrog_core`
-- **Source:** `src/query.rs:131`
+- **Source:** `src/query/tree.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-One key of `ORDER BY`.
+A condition.
 
 ## Notes
 

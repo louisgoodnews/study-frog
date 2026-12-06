@@ -1,13 +1,13 @@
-# `Cond`
+# `QueryError`
 
-- **Kind:** enum
+- **Kind:** struct
 - **Crate:** `studyfrog_core`
-- **Source:** `src/query.rs:114`
+- **Source:** `src/query/tree.rs:43`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A condition.
+Why a query could not be read, and where.
 
 ## Notes
 

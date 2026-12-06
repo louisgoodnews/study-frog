@@ -2,7 +2,7 @@
 
 - **Kind:** enum
 - **Crate:** `studyfrog_core`
-- **Source:** `src/query.rs:93`
+- **Source:** `src/query/value.rs:53`
 - **Visibility:** `pub`
 
 ## Purpose

@@ -1,13 +1,13 @@
-# `QueryError`
+# `Order`
 
 - **Kind:** struct
 - **Crate:** `studyfrog_core`
-- **Source:** `src/query.rs:149`
+- **Source:** `src/query/tree.rs:25`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Why a query could not be read, and where.
+One key of `ORDER BY`.
 
 ## Notes
 

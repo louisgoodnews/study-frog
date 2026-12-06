@@ -2456,12 +2456,10 @@ lines	crates/studyfrog-core/src/classroom_work.rs	189
 lines	crates/studyfrog-core/src/event.rs	168
 lines	crates/studyfrog-core/src/exam.rs	192
 lines	crates/studyfrog-core/src/plan.rs	175
-lines	crates/studyfrog-core/src/query.rs	161
 lines	crates/studyfrog-core/src/query_cond.rs	194
 lines	crates/studyfrog-core/src/query_eval.rs	245
 lines	crates/studyfrog-core/src/query_parse.rs	186
 lines	crates/studyfrog-core/src/settings.rs	174
-lines	crates/studyfrog-core/src/tests/civil.rs	157
 lines	crates/studyfrog-core/src/tests/classroom_assign.rs	170
 lines	crates/studyfrog-core/tests/query_eval.rs	239
 lines	crates/studyfrog-core/tests/query_parse.rs	210

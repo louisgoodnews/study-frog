@@ -1,13 +1,13 @@
-# `DateUnit`
+# `DateVal`
 
 - **Kind:** enum
 - **Crate:** `studyfrog_core`
-- **Source:** `src/query.rs:71`
+- **Source:** `src/query/value.rs:44`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A unit of a relative date.
+A date in a query: a fixed day, or a count of units from the day the query runs.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `DateVal`
+# `Op`
 
 - **Kind:** enum
 - **Crate:** `studyfrog_core`
-- **Source:** `src/query.rs:84`
+- **Source:** `src/query/value.rs:10`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A date in a query: a fixed day, or a count of units from the day the query runs.
+How a comparison compares.
 
 ## Notes
 
