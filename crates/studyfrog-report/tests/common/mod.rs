@@ -1,4 +1,7 @@
+#![allow(dead_code)] // each test binary uses a different subset of these fixtures
 //! Shared deck and setup fixtures for the CMRR integration tests.
+
+pub mod forecast;
 
 use studyfrog_core::memory::MemState;
 use studyfrog_report::sim_engine::{Pace, RatingMix, SimCard, SimMemory, SimSetup};
