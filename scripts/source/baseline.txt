@@ -2722,7 +2722,6 @@ lines	crates/studyfrog-store/tests/planning.rs	168
 lines	crates/studyfrog-store/tests/rag_store.rs	178
 lines	crates/studyfrog-store/tests/reindex.rs	231
 lines	crates/studyfrog-store/tests/runs.rs	239
-lines	crates/studyfrog-store/tests/runs_pacing.rs	165
 lines	crates/studyfrog-store/tests/schedule_settings.rs	210
 lines	crates/studyfrog-store/tests/stack_config.rs	210
 lines	crates/studyfrog-store/tests/status.rs	169
