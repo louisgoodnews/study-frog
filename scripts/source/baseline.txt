@@ -924,7 +924,6 @@ doc	crates/studyfrog-store/src/classroom_write.rs	write_assignments
 doc	crates/studyfrog-store/src/classroom_write.rs	write_groups
 doc	crates/studyfrog-store/src/classroom_write.rs	write_participants
 doc	crates/studyfrog-store/src/classroom_write.rs	write_rubric
-doc	crates/studyfrog-store/src/classroom_write.rs	write_sources
 doc	crates/studyfrog-store/src/classroom_write.rs	write_turns
 doc	crates/studyfrog-store/src/db.rs	PRAGMAS
 doc	crates/studyfrog-store/src/diary_query.rs	load_entry_links
@@ -3965,7 +3964,6 @@ page	crates/studyfrog-store/src/classroom_write.rs	write_assignments
 page	crates/studyfrog-store/src/classroom_write.rs	write_groups
 page	crates/studyfrog-store/src/classroom_write.rs	write_participants
 page	crates/studyfrog-store/src/classroom_write.rs	write_rubric
-page	crates/studyfrog-store/src/classroom_write.rs	write_sources
 page	crates/studyfrog-store/src/classroom_write.rs	write_turns
 page	crates/studyfrog-store/src/db.rs	PRAGMAS
 page	crates/studyfrog-store/src/diary_query.rs	load_entry_links

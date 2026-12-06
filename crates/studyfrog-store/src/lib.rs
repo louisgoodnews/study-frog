@@ -14,6 +14,7 @@ mod classroom_read_work;
 pub mod classroom_store;
 mod classroom_write;
 mod classroom_write_grades;
+mod classroom_write_sources;
 pub mod db;
 pub mod diary;
 mod diary_query;
