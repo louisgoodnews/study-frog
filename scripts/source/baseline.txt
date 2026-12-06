@@ -2373,8 +2373,6 @@ doc	crates/studyfrog-ui/src/view/wizard/steps.rs	minilm
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	remote
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	status_color
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	status_word
-doc	crates/studyfrog-ui/src/view_time.rs	recorded
-doc	crates/studyfrog-ui/src/view_time.rs	tracking
 doc	examples/studyfrog-ext-example/src/cloze.rs	parse_gap
 doc	examples/studyfrog-ext-example/src/cloze.rs	pieces
 doc	examples/studyfrog-ext-example/src/cloze.rs	render
@@ -2972,7 +2970,6 @@ lines	crates/studyfrog-ui/src/view/stack_view/more.rs	201
 lines	crates/studyfrog-ui/src/view/summary.rs	211
 lines	crates/studyfrog-ui/src/view/window_frame.rs	177
 lines	crates/studyfrog-ui/src/view/wizard/steps.rs	153
-lines	crates/studyfrog-ui/src/view_time.rs	154
 lines	crates/studyfrog-ui/src/worker_log.rs	238
 lines	crates/studyfrog-ui/tests/achievements_filter_ui.rs	165
 lines	crates/studyfrog-ui/tests/achievements_ui.rs	186
@@ -5476,8 +5473,6 @@ page	crates/studyfrog-ui/src/view/wizard/steps.rs	minilm
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	remote
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	status_color
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	status_word
-page	crates/studyfrog-ui/src/view_time.rs	recorded
-page	crates/studyfrog-ui/src/view_time.rs	tracking
 page	examples/studyfrog-ext-example/src/cloze.rs	parse_gap
 page	examples/studyfrog-ext-example/src/cloze.rs	pieces
 page	examples/studyfrog-ext-example/src/cloze.rs	render

@@ -1,13 +1,13 @@
-# `activity`
+# `sync`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view_time.rs:57`
+- **Source:** `src/view_time/visit.rs:56`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Input happened: the user is here.
+Start, end or switch the visit so it matches the item on the page. Call after every update.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `ViewRecord`
+# `tracking`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view_time.rs:26`
-- **Visibility:** `pub`
+- **Source:** `src/view_time/visit.rs:27`
+- **Visibility:** private
 
 ## Purpose
 
-A visit to record: the item, view or edit, the active time and the reading time of its text.
+Whether views are recorded now: tracking is not switched off and a vault is open.
 
 ## Notes
 

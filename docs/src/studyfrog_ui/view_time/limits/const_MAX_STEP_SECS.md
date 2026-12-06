@@ -1,13 +1,13 @@
-# `IDLE_SECS`
+# `MAX_STEP_SECS`
 
 - **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view_time.rs:18`
+- **Source:** `src/view_time/limits.rs:4`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Seconds without input after which the user counts as away.
+The most one tick may add, so a suspended computer does not count as time on the page.
 
 ## Notes
 
