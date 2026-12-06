@@ -8,6 +8,9 @@ use studyfrog_core::diary::RatingValue;
 use studyfrog_core::meta::Meta;
 use studyfrog_core::uid::Uid;
 
+pub use crate::build_diary::{diary_doc_to_entry, diary_entry_to_doc};
+pub use crate::doc_kinds::{Kind, doc_kind, kind_from_name, kind_name, known_keys};
+
 /// An unknown top-level key kept verbatim so a rewrite never loses user data.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RawEntry {
@@ -119,94 +122,6 @@ pub enum Doc {
     Diary(DiaryDoc),
 }
 
-/// The `kind` front-matter value.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Kind {
-    /// `stack`
-    Stack,
-    /// `note`
-    Note,
-    /// `card`
-    Card,
-    /// `question`
-    Question,
-    /// `diary`
-    Diary,
-}
-
-/// Name as written in front-matter.
-pub fn kind_name(kind: Kind) -> &'static str {
-    match kind {
-        Kind::Stack => "stack",
-        Kind::Note => "note",
-        Kind::Card => "card",
-        Kind::Question => "question",
-        Kind::Diary => "diary",
-    }
-}
-
-/// Inverse of [`kind_name`].
-pub fn kind_from_name(name: &str) -> Option<Kind> {
-    [
-        Kind::Stack,
-        Kind::Note,
-        Kind::Card,
-        Kind::Question,
-        Kind::Diary,
-    ]
-    .into_iter()
-    .find(|k| kind_name(*k) == name)
-}
-
-/// The kind of a parsed document.
-pub fn doc_kind(doc: &Doc) -> Kind {
-    match doc {
-        Doc::Stack(_) => Kind::Stack,
-        Doc::Note(_) => Kind::Note,
-        Doc::Card(_) => Kind::Card,
-        Doc::Question(_) => Kind::Question,
-        Doc::Diary(_) => Kind::Diary,
-    }
-}
-
-const COMMON: [&str; 7] = [
-    "id", "kind", "title", "tags", "aliases", "created", "updated",
-];
-
-const DIARY_OWN: [&str; 19] = [
-    "date",
-    "study_minutes",
-    "runs",
-    "stacks",
-    "items",
-    "exams",
-    "performance",
-    "success",
-    "confidence",
-    "effort",
-    "focus",
-    "energy",
-    "difficulty",
-    "satisfaction",
-    "understanding",
-    "mood",
-    "stress",
-    "motivation",
-    "sleep",
-];
-
-/// Keys this kind understands; every other top-level key is preserved as an unknown entry.
-pub fn known_keys(kind: Kind) -> Vec<&'static str> {
-    let own: &[&str] = match kind {
-        Kind::Stack => &["description"],
-        Kind::Note => &["rehearse_title"],
-        Kind::Card => &["reversible"],
-        Kind::Question => &["accepted", "rubric", "min_score"],
-        Kind::Diary => &DIARY_OWN,
-    };
-    COMMON.iter().chain(own).copied().collect()
-}
-
 /// The common fields of any document.
 pub fn doc_meta(doc: &Doc) -> &Meta {
     match doc {
@@ -228,5 +143,3 @@ pub fn doc_texts(doc: &Doc) -> Vec<&str> {
         Doc::Diary(d) => vec![&d.body],
     }
 }
-
-pub use crate::build_diary::{diary_doc_to_entry, diary_entry_to_doc};
