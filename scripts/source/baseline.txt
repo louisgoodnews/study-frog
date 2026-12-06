@@ -2426,7 +2426,6 @@ lines	crates/studyfrog-agent/tests/wire_providers.rs	161
 lines	crates/studyfrog-app/tests/providers_fake_server.rs	222
 lines	crates/studyfrog-app/tests/script_binary.rs	182
 lines	crates/studyfrog-app/tests/script_examples.rs	221
-lines	crates/studyfrog-calendar/tests/homework_query.rs	196
 lines	crates/studyfrog-config/src/app.rs	213
 lines	crates/studyfrog-config/src/pdf_ink.rs	244
 lines	crates/studyfrog-config/src/pdf_marks.rs	250
@@ -2450,7 +2449,6 @@ lines	crates/studyfrog-core/tests/query_parse.rs	210
 lines	crates/studyfrog-graph/src/canvas.rs	204
 lines	crates/studyfrog-graph/src/quadtree.rs	249
 lines	crates/studyfrog-graph/tests/canvas.rs	218
-lines	crates/studyfrog-graph/tests/quadtree.rs	196
 lines	crates/studyfrog-md/src/blocks_build.rs	241
 lines	crates/studyfrog-md/src/build.rs	175
 lines	crates/studyfrog-md/src/build_diary.rs	249
@@ -2468,7 +2466,6 @@ lines	crates/studyfrog-md/tests/parse.rs	229
 lines	crates/studyfrog-md/tests/roundtrip.rs	154
 lines	crates/studyfrog-net/src/model_download.rs	249
 lines	crates/studyfrog-net/src/sidecar_client.rs	213
-lines	crates/studyfrog-net/tests/model_download.rs	200
 lines	crates/studyfrog-pdf/src/annotate.rs	182
 lines	crates/studyfrog-pdf/src/cache.rs	227
 lines	crates/studyfrog-pdf/src/crop.rs	216
