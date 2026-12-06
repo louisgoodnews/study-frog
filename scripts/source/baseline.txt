@@ -1,6 +1,5 @@
 # Shrinking baseline for scripts/source/check_source.py (DEC-0022). Never add entries.
 # Remove an entry when its problem is fixed; the check fails while it is stale.
-doc	crates/studyfrog-achieve/src/defaults.rs	rule
 doc	crates/studyfrog-achieve/src/stats.rs	stats_of
 doc	crates/studyfrog-agent/src/exam.rs	verdict_of
 doc	crates/studyfrog-agent/src/exam_gen.rs	Reply
@@ -11,12 +10,6 @@ doc	crates/studyfrog-agent/src/lecture_budget.rs	pack_turns_newest_first
 doc	crates/studyfrog-agent/src/lecture_grade.rs	WireCriterion
 doc	crates/studyfrog-agent/src/lecture_grade.rs	grade_of
 doc	crates/studyfrog-agent/src/mcp_client.rs	hint
-doc	crates/studyfrog-agent/src/mcp_client_cfg.rs	RawServer
-doc	crates/studyfrog-agent/src/mcp_client_cfg.rs	RawServers
-doc	crates/studyfrog-agent/src/mcp_client_cfg.rs	one_line
-doc	crates/studyfrog-agent/src/mcp_client_cfg.rs	quoted
-doc	crates/studyfrog-agent/src/mcp_client_cfg.rs	server_of
-doc	crates/studyfrog-agent/src/mcp_client_cfg.rs	yes
 doc	crates/studyfrog-agent/src/mcp_route.rs	content_result
 doc	crates/studyfrog-agent/src/mcp_route.rs	dispatch
 doc	crates/studyfrog-agent/src/mcp_route.rs	failure
@@ -2404,11 +2397,8 @@ doc	tools/speech-spike/src/mel.rs	hz_to_mel
 doc	tools/speech-spike/src/mel.rs	logstep
 doc	tools/speech-spike/src/mel.rs	mel_filters
 doc	tools/speech-spike/src/mel.rs	mel_to_hz
-lines	crates/studyfrog-achieve/src/defaults.rs	221
-lines	crates/studyfrog-achieve/tests/achieve.rs	223
 lines	crates/studyfrog-agent/src/lecture_grade.rs	199
 lines	crates/studyfrog-agent/src/mcp_client.rs	209
-lines	crates/studyfrog-agent/src/mcp_client_cfg.rs	163
 lines	crates/studyfrog-agent/src/mcp_route.rs	247
 lines	crates/studyfrog-agent/src/mcp_stage.rs	224
 lines	crates/studyfrog-agent/src/mcp_types.rs	221
@@ -3069,7 +3059,6 @@ lines	crates/studyfrog-ui/tests/view_time.rs	213
 lines	crates/studyfrog-ui/tests/views.rs	218
 lines	crates/studyfrog-ui/tests/visual_rhythm.rs	165
 lines	crates/studyfrog-ui/tests/window_fit_layout.rs	161
-page	crates/studyfrog-achieve/src/defaults.rs	rule
 page	crates/studyfrog-achieve/src/stats.rs	stats_of
 page	crates/studyfrog-agent/src/exam.rs	verdict_of
 page	crates/studyfrog-agent/src/exam_gen.rs	Reply
@@ -3080,12 +3069,6 @@ page	crates/studyfrog-agent/src/lecture_budget.rs	pack_turns_newest_first
 page	crates/studyfrog-agent/src/lecture_grade.rs	WireCriterion
 page	crates/studyfrog-agent/src/lecture_grade.rs	grade_of
 page	crates/studyfrog-agent/src/mcp_client.rs	hint
-page	crates/studyfrog-agent/src/mcp_client_cfg.rs	RawServer
-page	crates/studyfrog-agent/src/mcp_client_cfg.rs	RawServers
-page	crates/studyfrog-agent/src/mcp_client_cfg.rs	one_line
-page	crates/studyfrog-agent/src/mcp_client_cfg.rs	quoted
-page	crates/studyfrog-agent/src/mcp_client_cfg.rs	server_of
-page	crates/studyfrog-agent/src/mcp_client_cfg.rs	yes
 page	crates/studyfrog-agent/src/mcp_route.rs	content_result
 page	crates/studyfrog-agent/src/mcp_route.rs	dispatch
 page	crates/studyfrog-agent/src/mcp_route.rs	failure

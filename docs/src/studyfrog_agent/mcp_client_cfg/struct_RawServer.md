@@ -1,13 +1,13 @@
-# `render_servers`
+# `RawServer`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_client_cfg.rs:119`
-- **Visibility:** `pub`
+- **Source:** `src/mcp_client_cfg.rs:28`
+- **Visibility:** private
 
 ## Purpose
 
-The text of `mcp_servers.toml`.
+One `[[server]]` table as written, before it is checked.
 
 ## Notes
 
