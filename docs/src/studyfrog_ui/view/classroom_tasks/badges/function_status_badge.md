@@ -1,13 +1,13 @@
-# `tag`
+# `status_badge`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/classroom_tasks.rs:126`
-- **Visibility:** private
+- **Source:** `src/view/classroom_tasks/badges.rs:25`
+- **Visibility:** `pub`
 
 ## Purpose
 
-A small tinted tag whose visible text is also its accessible name.
+The status badge: `assigned`, `submitted` or `graded`, named "Status: ..." for assistive tech.
 
 ## Notes
 

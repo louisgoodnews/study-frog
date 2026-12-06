@@ -1,13 +1,13 @@
-# `options`
+# `entry`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/agent_prompts.rs:42`
-- **Visibility:** private
+- **Source:** `src/view/agent_prompts/entry.rs:34`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-The selectors of the options a prompt offers, such as the depth of an explanation.
+One prompt as a card: its title, the options it offers, the copy, save and run buttons and the text.
 
 ## Notes
 

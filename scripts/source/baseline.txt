@@ -1652,7 +1652,6 @@ doc	crates/studyfrog-ui/src/view/agent_prompt_run.rs	pickers
 doc	crates/studyfrog-ui/src/view/agent_prompt_run.rs	review
 doc	crates/studyfrog-ui/src/view/agent_prompt_run.rs	section
 doc	crates/studyfrog-ui/src/view/agent_prompt_run.rs	send
-doc	crates/studyfrog-ui/src/view/agent_prompts.rs	entry
 doc	crates/studyfrog-ui/src/view/agent_prompts.rs	send
 doc	crates/studyfrog-ui/src/view/agent_prompts.rs	shown
 doc	crates/studyfrog-ui/src/view/agent_servers.rs	offered
@@ -2837,7 +2836,6 @@ lines	crates/studyfrog-ui/src/view/agent/ollama.rs	188
 lines	crates/studyfrog-ui/src/view/agent/ollama/audit.rs	170
 lines	crates/studyfrog-ui/src/view/agent_chat_stream.rs	159
 lines	crates/studyfrog-ui/src/view/agent_prompt_run.rs	183
-lines	crates/studyfrog-ui/src/view/agent_prompts.rs	158
 lines	crates/studyfrog-ui/src/view/agent_servers.rs	176
 lines	crates/studyfrog-ui/src/view/agent_wiki.rs	213
 lines	crates/studyfrog-ui/src/view/board.rs	197
@@ -2854,7 +2852,6 @@ lines	crates/studyfrog-ui/src/view/choice_body.rs	184
 lines	crates/studyfrog-ui/src/view/choice_editor.rs	229
 lines	crates/studyfrog-ui/src/view/classroom_chat.rs	186
 lines	crates/studyfrog-ui/src/view/classroom_drawer.rs	209
-lines	crates/studyfrog-ui/src/view/classroom_tasks.rs	158
 lines	crates/studyfrog-ui/src/view/console/code.rs	176
 lines	crates/studyfrog-ui/src/view/console/jobs.rs	231
 lines	crates/studyfrog-ui/src/view/contrast.rs	179
@@ -4713,7 +4710,6 @@ page	crates/studyfrog-ui/src/view/agent_prompt_run.rs	pickers
 page	crates/studyfrog-ui/src/view/agent_prompt_run.rs	review
 page	crates/studyfrog-ui/src/view/agent_prompt_run.rs	section
 page	crates/studyfrog-ui/src/view/agent_prompt_run.rs	send
-page	crates/studyfrog-ui/src/view/agent_prompts.rs	entry
 page	crates/studyfrog-ui/src/view/agent_prompts.rs	send
 page	crates/studyfrog-ui/src/view/agent_prompts.rs	shown
 page	crates/studyfrog-ui/src/view/agent_servers.rs	offered

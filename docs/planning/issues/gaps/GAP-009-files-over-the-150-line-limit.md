@@ -157,3 +157,7 @@ gained `///` comments, lose their `doc` and `page` entries. Source check passes 
 ## Progress (2026-12-06, crate `studyfrog-ui`, batch 6)
 
 `mcp_prompts.rs` (159 lines) moves the eleven prompt getters and their type to `mcp_prompts/gets.rs`; `view/burger_menu.rs` (159 lines) moves the screen list to `burger_menu/screens.rs`. The `lines` entries are removed; `GETS`, `PromptFn` and `SCREENS` gained `///` comments, so their `doc` and `page` entries are removed. Source check passes (2321 files).
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 7)
+
+`view/agent_prompts.rs` (158 lines) moves the prompt card and its options to `agent_prompts/entry.rs`; `view/classroom_tasks.rs` (158 lines) moves the badges to `classroom_tasks/badges.rs` (`pub use` keeps `status_badge`). The `lines` entries are removed, and `entry` (now documented) loses its `doc` and `page` entries. Source check passes (2323 files).
