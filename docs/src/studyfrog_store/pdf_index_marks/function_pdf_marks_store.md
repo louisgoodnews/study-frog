@@ -1,13 +1,13 @@
-# `MarkText`
+# `pdf_marks_store`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/pdf_index.rs:143`
+- **Source:** `src/pdf_index_marks.rs:34`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The searchable part of one mark.
+Replace the indexed marks of a PDF and remember which version of the notes file they came from.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `pdf_marks_seen`
+# `MarkText`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_store`
-- **Source:** `src/pdf_index.rs:155`
+- **Source:** `src/pdf_index_marks.rs:11`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Size and modification time of each notes file as last read (`-1` size: there was none).
+The searchable part of one mark.
 
 ## Notes
 

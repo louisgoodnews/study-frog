@@ -46,6 +46,7 @@ pub mod migrate;
 pub mod notifications;
 pub mod overview;
 pub mod pdf_index;
+mod pdf_index_marks;
 pub mod pdf_notes;
 pub mod pdf_search;
 mod pdf_search_marks;
