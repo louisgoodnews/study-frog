@@ -2,7 +2,7 @@
 id: STORY-0270
 type: story
 title: "Spike: German Piper voice through sherpa-onnx"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 epic: EPIC-083
@@ -17,7 +17,7 @@ pull_requests: []
 labels: [m14, docs, slm]
 estimate: 3
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-06
 ---
 
 # STORY-0270: Spike: German Piper voice through sherpa-onnx
@@ -37,20 +37,25 @@ updated: 2026-12-02
 
 ## Acceptance criteria
 
-- [ ] One named German Piper voice is recorded with its voice id, model version, source URL and SHA-256 of each file, and the licence of its voice data is recorded as found, with the URL of the licence text
-- [ ] The licence of the eSpeak-ng data that the German path loads is recorded as found, with the URL of its licence text, before any German voice file is downloaded; if that data is GPL-3.0 or the licence is unclear, the result is a no-go and the question goes to the owner, not decided by the spike
-- [ ] The Piper engine (GPL-3.0) is not linked into the product: the results file records that only the ONNX voice files run through sherpa-onnx (Apache-2.0), and `cargo tree` shows no Piper engine crate in the dependency graph
+- [x] One named German Piper voice is recorded with its voice id, model version, source URL and SHA-256 of each file, and the licence of its voice data is recorded as found, with the URL of the licence text
+- [x] The licence of the eSpeak-ng data that the German path loads is recorded as found, with the URL of its licence text, before any German voice file is downloaded; if that data is GPL-3.0 or the licence is unclear, the result is a no-go and the question goes to the owner, not decided by the spike
+- [x] The Piper engine (GPL-3.0) is not linked into the product: the results file records that only the ONNX voice files run through sherpa-onnx (Apache-2.0), and `cargo tree` shows no Piper engine crate in the dependency graph
 - [ ] The recorded voice-data licence permits offline local use in the product; if it does not, or is unclear, the result is a no-go and the question goes to the owner, not decided by the spike
 - [ ] Real-time factor is recorded as a median over 5 runs for a fixed German text (five sentences of 10 to 15 words, written into the results file), with the range and the 1-minute load before each run, measured in the quiet batch (every run started at a 1-minute load of 2.0 or less)
 - [ ] Peak resident memory of each run is recorded in KiB from the child process
 - [ ] The generated WAV files are written outside git, and their sample rate, channel count and duration are recorded
 - [ ] A listening check by the owner is recorded as pass or fail for each of the five sentences; no automatic quality score is reported as a result
-- [ ] The runtime is the same sherpa-onnx release as STORY-0262 and STORY-0269, or the results file records why it is not, and a no-go is written if the Piper voice does not run on it
-- [ ] The time to first audio for a card is not claimed: the results file states it is not measured, and the read-aloud budget is left to STORY-0272
+- [x] The runtime is the same sherpa-onnx release as STORY-0262 and STORY-0269, or the results file records why it is not, and a no-go is written if the Piper voice does not run on it
+- [x] The time to first audio for a card is not claimed: the results file states it is not measured, and the read-aloud budget is left to STORY-0272
 
 ## Resolution
 
-Open.
+Blocked (2026-12-06, DEC-0043). Gate result: no-go until the owner decides. The eSpeak-ng data licence is unstated
+upstream (the program is GPL-3.0 or later), so criterion 2 treats it as unclear. No German voice was downloaded.
+Done: voice metadata and digests from primary sources, the download plan in `crates/studyfrog-net/src/piper_plan.rs`
+(not offered without the credit notice, 5 tests pass), and the results file
+`docs/benchmarks/speech-spike-2026-12-06-piper-de/results.md`. Not done: the voice's offline-use licence (unknown per
+file, criterion 4), and every measurement and the owner's listening check (criteria 5 to 8).
 
 ## Notes
 
