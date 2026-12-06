@@ -1,13 +1,13 @@
-# `names_of`
+# `excerpt`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_client.rs:163`
-- **Visibility:** `pub`
+- **Source:** `src/wire/reply.rs:8`
+- **Visibility:** private
 
 ## Purpose
 
-The `field` of every entry of the list `key` of a result.
+A short, safe excerpt of an error body (never the request, so a key cannot leak through it).
 
 ## Notes
 

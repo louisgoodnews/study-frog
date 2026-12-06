@@ -1,13 +1,14 @@
-# `excerpt`
+# `http_messages`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/wire.rs:138`
-- **Visibility:** private
+- **Source:** `src/mcp_client/read.rs:78`
+- **Visibility:** `pub`
 
 ## Purpose
 
-A short, safe excerpt of an error body (never the request, so a key cannot leak through it).
+The JSON-RPC messages in an HTTP answer's body: plain JSON, or the `data:` lines of server-sent
+events.
 
 ## Notes
 

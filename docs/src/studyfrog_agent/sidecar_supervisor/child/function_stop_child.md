@@ -1,13 +1,13 @@
-# `call_text`
+# `stop_child`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_client.rs:185`
+- **Source:** `src/sidecar_supervisor/child.rs:43`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The text of a `tools/call` result and whether it is an error.
+Terminate the child process and reap its exit status to avoid zombie processes.
 
 ## Notes
 

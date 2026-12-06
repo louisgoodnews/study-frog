@@ -1,14 +1,13 @@
-# `gemini_text`
+# `hint`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/wire.rs:194`
+- **Source:** `src/mcp_client/read.rs:8`
 - **Visibility:** private
 
 ## Purpose
 
-The text of a Gemini answer. Without text it says why: a safety filter or another stop reason
-(never the content of the request).
+The boolean hint `key` of a tool's `annotations`, `false` when it is missing.
 
 ## Notes
 

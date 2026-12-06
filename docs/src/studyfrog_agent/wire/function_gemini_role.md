@@ -1,13 +1,13 @@
-# `is_idle_expired`
+# `gemini_role`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/sidecar_supervisor.rs:92`
-- **Visibility:** `pub`
+- **Source:** `src/wire.rs:25`
+- **Visibility:** private
 
 ## Purpose
 
-Check if the supervisor has been idle longer than its configured timeout threshold.
+The word Gemini uses for the assistant's turns.
 
 ## Notes
 

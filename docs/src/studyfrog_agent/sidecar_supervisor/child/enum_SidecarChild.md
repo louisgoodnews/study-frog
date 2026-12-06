@@ -1,13 +1,13 @@
-# `is_child_alive`
+# `SidecarChild`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/sidecar_supervisor.rs:111`
+- **Source:** `src/sidecar_supervisor/child.rs:9`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Check whether the child process is currently alive and executing.
+Child process handle abstraction supporting real OS child processes and mock handles.
 
 ## Notes
 

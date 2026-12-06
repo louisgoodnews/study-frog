@@ -1,13 +1,13 @@
-# `stop_child`
+# `info_of`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/sidecar_supervisor.rs:119`
+- **Source:** `src/mcp_client/read.rs:49`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Terminate the child process and reap its exit status to avoid zombie processes.
+`name version` from an `initialize` result.
 
 ## Notes
 

@@ -1,14 +1,13 @@
-# `http_messages`
+# `role_word`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_client.rs:201`
-- **Visibility:** `pub`
+- **Source:** `src/wire.rs:17`
+- **Visibility:** private
 
 ## Purpose
 
-The JSON-RPC messages in an HTTP answer's body: plain JSON, or the `data:` lines of server-sent
-events.
+The word the OpenAI-style protocols use for a speaker.
 
 ## Notes
 

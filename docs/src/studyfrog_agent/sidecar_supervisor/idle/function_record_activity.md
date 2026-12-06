@@ -1,13 +1,15 @@
-# `tools_of`
+# `record_activity`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_client.rs:139`
+- **Source:** `src/sidecar_supervisor/idle.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The tools of a `tools/list` result. A tool without annotations counts as changing things.
+Record user or API activity at the given timestamp in seconds.
+
+Updates `last_activity_secs` to prevent idle timeout from expiring.
 
 ## Notes
 
