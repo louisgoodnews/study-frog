@@ -1,13 +1,13 @@
-# `write_scanned`
+# `has_diary`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/index.rs:115`
-- **Visibility:** `pub`
+- **Source:** `src/index_write.rs:18`
+- **Visibility:** private
 
 ## Purpose
 
-Write the outcome of reading one file: an item with links and tags, or an error entry.
+Whether the schema has the diary tables (user version 23 or later).
 
 ## Notes
 

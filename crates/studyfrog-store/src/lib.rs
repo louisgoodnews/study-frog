@@ -29,6 +29,7 @@ pub mod home;
 pub mod homework;
 pub mod homework_toml;
 pub mod index;
+mod index_write;
 pub mod index_item;
 pub mod inline_index;
 mod inline_index_sync;
