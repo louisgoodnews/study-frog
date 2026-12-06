@@ -6,6 +6,8 @@ use std::path::Path;
 use std::process::Command;
 
 use crate::choice::{Resolved, SpeechModel, resolve};
+use crate::lib_path::set_library_path;
+use crate::runtime_failure::{check_binary, exit_reason};
 use crate::stt_args::{Language, build_args};
 use crate::stt_error::SttError;
 use crate::stt_model::{SttPaths, files_present, model_dir};
@@ -25,9 +27,6 @@ pub struct Transcript {
     pub fallback: bool,
 }
 
-/// How many characters of standard error are kept for a failure message. Enough for the runtime's last line.
-const STDERR_TAIL_CHARS: usize = 400;
-
 /// The model that will run: the chosen one when its files are present, else the fallback. `None` when neither is.
 pub fn choose(paths: &SttPaths, chosen: SpeechModel) -> Option<Resolved> {
     resolve(chosen, |model| files_present(paths, model))
@@ -44,19 +43,22 @@ pub fn transcribe(
     if !wav.is_file() {
         return Err(SttError::AudioMissing(wav.display().to_string()));
     }
+    check_binary(&paths.binary).map_err(SttError::Start)?;
     let args = build_args(
         resolved.model,
         &model_dir(paths, resolved.model),
         language,
         wav,
     );
-    let output = Command::new(&paths.binary)
-        .args(args)
-        .env("LD_LIBRARY_PATH", &paths.lib_dir)
-        .output()
-        .map_err(SttError::Start)?;
+    let mut cmd = Command::new(&paths.binary);
+    cmd.args(args);
+    set_library_path(&mut cmd, &paths.binary, &paths.lib_dir);
+    let output = cmd.output().map_err(SttError::Start)?;
     if !output.status.success() {
-        return Err(SttError::Runtime(stderr_tail(&output.stderr)));
+        return Err(SttError::Runtime(exit_reason(
+            output.status.code(),
+            &output.stderr,
+        )));
     }
     let stdout = String::from_utf8_lossy(&output.stdout);
     let text = parse_text(&stdout).ok_or(SttError::NoTranscript)?;
@@ -65,11 +67,4 @@ pub fn transcribe(
         model: resolved.model,
         fallback: resolved.fallback,
     })
-}
-
-/// The last `STDERR_TAIL_CHARS` characters of the runtime's standard error, as text.
-fn stderr_tail(stderr: &[u8]) -> String {
-    let text = String::from_utf8_lossy(stderr);
-    let skip = text.chars().count().saturating_sub(STDERR_TAIL_CHARS);
-    text.chars().skip(skip).collect()
 }

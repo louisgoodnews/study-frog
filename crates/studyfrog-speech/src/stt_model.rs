@@ -36,7 +36,7 @@ const WHISPER_FILES: [&str; 3] = [WHISPER_ENCODER, WHISPER_DECODER, WHISPER_TOKE
 pub struct SttPaths {
     /// `bin/sherpa-onnx-offline` (or `.exe`) of the official sherpa-onnx release.
     pub binary: PathBuf,
-    /// `lib/` of the same release, put on `LD_LIBRARY_PATH` for the run.
+    /// `lib/` of the same release, put on the library path for the run (`lib_path`: `PATH` on Windows).
     pub lib_dir: PathBuf,
     /// The models folder the setup wizard downloads into. Each model sits in the folder [`model_folder`] names.
     pub models_root: PathBuf,

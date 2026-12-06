@@ -11,6 +11,7 @@ pub fn parakeet_plan() -> SpeechPlan {
     SpeechPlan {
         folder: "speech/parakeet-tdt-0.6b-v3-int8",
         licence: "NVIDIA Parakeet TDT 0.6B v3: CC-BY-4.0. Attribute NVIDIA in any shipped build (ATTRIBUTIONS.md).",
+        archive: false,
         plan: Plan {
             title: "Parakeet TDT v3 speech-to-text (int8)".to_string(),
             source_host: "huggingface.co".to_string(),
@@ -52,6 +53,7 @@ pub fn whisper_plan() -> SpeechPlan {
         folder: "speech/whisper-small-int8",
         licence: "Whisper small: code MIT (OpenAI). The weights are Apache-2.0 on the model card; OpenAI's own \
                   statement on the weights is not yet recorded (ATTRIBUTIONS.md).",
+        archive: false,
         plan: Plan {
             title: "Whisper small speech-to-text (int8)".to_string(),
             source_host: "huggingface.co".to_string(),

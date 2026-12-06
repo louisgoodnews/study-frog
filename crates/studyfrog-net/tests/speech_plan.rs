@@ -10,16 +10,17 @@ fn is_hex_digest(s: &str) -> bool {
 }
 
 #[test]
-fn the_wizard_offers_exactly_the_three_verified_speech_models() {
+fn the_wizard_offers_the_three_verified_speech_models_and_the_windows_runtime() {
     let folders: Vec<&str> = speech_offers().iter().map(|o| o.folder).collect();
-    assert_eq!(
-        folders,
-        [
-            "speech/parakeet-tdt-0.6b-v3-int8",
-            "speech/whisper-small-int8",
-            "speech/kokoro-en"
-        ]
-    );
+    let mut expected = vec![
+        "speech/parakeet-tdt-0.6b-v3-int8",
+        "speech/whisper-small-int8",
+        "speech/kokoro-en",
+    ];
+    if cfg!(windows) {
+        expected.push("speech/sherpa-onnx");
+    }
+    assert_eq!(folders, expected);
     for offer in speech_offers() {
         assert!(!offer.licence.trim().is_empty(), "{}", offer.folder);
         assert!(!offer.plan.title.to_lowercase().contains("piper"));
@@ -27,23 +28,30 @@ fn the_wizard_offers_exactly_the_three_verified_speech_models() {
 }
 
 #[test]
-fn every_offered_file_has_a_pinned_digest_size_and_a_hugging_face_url() {
+fn every_offered_file_has_a_pinned_digest_size_and_a_hugging_face_or_release_url() {
     for offer in speech_offers() {
-        assert_eq!(offer.plan.source_host, "huggingface.co", "{}", offer.folder);
+        let host = if offer.archive {
+            "github.com"
+        } else {
+            "huggingface.co"
+        };
+        assert_eq!(offer.plan.source_host, host, "{}", offer.folder);
         assert!(!offer.plan.files.is_empty(), "{}", offer.folder);
         for file in &offer.plan.files {
             assert!(is_hex_digest(&file.sha256), "{}", file.name);
             assert!(file.expected_bytes > 0, "{}", file.name);
             assert!(
-                file.url.starts_with("https://huggingface.co/"),
+                file.url.starts_with(&format!("https://{host}/")),
                 "{}",
                 file.url
             );
-            assert!(
-                file.url.ends_with(&format!("/resolve/main/{}", file.name)),
-                "{}",
-                file.url
-            );
+            if !offer.archive {
+                assert!(
+                    file.url.ends_with(&format!("/resolve/main/{}", file.name)),
+                    "{}",
+                    file.url
+                );
+            }
         }
     }
 }

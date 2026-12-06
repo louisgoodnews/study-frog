@@ -8,6 +8,7 @@
 
 pub mod choice;
 pub mod choice_text;
+pub mod lib_path;
 pub mod model;
 pub mod playback;
 pub mod ptt_mic;
@@ -21,6 +22,8 @@ pub mod record_outcome;
 pub mod record_resample;
 pub mod record_wav;
 pub mod runner;
+pub mod runtime_failure;
+pub mod runtime_layout;
 pub mod stt_args;
 pub mod stt_background;
 pub mod stt_error;

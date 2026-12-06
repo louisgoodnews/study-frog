@@ -2,7 +2,7 @@
 id: STORY-0325
 type: story
 title: "Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-083

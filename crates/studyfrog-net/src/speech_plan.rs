@@ -2,6 +2,7 @@
 //! notice. Only the models that are verified stay here; Piper is not offered (DEC-0033). Pure data, no I/O.
 
 use crate::model_plan::{Plan, PlanFile};
+use crate::speech_runtime_plan::sherpa_runtime_plan;
 use crate::speech_stt_plan::{parakeet_plan, whisper_plan};
 
 /// One optional speech download: the folder under the models folder, the plan, and the licence shown before the click.
@@ -13,11 +14,18 @@ pub struct SpeechPlan {
     pub licence: &'static str,
     /// The files, sources, sizes and digests.
     pub plan: Plan,
+    /// True when the plan's one file is a `.tar.bz2` archive, unpacked into `folder` after its digest check (DEC-0041).
+    pub archive: bool,
 }
 
 /// The speech downloads in the order the wizard lists them: Parakeet, Whisper small, then Kokoro with `voices.bin`.
+/// On Windows the sherpa-onnx runtime follows (DEC-0041); the Windows archive is not offered on other systems.
 pub fn speech_offers() -> Vec<SpeechPlan> {
-    vec![parakeet_plan(), whisper_plan(), kokoro_model_plan()]
+    let mut offers = vec![parakeet_plan(), whisper_plan(), kokoro_model_plan()];
+    if cfg!(windows) {
+        offers.push(sherpa_runtime_plan());
+    }
+    offers
 }
 
 /// One file of a Hugging Face repository, served at its `main` branch under its own name. The digest is the
@@ -40,6 +48,7 @@ pub fn kokoro_model_plan() -> SpeechPlan {
         folder: "speech/kokoro-en",
         licence: "Kokoro-82M: Apache-2.0 (hexgrad). Its espeak-ng-data is not in this download. The data's own \
                   licence is not stated upstream; the eSpeak-ng program is GPL-3.0 or later (DEC-0031).",
+        archive: false,
         plan: Plan {
             title: "Kokoro English voice (model and voices.bin)".to_string(),
             source_host: "huggingface.co".to_string(),

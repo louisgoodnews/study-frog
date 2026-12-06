@@ -8,7 +8,9 @@ use std::process::Command;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use crate::lib_path::set_library_path;
 use crate::model::{self, ModelState, SPEAKER_ID};
+use crate::runtime_failure::{check_binary, exit_reason, start_reason};
 use crate::wav::{self, Clip};
 
 /// Where the runtime and the voice model are. Set by the application from its settings and the wizard.
@@ -16,7 +18,7 @@ use crate::wav::{self, Clip};
 pub struct SpeechPaths {
     /// `bin/sherpa-onnx-offline-tts` of the official release.
     pub binary: PathBuf,
-    /// `lib/` of the same release, put on `LD_LIBRARY_PATH` for the run.
+    /// `lib/` of the same release, put on the library path for the run (`lib_path`: `PATH` on Windows).
     pub lib_dir: PathBuf,
     /// Directory holding the four files of [`model::MODEL_FILES`].
     pub model_dir: PathBuf,
@@ -93,23 +95,18 @@ pub fn synthesise(paths: &SpeechPaths, text: &str) -> Result<Clip, SpeechError> 
 }
 
 fn run_and_read(paths: &SpeechPaths, text: &str, wav_path: &Path) -> Result<Clip, SpeechError> {
-    let output = Command::new(&paths.binary)
-        .args(build_args(paths, text, wav_path))
-        .env("LD_LIBRARY_PATH", &paths.lib_dir)
-        .output()?;
+    let windows = cfg!(windows);
+    check_binary(&paths.binary).map_err(|e| SpeechError::Runtime(start_reason(&e, windows)))?;
+    let mut cmd = Command::new(&paths.binary);
+    cmd.args(build_args(paths, text, wav_path));
+    set_library_path(&mut cmd, &paths.binary, &paths.lib_dir);
+    let output = cmd
+        .output()
+        .map_err(|e| SpeechError::Runtime(start_reason(&e, windows)))?;
     if !output.status.success() {
-        let tail = String::from_utf8_lossy(&output.stderr);
-        let tail: String = tail
-            .chars()
-            .rev()
-            .take(400)
-            .collect::<Vec<_>>()
-            .into_iter()
-            .rev()
-            .collect();
-        return Err(SpeechError::Runtime(format!(
-            "exit {}: {tail}",
-            output.status
+        return Err(SpeechError::Runtime(exit_reason(
+            output.status.code(),
+            &output.stderr,
         )));
     }
     let bytes = fs::read(wav_path)?;

@@ -5,6 +5,7 @@ use std::path::Path;
 
 use studyfrog_net::model_fetch::fetch_confirmed;
 use studyfrog_net::model_plan::{Plan, minilm_plan};
+use studyfrog_net::speech_fetch::fetch_speech_offer;
 use studyfrog_net::speech_plan::speech_offers;
 use studyfrog_ui::host::{ModelHost, PlanView, SpeechView};
 
@@ -62,10 +63,5 @@ fn fetch_speech(index: usize, models_dir: &Path, confirmed: bool) -> Result<(), 
         .into_iter()
         .nth(index)
         .ok_or_else(|| "unknown speech model".to_string())?;
-    fetch_confirmed(
-        &offer.plan,
-        &models_dir.join(offer.folder),
-        |_| confirmed,
-        |_, _| {},
-    )
+    fetch_speech_offer(&offer, models_dir, confirmed)
 }
