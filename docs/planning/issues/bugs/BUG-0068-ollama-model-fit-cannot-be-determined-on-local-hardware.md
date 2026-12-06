@@ -54,7 +54,8 @@ video memory, in memory, or too large.
 1. Windows RAM: `Get-CimInstance Win32_OperatingSystem` (`TotalVisibleMemorySize`, `FreePhysicalMemory`), run
    through the existing `run_timeout` probe, parsed like the Linux and macOS figures.
 2. Windows GPU: run `nvidia-smi` on Windows too (it ships with the NVIDIA driver). AMD and Intel on Windows
-   need a probe of their own, or stay unknown and say so.
+   need a probe of their own, or stay unknown and say so. Owner decision (DEC-0042, as reported by the coordinator):
+   AMD and Intel stay unknown on Windows and the setup screen says so; no probe is built for them.
 3. Show the unknown cause in the UI, so the user knows which probe failed rather than seeing a silent "unknown".
 
 ## Acceptance criteria
