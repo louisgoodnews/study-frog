@@ -2,8 +2,8 @@
 id: STORY-0272
 type: story
 title: "Feature: read cards aloud in English (TTS only)"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 epic: EPIC-083
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: []
 duplicate_of: null
 references: []
-commits: [cf45e008, 3d5085b8, 5ac42307, 18ffd907, eb837001, 4f343984, f7307dd7, 57bbabd9, 0255a3fa]
+commits: [cf45e008, 3d5085b8, 5ac42307, 18ffd907, eb837001, 4f343984, f7307dd7, 57bbabd9, 0255a3fa, 332c8d1f, 0014fe0e]
 pull_requests: []
 labels: [m14, slm]
 estimate: 5
@@ -44,7 +44,10 @@ updated: 2026-12-06
 
 ## Resolution
 
-Open.
+Completed on branch `feat/story-0272-read-aloud` (commits `332c8d1f`, `0014fe0e`). Every criterion is ticked, each with
+its test named in the criterion. The Linux gate (CI `check` and `appimage`) passed on `0014fe0e`. The branch is not merged.
+Open after closing, for the owner: the read-aloud budget (criterion 3's proposal is in the results file, set by the owner),
+the language rule for German cards, and an audible check on a real audio device.
 
 ## Notes
 
