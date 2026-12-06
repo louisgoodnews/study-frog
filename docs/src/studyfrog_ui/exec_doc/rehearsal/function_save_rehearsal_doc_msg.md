@@ -1,13 +1,13 @@
-# `STUDIO_SHARE`
+# `save_rehearsal_doc_msg`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/console.rs:89`
-- **Visibility:** private
+- **Source:** `src/exec_doc/rehearsal.rs:24`
+- **Visibility:** `pub`
 
 ## Purpose
 
-The share of the height the editor and the reference take; the output pane below keeps the rest.
+Write an edited document from rehearsal.
 
 ## Notes
 

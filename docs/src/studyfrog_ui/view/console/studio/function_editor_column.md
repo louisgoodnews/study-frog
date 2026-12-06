@@ -1,13 +1,13 @@
-# `EDITOR_MIN`
+# `editor_column`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/console.rs:96`
+- **Source:** `src/view/console/studio.rs:42`
 - **Visibility:** private
 
 ## Purpose
 
-The least width the editor keeps beside the reference.
+The tab bar and the code editor of the active tab.
 
 ## Notes
 

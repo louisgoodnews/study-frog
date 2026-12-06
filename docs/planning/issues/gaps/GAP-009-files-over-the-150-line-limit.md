@@ -149,3 +149,7 @@ moves the ink and review shots to `app_shot/pdf/ink.rs` (`pub use` keeps `ink_se
 `view/occlusion_edit.rs` (156 lines) moves the picture canvas to `occlusion_edit/canvas.rs`; `view/run.rs` (156 lines)
 moves the keyboard shortcuts to `run/shortcuts.rs`. The `lines` entries are removed, and `canvas` and `shortcuts`, which
 gained `///` comments, lose their `doc` and `page` entries. Source check passes (2317 files).
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 5)
+
+`exec_doc.rs` (157 lines) moves the rehearsal document effects to `exec_doc/rehearsal.rs` (`pub use` keeps them public); `view/console.rs` (157 lines) moves the ScriptStudio editor band to `console/studio.rs`. The `lines` entries are removed; `REFERENCE_MIN` and `editor_column` gained `///` comments, so their `doc` and `page` entries are removed. Source check passes (2319 files).
