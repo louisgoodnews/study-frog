@@ -1,13 +1,13 @@
-# `ITEM_BUDGET`
+# `text_of`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/agent_vault.rs:21`
-- **Visibility:** `pub`
+- **Source:** `src/agent_vault/wiki.rs:36`
+- **Visibility:** private
 
 ## Purpose
 
-Most characters of one item.
+The text sent for one item: a note's answer, or a card's or question's front and back, cut to the item budget.
 
 ## Notes
 

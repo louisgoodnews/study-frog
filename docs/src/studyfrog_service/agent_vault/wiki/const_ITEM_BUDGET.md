@@ -1,13 +1,13 @@
-# `rewrite_references`
+# `ITEM_BUDGET`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_service`
-- **Source:** `src/pdf_library.rs:91`
-- **Visibility:** private
+- **Source:** `src/agent_vault/wiki.rs:15`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Replace `old` by `new` in every Markdown file of the vault that mentions it; returns how many files changed.
+Most characters of one item.
 
 ## Notes
 

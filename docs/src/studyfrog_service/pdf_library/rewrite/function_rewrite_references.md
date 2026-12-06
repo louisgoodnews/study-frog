@@ -1,13 +1,13 @@
-# `CONTEXT_BUDGET`
+# `rewrite_references`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/agent_vault.rs:19`
-- **Visibility:** `pub`
+- **Source:** `src/pdf_library/rewrite.rs:11`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Most characters of item text sent in one request.
+Replace `old` by `new` in every Markdown file of the vault that mentions it; returns how many files changed.
 
 ## Notes
 

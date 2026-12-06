@@ -519,8 +519,6 @@ doc	crates/studyfrog-service/src/agent_apply.rs	nth
 doc	crates/studyfrog-service/src/agent_apply.rs	set_field
 doc	crates/studyfrog-service/src/agent_apply.rs	update
 doc	crates/studyfrog-service/src/agent_apply_more.rs	bad
-doc	crates/studyfrog-service/src/agent_vault.rs	inside
-doc	crates/studyfrog-service/src/agent_vault.rs	text_of
 doc	crates/studyfrog-service/src/analytics_cmrr.rs	setup
 doc	crates/studyfrog-service/src/analytics_deck.rs	DAY_MS
 doc	crates/studyfrog-service/src/analytics_deck.rs	day
@@ -865,7 +863,6 @@ doc	crates/studyfrog-service/src/xfer_obsidian.rs	find_file
 doc	crates/studyfrog-service/src/xfer_obsidian.rs	walk
 doc	crates/studyfrog-service/src/xfer_obsidian_front.rs	Front
 doc	crates/studyfrog-service/src/xfer_obsidian_front.rs	RESERVED
-doc	crates/studyfrog-service/src/xfer_obsidian_front.rs	count_unsupported
 doc	crates/studyfrog-service/src/xfer_obsidian_front.rs	inline_tags
 doc	crates/studyfrog-service/src/xfer_obsidian_front.rs	list_of
 doc	crates/studyfrog-service/src/xfer_obsidian_front.rs	read_front
@@ -2571,7 +2568,6 @@ lines	crates/studyfrog-script/src/wiki_topics.rs	244
 lines	crates/studyfrog-service/src/achievements.rs	171
 lines	crates/studyfrog-service/src/agent.rs	183
 lines	crates/studyfrog-service/src/agent_apply.rs	157
-lines	crates/studyfrog-service/src/agent_vault.rs	156
 lines	crates/studyfrog-service/src/analytics_deck.rs	191
 lines	crates/studyfrog-service/src/analytics_leech.rs	212
 lines	crates/studyfrog-service/src/analytics_plan.rs	217
@@ -2610,7 +2606,6 @@ lines	crates/studyfrog-service/src/ollama/client.rs	162
 lines	crates/studyfrog-service/src/pdf_export_doc.rs	195
 lines	crates/studyfrog-service/src/pdf_export_exec.rs	181
 lines	crates/studyfrog-service/src/pdf_export_scope.rs	187
-lines	crates/studyfrog-service/src/pdf_library.rs	155
 lines	crates/studyfrog-service/src/pdf_notes.rs	236
 lines	crates/studyfrog-service/src/pdf_ops.rs	190
 lines	crates/studyfrog-service/src/progress_report.rs	161
@@ -2636,7 +2631,6 @@ lines	crates/studyfrog-service/src/xfer_discover.rs	193
 lines	crates/studyfrog-service/src/xfer_export.rs	241
 lines	crates/studyfrog-service/src/xfer_import.rs	248
 lines	crates/studyfrog-service/src/xfer_obsidian.rs	219
-lines	crates/studyfrog-service/src/xfer_obsidian_front.rs	155
 lines	crates/studyfrog-service/src/xfer_plan.rs	234
 lines	crates/studyfrog-service/tests/achievements.rs	165
 lines	crates/studyfrog-service/tests/agent.rs	248
@@ -3593,8 +3587,6 @@ page	crates/studyfrog-service/src/agent_apply.rs	nth
 page	crates/studyfrog-service/src/agent_apply.rs	set_field
 page	crates/studyfrog-service/src/agent_apply.rs	update
 page	crates/studyfrog-service/src/agent_apply_more.rs	bad
-page	crates/studyfrog-service/src/agent_vault.rs	inside
-page	crates/studyfrog-service/src/agent_vault.rs	text_of
 page	crates/studyfrog-service/src/analytics_cmrr.rs	setup
 page	crates/studyfrog-service/src/analytics_deck.rs	DAY_MS
 page	crates/studyfrog-service/src/analytics_deck.rs	day
@@ -3939,7 +3931,6 @@ page	crates/studyfrog-service/src/xfer_obsidian.rs	find_file
 page	crates/studyfrog-service/src/xfer_obsidian.rs	walk
 page	crates/studyfrog-service/src/xfer_obsidian_front.rs	Front
 page	crates/studyfrog-service/src/xfer_obsidian_front.rs	RESERVED
-page	crates/studyfrog-service/src/xfer_obsidian_front.rs	count_unsupported
 page	crates/studyfrog-service/src/xfer_obsidian_front.rs	inline_tags
 page	crates/studyfrog-service/src/xfer_obsidian_front.rs	list_of
 page	crates/studyfrog-service/src/xfer_obsidian_front.rs	read_front

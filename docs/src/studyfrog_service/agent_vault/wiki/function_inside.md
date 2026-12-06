@@ -1,13 +1,13 @@
-# `WikiContext`
+# `inside`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/agent_vault.rs:25`
-- **Visibility:** `pub`
+- **Source:** `src/agent_vault/wiki.rs:31`
+- **Visibility:** private
 
 ## Purpose
 
-What a wiki request will contain.
+Whether the stack at `folder` is `outer` or one of the stacks inside it.
 
 ## Notes
 

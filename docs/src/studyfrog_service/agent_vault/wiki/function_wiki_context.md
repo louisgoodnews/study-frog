@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/agent_vault.rs:49`
+- **Source:** `src/agent_vault/wiki.rs:45`
 - **Visibility:** `pub`
 
 ## Purpose

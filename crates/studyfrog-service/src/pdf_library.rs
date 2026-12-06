@@ -7,9 +7,12 @@ use std::path::Path;
 
 use studyfrog_pdf::limits::MAX_FILE_BYTES;
 use studyfrog_store::stackmap::STACK_FILE;
-use studyfrog_store::vault::list_markdown;
 
 use crate::session::{ServiceError, VaultSession};
+
+use self::rewrite::rewrite_references;
+
+mod rewrite;
 
 fn invalid(text: impl Into<String>) -> ServiceError {
     ServiceError::Invalid(text.into())
@@ -85,23 +88,6 @@ pub fn add_pdf(
     fs::copy(source, &target).map_err(|e| io(&target, &e))?;
     let file = target.file_name().and_then(|n| n.to_str()).unwrap_or(&name);
     Ok(format!("{folder}/{file}"))
-}
-
-/// Replace `old` by `new` in every Markdown file of the vault that mentions it; returns how many files changed.
-fn rewrite_references(session: &VaultSession, old: &str, new: &str) -> Result<usize, ServiceError> {
-    let mut changed = 0;
-    for file in list_markdown(&session.root).map_err(ServiceError::Store)? {
-        let text = fs::read_to_string(&file.abs).map_err(|e| io(&file.abs, &e))?;
-        if !text.contains(old) {
-            continue;
-        }
-        let temp = file.abs.with_extension("md.tmp");
-        fs::write(&temp, text.replace(old, new))
-            .and_then(|()| fs::rename(&temp, &file.abs))
-            .map_err(|e| io(&file.abs, &e))?;
-        changed += 1;
-    }
-    Ok(changed)
 }
 
 /// Give a PDF a new file name (same folder). Its notes file moves with it and every note, card or link that
