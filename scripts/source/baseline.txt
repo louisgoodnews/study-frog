@@ -2312,7 +2312,6 @@ doc	crates/studyfrog-ui/src/view/stack_goals_view.rs	send
 doc	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	BAR_H
 doc	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	HEAD_H
 doc	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	ROW_H
-doc	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	axis_ticks
 doc	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	describe
 doc	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	zoom_bar
 doc	crates/studyfrog-ui/src/view/stack_summary_view.rs	cards
@@ -2869,7 +2868,6 @@ lines	crates/studyfrog-ui/src/view/folders/icons.rs	163
 lines	crates/studyfrog-ui/src/view/folders/list.rs	220
 lines	crates/studyfrog-ui/src/view/folders/toolbar.rs	218
 lines	crates/studyfrog-ui/src/view/games/bio.rs	237
-lines	crates/studyfrog-ui/src/view/games/companion.rs	161
 lines	crates/studyfrog-ui/src/view/games/modes.rs	169
 lines	crates/studyfrog-ui/src/view/graph.rs	216
 lines	crates/studyfrog-ui/src/view/help.rs	196
@@ -2928,7 +2926,6 @@ lines	crates/studyfrog-ui/src/view/settings.rs	233
 lines	crates/studyfrog-ui/src/view/settings_appearance.rs	227
 lines	crates/studyfrog-ui/src/view/setup.rs	250
 lines	crates/studyfrog-ui/src/view/setup_how.rs	215
-lines	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	162
 lines	crates/studyfrog-ui/src/view/stack_summary_view.rs	197
 lines	crates/studyfrog-ui/src/view/stack_view.rs	209
 lines	crates/studyfrog-ui/src/view/stack_view/more.rs	201
@@ -5367,7 +5364,6 @@ page	crates/studyfrog-ui/src/view/stack_goals_view.rs	send
 page	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	BAR_H
 page	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	HEAD_H
 page	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	ROW_H
-page	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	axis_ticks
 page	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	describe
 page	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	zoom_bar
 page	crates/studyfrog-ui/src/view/stack_summary_view.rs	cards

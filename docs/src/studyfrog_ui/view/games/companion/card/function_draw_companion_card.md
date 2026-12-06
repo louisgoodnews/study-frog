@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/games/companion.rs:82`
+- **Source:** `src/view/games/companion/card.rs:17`
 - **Visibility:** `pub`
 
 ## Purpose

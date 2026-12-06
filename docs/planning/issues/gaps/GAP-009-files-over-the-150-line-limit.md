@@ -165,3 +165,7 @@ gained `///` comments, lose their `doc` and `page` entries. Source check passes 
 ## Progress (2026-12-06, crate `studyfrog-ui`, batch 8)
 
 `view/folders/tree_menu.rs` (158 lines) moves the file menu to `tree_menu/file_menu.rs`; `diary_scales_more.rs` (162 lines) moves the stress, motivation and sleep scales to `diary_scales_more/wellbeing.rs` (`pub use` keeps the public constants). The `lines` entries are removed; `draw_file_menu` gained a `///` comment and loses its `doc` and `page` entries. Source check passes (2325 files).
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 9)
+
+`view/games/companion.rs` (161 lines) moves `draw_companion_card` to `companion/card.rs` (`pub use` keeps the path); `view/stack_roadmap_view.rs` (162 lines) moves `axis_ticks` to `stack_roadmap_view/axis.rs`. The `lines` entries are removed, and `axis_ticks` (now documented) loses its `doc` and `page` entries. Source check passes (2327 files).
