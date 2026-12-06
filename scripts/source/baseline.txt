@@ -1246,10 +1246,8 @@ doc	crates/studyfrog-ui/src/edit_form.rs	field
 doc	crates/studyfrog-ui/src/edit_form.rs	single_line
 doc	crates/studyfrog-ui/src/edit_form.rs	tags_of
 doc	crates/studyfrog-ui/src/edit_form.rs	text
-doc	crates/studyfrog-ui/src/editor.rs	close
 doc	crates/studyfrog-ui/src/editor.rs	editor_new
 doc	crates/studyfrog-ui/src/editor.rs	notice
-doc	crates/studyfrog-ui/src/editor.rs	open_item
 doc	crates/studyfrog-ui/src/editor.rs	previews
 doc	crates/studyfrog-ui/src/editor.rs	reload
 doc	crates/studyfrog-ui/src/editor.rs	revert
@@ -4354,10 +4352,8 @@ page	crates/studyfrog-ui/src/edit_form.rs	field
 page	crates/studyfrog-ui/src/edit_form.rs	single_line
 page	crates/studyfrog-ui/src/edit_form.rs	tags_of
 page	crates/studyfrog-ui/src/edit_form.rs	text
-page	crates/studyfrog-ui/src/editor.rs	close
 page	crates/studyfrog-ui/src/editor.rs	editor_new
 page	crates/studyfrog-ui/src/editor.rs	notice
-page	crates/studyfrog-ui/src/editor.rs	open_item
 page	crates/studyfrog-ui/src/editor.rs	previews
 page	crates/studyfrog-ui/src/editor.rs	reload
 page	crates/studyfrog-ui/src/editor.rs	revert

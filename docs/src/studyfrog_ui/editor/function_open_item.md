@@ -1,13 +1,13 @@
-# `go`
+# `open_item`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/history/go.rs:8`
-- **Visibility:** `pub(super)`
+- **Source:** `src/editor.rs:171`
+- **Visibility:** private
 
 ## Purpose
 
-Moves the history cursor to the entry at `index`, first saving pending edits when leaving a document.
+Opens another item: unsaved edits to the open one are saved first.
 
 ## Notes
 

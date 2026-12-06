@@ -11,7 +11,7 @@ use crate::state::{Screen, Selection, State};
 
 /// Moving through the navigation history.
 mod go;
-use go::go;
+use go::go_in_place;
 
 /// Most places kept; the oldest go first.
 pub const MAX: usize = 50;
@@ -181,13 +181,20 @@ fn set_replay(state: &mut State, msg: Msg) {
     state.replay = Some(Box::new(msg));
 }
 
-/// Handle Back, Forward and a jump.
+/// Handle Back, Forward and a jump. The change is applied in place by [`apply`].
 pub fn update(state: State, msg: HistoryMsg) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = apply(&mut state, msg);
+    (state, fx)
+}
+
+/// Applies Back, Forward or a jump to the state and returns its effects.
+fn apply(state: &mut State, msg: HistoryMsg) -> Vec<Effect> {
     let at = state.history.at;
     match msg {
-        HistoryMsg::Back if can_back(&state.history) => go(state, at - 1),
-        HistoryMsg::Forward if can_forward(&state.history) => go(state, at + 1),
-        HistoryMsg::Go(i) => go(state, i),
-        _ => (state, Vec::new()),
+        HistoryMsg::Back if can_back(&state.history) => go_in_place(state, at - 1),
+        HistoryMsg::Forward if can_forward(&state.history) => go_in_place(state, at + 1),
+        HistoryMsg::Go(i) => go_in_place(state, i),
+        _ => Vec::new(),
     }
 }

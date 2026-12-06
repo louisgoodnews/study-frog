@@ -3,7 +3,7 @@
 //! An edit is saved when the user finishes a token (typed a whitespace or line break), when something other
 //! than text changed, or at the latest [`SAVE_AFTER_MS`] after the first unsaved edit. A pause alone saves
 //! nothing. At most one save runs; edits made meanwhile are saved right after it. Leaving the editor, opening
-//! another item and exiting save first and then carry on ([`flush_before`]).
+//! another item and exiting save first and then carry on ([`flush_before_in_place`]).
 use crate::edit_form::apply_form;
 use crate::editor::is_dirty;
 use crate::effect::{Effect, EffectEditor};
@@ -14,10 +14,6 @@ use studyfrog_service::document::Saved;
 /// Carrying on after a save finishes.
 mod carry_on;
 use carry_on::carry_on_in_place;
-
-/// Flushing the editor's pending save before a message runs.
-mod flush;
-pub use flush::flush_before;
 
 /// Token completion checks for the editor's save flow.
 pub mod token;
