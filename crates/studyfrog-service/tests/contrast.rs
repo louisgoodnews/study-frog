@@ -1,51 +1,18 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
-//! The contrastive drill's items and the distinction kept as hints or a comparison note (STORY-0111).
+//! The contrastive drill's items and the distinction kept as hints (STORY-0111).
 
+mod contrast_common;
 mod recall_common;
 
+use contrast_common::*;
 use recall_common::*;
+
 use studyfrog_core::uid::Uid;
 use studyfrog_service::bulk::bulk_undo;
 use studyfrog_service::compare::score_item_answer;
 use studyfrog_service::contrast::{ContrastTarget, answer_core, load_contrast, save_contrast};
 use studyfrog_slm::lexical::Lexical;
 use studyfrog_slm::score::Verdict;
-use studyfrog_store::overview::linking_to;
-
-fn bonds(label: &str) -> Dir {
-    vault(
-        label,
-        &[
-            (
-                "bio/ionic.md",
-                card(
-                    10,
-                    "Ionic bond",
-                    "What is an ionic bond?",
-                    "electrons are transferred",
-                ),
-            ),
-            (
-                "bio/covalent.md",
-                card(
-                    11,
-                    "Covalent bond",
-                    "What is a covalent bond?",
-                    "electrons are shared",
-                ),
-            ),
-            (
-                "bio/metal.md",
-                card(
-                    12,
-                    "Metallic bond",
-                    "What is a metallic bond?",
-                    "a sea of electrons",
-                ),
-            ),
-        ],
-    )
-}
 
 #[test]
 fn the_items_load_in_order_and_the_size_is_checked() {
@@ -103,74 +70,5 @@ fn a_hint_goes_on_each_item_links_the_others_and_is_replaced_later() {
     assert!(
         read(&dir, "bio/ionic.md").contains("who owns the electrons"),
         "undo goes back one save"
-    );
-}
-
-#[test]
-fn a_comparison_note_links_every_item_and_is_updated_not_duplicated() {
-    let dir = bonds("contrast-note");
-    let mut s = open(&dir);
-    let uids = [Uid(10), Uid(11)];
-    let first = save_contrast(
-        &mut s,
-        &uids,
-        "transfer versus sharing",
-        ContrastTarget::Note,
-        ids(1_700_000_000_000),
-    )
-    .unwrap();
-    assert_eq!(
-        first.written,
-        ["bio/comparison-ionic-bond-vs-covalent-bond.md"]
-    );
-    let note = read(&dir, &first.written[0]);
-    assert!(
-        note.contains("title: 'Comparison: Ionic bond vs Covalent bond'")
-            || note.contains("Comparison: Ionic bond vs Covalent bond"),
-        "{note}"
-    );
-    assert!(note.contains("compares: "), "{note}");
-    assert!(
-        note.contains("## [[Ionic bond]]") && note.contains("## [[Covalent bond]]"),
-        "{note}"
-    );
-    assert_eq!(
-        linking_to(&s.conn, "Ionic bond", Uid(10)).unwrap().len(),
-        1,
-        "the card sees the note"
-    );
-    let before = files_in(&dir, "bio").len();
-    let again = save_contrast(
-        &mut s,
-        &[Uid(11), Uid(10)],
-        "who keeps the electrons",
-        ContrastTarget::Note,
-        ids(1_700_000_000_500),
-    )
-    .unwrap();
-    assert_eq!(again.written, first.written, "the same note, in any order");
-    assert_eq!(files_in(&dir, "bio").len(), before);
-    assert!(read(&dir, &first.written[0]).contains("who keeps the electrons"));
-    bulk_undo(&mut s, &first.undo).unwrap();
-    assert_eq!(
-        files_in(&dir, "bio").len(),
-        before - 1,
-        "undo removes the new note"
-    );
-}
-
-#[test]
-fn an_empty_distinction_is_refused() {
-    let dir = bonds("contrast-empty");
-    let mut s = open(&dir);
-    assert!(
-        save_contrast(
-            &mut s,
-            &[Uid(10), Uid(11)],
-            "  ",
-            ContrastTarget::Hints,
-            ids(1)
-        )
-        .is_err()
     );
 }
