@@ -1,13 +1,13 @@
-# `plan_shuffled`
+# `plan_spaced`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/plan.rs:154`
+- **Source:** `src/plan/presets.rs:37`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Run through every item once in a reproducible random order.
+Spaced repetition: due-first, updates the schedule, lapses come back in the same run.
 
 ## Notes
 

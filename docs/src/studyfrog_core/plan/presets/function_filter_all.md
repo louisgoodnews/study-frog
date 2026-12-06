@@ -1,13 +1,13 @@
-# `answer_engine_name`
+# `filter_all`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/settings.rs:78`
+- **Source:** `src/plan/presets.rs:9`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Persisted name of an answer engine choice.
+A filter that admits everything.
 
 ## Notes
 
