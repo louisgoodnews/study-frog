@@ -1,13 +1,13 @@
-# `UnOp`
+# `parse_closure`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_script`
-- **Source:** `src/ast.rs:242`
-- **Visibility:** `pub`
+- **Source:** `src/primary_parser.rs:59`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-Unary operators.
+Parse a closure `{ body }`, `{ x -> body }` or `{ (a, b) -> body }`; a bare name in braces is `it`.
 
 ## Notes
 
