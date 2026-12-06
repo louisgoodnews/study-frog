@@ -18,75 +18,77 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 10 | [STORY-0323](issues/stories/STORY-0323-push-to-talk-microphone-recording.md) | Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter | story | high | - | in-progress | - |
 | 11 | [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) | Implement a hardware survey for macOS | task | high | - | backlog | - |
 | 12 | [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) | Convert the 51 functions over 100 KB to in-place state updates | task | high | - | in-progress | - |
-| 13 | [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) | Performance benchmarking and continuous improvement | epic | medium | - | ready | - |
-| 14 | [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) | Research into voice handling: local models for speech comprehension and emission | epic | medium | - | backlog | - |
-| 15 | [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) | PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes | epic | medium | - | backlog | - |
-| 16 | [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) | Localize StudyFrog into many languages | epic | medium | - | backlog | - |
-| 17 | [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) | Log levels cannot be changed in a running process | gap | medium | - | open | - |
-| 18 | [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) | Redaction works by type only, not by field name | gap | medium | - | open | - |
-| 19 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 699 source files are over the 150-line limit | gap | medium | - | open | - |
-| 20 | [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) | 2,534 top-level items have no doc comment or source page | gap | medium | - | open | - |
-| 21 | [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) | Opt-in cloud handwriting recognition under the provider rules | story | medium | - | backlog | - |
-| 22 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | backlog | - |
-| 23 | [STORY-0271](issues/stories/STORY-0271-adr-speech-runtime.md) | ADR: speech runtime, candle against sherpa-onnx | story | medium | - | backlog | - |
-| 24 | [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) | Ask to keep or discard when cancelling a create dialog | story | medium | - | backlog | - |
-| 25 | [STORY-0274](issues/stories/STORY-0274-localize-studyfrog-into-english.md) | Localize StudyFrog into English | story | medium | - | backlog | - |
-| 26 | [STORY-0275](issues/stories/STORY-0275-localize-studyfrog-into-german.md) | Localize StudyFrog into German | story | medium | - | backlog | - |
-| 27 | [STORY-0276](issues/stories/STORY-0276-localize-studyfrog-into-french.md) | Localize StudyFrog into French | story | medium | - | backlog | - |
-| 28 | [STORY-0277](issues/stories/STORY-0277-localize-studyfrog-into-spanish.md) | Localize StudyFrog into Spanish | story | medium | - | backlog | - |
-| 29 | [STORY-0278](issues/stories/STORY-0278-localize-studyfrog-into-italian.md) | Localize StudyFrog into Italian | story | medium | - | backlog | - |
-| 30 | [STORY-0279](issues/stories/STORY-0279-localize-studyfrog-into-portuguese.md) | Localize StudyFrog into Portuguese | story | medium | - | backlog | - |
-| 31 | [STORY-0280](issues/stories/STORY-0280-localize-studyfrog-into-dutch.md) | Localize StudyFrog into Dutch | story | medium | - | backlog | - |
-| 32 | [STORY-0281](issues/stories/STORY-0281-localize-studyfrog-into-polish.md) | Localize StudyFrog into Polish | story | medium | - | backlog | - |
-| 33 | [STORY-0282](issues/stories/STORY-0282-localize-studyfrog-into-czech.md) | Localize StudyFrog into Czech | story | medium | - | backlog | - |
-| 34 | [STORY-0283](issues/stories/STORY-0283-localize-studyfrog-into-slovak.md) | Localize StudyFrog into Slovak | story | medium | - | backlog | - |
-| 35 | [STORY-0284](issues/stories/STORY-0284-localize-studyfrog-into-hungarian.md) | Localize StudyFrog into Hungarian | story | medium | - | backlog | - |
-| 36 | [STORY-0285](issues/stories/STORY-0285-localize-studyfrog-into-romanian.md) | Localize StudyFrog into Romanian | story | medium | - | backlog | - |
-| 37 | [STORY-0286](issues/stories/STORY-0286-localize-studyfrog-into-bulgarian.md) | Localize StudyFrog into Bulgarian | story | medium | - | backlog | - |
-| 38 | [STORY-0287](issues/stories/STORY-0287-localize-studyfrog-into-greek.md) | Localize StudyFrog into Greek | story | medium | - | backlog | - |
-| 39 | [STORY-0288](issues/stories/STORY-0288-localize-studyfrog-into-swedish.md) | Localize StudyFrog into Swedish | story | medium | - | backlog | - |
-| 40 | [STORY-0289](issues/stories/STORY-0289-localize-studyfrog-into-danish.md) | Localize StudyFrog into Danish | story | medium | - | backlog | - |
-| 41 | [STORY-0290](issues/stories/STORY-0290-localize-studyfrog-into-norwegian.md) | Localize StudyFrog into Norwegian | story | medium | - | backlog | - |
-| 42 | [STORY-0291](issues/stories/STORY-0291-localize-studyfrog-into-finnish.md) | Localize StudyFrog into Finnish | story | medium | - | backlog | - |
-| 43 | [STORY-0292](issues/stories/STORY-0292-localize-studyfrog-into-russian.md) | Localize StudyFrog into Russian | story | medium | - | backlog | - |
-| 44 | [STORY-0293](issues/stories/STORY-0293-localize-studyfrog-into-ukrainian.md) | Localize StudyFrog into Ukrainian | story | medium | - | backlog | - |
-| 45 | [STORY-0294](issues/stories/STORY-0294-localize-studyfrog-into-turkish.md) | Localize StudyFrog into Turkish | story | medium | - | backlog | - |
-| 46 | [STORY-0295](issues/stories/STORY-0295-localize-studyfrog-into-arabic.md) | Localize StudyFrog into Arabic | story | medium | - | backlog | - |
-| 47 | [STORY-0296](issues/stories/STORY-0296-localize-studyfrog-into-hebrew.md) | Localize StudyFrog into Hebrew | story | medium | - | backlog | - |
-| 48 | [STORY-0297](issues/stories/STORY-0297-localize-studyfrog-into-persian.md) | Localize StudyFrog into Persian | story | medium | - | backlog | - |
-| 49 | [STORY-0298](issues/stories/STORY-0298-localize-studyfrog-into-hindi.md) | Localize StudyFrog into Hindi | story | medium | - | backlog | - |
-| 50 | [STORY-0299](issues/stories/STORY-0299-localize-studyfrog-into-bengali.md) | Localize StudyFrog into Bengali | story | medium | - | backlog | - |
-| 51 | [STORY-0300](issues/stories/STORY-0300-localize-studyfrog-into-urdu.md) | Localize StudyFrog into Urdu | story | medium | - | backlog | - |
-| 52 | [STORY-0301](issues/stories/STORY-0301-localize-studyfrog-into-chinese-simplified.md) | Localize StudyFrog into Chinese (Simplified) | story | medium | - | backlog | - |
-| 53 | [STORY-0302](issues/stories/STORY-0302-localize-studyfrog-into-chinese-traditional.md) | Localize StudyFrog into Chinese (Traditional) | story | medium | - | backlog | - |
-| 54 | [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) | Localize StudyFrog into Japanese | story | medium | - | backlog | - |
-| 55 | [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) | Localize StudyFrog into Korean | story | medium | - | backlog | - |
-| 56 | [STORY-0305](issues/stories/STORY-0305-localize-studyfrog-into-vietnamese.md) | Localize StudyFrog into Vietnamese | story | medium | - | backlog | - |
-| 57 | [STORY-0306](issues/stories/STORY-0306-localize-studyfrog-into-thai.md) | Localize StudyFrog into Thai | story | medium | - | backlog | - |
-| 58 | [STORY-0307](issues/stories/STORY-0307-localize-studyfrog-into-indonesian.md) | Localize StudyFrog into Indonesian | story | medium | - | backlog | - |
-| 59 | [STORY-0308](issues/stories/STORY-0308-localize-studyfrog-into-malay.md) | Localize StudyFrog into Malay | story | medium | - | backlog | - |
-| 60 | [STORY-0309](issues/stories/STORY-0309-localize-studyfrog-into-filipino.md) | Localize StudyFrog into Filipino | story | medium | - | backlog | - |
-| 61 | [STORY-0310](issues/stories/STORY-0310-localize-studyfrog-into-swahili.md) | Localize StudyFrog into Swahili | story | medium | - | backlog | - |
-| 62 | [STORY-0311](issues/stories/STORY-0311-localize-studyfrog-into-croatian.md) | Localize StudyFrog into Croatian | story | medium | - | backlog | - |
-| 63 | [STORY-0312](issues/stories/STORY-0312-localize-studyfrog-into-serbian.md) | Localize StudyFrog into Serbian | story | medium | - | backlog | - |
-| 64 | [STORY-0313](issues/stories/STORY-0313-localize-studyfrog-into-slovenian.md) | Localize StudyFrog into Slovenian | story | medium | - | backlog | - |
-| 65 | [STORY-0314](issues/stories/STORY-0314-localize-studyfrog-into-lithuanian.md) | Localize StudyFrog into Lithuanian | story | medium | - | backlog | - |
-| 66 | [STORY-0315](issues/stories/STORY-0315-localize-studyfrog-into-latvian.md) | Localize StudyFrog into Latvian | story | medium | - | backlog | - |
-| 67 | [STORY-0316](issues/stories/STORY-0316-localize-studyfrog-into-estonian.md) | Localize StudyFrog into Estonian | story | medium | - | backlog | - |
-| 68 | [STORY-0317](issues/stories/STORY-0317-localize-studyfrog-into-catalan.md) | Localize StudyFrog into Catalan | story | medium | - | backlog | - |
-| 69 | [STORY-0318](issues/stories/STORY-0318-localize-studyfrog-into-icelandic.md) | Localize StudyFrog into Icelandic | story | medium | - | backlog | - |
-| 70 | [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) | Explain or rename the Achievements filter tabs (All, Global, stack tabs) | story | medium | - | backlog | - |
-| 71 | [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) | Rehearse: the setup should use the full width | task | medium | - | backlog | - |
-| 72 | [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) | Homework: the two panels should expand in Y | task | medium | - | backlog | - |
-| 73 | [TASK-0327](issues/tasks/TASK-0327-errors-should-show-an-error-toast-notification.md) | Errors should show an error toast notification | task | medium | - | backlog | - |
-| 74 | [TASK-0328](issues/tasks/TASK-0328-reports-tab-views-should-expand-in-x-within-the-tabs.md) | Reports: tab views should expand in X within the tabs | task | medium | - | backlog | - |
-| 75 | [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) | Achievements: tab views should expand in X within the tabs | task | medium | - | backlog | - |
-| 76 | [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) | Prompts: the panels should expand in X | task | medium | - | backlog | - |
-| 77 | [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) | Settings: the panels in each tab should expand in X | task | medium | - | backlog | - |
-| 78 | [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) | Help: panels and content should expand in X, with more padding from the scrollbar | task | medium | - | backlog | - |
-| 79 | [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) | Home: the 'first steps' panel should expand in X | task | medium | - | backlog | - |
-| 80 | [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) | Hovering the focus timer shows two hints | bug | low | minor | open | - |
-| 81 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
-| 82 | [GAP-008](issues/gaps/GAP-008-app-run-loop.md) | The app group only greets; there is no run loop to drive | gap | low | - | open | - |
-| 83 | [TASK-0323](issues/tasks/TASK-0323-folders-items-in-view-panel-spans-the-full-width.md) | Folders: the 'x items in view' panel should span the full width | task | low | - | backlog | - |
-| 84 | [TASK-0324](issues/tasks/TASK-0324-items-empty-state-fills-and-centres.md) | Items: the 'No items here yet' panel should fill the space and centre its text | task | low | - | backlog | - |
+| 13 | [TASK-0340](issues/tasks/TASK-0340-load-downloaded-speech-models-from-the-wizard-folder.md) | Make the speech-to-text adapter read the folders the wizard downloads speech models into | task | high | - | in-progress | - |
+| 14 | [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) | Performance benchmarking and continuous improvement | epic | medium | - | ready | - |
+| 15 | [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) | Research into voice handling: local models for speech comprehension and emission | epic | medium | - | backlog | - |
+| 16 | [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) | PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes | epic | medium | - | backlog | - |
+| 17 | [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) | Localize StudyFrog into many languages | epic | medium | - | backlog | - |
+| 18 | [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) | Log levels cannot be changed in a running process | gap | medium | - | open | - |
+| 19 | [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) | Redaction works by type only, not by field name | gap | medium | - | open | - |
+| 20 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 699 source files are over the 150-line limit | gap | medium | - | open | - |
+| 21 | [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) | 2,534 top-level items have no doc comment or source page | gap | medium | - | open | - |
+| 22 | [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) | Opt-in cloud handwriting recognition under the provider rules | story | medium | - | backlog | - |
+| 23 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | backlog | - |
+| 24 | [STORY-0271](issues/stories/STORY-0271-adr-speech-runtime.md) | ADR: speech runtime, candle against sherpa-onnx | story | medium | - | backlog | - |
+| 25 | [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) | Ask to keep or discard when cancelling a create dialog | story | medium | - | backlog | - |
+| 26 | [STORY-0274](issues/stories/STORY-0274-localize-studyfrog-into-english.md) | Localize StudyFrog into English | story | medium | - | backlog | - |
+| 27 | [STORY-0275](issues/stories/STORY-0275-localize-studyfrog-into-german.md) | Localize StudyFrog into German | story | medium | - | backlog | - |
+| 28 | [STORY-0276](issues/stories/STORY-0276-localize-studyfrog-into-french.md) | Localize StudyFrog into French | story | medium | - | backlog | - |
+| 29 | [STORY-0277](issues/stories/STORY-0277-localize-studyfrog-into-spanish.md) | Localize StudyFrog into Spanish | story | medium | - | backlog | - |
+| 30 | [STORY-0278](issues/stories/STORY-0278-localize-studyfrog-into-italian.md) | Localize StudyFrog into Italian | story | medium | - | backlog | - |
+| 31 | [STORY-0279](issues/stories/STORY-0279-localize-studyfrog-into-portuguese.md) | Localize StudyFrog into Portuguese | story | medium | - | backlog | - |
+| 32 | [STORY-0280](issues/stories/STORY-0280-localize-studyfrog-into-dutch.md) | Localize StudyFrog into Dutch | story | medium | - | backlog | - |
+| 33 | [STORY-0281](issues/stories/STORY-0281-localize-studyfrog-into-polish.md) | Localize StudyFrog into Polish | story | medium | - | backlog | - |
+| 34 | [STORY-0282](issues/stories/STORY-0282-localize-studyfrog-into-czech.md) | Localize StudyFrog into Czech | story | medium | - | backlog | - |
+| 35 | [STORY-0283](issues/stories/STORY-0283-localize-studyfrog-into-slovak.md) | Localize StudyFrog into Slovak | story | medium | - | backlog | - |
+| 36 | [STORY-0284](issues/stories/STORY-0284-localize-studyfrog-into-hungarian.md) | Localize StudyFrog into Hungarian | story | medium | - | backlog | - |
+| 37 | [STORY-0285](issues/stories/STORY-0285-localize-studyfrog-into-romanian.md) | Localize StudyFrog into Romanian | story | medium | - | backlog | - |
+| 38 | [STORY-0286](issues/stories/STORY-0286-localize-studyfrog-into-bulgarian.md) | Localize StudyFrog into Bulgarian | story | medium | - | backlog | - |
+| 39 | [STORY-0287](issues/stories/STORY-0287-localize-studyfrog-into-greek.md) | Localize StudyFrog into Greek | story | medium | - | backlog | - |
+| 40 | [STORY-0288](issues/stories/STORY-0288-localize-studyfrog-into-swedish.md) | Localize StudyFrog into Swedish | story | medium | - | backlog | - |
+| 41 | [STORY-0289](issues/stories/STORY-0289-localize-studyfrog-into-danish.md) | Localize StudyFrog into Danish | story | medium | - | backlog | - |
+| 42 | [STORY-0290](issues/stories/STORY-0290-localize-studyfrog-into-norwegian.md) | Localize StudyFrog into Norwegian | story | medium | - | backlog | - |
+| 43 | [STORY-0291](issues/stories/STORY-0291-localize-studyfrog-into-finnish.md) | Localize StudyFrog into Finnish | story | medium | - | backlog | - |
+| 44 | [STORY-0292](issues/stories/STORY-0292-localize-studyfrog-into-russian.md) | Localize StudyFrog into Russian | story | medium | - | backlog | - |
+| 45 | [STORY-0293](issues/stories/STORY-0293-localize-studyfrog-into-ukrainian.md) | Localize StudyFrog into Ukrainian | story | medium | - | backlog | - |
+| 46 | [STORY-0294](issues/stories/STORY-0294-localize-studyfrog-into-turkish.md) | Localize StudyFrog into Turkish | story | medium | - | backlog | - |
+| 47 | [STORY-0295](issues/stories/STORY-0295-localize-studyfrog-into-arabic.md) | Localize StudyFrog into Arabic | story | medium | - | backlog | - |
+| 48 | [STORY-0296](issues/stories/STORY-0296-localize-studyfrog-into-hebrew.md) | Localize StudyFrog into Hebrew | story | medium | - | backlog | - |
+| 49 | [STORY-0297](issues/stories/STORY-0297-localize-studyfrog-into-persian.md) | Localize StudyFrog into Persian | story | medium | - | backlog | - |
+| 50 | [STORY-0298](issues/stories/STORY-0298-localize-studyfrog-into-hindi.md) | Localize StudyFrog into Hindi | story | medium | - | backlog | - |
+| 51 | [STORY-0299](issues/stories/STORY-0299-localize-studyfrog-into-bengali.md) | Localize StudyFrog into Bengali | story | medium | - | backlog | - |
+| 52 | [STORY-0300](issues/stories/STORY-0300-localize-studyfrog-into-urdu.md) | Localize StudyFrog into Urdu | story | medium | - | backlog | - |
+| 53 | [STORY-0301](issues/stories/STORY-0301-localize-studyfrog-into-chinese-simplified.md) | Localize StudyFrog into Chinese (Simplified) | story | medium | - | backlog | - |
+| 54 | [STORY-0302](issues/stories/STORY-0302-localize-studyfrog-into-chinese-traditional.md) | Localize StudyFrog into Chinese (Traditional) | story | medium | - | backlog | - |
+| 55 | [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) | Localize StudyFrog into Japanese | story | medium | - | backlog | - |
+| 56 | [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) | Localize StudyFrog into Korean | story | medium | - | backlog | - |
+| 57 | [STORY-0305](issues/stories/STORY-0305-localize-studyfrog-into-vietnamese.md) | Localize StudyFrog into Vietnamese | story | medium | - | backlog | - |
+| 58 | [STORY-0306](issues/stories/STORY-0306-localize-studyfrog-into-thai.md) | Localize StudyFrog into Thai | story | medium | - | backlog | - |
+| 59 | [STORY-0307](issues/stories/STORY-0307-localize-studyfrog-into-indonesian.md) | Localize StudyFrog into Indonesian | story | medium | - | backlog | - |
+| 60 | [STORY-0308](issues/stories/STORY-0308-localize-studyfrog-into-malay.md) | Localize StudyFrog into Malay | story | medium | - | backlog | - |
+| 61 | [STORY-0309](issues/stories/STORY-0309-localize-studyfrog-into-filipino.md) | Localize StudyFrog into Filipino | story | medium | - | backlog | - |
+| 62 | [STORY-0310](issues/stories/STORY-0310-localize-studyfrog-into-swahili.md) | Localize StudyFrog into Swahili | story | medium | - | backlog | - |
+| 63 | [STORY-0311](issues/stories/STORY-0311-localize-studyfrog-into-croatian.md) | Localize StudyFrog into Croatian | story | medium | - | backlog | - |
+| 64 | [STORY-0312](issues/stories/STORY-0312-localize-studyfrog-into-serbian.md) | Localize StudyFrog into Serbian | story | medium | - | backlog | - |
+| 65 | [STORY-0313](issues/stories/STORY-0313-localize-studyfrog-into-slovenian.md) | Localize StudyFrog into Slovenian | story | medium | - | backlog | - |
+| 66 | [STORY-0314](issues/stories/STORY-0314-localize-studyfrog-into-lithuanian.md) | Localize StudyFrog into Lithuanian | story | medium | - | backlog | - |
+| 67 | [STORY-0315](issues/stories/STORY-0315-localize-studyfrog-into-latvian.md) | Localize StudyFrog into Latvian | story | medium | - | backlog | - |
+| 68 | [STORY-0316](issues/stories/STORY-0316-localize-studyfrog-into-estonian.md) | Localize StudyFrog into Estonian | story | medium | - | backlog | - |
+| 69 | [STORY-0317](issues/stories/STORY-0317-localize-studyfrog-into-catalan.md) | Localize StudyFrog into Catalan | story | medium | - | backlog | - |
+| 70 | [STORY-0318](issues/stories/STORY-0318-localize-studyfrog-into-icelandic.md) | Localize StudyFrog into Icelandic | story | medium | - | backlog | - |
+| 71 | [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) | Explain or rename the Achievements filter tabs (All, Global, stack tabs) | story | medium | - | backlog | - |
+| 72 | [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) | Rehearse: the setup should use the full width | task | medium | - | backlog | - |
+| 73 | [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) | Homework: the two panels should expand in Y | task | medium | - | backlog | - |
+| 74 | [TASK-0327](issues/tasks/TASK-0327-errors-should-show-an-error-toast-notification.md) | Errors should show an error toast notification | task | medium | - | backlog | - |
+| 75 | [TASK-0328](issues/tasks/TASK-0328-reports-tab-views-should-expand-in-x-within-the-tabs.md) | Reports: tab views should expand in X within the tabs | task | medium | - | backlog | - |
+| 76 | [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) | Achievements: tab views should expand in X within the tabs | task | medium | - | backlog | - |
+| 77 | [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) | Prompts: the panels should expand in X | task | medium | - | backlog | - |
+| 78 | [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) | Settings: the panels in each tab should expand in X | task | medium | - | backlog | - |
+| 79 | [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) | Help: panels and content should expand in X, with more padding from the scrollbar | task | medium | - | backlog | - |
+| 80 | [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) | Home: the 'first steps' panel should expand in X | task | medium | - | backlog | - |
+| 81 | [TASK-0339](issues/tasks/TASK-0339-split-the-wizard-update-module-under-150-lines.md) | Split the wizard update module under 150 lines, with no behaviour change | task | medium | - | in-progress | - |
+| 82 | [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) | Hovering the focus timer shows two hints | bug | low | minor | open | - |
+| 83 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
+| 84 | [GAP-008](issues/gaps/GAP-008-app-run-loop.md) | The app group only greets; there is no run loop to drive | gap | low | - | open | - |
+| 85 | [TASK-0323](issues/tasks/TASK-0323-folders-items-in-view-panel-spans-the-full-width.md) | Folders: the 'x items in view' panel should span the full width | task | low | - | backlog | - |
+| 86 | [TASK-0324](issues/tasks/TASK-0324-items-empty-state-fills-and-centres.md) | Items: the 'No items here yet' panel should fill the space and centre its text | task | low | - | backlog | - |

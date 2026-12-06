@@ -1,13 +1,13 @@
-# `entered`
+# `log_fetch_failed`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/wizard/update.rs:64`
+- **Source:** `src/view/wizard/update/minilm.rs:38`
 - **Visibility:** private
 
 ## Purpose
 
-What a step needs when the user comes to it: the Ollama check on the local-model step, the MiniLM probe on its own.
+Logs a failed MiniLM download. One log call per function keeps `fetched` simple.
 
 ## Notes
 

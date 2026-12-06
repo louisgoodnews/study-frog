@@ -2,8 +2,8 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/wizard/update.rs:59`
-- **Visibility:** private
+- **Source:** `src/view/wizard/update/lifecycle.rs:34`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 

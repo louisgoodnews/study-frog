@@ -2385,14 +2385,6 @@ doc	crates/studyfrog-ui/src/view/wizard/steps.rs	minilm
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	remote
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	status_color
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	status_word
-doc	crates/studyfrog-ui/src/view/wizard/update.rs	confirm_minilm
-doc	crates/studyfrog-ui/src/view/wizard/update.rs	fetched
-doc	crates/studyfrog-ui/src/view/wizard/update.rs	finish
-doc	crates/studyfrog-ui/src/view/wizard/update.rs	goto
-doc	crates/studyfrog-ui/src/view/wizard/update.rs	move_by
-doc	crates/studyfrog-ui/src/view/wizard/update.rs	probed
-doc	crates/studyfrog-ui/src/view/wizard/update.rs	set_flow
-doc	crates/studyfrog-ui/src/view/wizard/update.rs	skip
 doc	crates/studyfrog-ui/src/view_time.rs	recorded
 doc	crates/studyfrog-ui/src/view_time.rs	tracking
 doc	examples/studyfrog-ext-example/src/cloze.rs	parse_gap
@@ -3019,7 +3011,6 @@ lines	crates/studyfrog-ui/src/view/stack_view/more.rs	201
 lines	crates/studyfrog-ui/src/view/summary.rs	211
 lines	crates/studyfrog-ui/src/view/window_frame.rs	177
 lines	crates/studyfrog-ui/src/view/wizard/steps.rs	153
-lines	crates/studyfrog-ui/src/view/wizard/update.rs	177
 lines	crates/studyfrog-ui/src/view_time.rs	154
 lines	crates/studyfrog-ui/src/worker_log.rs	238
 lines	crates/studyfrog-ui/tests/achievements_filter_ui.rs	165
@@ -5538,14 +5529,6 @@ page	crates/studyfrog-ui/src/view/wizard/steps.rs	minilm
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	remote
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	status_color
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	status_word
-page	crates/studyfrog-ui/src/view/wizard/update.rs	confirm_minilm
-page	crates/studyfrog-ui/src/view/wizard/update.rs	fetched
-page	crates/studyfrog-ui/src/view/wizard/update.rs	finish
-page	crates/studyfrog-ui/src/view/wizard/update.rs	goto
-page	crates/studyfrog-ui/src/view/wizard/update.rs	move_by
-page	crates/studyfrog-ui/src/view/wizard/update.rs	probed
-page	crates/studyfrog-ui/src/view/wizard/update.rs	set_flow
-page	crates/studyfrog-ui/src/view/wizard/update.rs	skip
 page	crates/studyfrog-ui/src/view_time.rs	recorded
 page	crates/studyfrog-ui/src/view_time.rs	tracking
 page	examples/studyfrog-ext-example/src/cloze.rs	parse_gap

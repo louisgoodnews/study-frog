@@ -2,7 +2,7 @@
 
 # Board
 
-824 work items. Closed items stay in the Closed column so their resolution is visible.
+826 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (74)
 
@@ -85,7 +85,7 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (8)
+## In Progress (10)
 
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
 - [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options · story · high
@@ -95,6 +95,8 @@
 - [STORY-0322](issues/stories/STORY-0322-speech-to-text-integration-through-sherpa-onnx.md) Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx · story · high
 - [STORY-0323](issues/stories/STORY-0323-push-to-talk-microphone-recording.md) Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter · story · high
 - [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) Convert the 51 functions over 100 KB to in-place state updates · task · high
+- [TASK-0340](issues/tasks/TASK-0340-load-downloaded-speech-models-from-the-wizard-folder.md) Make the speech-to-text adapter read the folders the wizard downloads speech models into · task · high
+- [TASK-0339](issues/tasks/TASK-0339-split-the-wizard-update-module-under-150-lines.md) Split the wizard update module under 150 lines, with no behaviour change · task · medium
 
 ## Blocked (1)
 

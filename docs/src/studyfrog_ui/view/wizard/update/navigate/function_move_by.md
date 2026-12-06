@@ -1,13 +1,13 @@
-# `note_leaving`
+# `move_by`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/wizard/update.rs:122`
-- **Visibility:** private
+- **Source:** `src/view/wizard/update/navigate.rs:24`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-The user leaves the MiniLM step without a download: that is a decline, and it is logged as one.
+Move one step by `by`, which is `flow::next` or `flow::previous`; `how` names the move in the log.
 
 ## Notes
 

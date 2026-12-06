@@ -26,6 +26,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- **Wizard message module split under the 150-line limit (`TASK-0339`, `STORY-0321`)**: `view/wizard/update.rs` is now the message dispatch, with opening and closing, step moves and the MiniLM download in `update/lifecycle.rs`, `update/navigate.rs` and `update/minilm.rs`. No behaviour change.
 - **Line-limit regressions cleared (`GAP-009`, DEC-0029)**: the files over their baseline ceiling and `pdf_ui/ink/apply.rs` are split into sibling modules, each with one purpose; no ceiling was raised and no entry was added.
 - **Line limit documented as 150 everywhere (`GAP-009`)**: `STATUS.md`, `README.md`, `docs/specs/frogscript.md` and `docs/research/mcp-architecture.md` no longer say 250; the GAP-009 file count is corrected to 699.
 - **PDF rearrange applies in place (`BUG-0064`, DEC-0027)**: `pdf_arrange_ui::apply` takes `&mut State`; the plan edits are in `pdf_arrange_edit.rs` and the run outcomes in `pdf_arrange_run.rs`.
@@ -78,6 +79,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **PDF viewer state changes apply in place (`BUG-0064`, DEC-0027)**: the viewer's page, zoom, search, selection and load results take `&mut State` (`pdf_ui/apply.rs`, `pdf_load.rs`, `pdf_cache.rs`); `pdf_ui::update` drops from about 505 KB to about 257 KB of frame on the debug build.
 
 ### Fixed
+- **Downloaded speech models are found by the speech-to-text adapter (`TASK-0340`, `STORY-0322`, `STORY-0321`)**: the adapter reads each model from the folder the setup wizard downloads it into (`speech/parakeet-tdt-0.6b-v3-int8`, `speech/whisper-small-int8`), not from the old stored-name folders.
 - **The workspace builds and passes clippy on Windows (`GAP-012`)**: unix-only code and unix-only tests are gated with `cfg(unix)`; the gate's clippy step passes on Windows, the full gate still runs on Linux.
 - **Creating an item works on Windows (`BUG-0066`, `BUG-0065`)**: the random id bytes come from `getrandom` (the system RNG) instead of `/dev/urandom`, which Windows does not have; the same change covers the MCP token.
 

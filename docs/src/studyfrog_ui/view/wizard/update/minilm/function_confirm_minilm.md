@@ -1,14 +1,13 @@
-# `begin`
+# `confirm_minilm`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/wizard/update.rs:44`
+- **Source:** `src/view/wizard/update/minilm.rs:9`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Open the wizard at its first optional step. The checks start here (the MiniLM files, the Ollama service and the
-saved connections), so the steps show what is really set up.
+The user confirms the MiniLM download. It starts only when the wizard is open, a plan exists, and no download runs.
 
 ## Notes
 
