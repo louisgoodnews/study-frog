@@ -143,3 +143,9 @@ moves the ink and review shots to `app_shot/pdf/ink.rs` (`pub use` keeps `ink_se
 `from_stored` and `target_text`). Their `lines` entries are removed; the undocumented `SCREENS` and `target_from` gained
 `///` comments and pages, so their `doc` and `page` entries are removed too. Source check passes (2315 files) and
 `cargo check -p studyfrog-ui --all-targets` passes on Windows.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 4)
+
+`view/occlusion_edit.rs` (156 lines) moves the picture canvas to `occlusion_edit/canvas.rs`; `view/run.rs` (156 lines)
+moves the keyboard shortcuts to `run/shortcuts.rs`. The `lines` entries are removed, and `canvas` and `shortcuts`, which
+gained `///` comments, lose their `doc` and `page` entries. Source check passes (2317 files).
