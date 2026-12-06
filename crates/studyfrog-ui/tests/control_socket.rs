@@ -5,6 +5,8 @@
 
 mod common;
 mod control_common;
+#[path = "control_socket/ctl_args.rs"]
+mod ctl_args;
 
 use std::io::{BufRead, BufReader};
 use std::os::unix::fs::PermissionsExt;
@@ -12,7 +14,7 @@ use std::os::unix::net::{UnixListener, UnixStream};
 use std::time::Duration;
 
 use control_common::*;
-use studyfrog_ui::control_client::{exchange, parse_ctl_args, request_line};
+use studyfrog_ui::control_client::{exchange, request_line};
 use studyfrog_ui::control_socket::{bind, publish, serve, socket_path};
 
 /// A short pause for the log follower (a channel that never receives, so no sleeping call).
@@ -117,40 +119,4 @@ fn clients_drive_the_instance_and_follow_its_log_over_the_socket() {
     assert_eq!(event["data"]["message"], "unknown screen nowhere");
     assert!(ok, "ctl's exchange reports success");
     assert_eq!(lines(&printed)[0]["result"]["folder"], "french");
-}
-
-#[test]
-fn ctl_takes_a_socket_and_the_words_of_one_command() {
-    let words = |l: &[&str]| l.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
-    let a = parse_ctl_args(&words(&[
-        "--socket",
-        "/s",
-        "item",
-        "edit",
-        "X",
-        "title",
-        "Two words",
-    ]))
-    .unwrap();
-    assert_eq!(a.socket.as_deref(), Some(Path::new("/s")));
-    let line: Value = serde_json::from_str(&request_line(&a.words)).unwrap();
-    assert_eq!(
-        line,
-        json!({"id": 1, "cmd": "item", "args": ["edit", "X", "title", "Two words"]})
-    );
-    let parsed = parse_request(&request_line(&a.words)).unwrap();
-    assert!(format!("{:?}", parsed.cmd).contains("Two words"));
-    assert!(parse_ctl_args(&[]).unwrap_err().contains("give a command"));
-    assert!(parse_ctl_args(&words(&["--socket"])).is_err());
-    let missing = exchange(
-        &endpoint_of(Path::new("/nonexistent/control.sock")),
-        "state",
-        &mut Vec::new(),
-    );
-    assert!(
-        missing
-            .unwrap_err()
-            .to_string()
-            .contains("is StudyFrog running?")
-    );
 }

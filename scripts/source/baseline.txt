@@ -1726,7 +1726,6 @@ doc	crates/studyfrog-ui/src/view/canvas_header.rs	counts_text
 doc	crates/studyfrog-ui/src/view/canvas_header.rs	headline
 doc	crates/studyfrog-ui/src/view/canvas_header.rs	zoom_buttons
 doc	crates/studyfrog-ui/src/view/case_view.rs	close
-doc	crates/studyfrog-ui/src/view/case_view.rs	report_view
 doc	crates/studyfrog-ui/src/view/case_view.rs	vignette
 doc	crates/studyfrog-ui/src/view/choice_body/tests.rs	a_body_that_agrees_with_its_type_can_be_saved
 doc	crates/studyfrog-ui/src/view/choice_body/tests.rs	a_body_with_no_correct_option_is_refused_for_a_choice_type
@@ -1921,10 +1920,7 @@ doc	crates/studyfrog-ui/src/view/home.rs	stacks_waiting
 doc	crates/studyfrog-ui/src/view/home_cards.rs	ahead_column
 doc	crates/studyfrog-ui/src/view/home_cards.rs	recent_column
 doc	crates/studyfrog-ui/src/view/home_hero.rs	HEADLINE_HEIGHT
-doc	crates/studyfrog-ui/src/view/home_hero.rs	RING_SIZE
-doc	crates/studyfrog-ui/src/view/home_hero.rs	RING_WIDTH
 doc	crates/studyfrog-ui/src/view/home_hero.rs	headline
-doc	crates/studyfrog-ui/src/view/home_hero.rs	ring_card
 doc	crates/studyfrog-ui/src/view/homework.rs	priority_name
 doc	crates/studyfrog-ui/src/view/homework.rs	row
 doc	crates/studyfrog-ui/src/view/homework.rs	send
@@ -2371,10 +2367,6 @@ doc	crates/studyfrog-ui/src/view/window_frame.rs	paint
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	local
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	minilm
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	remote
-doc	crates/studyfrog-ui/src/view/wizard/steps.rs	status_color
-doc	crates/studyfrog-ui/src/view/wizard/steps.rs	status_word
-doc	crates/studyfrog-ui/src/view_time.rs	recorded
-doc	crates/studyfrog-ui/src/view_time.rs	tracking
 doc	examples/studyfrog-ext-example/src/cloze.rs	parse_gap
 doc	examples/studyfrog-ext-example/src/cloze.rs	pieces
 doc	examples/studyfrog-ext-example/src/cloze.rs	render
@@ -2833,7 +2825,6 @@ lines	crates/studyfrog-ui/src/run_update.rs	249
 lines	crates/studyfrog-ui/src/run_update/choice.rs	220
 lines	crates/studyfrog-ui/src/script_cli.rs	215
 lines	crates/studyfrog-ui/src/script_events.rs	193
-lines	crates/studyfrog-ui/src/script_launch.rs	160
 lines	crates/studyfrog-ui/src/script_runner.rs	231
 lines	crates/studyfrog-ui/src/script_studio.rs	217
 lines	crates/studyfrog-ui/src/script_studio_exec.rs	165
@@ -2845,7 +2836,6 @@ lines	crates/studyfrog-ui/src/setup/math.rs	190
 lines	crates/studyfrog-ui/src/setup/memory.rs	237
 lines	crates/studyfrog-ui/src/setup/mock_exam/format_modal.rs	174
 lines	crates/studyfrog-ui/src/setup/mock_exam/grading.rs	192
-lines	crates/studyfrog-ui/src/setup/mock_exam/types.rs	151
 lines	crates/studyfrog-ui/src/setup_form.rs	249
 lines	crates/studyfrog-ui/src/stack_roadmap.rs	169
 lines	crates/studyfrog-ui/src/stack_view_ui.rs	250
@@ -2874,7 +2864,6 @@ lines	crates/studyfrog-ui/src/view/calendar_week.rs	238
 lines	crates/studyfrog-ui/src/view/canvas.rs	207
 lines	crates/studyfrog-ui/src/view/canvas_edge.rs	176
 lines	crates/studyfrog-ui/src/view/canvas_paint.rs	195
-lines	crates/studyfrog-ui/src/view/case_view.rs	153
 lines	crates/studyfrog-ui/src/view/choice_body.rs	184
 lines	crates/studyfrog-ui/src/view/choice_editor.rs	229
 lines	crates/studyfrog-ui/src/view/classroom_chat.rs	186
@@ -2907,7 +2896,6 @@ lines	crates/studyfrog-ui/src/view/games/modes.rs	169
 lines	crates/studyfrog-ui/src/view/graph.rs	216
 lines	crates/studyfrog-ui/src/view/help.rs	196
 lines	crates/studyfrog-ui/src/view/home.rs	202
-lines	crates/studyfrog-ui/src/view/home_hero.rs	153
 lines	crates/studyfrog-ui/src/view/homework.rs	231
 lines	crates/studyfrog-ui/src/view/homework_form_view.rs	198
 lines	crates/studyfrog-ui/src/view/icons.rs	181
@@ -2923,7 +2911,6 @@ lines	crates/studyfrog-ui/src/view/match_controls.rs	226
 lines	crates/studyfrog-ui/src/view/match_grid.rs	218
 lines	crates/studyfrog-ui/src/view/match_victory.rs	213
 lines	crates/studyfrog-ui/src/view/math_view.rs	231
-lines	crates/studyfrog-ui/src/view/md_editor/mod.rs	153
 lines	crates/studyfrog-ui/src/view/menus_search.rs	164
 lines	crates/studyfrog-ui/src/view/mock_exam_view/answering.rs	223
 lines	crates/studyfrog-ui/src/view/mock_exam_view/result.rs	201
@@ -2971,8 +2958,6 @@ lines	crates/studyfrog-ui/src/view/stack_view.rs	209
 lines	crates/studyfrog-ui/src/view/stack_view/more.rs	201
 lines	crates/studyfrog-ui/src/view/summary.rs	211
 lines	crates/studyfrog-ui/src/view/window_frame.rs	177
-lines	crates/studyfrog-ui/src/view/wizard/steps.rs	153
-lines	crates/studyfrog-ui/src/view_time.rs	154
 lines	crates/studyfrog-ui/src/worker_log.rs	238
 lines	crates/studyfrog-ui/tests/achievements_filter_ui.rs	165
 lines	crates/studyfrog-ui/tests/achievements_ui.rs	186
@@ -2988,7 +2973,6 @@ lines	crates/studyfrog-ui/tests/calendar_timetable.rs	202
 lines	crates/studyfrog-ui/tests/canvas_edit.rs	189
 lines	crates/studyfrog-ui/tests/canvas_open_save.rs	200
 lines	crates/studyfrog-ui/tests/case_study_ui.rs	206
-lines	crates/studyfrog-ui/tests/chrome.rs	151
 lines	crates/studyfrog-ui/tests/chrome_views.rs	158
 lines	crates/studyfrog-ui/tests/classroom_saved_ui.rs	203
 lines	crates/studyfrog-ui/tests/classroom_ui.rs	161
@@ -3001,7 +2985,6 @@ lines	crates/studyfrog-ui/tests/control_homework.rs	174
 lines	crates/studyfrog-ui/tests/control_parse.rs	223
 lines	crates/studyfrog-ui/tests/control_screens.rs	246
 lines	crates/studyfrog-ui/tests/control_session.rs	187
-lines	crates/studyfrog-ui/tests/control_socket.rs	156
 lines	crates/studyfrog-ui/tests/control_state.rs	199
 lines	crates/studyfrog-ui/tests/control_ui.rs	156
 lines	crates/studyfrog-ui/tests/create_dialog_layout.rs	193
@@ -3022,7 +3005,6 @@ lines	crates/studyfrog-ui/tests/graph_ui.rs	163
 lines	crates/studyfrog-ui/tests/help_ui.rs	192
 lines	crates/studyfrog-ui/tests/history.rs	208
 lines	crates/studyfrog-ui/tests/home.rs	249
-lines	crates/studyfrog-ui/tests/home_columns.rs	155
 lines	crates/studyfrog-ui/tests/homework_screen.rs	250
 lines	crates/studyfrog-ui/tests/images.rs	211
 lines	crates/studyfrog-ui/tests/import_exec.rs	176
@@ -3031,12 +3013,9 @@ lines	crates/studyfrog-ui/tests/learn_editor.rs	210
 lines	crates/studyfrog-ui/tests/library_bulk.rs	214
 lines	crates/studyfrog-ui/tests/library_list.rs	239
 lines	crates/studyfrog-ui/tests/library_search.rs	182
-lines	crates/studyfrog-ui/tests/lifecycle_events_ui.rs	151
 lines	crates/studyfrog-ui/tests/match_debrief_ui.rs	246
-lines	crates/studyfrog-ui/tests/mcp_analytics.rs	151
 lines	crates/studyfrog-ui/tests/mcp_authoring.rs	225
 lines	crates/studyfrog-ui/tests/mcp_client_ui.rs	247
-lines	crates/studyfrog-ui/tests/mcp_common/mod.rs	155
 lines	crates/studyfrog-ui/tests/mcp_reports.rs	186
 lines	crates/studyfrog-ui/tests/mcp_staged_ui.rs	166
 lines	crates/studyfrog-ui/tests/mcp_vault.rs	162
@@ -3078,7 +3057,6 @@ lines	crates/studyfrog-ui/tests/reading_test_ui.rs	180
 lines	crates/studyfrog-ui/tests/recall_contrast_ui.rs	231
 lines	crates/studyfrog-ui/tests/references_ui.rs	201
 lines	crates/studyfrog-ui/tests/reminders.rs	241
-lines	crates/studyfrog-ui/tests/reports_ui.rs	151
 lines	crates/studyfrog-ui/tests/review_ui.rs	180
 lines	crates/studyfrog-ui/tests/run_clock.rs	249
 lines	crates/studyfrog-ui/tests/run_diary_prompt.rs	189
@@ -3089,12 +3067,10 @@ lines	crates/studyfrog-ui/tests/script_studio_tests.rs	178
 lines	crates/studyfrog-ui/tests/setup_steps.rs	199
 lines	crates/studyfrog-ui/tests/stack_mark_ui.rs	209
 lines	crates/studyfrog-ui/tests/stack_roadmap.rs	174
-lines	crates/studyfrog-ui/tests/stack_tabs_scoped.rs	151
 lines	crates/studyfrog-ui/tests/stack_view.rs	233
 lines	crates/studyfrog-ui/tests/status_views.rs	172
 lines	crates/studyfrog-ui/tests/subjects.rs	171
 lines	crates/studyfrog-ui/tests/text_button_tooltips.rs	247
-lines	crates/studyfrog-ui/tests/tooltips.rs	151
 lines	crates/studyfrog-ui/tests/transfer_ui.rs	207
 lines	crates/studyfrog-ui/tests/typed_sample_ui.rs	160
 lines	crates/studyfrog-ui/tests/typography.rs	164
@@ -4829,7 +4805,6 @@ page	crates/studyfrog-ui/src/view/canvas_header.rs	counts_text
 page	crates/studyfrog-ui/src/view/canvas_header.rs	headline
 page	crates/studyfrog-ui/src/view/canvas_header.rs	zoom_buttons
 page	crates/studyfrog-ui/src/view/case_view.rs	close
-page	crates/studyfrog-ui/src/view/case_view.rs	report_view
 page	crates/studyfrog-ui/src/view/case_view.rs	vignette
 page	crates/studyfrog-ui/src/view/choice_body/tests.rs	a_body_that_agrees_with_its_type_can_be_saved
 page	crates/studyfrog-ui/src/view/choice_body/tests.rs	a_body_with_no_correct_option_is_refused_for_a_choice_type
@@ -5024,10 +4999,7 @@ page	crates/studyfrog-ui/src/view/home.rs	stacks_waiting
 page	crates/studyfrog-ui/src/view/home_cards.rs	ahead_column
 page	crates/studyfrog-ui/src/view/home_cards.rs	recent_column
 page	crates/studyfrog-ui/src/view/home_hero.rs	HEADLINE_HEIGHT
-page	crates/studyfrog-ui/src/view/home_hero.rs	RING_SIZE
-page	crates/studyfrog-ui/src/view/home_hero.rs	RING_WIDTH
 page	crates/studyfrog-ui/src/view/home_hero.rs	headline
-page	crates/studyfrog-ui/src/view/home_hero.rs	ring_card
 page	crates/studyfrog-ui/src/view/homework.rs	priority_name
 page	crates/studyfrog-ui/src/view/homework.rs	row
 page	crates/studyfrog-ui/src/view/homework.rs	send
@@ -5474,10 +5446,6 @@ page	crates/studyfrog-ui/src/view/window_frame.rs	paint
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	local
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	minilm
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	remote
-page	crates/studyfrog-ui/src/view/wizard/steps.rs	status_color
-page	crates/studyfrog-ui/src/view/wizard/steps.rs	status_word
-page	crates/studyfrog-ui/src/view_time.rs	recorded
-page	crates/studyfrog-ui/src/view_time.rs	tracking
 page	examples/studyfrog-ext-example/src/cloze.rs	parse_gap
 page	examples/studyfrog-ext-example/src/cloze.rs	pieces
 page	examples/studyfrog-ext-example/src/cloze.rs	render
