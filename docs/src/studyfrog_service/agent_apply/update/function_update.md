@@ -1,13 +1,13 @@
-# `example_of`
+# `update`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/prompts.rs:104`
-- **Visibility:** `pub`
+- **Source:** `src/agent_apply/update.rs:26`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-The first worked example (the first csv code block) of a prompt text.
+Set each `(field, text)` of the item `uid` and save it; an unknown field for the item's kind is an error.
 
 ## Notes
 

@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/prompts.rs:157`
+- **Source:** `src/prompts/reply.rs:28`
 - **Visibility:** `pub`
 
 ## Purpose

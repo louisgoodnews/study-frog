@@ -1,13 +1,13 @@
-# `describe_service_error`
+# `example_of`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/session.rs:41`
+- **Source:** `src/prompts/reply.rs:4`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Human-readable description.
+The first worked example (the first csv code block) of a prompt text.
 
 ## Notes
 
