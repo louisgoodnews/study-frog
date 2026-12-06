@@ -990,10 +990,6 @@ doc	crates/studyfrog-store/src/report_stacks.rs	SQL
 doc	crates/studyfrog-store/src/report_stacks.rs	count
 doc	crates/studyfrog-store/src/reviews_by_stack.rs	Raw
 doc	crates/studyfrog-store/src/reviews_by_stack.rs	uid_of
-doc	crates/studyfrog-store/src/run_load.rs	load_kinds
-doc	crates/studyfrog-store/src/run_load.rs	load_queue
-doc	crates/studyfrog-store/src/run_load.rs	load_stacks
-doc	crates/studyfrog-store/src/run_load.rs	load_tags
 doc	crates/studyfrog-store/src/run_load.rs	read_run_row
 doc	crates/studyfrog-store/src/runs.rs	corrupt
 doc	crates/studyfrog-store/src/runs.rs	insert_filter_lists
@@ -2703,7 +2699,6 @@ lines	crates/studyfrog-store/src/overview.rs	195
 lines	crates/studyfrog-store/src/rag_store.rs	188
 lines	crates/studyfrog-store/src/reindex.rs	241
 lines	crates/studyfrog-store/src/reviews.rs	214
-lines	crates/studyfrog-store/src/run_load.rs	192
 lines	crates/studyfrog-store/src/runs.rs	223
 lines	crates/studyfrog-store/src/schedule.rs	211
 lines	crates/studyfrog-store/src/schema.rs	217
@@ -4051,10 +4046,6 @@ page	crates/studyfrog-store/src/report_stacks.rs	SQL
 page	crates/studyfrog-store/src/report_stacks.rs	count
 page	crates/studyfrog-store/src/reviews_by_stack.rs	Raw
 page	crates/studyfrog-store/src/reviews_by_stack.rs	uid_of
-page	crates/studyfrog-store/src/run_load.rs	load_kinds
-page	crates/studyfrog-store/src/run_load.rs	load_queue
-page	crates/studyfrog-store/src/run_load.rs	load_stacks
-page	crates/studyfrog-store/src/run_load.rs	load_tags
 page	crates/studyfrog-store/src/run_load.rs	read_run_row
 page	crates/studyfrog-store/src/runs.rs	corrupt
 page	crates/studyfrog-store/src/runs.rs	insert_filter_lists
