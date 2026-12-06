@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/inline_index.rs:116`
+- **Source:** `src/inline_index_sync.rs:61`
 - **Visibility:** `pub`
 
 ## Purpose
