@@ -925,7 +925,6 @@ doc	crates/studyfrog-store/src/classroom_write.rs	write_groups
 doc	crates/studyfrog-store/src/classroom_write.rs	write_participants
 doc	crates/studyfrog-store/src/classroom_write.rs	write_rubric
 doc	crates/studyfrog-store/src/classroom_write.rs	write_sources
-doc	crates/studyfrog-store/src/classroom_write.rs	write_submissions
 doc	crates/studyfrog-store/src/classroom_write.rs	write_turns
 doc	crates/studyfrog-store/src/db.rs	PRAGMAS
 doc	crates/studyfrog-store/src/diary_query.rs	load_entry_links
@@ -2682,7 +2681,6 @@ lines	crates/studyfrog-service/tests/xfer_anki.rs	157
 lines	crates/studyfrog-service/tests/xfer_formats.rs	157
 lines	crates/studyfrog-service/tests/xfer_obsidian.rs	163
 lines	crates/studyfrog-store/src/classroom_read.rs	228
-lines	crates/studyfrog-store/src/classroom_write.rs	205
 lines	crates/studyfrog-store/src/diary_query.rs	231
 lines	crates/studyfrog-store/src/exam_plan.rs	228
 lines	crates/studyfrog-store/src/homework.rs	238
@@ -2696,7 +2694,6 @@ lines	crates/studyfrog-store/src/sessions.rs	245
 lines	crates/studyfrog-store/tests/migrate.rs	233
 lines	crates/studyfrog-store/tests/reindex.rs	231
 lines	crates/studyfrog-store/tests/runs.rs	239
-lines	crates/studyfrog-store/tests/schedule_settings.rs	210
 lines	crates/studyfrog-store/tests/stack_config.rs	210
 lines	crates/studyfrog-ui/src/achievements.rs	245
 lines	crates/studyfrog-ui/src/agent_run.rs	192
@@ -3969,7 +3966,6 @@ page	crates/studyfrog-store/src/classroom_write.rs	write_groups
 page	crates/studyfrog-store/src/classroom_write.rs	write_participants
 page	crates/studyfrog-store/src/classroom_write.rs	write_rubric
 page	crates/studyfrog-store/src/classroom_write.rs	write_sources
-page	crates/studyfrog-store/src/classroom_write.rs	write_submissions
 page	crates/studyfrog-store/src/classroom_write.rs	write_turns
 page	crates/studyfrog-store/src/db.rs	PRAGMAS
 page	crates/studyfrog-store/src/diary_query.rs	load_entry_links
