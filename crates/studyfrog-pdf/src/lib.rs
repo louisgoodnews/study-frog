@@ -3,6 +3,15 @@
 //! those libraries. Every call works on the bytes of a file, runs under the limits in [`limits`] and
 //! cannot take the program down: a panic or a hang inside a library comes back as an error.
 
+mod cache_key;
+mod cache_raster;
+mod crop_geometry;
+mod edit_props;
+mod edit_ranges;
+mod link_dest;
+mod mark_dict;
+mod text_map;
+
 pub mod annotate;
 pub mod cache;
 pub mod crop;

@@ -7,7 +7,8 @@ use crate::PdfBytes;
 use crate::doc::text_string;
 use crate::error::PdfError;
 use crate::limits::{check_size, guarded};
-use crate::text::page_transform;
+use crate::link_dest::{deref, dest_page, dict_of, name_text};
+use crate::text_map::page_transform;
 
 /// Where a link leads.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -35,87 +36,13 @@ pub struct PageLink {
 
 /// Most links read from one page.
 pub const MAX_LINKS: usize = 500;
-/// Deepest name tree followed when looking for a named destination.
-const MAX_TREE_DEPTH: usize = 6;
 
+/// Wrap a library error as an invalid-file error.
 fn bad(e: impl std::fmt::Display) -> PdfError {
     PdfError::Invalid(e.to_string())
 }
 
-fn deref<'a>(doc: &'a Document, o: &'a Object) -> Option<&'a Object> {
-    doc.dereference(o).ok().map(|(_, o)| o)
-}
-
-fn dict_of<'a>(doc: &'a Document, o: &'a Object) -> Option<&'a Dictionary> {
-    deref(doc, o)?.as_dict().ok()
-}
-
-fn name_text(o: &Object) -> Option<String> {
-    match o {
-        Object::Name(n) => Some(String::from_utf8_lossy(n).into_owned()),
-        Object::String(s, _) => Some(text_string(s)),
-        _ => None,
-    }
-}
-
-/// The destination array `[page /Fit ...]` of a named destination, searched in the catalog's `Dests`
-/// dictionary and in the `Names` tree.
-fn named<'a>(doc: &'a Document, name: &str) -> Option<&'a Object> {
-    let catalog = doc.catalog().ok()?;
-    let old = catalog.get(b"Dests").ok().and_then(|o| dict_of(doc, o));
-    if let Some(Ok(found)) = old.map(|d| d.get(name.as_bytes())) {
-        return Some(found);
-    }
-    let root = catalog.get(b"Names").ok().and_then(|o| dict_of(doc, o))?;
-    let tree = root.get(b"Dests").ok().and_then(|o| dict_of(doc, o))?;
-    in_tree(doc, tree, name, 0)
-}
-
-fn in_tree<'a>(
-    doc: &'a Document,
-    node: &'a Dictionary,
-    name: &str,
-    depth: usize,
-) -> Option<&'a Object> {
-    if depth > MAX_TREE_DEPTH {
-        return None;
-    }
-    if let Some(names) = node
-        .get(b"Names")
-        .ok()
-        .and_then(|o| deref(doc, o))
-        .and_then(|o| o.as_array().ok())
-    {
-        let at = names
-            .chunks(2)
-            .find(|p| p.first().and_then(name_text).as_deref() == Some(name))?;
-        return at.get(1);
-    }
-    let kids = node
-        .get(b"Kids")
-        .ok()
-        .and_then(|o| deref(doc, o))
-        .and_then(|o| o.as_array().ok())?;
-    kids.iter()
-        .filter_map(|k| dict_of(doc, k))
-        .find_map(|k| in_tree(doc, k, name, depth + 1))
-}
-
-/// The page a destination leads to (0-based).
-fn dest_page(doc: &Document, dest: &Object, order: &[ObjectId]) -> Option<usize> {
-    let dest = deref(doc, dest)?;
-    let resolved = match dest {
-        Object::Name(_) | Object::String(..) => deref(doc, named(doc, &name_text(dest)?)?)?,
-        other => other,
-    };
-    let array = match resolved {
-        Object::Dictionary(d) => deref(doc, d.get(b"D").ok()?)?.as_array().ok()?,
-        other => other.as_array().ok()?,
-    };
-    let target = array.first()?.as_reference().ok()?;
-    order.iter().position(|id| *id == target)
-}
-
+/// Where a link annotation leads: an address or a page of this file.
 fn target_of(doc: &Document, annot: &Dictionary, order: &[ObjectId]) -> Option<LinkTarget> {
     if let Some(action) = annot.get(b"A").ok().and_then(|o| dict_of(doc, o)) {
         let kind = action.get(b"S").ok().and_then(name_text)?;
@@ -135,6 +62,7 @@ fn target_of(doc: &Document, annot: &Dictionary, order: &[ObjectId]) -> Option<L
         .map(LinkTarget::Page)
 }
 
+/// The annotation's box in points from the top left of the page, given the page transform `m`.
 fn rect_of(doc: &Document, annot: &Dictionary, m: [f64; 6]) -> Option<(f32, f32, f32, f32)> {
     let numbers: Vec<f32> = deref(doc, annot.get(b"Rect").ok()?)?
         .as_array()
