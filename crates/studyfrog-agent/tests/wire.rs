@@ -1,10 +1,13 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! Requests and answers of the three protocols, and what counts as local.
 
+#[path = "wire/failures.rs"]
+mod failures;
+#[path = "wire/local.rs"]
+mod local;
+
 use serde_json::Value;
-use studyfrog_agent::provider::{
-    HttpResponse, Message, Protocol, Provider, Role, host_of, is_local, may_send,
-};
+use studyfrog_agent::provider::{HttpResponse, Message, Protocol, Provider, Role};
 use studyfrog_agent::wire::{build_request, parse_reply};
 
 fn provider(protocol: Protocol, url: &str) -> Provider {
@@ -115,76 +118,4 @@ fn anthropic_puts_the_system_text_aside_and_joins_the_text_blocks() {
     );
     let reply = parse_reply(&p, &ok(r#"{"content":[{"type":"text","text":"a"},{"type":"tool_use"},{"type":"text","text":"b"}]}"#)).unwrap();
     assert_eq!(reply, "ab");
-}
-
-#[test]
-fn failures_are_sentences_that_never_contain_the_key() {
-    let p = provider(Protocol::Anthropic, "https://api.anthropic.com");
-    let e = parse_reply(
-        &p,
-        &HttpResponse {
-            headers: Vec::new(),
-            status: 401,
-            body: r#"{"error":{"message":"invalid x-api-key"}}"#.into(),
-        },
-    )
-    .unwrap_err();
-    assert!(
-        e.contains("401") && e.contains("key was refused") && e.contains("invalid x-api-key"),
-        "{e}"
-    );
-    assert!(
-        parse_reply(
-            &p,
-            &HttpResponse {
-                headers: Vec::new(),
-                status: 404,
-                body: "no".into()
-            }
-        )
-        .unwrap_err()
-        .contains("model name")
-    );
-    assert!(
-        parse_reply(&p, &ok("<html>"))
-            .unwrap_err()
-            .contains("not JSON")
-    );
-    assert!(
-        parse_reply(&p, &ok(r#"{"content":[]}"#))
-            .unwrap_err()
-            .contains("without any text")
-    );
-    let long = parse_reply(
-        &p,
-        &HttpResponse {
-            headers: Vec::new(),
-            status: 500,
-            body: "x".repeat(5000),
-        },
-    )
-    .unwrap_err();
-    assert!(long.len() < 500);
-}
-
-#[test]
-fn local_servers_are_recognised_and_remote_ones_need_permission() {
-    for (url, host) in [
-        ("https://api.openai.com/v1", "api.openai.com"),
-        ("http://localhost:11434", "localhost"),
-        ("http://[::1]:8080/x", "::1"),
-        ("http://u:p@host:1/", "host"),
-    ] {
-        assert_eq!(host_of(url), host);
-    }
-    let mut p = provider(Protocol::Ollama, "http://localhost:11434");
-    assert!(is_local(&p) && may_send(&p));
-    p.base_url = "https://ollama.example.com".into();
-    assert!(!is_local(&p) && !may_send(&p));
-    p.allowed = true;
-    assert!(may_send(&p));
-    assert!(
-        !is_local(&provider(Protocol::Ollama, "http://localhost.evil.com")),
-        "only the exact host counts"
-    );
 }
