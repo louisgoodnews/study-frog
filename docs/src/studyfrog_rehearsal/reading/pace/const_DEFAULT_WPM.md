@@ -1,13 +1,13 @@
-# `word_count`
+# `DEFAULT_WPM`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/reading.rs:66`
+- **Source:** `src/reading/pace.rs:31`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Words separated by whitespace.
+The default baseline speed.
 
 ## Notes
 

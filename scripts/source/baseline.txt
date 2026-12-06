@@ -2513,7 +2513,6 @@ lines	crates/studyfrog-rehearsal/src/exam_format_mix.rs	210
 lines	crates/studyfrog-rehearsal/src/learn_graph.rs	204
 lines	crates/studyfrog-rehearsal/src/match_debrief.rs	238
 lines	crates/studyfrog-rehearsal/src/match_mode.rs	245
-lines	crates/studyfrog-rehearsal/src/reading.rs	214
 lines	crates/studyfrog-rehearsal/src/step.rs	245
 lines	crates/studyfrog-rehearsal/tests/curriculum_build.rs	197
 lines	crates/studyfrog-rehearsal/tests/distractor.rs	182
@@ -2524,7 +2523,6 @@ lines	crates/studyfrog-rehearsal/tests/match_debrief.rs	213
 lines	crates/studyfrog-rehearsal/tests/match_mode.rs	205
 lines	crates/studyfrog-rehearsal/tests/pacing.rs	250
 lines	crates/studyfrog-rehearsal/tests/queue_priority.rs	152
-lines	crates/studyfrog-rehearsal/tests/reading.rs	176
 lines	crates/studyfrog-report/benches/analytics.rs	210
 lines	crates/studyfrog-report/src/backtest.rs	156
 lines	crates/studyfrog-report/src/bio.rs	184

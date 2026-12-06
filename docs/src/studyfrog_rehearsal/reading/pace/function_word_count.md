@@ -1,13 +1,13 @@
-# `item_records`
+# `word_count`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/reading.rs:90`
+- **Source:** `src/reading/pace.rs:58`
 - **Visibility:** `pub`
 
 ## Purpose
 
-One record per item, in order of first appearance.
+Words separated by whitespace.
 
 ## Notes
 

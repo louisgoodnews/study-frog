@@ -1,13 +1,13 @@
-# `ReadingParams`
+# `ItemRecord`
 
 - **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/reading.rs:15`
+- **Source:** `src/reading/record.rs:9`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The assumed reading behaviour.
+What the log says about one item in a run (the last values win when an item came back).
 
 ## Notes
 
