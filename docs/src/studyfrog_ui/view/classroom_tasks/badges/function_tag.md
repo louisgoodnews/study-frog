@@ -1,13 +1,13 @@
-# `kind_badge`
+# `tag`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/classroom_tasks.rs:100`
+- **Source:** `src/view/classroom_tasks/badges.rs:36`
 - **Visibility:** private
 
 ## Purpose
 
-"Solo" or "Group", whose accessible name says which kind of task it marks.
+A small tinted tag whose visible text is also its accessible name.
 
 ## Notes
 

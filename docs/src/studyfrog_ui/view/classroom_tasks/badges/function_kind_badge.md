@@ -1,13 +1,13 @@
-# `status_badge`
+# `kind_badge`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/classroom_tasks.rs:115`
-- **Visibility:** `pub`
+- **Source:** `src/view/classroom_tasks/badges.rs:10`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-The status badge: `assigned`, `submitted` or `graded`, named "Status: ..." for assistive tech.
+"Solo" or "Group", whose accessible name says which kind of task it marks.
 
 ## Notes
 
