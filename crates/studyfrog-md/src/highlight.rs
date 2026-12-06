@@ -6,6 +6,7 @@
 //! languages and five kinds of token a table-driven scanner is a few hundred lines, starts instantly and adds no
 //! dependency, so it is built here.
 
+use crate::highlight_generic::{generic, string_len, until};
 use crate::highlight_langs::{Flavour, Lang, lang_of};
 
 /// What a stretch of code is.
@@ -32,46 +33,14 @@ pub struct Token {
     pub len: usize,
 }
 
-struct Scan<'a> {
-    lang: &'a Lang,
-    code: &'a str,
-    tokens: Vec<Token>,
-    in_tag: bool,
+/// The state of one scan: the language, the code, the tokens so far and whether a tag is open.
+pub(crate) struct Scan<'a> {
+    pub(crate) lang: &'a Lang,
+    pub(crate) code: &'a str,
+    pub(crate) tokens: Vec<Token>,
+    pub(crate) in_tag: bool,
 }
-
-fn word_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
-}
-
-/// How many bytes of `rest` the text up to and excluding the first of `stops` takes, or all of it.
-fn until(rest: &str, stops: &[char]) -> usize {
-    rest.find(stops).unwrap_or(rest.len())
-}
-
-/// A string that starts with the quote at the start of `rest`: up to and including the closing quote, not past a
-/// line end.
-fn string_len(rest: &str) -> usize {
-    let mut chars = rest.char_indices();
-    let Some((_, quote)) = chars.next() else {
-        return 0;
-    };
-    let mut escaped = false;
-    for (i, c) in chars {
-        match c {
-            '\n' => return i,
-            _ if escaped => escaped = false,
-            '\\' => escaped = true,
-            c if c == quote => return i + c.len_utf8(),
-            _ => {}
-        }
-    }
-    rest.len()
-}
-
-fn triple_len(rest: &str, quote: &str) -> usize {
-    rest[3..].find(quote).map_or(rest.len(), |i| i + 6)
-}
-
+/// Append a token of `kind` and `len` bytes, merging it into the previous token of the same kind.
 fn push(s: &mut Scan, kind: Kind, len: usize) {
     match s.tokens.last_mut() {
         Some(last) if last.kind == kind => last.len += len,
@@ -79,6 +48,7 @@ fn push(s: &mut Scan, kind: Kind, len: usize) {
     }
 }
 
+/// Whether byte `i` starts a line.
 fn at_line_start(s: &Scan, i: usize) -> bool {
     i == 0 || s.code.as_bytes()[i - 1] == b'\n'
 }
@@ -98,6 +68,7 @@ fn next(s: &mut Scan, i: usize) -> (Kind, usize) {
     generic(s, rest, i)
 }
 
+/// The kind and length of the token at `rest` in a markup language (tags, block comments and text).
 fn markup(s: &mut Scan, rest: &str) -> (Kind, usize) {
     let quoted = rest.starts_with(['"', '\'']);
     if s.in_tag {
@@ -131,52 +102,6 @@ fn markup(s: &mut Scan, rest: &str) -> (Kind, usize) {
     let first = rest.chars().next().map_or(0, char::len_utf8);
     (Kind::Plain, first + until(&rest[first..], &['<']))
 }
-
-fn generic(s: &Scan, rest: &str, i: usize) -> (Kind, usize) {
-    let lang = s.lang;
-    if let Some((open, close)) = lang.block_comment
-        && rest.starts_with(open)
-    {
-        return (
-            Kind::Comment,
-            rest[open.len()..]
-                .find(close)
-                .map_or(rest.len(), |e| e + open.len() + close.len()),
-        );
-    }
-    if lang.line_comments.iter().any(|c| rest.starts_with(c)) {
-        return (Kind::Comment, until(rest, &['\n']));
-    }
-    if lang.triple_quotes {
-        for quote in ["\"\"\"", "'''"] {
-            if rest.starts_with(quote) {
-                return (Kind::String, triple_len(rest, quote));
-            }
-        }
-    }
-    let first = rest.chars().next().unwrap_or(' ');
-    if lang.quotes.contains(&first) {
-        return (Kind::String, string_len(rest));
-    }
-    let after_word = i > 0 && s.code[..i].chars().next_back().is_some_and(word_char);
-    if lang.numbers && first.is_ascii_digit() && !after_word {
-        let n = rest
-            .find(|c: char| !(c.is_alphanumeric() || c == '.' || c == '_'))
-            .unwrap_or(rest.len());
-        return (Kind::Number, n);
-    }
-    if first.is_alphabetic() || first == '_' {
-        let n = rest.find(|c: char| !word_char(c)).unwrap_or(rest.len());
-        let kind = if lang.keywords.contains(&&rest[..n]) {
-            Kind::Keyword
-        } else {
-            Kind::Plain
-        };
-        return (kind, n);
-    }
-    (Kind::Plain, first.len_utf8())
-}
-
 /// The tokens of `code` in the language `info` names (the first word of a code fence). Empty when the language is
 /// unknown, so the caller draws the code plain.
 pub fn highlight(info: &str, code: &str) -> Vec<Token> {

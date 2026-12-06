@@ -1,13 +1,13 @@
-# `until`
+# `find_delimiter`
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/highlight.rs:47`
+- **Source:** `src/inline_line.rs:82`
 - **Visibility:** private
 
 ## Purpose
 
-How many bytes of `rest` the text up to and excluding the first of `stops` takes, or all of it.
+Delimiter match info: (start_idx, end_idx, reversed).
 
 ## Notes
 
