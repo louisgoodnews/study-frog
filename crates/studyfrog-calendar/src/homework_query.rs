@@ -1,11 +1,16 @@
 //! Urgency and ordering for the homework planner (STORY-0167). Pure.
 
-use std::cmp::Ordering;
-
-use studyfrog_core::civil::{Date, LocalTime, add_days, date_to_days};
+use studyfrog_core::civil::{Date, LocalTime, add_days};
 use studyfrog_core::uid::Uid;
 
-use crate::homework::{HomeworkItem, HomeworkPriority, HomeworkStatus};
+use crate::homework::{HomeworkItem, HomeworkStatus};
+
+mod countdown;
+mod order;
+
+pub use countdown::countdown;
+pub use order::planner_order;
+use order::rank;
 
 /// How pressing an item is at a given moment. Used for filters and badges.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -102,31 +107,6 @@ pub fn tab_filter(tab: HomeworkTab, course: Option<Uid>) -> HomeworkFilter {
     }
 }
 
-/// How far away the due time is, for a label: "due in 3 h", "overdue by 2 d", or "done".
-pub fn countdown(item: &HomeworkItem, now: LocalTime) -> String {
-    if item.status == HomeworkStatus::Completed {
-        return "done".to_owned();
-    }
-    let minutes = (date_to_days(item.due.date) - date_to_days(now.date)) * 1440
-        + i64::from(item.due.minute)
-        - i64::from(now.minute);
-    if minutes < 0 {
-        format!("overdue by {}", span(-minutes))
-    } else {
-        format!("due in {}", span(minutes))
-    }
-}
-
-fn span(minutes: i64) -> String {
-    if minutes < 60 {
-        format!("{minutes} min")
-    } else if minutes < 1440 {
-        format!("{} h", minutes / 60)
-    } else {
-        format!("{} d", minutes / 1440)
-    }
-}
-
 /// Which items the planner shows.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct HomeworkFilter {
@@ -146,46 +126,4 @@ pub fn matches_filter(item: &HomeworkItem, filter: &HomeworkFilter, now: LocalTi
     }
     filter.course.is_none_or(|c| item.course == Some(c))
         && filter.urgency.is_none_or(|want| want == u)
-}
-
-/// The filtered items in planner order: overdue first, then by due time, higher priority first on
-/// ties.
-pub fn planner_order(
-    items: &[HomeworkItem],
-    filter: &HomeworkFilter,
-    now: LocalTime,
-) -> Vec<HomeworkItem> {
-    let mut out: Vec<HomeworkItem> = items
-        .iter()
-        .filter(|i| matches_filter(i, filter, now))
-        .cloned()
-        .collect();
-    out.sort_by(|a, b| compare(a, b, now));
-    out
-}
-
-fn rank(u: Urgency) -> u8 {
-    match u {
-        Urgency::Overdue => 0,
-        Urgency::DueToday => 1,
-        Urgency::Upcoming => 2,
-        Urgency::Later => 3,
-        Urgency::Completed => 4,
-    }
-}
-
-fn compare(a: &HomeworkItem, b: &HomeworkItem, now: LocalTime) -> Ordering {
-    rank(urgency(a, now))
-        .cmp(&rank(urgency(b, now)))
-        .then(a.due.cmp(&b.due))
-        .then(priority_rank(b.priority).cmp(&priority_rank(a.priority)))
-        .then(a.id.0.cmp(&b.id.0))
-}
-
-fn priority_rank(p: HomeworkPriority) -> u8 {
-    match p {
-        HomeworkPriority::Low => 0,
-        HomeworkPriority::Medium => 1,
-        HomeworkPriority::High => 2,
-    }
 }

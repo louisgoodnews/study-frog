@@ -10,7 +10,13 @@ use std::time::Duration;
 use studyfrog_agent::mcp_route::handle_line;
 use studyfrog_agent::mcp_types::{McpPolicy, McpRegistry};
 
-use crate::http_req::{HttpReq, Refusal, header, read_request, write_response};
+use crate::http_req::{HttpReq, read_request, write_response};
+
+mod check;
+mod token;
+
+pub use check::check;
+pub use token::{ephemeral_token, token_matches};
 
 /// The only path served.
 pub const MCP_PATH: &str = "/mcp";
@@ -67,54 +73,6 @@ pub fn origin_allowed(origin: &str) -> bool {
         .strip_prefix("http://")
         .or_else(|| origin.strip_prefix("https://"));
     rest.is_some_and(|r| !r.contains('/') && is_local_name(host_port(r).0))
-}
-
-/// Compare tokens in time that does not depend on where they differ.
-pub fn token_matches(given: &str, expected: &str) -> bool {
-    let (a, b) = (given.as_bytes(), expected.as_bytes());
-    let diff = a.iter().zip(b).fold(0u8, |acc, (x, y)| acc | (x ^ y));
-    a.len() == b.len() && diff == 0 && !b.is_empty()
-}
-
-fn refuse(status: u16, reason: &str) -> Refusal {
-    Refusal {
-        status,
-        reason: reason.to_owned(),
-    }
-}
-
-/// Whether the request may reach the server; else the status to refuse it with.
-pub fn check(req: &HttpReq, guard: &HttpGuard) -> Result<(), Refusal> {
-    if req.path != MCP_PATH {
-        return Err(refuse(404, "the MCP endpoint is /mcp"));
-    }
-    if !header(req, "host").is_some_and(|h| host_allowed(h, guard.port)) {
-        return Err(refuse(
-            403,
-            "the Host header must name 127.0.0.1 or localhost and this port",
-        ));
-    }
-    if header(req, "origin").is_some_and(|o| !origin_allowed(o)) {
-        return Err(refuse(403, "requests from other origins are refused"));
-    }
-    let bearer = header(req, "authorization").and_then(|a| {
-        a.strip_prefix("Bearer ")
-            .or_else(|| a.strip_prefix("bearer "))
-    });
-    if !bearer.is_some_and(|t| token_matches(t.trim(), &guard.token)) {
-        return Err(refuse(401, "a valid bearer token is required"));
-    }
-    if req.method != "POST" {
-        return Err(refuse(
-            405,
-            "only POST is served (no server-sent event stream)",
-        ));
-    }
-    let json = header(req, "content-type").is_some_and(|c| c.starts_with("application/json"));
-    if !json {
-        return Err(refuse(415, "send the message as application/json"));
-    }
-    Ok(())
 }
 
 /// The status, extra headers and body for one request.
@@ -181,11 +139,4 @@ pub fn serve<C>(
             return;
         }
     }
-}
-
-/// A fresh token: 32 random bytes from the system, as hex.
-pub fn ephemeral_token() -> std::io::Result<String> {
-    let mut bytes = [0u8; 32];
-    getrandom::fill(&mut bytes).map_err(|e| std::io::Error::other(e.to_string()))?;
-    Ok(bytes.iter().map(|b| format!("{b:02x}")).collect())
 }
