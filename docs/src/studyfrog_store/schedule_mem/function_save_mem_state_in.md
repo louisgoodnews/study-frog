@@ -1,13 +1,13 @@
-# `load_all_mem_states`
+# `save_mem_state_in`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/schedule.rs:78`
+- **Source:** `src/schedule_mem.rs:47`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The FSRS state of every item in its primary stack, for building queues.
+Insert or replace the memory state of an item in one stack.
 
 ## Notes
 

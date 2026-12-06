@@ -993,10 +993,6 @@ doc	crates/studyfrog-store/src/runs.rs	insert_filter_lists
 doc	crates/studyfrog-store/src/runs.rs	uid_of
 doc	crates/studyfrog-store/src/scan.rs	StackConfigs
 doc	crates/studyfrog-store/src/scan.rs	read_stack_configs
-doc	crates/studyfrog-store/src/schedule.rs	MemRow
-doc	crates/studyfrog-store/src/schedule.rs	all_sm2
-doc	crates/studyfrog-store/src/schedule.rs	mem_of
-doc	crates/studyfrog-store/src/schedule.rs	sm2_row
 doc	crates/studyfrog-store/src/schedule_stacks.rs	Row
 doc	crates/studyfrog-store/src/schedule_stacks.rs	read
 doc	crates/studyfrog-store/src/schedule_stacks.rs	uid_of
@@ -2695,7 +2691,6 @@ lines	crates/studyfrog-store/src/rag_store.rs	188
 lines	crates/studyfrog-store/src/reindex.rs	241
 lines	crates/studyfrog-store/src/reviews.rs	214
 lines	crates/studyfrog-store/src/runs.rs	223
-lines	crates/studyfrog-store/src/schedule.rs	211
 lines	crates/studyfrog-store/src/schema.rs	217
 lines	crates/studyfrog-store/src/schema_later.rs	231
 lines	crates/studyfrog-store/src/sessions.rs	245
@@ -4043,10 +4038,6 @@ page	crates/studyfrog-store/src/runs.rs	insert_filter_lists
 page	crates/studyfrog-store/src/runs.rs	uid_of
 page	crates/studyfrog-store/src/scan.rs	StackConfigs
 page	crates/studyfrog-store/src/scan.rs	read_stack_configs
-page	crates/studyfrog-store/src/schedule.rs	MemRow
-page	crates/studyfrog-store/src/schedule.rs	all_sm2
-page	crates/studyfrog-store/src/schedule.rs	mem_of
-page	crates/studyfrog-store/src/schedule.rs	sm2_row
 page	crates/studyfrog-store/src/schedule_stacks.rs	Row
 page	crates/studyfrog-store/src/schedule_stacks.rs	read
 page	crates/studyfrog-store/src/schedule_stacks.rs	uid_of
