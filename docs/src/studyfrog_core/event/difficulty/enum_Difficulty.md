@@ -1,13 +1,14 @@
-# `difficulty_from_name`
+# `Difficulty`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_core`
-- **Source:** `src/event.rs:31`
+- **Source:** `src/event/difficulty.rs:6`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Parse a persisted difficulty name.
+How hard the user found an item, marked while it is on screen. Separate from the rating, which
+is about recall; this is about how the item felt.
 
 ## Notes
 

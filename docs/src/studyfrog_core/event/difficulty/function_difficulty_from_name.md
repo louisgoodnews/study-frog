@@ -1,13 +1,13 @@
-# `difficulty_name`
+# `difficulty_from_name`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/event.rs:22`
+- **Source:** `src/event/difficulty.rs:25`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Persisted and displayed name of a difficulty mark.
+Parse a persisted difficulty name.
 
 ## Notes
 

@@ -7,6 +7,7 @@ mod classroom;
 mod classroom_assign;
 mod classroom_sources;
 mod classroom_status;
+mod classroom_turn_in;
 mod diary;
 mod exam;
 mod library;
