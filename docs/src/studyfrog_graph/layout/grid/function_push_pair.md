@@ -1,13 +1,13 @@
-# `render`
+# `push_pair`
 
 - **Kind:** function
-- **Crate:** `studyfrog_config`
-- **Source:** `src/app_appearance.rs:135`
-- **Visibility:** `pub(crate)`
+- **Crate:** `studyfrog_graph`
+- **Source:** `src/layout/grid.rs:55`
+- **Visibility:** private
 
 ## Purpose
 
-The table as text, or nothing when every setting is the default.
+Push one pair of nodes apart by the smooth window force, when they are closer than the cutoff.
 
 ## Notes
 
