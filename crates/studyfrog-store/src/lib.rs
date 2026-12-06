@@ -86,6 +86,7 @@ mod schema_timetable;
 mod schema_typed;
 pub mod sessions;
 pub mod settings;
+mod settings_daily;
 pub mod stack_scope;
 pub mod stackcfg;
 pub mod stackmap;
