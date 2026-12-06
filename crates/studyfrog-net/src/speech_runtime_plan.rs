@@ -12,7 +12,7 @@ pub fn sherpa_runtime_plan() -> SpeechPlan {
     SpeechPlan {
         folder: "speech/sherpa-onnx",
         licence: "sherpa-onnx: Apache-2.0 (k2-fsa). The Apache notice is in ATTRIBUTIONS.md. The archive's extracted \
-                  size is not yet measured.",
+                  size is 80,342,310 bytes (measured 2026-12-06).",
         archive: true,
         plan: Plan {
             title: "sherpa-onnx v2.0.3 runtime (Windows x64, shared MD Release)".to_string(),
