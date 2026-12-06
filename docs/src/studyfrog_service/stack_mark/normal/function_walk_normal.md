@@ -1,13 +1,13 @@
-# `list_normal_folders`
+# `walk_normal`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/stack_mark.rs:145`
-- **Visibility:** `pub`
+- **Source:** `src/stack_mark/normal.rs:19`
+- **Visibility:** private
 
 ## Purpose
 
-List relative directory paths in the vault that are normal folders (not marked with `_stack.md`).
+Add the normal folders under `dir` to `out`, relative to `root`; hidden folders and `wiki` are skipped.
 
 ## Notes
 
