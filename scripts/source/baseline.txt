@@ -2721,7 +2721,6 @@ lines	crates/studyfrog-store/tests/reindex.rs	231
 lines	crates/studyfrog-store/tests/runs.rs	239
 lines	crates/studyfrog-store/tests/schedule_settings.rs	210
 lines	crates/studyfrog-store/tests/stack_config.rs	210
-lines	crates/studyfrog-store/tests/status.rs	169
 lines	crates/studyfrog-ui/src/achievements.rs	245
 lines	crates/studyfrog-ui/src/agent_run.rs	192
 lines	crates/studyfrog-ui/src/agent_types.rs	239
