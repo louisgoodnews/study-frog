@@ -18,11 +18,6 @@ doc	crates/studyfrog-agent/src/mcp_route.rs	resources_read
 doc	crates/studyfrog-agent/src/mcp_route.rs	text_error
 doc	crates/studyfrog-agent/src/mcp_route.rs	tools_call
 doc	crates/studyfrog-agent/src/mcp_route.rs	tools_list
-doc	crates/studyfrog-agent/src/mcp_stage.rs	date_of
-doc	crates/studyfrog-agent/src/mcp_stage.rs	diary_json
-doc	crates/studyfrog-agent/src/mcp_stage.rs	folders_of
-doc	crates/studyfrog-agent/src/mcp_stage.rs	ratings_of
-doc	crates/studyfrog-agent/src/mcp_stage.rs	session_json
 doc	crates/studyfrog-agent/src/settings.rs	RawProvider
 doc	crates/studyfrog-agent/src/settings.rs	RawProviders
 doc	crates/studyfrog-agent/src/settings.rs	RawSecrets
@@ -2384,8 +2379,6 @@ doc	tools/speech-spike/src/mel.rs	logstep
 doc	tools/speech-spike/src/mel.rs	mel_filters
 doc	tools/speech-spike/src/mel.rs	mel_to_hz
 lines	crates/studyfrog-agent/src/mcp_route.rs	247
-lines	crates/studyfrog-agent/src/mcp_stage.rs	224
-lines	crates/studyfrog-agent/src/mcp_types.rs	221
 lines	crates/studyfrog-agent/src/sidecar_types.rs	246
 lines	crates/studyfrog-agent/tests/sidecar_idle.rs	189
 lines	crates/studyfrog-agent/tests/sidecar_process.rs	240
@@ -3052,11 +3045,6 @@ page	crates/studyfrog-agent/src/mcp_route.rs	resources_read
 page	crates/studyfrog-agent/src/mcp_route.rs	text_error
 page	crates/studyfrog-agent/src/mcp_route.rs	tools_call
 page	crates/studyfrog-agent/src/mcp_route.rs	tools_list
-page	crates/studyfrog-agent/src/mcp_stage.rs	date_of
-page	crates/studyfrog-agent/src/mcp_stage.rs	diary_json
-page	crates/studyfrog-agent/src/mcp_stage.rs	folders_of
-page	crates/studyfrog-agent/src/mcp_stage.rs	ratings_of
-page	crates/studyfrog-agent/src/mcp_stage.rs	session_json
 page	crates/studyfrog-agent/src/settings.rs	RawProvider
 page	crates/studyfrog-agent/src/settings.rs	RawProviders
 page	crates/studyfrog-agent/src/settings.rs	RawSecrets

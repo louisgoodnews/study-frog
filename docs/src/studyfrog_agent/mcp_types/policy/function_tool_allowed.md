@@ -1,13 +1,13 @@
-# `McpPromptFn`
+# `tool_allowed`
 
-- **Kind:** type
+- **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_types.rs:63`
+- **Source:** `src/mcp_types/policy.rs:15`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Makes the messages of a prompt from its arguments.
+Whether the policy lets a tool with these annotations be listed and called.
 
 ## Notes
 

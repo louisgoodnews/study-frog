@@ -1,13 +1,13 @@
-# `McpPolicy`
+# `staged_json`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_types.rs:161`
+- **Source:** `src/mcp_stage/write.rs:65`
 - **Visibility:** `pub`
 
 ## Purpose
 
-What the server lets through without asking: changes and deletions are off unless allowed.
+The text of a staged proposal's file.
 
 ## Notes
 

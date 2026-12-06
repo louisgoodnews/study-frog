@@ -1,14 +1,13 @@
-# `tool_permitted`
+# `ratings_of`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_types.rs:211`
-- **Visibility:** `pub`
+- **Source:** `src/mcp_stage/fields.rs:17`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Whether the policy lets this tool be listed and called: a staging tool always may, since it
-changes nothing until the user applies what it staged.
+The `ratings` object as (scale, value) pairs; each value must be from 1 to 5.
 
 ## Notes
 
