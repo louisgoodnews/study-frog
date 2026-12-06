@@ -57,3 +57,11 @@ passes.
 
 Over-limit files remaining: 0 in `repo-lint`, 362 in `studyfrog-ui` (last, per DEC-0028), and 695 in the
 whole tree (695 `lines` entries, so every remaining over-limit file is still recorded).
+
+## Progress (2026-12-06, DEC-0028 burn-down, crates `studyfrog-board`, `studyfrog-candle`, `studyfrog-slm`, `studyfrog-srs`, `examples/studyfrog-ext-example`)
+
+In progress, one commit per crate, smallest first, in this order: `studyfrog-board` (2 `lines` entries:
+`model.rs`, `tests/board.rs`), `studyfrog-candle` (`tests/common/mod.rs`, `tests/minilm.rs`),
+`studyfrog-slm` (`src/score.rs`, `tests/score.rs`), `studyfrog-srs` (`src/optimizer.rs`,
+`tests/priority_slice.rs`), `examples/studyfrog-ext-example` (`src/delimited.rs`, `tests/example.rs`).
+GAP-009 stays open until `studyfrog-ui` is done as well.
