@@ -1,19 +1,20 @@
 //! Document serialization from PagedDocument into PDF bytes using lopdf.
 
 use lopdf::{Dictionary, Document, Object, ObjectId, Stream, StringFormat, dictionary};
-use studyfrog_md::blocks::Link;
 
 use super::geometry::content_box;
 use super::layout::LayoutOptions;
 use super::metrics::measure_str;
 use super::palette::{COLOR_BORDER_SUBTLE, COLOR_MUTED, rgb_to_floats};
 use super::pdf_fonts::register_fonts;
+use super::pdf_links::collect_page_links;
 use super::pdf_outline::build_pdf_outlines;
 use super::pdf_stream::build_page_content_stream;
-use super::primitives::{LayoutItem, LayoutPage, PagedDocument};
+use super::primitives::{LayoutPage, PagedDocument};
 use super::to_unicode::{bytes_to_pdf_hex, encode_text_winansi};
 use crate::error::PdfError;
 
+/// The running header (title) and footer (vault name, page number) of one page of a multi-page document.
 #[allow(clippy::too_many_arguments)]
 fn emit_header_footer(
     page: &LayoutPage,
@@ -67,83 +68,6 @@ fn emit_header_footer(
     }
 
     s.into_bytes()
-}
-
-fn collect_page_links(
-    page: &LayoutPage,
-    page_ids: &[ObjectId],
-    doc_layout: &PagedDocument,
-    doc: &mut Document,
-) -> Vec<Object> {
-    let mut annots = Vec::new();
-    let page_h = page.height;
-
-    for item in &page.items {
-        if let LayoutItem::Text(line) = item {
-            let mut cur_x = line.x;
-            for run in &line.runs {
-                if let Some(ref link) = run.link {
-                    let y_bottom = page_h - (line.y + line.height);
-                    let y_top = page_h - line.y;
-                    let rect = vec![
-                        (cur_x as i64).into(),
-                        (y_bottom as i64).into(),
-                        ((cur_x + run.width) as i64).into(),
-                        (y_top as i64).into(),
-                    ];
-
-                    match link {
-                        Link::Url(url) => {
-                            let annot = doc.add_object(dictionary! {
-                                "Type" => "Annot",
-                                "Subtype" => "Link",
-                                "Rect" => rect,
-                                "Border" => vec![0.into(), 0.into(), 0.into()],
-                                "A" => dictionary! {
-                                    "S" => "URI",
-                                    "URI" => Object::String(url.as_bytes().to_vec(), StringFormat::Literal),
-                                },
-                            });
-                            annots.push(Object::Reference(annot));
-                        }
-                        Link::Wiki(target) => {
-                            if let Some(dest) = doc_layout.headings.iter().find(|h| {
-                                h.title.eq_ignore_ascii_case(target)
-                                    && h.page_index < page_ids.len()
-                            }) {
-                                let target_page_id = page_ids[dest.page_index];
-                                let target_h = doc_layout
-                                    .pages
-                                    .get(dest.page_index)
-                                    .map_or(841.89, |p| p.height);
-                                let target_top = (target_h - dest.y).max(0.0);
-                                let annot = doc.add_object(dictionary! {
-                                    "Type" => "Annot",
-                                    "Subtype" => "Link",
-                                    "Rect" => rect,
-                                    "Border" => vec![0.into(), 0.into(), 0.into()],
-                                    "A" => dictionary! {
-                                        "S" => "GoTo",
-                                        "D" => vec![
-                                            Object::Reference(target_page_id),
-                                            "XYZ".into(),
-                                            54.into(),
-                                            (target_top as i64).into(),
-                                            Object::Null,
-                                        ],
-                                    },
-                                });
-                                annots.push(Object::Reference(annot));
-                            }
-                        }
-                        Link::Image(_) => {}
-                    }
-                }
-                cur_x += run.width;
-            }
-        }
-    }
-    annots
 }
 
 /// Serialize a [`PagedDocument`] into valid PDF bytes using `lopdf`.

@@ -1,12 +1,14 @@
 //! Changing pages: build a new PDF from pages of others (reorder, delete, rotate, merge, split) and
 //! edit the document properties. The original bytes are never changed; the result is always new.
 
-use lopdf::{Dictionary, Object, StringFormat};
 use pdf_oxide::editor::DocumentEditor;
 
 use crate::PdfBytes;
 use crate::error::PdfError;
 use crate::limits::{FILE_TIME_LIMIT_SECS, MAX_PAGES, check_size, guarded_for};
+
+pub use crate::edit_props::{pdf_set_properties, pdf_text_object, write_properties};
+pub use crate::edit_ranges::{parse_page_ranges, pdf_extract_ranges};
 
 /// One page of the new file: a page of one of the source files, turned clockwise by `rotate` degrees.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -30,7 +32,8 @@ pub struct Properties {
     pub subject: Option<String>,
 }
 
-fn bad(e: impl std::fmt::Display) -> PdfError {
+/// Wrap a library error as an invalid-file error.
+pub(crate) fn bad(e: impl std::fmt::Display) -> PdfError {
     PdfError::Invalid(e.to_string())
 }
 
@@ -96,97 +99,4 @@ pub fn pdf_build(sources: &[PdfBytes], plan: &[PageSpec]) -> Result<Vec<u8>, Pdf
         }
         tidy(&editor.save_to_bytes().map_err(bad)?)
     })
-}
-
-/// Ranges such as `1-3, 5` (pages counted from 1) as 0-based inclusive ranges; each must lie inside
-/// `1..=page_count`.
-pub fn parse_page_ranges(text: &str, page_count: usize) -> Result<Vec<(usize, usize)>, String> {
-    let mut out = Vec::new();
-    for part in text.split(',').map(str::trim).filter(|p| !p.is_empty()) {
-        let (a, b) = part
-            .split_once('-')
-            .map_or((part, part), |(a, b)| (a.trim(), b.trim()));
-        let num = |s: &str| {
-            s.parse::<usize>()
-                .map_err(|_| format!("\"{part}\" is not a page or a range like 2-5"))
-        };
-        let (a, b) = (num(a)?, num(b)?);
-        if a == 0 || b < a || b > page_count {
-            return Err(format!("\"{part}\" is outside the pages 1 to {page_count}"));
-        }
-        out.push((a - 1, b - 1));
-    }
-    if out.is_empty() {
-        return Err("Type the pages to keep, for example 1-3, 7".to_owned());
-    }
-    Ok(out)
-}
-
-/// Pages `ranges` of one file, in order, as a new PDF.
-pub fn pdf_extract_ranges(
-    bytes: &PdfBytes,
-    ranges: &[(usize, usize)],
-) -> Result<Vec<u8>, PdfError> {
-    let plan: Vec<PageSpec> = ranges
-        .iter()
-        .flat_map(|(a, b)| {
-            (*a..=*b).map(|page| PageSpec {
-                source: 0,
-                page,
-                rotate: 0,
-            })
-        })
-        .collect();
-    pdf_build(std::slice::from_ref(bytes), &plan)
-}
-
-/// A PDF text string for `s`.
-pub fn pdf_text_object(s: &str) -> Object {
-    if s.is_ascii() {
-        return Object::String(s.as_bytes().to_vec(), StringFormat::Literal);
-    }
-    let mut v = vec![0xFE, 0xFF];
-    v.extend(s.encode_utf16().flat_map(u16::to_be_bytes));
-    Object::String(v, StringFormat::Literal)
-}
-
-/// Set title, author or subject; the rest of the file is kept as it is.
-pub fn pdf_set_properties(bytes: &PdfBytes, props: &Properties) -> Result<Vec<u8>, PdfError> {
-    check_size(bytes)?;
-    let (bytes, props) = (bytes.clone(), props.clone());
-    guarded_for(FILE_TIME_LIMIT_SECS, move || {
-        let mut doc = lopdf::Document::load_mem(&bytes).map_err(bad)?;
-        write_properties(&mut doc, &props)?;
-        let mut out = Vec::new();
-        doc.save_to(&mut out).map_err(bad)?;
-        Ok(out)
-    })
-}
-
-/// Put `props` into the document's Info dictionary, creating it when there is none.
-pub fn write_properties(doc: &mut lopdf::Document, props: &Properties) -> Result<(), PdfError> {
-    let id = match doc
-        .trailer
-        .get(b"Info")
-        .ok()
-        .and_then(|o| o.as_reference().ok())
-    {
-        Some(id) => id,
-        None => {
-            let id = doc.add_object(Dictionary::new());
-            doc.trailer.set("Info", Object::Reference(id));
-            id
-        }
-    };
-    let info = doc.get_dictionary_mut(id).map_err(bad)?;
-    for (key, value) in [
-        ("Title", &props.title),
-        ("Author", &props.author),
-        ("Subject", &props.subject),
-    ] {
-        if let Some(v) = value {
-            info.set(key, pdf_text_object(v.trim()));
-        }
-    }
-    Ok(())
 }
