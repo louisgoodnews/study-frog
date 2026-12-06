@@ -1,13 +1,13 @@
-# `Reason`
+# `item_records`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/reading.rs:142`
+- **Source:** `src/reading/record.rs:21`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Why a rating is suggested.
+One record per item, in order of first appearance.
 
 ## Notes
 

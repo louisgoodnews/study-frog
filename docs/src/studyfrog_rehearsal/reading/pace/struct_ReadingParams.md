@@ -1,13 +1,13 @@
-# `DEFAULT_WPM`
+# `ReadingParams`
 
-- **Kind:** const
+- **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/reading.rs:39`
+- **Source:** `src/reading/pace.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The default baseline speed.
+The assumed reading behaviour.
 
 ## Notes
 

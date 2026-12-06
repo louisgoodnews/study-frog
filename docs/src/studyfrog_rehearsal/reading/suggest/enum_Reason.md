@@ -1,13 +1,13 @@
-# `expected_ms`
+# `Reason`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/reading.rs:71`
+- **Source:** `src/reading/suggest.rs:10`
 - **Visibility:** `pub`
 
 ## Purpose
 
-How long `words` words should take to read at the baseline speed.
+Why a rating is suggested.
 
 ## Notes
 

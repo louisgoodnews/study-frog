@@ -1,13 +1,13 @@
-# `ItemRecord`
+# `expected_ms`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/reading.rs:78`
+- **Source:** `src/reading/pace.rs:63`
 - **Visibility:** `pub`
 
 ## Purpose
 
-What the log says about one item in a run (the last values win when an item came back).
+How long `words` words should take to read at the baseline speed.
 
 ## Notes
 

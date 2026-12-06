@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/reading.rs:42`
+- **Source:** `src/reading/pace.rs:34`
 - **Visibility:** `pub`
 
 ## Purpose
