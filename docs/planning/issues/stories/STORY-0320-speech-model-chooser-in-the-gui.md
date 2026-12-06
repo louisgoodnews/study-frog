@@ -2,8 +2,8 @@
 id: STORY-0320
 type: story
 title: "Let the user choose the speech-to-text model in the GUI, Parakeet recommended, Whisper as alternative and fallback"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 epic: EPIC-083
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: []
 duplicate_of: null
 references: [docs/decisions/DEC-0035-speech-model-choice-in-the-gui.md, docs/decisions/DEC-0030-speech-runtime-and-models.md, docs/decisions/DEC-0034-whisper-small-int8-for-first-release.md]
-commits: []
+commits: [5a3dfc68]
 pull_requests: []
 labels: [speech, ui, setup]
 estimate: 3
