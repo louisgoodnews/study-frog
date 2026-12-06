@@ -1,6 +1,6 @@
 # DEC-0041: The sherpa-onnx runtime is one archive unpacked into `speech/sherpa-onnx`; the library path is set per platform
 
-- **Status:** proposed (the coordinator accepts or rejects it with STORY-0325)
+- **Status:** accepted
 - **Date:** 2026-12-06
 - **Decided by:** the implementer of STORY-0325, under ADR 0016, DEC-0030, DEC-0037 and DEC-0038
 - **Research:** the implementation of STORY-0325 (`crates/studyfrog-net/src/speech_runtime_plan.rs`, `runtime_unpack.rs`,
@@ -36,6 +36,7 @@
 
 - Speech-to-text and read-aloud find the runtime at one path on Windows; the app does not yet build the paths (STORY-0322
   and STORY-0324 left that open).
+- Placement follows DEC-0038 (the models folder), not the app home named in DEC-0040 item 4.
 - The extracted size is not known. `ATTRIBUTIONS.md` keeps "extracted size unknown" until the archive is measured.
 - The Windows end-to-end check (a transcription through the real runtime) is by hand on the reference machine and is
   not done.
