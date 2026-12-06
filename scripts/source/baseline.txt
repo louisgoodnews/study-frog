@@ -2996,7 +2996,6 @@ lines	crates/studyfrog-ui/tests/control_homework.rs	174
 lines	crates/studyfrog-ui/tests/control_parse.rs	223
 lines	crates/studyfrog-ui/tests/control_screens.rs	246
 lines	crates/studyfrog-ui/tests/control_session.rs	187
-lines	crates/studyfrog-ui/tests/control_socket.rs	156
 lines	crates/studyfrog-ui/tests/control_state.rs	199
 lines	crates/studyfrog-ui/tests/control_ui.rs	156
 lines	crates/studyfrog-ui/tests/create_dialog_layout.rs	193
@@ -3017,7 +3016,6 @@ lines	crates/studyfrog-ui/tests/graph_ui.rs	163
 lines	crates/studyfrog-ui/tests/help_ui.rs	192
 lines	crates/studyfrog-ui/tests/history.rs	208
 lines	crates/studyfrog-ui/tests/home.rs	249
-lines	crates/studyfrog-ui/tests/home_columns.rs	155
 lines	crates/studyfrog-ui/tests/homework_screen.rs	250
 lines	crates/studyfrog-ui/tests/images.rs	211
 lines	crates/studyfrog-ui/tests/import_exec.rs	176
@@ -3029,7 +3027,6 @@ lines	crates/studyfrog-ui/tests/library_search.rs	182
 lines	crates/studyfrog-ui/tests/match_debrief_ui.rs	246
 lines	crates/studyfrog-ui/tests/mcp_authoring.rs	225
 lines	crates/studyfrog-ui/tests/mcp_client_ui.rs	247
-lines	crates/studyfrog-ui/tests/mcp_common/mod.rs	155
 lines	crates/studyfrog-ui/tests/mcp_reports.rs	186
 lines	crates/studyfrog-ui/tests/mcp_staged_ui.rs	166
 lines	crates/studyfrog-ui/tests/mcp_vault.rs	162
