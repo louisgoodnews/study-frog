@@ -1,13 +1,13 @@
-# `plan_total`
+# `ExamFormatMix`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:82`
+- **Source:** `src/exam_format_mix/types.rs:34`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Sum of all format counts in `plan`.
+User-configured item format mix for mock exam generation.
 
 ## Notes
 

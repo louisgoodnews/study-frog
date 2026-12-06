@@ -1,13 +1,13 @@
-# `validate_format_mix`
+# `plan_total`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:120`
+- **Source:** `src/exam_format_mix/plan.rs:33`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Validate a user-configured [`ExamFormatMix`].
+Sum of all format counts in `plan`.
 
 ## Notes
 

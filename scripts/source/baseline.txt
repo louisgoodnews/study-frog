@@ -349,8 +349,6 @@ doc	crates/studyfrog-rehearsal/src/case_study.rs	norm
 doc	crates/studyfrog-rehearsal/src/clock.rs	elapsed_ms
 doc	crates/studyfrog-rehearsal/src/curriculum.rs	is_definition
 doc	crates/studyfrog-rehearsal/src/curriculum.rs	with_terms
-doc	crates/studyfrog-rehearsal/src/curriculum_build.rs	accept_format
-doc	crates/studyfrog-rehearsal/src/exam_format_mix.rs	ensure_each_enabled_has_one
 doc	crates/studyfrog-rehearsal/src/formula_gen.rs	round_to
 doc	crates/studyfrog-rehearsal/src/match_debrief.rs	build_confusions
 doc	crates/studyfrog-rehearsal/src/match_debrief.rs	count_clean_pairs
@@ -2496,8 +2494,6 @@ lines	crates/studyfrog-pdf/tests/cache.rs	238
 lines	crates/studyfrog-pdf/tests/crop.rs	163
 lines	crates/studyfrog-pdf/tests/edit.rs	250
 lines	crates/studyfrog-pdf/tests/pdf_writer.rs	195
-lines	crates/studyfrog-rehearsal/src/curriculum_build.rs	236
-lines	crates/studyfrog-rehearsal/src/exam_format_mix.rs	210
 lines	crates/studyfrog-rehearsal/src/learn_graph.rs	204
 lines	crates/studyfrog-rehearsal/src/match_debrief.rs	238
 lines	crates/studyfrog-rehearsal/src/match_mode.rs	245
@@ -3403,8 +3399,6 @@ page	crates/studyfrog-rehearsal/src/case_study.rs	norm
 page	crates/studyfrog-rehearsal/src/clock.rs	elapsed_ms
 page	crates/studyfrog-rehearsal/src/curriculum.rs	is_definition
 page	crates/studyfrog-rehearsal/src/curriculum.rs	with_terms
-page	crates/studyfrog-rehearsal/src/curriculum_build.rs	accept_format
-page	crates/studyfrog-rehearsal/src/exam_format_mix.rs	ensure_each_enabled_has_one
 page	crates/studyfrog-rehearsal/src/formula_gen.rs	round_to
 page	crates/studyfrog-rehearsal/src/match_debrief.rs	build_confusions
 page	crates/studyfrog-rehearsal/src/match_debrief.rs	count_clean_pairs

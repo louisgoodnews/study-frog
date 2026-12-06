@@ -1,13 +1,13 @@
-# `legacy_plan`
+# `FormatPlan`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:99`
+- **Source:** `src/exam_format_mix/types.rs:51`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Legacy 40/30/30 plan across OpenQuestion, CaseScenario, and Calculation.
+Resolved exact question counts per format, indexed by `format_index`.
 
 ## Notes
 

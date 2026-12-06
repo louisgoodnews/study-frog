@@ -1,13 +1,13 @@
-# `FormatAllocation`
+# `GeneratedQuestion`
 
 - **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:23`
+- **Source:** `src/curriculum_build/types.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Per-format enable toggle and count or weight value.
+One question as generated (by the model or a template), before it is filtered.
 
 ## Notes
 

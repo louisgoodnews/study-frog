@@ -1,13 +1,13 @@
-# `resolve_format_plan`
+# `plan_count`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:165`
+- **Source:** `src/exam_format_mix/plan.rs:23`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Resolve `mix` into exact per-format counts using Hamilton's largest-remainder method for weights.
+Read the planned count for `format` from `plan`.
 
 ## Notes
 

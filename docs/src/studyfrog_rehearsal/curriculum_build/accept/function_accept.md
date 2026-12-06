@@ -1,13 +1,13 @@
-# `FormatPlan`
+# `accept`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:51`
+- **Source:** `src/curriculum_build/accept.rs:12`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Resolved exact question counts per format, indexed by [`format_index`].
+Why a generated question is rejected, or `Ok` when the notes and format rules support it.
 
 ## Notes
 

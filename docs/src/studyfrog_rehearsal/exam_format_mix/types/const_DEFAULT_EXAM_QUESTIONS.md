@@ -1,13 +1,13 @@
-# `ExamFormatMix`
+# `DEFAULT_EXAM_QUESTIONS`
 
-- **Kind:** struct
+- **Kind:** const
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/exam_format_mix.rs:34`
+- **Source:** `src/exam_format_mix/types.rs:9`
 - **Visibility:** `pub`
 
 ## Purpose
 
-User-configured item format mix for mock exam generation.
+Default total question count for a generated mock exam.
 
 ## Notes
 
