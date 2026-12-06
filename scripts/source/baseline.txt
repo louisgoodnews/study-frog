@@ -219,8 +219,6 @@ doc	crates/studyfrog-md/src/comments.rs	RawComment
 doc	crates/studyfrog-md/src/comments.rs	RawCommentsWrapper
 doc	crates/studyfrog-md/src/comments.rs	entries
 doc	crates/studyfrog-md/src/comments.rs	entries_mut
-doc	crates/studyfrog-md/src/doc.rs	COMMON
-doc	crates/studyfrog-md/src/doc.rs	DIARY_OWN
 doc	crates/studyfrog-md/src/extra.rs	entries
 doc	crates/studyfrog-md/src/extra.rs	entries_mut
 doc	crates/studyfrog-md/src/fence.rs	is_fence
@@ -2442,7 +2440,6 @@ lines	crates/studyfrog-graph/tests/layout.rs	172
 lines	crates/studyfrog-graph/tests/quadtree.rs	196
 lines	crates/studyfrog-md/src/blocks_build.rs	241
 lines	crates/studyfrog-md/src/build_diary.rs	249
-lines	crates/studyfrog-md/src/doc.rs	232
 lines	crates/studyfrog-md/tests/blocks.rs	230
 lines	crates/studyfrog-md/tests/diary.rs	210
 lines	crates/studyfrog-md/tests/parse.rs	229
@@ -3258,8 +3255,6 @@ page	crates/studyfrog-md/src/comments.rs	RawComment
 page	crates/studyfrog-md/src/comments.rs	RawCommentsWrapper
 page	crates/studyfrog-md/src/comments.rs	entries
 page	crates/studyfrog-md/src/comments.rs	entries_mut
-page	crates/studyfrog-md/src/doc.rs	COMMON
-page	crates/studyfrog-md/src/doc.rs	DIARY_OWN
 page	crates/studyfrog-md/src/extra.rs	entries
 page	crates/studyfrog-md/src/extra.rs	entries_mut
 page	crates/studyfrog-md/src/fence.rs	is_fence

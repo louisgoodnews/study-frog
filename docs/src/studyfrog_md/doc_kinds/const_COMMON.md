@@ -1,13 +1,13 @@
-# `doc_kind`
+# `COMMON`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_md`
-- **Source:** `src/doc.rs:162`
-- **Visibility:** `pub`
+- **Source:** `src/doc_kinds.rs:56`
+- **Visibility:** private
 
 ## Purpose
 
-The kind of a parsed document.
+Front-matter keys every kind understands.
 
 ## Notes
 

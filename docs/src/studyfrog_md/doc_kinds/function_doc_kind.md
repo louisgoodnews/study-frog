@@ -1,13 +1,13 @@
-# `Kind`
+# `doc_kind`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/doc.rs:124`
+- **Source:** `src/doc_kinds.rs:45`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The `kind` front-matter value.
+The kind of a parsed document.
 
 ## Notes
 
