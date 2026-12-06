@@ -2125,7 +2125,6 @@ doc	crates/studyfrog-ui/src/view/notifications.rs	empty_text
 doc	crates/studyfrog-ui/src/view/notifications.rs	filter_bar
 doc	crates/studyfrog-ui/src/view/notifications.rs	row
 doc	crates/studyfrog-ui/src/view/notifications.rs	send
-doc	crates/studyfrog-ui/src/view/occlusion_edit.rs	canvas
 doc	crates/studyfrog-ui/src/view/occlusion_edit.rs	selected_row
 doc	crates/studyfrog-ui/src/view/occlusion_edit.rs	set
 doc	crates/studyfrog-ui/src/view/occlusion_edit.rs	unit
@@ -2245,7 +2244,6 @@ doc	crates/studyfrog-ui/src/view/reports_workload.rs	row
 doc	crates/studyfrog-ui/src/view/reports_workload.rs	sum
 doc	crates/studyfrog-ui/src/view/run.rs	HINTS
 doc	crates/studyfrog-ui/src/view/run.rs	act
-doc	crates/studyfrog-ui/src/view/run.rs	shortcuts
 doc	crates/studyfrog-ui/src/view/run_card.rs	MARKS
 doc	crates/studyfrog-ui/src/view/run_card.rs	RATINGS
 doc	crates/studyfrog-ui/src/view/run_card.rs	act
@@ -2920,7 +2918,6 @@ lines	crates/studyfrog-ui/src/view/modal_size.rs	169
 lines	crates/studyfrog-ui/src/view/modal_transfer.rs	247
 lines	crates/studyfrog-ui/src/view/modal_transfer_preview.rs	165
 lines	crates/studyfrog-ui/src/view/navbar.rs	232
-lines	crates/studyfrog-ui/src/view/occlusion_edit.rs	156
 lines	crates/studyfrog-ui/src/view/pdf.rs	182
 lines	crates/studyfrog-ui/src/view/pdf_arrange.rs	248
 lines	crates/studyfrog-ui/src/view/pdf_extract.rs	197
@@ -2937,7 +2934,6 @@ lines	crates/studyfrog-ui/src/view/reports_cognitive_charts.rs	168
 lines	crates/studyfrog-ui/src/view/reports_habits.rs	221
 lines	crates/studyfrog-ui/src/view/reports_leeches.rs	163
 lines	crates/studyfrog-ui/src/view/reports_workload.rs	164
-lines	crates/studyfrog-ui/src/view/run.rs	156
 lines	crates/studyfrog-ui/src/view/run_card.rs	230
 lines	crates/studyfrog-ui/src/view/run_card/choice.rs	197
 lines	crates/studyfrog-ui/src/view/run_card/parts.rs	194
@@ -5199,7 +5195,6 @@ page	crates/studyfrog-ui/src/view/notifications.rs	empty_text
 page	crates/studyfrog-ui/src/view/notifications.rs	filter_bar
 page	crates/studyfrog-ui/src/view/notifications.rs	row
 page	crates/studyfrog-ui/src/view/notifications.rs	send
-page	crates/studyfrog-ui/src/view/occlusion_edit.rs	canvas
 page	crates/studyfrog-ui/src/view/occlusion_edit.rs	selected_row
 page	crates/studyfrog-ui/src/view/occlusion_edit.rs	set
 page	crates/studyfrog-ui/src/view/occlusion_edit.rs	unit
@@ -5319,7 +5314,6 @@ page	crates/studyfrog-ui/src/view/reports_workload.rs	row
 page	crates/studyfrog-ui/src/view/reports_workload.rs	sum
 page	crates/studyfrog-ui/src/view/run.rs	HINTS
 page	crates/studyfrog-ui/src/view/run.rs	act
-page	crates/studyfrog-ui/src/view/run.rs	shortcuts
 page	crates/studyfrog-ui/src/view/run_card.rs	MARKS
 page	crates/studyfrog-ui/src/view/run_card.rs	RATINGS
 page	crates/studyfrog-ui/src/view/run_card.rs	act

@@ -1,13 +1,13 @@
-# `exam_shortcuts`
+# `canvas`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/run.rs:139`
-- **Visibility:** private
+- **Source:** `src/view/occlusion_edit/canvas.rs:12`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-An exam answers to P (pause and resume) and C (comments drawer) only: no reveal, skip, marks or ratings, and Esc does not stop it.
+The picture the masks sit on, with the drags and clicks that draw, move, resize and select them.
 
 ## Notes
 
