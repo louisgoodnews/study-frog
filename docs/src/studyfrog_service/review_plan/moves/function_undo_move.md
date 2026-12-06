@@ -1,13 +1,13 @@
-# `run_formats_of`
+# `undo_move`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/format_compare.rs:119`
+- **Source:** `src/review_plan/moves.rs:98`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The format each item of a run is presented in, for the items the run compares.
+Put the due dates back as a move found them.
 
 ## Notes
 

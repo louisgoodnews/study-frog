@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/review_plan.rs:105`
+- **Source:** `src/review_plan/moves.rs:36`
 - **Visibility:** private
 
 ## Purpose

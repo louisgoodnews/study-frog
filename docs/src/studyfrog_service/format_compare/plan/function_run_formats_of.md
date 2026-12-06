@@ -1,13 +1,13 @@
-# `Moved`
+# `run_formats_of`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/review_plan.rs:33`
+- **Source:** `src/format_compare/plan.rs:15`
 - **Visibility:** `pub`
 
 ## Purpose
 
-What a move did.
+The format each item of a run is presented in, for the items the run compares.
 
 ## Notes
 

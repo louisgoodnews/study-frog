@@ -1,13 +1,13 @@
-# `Prior`
+# `Moved`
 
 - **Kind:** struct
 - **Crate:** `studyfrog_service`
-- **Source:** `src/review_plan.rs:22`
+- **Source:** `src/review_plan/moves.rs:26`
 - **Visibility:** `pub`
 
 ## Purpose
 
-An item's due dates before a move, to put back.
+What a move did.
 
 ## Notes
 
