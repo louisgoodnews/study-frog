@@ -4,6 +4,14 @@
 
 use crate::time::UnixMs;
 
+mod days;
+mod grid;
+mod text;
+
+pub use days::{civil_from_days, days_from_civil, days_in_month};
+pub use grid::{add_months, month_grid};
+pub use text::{format_date, format_minute, parse_date, parse_minute};
+
 const MS_PER_MINUTE: i64 = 60_000;
 const MS_PER_DAY: i64 = 86_400_000;
 
@@ -53,40 +61,6 @@ pub fn weekday_index(w: Weekday) -> u8 {
     w as u8
 }
 
-/// Days since 1970-01-01 for a proleptic Gregorian date.
-pub fn days_from_civil(y: i64, m: i64, d: i64) -> i64 {
-    let y = if m <= 2 { y - 1 } else { y };
-    let era = y.div_euclid(400);
-    let yoe = y - era * 400;
-    let doy = (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + d - 1;
-    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-    era * 146_097 + doe - 719_468
-}
-
-/// Inverse of [`days_from_civil`]: (year, month, day).
-pub fn civil_from_days(z: i64) -> (i64, i64, i64) {
-    let z = z + 719_468;
-    let era = z.div_euclid(146_097);
-    let doe = z - era * 146_097;
-    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-    let mp = (5 * doy + 2) / 153;
-    let d = doy - (153 * mp + 2) / 5 + 1;
-    let m = if mp < 10 { mp + 3 } else { mp - 9 };
-    (yoe + era * 400 + i64::from(m <= 2), m, d)
-}
-
-/// Days in a month of a year.
-pub fn days_in_month(year: i64, month: i64) -> i64 {
-    let leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
-    match month {
-        2 if leap => 29,
-        2 => 28,
-        4 | 6 | 9 | 11 => 30,
-        _ => 31,
-    }
-}
-
 /// A validated date, or `None` (month 13, 30 February, ...).
 pub fn date_new(year: i32, month: u8, day: u8) -> Option<Date> {
     let ok = (1..=12).contains(&month)
@@ -126,30 +100,6 @@ pub fn weekday(d: Date) -> Weekday {
     WEEKDAYS[(date_to_days(d) + 3).rem_euclid(7) as usize]
 }
 
-/// `d` moved `months` months forward keeping the day of the month; `None` when that month has no
-/// such day (31 January plus one month).
-pub fn add_months(d: Date, months: i64) -> Option<Date> {
-    let index = i64::from(d.year) * 12 + i64::from(d.month) - 1 + months;
-    date_new(
-        index.div_euclid(12) as i32,
-        (index.rem_euclid(12) + 1) as u8,
-        d.day,
-    )
-}
-
-/// The 42 dates (six weeks) of a month view starting on `week_start`.
-pub fn month_grid(year: i32, month: u8, week_start: Weekday) -> [Date; 42] {
-    let first = Date {
-        year,
-        month,
-        day: 1,
-    };
-    let back = (i64::from(weekday_index(weekday(first))) - i64::from(weekday_index(week_start)))
-        .rem_euclid(7);
-    let start = add_days(first, -back);
-    std::array::from_fn(|i| add_days(start, i as i64))
-}
-
 /// A wall-clock minute of the day (0 to 1439) on a date.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct LocalTime {
@@ -174,42 +124,4 @@ pub fn utc_to_local(at: UnixMs, offset_minutes: i32) -> LocalTime {
         date: date_from_days(days),
         minute,
     }
-}
-
-/// `YYYY-MM-DD`.
-pub fn format_date(d: Date) -> String {
-    format!("{:04}-{:02}-{:02}", d.year, d.month, d.day)
-}
-
-/// Parse `YYYY-MM-DD` (four-digit year); `None` for anything else or a date that does not exist.
-pub fn parse_date(text: &str) -> Option<Date> {
-    let b = text.as_bytes();
-    let digits = |r: std::ops::Range<usize>| -> Option<u32> {
-        let s = text.get(r)?;
-        s.bytes()
-            .all(|c| c.is_ascii_digit())
-            .then(|| s.parse().ok())
-            .flatten()
-    };
-    let ok = b.len() == 10 && b[4] == b'-' && b[7] == b'-';
-    if !ok {
-        return None;
-    }
-    date_new(
-        i32::try_from(digits(0..4)?).ok()?,
-        u8::try_from(digits(5..7)?).ok()?,
-        u8::try_from(digits(8..10)?).ok()?,
-    )
-}
-
-/// `HH:MM` for minutes since midnight.
-pub fn format_minute(minute: u16) -> String {
-    format!("{:02}:{:02}", minute / 60, minute % 60)
-}
-
-/// Parse `HH:MM` (24-hour) into minutes since midnight.
-pub fn parse_minute(text: &str) -> Option<u16> {
-    let (h, m) = text.trim().split_once(':')?;
-    let (h, m): (u16, u16) = (h.parse().ok()?, m.parse().ok()?);
-    (h < 24 && m < 60 && text.trim().len() <= 5).then_some(h * 60 + m)
 }
