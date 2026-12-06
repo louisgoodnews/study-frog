@@ -1,14 +1,13 @@
-# `bootstrap_ci`
+# `format_line`
 
 - **Kind:** function
 - **Crate:** `repo_lint`
-- **Source:** `src/bench_compare.rs:94`
+- **Source:** `src/bench_compare/report.rs:16`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Bootstrap 95% interval of median(new) / median(base), each side resampled with replacement.
-Seeded, so the same input always gives the same interval.
+One line for humans and for the release notes.
 
 ## Notes
 

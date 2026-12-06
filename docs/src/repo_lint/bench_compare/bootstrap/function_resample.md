@@ -1,13 +1,13 @@
-# `spread`
+# `resample`
 
 - **Kind:** function
 - **Crate:** `repo_lint`
-- **Source:** `src/bench_compare.rs:77`
-- **Visibility:** `pub`
+- **Source:** `src/bench_compare/bootstrap.rs:26`
+- **Visibility:** private
 
 ## Purpose
 
-Run-to-run spread: (max - min) / mean. The same definition as `scripts/bench-spread.sh`.
+One bootstrap sample: `xs.len()` values drawn from `xs` with replacement.
 
 ## Notes
 

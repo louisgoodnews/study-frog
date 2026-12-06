@@ -1,13 +1,13 @@
-# `run`
+# `verdict_label`
 
 - **Kind:** function
 - **Crate:** `repo_lint`
-- **Source:** `src/bench_compare.rs:186`
+- **Source:** `src/bench_compare/report.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Reads two run files and compares them.
+Lower-case name of a verdict, as printed in the summary line.
 
 ## Notes
 

@@ -1,6 +1,11 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::float_cmp)]
 
-use super::*;
+use super::bootstrap::bootstrap_ci;
+use super::compare::compare;
+use super::input::parse_samples;
+use super::report::format_line;
+use super::stats::{needs_ten_runs, spread};
+use super::verdict::Verdict;
 
 const TIGHT: [f64; 5] = [100.0, 101.0, 99.0, 100.0, 100.0];
 

@@ -1,13 +1,13 @@
-# `next_index`
+# `run`
 
 - **Kind:** function
 - **Crate:** `repo_lint`
-- **Source:** `src/bench_compare.rs:114`
-- **Visibility:** private
+- **Source:** `src/bench_compare/input.rs:29`
+- **Visibility:** `pub`
 
 ## Purpose
 
-xorshift64* step, returning an index below `len`. `state` must not be zero.
+Reads two run files and compares them.
 
 ## Notes
 

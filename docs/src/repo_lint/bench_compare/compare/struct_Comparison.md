@@ -1,13 +1,13 @@
-# `compare`
+# `Comparison`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `repo_lint`
-- **Source:** `src/bench_compare.rs:139`
+- **Source:** `src/bench_compare/compare.rs:10`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Compares a new side against its baseline. Each side is the medians of its runs, in ns.
+Everything a verdict was based on, kept for reporting.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `parse_samples`
+# `Verdict`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `repo_lint`
-- **Source:** `src/bench_compare.rs:45`
+- **Source:** `src/bench_compare/verdict.rs:5`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Parses one median per line; rejects anything that is not a positive, finite time.
+The three outcomes of a comparison.
 
 ## Notes
 

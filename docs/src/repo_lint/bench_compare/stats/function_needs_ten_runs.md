@@ -1,13 +1,13 @@
-# `median`
+# `needs_ten_runs`
 
 - **Kind:** function
 - **Crate:** `repo_lint`
-- **Source:** `src/bench_compare.rs:65`
+- **Source:** `src/bench_compare/stats.rs:29`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Median of the values; NaN for an empty slice.
+True when a side with fewer than `TEN_RUNS` runs has spread above `REPEAT_SPREAD`.
 
 ## Notes
 

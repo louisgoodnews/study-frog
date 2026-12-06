@@ -2392,14 +2392,6 @@ doc	examples/studyfrog-ext-example/src/delimited.rs	normalize_row
 doc	examples/studyfrog-ext-example/src/delimited.rs	parse_rows
 doc	examples/studyfrog-ext-example/src/delimited.rs	parse_tags
 doc	examples/studyfrog-ext-example/src/delimited.rs	sniff_delimiter
-doc	tools/repo-lint/src/bench_compare.rs	Comparison
-doc	tools/repo-lint/src/bench_compare.rs	RESAMPLES
-doc	tools/repo-lint/src/bench_compare.rs	SEED
-doc	tools/repo-lint/src/bench_compare.rs	Verdict
-doc	tools/repo-lint/src/bench_compare.rs	parse_one
-doc	tools/repo-lint/src/bench_compare.rs	percentile
-doc	tools/repo-lint/src/bench_compare.rs	resample
-doc	tools/repo-lint/src/bench_compare.rs	verdict_label
 doc	tools/repo-lint/src/bench_compare/tests.rs	TIGHT
 doc	tools/repo-lint/src/bench_compare/tests.rs	a_noisy_side_asks_for_ten_runs
 doc	tools/repo-lint/src/bench_compare/tests.rs	bootstrap_is_deterministic
@@ -3136,7 +3128,6 @@ lines	crates/studyfrog-ui/tests/visual_rhythm.rs	165
 lines	crates/studyfrog-ui/tests/window_fit_layout.rs	161
 lines	examples/studyfrog-ext-example/src/delimited.rs	250
 lines	examples/studyfrog-ext-example/tests/example.rs	230
-lines	tools/repo-lint/src/bench_compare.rs	195
 page	crates/studyfrog-achieve/src/defaults.rs	rule
 page	crates/studyfrog-achieve/src/stats.rs	stats_of
 page	crates/studyfrog-agent/src/exam.rs	verdict_of
@@ -5528,14 +5519,6 @@ page	examples/studyfrog-ext-example/src/delimited.rs	normalize_row
 page	examples/studyfrog-ext-example/src/delimited.rs	parse_rows
 page	examples/studyfrog-ext-example/src/delimited.rs	parse_tags
 page	examples/studyfrog-ext-example/src/delimited.rs	sniff_delimiter
-page	tools/repo-lint/src/bench_compare.rs	Comparison
-page	tools/repo-lint/src/bench_compare.rs	RESAMPLES
-page	tools/repo-lint/src/bench_compare.rs	SEED
-page	tools/repo-lint/src/bench_compare.rs	Verdict
-page	tools/repo-lint/src/bench_compare.rs	parse_one
-page	tools/repo-lint/src/bench_compare.rs	percentile
-page	tools/repo-lint/src/bench_compare.rs	resample
-page	tools/repo-lint/src/bench_compare.rs	verdict_label
 page	tools/repo-lint/src/bench_compare/tests.rs	TIGHT
 page	tools/repo-lint/src/bench_compare/tests.rs	a_noisy_side_asks_for_ten_runs
 page	tools/repo-lint/src/bench_compare/tests.rs	bootstrap_is_deterministic

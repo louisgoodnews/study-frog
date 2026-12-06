@@ -1,13 +1,13 @@
-# `format_line`
+# `SEED`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `repo_lint`
-- **Source:** `src/bench_compare.rs:169`
-- **Visibility:** `pub`
+- **Source:** `src/bench_compare/bootstrap.rs:8`
+- **Visibility:** private
 
 ## Purpose
 
-One line for humans and for the release notes.
+Seed for the xorshift generator, so the interval is reproducible.
 
 ## Notes
 
