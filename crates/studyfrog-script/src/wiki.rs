@@ -2,6 +2,7 @@
 //! returns, a summary and an example. Data in `wiki_topics`; the search is here. Pure.
 
 use crate::wiki_topics::LANGUAGE;
+use crate::wiki_topics_control::OPERATORS_AND_CONTROL;
 use crate::wiki_topics_events::EVENTS;
 use crate::wiki_topics_library::LIBRARY;
 
@@ -80,6 +81,7 @@ pub(crate) use topic_entry;
 pub fn topics() -> Vec<&'static Topic> {
     LANGUAGE
         .iter()
+        .chain(OPERATORS_AND_CONTROL.iter())
         .chain(LIBRARY.iter())
         .chain(EVENTS.iter())
         .collect()

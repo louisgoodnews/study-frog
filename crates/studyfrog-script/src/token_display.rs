@@ -1,0 +1,68 @@
+//! Display text for each token: the source form of keywords, operators and literals.
+
+use std::fmt;
+
+use crate::token::Token;
+
+impl fmt::Display for Token {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::From => write!(f, "from"),
+            Self::Stack => write!(f, "stack"),
+            Self::Where => write!(f, "where"),
+            Self::Type => write!(f, "type"),
+            Self::Set => write!(f, "set"),
+            Self::Tag => write!(f, "tag"),
+            Self::Untag => write!(f, "untag"),
+            Self::Sort => write!(f, "sort"),
+            Self::Limit => write!(f, "limit"),
+            Self::Select => write!(f, "select"),
+            Self::Export => write!(f, "export"),
+            Self::If => write!(f, "if"),
+            Self::Elif => write!(f, "elif"),
+            Self::Else => write!(f, "else"),
+            Self::For => write!(f, "for"),
+            Self::In => write!(f, "in"),
+            Self::Def => write!(f, "def"),
+            Self::Return => write!(f, "return"),
+            Self::And => write!(f, "and"),
+            Self::Or => write!(f, "or"),
+            Self::Not => write!(f, "not"),
+            Self::True => write!(f, "true"),
+            Self::False => write!(f, "false"),
+            Self::Null => write!(f, "null"),
+            Self::Int(n) => write!(f, "{n}"),
+            Self::Float(n) => write!(f, "{n}"),
+            Self::DurationSecs(s) => write!(f, "{s}s"),
+            Self::Str(s) => write!(f, "\"{s}\""),
+            Self::FormatStr(s) => write!(f, "f\"{s}\""),
+            Self::Ident(id) => write!(f, "{id}"),
+            Self::Pipe => write!(f, "|"),
+            Self::Arrow => write!(f, "->"),
+            Self::Semicolon => write!(f, ";"),
+            Self::Comma => write!(f, ","),
+            Self::Colon => write!(f, ":"),
+            Self::Dot => write!(f, "."),
+            Self::Assign => write!(f, "="),
+            Self::Eq => write!(f, "=="),
+            Self::NotEq => write!(f, "!="),
+            Self::Lt => write!(f, "<"),
+            Self::LtEq => write!(f, "<="),
+            Self::Gt => write!(f, ">"),
+            Self::GtEq => write!(f, ">="),
+            Self::Plus => write!(f, "+"),
+            Self::Minus => write!(f, "-"),
+            Self::Star => write!(f, "*"),
+            Self::Slash => write!(f, "/"),
+            Self::Percent => write!(f, "%"),
+            Self::LParen => write!(f, "("),
+            Self::RParen => write!(f, ")"),
+            Self::LBracket => write!(f, "["),
+            Self::RBracket => write!(f, "]"),
+            Self::LBrace => write!(f, "{{"),
+            Self::RBrace => write!(f, "}}"),
+            Self::Newline => write!(f, "<newline>"),
+            Self::Eof => write!(f, "<eof>"),
+        }
+    }
+}

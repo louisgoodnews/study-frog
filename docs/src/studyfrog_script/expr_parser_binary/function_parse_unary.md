@@ -1,13 +1,13 @@
-# `gap`
+# `parse_unary`
 
 - **Kind:** function
 - **Crate:** `studyfrog_script`
-- **Source:** `src/editor.rs:84`
+- **Source:** `src/expr_parser_binary.rs:100`
 - **Visibility:** private
 
 ## Purpose
 
-Between two tokens there is whitespace, and maybe a comment (which runs to the line's end).
+Parse prefix `!` and `-` operators, then a postfix expression.
 
 ## Notes
 

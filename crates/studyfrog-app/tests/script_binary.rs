@@ -1,11 +1,13 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The script runner in the real binary (STORY-0132): an event-bound Python job started by an item
-//! created through standard input, talking back over its own read-only socket; and `script list`.
+//! created through standard input, talking back over its own read-only socket.
 #![cfg(unix)]
 
 mod bin_common;
+mod script_fixtures;
 
 use bin_common::*;
+use script_fixtures::CONFIG;
 
 const ON_CREATE: &str = r#"
 import json, os, studyfrog
@@ -21,24 +23,6 @@ out = {"kind": ev.kind, "title": ev.data["title"], "stacks": stacks, "write": wr
        "access": studyfrog.access(), "job": studyfrog.job_name()}
 open(os.path.join(os.environ["STUDYFROG_HOME"], "marker.json"), "w").write(json.dumps(out))
 print("handled", ev.data["title"])
-"#;
-
-const CONFIG: &str = r#"
-[[job]]
-name = "on-create"
-script = "on_create.py"
-on = ["item_created"]
-timeout = 30
-
-[[job]]
-name = "nightly"
-script = "nightly.sh"
-schedule = "0 3 * * *"
-access = "write"
-
-[[job]]
-name = "broken"
-script = "../outside.py"
 "#;
 
 fn has_python() -> bool {
@@ -145,38 +129,4 @@ fn a_job_allowed_destructive_commands_can_delete_in_this_instance() {
     assert!(server.wait().unwrap().success());
     let _ = std::fs::remove_dir_all(&home);
     let _ = std::fs::remove_dir_all(&v);
-}
-
-#[test]
-fn script_list_names_the_jobs_and_what_is_wrong() {
-    let home = dir("run-list-home");
-    std::fs::create_dir_all(home.join("scripts")).unwrap();
-    std::fs::write(home.join("scripts/scripts.toml"), CONFIG).unwrap();
-    let o = Command::new(BIN)
-        .args(["script", "list"])
-        .env("STUDYFROG_HOME", &home)
-        .output()
-        .unwrap();
-    let text = String::from_utf8(o.stdout).unwrap();
-    assert_eq!(o.status.code(), Some(1), "{text}");
-    assert!(
-        text.contains("on-create: on_create.py [on item_created; read; 30 s]"),
-        "{text}"
-    );
-    assert!(
-        text.contains("nightly: nightly.sh [schedule \"0 3 * * *\"; write; 60 s]"),
-        "{text}"
-    );
-    assert!(
-        text.contains("error: job 3: script = \"../outside.py\""),
-        "{text}"
-    );
-    let o = Command::new(BIN)
-        .args(["script", "install-client"])
-        .env("STUDYFROG_HOME", &home)
-        .output()
-        .unwrap();
-    assert!(o.status.success());
-    assert!(home.join("scripts/lib/studyfrog/__init__.py").is_file());
-    let _ = std::fs::remove_dir_all(&home);
 }

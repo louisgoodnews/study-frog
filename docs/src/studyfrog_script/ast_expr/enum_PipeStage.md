@@ -1,13 +1,13 @@
-# `highlight`
+# `PipeStage`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_script`
-- **Source:** `src/editor.rs:61`
+- **Source:** `src/ast_expr.rs:85`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The coloured pieces of `src`, in order, covering the whole text. A text that does not lex is all `Plain`.
+Individual stages in a pipeline expression (`| ...`).
 
 ## Notes
 

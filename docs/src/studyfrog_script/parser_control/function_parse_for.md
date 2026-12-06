@@ -1,13 +1,13 @@
-# `lookup_keyword`
+# `parse_for`
 
 - **Kind:** function
 - **Crate:** `studyfrog_script`
-- **Source:** `src/token.rs:205`
-- **Visibility:** `pub`
+- **Source:** `src/parser_control.rs:50`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-Look up if an identifier string is a reserved keyword.
+Parse a `for item[, index] in iterable` loop and its body.
 
 ## Notes
 

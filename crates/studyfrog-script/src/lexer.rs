@@ -1,7 +1,8 @@
 //! Tokenizer / lexical analyzer for the FrogScript language.
 
 use crate::error::{LexError, SourcePos, Span};
-use crate::lexer_scan::{match_symbol, scan_number, scan_string};
+use crate::lexer_scan::{scan_number, scan_string};
+use crate::lexer_symbol::match_symbol;
 use crate::token::{SpannedToken, Token, lookup_keyword};
 
 /// Lexes source code into a sequence of spanned tokens.

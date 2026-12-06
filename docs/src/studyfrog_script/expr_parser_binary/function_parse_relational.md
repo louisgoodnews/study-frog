@@ -1,13 +1,13 @@
-# `BinOp`
+# `parse_relational`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_script`
-- **Source:** `src/ast.rs:211`
-- **Visibility:** `pub`
+- **Source:** `src/expr_parser_binary.rs:33`
+- **Visibility:** private
 
 ## Purpose
 
-Binary operators.
+Parse ordering operators (`<`, `<=`, `>`, `>=`) around additive expressions.
 
 ## Notes
 

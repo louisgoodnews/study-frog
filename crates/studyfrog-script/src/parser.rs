@@ -3,6 +3,7 @@
 use crate::ast::{Program, Stmt};
 use crate::error::ParseError;
 use crate::expr_parser::parse_expr;
+use crate::parser_control::{parse_for, parse_if};
 use crate::parser_state::{
     ParserState, advance, current_span, expect, expect_ident, is_at_end, new_state, peek,
     skip_separators,
@@ -15,6 +16,7 @@ pub fn parse(tokens: &[SpannedToken]) -> Result<Program, ParseError> {
     parse_program(&mut state)
 }
 
+/// Parse every statement of the token stream, separated by newlines or semicolons.
 fn parse_program(p: &mut ParserState<'_>) -> Result<Program, ParseError> {
     let mut statements = Vec::new();
     skip_separators(p);
@@ -28,6 +30,7 @@ fn parse_program(p: &mut ParserState<'_>) -> Result<Program, ParseError> {
     Ok(Program { statements })
 }
 
+/// Parse one statement: a control-flow keyword, an assignment, or an expression.
 pub(crate) fn parse_stmt(p: &mut ParserState<'_>) -> Result<Stmt, ParseError> {
     match peek(p) {
         Token::If => parse_if(p),
@@ -51,70 +54,7 @@ pub(crate) fn parse_stmt(p: &mut ParserState<'_>) -> Result<Stmt, ParseError> {
     }
 }
 
-fn parse_if(p: &mut ParserState<'_>) -> Result<Stmt, ParseError> {
-    let span = current_span(p);
-    expect(p, &Token::If, "if")?;
-    let condition = parse_expr(p)?;
-    if matches!(peek(p), Token::Colon) {
-        advance(p);
-    }
-    let then_body = parse_block(p)?;
-
-    let mut elif_branches = Vec::new();
-    while matches!(peek(p), Token::Elif) {
-        advance(p);
-        let elif_cond = parse_expr(p)?;
-        if matches!(peek(p), Token::Colon) {
-            advance(p);
-        }
-        let elif_body = parse_block(p)?;
-        elif_branches.push((elif_cond, elif_body));
-    }
-
-    let mut else_body = None;
-    if matches!(peek(p), Token::Else) {
-        advance(p);
-        if matches!(peek(p), Token::Colon) {
-            advance(p);
-        }
-        else_body = Some(parse_block(p)?);
-    }
-
-    Ok(Stmt::If {
-        condition,
-        then_body,
-        elif_branches,
-        else_body,
-        span,
-    })
-}
-
-fn parse_for(p: &mut ParserState<'_>) -> Result<Stmt, ParseError> {
-    let span = current_span(p);
-    expect(p, &Token::For, "for")?;
-    let (item_var, _) = expect_ident(p)?;
-    let mut index_var = None;
-    if matches!(peek(p), Token::Comma) {
-        advance(p);
-        let (idx, _) = expect_ident(p)?;
-        index_var = Some(idx);
-    }
-    expect(p, &Token::In, "in")?;
-    let iter = parse_expr(p)?;
-    if matches!(peek(p), Token::Colon) {
-        advance(p);
-    }
-    let body = parse_block(p)?;
-
-    Ok(Stmt::For {
-        item_var,
-        index_var,
-        iter,
-        body,
-        span,
-    })
-}
-
+/// Parse a `def name(params)` function definition and its body.
 fn parse_def(p: &mut ParserState<'_>) -> Result<Stmt, ParseError> {
     let span = current_span(p);
     expect(p, &Token::Def, "def")?;
@@ -147,6 +87,7 @@ fn parse_def(p: &mut ParserState<'_>) -> Result<Stmt, ParseError> {
     })
 }
 
+/// Parse a `return` statement with an optional value.
 fn parse_return(p: &mut ParserState<'_>) -> Result<Stmt, ParseError> {
     let span = current_span(p);
     expect(p, &Token::Return, "return")?;
@@ -161,7 +102,8 @@ fn parse_return(p: &mut ParserState<'_>) -> Result<Stmt, ParseError> {
     Ok(Stmt::Return { value, span })
 }
 
-fn parse_block(p: &mut ParserState<'_>) -> Result<Vec<Stmt>, ParseError> {
+/// Parse a braced block of statements, or a single statement when no brace follows.
+pub(crate) fn parse_block(p: &mut ParserState<'_>) -> Result<Vec<Stmt>, ParseError> {
     skip_separators(p);
     if matches!(peek(p), Token::LBrace) {
         advance(p);
