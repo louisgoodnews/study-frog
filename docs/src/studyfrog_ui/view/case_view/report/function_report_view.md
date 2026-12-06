@@ -1,13 +1,13 @@
-# `verdict`
+# `report_view`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/case_view.rs:105`
-- **Visibility:** private
+- **Source:** `src/view/case_view/report.rs:21`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-The status of an answer and its colour, from the choice and the overall score.
+The evaluation of a case answer: the status, the choice, the source and a met or missing pill per rubric point.
 
 ## Notes
 

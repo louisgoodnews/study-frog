@@ -118,3 +118,11 @@ most 125 lines. Their three `lines` baseline entries are removed. Source check p
 `mcp_common/index.rs`) and `tests/control_socket.rs` (ctl argument test in `control_socket/ctl_args.rs`) are each at
 most 122 lines. Their three `lines` baseline entries are removed. `control_socket` is Unix-only and is checked by
 the Linux CI run; the Windows check does not compile it.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, two view files)
+
+`src/view/case_view.rs` (153 lines) keeps the case view and moves the evaluation view (`verdict`, `report_view`) to
+`case_view/report.rs`; `src/view/home_hero.rs` (153 lines) moves the statistic ring (`ring_card`, `RING_SIZE`,
+`RING_WIDTH`) to `home_hero/ring.rs`. The moved items gained `///` comments and pages, and their `doc`, `page` and
+`lines` baseline entries are removed. Source check passes (2309 files); `cargo check -p studyfrog-ui --all-targets`
+passes on Windows.

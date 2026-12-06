@@ -1726,7 +1726,6 @@ doc	crates/studyfrog-ui/src/view/canvas_header.rs	counts_text
 doc	crates/studyfrog-ui/src/view/canvas_header.rs	headline
 doc	crates/studyfrog-ui/src/view/canvas_header.rs	zoom_buttons
 doc	crates/studyfrog-ui/src/view/case_view.rs	close
-doc	crates/studyfrog-ui/src/view/case_view.rs	report_view
 doc	crates/studyfrog-ui/src/view/case_view.rs	vignette
 doc	crates/studyfrog-ui/src/view/choice_body/tests.rs	a_body_that_agrees_with_its_type_can_be_saved
 doc	crates/studyfrog-ui/src/view/choice_body/tests.rs	a_body_with_no_correct_option_is_refused_for_a_choice_type
@@ -1921,10 +1920,7 @@ doc	crates/studyfrog-ui/src/view/home.rs	stacks_waiting
 doc	crates/studyfrog-ui/src/view/home_cards.rs	ahead_column
 doc	crates/studyfrog-ui/src/view/home_cards.rs	recent_column
 doc	crates/studyfrog-ui/src/view/home_hero.rs	HEADLINE_HEIGHT
-doc	crates/studyfrog-ui/src/view/home_hero.rs	RING_SIZE
-doc	crates/studyfrog-ui/src/view/home_hero.rs	RING_WIDTH
 doc	crates/studyfrog-ui/src/view/home_hero.rs	headline
-doc	crates/studyfrog-ui/src/view/home_hero.rs	ring_card
 doc	crates/studyfrog-ui/src/view/homework.rs	priority_name
 doc	crates/studyfrog-ui/src/view/homework.rs	row
 doc	crates/studyfrog-ui/src/view/homework.rs	send
@@ -2871,7 +2867,6 @@ lines	crates/studyfrog-ui/src/view/calendar_week.rs	238
 lines	crates/studyfrog-ui/src/view/canvas.rs	207
 lines	crates/studyfrog-ui/src/view/canvas_edge.rs	176
 lines	crates/studyfrog-ui/src/view/canvas_paint.rs	195
-lines	crates/studyfrog-ui/src/view/case_view.rs	153
 lines	crates/studyfrog-ui/src/view/choice_body.rs	184
 lines	crates/studyfrog-ui/src/view/choice_editor.rs	229
 lines	crates/studyfrog-ui/src/view/classroom_chat.rs	186
@@ -2904,7 +2899,6 @@ lines	crates/studyfrog-ui/src/view/games/modes.rs	169
 lines	crates/studyfrog-ui/src/view/graph.rs	216
 lines	crates/studyfrog-ui/src/view/help.rs	196
 lines	crates/studyfrog-ui/src/view/home.rs	202
-lines	crates/studyfrog-ui/src/view/home_hero.rs	153
 lines	crates/studyfrog-ui/src/view/homework.rs	231
 lines	crates/studyfrog-ui/src/view/homework_form_view.rs	198
 lines	crates/studyfrog-ui/src/view/icons.rs	181
@@ -4816,7 +4810,6 @@ page	crates/studyfrog-ui/src/view/canvas_header.rs	counts_text
 page	crates/studyfrog-ui/src/view/canvas_header.rs	headline
 page	crates/studyfrog-ui/src/view/canvas_header.rs	zoom_buttons
 page	crates/studyfrog-ui/src/view/case_view.rs	close
-page	crates/studyfrog-ui/src/view/case_view.rs	report_view
 page	crates/studyfrog-ui/src/view/case_view.rs	vignette
 page	crates/studyfrog-ui/src/view/choice_body/tests.rs	a_body_that_agrees_with_its_type_can_be_saved
 page	crates/studyfrog-ui/src/view/choice_body/tests.rs	a_body_with_no_correct_option_is_refused_for_a_choice_type
@@ -5011,10 +5004,7 @@ page	crates/studyfrog-ui/src/view/home.rs	stacks_waiting
 page	crates/studyfrog-ui/src/view/home_cards.rs	ahead_column
 page	crates/studyfrog-ui/src/view/home_cards.rs	recent_column
 page	crates/studyfrog-ui/src/view/home_hero.rs	HEADLINE_HEIGHT
-page	crates/studyfrog-ui/src/view/home_hero.rs	RING_SIZE
-page	crates/studyfrog-ui/src/view/home_hero.rs	RING_WIDTH
 page	crates/studyfrog-ui/src/view/home_hero.rs	headline
-page	crates/studyfrog-ui/src/view/home_hero.rs	ring_card
 page	crates/studyfrog-ui/src/view/homework.rs	priority_name
 page	crates/studyfrog-ui/src/view/homework.rs	row
 page	crates/studyfrog-ui/src/view/homework.rs	send
