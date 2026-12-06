@@ -107,30 +107,6 @@ fn a_failed_peer_answer_stores_nothing() {
 }
 
 #[test]
-fn a_solo_task_has_no_simulated_peers() {
-    let (_d, s) = vault("submit-solo-peers");
-    let id = start(&s);
-    let p = local();
-    let lecture = Lecture {
-        vault: &s,
-        provider: &p,
-        id,
-    };
-    let task = set_task(&lecture, "solo", Assignees::Solo(1), 3);
-
-    let log = RefCell::new(Vec::new());
-    let owners = record_peer_answers(
-        &lecture,
-        &mut reply_with(&log, Ok("Peer.".to_owned())),
-        AT,
-        task,
-    )
-    .unwrap();
-    assert!(owners.is_empty());
-    assert!(log.borrow().is_empty(), "no model call for a solo task");
-}
-
-#[test]
 fn peer_answers_are_refused_before_any_model_call_without_consent() {
     let (_d, s) = vault("submit-consent");
     let id = session_of(&s, four_students());

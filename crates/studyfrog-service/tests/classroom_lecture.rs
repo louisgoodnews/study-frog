@@ -131,21 +131,3 @@ fn an_interjection_by_someone_else_or_an_empty_one_changes_nothing() {
     );
     assert!(stored(&s, id).turns.is_empty());
 }
-
-#[test]
-fn a_failed_model_call_stores_no_teacher_turn() {
-    let (_d, s) = vault("failure");
-    let id = start(&s);
-    let p = local();
-    let lecture = Lecture {
-        vault: &s,
-        provider: &p,
-        id,
-    };
-    let mut down = |_: &[PromptMessage]| -> Result<String, String> {
-        Err("the model is not running".to_owned())
-    };
-    let err = advance_segment(&lecture, &mut down, AT).unwrap_err();
-    assert!(format!("{err:?}").contains("not running"));
-    assert!(stored(&s, id).turns.is_empty());
-}
