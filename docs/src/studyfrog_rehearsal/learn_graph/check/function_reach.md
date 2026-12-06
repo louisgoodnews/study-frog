@@ -1,13 +1,13 @@
-# `conditions`
+# `reach`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/learn_graph.rs:67`
+- **Source:** `src/learn_graph/check.rs:79`
 - **Visibility:** private
 
 ## Purpose
 
-The condition rules: every wire's condition is a known word, and every branch has a default way on.
+Every node reachable from `start`, the start included.
 
 ## Notes
 

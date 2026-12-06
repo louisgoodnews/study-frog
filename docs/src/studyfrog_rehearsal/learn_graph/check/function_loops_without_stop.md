@@ -1,13 +1,13 @@
-# `check`
+# `loops_without_stop`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/learn_graph.rs:90`
-- **Visibility:** `pub`
+- **Source:** `src/learn_graph/check.rs:93`
+- **Visibility:** private
 
 ## Purpose
 
-Every reason the graph cannot run, in a stable order; empty when it can.
+One refusal per cycle group that has no stop: no stop node in it, and no branch in it that can leave it.
 
 ## Notes
 

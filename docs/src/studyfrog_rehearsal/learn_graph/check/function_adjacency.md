@@ -1,13 +1,13 @@
-# `NodeKind`
+# `adjacency`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/learn_graph.rs:11`
-- **Visibility:** `pub`
+- **Source:** `src/learn_graph/check.rs:67`
+- **Visibility:** private
 
 ## Purpose
 
-What a node does in a run: one pure step the engine can test.
+The wires that leave each node, by the ids they enter. Wires to unknown nodes are left out.
 
 ## Notes
 

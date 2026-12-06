@@ -1,13 +1,13 @@
-# `Node`
+# `LearnGraph`
 
 - **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/learn_graph.rs:32`
+- **Source:** `src/learn_graph/types.rs:48`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A node of a learn mode.
+A custom learn mode.
 
 ## Notes
 

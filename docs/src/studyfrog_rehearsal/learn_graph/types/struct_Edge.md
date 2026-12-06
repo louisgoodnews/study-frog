@@ -2,7 +2,7 @@
 
 - **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/learn_graph.rs:43`
+- **Source:** `src/learn_graph/types.rs:37`
 - **Visibility:** `pub`
 
 ## Purpose

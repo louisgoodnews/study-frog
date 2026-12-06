@@ -1,13 +1,13 @@
-# `reach`
+# `Node`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/learn_graph.rs:158`
-- **Visibility:** private
+- **Source:** `src/learn_graph/types.rs:26`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Every node reachable from `start`, the start included.
+A node of a learn mode.
 
 ## Notes
 
