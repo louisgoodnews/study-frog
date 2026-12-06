@@ -1,13 +1,13 @@
-# `parse_marks`
+# `page_over_limit`
 
 - **Kind:** function
 - **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_marks.rs:158`
-- **Visibility:** `pub`
+- **Source:** `src/pdf_ink/parse.rs:101`
+- **Visibility:** private
 
 ## Purpose
 
-Parse a notes file. Unknown keys, repeated ids, bad colours and too many marks are errors.
+Most strokes one page holds in `strokes`, checked against [`MAX_STROKES_PER_PAGE`].
 
 ## Notes
 

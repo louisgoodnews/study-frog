@@ -1,13 +1,13 @@
-# `quoted`
+# `parse_marks`
 
 - **Kind:** function
 - **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_marks.rs:176`
-- **Visibility:** private
+- **Source:** `src/pdf_marks/parse.rs:88`
+- **Visibility:** `pub`
 
 ## Purpose
 
-A TOML basic string that keeps line breaks.
+Parse a notes file. Unknown keys, repeated ids, bad colours and too many marks are errors.
 
 ## Notes
 

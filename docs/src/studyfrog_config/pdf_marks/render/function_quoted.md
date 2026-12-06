@@ -1,14 +1,13 @@
-# `parse_ink`
+# `quoted`
 
 - **Kind:** function
 - **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_ink.rs:173`
-- **Visibility:** `pub`
+- **Source:** `src/pdf_marks/render.rs:6`
+- **Visibility:** private
 
 ## Purpose
 
-Parse an ink file. Unknown keys, another version, repeated ids, bad colours, widths or points,
-and too many strokes (in all or on one page) are errors.
+A TOML basic string that keeps line breaks.
 
 ## Notes
 

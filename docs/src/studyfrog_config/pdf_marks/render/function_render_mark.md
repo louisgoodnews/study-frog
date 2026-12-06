@@ -1,13 +1,13 @@
-# `point`
+# `render_mark`
 
 - **Kind:** function
 - **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_ink.rs:101`
+- **Source:** `src/pdf_marks/render.rs:23`
 - **Visibility:** private
 
 ## Purpose
 
-A point from `[x, y]` or `[x, y, milliseconds]`; `None` when the values are not of that shape.
+The TOML text of one mark.
 
 ## Notes
 
