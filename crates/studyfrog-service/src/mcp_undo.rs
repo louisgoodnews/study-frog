@@ -6,13 +6,14 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
-use studyfrog_core::memory::{MemState, Sm2State};
-use studyfrog_core::time::UnixMs;
 use studyfrog_md::ulid::{format_ulid, parse_ulid};
-use studyfrog_store::schedule::{StoredMem, StoredSm2};
 
 use crate::folder_ops::{FolderSnapshot, UndoAction, undo_folder_op};
 use crate::session::{ServiceError, VaultInfo, VaultSession};
+
+use self::codec::{hex, mem_of, sm2_of, unhex};
+
+mod codec;
 
 /// A change that can be undone.
 #[derive(Debug, Clone, PartialEq)]
@@ -30,17 +31,6 @@ pub struct UndoEntry {
 /// The folder of the undo entries of the vault at `root`.
 pub fn undo_dir(root: &Path) -> PathBuf {
     root.join(".studyfrog").join("mcp-undo")
-}
-
-fn hex(bytes: &[u8]) -> String {
-    bytes.iter().map(|b| format!("{b:02x}")).collect()
-}
-
-fn unhex(text: &str) -> Option<Vec<u8>> {
-    (0..text.len())
-        .step_by(2)
-        .map(|i| u8::from_str_radix(text.get(i..i + 2)?, 16).ok())
-        .collect()
 }
 
 fn action_json(a: &UndoAction) -> Value {
@@ -61,39 +51,6 @@ fn action_json(a: &UndoAction) -> Value {
             "sm2": sm2.map(|s| json!([s.state.ease, s.state.repetitions, s.state.interval_days, s.due.0, s.last_review.0])),
         }),
     }
-}
-
-fn num(v: &Value, i: usize) -> Option<f64> {
-    v.get(i).and_then(Value::as_f64)
-}
-
-fn int(v: &Value, i: usize) -> Option<i64> {
-    v.get(i).and_then(Value::as_i64)
-}
-
-#[allow(clippy::cast_possible_truncation)]
-fn mem_of(v: &Value) -> Option<StoredMem> {
-    Some(StoredMem {
-        state: MemState {
-            stability: num(v, 0)? as f32,
-            difficulty: num(v, 1)? as f32,
-        },
-        due: UnixMs(int(v, 2)?),
-        last_review: UnixMs(int(v, 3)?),
-    })
-}
-
-#[allow(clippy::cast_possible_truncation)]
-fn sm2_of(v: &Value) -> Option<StoredSm2> {
-    Some(StoredSm2 {
-        state: Sm2State {
-            ease: num(v, 0)? as f32,
-            repetitions: u32::try_from(int(v, 1)?).ok()?,
-            interval_days: u32::try_from(int(v, 2)?).ok()?,
-        },
-        due: UnixMs(int(v, 3)?),
-        last_review: UnixMs(int(v, 4)?),
-    })
 }
 
 fn action_of(v: &Value) -> Option<UndoAction> {

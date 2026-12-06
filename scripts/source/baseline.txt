@@ -510,7 +510,6 @@ doc	crates/studyfrog-script/src/wiki_topics_library.rs	B
 doc	crates/studyfrog-script/src/wiki_topics_library.rs	V
 doc	crates/studyfrog-service/src/achievements.rs	MS_PER_DAY
 doc	crates/studyfrog-service/src/achievements.rs	day_of
-doc	crates/studyfrog-service/src/achievements.rs	entry
 doc	crates/studyfrog-service/src/agent.rs	io_err
 doc	crates/studyfrog-service/src/agent.rs	keys_of
 doc	crates/studyfrog-service/src/agent.rs	write_file
@@ -669,12 +668,6 @@ doc	crates/studyfrog-service/src/mcp_staging.rs	io
 doc	crates/studyfrog-service/src/mcp_undo.rs	action_json
 doc	crates/studyfrog-service/src/mcp_undo.rs	action_of
 doc	crates/studyfrog-service/src/mcp_undo.rs	entry_of
-doc	crates/studyfrog-service/src/mcp_undo.rs	hex
-doc	crates/studyfrog-service/src/mcp_undo.rs	int
-doc	crates/studyfrog-service/src/mcp_undo.rs	mem_of
-doc	crates/studyfrog-service/src/mcp_undo.rs	num
-doc	crates/studyfrog-service/src/mcp_undo.rs	sm2_of
-doc	crates/studyfrog-service/src/mcp_undo.rs	unhex
 doc	crates/studyfrog-service/src/ollama/audit_parse.rs	MIB
 doc	crates/studyfrog-service/src/ollama/audit_parse.rs	mib
 doc	crates/studyfrog-service/src/ollama/catalog.rs	RawCatalog
@@ -2560,7 +2553,6 @@ lines	crates/studyfrog-script/src/parser.rs	184
 lines	crates/studyfrog-script/src/primary_parser.rs	232
 lines	crates/studyfrog-script/src/token.rs	233
 lines	crates/studyfrog-script/src/wiki_topics.rs	244
-lines	crates/studyfrog-service/src/achievements.rs	171
 lines	crates/studyfrog-service/src/agent.rs	183
 lines	crates/studyfrog-service/src/analytics_deck.rs	191
 lines	crates/studyfrog-service/src/analytics_leech.rs	212
@@ -2594,7 +2586,6 @@ lines	crates/studyfrog-service/src/lib.rs	180
 lines	crates/studyfrog-service/src/library_rows.rs	196
 lines	crates/studyfrog-service/src/match_pairs.rs	178
 lines	crates/studyfrog-service/src/mcp_client_io.rs	238
-lines	crates/studyfrog-service/src/mcp_undo.rs	171
 lines	crates/studyfrog-service/src/pdf_export_doc.rs	195
 lines	crates/studyfrog-service/src/pdf_export_exec.rs	181
 lines	crates/studyfrog-service/src/pdf_export_scope.rs	187
@@ -3566,7 +3557,6 @@ page	crates/studyfrog-script/src/wiki_topics_library.rs	B
 page	crates/studyfrog-script/src/wiki_topics_library.rs	V
 page	crates/studyfrog-service/src/achievements.rs	MS_PER_DAY
 page	crates/studyfrog-service/src/achievements.rs	day_of
-page	crates/studyfrog-service/src/achievements.rs	entry
 page	crates/studyfrog-service/src/agent.rs	io_err
 page	crates/studyfrog-service/src/agent.rs	keys_of
 page	crates/studyfrog-service/src/agent.rs	write_file
@@ -3725,12 +3715,6 @@ page	crates/studyfrog-service/src/mcp_staging.rs	io
 page	crates/studyfrog-service/src/mcp_undo.rs	action_json
 page	crates/studyfrog-service/src/mcp_undo.rs	action_of
 page	crates/studyfrog-service/src/mcp_undo.rs	entry_of
-page	crates/studyfrog-service/src/mcp_undo.rs	hex
-page	crates/studyfrog-service/src/mcp_undo.rs	int
-page	crates/studyfrog-service/src/mcp_undo.rs	mem_of
-page	crates/studyfrog-service/src/mcp_undo.rs	num
-page	crates/studyfrog-service/src/mcp_undo.rs	sm2_of
-page	crates/studyfrog-service/src/mcp_undo.rs	unhex
 page	crates/studyfrog-service/src/ollama/audit_parse.rs	MIB
 page	crates/studyfrog-service/src/ollama/audit_parse.rs	mib
 page	crates/studyfrog-service/src/ollama/catalog.rs	RawCatalog

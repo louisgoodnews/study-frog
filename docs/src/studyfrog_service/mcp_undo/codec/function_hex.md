@@ -1,13 +1,13 @@
-# `Entry`
+# `hex`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/achievements.rs:23`
-- **Visibility:** `pub`
+- **Source:** `src/mcp_undo/codec.rs:9`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-One achievement for the vault or for one stack.
+The lower-case hex text of `bytes`.
 
 ## Notes
 
