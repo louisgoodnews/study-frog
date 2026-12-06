@@ -1,13 +1,13 @@
-# `Row`
+# `CATALOG`
 
-- **Kind:** type
+- **Kind:** const
 - **Crate:** `studyfrog_achieve`
-- **Source:** `src/defaults.rs:8`
-- **Visibility:** private
+- **Source:** `src/defaults/catalog.rs:11`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-One row of the catalog: id, title, scope, what is measured, and the number it takes.
+The built-in tiers, grouped by what they measure.
 
 ## Notes
 

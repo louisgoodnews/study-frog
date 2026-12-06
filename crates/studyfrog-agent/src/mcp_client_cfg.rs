@@ -1,6 +1,12 @@
 //! `mcp_servers.toml` in the config folder of the application home (STORY-0121): the external MCP
 //! servers the assistant may use. No keys are kept here.
 
+mod command;
+mod render;
+
+pub use command::split_command;
+pub use render::render_servers;
+
 use serde::Deserialize;
 
 use crate::mcp_client::{McpServer, McpTransport};
@@ -8,6 +14,7 @@ use crate::mcp_client::{McpServer, McpTransport};
 /// File name of the servers.
 pub const MCP_SERVERS_FILE: &str = "mcp_servers.toml";
 
+/// The whole file: its `[[server]]` tables.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawServers {
@@ -15,6 +22,7 @@ struct RawServers {
     server: Vec<RawServer>,
 }
 
+/// One `[[server]]` table as written, before it is checked.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawServer {
@@ -33,10 +41,12 @@ struct RawServer {
     allowed: bool,
 }
 
+/// The default for `enabled`: a server in the file is on unless it says otherwise.
 fn yes() -> bool {
     true
 }
 
+/// True when the text is non-blank and has no control characters, so it fits on one line.
 fn one_line(s: &str) -> bool {
     !s.trim().is_empty() && !s.chars().any(char::is_control)
 }
@@ -74,6 +84,7 @@ pub fn server_problem(s: &McpServer, others: &[McpServer]) -> Option<String> {
     }
 }
 
+/// Turns one raw table into a server, refusing a table with both or neither of command and url.
 fn server_of(r: RawServer) -> Result<McpServer, String> {
     let transport = match (r.command, r.url) {
         (Some(command), None) => McpTransport::Stdio {
@@ -109,55 +120,4 @@ pub fn parse_servers(text: &str) -> Result<Vec<McpServer>, String> {
         out.push(s);
     }
     Ok(out)
-}
-
-fn quoted(s: &str) -> String {
-    toml::Value::String(s.to_owned()).to_string()
-}
-
-/// The text of `mcp_servers.toml`.
-pub fn render_servers(list: &[McpServer]) -> String {
-    let mut out = String::from("# External MCP tool servers the StudyFrog assistant may use.\n");
-    for s in list {
-        out.push_str(&format!("\n[[server]]\nname = {}\n", quoted(&s.name)));
-        match &s.transport {
-            McpTransport::Stdio { command, args } => {
-                let args: Vec<String> = args.iter().map(|a| quoted(a)).collect();
-                out.push_str(&format!(
-                    "command = {}\nargs = [{}]\n",
-                    quoted(command),
-                    args.join(", ")
-                ));
-            }
-            McpTransport::Http { url } => out.push_str(&format!("url = {}\n", quoted(url))),
-        }
-        out.push_str(&format!(
-            "enabled = {}\ntrust_read_only = {}\nallowed = {}\n",
-            s.enabled, s.trust_read_only, s.allowed
-        ));
-    }
-    out
-}
-
-/// A command line split into the program and its arguments; double quotes keep spaces together.
-pub fn split_command(line: &str) -> Option<(String, Vec<String>)> {
-    let mut words: Vec<String> = Vec::new();
-    let (mut word, mut quoted, mut started) = (String::new(), false, false);
-    for c in line.chars() {
-        match c {
-            '"' => (quoted, started) = (!quoted, true),
-            c if c.is_whitespace() && !quoted => {
-                if started {
-                    words.push(std::mem::take(&mut word));
-                }
-                started = false;
-            }
-            c => (word, started) = (word + &c.to_string(), true),
-        }
-    }
-    if started {
-        words.push(word);
-    }
-    let mut it = words.into_iter();
-    it.next().map(|program| (program, it.collect()))
 }

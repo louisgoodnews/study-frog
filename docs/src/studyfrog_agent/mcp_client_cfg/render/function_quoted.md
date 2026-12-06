@@ -1,13 +1,13 @@
-# `split_command`
+# `quoted`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_client_cfg.rs:143`
-- **Visibility:** `pub`
+- **Source:** `src/mcp_client_cfg/render.rs:6`
+- **Visibility:** private
 
 ## Purpose
 
-A command line split into the program and its arguments; double quotes keep spaces together.
+One string as a quoted TOML value.
 
 ## Notes
 
