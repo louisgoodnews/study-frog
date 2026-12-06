@@ -8,6 +8,7 @@ pub mod app_migrate;
 pub mod bio;
 pub mod board_store;
 pub mod classroom_markdown;
+mod classroom_markdown_grades;
 mod classroom_read;
 mod classroom_read_work;
 pub mod classroom_store;

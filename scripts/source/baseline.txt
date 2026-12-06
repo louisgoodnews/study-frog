@@ -903,13 +903,10 @@ doc	crates/studyfrog-store/src/board_store.rs	cards_of
 doc	crates/studyfrog-store/src/board_store.rs	uid
 doc	crates/studyfrog-store/src/classroom_markdown.rs	DAY_MS
 doc	crates/studyfrog-store/src/classroom_markdown.rs	MINUTE_MS
-doc	crates/studyfrog-store/src/classroom_markdown.rs	grade_line
 doc	crates/studyfrog-store/src/classroom_markdown.rs	push_assignments
 doc	crates/studyfrog-store/src/classroom_markdown.rs	push_roster
-doc	crates/studyfrog-store/src/classroom_markdown.rs	push_submissions
 doc	crates/studyfrog-store/src/classroom_markdown.rs	push_transcript
 doc	crates/studyfrog-store/src/classroom_markdown.rs	role_of
-doc	crates/studyfrog-store/src/classroom_markdown.rs	submission_heading
 doc	crates/studyfrog-store/src/classroom_read.rs	assignment_kind
 doc	crates/studyfrog-store/src/classroom_read.rs	participant_of
 doc	crates/studyfrog-store/src/classroom_read.rs	read_assignments
@@ -2698,7 +2695,6 @@ lines	crates/studyfrog-service/tests/xfer.rs	221
 lines	crates/studyfrog-service/tests/xfer_anki.rs	157
 lines	crates/studyfrog-service/tests/xfer_formats.rs	157
 lines	crates/studyfrog-service/tests/xfer_obsidian.rs	163
-lines	crates/studyfrog-store/src/classroom_markdown.rs	158
 lines	crates/studyfrog-store/src/classroom_read.rs	228
 lines	crates/studyfrog-store/src/classroom_write.rs	205
 lines	crates/studyfrog-store/src/diary_query.rs	231
@@ -3981,13 +3977,10 @@ page	crates/studyfrog-store/src/board_store.rs	cards_of
 page	crates/studyfrog-store/src/board_store.rs	uid
 page	crates/studyfrog-store/src/classroom_markdown.rs	DAY_MS
 page	crates/studyfrog-store/src/classroom_markdown.rs	MINUTE_MS
-page	crates/studyfrog-store/src/classroom_markdown.rs	grade_line
 page	crates/studyfrog-store/src/classroom_markdown.rs	push_assignments
 page	crates/studyfrog-store/src/classroom_markdown.rs	push_roster
-page	crates/studyfrog-store/src/classroom_markdown.rs	push_submissions
 page	crates/studyfrog-store/src/classroom_markdown.rs	push_transcript
 page	crates/studyfrog-store/src/classroom_markdown.rs	role_of
-page	crates/studyfrog-store/src/classroom_markdown.rs	submission_heading
 page	crates/studyfrog-store/src/classroom_read.rs	assignment_kind
 page	crates/studyfrog-store/src/classroom_read.rs	participant_of
 page	crates/studyfrog-store/src/classroom_read.rs	read_assignments
