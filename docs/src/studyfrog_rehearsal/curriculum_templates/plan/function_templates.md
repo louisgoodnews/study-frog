@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/curriculum_templates.rs:12`
+- **Source:** `src/curriculum_templates/plan.rs:13`
 - **Visibility:** `pub`
 
 ## Purpose

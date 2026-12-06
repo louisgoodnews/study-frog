@@ -1,13 +1,13 @@
-# `material`
+# `paragraphs`
 
 - **Kind:** function
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/curriculum_templates.rs:49`
-- **Visibility:** `pub`
+- **Source:** `src/curriculum_templates/build.rs:10`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-How many questions of each format the notes can supply offline (BUG-0055).
+The non-empty paragraphs of a text, split on blank lines and trimmed.
 
 ## Notes
 
