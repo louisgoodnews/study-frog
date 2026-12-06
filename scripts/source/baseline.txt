@@ -2843,7 +2843,6 @@ lines	crates/studyfrog-ui/src/setup/math.rs	190
 lines	crates/studyfrog-ui/src/setup/memory.rs	237
 lines	crates/studyfrog-ui/src/setup/mock_exam/format_modal.rs	174
 lines	crates/studyfrog-ui/src/setup/mock_exam/grading.rs	192
-lines	crates/studyfrog-ui/src/setup/mock_exam/types.rs	151
 lines	crates/studyfrog-ui/src/setup_form.rs	249
 lines	crates/studyfrog-ui/src/stack_roadmap.rs	169
 lines	crates/studyfrog-ui/src/stack_view_ui.rs	250

@@ -1,13 +1,13 @@
-# `ExamSource`
+# `MockExamUi`
 
-- **Kind:** enum
+- **Kind:** struct
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/setup/mock_exam/types.rs:65`
+- **Source:** `src/setup/mock_exam/types/ui.rs:10`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Where an exam's text comes from.
+The exam view: the exam made, and whether its answers are shown.
 
 ## Notes
 
