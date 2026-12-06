@@ -1,6 +1,6 @@
 # ADR 0016: Speech runtime for speech-to-text and speech output
 
-- Status: **Proposed** (first draft 2026-12-03; revised 2026-12-05 for STORY-0271; not accepted, the owner accepts or rejects this ADR)
+- Status: **Accepted** by DEC-0030 (2026-12-05); first draft 2026-12-03, revised 2026-12-05 for STORY-0271
 - Date: 2026-12-05
 - Related: EPIC-083, STORY-0262 (done), STORY-0269 (done), STORY-0270 (backlog, not measured), STORY-0271, STORY-0272 (in progress), DEC-0009, DEC-0014, DEC-0015, DEC-0019
 
