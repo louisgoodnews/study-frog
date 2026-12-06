@@ -2,8 +2,8 @@
 id: TASK-0339
 type: task
 title: "Split the wizard update module under 150 lines, with no behaviour change"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 story: STORY-0321
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [STORY-0321, STORY-0212, TASK-0299]
 duplicate_of: null
 references: [scripts/source/baseline.txt, docs/rules/code.md]
-commits: []
+commits: [d720ee61, 922d186c]
 pull_requests: []
 labels: [wizard, refactor, source-limits]
 created: 2026-12-06

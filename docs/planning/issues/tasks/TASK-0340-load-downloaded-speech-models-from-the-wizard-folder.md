@@ -2,8 +2,8 @@
 id: TASK-0340
 type: task
 title: "Make the speech-to-text adapter read the folders the wizard downloads speech models into"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 story: STORY-0322
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [STORY-0321, STORY-0322, TASK-0338]
 duplicate_of: null
 references: [docs/decisions/DEC-0034-whisper-small-int8-for-first-release.md, docs/decisions/DEC-0035-speech-model-choice-in-the-gui.md]
-commits: []
+commits: [d720ee61, 922d186c]
 pull_requests: []
 labels: [speech, wizard]
 created: 2026-12-06
