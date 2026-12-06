@@ -1,9 +1,9 @@
-# `speaker_name`
+﻿# `speaker_name`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
 - **Source:** `src/classroom_markdown.rs:44`
-- **Visibility:** private
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 

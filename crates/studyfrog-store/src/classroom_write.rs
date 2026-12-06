@@ -2,11 +2,12 @@
 
 use rusqlite::{Connection, params};
 use studyfrog_core::classroom::{
-    Assignment, AssignmentKind, ChatTurn, ClassroomSession, CriterionMark, GroupRoster, Owner,
-    Participant, SourceKind, SourceRef, Submission,
+    Assignment, AssignmentKind, ChatTurn, ClassroomSession, GroupRoster, Owner, Participant,
 };
 use studyfrog_md::ulid::format_ulid;
 
+use crate::classroom_write_grades::write_submissions;
+use crate::classroom_write_sources::write_sources;
 use crate::error::{StoreError, sql_err};
 
 /// Inserts the header and every child row of a session. The session row must not exist yet.
@@ -22,31 +23,6 @@ pub(crate) fn write_session(conn: &Connection, s: &ClassroomSession) -> Result<(
     write_assignments(conn, &uid, &s.assignments)?;
     write_submissions(conn, &uid, &s.submissions)?;
     write_sources(conn, &uid, &s.sources)
-}
-
-fn write_sources(conn: &Connection, uid: &str, sources: &[SourceRef]) -> Result<(), StoreError> {
-    for (idx, source) in sources.iter().enumerate() {
-        conn.execute(
-            "INSERT INTO classroom_source (session_uid, idx, kind, item_uid) VALUES (?1, ?2, ?3, ?4)",
-            params![uid, db_int(idx), source_kind_name(source.kind), format_ulid(source.uid)],
-        )
-        .map_err(sql_err)?;
-    }
-    Ok(())
-}
-
-/// The name a source kind is stored under.
-fn source_kind_name(kind: SourceKind) -> &'static str {
-    match kind {
-        SourceKind::Stack => "stack",
-        SourceKind::Note => "note",
-        SourceKind::Pdf => "pdf",
-    }
-}
-
-/// A count or index as the database stores it.
-pub(crate) fn db_int(n: usize) -> i64 {
-    i64::try_from(n).unwrap_or(i64::MAX)
 }
 
 /// The kind name and display name of a participant.
@@ -158,48 +134,7 @@ pub(crate) fn owner_parts(owner: Owner) -> (&'static str, usize) {
     }
 }
 
-fn write_submissions(
-    conn: &Connection,
-    uid: &str,
-    submissions: &[Submission],
-) -> Result<(), StoreError> {
-    for (seq, s) in submissions.iter().enumerate() {
-        let a_uid = format_ulid(s.assignment);
-        let (kind, idx) = owner_parts(s.owner);
-        conn.execute(
-            "INSERT INTO classroom_submission (session_uid, seq, assignment_uid, owner_kind, owner_idx, text, submitted_at_ms)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
-            params![uid, db_int(seq), a_uid, kind, db_int(idx), s.text, s.submitted_at.0],
-        )
-        .map_err(sql_err)?;
-        if let Some(g) = &s.grade {
-            conn.execute(
-                "INSERT INTO classroom_grade (session_uid, assignment_uid, owner_kind, owner_idx, points, max, feedback, graded_at_ms)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
-                params![uid, a_uid, kind, db_int(idx), g.points, g.max, g.feedback, g.graded_at.0],
-            )
-            .map_err(sql_err)?;
-            write_criteria(conn, uid, &a_uid, (kind, idx), &g.criteria)?;
-        }
-    }
-    Ok(())
-}
-
-/// The rubric marks of one grade, in rubric order.
-fn write_criteria(
-    conn: &Connection,
-    uid: &str,
-    a_uid: &str,
-    owner: (&str, usize),
-    criteria: &[CriterionMark],
-) -> Result<(), StoreError> {
-    for (seq, c) in criteria.iter().enumerate() {
-        conn.execute(
-            "INSERT INTO classroom_grade_criterion (session_uid, assignment_uid, owner_kind, owner_idx, seq, criterion, met, checked, feedback)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
-            params![uid, a_uid, owner.0, db_int(owner.1), db_int(seq), c.criterion, c.met, c.checked, c.feedback],
-        )
-        .map_err(sql_err)?;
-    }
-    Ok(())
+/// A count or index as the database stores it.
+pub(crate) fn db_int(n: usize) -> i64 {
+    i64::try_from(n).unwrap_or(i64::MAX)
 }

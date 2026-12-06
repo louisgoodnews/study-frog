@@ -3,6 +3,9 @@
 //! Test helpers: unique temporary directories without extra dependencies.
 
 pub mod classroom;
+pub mod diary;
+pub mod membership;
+pub mod pacing;
 pub mod vault;
 
 use std::path::{Path, PathBuf};

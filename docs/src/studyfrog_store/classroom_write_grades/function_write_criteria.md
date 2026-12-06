@@ -1,0 +1,15 @@
+# `write_criteria`
+
+- **Kind:** function
+- **Crate:** `studyfrog_store`
+- **Source:** `src/classroom_write_grades.rs:38`
+- **Visibility:** private
+
+## Purpose
+
+The rubric marks of one grade, in rubric order.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

@@ -3,10 +3,9 @@
 
 mod common;
 
-use common::vault::{card, note, stack, write};
+use common::membership::{id, referencing, vault};
+use common::vault::{card, stack, write};
 use rusqlite::Connection;
-use studyfrog_core::uid::Uid;
-use studyfrog_md::ulid::format_ulid;
 use studyfrog_store::db::open_memory;
 use studyfrog_store::migrate::{migrate, schema_version};
 use studyfrog_store::overview::load_overview;
@@ -18,27 +17,6 @@ fn db() -> Connection {
     let mut conn = open_memory().unwrap();
     migrate(&mut conn, MIGRATIONS).unwrap();
     conn
-}
-
-fn id(n: u128) -> String {
-    format_ulid(Uid(n))
-}
-
-/// A card that sits in `a/` and is referenced by the given stacks.
-fn referencing(n: u128, by: &[u128]) -> String {
-    let list: Vec<String> = by.iter().map(|b| id(*b)).collect();
-    card(n, "C", "q", "a").replace(
-        "kind: card\n",
-        &format!("kind: card\nreferenced_by: [{}]\n", list.join(", ")),
-    )
-}
-
-fn vault(dir: &std::path::Path, by: &[u128]) {
-    write(dir, "a/_stack.md", &stack(1, "A"));
-    write(dir, "b/_stack.md", &stack(2, "B"));
-    write(dir, "a/c.md", &referencing(10, by));
-    write(dir, "b/d.md", &card(11, "D", "q", "a"));
-    write(dir, "loose.md", &note(12, "Loose", "x"));
 }
 
 #[test]

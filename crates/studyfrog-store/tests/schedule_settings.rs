@@ -6,21 +6,17 @@ mod common;
 use common::vault::{card, stack, write};
 use rusqlite::Connection;
 use studyfrog_core::memory::{MemState, Sm2State};
-use studyfrog_core::review::{Rating, Review};
 use studyfrog_core::scheduler::Scheduler;
 use studyfrog_core::time::UnixMs;
 use studyfrog_core::uid::Uid;
 use studyfrog_store::db::open_memory;
-use studyfrog_store::error::StoreError;
 use studyfrog_store::migrate::migrate;
 use studyfrog_store::reindex::reindex;
 use studyfrog_store::schedule::{
-    StoredMem, StoredSm2, insert_review, load_schedules, load_sm2_state, save_mem_state,
-    save_sm2_state,
+    StoredMem, StoredSm2, load_schedules, load_sm2_state, save_mem_state, save_sm2_state,
 };
 use studyfrog_store::schema::MIGRATIONS;
-use studyfrog_store::settings::{DailyCounts, daily_counts, item_homes, stack_limits};
-use studyfrog_store::vault_config::read_vault_settings;
+use studyfrog_store::settings::{item_homes, stack_limits};
 
 fn db() -> Connection {
     let mut conn = open_memory().unwrap();
@@ -136,75 +132,4 @@ fn homes_and_limits_come_from_the_indexed_stack_settings() {
         (limits[&Uid(1)].new_items, limits[&Uid(1)].reviews),
         (Some(3), Some(50))
     );
-}
-
-#[test]
-fn daily_counts_use_distinct_items_and_the_first_review_ever() {
-    let dir = common::temp_dir("counts");
-    let r = &dir.path;
-    write(r, "a/_stack.md", &stack(1, "A"));
-    for id in [10, 11, 12, 13] {
-        write(r, &format!("a/c{id}.md"), &card(id, "C", "q", "a"));
-    }
-    let mut conn = db();
-    reindex(&mut conn, r).unwrap();
-    let (start, end) = (1_000_000, 2_000_000);
-    let review = |item: u128, at: i64| {
-        insert_review(
-            &conn,
-            &Review {
-                item: Uid(item),
-                rating: Rating::Good,
-                at: UnixMs(at),
-                elapsed_days: 0.0,
-            },
-        )
-        .unwrap();
-    };
-    review(10, start + 5); // new today, rated twice (an Again requeue): counts once
-    review(10, start + 900);
-    review(11, start - 10); // first review before the window ...
-    review(11, start + 50); // ... reviewed again today: a review, not a new item
-    review(12, end); // exactly at the end: outside the window
-    review(13, start - 1); // before the window
-
-    let counts = daily_counts(&conn, UnixMs(start), UnixMs(end)).unwrap();
-    assert_eq!(counts.len(), 1);
-    assert_eq!(
-        counts[&Uid(1)],
-        DailyCounts {
-            new_done: 1,
-            reviews_done: 1
-        }
-    );
-    assert!(
-        daily_counts(&conn, UnixMs(end + 1), UnixMs(end + 2))
-            .unwrap()
-            .is_empty()
-    );
-}
-
-#[test]
-fn vault_settings_default_parse_and_report_errors_by_file() {
-    let dir = common::temp_dir("vault-cfg");
-    let r = &dir.path;
-    assert_eq!(read_vault_settings(r).unwrap().scheduler, Scheduler::Fsrs);
-    write(
-        r,
-        "studyfrog.toml",
-        "[srs]\nscheduler = \"sm2\"\nmaximum_interval_days = 90\n",
-    );
-    let s = read_vault_settings(r).unwrap();
-    assert_eq!((s.scheduler, s.maximum_interval_days), (Scheduler::Sm2, 90));
-    write(r, "studyfrog.toml", "[srs]\nscheduler = \"nope\"\n");
-    match read_vault_settings(r).unwrap_err() {
-        StoreError::Config { path, message } => {
-            assert_eq!(path, "studyfrog.toml");
-            assert!(
-                message.contains("line 2") && message.contains("scheduler"),
-                "{message}"
-            );
-        }
-        other => panic!("{other:?}"),
-    }
 }
