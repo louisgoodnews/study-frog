@@ -4,6 +4,7 @@
 
 pub mod classroom;
 pub mod membership;
+pub mod pacing;
 pub mod vault;
 
 use std::path::{Path, PathBuf};
