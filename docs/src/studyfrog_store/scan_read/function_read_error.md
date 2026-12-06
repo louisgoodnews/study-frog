@@ -1,13 +1,13 @@
-# `read_and_parse`
+# `read_error`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/scan.rs:68`
+- **Source:** `src/scan_read.rs:13`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Read, hash and parse a file.
+The error recorded for a file that could not be read.
 
 ## Notes
 

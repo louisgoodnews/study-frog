@@ -1,13 +1,13 @@
-# `read_file`
+# `parse_bytes`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/scan.rs:53`
+- **Source:** `src/scan_read.rs:28`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Read a file and hash it. Read failures become a per-file error message.
+Parse file bytes; invalid UTF-8 is a per-file error.
 
 ## Notes
 

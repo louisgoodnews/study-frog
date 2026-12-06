@@ -1,21 +1,19 @@
 //! Reading and parsing vault files. A bad file never aborts a scan.
 
-use std::fs;
-
 use std::collections::{HashMap, HashSet};
 
 use studyfrog_core::settings::StackSettings;
 use studyfrog_md::doc::{Doc, doc_meta};
 use studyfrog_md::error::{ParseError, ParseErrorKind};
-use studyfrog_md::parse::parse_doc;
 use studyfrog_md::ulid::format_ulid;
 use studyfrog_md::validate::find_duplicate_ids;
 
 use crate::error::StoreError;
-use crate::hash::hash_bytes;
 use crate::stackcfg::{list_stack_configs, read_stack_settings};
 use crate::stackmap::{owning_stack, parent_folder, stack_folders};
 use crate::vault::{VaultFile, list_markdown};
+
+pub use crate::scan_read::{parse_bytes, read_and_parse, read_error, read_file};
 
 /// One file after reading: its hash and either a parsed document or the reason it failed.
 #[derive(Debug, Clone, PartialEq)]
@@ -39,37 +37,6 @@ pub struct Scan {
     pub stack_settings: HashMap<String, StackSettings>,
     /// Stack settings files that could not be used: (relative path, message).
     pub config_errors: Vec<(String, String)>,
-}
-
-/// The error recorded for a file that could not be read.
-pub fn read_error(reason: String) -> ParseError {
-    ParseError {
-        line: None,
-        kind: ParseErrorKind::InvalidYaml(reason),
-    }
-}
-
-/// Read a file and hash it. Read failures become a per-file error message.
-pub fn read_file(file: &VaultFile) -> Result<(Vec<u8>, u64), String> {
-    let bytes = fs::read(&file.abs).map_err(|e| format!("cannot read file: {e}"))?;
-    let hash = hash_bytes(&bytes);
-    Ok((bytes, hash))
-}
-
-/// Parse file bytes; invalid UTF-8 is a per-file error.
-pub fn parse_bytes(bytes: &[u8]) -> Result<Doc, ParseError> {
-    match std::str::from_utf8(bytes) {
-        Ok(text) => parse_doc(text),
-        Err(_) => Err(read_error("file is not valid UTF-8".to_owned())),
-    }
-}
-
-/// Read, hash and parse a file.
-pub fn read_and_parse(file: &VaultFile) -> (u64, Result<Doc, ParseError>) {
-    match read_file(file) {
-        Ok((bytes, hash)) => (hash, parse_bytes(&bytes)),
-        Err(reason) => (0, Err(read_error(reason))),
-    }
 }
 
 /// Replace the outcome of every file whose uid is shared with another file by an error.

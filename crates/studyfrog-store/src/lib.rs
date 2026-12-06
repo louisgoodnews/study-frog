@@ -56,6 +56,7 @@ pub mod reviews_by_stack;
 pub mod run_load;
 pub mod runs;
 pub mod scan;
+mod scan_read;
 pub mod schedule;
 mod schedule_primary;
 pub mod schedule_stacks;
