@@ -7,6 +7,7 @@ mod bind;
 mod meta;
 mod serve;
 
+#[cfg(not(unix))]
 use std::net::{TcpListener, TcpStream};
 use std::path::PathBuf;
 
