@@ -1,13 +1,13 @@
-# `page_over_limit`
+# `render_ink`
 
 - **Kind:** function
 - **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_ink.rs:160`
-- **Visibility:** private
+- **Source:** `src/pdf_ink/render.rs:32`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Most strokes one page holds in `strokes`, checked against [`MAX_STROKES_PER_PAGE`].
+The file text for an ink file, strokes in page order.
 
 ## Notes
 

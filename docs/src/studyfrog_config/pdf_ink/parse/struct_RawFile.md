@@ -1,13 +1,13 @@
-# `render_ink`
+# `RawFile`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_ink.rs:232`
-- **Visibility:** `pub`
+- **Source:** `src/pdf_ink/parse.rs:17`
+- **Visibility:** private
 
 ## Purpose
 
-The file text for an ink file, strokes in page order.
+The ink file as TOML reads it.
 
 ## Notes
 

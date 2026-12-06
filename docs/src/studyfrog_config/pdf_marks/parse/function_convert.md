@@ -1,13 +1,13 @@
-# `render_marks`
+# `convert`
 
 - **Kind:** function
 - **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_marks.rs:220`
-- **Visibility:** `pub`
+- **Source:** `src/pdf_marks/parse.rs:34`
+- **Visibility:** private
 
 ## Purpose
 
-The file text for a list of marks, in page order.
+Check one raw mark and turn it into a mark, with its page counted from 0.
 
 ## Notes
 
