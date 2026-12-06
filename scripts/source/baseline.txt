@@ -2701,7 +2701,6 @@ lines	crates/studyfrog-store/src/homework.rs	238
 lines	crates/studyfrog-store/src/items.rs	234
 lines	crates/studyfrog-store/src/overview.rs	195
 lines	crates/studyfrog-store/src/pdf_index.rs	188
-lines	crates/studyfrog-store/src/pdf_search.rs	176
 lines	crates/studyfrog-store/src/rag_store.rs	188
 lines	crates/studyfrog-store/src/reindex.rs	241
 lines	crates/studyfrog-store/src/reviews.rs	214

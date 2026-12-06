@@ -48,6 +48,7 @@ pub mod overview;
 pub mod pdf_index;
 pub mod pdf_notes;
 pub mod pdf_search;
+mod pdf_search_marks;
 pub mod poll;
 pub mod rag_store;
 pub mod refs_index;

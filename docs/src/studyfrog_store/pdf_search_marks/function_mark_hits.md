@@ -2,8 +2,8 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/pdf_search.rs:127`
-- **Visibility:** private
+- **Source:** `src/pdf_search_marks.rs:9`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 

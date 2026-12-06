@@ -3,6 +3,7 @@
 use rusqlite::{Connection, params};
 
 use crate::error::{StoreError, sql_err};
+use crate::pdf_search_marks::mark_hits;
 
 /// A page that matched a search.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -121,46 +122,6 @@ pub fn pages_containing(
         .map_err(sql_err)?;
     rows.map(|r| r.map(|p| p as usize).map_err(sql_err))
         .collect()
-}
-
-/// Highlights and notes whose covered text or note contains the query.
-fn mark_hits(
-    conn: &Connection,
-    pattern: &str,
-    needle: &str,
-    room: usize,
-) -> Result<Vec<PdfHit>, StoreError> {
-    let mut stmt = conn
-        .prepare("SELECT m.path, d.title, m.page, m.text, m.note FROM pdf_mark m JOIN pdf_doc d ON d.path = m.path WHERE m.text LIKE ?1 ESCAPE '\\' OR m.note LIKE ?1 ESCAPE '\\' ORDER BY d.title COLLATE NOCASE, m.page LIMIT ?2")
-        .map_err(sql_err)?;
-    let rows = stmt
-        .query_map(params![pattern, room as i64], |r| {
-            Ok((
-                r.get::<_, String>(0)?,
-                r.get::<_, String>(1)?,
-                r.get::<_, i64>(2)?,
-                r.get::<_, String>(3)?,
-                r.get::<_, String>(4)?,
-            ))
-        })
-        .map_err(sql_err)?;
-    let mut hits = Vec::new();
-    for r in rows {
-        let (path, title, page, text, note) = r.map_err(sql_err)?;
-        let from = if note.to_lowercase().contains(&needle.to_lowercase()) {
-            note
-        } else {
-            text
-        };
-        hits.push(PdfHit {
-            path,
-            title,
-            page: Some(page as usize + 1),
-            snippet: snippet(&from, needle),
-            annotation: true,
-        });
-    }
-    Ok(hits)
 }
 
 /// The pages (0-based) of one PDF that hold only pictures and no text, from the index.
