@@ -217,6 +217,8 @@ pub mod setup;
 pub mod setup_fam;
 pub mod setup_form;
 pub mod setup_pacing;
+pub mod speech_choice;
+pub mod speech_chooser;
 pub mod stack_backlog;
 pub mod stack_goals;
 pub mod stack_mark_ui;

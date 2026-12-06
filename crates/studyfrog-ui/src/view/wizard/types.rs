@@ -2,6 +2,7 @@
 //! from `studyfrog_config::wizard`; this file holds what is on screen around them.
 
 use studyfrog_config::wizard::{Step, Wizard};
+use studyfrog_speech::choice::SpeechModel;
 
 use crate::host::PlanView;
 use crate::view::wizard::speech::SpeechMsg;
@@ -27,6 +28,8 @@ pub struct WizardState {
     pub pull_error: Option<String>,
     /// The optional speech downloads, as the last probe found them (STORY-0321).
     pub speech: Vec<SpeechItem>,
+    /// The speech-to-text models whose files are present, as the last probe found them (STORY-0320).
+    pub speech_present: Vec<SpeechModel>,
 }
 
 /// One optional speech download on the MiniLM step: what it is, whether its files are there, and its download state.
@@ -80,6 +83,8 @@ pub struct Probe {
     pub plan: Option<PlanView>,
     /// The speech downloads, each with whether its files are in place.
     pub speech: Vec<SpeechItem>,
+    /// The speech-to-text models whose files are present under the models folder (STORY-0320).
+    pub speech_present: Vec<SpeechModel>,
 }
 
 /// Work the wizard asks the worker for.

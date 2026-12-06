@@ -1,13 +1,13 @@
-# `MAX_MEMORY_BEST`
+# `in_use`
 
-- **Kind:** const
-- **Crate:** `studyfrog_core`
-- **Source:** `src/settings.rs:151`
+- **Kind:** function
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/speech_choice.rs:27`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The most memory-game records kept.
+The model in use: the chosen one when its files are present, else the fallback; `None` when neither is present.
 
 ## Notes
 

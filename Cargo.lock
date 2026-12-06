@@ -5738,6 +5738,7 @@ dependencies = [
  "studyfrog-script",
  "studyfrog-service",
  "studyfrog-slm",
+ "studyfrog-speech",
  "studyfrog-srs",
  "studyfrog-store",
 ]

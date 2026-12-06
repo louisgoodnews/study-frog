@@ -3,6 +3,7 @@
 pub mod achievements;
 pub mod app;
 mod app_appearance;
+mod app_lines;
 pub mod backup;
 pub mod error;
 pub mod filters;

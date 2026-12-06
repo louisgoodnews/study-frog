@@ -2,7 +2,7 @@
 //! Each model has its own folder under the models root, the folder the setup wizard downloads it into (STORY-0321).
 //! Only presence is checked here; sizes and hashes are the download step's check (STORY-0321).
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use crate::choice::SpeechModel;
 
@@ -64,10 +64,15 @@ pub fn required_files(model: SpeechModel) -> &'static [&'static str] {
     }
 }
 
-/// Whether every file a model needs is present. Existence only: an empty stub passes, by design.
-pub fn files_present(paths: &SttPaths, model: SpeechModel) -> bool {
-    let dir = model_dir(paths, model);
+/// Whether every file a model needs is present under `models_root`. Existence only: an empty stub passes, by design.
+pub fn present_in(models_root: &Path, model: SpeechModel) -> bool {
+    let dir = models_root.join(model_folder(model));
     required_files(model)
         .iter()
         .all(|name| dir.join(name).is_file())
+}
+
+/// Whether every file a model needs is present. Existence only: an empty stub passes, by design.
+pub fn files_present(paths: &SttPaths, model: SpeechModel) -> bool {
+    present_in(&paths.models_root, model)
 }

@@ -2485,12 +2485,12 @@ lines	crates/studyfrog-calendar/tests/recurrence_examples.rs	162
 lines	crates/studyfrog-calendar/tests/timetable.rs	156
 lines	crates/studyfrog-candle/tests/common/mod.rs	245
 lines	crates/studyfrog-candle/tests/minilm.rs	197
-lines	crates/studyfrog-config/src/app.rs	236
+lines	crates/studyfrog-config/src/app.rs	213
 lines	crates/studyfrog-config/src/app_appearance.rs	180
 lines	crates/studyfrog-config/src/pdf_ink.rs	244
 lines	crates/studyfrog-config/src/pdf_marks.rs	250
 lines	crates/studyfrog-config/src/wizard.rs	153
-lines	crates/studyfrog-config/tests/config.rs	248
+lines	crates/studyfrog-config/tests/config.rs	247
 lines	crates/studyfrog-core/src/appearance.rs	228
 lines	crates/studyfrog-core/src/civil.rs	215
 lines	crates/studyfrog-core/src/classroom.rs	219
@@ -2502,7 +2502,7 @@ lines	crates/studyfrog-core/src/query.rs	161
 lines	crates/studyfrog-core/src/query_cond.rs	194
 lines	crates/studyfrog-core/src/query_eval.rs	245
 lines	crates/studyfrog-core/src/query_parse.rs	186
-lines	crates/studyfrog-core/src/settings.rs	215
+lines	crates/studyfrog-core/src/settings.rs	174
 lines	crates/studyfrog-core/src/tests/civil.rs	157
 lines	crates/studyfrog-core/src/tests/classroom_assign.rs	170
 lines	crates/studyfrog-core/tests/query_eval.rs	239
@@ -2785,7 +2785,7 @@ lines	crates/studyfrog-ui/src/agent_run.rs	192
 lines	crates/studyfrog-ui/src/agent_types.rs	239
 lines	crates/studyfrog-ui/src/app.rs	239
 lines	crates/studyfrog-ui/src/app/frame_times.rs	161
-lines	crates/studyfrog-ui/src/app_settings_ui.rs	198
+lines	crates/studyfrog-ui/src/app_settings_ui.rs	188
 lines	crates/studyfrog-ui/src/app_shot.rs	250
 lines	crates/studyfrog-ui/src/app_shot/pdf.rs	177
 lines	crates/studyfrog-ui/src/app_shot/recall.rs	240
@@ -3137,9 +3137,9 @@ lines	crates/studyfrog-ui/tests/tooltips.rs	151
 lines	crates/studyfrog-ui/tests/transfer_ui.rs	207
 lines	crates/studyfrog-ui/tests/typed_sample_ui.rs	160
 lines	crates/studyfrog-ui/tests/typography.rs	164
-lines	crates/studyfrog-ui/tests/update.rs	242
+lines	crates/studyfrog-ui/tests/update.rs	226
 lines	crates/studyfrog-ui/tests/view_time.rs	213
-lines	crates/studyfrog-ui/tests/views.rs	235
+lines	crates/studyfrog-ui/tests/views.rs	218
 lines	crates/studyfrog-ui/tests/visual_rhythm.rs	165
 lines	crates/studyfrog-ui/tests/window_fit_layout.rs	161
 lines	examples/studyfrog-ext-example/src/delimited.rs	250

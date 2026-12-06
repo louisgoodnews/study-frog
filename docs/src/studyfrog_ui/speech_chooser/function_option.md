@@ -1,13 +1,13 @@
-# `with_memory_best`
+# `option`
 
 - **Kind:** function
-- **Crate:** `studyfrog_core`
-- **Source:** `src/settings.rs:174`
-- **Visibility:** `pub`
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/speech_chooser.rs:44`
+- **Visibility:** private
 
 ## Purpose
 
-`settings` with `ms` kept as the stack's best if it beats the stored one (or there is none).
+One radio option; a click sends the choice.
 
 ## Notes
 

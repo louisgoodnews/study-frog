@@ -52,7 +52,10 @@ fn screen_effects(state: &mut State, screen: Screen) -> Vec<Effect> {
             let ask = crate::explorer_ui::refresh(state);
             vec![Effect::Reports(EffectReports::BuildReports), ask]
         }
-        Screen::Settings => vec![Effect::Reports(EffectReports::BuildReports)],
+        Screen::Settings => vec![
+            Effect::Reports(EffectReports::BuildReports),
+            Effect::Wizard(crate::view::wizard::types::WizardEffect::Probe),
+        ],
         Screen::Prompts => vec![Effect::Assistant(EffectAssistant::LoadAgent)],
         Screen::Diary => vec![Effect::Diary(crate::diary_types::DiaryEffect::LoadEntries)],
         Screen::Achievements => vec![Effect::Reports(EffectReports::CheckAchievements)],

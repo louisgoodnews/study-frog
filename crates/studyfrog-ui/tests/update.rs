@@ -40,25 +40,9 @@ fn open_vault(path: &str) -> State {
 #[test]
 fn starting_with_a_remembered_vault_opens_it() {
     let app = AppSettings {
-        first_run: false,
-        memory_best: Vec::new(),
         vault: Some("/v/notes".into()),
         recent: vec!["/v/notes".into()],
-        reading_wpm: None,
-        answer_engine: Default::default(),
-        choice_grading: Default::default(),
-        reading: Default::default(),
-        settings_tab: None,
-        views_untracked: false,
-        library_columns: None,
-        calendar_reviews_off: false,
-        slow_answer_notice_off: false,
-        stack_tabs: Vec::new(),
-        tutorial_offered: false,
-        appearance: Default::default(),
-        companion_off: false,
-        companion_skin: None,
-        touch_seen: false,
+        ..AppSettings::default()
     };
     let (s, fx) = update(
         State::default(),

@@ -42,6 +42,7 @@ pub mod review;
 pub mod run;
 pub mod scheduler;
 pub mod settings;
+pub mod settings_memory;
 pub mod stack;
 pub mod status;
 pub mod time;

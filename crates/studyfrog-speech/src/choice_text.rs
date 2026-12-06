@@ -71,3 +71,8 @@ pub fn in_use_message(model: SpeechModel, fallback: bool) -> String {
         format!("Using {name}.")
     }
 }
+
+/// The line shown when neither model's files are present: the user must download one first.
+pub fn no_model_message() -> &'static str {
+    "No speech model is downloaded yet. Download one in the setup, then it is used here."
+}

@@ -1,13 +1,13 @@
-# `choice_grading_line`
+# `set`
 
 - **Kind:** function
-- **Crate:** `studyfrog_config`
-- **Source:** `src/app.rs:150`
-- **Visibility:** private
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/speech_choice.rs:33`
+- **Visibility:** `pub`
 
 ## Purpose
 
-The `choice_grading` line, empty for the default scheme (STORY-0231).
+Remember the model the user chose, and save the app settings.
 
 ## Notes
 

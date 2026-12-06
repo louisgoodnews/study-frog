@@ -1,13 +1,13 @@
-# `companion_lines`
+# `MAX_MEMORY_BEST`
 
-- **Kind:** function
-- **Crate:** `studyfrog_config`
-- **Source:** `src/app.rs:159`
-- **Visibility:** private
+- **Kind:** const
+- **Crate:** `studyfrog_core`
+- **Source:** `src/settings_memory.rs:6`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Render companion settings lines for `app.toml`.
+The most memory-game records kept.
 
 ## Notes
 

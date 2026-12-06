@@ -42,6 +42,7 @@ fn probed(mut state: State, probe: Probe) -> (State, Vec<Effect>) {
     state.wizard.minilm_installed = probe.minilm_installed;
     state.wizard.plan = probe.plan;
     state.wizard.speech = crate::view::wizard::speech::merge(&state.wizard.speech, probe.speech);
+    state.wizard.speech_present = probe.speech_present;
     studyfrog_debugging::dump("ui.wizard", "installed", &installed_of(&state));
     (state, Vec::new())
 }

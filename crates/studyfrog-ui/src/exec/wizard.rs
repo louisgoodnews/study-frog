@@ -41,6 +41,11 @@ fn probe(w: &Worker) -> WizardMsg {
         minilm_installed,
         plan,
         speech: speech_items(w),
+        speech_present: w
+            .models_dir
+            .as_deref()
+            .map(crate::speech_choice::present_models)
+            .unwrap_or_default(),
     })
 }
 

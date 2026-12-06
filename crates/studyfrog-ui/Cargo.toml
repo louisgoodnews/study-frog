@@ -15,6 +15,7 @@ serde_json.workspace = true
 studyfrog-logging.workspace = true
 studyfrog-debugging.workspace = true
 studyfrog-core.workspace = true
+studyfrog-speech.workspace = true
 studyfrog-md.workspace = true
 studyfrog-config.workspace = true
 egui_extras.workspace = true

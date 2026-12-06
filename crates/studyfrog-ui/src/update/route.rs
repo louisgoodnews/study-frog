@@ -81,6 +81,7 @@ fn route_vault(msg: &MsgVault) -> Group {
         | MsgVault::AppSettingsSaved(_)
         | MsgVault::SetAnswerEngine(_)
         | MsgVault::SetChoiceGrading(_)
+        | MsgVault::SetSpeechModel(_)
         | MsgVault::SetTrackViews(_) => vault::settings_group,
         MsgVault::Activity | MsgVault::TouchSeen | MsgVault::CardTypeChosen(_) => {
             vault::flags_group

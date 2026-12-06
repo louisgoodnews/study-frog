@@ -2,7 +2,7 @@
 id: STORY-0320
 type: story
 title: "Let the user choose the speech-to-text model in the GUI, Parakeet recommended, Whisper as alternative and fallback"
-status: blocked
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-083
@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, ui, setup]
 estimate: 3
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # STORY-0320: Let the user choose the speech-to-text model in the GUI, Parakeet recommended, Whisper as alternative and fallback
@@ -29,16 +29,25 @@ one, with each one's trade-offs explained, so that I pick what suits my machine 
 
 ## Acceptance criteria
 
-- [ ] First-start setup and settings offer the choice, with Parakeet pre-selected as recommended (DEC-0035).
-- [ ] Each option shows the advantages and disadvantages listed in DEC-0035, including the download size.
-- [ ] Whisper is used as the fallback when the chosen model cannot load, and the user is told which model is in use.
-- [ ] No Parakeet memory figure is shown until it is measured on Windows.
-- [ ] No latency budget is stated in the text.
+- [x] First-start setup and settings offer the choice, with Parakeet pre-selected as recommended (DEC-0035).
+- [x] Each option shows the advantages and disadvantages listed in DEC-0035, including the download size.
+- [x] Whisper is used as the fallback when the chosen model cannot load, and the user is told which model is in use.
+- [x] No Parakeet memory figure is shown until it is measured on Windows.
+- [x] No latency budget is stated in the text.
 
 ## Notes
 
 Depends on the model download wizard (EPIC-083 follow-up 7). The Parakeet Windows memory measurement is a prerequisite
 for the memory line in the text.
+
+## Progress (2026-12-06)
+
+Built on branch `feat/story-0320-chooser-gui` (DEC-0039 records the storage and the probe). The choice is saved as
+`speech_model` in `app.toml`; the chooser sits in the setup wizard's speech section and on the settings screen's
+Answers tab, with Parakeet pre-selected; the files are probed when the settings screen opens and after each speech
+download; the line under the options names the model in use and says when Whisper is the fallback. Tests: the
+persistence round trip (`studyfrog-config/tests/app_speech.rs`), the default and fallback selection
+(`studyfrog-speech/tests/speech_chooser.rs`), and the chooser text (`studyfrog-speech/tests/speech_choice.rs`).
 
 ## Progress (2026-12-05)
 

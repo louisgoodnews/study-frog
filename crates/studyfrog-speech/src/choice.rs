@@ -62,3 +62,8 @@ pub fn model_from_name(name: &str) -> Option<SpeechModel> {
         _ => None,
     }
 }
+
+/// The model the user chose: the stored name when it is known, else the recommended model (DEC-0035, point 1).
+pub fn chosen_from(stored: Option<&str>) -> SpeechModel {
+    stored.and_then(model_from_name).unwrap_or(RECOMMENDED)
+}

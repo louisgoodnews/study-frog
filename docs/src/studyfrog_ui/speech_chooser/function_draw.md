@@ -1,13 +1,13 @@
-# `memory_best_of`
+# `draw`
 
 - **Kind:** function
-- **Crate:** `studyfrog_core`
-- **Source:** `src/settings.rs:165`
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/speech_chooser.rs:18`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The best time recorded for a stack in a vault, if any.
+The chooser: a heading, one option per model with its facts, then the model in use.
 
 ## Notes
 

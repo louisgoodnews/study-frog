@@ -12,6 +12,7 @@ use crate::view::wizard::types::{SpeechItem, WizardMsg};
 
 /// The section: a heading, the note that every download is optional and checked, then one block per offer.
 pub fn section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    crate::speech_chooser::draw(state, ui, out);
     kit::section(ui, "Speech models");
     ui.weak("Optional. Nothing downloads until you click. Each file is checked against its SHA-256 digest before it is used.");
     let busy = state.wizard.downloading || state.wizard.speech.iter().any(|s| s.downloading);

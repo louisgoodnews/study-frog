@@ -1,13 +1,13 @@
-# `MemoryBest`
+# `no_model_message`
 
-- **Kind:** struct
-- **Crate:** `studyfrog_core`
-- **Source:** `src/settings.rs:155`
+- **Kind:** function
+- **Crate:** `studyfrog_speech`
+- **Source:** `src/choice_text.rs:76`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The best memory-game time of one stack in one vault.
+The line shown when neither model's files are present: the user must download one first.
 
 ## Notes
 
