@@ -2,6 +2,7 @@
 
 mod arena;
 mod civil;
+mod civil_text;
 mod classroom;
 mod classroom_assign;
 mod classroom_sources;

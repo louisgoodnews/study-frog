@@ -1,13 +1,13 @@
-# `Op`
+# `DateUnit`
 
 - **Kind:** enum
 - **Crate:** `studyfrog_core`
-- **Source:** `src/query.rs:50`
+- **Source:** `src/query/value.rs:31`
 - **Visibility:** `pub`
 
 ## Purpose
 
-How a comparison compares.
+A unit of a relative date.
 
 ## Notes
 

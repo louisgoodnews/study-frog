@@ -1,13 +1,13 @@
-# `Field`
+# `Query`
 
-- **Kind:** enum
+- **Kind:** struct
 - **Crate:** `studyfrog_core`
-- **Source:** `src/query.rs:11`
+- **Source:** `src/query/tree.rs:34`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A field of an item that a query can name.
+A whole query.
 
 ## Notes
 
