@@ -1,13 +1,13 @@
-# `SidecarChild`
+# `names_of`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/sidecar_supervisor.rs:20`
+- **Source:** `src/mcp_client/read.rs:40`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Child process handle abstraction supporting real OS child processes and mock handles.
+The `field` of every entry of the list `key` of a result.
 
 ## Notes
 

@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/wire.rs:153`
+- **Source:** `src/wire/reply.rs:23`
 - **Visibility:** `pub`
 
 ## Purpose

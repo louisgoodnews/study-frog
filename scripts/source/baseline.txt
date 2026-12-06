@@ -7,7 +7,6 @@ doc	crates/studyfrog-agent/src/exam_grade.rs	WireCriterion
 doc	crates/studyfrog-agent/src/exam_grade.rs	WireReply
 doc	crates/studyfrog-agent/src/lecture_budget.rs	pack_excerpts
 doc	crates/studyfrog-agent/src/lecture_budget.rs	pack_turns_newest_first
-doc	crates/studyfrog-agent/src/mcp_client.rs	hint
 doc	crates/studyfrog-agent/src/mcp_route.rs	content_result
 doc	crates/studyfrog-agent/src/mcp_route.rs	dispatch
 doc	crates/studyfrog-agent/src/mcp_route.rs	failure
@@ -29,10 +28,6 @@ doc	crates/studyfrog-agent/src/settings.rs	RawProviders
 doc	crates/studyfrog-agent/src/settings.rs	RawSecrets
 doc	crates/studyfrog-agent/src/settings.rs	quoted
 doc	crates/studyfrog-agent/src/wiki_pages.rs	name_of
-doc	crates/studyfrog-agent/src/wire.rs	gemini_role
-doc	crates/studyfrog-agent/src/wire.rs	role_word
-doc	crates/studyfrog-agent/src/wire.rs	turns
-doc	crates/studyfrog-agent/src/wire.rs	url
 doc	crates/studyfrog-app/src/main.rs	main
 doc	crates/studyfrog-app/src/main.rs	options
 doc	crates/studyfrog-app/src/main.rs	size
@@ -2388,13 +2383,10 @@ doc	tools/speech-spike/src/mel.rs	hz_to_mel
 doc	tools/speech-spike/src/mel.rs	logstep
 doc	tools/speech-spike/src/mel.rs	mel_filters
 doc	tools/speech-spike/src/mel.rs	mel_to_hz
-lines	crates/studyfrog-agent/src/mcp_client.rs	209
 lines	crates/studyfrog-agent/src/mcp_route.rs	247
 lines	crates/studyfrog-agent/src/mcp_stage.rs	224
 lines	crates/studyfrog-agent/src/mcp_types.rs	221
-lines	crates/studyfrog-agent/src/sidecar_supervisor.rs	209
 lines	crates/studyfrog-agent/src/sidecar_types.rs	246
-lines	crates/studyfrog-agent/src/wire.rs	218
 lines	crates/studyfrog-agent/tests/sidecar_idle.rs	189
 lines	crates/studyfrog-agent/tests/sidecar_process.rs	240
 lines	crates/studyfrog-app/tests/providers_fake_server.rs	222
@@ -3049,7 +3041,6 @@ page	crates/studyfrog-agent/src/exam_grade.rs	WireCriterion
 page	crates/studyfrog-agent/src/exam_grade.rs	WireReply
 page	crates/studyfrog-agent/src/lecture_budget.rs	pack_excerpts
 page	crates/studyfrog-agent/src/lecture_budget.rs	pack_turns_newest_first
-page	crates/studyfrog-agent/src/mcp_client.rs	hint
 page	crates/studyfrog-agent/src/mcp_route.rs	content_result
 page	crates/studyfrog-agent/src/mcp_route.rs	dispatch
 page	crates/studyfrog-agent/src/mcp_route.rs	failure
@@ -3071,10 +3062,6 @@ page	crates/studyfrog-agent/src/settings.rs	RawProviders
 page	crates/studyfrog-agent/src/settings.rs	RawSecrets
 page	crates/studyfrog-agent/src/settings.rs	quoted
 page	crates/studyfrog-agent/src/wiki_pages.rs	name_of
-page	crates/studyfrog-agent/src/wire.rs	gemini_role
-page	crates/studyfrog-agent/src/wire.rs	role_word
-page	crates/studyfrog-agent/src/wire.rs	turns
-page	crates/studyfrog-agent/src/wire.rs	url
 page	crates/studyfrog-app/src/main.rs	main
 page	crates/studyfrog-app/src/main.rs	options
 page	crates/studyfrog-app/src/main.rs	size

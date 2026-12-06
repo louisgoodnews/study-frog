@@ -1,15 +1,13 @@
-# `remaining_idle_secs`
+# `tools_of`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/sidecar_supervisor.rs:102`
+- **Source:** `src/mcp_client/read.rs:16`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Number of seconds remaining until idle shutdown at `now_secs`.
-
-Returns 0 if already expired or if idle timeout is disabled.
+The tools of a `tools/list` result. A tool without annotations counts as changing things.
 
 ## Notes
 

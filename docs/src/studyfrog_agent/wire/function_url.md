@@ -1,13 +1,13 @@
-# `info_of`
+# `url`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/mcp_client.rs:172`
-- **Visibility:** `pub`
+- **Source:** `src/wire.rs:41`
+- **Visibility:** private
 
 ## Purpose
 
-`name version` from an `initialize` result.
+The address of `path` on the provider's base URL, without a doubled slash.
 
 ## Notes
 

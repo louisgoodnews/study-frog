@@ -1,15 +1,13 @@
-# `record_activity`
+# `is_child_alive`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/sidecar_supervisor.rs:87`
+- **Source:** `src/sidecar_supervisor/child.rs:35`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Record user or API activity at the given timestamp in seconds.
-
-Updates `last_activity_secs` to prevent idle timeout from expiring.
+Check whether the child process is currently alive and executing.
 
 ## Notes
 
