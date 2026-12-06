@@ -134,3 +134,38 @@ moves the macro expansion to `md_editor/macros.rs`; `script_launch.rs` (154 line
 `command_for` to `script_launch/command.rs` and keeps it public through `pub use`. Their `lines` entries, and the
 `doc` and `page` entries for `status_word` and `status_color` (now documented), are removed. Source check passes
 (2312 files) and `cargo check -p studyfrog-ui --all-targets` passes on Windows.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 3)
+
+`view/classroom_setup.rs` (154 lines) moves the source list to `classroom_setup/sources.rs`; `app_shot/pdf.rs` (155 lines)
+moves the ink and review shots to `app_shot/pdf/ink.rs` (`pub use` keeps `ink_setup`, `ink_draw` and `review_open`);
+`notify_types.rs` (156 lines) moves the stored-record helpers to `notify_types/stored.rs` (`pub use` keeps `to_stored`,
+`from_stored` and `target_text`). Their `lines` entries are removed; the undocumented `SCREENS` and `target_from` gained
+`///` comments and pages, so their `doc` and `page` entries are removed too. Source check passes (2315 files) and
+`cargo check -p studyfrog-ui --all-targets` passes on Windows.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 4)
+
+`view/occlusion_edit.rs` (156 lines) moves the picture canvas to `occlusion_edit/canvas.rs`; `view/run.rs` (156 lines)
+moves the keyboard shortcuts to `run/shortcuts.rs`. The `lines` entries are removed, and `canvas` and `shortcuts`, which
+gained `///` comments, lose their `doc` and `page` entries. Source check passes (2317 files).
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 5)
+
+`exec_doc.rs` (157 lines) moves the rehearsal document effects to `exec_doc/rehearsal.rs` (`pub use` keeps them public); `view/console.rs` (157 lines) moves the ScriptStudio editor band to `console/studio.rs`. The `lines` entries are removed; `REFERENCE_MIN` and `editor_column` gained `///` comments, so their `doc` and `page` entries are removed. Source check passes (2319 files).
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 6)
+
+`mcp_prompts.rs` (159 lines) moves the eleven prompt getters and their type to `mcp_prompts/gets.rs`; `view/burger_menu.rs` (159 lines) moves the screen list to `burger_menu/screens.rs`. The `lines` entries are removed; `GETS`, `PromptFn` and `SCREENS` gained `///` comments, so their `doc` and `page` entries are removed. Source check passes (2321 files).
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 7)
+
+`view/agent_prompts.rs` (158 lines) moves the prompt card and its options to `agent_prompts/entry.rs`; `view/classroom_tasks.rs` (158 lines) moves the badges to `classroom_tasks/badges.rs` (`pub use` keeps `status_badge`). The `lines` entries are removed, and `entry` (now documented) loses its `doc` and `page` entries. Source check passes (2323 files).
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 8)
+
+`view/folders/tree_menu.rs` (158 lines) moves the file menu to `tree_menu/file_menu.rs`; `diary_scales_more.rs` (162 lines) moves the stress, motivation and sleep scales to `diary_scales_more/wellbeing.rs` (`pub use` keeps the public constants). The `lines` entries are removed; `draw_file_menu` gained a `///` comment and loses its `doc` and `page` entries. Source check passes (2325 files).
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 9)
+
+`view/games/companion.rs` (161 lines) moves `draw_companion_card` to `companion/card.rs` (`pub use` keeps the path); `view/stack_roadmap_view.rs` (162 lines) moves `axis_ticks` to `stack_roadmap_view/axis.rs`. The `lines` entries are removed, and `axis_ticks` (now documented) loses its `doc` and `page` entries. Source check passes (2327 files).

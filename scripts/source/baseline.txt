@@ -1403,8 +1403,6 @@ doc	crates/studyfrog-ui/src/mcp_prompts.rs	COMMON
 doc	crates/studyfrog-ui/src/mcp_prompts.rs	EXAM
 doc	crates/studyfrog-ui/src/mcp_prompts.rs	EXPLAIN
 doc	crates/studyfrog-ui/src/mcp_prompts.rs	FILE
-doc	crates/studyfrog-ui/src/mcp_prompts.rs	GETS
-doc	crates/studyfrog-ui/src/mcp_prompts.rs	PromptFn
 doc	crates/studyfrog-ui/src/mcp_prompts.rs	STACK
 doc	crates/studyfrog-ui/src/mcp_prompts.rs	messages_of
 doc	crates/studyfrog-ui/src/mcp_reports.rs	analytics
@@ -1457,8 +1455,6 @@ doc	crates/studyfrog-ui/src/msg/import.rs	MsgImport
 doc	crates/studyfrog-ui/src/notify.rs	local_date
 doc	crates/studyfrog-ui/src/notify.rs	persisting
 doc	crates/studyfrog-ui/src/notify.rs	stored
-doc	crates/studyfrog-ui/src/notify_types.rs	SCREENS
-doc	crates/studyfrog-ui/src/notify_types.rs	target_from
 doc	crates/studyfrog-ui/src/pdf_arrange_plan.rs	added
 doc	crates/studyfrog-ui/src/pdf_arrange_plan.rs	change
 doc	crates/studyfrog-ui/src/pdf_arrange_plan.rs	default_name
@@ -1656,7 +1652,6 @@ doc	crates/studyfrog-ui/src/view/agent_prompt_run.rs	pickers
 doc	crates/studyfrog-ui/src/view/agent_prompt_run.rs	review
 doc	crates/studyfrog-ui/src/view/agent_prompt_run.rs	section
 doc	crates/studyfrog-ui/src/view/agent_prompt_run.rs	send
-doc	crates/studyfrog-ui/src/view/agent_prompts.rs	entry
 doc	crates/studyfrog-ui/src/view/agent_prompts.rs	send
 doc	crates/studyfrog-ui/src/view/agent_prompts.rs	shown
 doc	crates/studyfrog-ui/src/view/agent_servers.rs	offered
@@ -1679,7 +1674,6 @@ doc	crates/studyfrog-ui/src/view/board.rs	stack_name
 doc	crates/studyfrog-ui/src/view/board/card_parts.rs	card_buttons
 doc	crates/studyfrog-ui/src/view/board/card_parts.rs	card_editor
 doc	crates/studyfrog-ui/src/view/board/card_parts.rs	stack_picker
-doc	crates/studyfrog-ui/src/view/burger_menu.rs	SCREENS
 doc	crates/studyfrog-ui/src/view/calendar.rs	SIDE_WIDTH
 doc	crates/studyfrog-ui/src/view/calendar.rs	draw_month_layout
 doc	crates/studyfrog-ui/src/view/calendar_day.rs	END_HOUR
@@ -1766,8 +1760,6 @@ doc	crates/studyfrog-ui/src/view/classroom_tasks.rs	section
 doc	crates/studyfrog-ui/src/view/classroom_tasks.rs	send
 doc	crates/studyfrog-ui/src/view/console.rs	DESCRIPTION
 doc	crates/studyfrog-ui/src/view/console.rs	HINT
-doc	crates/studyfrog-ui/src/view/console.rs	REFERENCE_MIN
-doc	crates/studyfrog-ui/src/view/console.rs	editor_column
 doc	crates/studyfrog-ui/src/view/console.rs	singleline_input
 doc	crates/studyfrog-ui/src/view/console.rs	studio_tab_bar
 doc	crates/studyfrog-ui/src/view/console/code/layout.rs	colour
@@ -1872,7 +1864,6 @@ doc	crates/studyfrog-ui/src/view/folders/toolbar.rs	draw_view_switcher
 doc	crates/studyfrog-ui/src/view/folders/toolbar.rs	sort_label
 doc	crates/studyfrog-ui/src/view/folders/tree.rs	check_keys
 doc	crates/studyfrog-ui/src/view/folders/tree.rs	visible_rows
-doc	crates/studyfrog-ui/src/view/folders/tree_menu.rs	draw_file_menu
 doc	crates/studyfrog-ui/src/view/folders/tree_menu.rs	draw_folder_menu
 doc	crates/studyfrog-ui/src/view/folders/tree_row.rs	draw_badge
 doc	crates/studyfrog-ui/src/view/folders/tree_row.rs	draw_chevron
@@ -2127,7 +2118,6 @@ doc	crates/studyfrog-ui/src/view/notifications.rs	empty_text
 doc	crates/studyfrog-ui/src/view/notifications.rs	filter_bar
 doc	crates/studyfrog-ui/src/view/notifications.rs	row
 doc	crates/studyfrog-ui/src/view/notifications.rs	send
-doc	crates/studyfrog-ui/src/view/occlusion_edit.rs	canvas
 doc	crates/studyfrog-ui/src/view/occlusion_edit.rs	selected_row
 doc	crates/studyfrog-ui/src/view/occlusion_edit.rs	set
 doc	crates/studyfrog-ui/src/view/occlusion_edit.rs	unit
@@ -2247,7 +2237,6 @@ doc	crates/studyfrog-ui/src/view/reports_workload.rs	row
 doc	crates/studyfrog-ui/src/view/reports_workload.rs	sum
 doc	crates/studyfrog-ui/src/view/run.rs	HINTS
 doc	crates/studyfrog-ui/src/view/run.rs	act
-doc	crates/studyfrog-ui/src/view/run.rs	shortcuts
 doc	crates/studyfrog-ui/src/view/run_card.rs	MARKS
 doc	crates/studyfrog-ui/src/view/run_card.rs	RATINGS
 doc	crates/studyfrog-ui/src/view/run_card.rs	act
@@ -2323,7 +2312,6 @@ doc	crates/studyfrog-ui/src/view/stack_goals_view.rs	send
 doc	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	BAR_H
 doc	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	HEAD_H
 doc	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	ROW_H
-doc	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	axis_ticks
 doc	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	describe
 doc	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	zoom_bar
 doc	crates/studyfrog-ui/src/view/stack_summary_view.rs	cards
@@ -2740,7 +2728,6 @@ lines	crates/studyfrog-ui/src/app.rs	239
 lines	crates/studyfrog-ui/src/app/frame_times.rs	161
 lines	crates/studyfrog-ui/src/app_settings_ui.rs	188
 lines	crates/studyfrog-ui/src/app_shot.rs	250
-lines	crates/studyfrog-ui/src/app_shot/pdf.rs	177
 lines	crates/studyfrog-ui/src/app_shot/recall.rs	240
 lines	crates/studyfrog-ui/src/app_shot/recall/mock.rs	213
 lines	crates/studyfrog-ui/src/appearance_ui.rs	171
@@ -2767,7 +2754,6 @@ lines	crates/studyfrog-ui/src/control_window/ui.rs	163
 lines	crates/studyfrog-ui/src/control_words.rs	249
 lines	crates/studyfrog-ui/src/diary_prompt.rs	185
 lines	crates/studyfrog-ui/src/diary_scales.rs	246
-lines	crates/studyfrog-ui/src/diary_scales_more.rs	162
 lines	crates/studyfrog-ui/src/diary_types.rs	206
 lines	crates/studyfrog-ui/src/edit_form.rs	242
 lines	crates/studyfrog-ui/src/editor.rs	240
@@ -2778,7 +2764,6 @@ lines	crates/studyfrog-ui/src/exec/areas.rs	187
 lines	crates/studyfrog-ui/src/exec/classroom.rs	209
 lines	crates/studyfrog-ui/src/exec_agent.rs	233
 lines	crates/studyfrog-ui/src/exec_diary.rs	170
-lines	crates/studyfrog-ui/src/exec_doc.rs	157
 lines	crates/studyfrog-ui/src/exec_folders.rs	222
 lines	crates/studyfrog-ui/src/exec_import.rs	178
 lines	crates/studyfrog-ui/src/exec_pdf.rs	248
@@ -2802,7 +2787,6 @@ lines	crates/studyfrog-ui/src/library_columns.rs	166
 lines	crates/studyfrog-ui/src/library_search.rs	186
 lines	crates/studyfrog-ui/src/library_ui.rs	245
 lines	crates/studyfrog-ui/src/match_ui/mod.rs	237
-lines	crates/studyfrog-ui/src/mcp_prompts.rs	159
 lines	crates/studyfrog-ui/src/mcp_reports.rs	204
 lines	crates/studyfrog-ui/src/mcp_vault_read.rs	217
 lines	crates/studyfrog-ui/src/mcp_write.rs	218
@@ -2812,7 +2796,6 @@ lines	crates/studyfrog-ui/src/md_macros_more.rs	167
 lines	crates/studyfrog-ui/src/modal_form.rs	194
 lines	crates/studyfrog-ui/src/modal_types.rs	229
 lines	crates/studyfrog-ui/src/notify.rs	235
-lines	crates/studyfrog-ui/src/notify_types.rs	156
 lines	crates/studyfrog-ui/src/pdf_export_types.rs	217
 lines	crates/studyfrog-ui/src/pdf_load.rs	170
 lines	crates/studyfrog-ui/src/pdf_types.rs	225
@@ -2850,11 +2833,9 @@ lines	crates/studyfrog-ui/src/view/agent/ollama.rs	188
 lines	crates/studyfrog-ui/src/view/agent/ollama/audit.rs	170
 lines	crates/studyfrog-ui/src/view/agent_chat_stream.rs	159
 lines	crates/studyfrog-ui/src/view/agent_prompt_run.rs	183
-lines	crates/studyfrog-ui/src/view/agent_prompts.rs	158
 lines	crates/studyfrog-ui/src/view/agent_servers.rs	176
 lines	crates/studyfrog-ui/src/view/agent_wiki.rs	213
 lines	crates/studyfrog-ui/src/view/board.rs	197
-lines	crates/studyfrog-ui/src/view/burger_menu.rs	159
 lines	crates/studyfrog-ui/src/view/calendar_day.rs	207
 lines	crates/studyfrog-ui/src/view/calendar_grid.rs	221
 lines	crates/studyfrog-ui/src/view/calendar_reviews.rs	247
@@ -2868,9 +2849,6 @@ lines	crates/studyfrog-ui/src/view/choice_body.rs	184
 lines	crates/studyfrog-ui/src/view/choice_editor.rs	229
 lines	crates/studyfrog-ui/src/view/classroom_chat.rs	186
 lines	crates/studyfrog-ui/src/view/classroom_drawer.rs	209
-lines	crates/studyfrog-ui/src/view/classroom_setup.rs	154
-lines	crates/studyfrog-ui/src/view/classroom_tasks.rs	158
-lines	crates/studyfrog-ui/src/view/console.rs	157
 lines	crates/studyfrog-ui/src/view/console/code.rs	176
 lines	crates/studyfrog-ui/src/view/console/jobs.rs	231
 lines	crates/studyfrog-ui/src/view/contrast.rs	179
@@ -2889,9 +2867,7 @@ lines	crates/studyfrog-ui/src/view/folders/grid.rs	196
 lines	crates/studyfrog-ui/src/view/folders/icons.rs	163
 lines	crates/studyfrog-ui/src/view/folders/list.rs	220
 lines	crates/studyfrog-ui/src/view/folders/toolbar.rs	218
-lines	crates/studyfrog-ui/src/view/folders/tree_menu.rs	158
 lines	crates/studyfrog-ui/src/view/games/bio.rs	237
-lines	crates/studyfrog-ui/src/view/games/companion.rs	161
 lines	crates/studyfrog-ui/src/view/games/modes.rs	169
 lines	crates/studyfrog-ui/src/view/graph.rs	216
 lines	crates/studyfrog-ui/src/view/help.rs	196
@@ -2925,7 +2901,6 @@ lines	crates/studyfrog-ui/src/view/modal_size.rs	169
 lines	crates/studyfrog-ui/src/view/modal_transfer.rs	247
 lines	crates/studyfrog-ui/src/view/modal_transfer_preview.rs	165
 lines	crates/studyfrog-ui/src/view/navbar.rs	232
-lines	crates/studyfrog-ui/src/view/occlusion_edit.rs	156
 lines	crates/studyfrog-ui/src/view/pdf.rs	182
 lines	crates/studyfrog-ui/src/view/pdf_arrange.rs	248
 lines	crates/studyfrog-ui/src/view/pdf_extract.rs	197
@@ -2942,7 +2917,6 @@ lines	crates/studyfrog-ui/src/view/reports_cognitive_charts.rs	168
 lines	crates/studyfrog-ui/src/view/reports_habits.rs	221
 lines	crates/studyfrog-ui/src/view/reports_leeches.rs	163
 lines	crates/studyfrog-ui/src/view/reports_workload.rs	164
-lines	crates/studyfrog-ui/src/view/run.rs	156
 lines	crates/studyfrog-ui/src/view/run_card.rs	230
 lines	crates/studyfrog-ui/src/view/run_card/choice.rs	197
 lines	crates/studyfrog-ui/src/view/run_card/parts.rs	194
@@ -2952,7 +2926,6 @@ lines	crates/studyfrog-ui/src/view/settings.rs	233
 lines	crates/studyfrog-ui/src/view/settings_appearance.rs	227
 lines	crates/studyfrog-ui/src/view/setup.rs	250
 lines	crates/studyfrog-ui/src/view/setup_how.rs	215
-lines	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	162
 lines	crates/studyfrog-ui/src/view/stack_summary_view.rs	197
 lines	crates/studyfrog-ui/src/view/stack_view.rs	209
 lines	crates/studyfrog-ui/src/view/stack_view/more.rs	201
@@ -4482,8 +4455,6 @@ page	crates/studyfrog-ui/src/mcp_prompts.rs	COMMON
 page	crates/studyfrog-ui/src/mcp_prompts.rs	EXAM
 page	crates/studyfrog-ui/src/mcp_prompts.rs	EXPLAIN
 page	crates/studyfrog-ui/src/mcp_prompts.rs	FILE
-page	crates/studyfrog-ui/src/mcp_prompts.rs	GETS
-page	crates/studyfrog-ui/src/mcp_prompts.rs	PromptFn
 page	crates/studyfrog-ui/src/mcp_prompts.rs	STACK
 page	crates/studyfrog-ui/src/mcp_prompts.rs	messages_of
 page	crates/studyfrog-ui/src/mcp_reports.rs	analytics
@@ -4536,8 +4507,6 @@ page	crates/studyfrog-ui/src/msg/import.rs	MsgImport
 page	crates/studyfrog-ui/src/notify.rs	local_date
 page	crates/studyfrog-ui/src/notify.rs	persisting
 page	crates/studyfrog-ui/src/notify.rs	stored
-page	crates/studyfrog-ui/src/notify_types.rs	SCREENS
-page	crates/studyfrog-ui/src/notify_types.rs	target_from
 page	crates/studyfrog-ui/src/pdf_arrange_plan.rs	added
 page	crates/studyfrog-ui/src/pdf_arrange_plan.rs	change
 page	crates/studyfrog-ui/src/pdf_arrange_plan.rs	default_name
@@ -4735,7 +4704,6 @@ page	crates/studyfrog-ui/src/view/agent_prompt_run.rs	pickers
 page	crates/studyfrog-ui/src/view/agent_prompt_run.rs	review
 page	crates/studyfrog-ui/src/view/agent_prompt_run.rs	section
 page	crates/studyfrog-ui/src/view/agent_prompt_run.rs	send
-page	crates/studyfrog-ui/src/view/agent_prompts.rs	entry
 page	crates/studyfrog-ui/src/view/agent_prompts.rs	send
 page	crates/studyfrog-ui/src/view/agent_prompts.rs	shown
 page	crates/studyfrog-ui/src/view/agent_servers.rs	offered
@@ -4758,7 +4726,6 @@ page	crates/studyfrog-ui/src/view/board.rs	stack_name
 page	crates/studyfrog-ui/src/view/board/card_parts.rs	card_buttons
 page	crates/studyfrog-ui/src/view/board/card_parts.rs	card_editor
 page	crates/studyfrog-ui/src/view/board/card_parts.rs	stack_picker
-page	crates/studyfrog-ui/src/view/burger_menu.rs	SCREENS
 page	crates/studyfrog-ui/src/view/calendar.rs	SIDE_WIDTH
 page	crates/studyfrog-ui/src/view/calendar.rs	draw_month_layout
 page	crates/studyfrog-ui/src/view/calendar_day.rs	END_HOUR
@@ -4845,8 +4812,6 @@ page	crates/studyfrog-ui/src/view/classroom_tasks.rs	section
 page	crates/studyfrog-ui/src/view/classroom_tasks.rs	send
 page	crates/studyfrog-ui/src/view/console.rs	DESCRIPTION
 page	crates/studyfrog-ui/src/view/console.rs	HINT
-page	crates/studyfrog-ui/src/view/console.rs	REFERENCE_MIN
-page	crates/studyfrog-ui/src/view/console.rs	editor_column
 page	crates/studyfrog-ui/src/view/console.rs	singleline_input
 page	crates/studyfrog-ui/src/view/console.rs	studio_tab_bar
 page	crates/studyfrog-ui/src/view/console/code/layout.rs	colour
@@ -4951,7 +4916,6 @@ page	crates/studyfrog-ui/src/view/folders/toolbar.rs	draw_view_switcher
 page	crates/studyfrog-ui/src/view/folders/toolbar.rs	sort_label
 page	crates/studyfrog-ui/src/view/folders/tree.rs	check_keys
 page	crates/studyfrog-ui/src/view/folders/tree.rs	visible_rows
-page	crates/studyfrog-ui/src/view/folders/tree_menu.rs	draw_file_menu
 page	crates/studyfrog-ui/src/view/folders/tree_menu.rs	draw_folder_menu
 page	crates/studyfrog-ui/src/view/folders/tree_row.rs	draw_badge
 page	crates/studyfrog-ui/src/view/folders/tree_row.rs	draw_chevron
@@ -5206,7 +5170,6 @@ page	crates/studyfrog-ui/src/view/notifications.rs	empty_text
 page	crates/studyfrog-ui/src/view/notifications.rs	filter_bar
 page	crates/studyfrog-ui/src/view/notifications.rs	row
 page	crates/studyfrog-ui/src/view/notifications.rs	send
-page	crates/studyfrog-ui/src/view/occlusion_edit.rs	canvas
 page	crates/studyfrog-ui/src/view/occlusion_edit.rs	selected_row
 page	crates/studyfrog-ui/src/view/occlusion_edit.rs	set
 page	crates/studyfrog-ui/src/view/occlusion_edit.rs	unit
@@ -5326,7 +5289,6 @@ page	crates/studyfrog-ui/src/view/reports_workload.rs	row
 page	crates/studyfrog-ui/src/view/reports_workload.rs	sum
 page	crates/studyfrog-ui/src/view/run.rs	HINTS
 page	crates/studyfrog-ui/src/view/run.rs	act
-page	crates/studyfrog-ui/src/view/run.rs	shortcuts
 page	crates/studyfrog-ui/src/view/run_card.rs	MARKS
 page	crates/studyfrog-ui/src/view/run_card.rs	RATINGS
 page	crates/studyfrog-ui/src/view/run_card.rs	act
@@ -5402,7 +5364,6 @@ page	crates/studyfrog-ui/src/view/stack_goals_view.rs	send
 page	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	BAR_H
 page	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	HEAD_H
 page	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	ROW_H
-page	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	axis_ticks
 page	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	describe
 page	crates/studyfrog-ui/src/view/stack_roadmap_view.rs	zoom_bar
 page	crates/studyfrog-ui/src/view/stack_summary_view.rs	cards

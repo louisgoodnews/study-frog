@@ -10,8 +10,12 @@ use crate::classroom_types::ClassroomMsg;
 use crate::classroom_ui::user_index;
 use crate::msg::Msg;
 use crate::state::State;
-use crate::theme::{palette_of, tint};
+use crate::theme::palette_of;
 use crate::view::classroom_drawer;
+
+mod badges;
+use badges::kind_badge;
+pub use badges::status_badge;
 
 fn send(out: &mut Vec<Msg>, m: ClassroomMsg) {
     out.push(Msg::Classroom(m));
@@ -94,45 +98,6 @@ fn row(
             }
         });
     ui.add_space(4.0);
-}
-
-/// "Solo" or "Group", whose accessible name says which kind of task it marks.
-fn kind_badge(ui: &mut egui::Ui, task: &Assignment) {
-    let (text, access) = match task.kind {
-        AssignmentKind::Solo { .. } => ("Solo", "Solo task"),
-        AssignmentKind::Group { .. } => ("Group", "Group task"),
-    };
-    tag(
-        ui,
-        text,
-        access,
-        tint(palette_of(ui).alt, 40),
-        palette_of(ui).alt,
-    );
-}
-
-/// The status badge: `assigned`, `submitted` or `graded`, named "Status: ..." for assistive tech.
-pub fn status_badge(ui: &mut egui::Ui, status: WorkStatus) {
-    let pal = palette_of(ui);
-    let (text, color) = match status {
-        WorkStatus::Assigned => ("assigned", pal.text_weak),
-        WorkStatus::Submitted => ("submitted", pal.alt),
-        WorkStatus::Graded => ("graded", pal.success),
-    };
-    tag(ui, text, &format!("Status: {text}"), tint(color, 40), color);
-}
-
-/// A small tinted tag whose visible text is also its accessible name.
-fn tag(ui: &mut egui::Ui, text: &str, access: &str, fill: egui::Color32, color: egui::Color32) {
-    let tag = egui::Frame::new()
-        .fill(fill)
-        .corner_radius(4)
-        .inner_margin(egui::Margin::symmetric(6, 2))
-        .show(ui, |ui| {
-            ui.label(RichText::new(text).small().strong().color(color))
-        })
-        .inner;
-    tag.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, access));
 }
 
 /// Who the task is for: the assignee, or each group with its members.
