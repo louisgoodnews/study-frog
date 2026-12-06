@@ -1,7 +1,6 @@
 //! File walking, rewrite collection, and stack boundary helpers for folder operations.
 
 use std::fs;
-use std::path::Path;
 
 use studyfrog_core::uid::Uid;
 use studyfrog_md::doc::Doc;
@@ -17,48 +16,12 @@ use crate::folder_ops_links::rewrite_markdown_links;
 use crate::folder_ops_types::{DroppedMemory, LinkRewrite};
 use crate::session::{ServiceError, VaultSession};
 
+pub use self::walk::walk_rel_files;
+
+mod walk;
+
 fn io_err(path: &str, err: &std::io::Error) -> ServiceError {
     ServiceError::Io(format!("{path}: {err}"))
-}
-
-/// Recursively list all files relative to `root` under directory `rel_dir`.
-pub fn walk_rel_files(root: &Path, rel_dir: &str) -> Result<Vec<String>, ServiceError> {
-    let mut files = Vec::new();
-    let dir = if rel_dir.is_empty() {
-        root.to_path_buf()
-    } else {
-        root.join(rel_dir)
-    };
-    walk_dir_inner(root, &dir, &mut files)?;
-    files.sort();
-    Ok(files)
-}
-
-fn walk_dir_inner(root: &Path, dir: &Path, files: &mut Vec<String>) -> Result<(), ServiceError> {
-    if !dir.is_dir() {
-        return Ok(());
-    }
-    let entries = fs::read_dir(dir).map_err(|e| ServiceError::Io(e.to_string()))?;
-    for entry in entries {
-        let entry = entry.map_err(|e| ServiceError::Io(e.to_string()))?;
-        let p = entry.path();
-        if p.is_dir() {
-            let name = entry.file_name().to_string_lossy().into_owned();
-            if !name.starts_with('.') {
-                walk_dir_inner(root, &p, files)?;
-            }
-        } else if p.is_file() {
-            let rel = p
-                .strip_prefix(root)
-                .map_err(|e| ServiceError::Io(e.to_string()))?
-                .to_string_lossy()
-                .replace(std::path::MAIN_SEPARATOR, "/");
-            if !rel.starts_with(".studyfrog/") {
-                files.push(rel);
-            }
-        }
-    }
-    Ok(())
 }
 
 /// Find nearest stack folder enclosing `rel` path.

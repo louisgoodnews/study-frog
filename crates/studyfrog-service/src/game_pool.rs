@@ -3,7 +3,6 @@
 //! Built on `match_entries` so all items preserve `Uid` and default to `DueFirst` / `LeastFamiliar`.
 
 use studyfrog_core::time::UnixMs;
-use studyfrog_rehearsal::blitz_gate::{BlitzEligibility, check_blitz_eligibility};
 use studyfrog_rehearsal::match_debrief::is_due_or_weak;
 use studyfrog_rehearsal::quiz_grid::{CellStatus, QuizCell};
 use studyfrog_rehearsal::sequence::SequenceStep;
@@ -11,8 +10,12 @@ use studyfrog_rehearsal::survival::SurvivalItem;
 
 use crate::library_rows::load_library_rows;
 use crate::match_entries::load_match_entries;
-use crate::match_pairs::{MatchFilter, MatchPairRequest, in_scope, next_xorshift64};
+use crate::match_pairs::{MatchFilter, MatchPairRequest, next_xorshift64};
 use crate::session::{ServiceError, VaultSession};
+
+pub use self::blitz::check_scope_blitz_eligibility;
+
+mod blitz;
 
 /// Load `DueFirst`-ordered `SurvivalItem`s for a Survival (3-heart) round.
 pub fn load_survival_items(
@@ -129,26 +132,4 @@ pub fn load_quiz_grid_cells(
         })
         .collect();
     Ok(cells)
-}
-
-/// Evaluate Guardrail G2 `Blitz` eligibility on the current scope (`New` vs `Learned` counts).
-pub fn check_scope_blitz_eligibility(
-    session: &VaultSession,
-    stack_folder: Option<&str>,
-    now: UnixMs,
-) -> Result<BlitzEligibility, ServiceError> {
-    let rows = load_library_rows(session, now)?;
-    let mut new_count = 0usize;
-    let mut learned_count = 0usize;
-    for item in rows {
-        if !in_scope(&item, stack_folder) {
-            continue;
-        }
-        if item.row.reviews == 0 {
-            new_count += 1;
-        } else {
-            learned_count += 1;
-        }
-    }
-    Ok(check_blitz_eligibility(new_count, learned_count))
 }

@@ -1,7 +1,6 @@
 //! Marking a folder as a stack, and turning a stack into a normal folder (ADR 0011, TASK-0217).
 
 use std::fs;
-use std::path::Path;
 
 use studyfrog_core::meta::Meta;
 use studyfrog_core::time::UnixMs;
@@ -141,34 +140,6 @@ pub fn undo_mark_change(
     bulk_undo(session, snapshot)
 }
 
-/// List relative directory paths in the vault that are normal folders (not marked with `_stack.md`).
-pub fn list_normal_folders(session: &VaultSession) -> Result<Vec<String>, ServiceError> {
-    let mut out = Vec::new();
-    walk_normal(&session.root, &session.root, &mut out)?;
-    out.sort();
-    Ok(out)
-}
+pub use self::normal::list_normal_folders;
 
-fn walk_normal(root: &Path, dir: &Path, out: &mut Vec<String>) -> Result<(), ServiceError> {
-    let entries = fs::read_dir(dir).map_err(|e| ServiceError::Io(e.to_string()))?;
-    for entry in entries {
-        let entry = entry.map_err(|e| ServiceError::Io(e.to_string()))?;
-        let path = entry.path();
-        if path.is_dir() {
-            let name = entry.file_name().to_string_lossy().into_owned();
-            if name.starts_with('.') || name == "wiki" {
-                continue;
-            }
-            let rel = path
-                .strip_prefix(root)
-                .map_err(|e| ServiceError::Io(e.to_string()))?
-                .to_string_lossy()
-                .into_owned();
-            if !path.join(STACK_FILE).is_file() {
-                out.push(rel);
-            }
-            walk_normal(root, &path, out)?;
-        }
-    }
-    Ok(())
-}
+mod normal;

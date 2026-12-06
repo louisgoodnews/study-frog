@@ -3,20 +3,20 @@
 //! note's id) and `extract_key` (the block's key), so a second sync updates it instead of adding a
 //! copy, and its answer ends with a `Source: [[Note#Heading]]` link back to the note.
 
-use std::fs;
-
 use studyfrog_core::time::UnixMs;
 use studyfrog_core::uid::Uid;
-use studyfrog_md::doc::{Doc, doc_meta};
-use studyfrog_md::extra::extra_value;
+use studyfrog_md::doc::Doc;
 use studyfrog_md::inline_extract::{
     InlineBlock, InlineKind, extract_inline, extract_key, source_target,
 };
-use studyfrog_md::parse::parse_doc;
 use studyfrog_md::ulid::format_ulid;
 
 use crate::document::load_document;
 use crate::session::{ServiceError, VaultSession};
+
+use self::existing::{entry_of, extracted_items};
+
+mod existing;
 
 /// The front-matter key naming the note an item was extracted from.
 pub const FROM_FIELD: &str = "extracted_from";
@@ -78,50 +78,6 @@ pub fn without_source(text: &str) -> &str {
     match text.trim_end().rsplit_once("\n\nSource: [[") {
         Some((head, tail)) if tail.ends_with("]]") && !tail.contains('\n') => head,
         _ => text,
-    }
-}
-
-/// The items of `folder` extracted from the note with the id `from`: (key, uid, path, answer).
-fn extracted_items(
-    session: &VaultSession,
-    folder: &str,
-    from: &str,
-) -> Vec<(String, Uid, String, String)> {
-    let Ok(dir) = fs::read_dir(session.root.join(folder)) else {
-        return Vec::new();
-    };
-    dir.filter_map(Result::ok)
-        .filter(|e| e.path().extension().is_some_and(|x| x == "md"))
-        .filter_map(|e| {
-            let text = fs::read_to_string(e.path()).ok()?;
-            let doc = parse_doc(&text).ok()?;
-            let answer = match &doc {
-                Doc::Card(c) => c.back.clone(),
-                Doc::Question(q) => q.reference.clone(),
-                _ => return None,
-            };
-            (extra_value(&doc, FROM_FIELD)? == from).then_some(())?;
-            let key = extra_value(&doc, KEY_FIELD)?;
-            let name = e.file_name().to_string_lossy().into_owned();
-            Some((key, doc_meta(&doc).uid, format!("{folder}/{name}"), answer))
-        })
-        .collect()
-}
-
-fn entry_of(block: InlineBlock, title: &str, have: &[(String, Uid, String, String)]) -> SyncEntry {
-    let answer = answer_with_source(&block, title);
-    let key = extract_key(&block);
-    let found = have.iter().find(|(k, ..)| *k == key);
-    let change = match found {
-        None => SyncChange::New,
-        Some((.., old)) if old.trim_end() == answer.trim_end() => SyncChange::Unchanged,
-        Some(_) => SyncChange::Updated,
-    };
-    SyncEntry {
-        block,
-        change,
-        existing: found.map(|(_, uid, path, _)| (*uid, path.clone())),
-        answer,
     }
 }
 

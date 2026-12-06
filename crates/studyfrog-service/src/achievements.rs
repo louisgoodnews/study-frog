@@ -3,10 +3,10 @@
 use std::fs;
 
 use studyfrog_achieve::defaults::default_rules;
-use studyfrog_achieve::evaluate::{Progress, Unlock, new_unlocks, progress};
+use studyfrog_achieve::evaluate::{Unlock, new_unlocks, progress};
 use studyfrog_achieve::stats::{Fact, Mastered, compute_stats};
 use studyfrog_config::achievements::{ACHIEVEMENTS_FILE, parse_achievements};
-use studyfrog_core::achievement::{Metric, Rule};
+use studyfrog_core::achievement::Rule;
 use studyfrog_core::time::UnixMs;
 use studyfrog_md::ulid::format_ulid;
 use studyfrog_store::achievements::{
@@ -16,30 +16,13 @@ use studyfrog_store::overview::load_overview;
 
 use crate::session::{ServiceError, VaultSession};
 
-const MS_PER_DAY: i64 = 86_400_000;
+pub use self::entry::Entry;
 
-/// One achievement for the vault or for one stack.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Entry {
-    /// The rule's id.
-    pub rule: String,
-    /// Short name.
-    pub title: String,
-    /// What it takes.
-    pub description: String,
-    /// The stack's title for a stack achievement.
-    pub stack: Option<String>,
-    /// The stack's key (its uid as text) for a stack achievement, else empty.
-    pub key: String,
-    /// What the rule measures.
-    pub metric: Metric,
-    /// Current value of the metric.
-    pub value: u32,
-    /// What it takes.
-    pub threshold: u32,
-    /// When it was unlocked.
-    pub unlocked: Option<UnixMs>,
-}
+use self::entry::entry;
+
+mod entry;
+
+const MS_PER_DAY: i64 = 86_400_000;
 
 /// Everything the achievements screen needs.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -72,26 +55,6 @@ fn load_rules(session: &VaultSession) -> (Vec<Rule>, Option<String>) {
 
 fn day_of(at_ms: i64, offset_minutes: i32) -> i64 {
     (at_ms + i64::from(offset_minutes) * 60_000).div_euclid(MS_PER_DAY)
-}
-
-fn entry(rules: &[Rule], p: &Progress, stacks: &[(String, String)]) -> Entry {
-    let rule = rules.iter().find(|r| r.id == p.rule);
-    Entry {
-        rule: p.rule.clone(),
-        title: rule.map_or_else(|| p.rule.clone(), |r| r.title.clone()),
-        description: rule.map(|r| r.description.clone()).unwrap_or_default(),
-        stack: (!p.key.is_empty()).then(|| {
-            stacks
-                .iter()
-                .find(|(k, _)| *k == p.key)
-                .map_or_else(|| p.key.clone(), |(_, t)| t.clone())
-        }),
-        key: p.key.clone(),
-        metric: rule.map_or(Metric::ItemsRated, |r| r.metric),
-        value: p.value,
-        threshold: p.threshold,
-        unlocked: p.unlocked,
-    }
 }
 
 /// Measure every achievement at `now` (`offset_minutes` is the local UTC offset), remember the ones
