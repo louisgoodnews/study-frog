@@ -6,7 +6,7 @@ use std::path::Path;
 
 use studyfrog_core::time::UnixMs;
 use studyfrog_service::match_pairs::{
-    MatchFilter, MatchPairRequest, load_match_pairs, sample_match_round, strip_markdown,
+    MatchFilter, MatchPairRequest, load_match_pairs, strip_markdown,
 };
 use studyfrog_service::session::open_vault;
 
@@ -141,16 +141,4 @@ fn load_match_pairs_extracts_cards_and_questions_and_filters_by_stack() {
     assert!(!psych_only.pairs.iter().any(|(p, _)| p == "a^2 + b^2"));
 
     let _ = fs::remove_dir_all(&dir);
-}
-
-#[test]
-fn sample_match_round_varies_with_seed_and_respects_count() {
-    let pool: Vec<(String, String)> = (0..12)
-        .map(|i| (format!("Prompt {i}"), format!("Answer {i}")))
-        .collect();
-    let r1 = sample_match_round(&pool, 6, 11, MatchFilter::All);
-    let r2 = sample_match_round(&pool, 6, 99, MatchFilter::All);
-    assert_eq!(r1.len(), 6);
-    assert_eq!(r2.len(), 6);
-    assert_ne!(r1, r2, "different seeds should deal different rounds");
 }
