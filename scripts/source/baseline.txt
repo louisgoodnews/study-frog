@@ -64,10 +64,6 @@ doc	crates/studyfrog-board/src/edit.rs	id_in_use
 doc	crates/studyfrog-calendar/src/exam_schedule.rs	priority_cmp
 doc	crates/studyfrog-calendar/src/exam_schedule.rs	push_unique
 doc	crates/studyfrog-calendar/src/homework.rs	one_line
-doc	crates/studyfrog-calendar/src/homework_query.rs	compare
-doc	crates/studyfrog-calendar/src/homework_query.rs	priority_rank
-doc	crates/studyfrog-calendar/src/homework_query.rs	rank
-doc	crates/studyfrog-calendar/src/homework_query.rs	span
 doc	crates/studyfrog-calendar/src/homework_reminders.rs	absolute_minute
 doc	crates/studyfrog-calendar/src/recurrence.rs	every
 doc	crates/studyfrog-calendar/src/recurrence.rs	limit
@@ -284,7 +280,6 @@ doc	crates/studyfrog-net/src/http_req.rs	line
 doc	crates/studyfrog-net/src/http_req.rs	refuse
 doc	crates/studyfrog-net/src/lib.rs	describe
 doc	crates/studyfrog-net/src/mcp_http.rs	is_local_name
-doc	crates/studyfrog-net/src/mcp_http.rs	refuse
 doc	crates/studyfrog-net/src/model_download.rs	hex_string
 doc	crates/studyfrog-net/src/model_download.rs	open_dest_for_status
 doc	crates/studyfrog-net/src/model_plan.rs	MINILM_BASE
@@ -2431,7 +2426,6 @@ lines	crates/studyfrog-agent/tests/wire_providers.rs	161
 lines	crates/studyfrog-app/tests/providers_fake_server.rs	222
 lines	crates/studyfrog-app/tests/script_binary.rs	182
 lines	crates/studyfrog-app/tests/script_examples.rs	221
-lines	crates/studyfrog-calendar/src/homework_query.rs	191
 lines	crates/studyfrog-calendar/tests/homework_query.rs	196
 lines	crates/studyfrog-config/src/app.rs	213
 lines	crates/studyfrog-config/src/pdf_ink.rs	244
@@ -2472,7 +2466,6 @@ lines	crates/studyfrog-md/tests/cloze.rs	152
 lines	crates/studyfrog-md/tests/diary.rs	210
 lines	crates/studyfrog-md/tests/parse.rs	229
 lines	crates/studyfrog-md/tests/roundtrip.rs	154
-lines	crates/studyfrog-net/src/mcp_http.rs	191
 lines	crates/studyfrog-net/src/model_download.rs	249
 lines	crates/studyfrog-net/src/sidecar_client.rs	213
 lines	crates/studyfrog-net/tests/model_download.rs	200
@@ -3127,10 +3120,6 @@ page	crates/studyfrog-board/src/edit.rs	id_in_use
 page	crates/studyfrog-calendar/src/exam_schedule.rs	priority_cmp
 page	crates/studyfrog-calendar/src/exam_schedule.rs	push_unique
 page	crates/studyfrog-calendar/src/homework.rs	one_line
-page	crates/studyfrog-calendar/src/homework_query.rs	compare
-page	crates/studyfrog-calendar/src/homework_query.rs	priority_rank
-page	crates/studyfrog-calendar/src/homework_query.rs	rank
-page	crates/studyfrog-calendar/src/homework_query.rs	span
 page	crates/studyfrog-calendar/src/homework_reminders.rs	absolute_minute
 page	crates/studyfrog-calendar/src/recurrence.rs	every
 page	crates/studyfrog-calendar/src/recurrence.rs	limit
@@ -3347,7 +3336,6 @@ page	crates/studyfrog-net/src/http_req.rs	line
 page	crates/studyfrog-net/src/http_req.rs	refuse
 page	crates/studyfrog-net/src/lib.rs	describe
 page	crates/studyfrog-net/src/mcp_http.rs	is_local_name
-page	crates/studyfrog-net/src/mcp_http.rs	refuse
 page	crates/studyfrog-net/src/model_download.rs	hex_string
 page	crates/studyfrog-net/src/model_download.rs	open_dest_for_status
 page	crates/studyfrog-net/src/model_plan.rs	MINILM_BASE

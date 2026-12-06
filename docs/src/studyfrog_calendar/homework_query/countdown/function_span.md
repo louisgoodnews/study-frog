@@ -1,13 +1,13 @@
-# `ephemeral_token`
+# `span`
 
 - **Kind:** function
-- **Crate:** `studyfrog_net`
-- **Source:** `src/mcp_http.rs:187`
-- **Visibility:** `pub`
+- **Crate:** `studyfrog_calendar`
+- **Source:** `src/homework_query/countdown.rs:23`
+- **Visibility:** private
 
 ## Purpose
 
-A fresh token: 32 random bytes from the system, as hex.
+A duration as a short label: minutes, hours or days.
 
 ## Notes
 

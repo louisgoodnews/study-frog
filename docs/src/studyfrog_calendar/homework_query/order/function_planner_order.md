@@ -1,13 +1,14 @@
-# `token_matches`
+# `planner_order`
 
 - **Kind:** function
-- **Crate:** `studyfrog_net`
-- **Source:** `src/mcp_http.rs:73`
+- **Crate:** `studyfrog_calendar`
+- **Source:** `src/homework_query/order.rs:12`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Compare tokens in time that does not depend on where they differ.
+The filtered items in planner order: overdue first, then by due time, higher priority first on
+ties.
 
 ## Notes
 

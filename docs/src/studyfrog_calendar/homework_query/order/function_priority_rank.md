@@ -1,13 +1,13 @@
-# `check`
+# `priority_rank`
 
 - **Kind:** function
-- **Crate:** `studyfrog_net`
-- **Source:** `src/mcp_http.rs:87`
-- **Visibility:** `pub`
+- **Crate:** `studyfrog_calendar`
+- **Source:** `src/homework_query/order.rs:47`
+- **Visibility:** private
 
 ## Purpose
 
-Whether the request may reach the server; else the status to refuse it with.
+The sort rank of a priority: higher comes first.
 
 ## Notes
 

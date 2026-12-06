@@ -1,14 +1,13 @@
-# `planner_order`
+# `refuse`
 
 - **Kind:** function
-- **Crate:** `studyfrog_calendar`
-- **Source:** `src/homework_query.rs:153`
-- **Visibility:** `pub`
+- **Crate:** `studyfrog_net`
+- **Source:** `src/mcp_http/check.rs:7`
+- **Visibility:** private
 
 ## Purpose
 
-The filtered items in planner order: overdue first, then by due time, higher priority first on
-ties.
+A refusal with its status and a sentence for the client.
 
 ## Notes
 

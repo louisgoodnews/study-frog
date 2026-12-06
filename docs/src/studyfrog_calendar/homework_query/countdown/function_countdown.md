@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_calendar`
-- **Source:** `src/homework_query.rs:106`
+- **Source:** `src/homework_query/countdown.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
