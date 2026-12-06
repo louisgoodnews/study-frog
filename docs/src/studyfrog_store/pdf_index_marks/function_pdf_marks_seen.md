@@ -1,13 +1,13 @@
-# `pdf_marks_store`
+# `pdf_marks_seen`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/pdf_index.rs:166`
+- **Source:** `src/pdf_index_marks.rs:23`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Replace the indexed marks of a PDF and remember which version of the notes file they came from.
+Size and modification time of each notes file as last read (`-1` size: there was none).
 
 ## Notes
 
