@@ -1,14 +1,13 @@
-# `string_len`
+# `generic`
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/highlight.rs:53`
-- **Visibility:** private
+- **Source:** `src/highlight_generic.rs:41`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-A string that starts with the quote at the start of `rest`: up to and including the closing quote, not past a
-line end.
+The kind and length of the token at byte `i` in a language with keyword and comment tables.
 
 ## Notes
 
