@@ -1,13 +1,13 @@
-# `MockExamMsg`
+# `ExamSource`
 
 - **Kind:** enum
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/setup/mock_exam/types.rs:15`
+- **Source:** `src/setup/mock_exam/types/source.rs:12`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Messages of the mock exam.
+Where an exam's text comes from.
 
 ## Notes
 

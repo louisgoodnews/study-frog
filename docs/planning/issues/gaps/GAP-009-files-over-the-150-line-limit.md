@@ -87,3 +87,10 @@ private helpers, which gained `///` comments). Public paths are kept with `pub u
 root. Its `lines` entry, and the 2 `doc` and 2 `page` entries for the helpers, are removed. Source
 check passes (2294 files) and `cargo check -p studyfrog-ui --all-targets` passes on Windows. The other
 361 `studyfrog-ui` files stay open.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, batch 2)
+
+`src/setup/mock_exam/types.rs` (151 lines) is split into the `types/` directory: `msg.rs` (`MockExamMsg`),
+`source.rs` (`SlideChoice`, `ExamSource`), `effect.rs` (`MockExamEffect`) and `ui.rs` (`MockExamUi`), with public
+paths kept through `pub use` from the module root. Its `lines` baseline entry is removed. Source check passes
+(2298 files); `cargo check -p studyfrog-ui --all-targets` passes on Windows. Status stays open.

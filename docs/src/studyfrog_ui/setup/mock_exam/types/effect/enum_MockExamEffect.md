@@ -2,7 +2,7 @@
 
 - **Kind:** enum
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/setup/mock_exam/types.rs:74`
+- **Source:** `src/setup/mock_exam/types/effect.rs:11`
 - **Visibility:** `pub`
 
 ## Purpose

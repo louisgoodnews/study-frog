@@ -1,13 +1,13 @@
-# `MockExamUi`
+# `MockExamMsg`
 
-- **Kind:** struct
+- **Kind:** enum
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/setup/mock_exam/types.rs:114`
+- **Source:** `src/setup/mock_exam/types/msg.rs:9`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The exam view: the exam made, and whether its answers are shown.
+Messages of the mock exam.
 
 ## Notes
 

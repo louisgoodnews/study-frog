@@ -2,7 +2,7 @@
 
 - **Kind:** struct
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/setup/mock_exam/types.rs:56`
+- **Source:** `src/setup/mock_exam/types/source.rs:3`
 - **Visibility:** `pub`
 
 ## Purpose
