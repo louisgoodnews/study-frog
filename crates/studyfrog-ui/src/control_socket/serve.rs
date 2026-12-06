@@ -1,7 +1,6 @@
 //! Connecting to the control listener, and serving the clients that connect to it.
 
 use std::io::{self, BufRead, BufReader};
-use std::net::TcpStream;
 use std::sync::{Arc, Mutex};
 
 use crate::control_conn::{ConnCtx, serve_connection};
@@ -23,6 +22,7 @@ pub fn connect_stream(endpoint: &Endpoint) -> io::Result<Stream> {
 #[cfg(not(unix))]
 pub fn connect_stream(endpoint: &Endpoint) -> io::Result<Stream> {
     use std::io::Write;
+    use std::net::TcpStream;
     let mut stream = TcpStream::connect(&endpoint.address)?;
     if let Some(token) = &endpoint.token {
         writeln!(stream, "{token}")?;

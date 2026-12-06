@@ -6,7 +6,9 @@ use std::path::Path;
 #[cfg(unix)]
 use std::fs;
 
-use crate::control_socket::{Endpoint, Listener, bind_loopback};
+#[cfg(not(unix))]
+use crate::control_socket::bind_loopback;
+use crate::control_socket::{Endpoint, Listener};
 
 /// Bind a run's listener: a private socket file on Unix, a loopback port with a token elsewhere.
 #[cfg(unix)]
