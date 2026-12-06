@@ -1,4 +1,3 @@
-#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! BUG-0042: a script run by hand is reported under the name typed, a job's own run under the job's name.
 #![cfg(unix)]
 

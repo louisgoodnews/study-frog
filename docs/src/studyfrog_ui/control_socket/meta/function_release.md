@@ -1,13 +1,13 @@
-# `kill_process_by_pid`
+# `release`
 
 - **Kind:** function
-- **Crate:** `studyfrog_agent`
-- **Source:** `src/sidecar_process.rs:181`
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/control_socket/meta.rs:12`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Terminates any process by PID after attempting SIGTERM then SIGKILL.
+Remove the socket and the metadata, if they are still ours.
 
 ## Notes
 

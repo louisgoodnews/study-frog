@@ -1,14 +1,13 @@
-# `bind`
+# `serve_client`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/control_socket.rs:54`
+- **Source:** `src/control_socket/serve.rs:34`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Bind the socket in `run`, creating the directory (only the user may enter it). Fails when
-another instance answers on it.
+Serve one client. With a token, the first line must be the token or the connection is closed unanswered.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `kill_sidecar_process`
+# `bind_scoped`
 
 - **Kind:** function
-- **Crate:** `studyfrog_agent`
-- **Source:** `src/sidecar_process.rs:164`
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/script_socket/bind.rs:13`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Terminates a sidecar child process gracefully via stdin EOF and signals.
+Bind a run's listener: a private socket file on Unix, a loopback port with a token elsewhere.
 
 ## Notes
 

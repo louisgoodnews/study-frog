@@ -237,3 +237,7 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · backlog · 0/0 stories closed
 - [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · backlog · 0/46 stories closed
+- [EPIC-089](issues/epics/EPIC-089-cross-platform-build-gate-and-ci.md) Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux · backlog · 0/0 stories closed
+- [EPIC-090](issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md) Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS · backlog · 0/0 stories closed
+- [EPIC-091](issues/epics/EPIC-091-platform-paths-secrets-and-permissions.md) Platform paths, secret files and permissions: the application home, keys and private files on each OS · backlog · 0/0 stories closed
+- [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball · backlog · 0/0 stories closed

@@ -1,13 +1,13 @@
-# `socket_path`
+# `serve`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/control_socket.rs:48`
+- **Source:** `src/control_socket/serve.rs:51`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The socket path inside a `run/` directory.
+Accept clients on a thread of their own, each served on its own thread.
 
 ## Notes
 

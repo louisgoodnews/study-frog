@@ -1,13 +1,13 @@
-# `serve_client`
+# `Stream`
 
-- **Kind:** function
+- **Kind:** type
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/control_socket.rs:90`
+- **Source:** `src/control_socket.rs:33`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Serve one client of a socket until it goes away.
+One accepted client of this platform.
 
 ## Notes
 

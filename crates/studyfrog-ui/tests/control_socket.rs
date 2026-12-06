@@ -37,9 +37,9 @@ fn send_line(stream: &UnixStream, line: &str) -> Value {
 fn the_socket_is_private_published_refuses_a_second_instance_and_is_removed_after() {
     let home = temp_dir("ctl-sock-files");
     let run = home.path.join("run");
-    let listener = bind(&run).unwrap();
+    let (listener, endpoint) = bind(&run).unwrap();
     assert_eq!((mode(&run), mode(&socket_path(&run))), (0o700, 0o600));
-    let guard = publish(&run, "headless", Some("/v"), 5).unwrap();
+    let guard = publish(&run, "headless", Some("/v"), 5, &endpoint).unwrap();
     let meta: Value = serde_json::from_str(&std::fs::read_to_string(&guard.meta).unwrap()).unwrap();
     assert_eq!(meta["pid"], std::process::id());
     assert_eq!(
@@ -71,9 +71,9 @@ fn clients_drive_the_instance_and_follow_its_log_over_the_socket() {
     let (vault, home) = (sample_vault("ctl-sock"), temp_dir("ctl-sock-home"));
     let (run, logs) = (home.path.join("run"), home.path.join("logs"));
     let mut e = engine(&vault.path, &logs, policy_default());
-    let listener = bind(&run).unwrap();
+    let (listener, _) = bind(&run).unwrap();
     let (inbox, jobs) = channel();
-    serve(listener, conn_ctx(inbox.clone(), &logs, short_wait));
+    serve(listener, conn_ctx(inbox.clone(), &logs, short_wait), None);
     let socket = socket_path(&run);
     let client = std::thread::spawn(move || {
         let follower = UnixStream::connect(&socket).unwrap();
@@ -89,7 +89,7 @@ fn clients_drive_the_instance_and_follow_its_log_over_the_socket() {
         BufReader::new(&follower).read_line(&mut event).unwrap();
         let mut out = Vec::new();
         let ok = exchange(
-            &socket,
+            &endpoint_of(&socket),
             &request_line(&["stack".into(), "settings".into(), "french".into()]),
             &mut out,
         )
@@ -143,7 +143,7 @@ fn ctl_takes_a_socket_and_the_words_of_one_command() {
     assert!(parse_ctl_args(&[]).unwrap_err().contains("give a command"));
     assert!(parse_ctl_args(&words(&["--socket"])).is_err());
     let missing = exchange(
-        Path::new("/nonexistent/control.sock"),
+        &endpoint_of(Path::new("/nonexistent/control.sock")),
         "state",
         &mut Vec::new(),
     );

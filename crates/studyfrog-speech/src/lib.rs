@@ -8,6 +8,7 @@
 
 pub mod choice;
 pub mod choice_text;
+pub mod control;
 pub mod lib_path;
 pub mod model;
 pub mod playback;

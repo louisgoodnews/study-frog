@@ -1118,7 +1118,6 @@ doc	crates/studyfrog-ui/src/console_ui/jobs.rs	apply
 doc	crates/studyfrog-ui/src/console_ui/lines.rs	cut
 doc	crates/studyfrog-ui/src/contrast.rs	open
 doc	crates/studyfrog-ui/src/contrast.rs	saved
-doc	crates/studyfrog-ui/src/control_client.rs	exchange
 doc	crates/studyfrog-ui/src/control_conn.rs	ask
 doc	crates/studyfrog-ui/src/control_conn.rs	logs
 doc	crates/studyfrog-ui/src/control_engine.rs	refuse
@@ -1565,9 +1564,7 @@ doc	crates/studyfrog-ui/src/script_cli.rs	run
 doc	crates/studyfrog-ui/src/script_events.rs	event
 doc	crates/studyfrog-ui/src/script_events.rs	run_finished
 doc	crates/studyfrog-ui/src/script_events.rs	vault_change
-doc	crates/studyfrog-ui/src/script_launch.rs	socket_for
 doc	crates/studyfrog-ui/src/script_socket.rs	accept_until_stopped
-doc	crates/studyfrog-ui/src/script_socket.rs	bind_private
 doc	crates/studyfrog-ui/src/script_studio.rs	DEFAULT_RECIPE
 doc	crates/studyfrog-ui/src/script_studio_exec.rs	push_entry
 doc	crates/studyfrog-ui/src/session_form.rs	ends_of
@@ -2434,7 +2431,6 @@ lines	crates/studyfrog-agent/src/mcp_route.rs	247
 lines	crates/studyfrog-agent/src/mcp_stage.rs	224
 lines	crates/studyfrog-agent/src/mcp_types.rs	221
 lines	crates/studyfrog-agent/src/rubric_eval.rs	204
-lines	crates/studyfrog-agent/src/sidecar_process.rs	192
 lines	crates/studyfrog-agent/src/sidecar_supervisor.rs	209
 lines	crates/studyfrog-agent/src/sidecar_types.rs	246
 lines	crates/studyfrog-agent/src/wiki.rs	187
@@ -4671,9 +4667,7 @@ page	crates/studyfrog-ui/src/script_cli.rs	run
 page	crates/studyfrog-ui/src/script_events.rs	event
 page	crates/studyfrog-ui/src/script_events.rs	run_finished
 page	crates/studyfrog-ui/src/script_events.rs	vault_change
-page	crates/studyfrog-ui/src/script_launch.rs	socket_for
 page	crates/studyfrog-ui/src/script_socket.rs	accept_until_stopped
-page	crates/studyfrog-ui/src/script_socket.rs	bind_private
 page	crates/studyfrog-ui/src/script_studio.rs	DEFAULT_RECIPE
 page	crates/studyfrog-ui/src/script_studio_exec.rs	push_entry
 page	crates/studyfrog-ui/src/session_form.rs	ends_of

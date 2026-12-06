@@ -2,15 +2,19 @@
 
 # Board
 
-830 work items. Closed items stay in the Closed column so their resolution is visible.
+834 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (72)
+## Backlog (76)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) Implement a hardware survey for macOS · task · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
 - [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
 - [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · epic · medium
+- [EPIC-089](issues/epics/EPIC-089-cross-platform-build-gate-and-ci.md) Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux · epic · medium
+- [EPIC-090](issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md) Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS · epic · medium
+- [EPIC-091](issues/epics/EPIC-091-platform-paths-secrets-and-permissions.md) Platform paths, secret files and permissions: the application home, keys and private files on each OS · epic · medium
+- [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball · epic · medium
 - [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
 - [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) Redaction works by type only, not by field name · gap · medium
 - [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 699 source files are over the 150-line limit · gap · medium

@@ -27,6 +27,7 @@ Plan of record and release history for StudyFrog. Shipped releases cover `v0.1.0
 | `v1.4.0` | Exam scheduler with adaptive prep window & personalized authoring guardrails | EPIC-076, EPIC-077 | Done | [RELEASE_NOTES_1.4.0](../../../RELEASE_NOTES_1.4.0.md) |
 | `[Unreleased]` | Post-1.4.0 serious-games phases, bio recording, companion frog, progress analysis (`STORY-0254`), learner-type research (`EPIC-082`) & completed speech/PDF-ink slices | EPIC-078 to EPIC-082 | Done on `main` | [serious-games-strategy](serious-games-strategy.md) |
 | Active & Open | Benchmarking, voice research, touch PDF editor | EPIC-067, EPIC-083, EPIC-084 | Open (11 non-done issues) | [Current Phase Status](#current-phase-status--open-items) |
+| M15 (planned) | Platform-agnostic build: the gate, IPC and process control, paths and private files, and Windows and macOS packaging | EPIC-085 to EPIC-088 | Backlog | [M15-platform-agnostic-build](M15-platform-agnostic-build.md) |
 
 ## Current Phase Status & Open Items
 

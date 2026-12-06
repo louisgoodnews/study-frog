@@ -49,8 +49,7 @@ pub struct WindowControl {
     pub logs: Option<PathBuf>,
     /// A connection context into this window (for the script runner and the console).
     pub ctx: Option<crate::control_conn::ConnCtx>,
-    /// Removes the socket when the window closes.
-    #[cfg(unix)]
+    /// Removes the control files when the window closes.
     pub guard: Option<crate::control_socket::ControlGuard>,
     /// The widget tree the frames report (`ui tree`, `ui find`, `ui click`).
     pub tree: Option<tree::Shared>,
@@ -166,9 +165,8 @@ pub fn pump(
     }
 }
 
-/// Serve `run/control.sock` for this window; `None` (with the reason on standard error) when there
+/// Serve the control listener for this window; `None` (with the reason on standard error) when there
 /// is no application home or another instance serves it.
-#[cfg(unix)]
 pub fn window_control_new(
     ctx: &egui::Context,
     policy: ControlPolicy,
@@ -180,8 +178,9 @@ pub fn window_control_new(
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0, |d| i64::try_from(d.as_millis()).unwrap_or(0));
-    let bound = bind(&p.run).and_then(|l| Ok((l, publish(&p.run, "window", None, now)?)));
-    let (listener, guard) = match bound {
+    let bound = bind(&p.run)
+        .and_then(|(l, ep)| Ok((l, ep.clone(), publish(&p.run, "window", None, now, &ep)?)));
+    let (listener, endpoint, guard) = match bound {
         Ok(b) => b,
         Err(e) => {
             eprintln!("studyfrog: the control socket is not served: {e}");
@@ -202,7 +201,7 @@ pub fn window_control_new(
         events: Some(events),
         scope: None,
     };
-    serve(listener, ctx.clone());
+    serve(listener, ctx.clone(), endpoint.token.clone());
     Some(WindowControl {
         jobs,
         pending: None,
@@ -213,14 +212,4 @@ pub fn window_control_new(
         tree: Some(tree),
         ui: None,
     })
-}
-
-/// No socket on this system.
-#[cfg(not(unix))]
-pub fn window_control_new(
-    _: &egui::Context,
-    _: ControlPolicy,
-    _: crate::control_events::EventBus,
-) -> Option<WindowControl> {
-    None
 }

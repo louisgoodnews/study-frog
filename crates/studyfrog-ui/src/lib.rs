@@ -40,10 +40,10 @@ pub mod control_plan;
 pub mod control_policy;
 pub mod control_reply;
 pub mod control_setup;
-#[cfg(unix)]
 pub mod control_socket;
 pub mod control_state;
 pub mod control_stdio;
+pub mod control_token;
 pub mod control_window;
 pub mod control_words;
 pub mod control_words_items;
@@ -208,7 +208,6 @@ pub mod script_events;
 pub mod script_launch;
 #[cfg(unix)]
 pub mod script_runner;
-#[cfg(unix)]
 pub mod script_socket;
 pub mod script_studio;
 pub mod script_studio_exec;

@@ -23,6 +23,7 @@ studyfrog-slm.workspace = true
 studyfrog-agent.workspace = true
 studyfrog-achieve.workspace = true
 studyfrog-ext.workspace = true
+getrandom.workspace = true
 studyfrog-pdf.workspace = true
 studyfrog-report.workspace = true
 studyfrog-logging.workspace = true
@@ -35,7 +36,6 @@ toml.workspace = true
 ron.workspace = true
 zip.workspace = true
 sha2.workspace = true
-getrandom.workspace = true
 
 [dev-dependencies]
 lopdf.workspace = true

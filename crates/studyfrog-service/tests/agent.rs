@@ -1,6 +1,8 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The agent's connections, one question to a model, and what the agent reads and writes.
-#![cfg(unix)]
+// Off Unix only the file-permission test is compiled out, so its helpers and imports go unused.
+#![cfg_attr(not(unix), allow(dead_code, unused_imports))]
+
 use std::fs;
 use std::path::PathBuf;
 use std::sync::Mutex;
@@ -51,6 +53,7 @@ fn hi() -> Vec<Message> {
     }]
 }
 
+#[cfg(unix)]
 #[test]
 fn connections_and_keys_are_stored_privately_and_a_remote_model_waits_for_permission() {
     use std::os::unix::fs::PermissionsExt;
@@ -62,14 +65,8 @@ fn connections_and_keys_are_stored_privately_and_a_remote_model_waits_for_permis
         (c.providers.len(), c.with_key.contains("Cloud"), c.error),
         (1, true, None)
     );
-    assert_eq!(
-        fs::metadata(dir.join("secrets.toml"))
-            .unwrap()
-            .permissions()
-            .mode()
-            & 0o777,
-        0o600
-    );
+    let meta = fs::metadata(dir.join("secrets.toml")).unwrap();
+    assert_eq!(meta.permissions().mode() & 0o777, 0o600);
     assert!(
         !fs::read_to_string(dir.join("providers.toml"))
             .unwrap()

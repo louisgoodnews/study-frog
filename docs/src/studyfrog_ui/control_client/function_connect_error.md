@@ -1,13 +1,13 @@
-# `publish`
+# `connect_error`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/control_socket.rs:73`
-- **Visibility:** `pub`
+- **Source:** `src/control_client.rs:85`
+- **Visibility:** private
 
 ## Purpose
 
-Write `run/control.json` and return the guard that removes both files again.
+The error for a failed connection, naming the endpoint and suggesting that StudyFrog may not be running.
 
 ## Notes
 

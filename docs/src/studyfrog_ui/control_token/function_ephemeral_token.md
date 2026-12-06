@@ -1,13 +1,13 @@
-# `serve`
+# `ephemeral_token`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/control_socket.rs:99`
+- **Source:** `src/control_token.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Accept clients on a thread of their own, each served on its own thread.
+A new token: `TOKEN_BYTES` operating-system random bytes, hex-encoded (64 characters).
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `release`
+# `kill_sidecar_process`
 
 - **Kind:** function
-- **Crate:** `studyfrog_ui`
-- **Source:** `src/control_socket.rs:35`
+- **Crate:** `studyfrog_agent`
+- **Source:** `src/sidecar_process/kill.rs:11`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Remove the socket and the metadata, if they are still ours.
+Terminates a sidecar child process gracefully via stdin EOF and signals.
 
 ## Notes
 

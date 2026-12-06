@@ -17,7 +17,6 @@ fn control(policy: ControlPolicy) -> (WindowControl, Inbox) {
         policy,
         logs: None,
         ctx: None,
-        #[cfg(unix)]
         guard: None,
         tree: None,
         ui: None,

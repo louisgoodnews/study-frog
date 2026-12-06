@@ -1,11 +1,12 @@
 //! `studyfrog --control-stdio [--vault PATH] [--control-read-only] [--control-allow-destructive]
 //! [--no-control-socket]`: a headless instance driven by control requests, one per line on standard
-//! input, answered on standard output; it also serves `run/control.sock` for `studyfrog ctl`.
+//! input, answered on standard output; it also serves the control listener for `studyfrog ctl` (`run/control.sock`, or a loopback port on Windows).
 //! Diagnostics go to standard error only.
 use crate::effect::EffectVault;
 use crate::msg::MsgVault;
 
 use std::io::{self, BufReader};
+use std::path::PathBuf;
 use std::sync::mpsc::channel;
 use std::sync::{Arc, Mutex};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
@@ -109,14 +110,19 @@ pub fn engine_new(
     e
 }
 
-#[cfg(unix)]
 fn serve_socket(ctx: &ConnCtx, vault: Option<&str>) -> Option<crate::control_socket::ControlGuard> {
     use crate::control_socket::{bind, publish, serve};
-    let run: std::path::PathBuf = paths()?.run;
-    let bound = bind(&run).and_then(|l| Ok((l, publish(&run, "headless", vault, wall_ms())?)));
+    let run: PathBuf = paths()?.run;
+    let bound = bind(&run).and_then(|(l, ep)| {
+        Ok((
+            l,
+            ep.clone(),
+            publish(&run, "headless", vault, wall_ms(), &ep)?,
+        ))
+    });
     match bound {
-        Ok((listener, guard)) => {
-            serve(listener, ctx.clone());
+        Ok((listener, endpoint, guard)) => {
+            serve(listener, ctx.clone(), endpoint.token.clone());
             Some(guard)
         }
         Err(e) => {
@@ -124,11 +130,6 @@ fn serve_socket(ctx: &ConnCtx, vault: Option<&str>) -> Option<crate::control_soc
             None
         }
     }
-}
-
-#[cfg(not(unix))]
-fn serve_socket(_: &ConnCtx, _: Option<&str>) -> Option<()> {
-    None
 }
 
 /// Run the jobs of `scripts/scripts.toml` in this instance.

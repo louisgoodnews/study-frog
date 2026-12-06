@@ -4,12 +4,16 @@
 //! - P1: Zero inherent impl blocks; pure free functions only.
 //! - P6: Maximum 250 lines.
 
-use std::path::Path;
 use std::process::{Child, Command, ExitStatus, Stdio};
 
 use crate::sidecar_types::{
     PortError, PortRange, SidecarConfig, SidecarError, validate_sidecar_config,
 };
+
+mod alive;
+mod kill;
+pub use alive::is_process_alive;
+pub use kill::{kill_process_by_pid, kill_sidecar_process};
 
 /// Live spawned child process representation with loopback port and OS process handle.
 #[derive(Debug)]
@@ -109,29 +113,6 @@ pub fn is_sidecar_process_alive(process: &mut SidecarProcess) -> bool {
     matches!(process.child.try_wait(), Ok(None))
 }
 
-/// Checks whether an arbitrary OS process PID is currently alive without zombie status.
-pub fn is_process_alive(pid: u32) -> bool {
-    let proc_path = Path::new("/proc").join(pid.to_string());
-    if proc_path.exists() {
-        if let Ok(status) = std::fs::read_to_string(proc_path.join("status")) {
-            for line in status.lines() {
-                if let Some(state) = line.strip_prefix("State:") {
-                    if state.trim().starts_with('Z') {
-                        return false;
-                    }
-                    break;
-                }
-            }
-        }
-        return true;
-    }
-    Command::new("kill")
-        .args(["-0", &pid.to_string()])
-        .output()
-        .map(|out| out.status.success())
-        .unwrap_or(false)
-}
-
 /// Checks whether the running process's executable path contains the expected name.
 pub fn process_executable_matches(pid: u32, expected_name: &str) -> bool {
     let exe_path = format!("/proc/{pid}/exe");
@@ -158,35 +139,4 @@ pub fn try_wait_process(process: &mut SidecarProcess) -> Result<Option<ExitStatu
         .child
         .try_wait()
         .map_err(|e| SidecarError::Io(e.to_string()))
-}
-
-/// Terminates a sidecar child process gracefully via stdin EOF and signals.
-pub fn kill_sidecar_process(process: &mut SidecarProcess) -> Result<(), SidecarError> {
-    close_stdin(process);
-    if let Ok(Some(_)) = process.child.try_wait() {
-        return Ok(());
-    }
-    let _ = Command::new("kill")
-        .args(["-TERM", &process.pid.to_string()])
-        .output();
-    if let Ok(Some(_)) = process.child.try_wait() {
-        return Ok(());
-    }
-    let _ = process.child.kill();
-    let _ = process.child.wait();
-    Ok(())
-}
-
-/// Terminates any process by PID after attempting SIGTERM then SIGKILL.
-pub fn kill_process_by_pid(pid: u32) -> Result<(), SidecarError> {
-    if !is_process_alive(pid) {
-        return Ok(());
-    }
-    let _ = Command::new("kill")
-        .args(["-TERM", &pid.to_string()])
-        .output();
-    if is_process_alive(pid) {
-        let _ = Command::new("kill").args(["-9", &pid.to_string()]).output();
-    }
-    Ok(())
 }

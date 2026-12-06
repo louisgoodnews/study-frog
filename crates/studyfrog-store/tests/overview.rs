@@ -72,21 +72,22 @@ fn overview_lists_stacks_counts_inbox_and_problems() {
 
 #[test]
 fn app_config_dir_follows_xdg_rules() {
-    let d = |x, h| app_config_dir(x, h).map(|p| p.display().to_string());
+    // Compared as paths, so the separator is the platform's own.
+    use std::path::{Path, PathBuf};
     assert_eq!(
-        d(Some("/x"), Some("/home/u")).as_deref(),
-        Some("/x/studyfrog")
+        app_config_dir(Some("/x"), Some("/home/u")),
+        Some(Path::new("/x").join("studyfrog"))
     );
     assert_eq!(
-        d(None, Some("/home/u")).as_deref(),
-        Some("/home/u/.config/studyfrog")
+        app_config_dir(None, Some("/home/u")),
+        Some(Path::new("/home/u").join(".config").join("studyfrog"))
     );
     assert_eq!(
-        d(Some(""), Some("/home/u")).as_deref(),
-        Some("/home/u/.config/studyfrog"),
+        app_config_dir(Some(""), Some("/home/u")),
+        Some(Path::new("/home/u").join(".config").join("studyfrog")),
         "empty counts as unset"
     );
-    assert_eq!(d(None, None), None);
+    assert_eq!(app_config_dir(None, None), None::<PathBuf>);
 }
 
 #[test]

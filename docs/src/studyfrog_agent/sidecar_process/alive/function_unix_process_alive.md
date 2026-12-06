@@ -1,13 +1,13 @@
-# `is_process_alive`
+# `unix_process_alive`
 
 - **Kind:** function
 - **Crate:** `studyfrog_agent`
-- **Source:** `src/sidecar_process.rs:113`
-- **Visibility:** `pub`
+- **Source:** `src/sidecar_process/alive.rs:35`
+- **Visibility:** private
 
 ## Purpose
 
-Checks whether an arbitrary OS process PID is currently alive without zombie status.
+Unix: `/proc` where it exists (checking the zombie state), else `kill -0`.
 
 ## Notes
 

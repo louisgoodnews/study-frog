@@ -10,6 +10,8 @@ use common::views::{harness, open_model};
 use control_common::*;
 use egui_kittest::kittest::Queryable;
 use studyfrog_ui::console_link::{link_new, poll, submit};
+#[cfg(unix)]
+use studyfrog_ui::console_ui::lines::entries_of;
 use studyfrog_ui::console_ui::lines::entry_of;
 use studyfrog_ui::console_ui::{ConsoleMsg, ConsoleState, EntryKind, apply_console};
 use studyfrog_ui::control_events::bus_new;

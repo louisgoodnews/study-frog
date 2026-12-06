@@ -72,6 +72,7 @@ the official release only, not from a community fine-tune.
   non-blocking. Measured headless (4 tests): a clip starts about 11 ms after it is queued (256 samples at 24 kHz) and stops
   within the rodio control period of 5 ms (120 samples) after `stop`; nothing stays queued after the stop.
   The device path (`open_default`) is written but not run in this environment (no audio device here).
+- `control.rs`: the control state as a pure function (enabled, or disabled with a message for a missing model or output; no error value). Three tests. The card widget does not use it yet.
 - Still open: the card control and the no-model message in the UI (criteria 2 and 6), the device-level run of playback,
   and the output-directory check during playback (the file is deleted before playback starts, so it holds by construction).
 

@@ -27,7 +27,7 @@ fn home_for(label: &str, v: &Path) -> PathBuf {
     std::fs::create_dir_all(home.join("config")).unwrap();
     std::fs::write(
         home.join("config/app.toml"),
-        format!("vault = \"{}\"\n", v.display()),
+        format!("vault = {:?}\n", v.display().to_string()),
     )
     .unwrap();
     home

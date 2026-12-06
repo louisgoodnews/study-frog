@@ -111,3 +111,11 @@ pub fn ask(e: &mut Engine, line: &str) -> Value {
     let req = parse_request(line).unwrap();
     serde_json::from_str(&handle(e, &req)).unwrap()
 }
+
+/// An endpoint with no token that names a socket path.
+pub fn endpoint_of(path: &Path) -> studyfrog_ui::control_socket::Endpoint {
+    studyfrog_ui::control_socket::Endpoint {
+        address: path.display().to_string(),
+        token: None,
+    }
+}
