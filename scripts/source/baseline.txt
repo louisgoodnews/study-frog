@@ -2552,14 +2552,11 @@ lines	crates/studyfrog-report/src/retention_gate.rs	238
 lines	crates/studyfrog-report/src/retention_survival.rs	176
 lines	crates/studyfrog-report/src/sim_engine.rs	166
 lines	crates/studyfrog-report/tests/calibration.rs	212
-lines	crates/studyfrog-report/tests/cmrr.rs	155
 lines	crates/studyfrog-report/tests/familiarity_rules.rs	189
 lines	crates/studyfrog-report/tests/familiarity_validation.rs	222
-lines	crates/studyfrog-report/tests/fatigue.rs	166
 lines	crates/studyfrog-report/tests/forecast_sim.rs	174
 lines	crates/studyfrog-report/tests/leech.rs	170
 lines	crates/studyfrog-report/tests/report.rs	245
-lines	crates/studyfrog-report/tests/survival.rs	160
 lines	crates/studyfrog-script/src/ast.rs	247
 lines	crates/studyfrog-script/src/editor.rs	227
 lines	crates/studyfrog-script/src/eval_expr.rs	237
