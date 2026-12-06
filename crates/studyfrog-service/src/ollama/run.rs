@@ -15,6 +15,14 @@ pub enum RunError {
     Failed,
 }
 
+/// Plain words for why a command gave no output, for the audit's notes.
+pub fn run_reason(err: RunError) -> &'static str {
+    match err {
+        RunError::NotFound => "the program was not found",
+        RunError::Failed => "it failed or did not finish in time",
+    }
+}
+
 /// The standard output of `program args` when it exits successfully within `secs` seconds.
 pub fn run_timeout(program: &str, args: &[&str], secs: u64) -> Result<String, RunError> {
     let (tx, rx) = mpsc::channel();

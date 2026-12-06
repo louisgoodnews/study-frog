@@ -44,9 +44,7 @@ fn snapshot(installed: Vec<Installed>, version: Option<&str>, binary: bool) -> S
         },
         ram_total: Some(16 * GB),
         ram_free: Some(8 * GB),
-        gpus: Vec::new(),
-        models_dir: None,
-        disk_free: None,
+        ..Audit::default()
     };
     let status = status_of(
         "http://127.0.0.1:11434",

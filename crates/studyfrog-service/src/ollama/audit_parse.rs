@@ -41,6 +41,18 @@ pub fn parse_meminfo(text: &str) -> (Option<u64>, Option<u64>) {
     (kib("MemTotal"), kib("MemAvailable"))
 }
 
+/// Total and free memory from the PowerShell line `TotalVisibleMemorySize,FreePhysicalMemory` (both
+/// in KiB, as `Win32_OperatingSystem` reports them), returned in bytes.
+pub fn parse_windows_memory(text: &str) -> (Option<u64>, Option<u64>) {
+    let kib = |v: Option<&str>| {
+        v.and_then(|v| v.trim().parse::<u64>().ok())
+            .map(|k| k * 1024)
+    };
+    let line = text.lines().find(|l| !l.trim().is_empty()).unwrap_or("");
+    let mut parts = line.split(',');
+    (kib(parts.next()), kib(parts.next()))
+}
+
 /// Lines of `nvidia-smi --query-gpu=name,memory.total,memory.free --format=csv,noheader,nounits`:
 /// the name, then the total and the free video memory in MiB.
 pub fn parse_nvidia_smi(text: &str) -> Vec<GpuInfo> {

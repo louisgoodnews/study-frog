@@ -60,20 +60,17 @@ pub fn gpu_text(g: &GpuInfo) -> String {
     }
 }
 
-/// The audit, one line per item.
+/// The audit, one line per item, then one line per probe note (which probe failed, and why).
 pub fn audit(a: &Audit, ui: &mut egui::Ui) {
     let weak = palette_of(ui).text_weak;
-    let memory = format!(
-        "{} free of {}",
-        bytes_text(a.ram_free),
-        bytes_text(a.ram_total)
-    );
     let disk = match &a.models_dir {
         Some(dir) => format!("{} free in {dir}", bytes_text(a.disk_free)),
         None => "unknown (no models folder)".to_owned(),
     };
     ui.label(RichText::new(format!("Processor: {}", cpu_text(&a.cpu))).color(weak));
-    ui.label(RichText::new(format!("Memory: {memory}")).color(weak));
+    let free = bytes_text(a.ram_free);
+    let total = bytes_text(a.ram_total);
+    ui.label(RichText::new(format!("Memory: {free} free of {total}")).color(weak));
     if a.gpus.is_empty() {
         ui.label(RichText::new("Graphics card: none could be read").color(weak));
     }
@@ -81,6 +78,9 @@ pub fn audit(a: &Audit, ui: &mut egui::Ui) {
         ui.label(RichText::new(format!("Graphics card: {}", gpu_text(g))).color(weak));
     }
     ui.label(RichText::new(format!("Disk for models: {disk}")).color(weak));
+    for note in &a.notes {
+        ui.label(RichText::new(note).color(weak));
+    }
 }
 
 /// Where a model fits, in words.

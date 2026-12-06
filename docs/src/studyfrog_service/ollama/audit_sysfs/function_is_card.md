@@ -1,13 +1,13 @@
-# `AMD_VENDOR`
+# `is_card`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/ollama/audit_probe.rs:17`
+- **Source:** `src/ollama/audit_sysfs.rs:27`
 - **Visibility:** private
 
 ## Purpose
 
-PCI vendor id of AMD in sysfs.
+Whether a `/sys/class/drm` entry is a card (`card0`, `card1`, ...), not a connector.
 
 ## Notes
 
