@@ -8,7 +8,7 @@ the component.
 
 | Component | Used for | Licence | Attribution or notice duty | Source |
 |---|---|---|---|---|
-| sherpa-onnx (runtime, v2.0.3 Windows x64 `MD-Release` archive, about 25.9 MB download as shown by GitHub, rounded; extracted size unknown) | speech-to-text, English and German speech output | Apache License 2.0 | Apache notice | https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE |
+| sherpa-onnx (runtime, v2.0.3 Windows x64 `MD-Release` archive, about 25.9 MB download as shown by GitHub, rounded; 27,162,680 bytes, extracted 80,342,310 bytes measured on Windows 2026-12-06) | speech-to-text, English and German speech output | Apache License 2.0 | Apache notice | https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE |
 | NVIDIA Parakeet TDT 0.6B v3 (int8, sherpa export) | speech-to-text | CC-BY-4.0 | Attribute NVIDIA | https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3 |
 | OpenAI Whisper small (sherpa export) | speech-to-text | Code: MIT. Weights: Apache-2.0 on the model card (OpenAI's own statement is **unknown**) | MIT notice for the code | https://github.com/openai/whisper/blob/main/LICENSE |
 | Kokoro-82M v1.0 (voice af_heart) | English read-aloud | Apache License 2.0 | Apache notice | https://huggingface.co/hexgrad/Kokoro-82M |

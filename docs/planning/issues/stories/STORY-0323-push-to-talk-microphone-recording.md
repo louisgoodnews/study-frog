@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, audio]
 estimate: 5
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # STORY-0323: Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter
@@ -57,3 +57,17 @@ resampling and WAV writer are ours. Rejected: `rodio` (playback only), `hound` (
   microphone, run the recorder from a small harness, hold for about 2 s, and check that the WAV is 16 kHz mono 16-bit
   and plays back the spoken words. Release within 0.1 s and check that no file is written. Disable the microphone in
   Windows privacy settings and check that a `Device` error is returned. Result: **not yet run**.
+
+## Manual check notes (2026-12-06, Windows 11 reference machine)
+
+- Partial run. A temporary example (`record_with`'s public entry point `record_in_background`, 2 s hold, then release) was
+  run twice from the default input, then removed; nothing was committed.
+  - Run 1: saved, 27,200 samples, 1.70 s. Run 2: saved, 30,240 samples, 1.89 s. Both short of 2 s (stream start-up
+    is not counted), both well above the 0.2 s discard threshold.
+  - WAV header: RIFF/WAVE, 1 channel, 16,000 Hz, 16 bits. Format check passed on both files.
+  - Signal: run 2 peak 6 of 32,767, RMS 0.35 (run 1 was all zero bytes). Nobody spoke, so the signal is near silence.
+    The "plays back the spoken words" check was NOT run (no speech was recorded, and playback was not checked).
+  - Not run: the release-within-0.1 s check (no file on a too-short release), and the disabled-microphone `Device`
+    error check (privacy setting not changed).
+- Result: the device opens and writes the correct WAV format. The acceptance item for device capture stays unchecked
+  until the spoken-words, short-release and disabled-microphone checks are done.

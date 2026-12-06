@@ -50,3 +50,6 @@ Delivered on branch feat/story-0321-speech-downloads and merged (435699a4). Retr
 - Parakeet and Whisper plans need size and SHA-256 from a primary source (the Hugging Face LFS record), as TASK-0337 did.
 - The chooser (STORY-0320) and this story both touch the first-start setup. Merge STORY-0320 first, or resolve the
   overlap in the second branch.
+- Manual check, 2026-12-06 (Windows 11 reference machine): the three Whisper small int8 files were fetched by hand from
+  the Hugging Face repo the plan names and matched their planned sizes and SHA-256 values (encoder, decoder, tokens). This
+  verifies the file contents, not the wizard's download flow, which the acceptance items above cover.

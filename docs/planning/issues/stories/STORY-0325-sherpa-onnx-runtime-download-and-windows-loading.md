@@ -40,11 +40,25 @@ about 25.9 MB (rounded, from GitHub's asset list), licence Apache-2.0 (ATTRIBUTI
 - [ ] The runtime's executable and libraries are found under the models folder on Windows and Linux, and the adapter
       sets the library path for the platform (`PATH` on Windows, `LD_LIBRARY_PATH` on Linux).
 - [ ] A missing or failed runtime shows the reason in the app, not an empty message.
-- [ ] The extracted size of the runtime is recorded in ATTRIBUTIONS.md (currently unknown).
+- [x] The extracted size of the runtime is recorded in ATTRIBUTIONS.md (currently unknown). Measured 2026-12-06: 80,342,310 bytes (all files).
 - [ ] Tests cover the path setup per platform and the missing-runtime message.
-- [ ] The Windows path is checked by hand on the reference machine: a transcription runs end to end, recorded here.
+- [x] The Windows path is checked by hand on the reference machine: a transcription runs end to end, recorded here.
 
 ## Notes
 
 - The SHA-256 and size must come from a primary source (the release asset), as TASK-0337 and STORY-0321 did.
 - Piper and espeak-ng-data are out of scope (DEC-0031, DEC-0033).
+- Manual check, 2026-12-06, Windows 11 reference machine:
+  - Archive downloaded from the v2.0.3 release: 27,162,680 bytes, SHA-256 `dd1eea0b...0156d5` matches the plan.
+  - Unpacked to a scratch folder (`tar -xjf`). Layout: `<top folder>/bin` holds `sherpa-onnx-offline.exe`,
+    `onnxruntime.dll`, `onnxruntime_providers_shared.dll`, `sherpa-onnx-c-api.dll`; `<top folder>/lib` holds the same DLLs
+    plus `.lib` files; `include/` holds the headers. Extracted size: 80,342,310 bytes (all files).
+  - End to end: `cargo test -p studyfrog-speech --test stt_clip -- --nocapture` ran (not skipped) with
+    `STUDYFROG_STT_BIN` set to `bin/sherpa-onnx-offline.exe`, the models root set to the app models folder, and a clip.
+    Result: `speech-to-text clip ran with Whisper (fallback: true)`, test passed in 5.56 s. Parakeet files are absent, so
+    Whisper was the fallback.
+  - Transcript (direct run of the same binary with the Whisper small int8 files): "When you call the meone who is
+    thousands of milles are very you are using our satellite". The clip was a Windows speech-synthesis (SAPI) WAV, 16 kHz
+    mono, of the known sentence "When you call someone who is thousands of miles away, you are using a satellite." The
+    transcript is not an exact match. The FLEURS clips from the spike are not on this machine, so no FLEURS clip was used.
+  - Recorded only the Whisper runtime path. The Parakeet path on Windows is unchecked.
