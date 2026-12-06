@@ -2,11 +2,11 @@
 //! submissions and grades. No I/O; the caller decides where the text goes.
 
 use studyfrog_core::civil::civil_from_days;
-use studyfrog_core::classroom::{
-    Assignment, AssignmentKind, ClassroomSession, GradeReport, Owner, Participant, Submission,
-};
+use studyfrog_core::classroom::{Assignment, AssignmentKind, ClassroomSession, Participant};
 use studyfrog_core::classroom_ops::participant_name;
 use studyfrog_core::time::UnixMs;
+
+use crate::classroom_markdown_grades::push_submissions;
 
 const DAY_MS: i64 = 86_400_000;
 const MINUTE_MS: i64 = 60_000;
@@ -29,7 +29,7 @@ pub fn render_session_markdown(s: &ClassroomSession) -> String {
 }
 
 /// A UTC date and minute, e.g. `2026-11-23 09:05 UTC`.
-fn stamp(at: UnixMs) -> String {
+pub(crate) fn stamp(at: UnixMs) -> String {
     let day = at.0.div_euclid(DAY_MS);
     let minute = at.0.rem_euclid(DAY_MS) / MINUTE_MS;
     let (y, m, d) = civil_from_days(day);
@@ -41,7 +41,7 @@ fn stamp(at: UnixMs) -> String {
 }
 
 /// The display name of a participant index, or a placeholder for an index that does not exist.
-fn speaker_name(s: &ClassroomSession, index: usize) -> &str {
+pub(crate) fn speaker_name(s: &ClassroomSession, index: usize) -> &str {
     s.participants
         .get(index)
         .map_or("unknown", participant_name)
@@ -106,53 +106,5 @@ fn who_line(s: &ClassroomSession, a: &Assignment) -> String {
                 .collect();
             format!("Groups: {}", parts.join("; "))
         }
-    }
-}
-
-fn push_submissions(lines: &mut Vec<String>, s: &ClassroomSession) {
-    lines.push("## Submissions and grades".to_owned());
-    lines.push(String::new());
-    for sub in &s.submissions {
-        lines.push(submission_heading(s, sub));
-        lines.push(String::new());
-        lines.push(format!("Turned in {}", stamp(sub.submitted_at)));
-        lines.push(String::new());
-        lines.push(sub.text.clone());
-        lines.push(String::new());
-        lines.push(grade_line(sub.grade.as_ref()));
-        lines.push(String::new());
-    }
-}
-
-fn submission_heading(s: &ClassroomSession, sub: &Submission) -> String {
-    let title = s
-        .assignments
-        .iter()
-        .find(|a| a.id == sub.assignment)
-        .map_or("unknown assignment", |a| a.title.as_str());
-    format!("### {title}: {}", owner_label(s, sub))
-}
-
-/// The participant's name, or the group's name within its assignment.
-fn owner_label(s: &ClassroomSession, sub: &Submission) -> String {
-    match sub.owner {
-        Owner::Participant(p) => speaker_name(s, p).to_owned(),
-        Owner::Group(g) => s
-            .assignments
-            .iter()
-            .find(|a| a.id == sub.assignment)
-            .and_then(|a| match &a.kind {
-                AssignmentKind::Group { groups } => groups.get(g),
-                AssignmentKind::Solo { .. } => None,
-            })
-            .map_or_else(|| "unknown group".to_owned(), |g| g.name.clone()),
-    }
-}
-
-fn grade_line(grade: Option<&GradeReport>) -> String {
-    match grade {
-        None => "Not graded yet.".to_owned(),
-        Some(g) if g.feedback.trim().is_empty() => format!("Grade: {}/{}", g.points, g.max),
-        Some(g) => format!("Grade: {}/{}. {}", g.points, g.max, g.feedback),
     }
 }

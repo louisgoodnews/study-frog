@@ -1,9 +1,9 @@
-# `stamp`
+﻿# `stamp`
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
 - **Source:** `src/classroom_markdown.rs:32`
-- **Visibility:** private
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
