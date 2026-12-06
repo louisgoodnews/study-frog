@@ -2367,8 +2367,6 @@ doc	crates/studyfrog-ui/src/view/window_frame.rs	paint
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	local
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	minilm
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	remote
-doc	crates/studyfrog-ui/src/view/wizard/steps.rs	status_color
-doc	crates/studyfrog-ui/src/view/wizard/steps.rs	status_word
 doc	examples/studyfrog-ext-example/src/cloze.rs	parse_gap
 doc	examples/studyfrog-ext-example/src/cloze.rs	pieces
 doc	examples/studyfrog-ext-example/src/cloze.rs	render
@@ -2827,7 +2825,6 @@ lines	crates/studyfrog-ui/src/run_update.rs	249
 lines	crates/studyfrog-ui/src/run_update/choice.rs	220
 lines	crates/studyfrog-ui/src/script_cli.rs	215
 lines	crates/studyfrog-ui/src/script_events.rs	193
-lines	crates/studyfrog-ui/src/script_launch.rs	160
 lines	crates/studyfrog-ui/src/script_runner.rs	231
 lines	crates/studyfrog-ui/src/script_studio.rs	217
 lines	crates/studyfrog-ui/src/script_studio_exec.rs	165
@@ -2914,7 +2911,6 @@ lines	crates/studyfrog-ui/src/view/match_controls.rs	226
 lines	crates/studyfrog-ui/src/view/match_grid.rs	218
 lines	crates/studyfrog-ui/src/view/match_victory.rs	213
 lines	crates/studyfrog-ui/src/view/math_view.rs	231
-lines	crates/studyfrog-ui/src/view/md_editor/mod.rs	153
 lines	crates/studyfrog-ui/src/view/menus_search.rs	164
 lines	crates/studyfrog-ui/src/view/mock_exam_view/answering.rs	223
 lines	crates/studyfrog-ui/src/view/mock_exam_view/result.rs	201
@@ -2962,7 +2958,6 @@ lines	crates/studyfrog-ui/src/view/stack_view.rs	209
 lines	crates/studyfrog-ui/src/view/stack_view/more.rs	201
 lines	crates/studyfrog-ui/src/view/summary.rs	211
 lines	crates/studyfrog-ui/src/view/window_frame.rs	177
-lines	crates/studyfrog-ui/src/view/wizard/steps.rs	153
 lines	crates/studyfrog-ui/src/worker_log.rs	238
 lines	crates/studyfrog-ui/tests/achievements_filter_ui.rs	165
 lines	crates/studyfrog-ui/tests/achievements_ui.rs	186
@@ -5451,8 +5446,6 @@ page	crates/studyfrog-ui/src/view/window_frame.rs	paint
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	local
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	minilm
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	remote
-page	crates/studyfrog-ui/src/view/wizard/steps.rs	status_color
-page	crates/studyfrog-ui/src/view/wizard/steps.rs	status_word
 page	examples/studyfrog-ext-example/src/cloze.rs	parse_gap
 page	examples/studyfrog-ext-example/src/cloze.rs	pieces
 page	examples/studyfrog-ext-example/src/cloze.rs	render

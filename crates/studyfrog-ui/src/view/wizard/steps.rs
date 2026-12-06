@@ -1,14 +1,17 @@
 //! The body of each wizard step (STORY-0212, TASK-0299). The local-model step is the Ollama panel of STORY-0206.
 //! The remote-provider step is opt-in and says that scored text leaves the machine.
 
-use eframe::egui::{self, Color32, RichText};
-use studyfrog_config::wizard::{self as flow, Installed, Status, Step, Wizard};
+mod summary;
+
+use eframe::egui::{self, RichText};
+use studyfrog_config::wizard::{self as flow, Installed, Step, Wizard};
+use summary::summary;
 
 use crate::msg::{Msg, MsgVault};
 use crate::state::{Screen, State};
 use crate::theme::palette_of;
 use crate::view::kit;
-use crate::view::wizard::types::{WizardMsg, title_of};
+use crate::view::wizard::types::WizardMsg;
 
 /// The body of the step the wizard is on.
 pub fn body(
@@ -107,43 +110,6 @@ fn minilm(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .clicked()
     {
         out.push(Msg::Wizard(WizardMsg::ConfirmMinilm));
-    }
-}
-
-/// What is set up and what was skipped, one row per step.
-fn summary(current: &Wizard, installed: &Installed, ui: &mut egui::Ui) {
-    kit::section(ui, "Summary");
-    ui.weak("What is set up on this computer and what you skipped. Settings runs the setup again.");
-    for step in [
-        Step::Vault,
-        Step::LocalModel,
-        Step::RemoteProvider,
-        Step::Minilm,
-    ] {
-        let status = flow::status(step, installed, current);
-        ui.horizontal(|ui| {
-            ui.label(title_of(step));
-            let color = status_color(ui, status);
-            kit::pill(ui, status_word(status), color);
-        });
-    }
-}
-
-fn status_word(status: Status) -> &'static str {
-    match status {
-        Status::Current => "Open now",
-        Status::Done => "Set up",
-        Status::Skipped => "Skipped",
-        Status::Pending => "Not set up",
-    }
-}
-
-fn status_color(ui: &egui::Ui, status: Status) -> Color32 {
-    let pal = palette_of(ui);
-    match status {
-        Status::Done => pal.success,
-        Status::Current => pal.accent,
-        Status::Skipped | Status::Pending => pal.text_weak,
     }
 }
 

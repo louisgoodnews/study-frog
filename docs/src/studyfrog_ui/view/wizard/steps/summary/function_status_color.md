@@ -1,14 +1,13 @@
-# `command_for`
+# `status_color`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/script_launch.rs:56`
-- **Visibility:** `pub`
+- **Source:** `src/view/wizard/steps/summary.rs:38`
+- **Visibility:** private
 
 ## Purpose
 
-The program, arguments and environment of a run: `.py` scripts run with `python`, others are
-started themselves (they must be executable).
+The colour of the pill that shows a step's status.
 
 ## Notes
 

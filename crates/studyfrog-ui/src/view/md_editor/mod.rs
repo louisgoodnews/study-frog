@@ -5,6 +5,7 @@ use crate::msg::MsgImport;
 
 mod blocks;
 mod keys;
+mod macros;
 mod resize;
 mod toolbar;
 
@@ -17,27 +18,9 @@ use crate::theme::style::{CARD_RADIUS, style_of};
 use crate::typo;
 use crate::view::preview::draw_blocks;
 use blocks::blocks_of;
+use macros::macro_at_caret;
 use resize::{LINE, MAX_HEIGHT, MIN_HEIGHT, resize_grip};
 use toolbar::{set_selection, toolbar};
-
-/// A macro whose closing brace was just typed: the new text, the selection and whether to choose a picture.
-fn macro_at_caret(
-    ui: &egui::Ui,
-    text_id: egui::Id,
-    (before, now): (&str, &str),
-) -> Option<(String, (usize, usize), bool)> {
-    // Only a single typed character can finish a macro; deleting or pasting never expands one.
-    if now.chars().count() != before.chars().count() + 1 {
-        return None;
-    }
-    let range = TextEdit::load_state(ui.ctx(), text_id)?
-        .cursor
-        .char_range()?;
-    let caret: usize = range.primary.index.into();
-    let (span, e) = crate::md_macros::macro_before(now, caret)?;
-    let (text, sel) = crate::md_macros::expand_in(now, span, &e);
-    Some((text, sel, e.picture))
-}
 
 /// Keep long-form note bodies to the reading measure (STORY-0114), while card/question editors fill
 /// their enclosing card width cleanly (BUG-0059).

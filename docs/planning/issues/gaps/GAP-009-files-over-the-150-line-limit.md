@@ -126,3 +126,11 @@ the Linux CI run; the Windows check does not compile it.
 `RING_WIDTH`) to `home_hero/ring.rs`. The moved items gained `///` comments and pages, and their `doc`, `page` and
 `lines` baseline entries are removed. Source check passes (2309 files); `cargo check -p studyfrog-ui --all-targets`
 passes on Windows.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, three more source files)
+
+`view/wizard/steps.rs` (153 lines) moves the summary step to `steps/summary.rs`; `view/md_editor/mod.rs` (153 lines)
+moves the macro expansion to `md_editor/macros.rs`; `script_launch.rs` (154 lines, ceiling 160) moves
+`command_for` to `script_launch/command.rs` and keeps it public through `pub use`. Their `lines` entries, and the
+`doc` and `page` entries for `status_word` and `status_color` (now documented), are removed. Source check passes
+(2312 files) and `cargo check -p studyfrog-ui --all-targets` passes on Windows.

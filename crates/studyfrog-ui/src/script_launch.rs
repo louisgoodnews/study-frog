@@ -1,13 +1,12 @@
 //! One run of a script (ADR 0013): its own control socket with the job's access, the command line and
 //! environment, the child process with its timeout, the log entries and the `script_finished` event.
 
-use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::path::PathBuf;
 
 use serde_json::{Value, json};
 use studyfrog_config::paths::AppPaths;
-use studyfrog_service::scripting::config::{Access, access_name};
-use studyfrog_service::scripting::exec::{ScriptOutcome, ScriptRun, run_script, succeeded};
+use studyfrog_service::scripting::config::Access;
+use studyfrog_service::scripting::exec::{ScriptOutcome, run_script, succeeded};
 use studyfrog_service::scripting::log::{LOG_OUTPUT_CHARS, log_outcome, tail_chars};
 
 use crate::control_cmd::ControlPolicy;
@@ -15,8 +14,11 @@ use crate::control_conn::ConnCtx;
 use crate::script_client::{install_client, lib_dir};
 use crate::script_events::Lifecycle;
 
+mod command;
 mod socket;
 use socket::socket_for;
+
+pub use command::command_for;
 
 /// Where a run's requests go.
 #[derive(Clone)]
@@ -51,55 +53,6 @@ pub fn access_policy(a: Access) -> ControlPolicy {
     ControlPolicy {
         allow_write: a >= Access::Write,
         allow_destructive: a == Access::Destructive,
-    }
-}
-
-/// The program, arguments and environment of a run: `.py` scripts run with `python`, others are
-/// started themselves (they must be executable).
-pub fn command_for(paths: &AppPaths, python: &str, l: &Launch, socket: &Path) -> ScriptRun {
-    let script = paths.scripts.join(&l.script);
-    let path = script.display().to_string();
-    let (program, mut args) = if l.script.ends_with(".py") {
-        (python.to_owned(), vec![path])
-    } else {
-        (path, Vec::new())
-    };
-    args.extend(l.args.iter().cloned());
-    let lib = lib_dir(&paths.scripts).display().to_string();
-    let pythonpath = match std::env::var("PYTHONPATH") {
-        Ok(old) if !old.is_empty() => format!("{lib}:{old}"),
-        _ => lib,
-    };
-    let mut env = vec![
-        ("STUDYFROG_SOCKET".to_owned(), socket.display().to_string()),
-        (
-            "STUDYFROG_HOME".to_owned(),
-            paths.root.display().to_string(),
-        ),
-        ("STUDYFROG_JOB".to_owned(), l.job.clone()),
-        (
-            "STUDYFROG_ACCESS".to_owned(),
-            access_name(l.access).to_owned(),
-        ),
-        ("PYTHONPATH".to_owned(), pythonpath),
-        ("PYTHONUNBUFFERED".to_owned(), "1".to_owned()),
-    ];
-    env.extend(
-        l.event
-            .as_ref()
-            .map(|e| ("STUDYFROG_EVENT".to_owned(), e.to_string())),
-    );
-    env.extend(
-        std::env::current_exe()
-            .ok()
-            .map(|p| ("STUDYFROG_BIN".to_owned(), p.display().to_string())),
-    );
-    ScriptRun {
-        program,
-        args,
-        cwd: paths.scripts.clone(),
-        env,
-        timeout: Duration::from_secs(l.timeout_secs),
     }
 }
 
