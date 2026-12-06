@@ -1,13 +1,13 @@
-# `check_groups`
+# `order_by`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/classroom_work.rs:61`
-- **Visibility:** private
+- **Source:** `src/query_parse/order.rs:9`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Checks every group; `seen` carries the members already placed so none sits in two groups.
+Read an `ORDER BY` clause from its `ORDER` word: `BY field [ASC|DESC], ...`, at most three keys.
 
 ## Notes
 

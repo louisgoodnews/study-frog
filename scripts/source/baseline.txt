@@ -120,7 +120,6 @@ doc	crates/studyfrog-core/src/appearance.rs	pick
 doc	crates/studyfrog-core/src/appearance.rs	word
 doc	crates/studyfrog-core/src/civil.rs	MS_PER_DAY
 doc	crates/studyfrog-core/src/civil.rs	MS_PER_MINUTE
-doc	crates/studyfrog-core/src/classroom_work.rs	check_group
 doc	crates/studyfrog-core/src/classroom_work.rs	find_assignment
 doc	crates/studyfrog-core/src/classroom_work.rs	find_submission
 doc	crates/studyfrog-core/src/item_color.rs	hex_rgb
@@ -168,12 +167,10 @@ doc	crates/studyfrog-core/src/query_lex.rs	is_word_char
 doc	crates/studyfrog-core/src/query_lex.rs	string
 doc	crates/studyfrog-core/src/query_lex.rs	symbol
 doc	crates/studyfrog-core/src/query_parse.rs	and
-doc	crates/studyfrog-core/src/query_parse.rs	by_after_comma
 doc	crates/studyfrog-core/src/query_parse.rs	joined
 doc	crates/studyfrog-core/src/query_parse.rs	nest
 doc	crates/studyfrog-core/src/query_parse.rs	not
 doc	crates/studyfrog-core/src/query_parse.rs	or
-doc	crates/studyfrog-core/src/query_parse.rs	order_by
 doc	crates/studyfrog-core/src/query_parse.rs	primary
 doc	crates/studyfrog-core/src/query_print.rs	date
 doc	crates/studyfrog-core/src/query_print.rs	joined
@@ -2451,11 +2448,9 @@ lines	crates/studyfrog-config/tests/config.rs	247
 lines	crates/studyfrog-core/src/appearance.rs	228
 lines	crates/studyfrog-core/src/civil.rs	215
 lines	crates/studyfrog-core/src/classroom.rs	219
-lines	crates/studyfrog-core/src/classroom_work.rs	189
 lines	crates/studyfrog-core/src/exam.rs	192
 lines	crates/studyfrog-core/src/query_cond.rs	194
 lines	crates/studyfrog-core/src/query_eval.rs	245
-lines	crates/studyfrog-core/src/query_parse.rs	186
 lines	crates/studyfrog-core/tests/query_eval.rs	239
 lines	crates/studyfrog-core/tests/query_parse.rs	210
 lines	crates/studyfrog-graph/src/canvas.rs	204
@@ -3192,7 +3187,6 @@ page	crates/studyfrog-core/src/appearance.rs	pick
 page	crates/studyfrog-core/src/appearance.rs	word
 page	crates/studyfrog-core/src/civil.rs	MS_PER_DAY
 page	crates/studyfrog-core/src/civil.rs	MS_PER_MINUTE
-page	crates/studyfrog-core/src/classroom_work.rs	check_group
 page	crates/studyfrog-core/src/classroom_work.rs	find_assignment
 page	crates/studyfrog-core/src/classroom_work.rs	find_submission
 page	crates/studyfrog-core/src/item_color.rs	hex_rgb
@@ -3240,12 +3234,10 @@ page	crates/studyfrog-core/src/query_lex.rs	is_word_char
 page	crates/studyfrog-core/src/query_lex.rs	string
 page	crates/studyfrog-core/src/query_lex.rs	symbol
 page	crates/studyfrog-core/src/query_parse.rs	and
-page	crates/studyfrog-core/src/query_parse.rs	by_after_comma
 page	crates/studyfrog-core/src/query_parse.rs	joined
 page	crates/studyfrog-core/src/query_parse.rs	nest
 page	crates/studyfrog-core/src/query_parse.rs	not
 page	crates/studyfrog-core/src/query_parse.rs	or
-page	crates/studyfrog-core/src/query_parse.rs	order_by
 page	crates/studyfrog-core/src/query_parse.rs	primary
 page	crates/studyfrog-core/src/query_print.rs	date
 page	crates/studyfrog-core/src/query_print.rs	joined

@@ -1,13 +1,13 @@
-# `check_student`
+# `check_rubric`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/classroom_work.rs:51`
+- **Source:** `src/classroom_work/assignment.rs:26`
 - **Visibility:** private
 
 ## Purpose
 
-Checks that one participant can be assigned work.
+Checks that there is at least one rubric point and that none is blank.
 
 ## Notes
 
