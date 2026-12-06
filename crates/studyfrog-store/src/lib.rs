@@ -31,6 +31,7 @@ pub mod homework_toml;
 pub mod index;
 pub mod index_item;
 pub mod inline_index;
+mod inline_index_sync;
 pub mod item_keys;
 pub mod item_meta;
 mod item_rows;
