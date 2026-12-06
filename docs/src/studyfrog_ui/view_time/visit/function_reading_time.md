@@ -1,13 +1,13 @@
-# `MAX_STEP_SECS`
+# `reading_time`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view_time.rs:20`
-- **Visibility:** `pub`
+- **Source:** `src/view_time/visit.rs:12`
+- **Visibility:** private
 
 ## Purpose
 
-The most one tick may add, so a suspended computer does not count as time on the page.
+How long the item's text should take to read at the user's reading speed; `None` for an item without words.
 
 ## Notes
 

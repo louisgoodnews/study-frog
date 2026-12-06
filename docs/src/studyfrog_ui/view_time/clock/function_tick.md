@@ -1,13 +1,13 @@
-# `ViewTracker`
+# `tick`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view_time.rs:39`
+- **Source:** `src/view_time/clock.rs:18`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The visit in progress.
+A tick passed: add the time since the last one if the user is not idle, and notice edits.
 
 ## Notes
 

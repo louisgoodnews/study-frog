@@ -1,13 +1,13 @@
-# `reading_time`
+# `ViewTracker`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view_time.rs:87`
-- **Visibility:** private
+- **Source:** `src/view_time/types.rs:19`
+- **Visibility:** `pub`
 
 ## Purpose
 
-How long the item's text should take to read at the user's reading speed; `None` for an item without words.
+The visit in progress.
 
 ## Notes
 

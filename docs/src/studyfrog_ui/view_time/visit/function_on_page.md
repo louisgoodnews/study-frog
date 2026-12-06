@@ -1,13 +1,13 @@
-# `MIN_VIEW_MS`
+# `on_page`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view_time.rs:22`
-- **Visibility:** `pub`
+- **Source:** `src/view_time/visit.rs:19`
+- **Visibility:** private
 
 ## Purpose
 
-Visits shorter than this are not recorded (accidental opens).
+The editor, when the item page is the screen being shown.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `sync`
+# `IDLE_SECS`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view_time.rs:128`
+- **Source:** `src/view_time/limits.rs:2`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Start, end or switch the visit so it matches the item on the page. Call after every update.
+Seconds without input after which the user counts as away.
 
 ## Notes
 

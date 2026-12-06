@@ -1,13 +1,13 @@
-# `tick`
+# `ViewRecord`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view_time.rs:67`
+- **Source:** `src/view_time/types.rs:6`
 - **Visibility:** `pub`
 
 ## Purpose
 
-A tick passed: add the time since the last one if the user is not idle, and notice edits.
+A visit to record: the item, view or edit, the active time and the reading time of its text.
 
 ## Notes
 
