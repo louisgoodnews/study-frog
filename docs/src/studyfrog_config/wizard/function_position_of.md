@@ -1,13 +1,13 @@
-# `status`
+# `position_of`
 
 - **Kind:** function
 - **Crate:** `studyfrog_config`
-- **Source:** `src/wizard.rs:125`
-- **Visibility:** `pub`
+- **Source:** `src/wizard.rs:116`
+- **Visibility:** private
 
 ## Purpose
 
-How `step` is shown: the current step first, then done when already set up, then skipped, else pending.
+The position of `step` in [`STEPS`], or the vault's position when it is missing.
 
 ## Notes
 

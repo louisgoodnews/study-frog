@@ -2,7 +2,7 @@
 
 - **Kind:** enum
 - **Crate:** `studyfrog_config`
-- **Source:** `src/wizard.rs:51`
+- **Source:** `src/wizard/display.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
