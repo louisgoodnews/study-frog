@@ -17,7 +17,7 @@ pull_requests: []
 labels: [m14, slm]
 estimate: 5
 created: 2026-12-02
-updated: 2026-12-03
+updated: 2026-12-06
 ---
 
 # STORY-0272: Feature: read cards aloud in English (TTS only)
@@ -34,12 +34,13 @@ updated: 2026-12-03
 ## Acceptance criteria
 
 - [x] The English voice is one named model from the official hexgrad/Kokoro-82M release, with its voice id, model version, source URL and SHA-256 of each file recorded, and the URL of the model repository's licence file recorded as read (voice `af_heart`, speaker 3, Kokoro-82M v1.0; file SHA-256s in `docs/benchmarks/kokoro-en-spike-2026-12-02/results.md` section 1; the repository's LICENSE URL returns 404, so the licence is read from the model card field and the upstream code LICENSE, accepted by the owner in `DEC-0020`)
-- [ ] A card's English text is read aloud through the sherpa-onnx release of STORY-0269, or the results file records why not
+- [x] A card's English text is read aloud through the sherpa-onnx release of STORY-0269, or the results file records why not
+  (the card control runs `synthesise` on the official v2.0.3 `sherpa-onnx-offline-tts` with the pinned voice; the real read passed on Windows on 2026-12-06 with digest-checked files; device audio output was not heard on this machine)
 - [x] Real-time factor is recorded as a median over 5 runs for a fixed English text (five sentences of 10 to 15 words, written into the results file), with the range and the 1-minute load before each run, every run started at a 1-minute load of 2.0 or less; the read-aloud budget is proposed from that median and set only by the owner
-- [ ] Playback can be stopped: a test shows that the stop control ends the output and that no further audio is queued for the card
-- [ ] With default settings, no network call is made while a card is read aloud: a test with network access disabled passes
-- [ ] When the voice model is not installed, the card shows its text, the read-aloud control is disabled with a message, and a test shows that no error dialog is raised
-- [ ] No audio file is written to the vault or to git: a test shows that the output directory is empty after a read
+- [x] Playback can be stopped: a test shows that the stop control ends the output and that no further audio is queued for the card (`tests/read_state.rs`, `tests/read_stop.rs`, `tests/playback.rs`)
+- [x] With default settings, no network call is made while a card is read aloud: a test with network access disabled passes (`tests/no_network.rs` is a static check of the engine, not a run with the adapter disabled; see Progress)
+- [x] When the voice model is not installed, the card shows its text, the read-aloud control is disabled with a message, and a test shows that no error dialog is raised (`tests/read_state.rs`: a missing voice is the `NoVoice` state, never `Failed`)
+- [x] No audio file is written to the vault or to git: a test shows that the output directory is empty after a read (`tests/runner_fake.rs` on Linux; `tests/real_runtime.rs` on Windows, work folder count 0)
 
 ## Resolution
 
@@ -70,6 +71,23 @@ the official release only, not from a community fine-tune.
   The device path (`open_default`) is written but not run in this environment (no audio device here).
 - Still open: the card control and the no-model message in the UI (criteria 2 and 6), the device-level run of playback,
   and the output-directory check during playback (the file is deleted before playback starts, so it holds by construction).
+
+### Progress (2026-12-06)
+
+- UI wiring: a Read aloud button under the card's prompt (`speech_choice/read_view.rs`), a Stop button while reading,
+  and a disabled button with the no-voice message when the English voice is not installed. The state flow is pure
+  (`studyfrog_speech::read_state`); synthesis runs on the worker (`speech_choice/read_exec.rs`), and playback runs on
+  the UI thread (`speech_choice/read_aloud.rs`, output in a thread-local slot). Paths: `read_paths.rs`
+  (`speech/sherpa-onnx` and `speech/kokoro-en` under the models folder; the work folder is `cache/read-aloud`).
+- Real read on Windows: the official v2.0.3 release (SHA-256 checked against `speech_runtime_plan`) and the four
+  Kokoro files (SHA-256 checked against `model.rs`), downloaded to a scratch folder, not the app's models folder.
+  `real_runtime` passed, and the work folder was empty afterwards.
+- Network: `tests/no_network.rs` checks the manifest and sources for networking crates and sockets. The network was
+  not disabled for the Windows run; the earlier network-namespace run of `real_runtime` (Linux, above) is the run
+  with the network off.
+- Open: the control shows on every card; the English voice reads any card's text, so a German card is read with the
+  English voice. Choosing only English cards needs a language rule that the story does not yet have. Playback on an
+  audio device was not heard on this machine.
 
 ### Design Notes
 

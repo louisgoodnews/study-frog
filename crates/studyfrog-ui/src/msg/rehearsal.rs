@@ -42,6 +42,8 @@ pub enum MsgRehearsal {
     AnswerScored(Uid, Result<Scored, String>),
     /// A push-to-talk event: a press or release of the button, or the result of its recording (STORY-0324).
     Speech(studyfrog_speech::ptt_state::PttEvent),
+    /// Read aloud: a press, a stop, a synthesis result or the end of playback (STORY-0272).
+    ReadAloud(studyfrog_speech::read_state::ReadEvent),
     /// "Apply" was activated for a suggested rating.
     ApplySuggestion {
         /// Item UID.

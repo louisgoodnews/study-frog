@@ -21,7 +21,7 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
   - `STORY-0324` push-to-talk button (merged; open: real microphone, real model and Windows runtime checked by hand).
   - `STORY-0325` sherpa-onnx runtime download and Windows library path (merged; open: the archive is not downloaded, so its layout and extracted size are unmeasured; the Windows end-to-end transcription is not checked by hand).
   - `STORY-0323` recorder (merged; open: manual device check on the reference machine).
-  - `STORY-0272` English read-aloud (in progress since 2026-12-02; waiting on the owner's voice decision).
+  - `STORY-0272` English read-aloud (in progress; the card control, stop and no-voice state are built and tested on Windows, Linux gate pending; open: the control shows on every card, so German cards are read with the English voice; the owner's budget decision).
 - **Closed 2026-12-06:** `BUG-0070` (Windows backup and four service tests; the bug was in the test fixtures and path joins, not the settings writer).
 - **Open, other:**
   - `BUG-0068` Ollama model fit on Windows (fix merged; open: a real audit run on the reference machine).

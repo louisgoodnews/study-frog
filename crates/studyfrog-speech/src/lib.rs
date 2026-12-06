@@ -15,6 +15,8 @@ pub mod ptt_mic;
 pub mod ptt_perform;
 pub mod ptt_state;
 pub mod ptt_transcriber;
+pub mod read_paths;
+pub mod read_state;
 pub mod record_background;
 pub mod record_error;
 pub mod record_format;

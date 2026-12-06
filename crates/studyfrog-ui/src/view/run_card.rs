@@ -19,9 +19,8 @@ use crate::msg::Msg;
 use crate::run_state::{ItemContent, RunView, blocks_of};
 use crate::run_update::{awaiting_rating, awaiting_reveal};
 use crate::theme::{palette_of, tint};
-use crate::view::kit;
-use crate::view::preview::draw_blocks;
 use crate::view::widgets::text_field;
+use crate::view::{kit, preview::draw_blocks};
 
 pub(crate) const RATINGS: [(Rating, &str, Key); 4] = [
     (Rating::Again, "Again (1)", Key::Num1),
@@ -125,6 +124,7 @@ pub(crate) fn item(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<
     let on_screen = choice::shown(run);
     let prompt = choice::prompt_or(run, prompt);
     markdown(ui, &prompt, heading, None, out);
+    crate::speech_choice::read_view::draw(run, &content.prompt, ui, out);
     if let Some(v) = &content.occlusion {
         let shown = awaiting_rating(run) && !crate::exam_ui::is_exam(run);
         crate::view::occlusion_paint::run_picture(ui, v, shown);

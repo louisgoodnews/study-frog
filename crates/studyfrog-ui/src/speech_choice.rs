@@ -2,6 +2,9 @@
 //! after the fallback rule. Pure: the presence of the model files is read by the wizard's probe, not here.
 
 pub mod ptt;
+pub mod read_aloud;
+pub mod read_exec;
+pub mod read_view;
 
 use std::path::Path;
 

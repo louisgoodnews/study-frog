@@ -10,6 +10,7 @@ use studyfrog_rehearsal::reading::{ReadingParams, reading_params_default};
 use studyfrog_rehearsal::session::Session;
 pub use studyfrog_service::compare::Scored;
 use studyfrog_speech::ptt_state::{PttCommand, PttState};
+use studyfrog_speech::read_state::ReadState;
 
 pub mod choice;
 pub use studyfrog_service::content::ItemContent;
@@ -65,6 +66,8 @@ pub struct RunView {
     pub choice: choice::ChoiceSelection,
     /// The push-to-talk button beside the answer field (STORY-0324).
     pub speech: PttState,
+    /// The read-aloud control of the card (STORY-0272).
+    pub read: ReadState,
 }
 
 /// A fresh view of a not-yet-started session.
@@ -90,6 +93,7 @@ pub fn run_view_new(session: Session, started_time: f64) -> RunView {
         choices: HashMap::new(),
         choice: Default::default(),
         speech: PttState::default(),
+        read: ReadState::default(),
     }
 }
 
@@ -137,4 +141,6 @@ pub enum AnswerEffect {
     },
     /// Push-to-talk: start the recording, or stop it and transcribe what it captured (STORY-0324).
     Speech(PttCommand),
+    /// Read aloud: synthesise this English text on the worker thread (STORY-0272).
+    ReadAloud(String),
 }
