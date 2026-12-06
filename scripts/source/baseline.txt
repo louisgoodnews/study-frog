@@ -2716,7 +2716,6 @@ lines	crates/studyfrog-store/src/reindex.rs	241
 lines	crates/studyfrog-store/src/reviews.rs	214
 lines	crates/studyfrog-store/src/run_load.rs	192
 lines	crates/studyfrog-store/src/runs.rs	223
-lines	crates/studyfrog-store/src/scan.rs	153
 lines	crates/studyfrog-store/src/schedule.rs	211
 lines	crates/studyfrog-store/src/schema.rs	217
 lines	crates/studyfrog-store/src/schema_later.rs	231
