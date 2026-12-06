@@ -2576,7 +2576,6 @@ lines	crates/studyfrog-service/src/familiarity.rs	205
 lines	crates/studyfrog-service/src/folder_ops_exec.rs	241
 lines	crates/studyfrog-service/src/folder_ops_links.rs	202
 lines	crates/studyfrog-service/src/folder_ops_plan.rs	228
-lines	crates/studyfrog-service/src/format_compare.rs	171
 lines	crates/studyfrog-service/src/fsrs_optimize.rs	183
 lines	crates/studyfrog-service/src/help.rs	189
 lines	crates/studyfrog-service/src/home.rs	246
@@ -2597,7 +2596,6 @@ lines	crates/studyfrog-service/src/rehearse.rs	243
 lines	crates/studyfrog-service/src/report_csv.rs	202
 lines	crates/studyfrog-service/src/reports.rs	234
 lines	crates/studyfrog-service/src/restore.rs	197
-lines	crates/studyfrog-service/src/review_plan.rs	172
 lines	crates/studyfrog-service/src/scripting/config.rs	181
 lines	crates/studyfrog-service/src/scripting/jobs.rs	201
 lines	crates/studyfrog-service/src/stack_mark.rs	174

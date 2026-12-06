@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/format_compare.rs:132`
+- **Source:** `src/format_compare/plan.rs:28`
 - **Visibility:** `pub`
 
 ## Purpose

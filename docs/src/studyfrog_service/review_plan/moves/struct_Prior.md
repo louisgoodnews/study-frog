@@ -1,13 +1,13 @@
-# `undo_move`
+# `Prior`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_service`
-- **Source:** `src/review_plan.rs:167`
+- **Source:** `src/review_plan/moves.rs:15`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Put the due dates back as a move found them.
+An item's due dates before a move, to put back.
 
 ## Notes
 
