@@ -1,5 +1,7 @@
 #![allow(dead_code, unused_imports, clippy::unwrap_used, clippy::expect_used)] // shared test helpers
 //! Helpers for the MCP tests: a small registry of test tools, resources and a prompt.
+mod tools;
+
 pub use serde_json::{Value, json};
 pub use studyfrog_agent::mcp_route::{RESOURCE_NOT_FOUND, handle_line};
 pub use studyfrog_agent::mcp_types::{
@@ -8,70 +10,11 @@ pub use studyfrog_agent::mcp_types::{
     register_prompt, register_resource, register_tool, registry_new,
 };
 pub use studyfrog_agent::mcp_uri::match_template;
+pub use tools::{READ, WIPE, WRITE, change, echo, fails, tool};
 
 #[derive(Default)]
 pub struct Ctx {
     pub changes: u32,
-}
-
-pub const READ: McpToolAnnotations = McpToolAnnotations {
-    title: "Read",
-    read_only_hint: true,
-    destructive_hint: false,
-    idempotent_hint: true,
-    open_world_hint: false,
-};
-pub const WRITE: McpToolAnnotations = McpToolAnnotations {
-    title: "Write",
-    read_only_hint: false,
-    destructive_hint: false,
-    idempotent_hint: false,
-    open_world_hint: false,
-};
-pub const WIPE: McpToolAnnotations = McpToolAnnotations {
-    title: "Wipe",
-    read_only_hint: false,
-    destructive_hint: true,
-    idempotent_hint: false,
-    open_world_hint: false,
-};
-
-pub fn echo(_: &mut Ctx, args: &Value) -> Result<McpContent, McpError> {
-    let text = args
-        .get("text")
-        .and_then(Value::as_str)
-        .unwrap_or("nothing");
-    Ok(McpContent {
-        text: text.to_owned(),
-        is_error: false,
-    })
-}
-
-pub fn change(c: &mut Ctx, _: &Value) -> Result<McpContent, McpError> {
-    c.changes += 1;
-    Ok(McpContent {
-        text: format!("changes: {}", c.changes),
-        is_error: false,
-    })
-}
-
-pub fn fails(_: &mut Ctx, _: &Value) -> Result<McpContent, McpError> {
-    Err(mcp_error(-1, "the vault is closed"))
-}
-
-pub fn tool(
-    name: &'static str,
-    a: McpToolAnnotations,
-    call: fn(&mut Ctx, &Value) -> Result<McpContent, McpError>,
-) -> McpTool<Ctx> {
-    McpTool {
-        name,
-        description: "a test tool",
-        input_schema: r#"{"type":"object","properties":{"text":{"type":"string"}}}"#,
-        annotations: a,
-        staged: false,
-        call,
-    }
 }
 
 pub fn read_item(

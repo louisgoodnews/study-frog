@@ -2,8 +2,14 @@
 //! the same action objects the assistant's proposals use, plus `log_diary` and `plan_session`. Pure;
 //! the service keeps the files.
 
-use serde_json::{Value, json};
-use studyfrog_core::civil::parse_date;
+mod fields;
+mod write;
+
+pub use write::{change_json, staged_json};
+
+use serde_json::Value;
+
+use fields::{date_of, folders_of, ratings_of};
 
 use crate::wiki::{line_of, text_of};
 use crate::wiki_change::{Change, DiaryChange, SessionChange};
@@ -24,43 +30,6 @@ pub struct StagedProposal {
     pub summary: String,
     /// The changes.
     pub changes: Vec<Change>,
-}
-
-fn date_of(v: &Value, key: &str) -> Result<String, String> {
-    let text = line_of(v, key).ok_or_else(|| format!("\"{key}\" is missing"))?;
-    parse_date(&text)
-        .map(|_| text.clone())
-        .ok_or_else(|| format!("\"{key}\" is not a date YYYY-MM-DD: {text}"))
-}
-
-fn ratings_of(v: &Value) -> Result<Vec<(String, u8)>, String> {
-    let Some(map) = v.get("ratings").and_then(Value::as_object) else {
-        return Ok(Vec::new());
-    };
-    map.iter()
-        .map(|(scale, n)| {
-            let n = n.as_u64().filter(|n| (1..=5).contains(n));
-            let clean =
-                !scale.is_empty() && scale.chars().all(|c| c.is_ascii_alphanumeric() || c == '_');
-            match (n, clean) {
-                (Some(n), true) => Ok((scale.clone(), u8::try_from(n).unwrap_or(5))),
-                _ => Err(format!(
-                    "the rating \"{scale}\" must be a scale name with a value from 1 to 5"
-                )),
-            }
-        })
-        .collect()
-}
-
-fn folders_of(v: &Value, key: &str) -> Vec<String> {
-    v.get(key)
-        .and_then(Value::as_array)
-        .into_iter()
-        .flatten()
-        .filter_map(Value::as_str)
-        .map(|s| s.trim().to_owned())
-        .filter(|s| !s.is_empty())
-        .collect()
 }
 
 /// A diary entry from a tool's arguments (or a staged `log_diary` action).
@@ -119,69 +88,6 @@ pub fn session_change_of(v: &Value, stacks: &[String]) -> Result<Change, String>
         kind,
         notes: text_of(v, "notes").unwrap_or_default(),
     }))
-}
-
-fn diary_json(d: &DiaryChange) -> Value {
-    let ratings: serde_json::Map<String, Value> = d
-        .ratings
-        .iter()
-        .map(|(k, n)| (k.clone(), json!(n)))
-        .collect();
-    json!({"action": "log_diary", "date": d.date, "title": d.title, "body": d.body,
-        "study_minutes": d.minutes, "ratings": ratings, "stacks": d.stacks})
-}
-
-fn session_json(s: &SessionChange) -> Value {
-    json!({"action": "plan_session", "title": s.title, "date": s.date,
-        "start": format!("{:02}:{:02}", s.start_minute / 60, s.start_minute % 60),
-        "duration_minutes": s.duration_min, "stack": s.stack, "kind": s.kind, "notes": s.notes})
-}
-
-/// A change as the action object it is staged as.
-pub fn change_json(c: &Change) -> Value {
-    match c {
-        Change::CreateNote { stack, title, body } => {
-            json!({"action": "create_note", "stack": stack, "title": title, "body": body})
-        }
-        Change::CreateCard {
-            stack,
-            front,
-            back,
-            source,
-        } => {
-            json!({"action": "create_card", "stack": stack, "front": front, "back": back, "source": source})
-        }
-        Change::CreateQuestion {
-            stack,
-            prompt,
-            reference,
-            source,
-        } => {
-            json!({"action": "create_question", "stack": stack, "prompt": prompt, "reference": reference, "source": source})
-        }
-        Change::CreatePage { name, text } => {
-            json!({"action": "create_page", "name": name, "text": text})
-        }
-        Change::UpdatePage { name, text } => {
-            json!({"action": "update_page", "name": name, "text": text})
-        }
-        Change::UpdateItem { uid, fields } => {
-            let f: serde_json::Map<String, Value> =
-                fields.iter().map(|(k, t)| (k.clone(), json!(t))).collect();
-            json!({"action": "update_item", "uid": uid, "fields": f})
-        }
-        Change::LogDiary(d) => diary_json(d),
-        Change::PlanSession(s) => session_json(s),
-    }
-}
-
-/// The text of a staged proposal's file.
-pub fn staged_json(p: &StagedProposal) -> String {
-    let v = json!({
-        "id": p.id, "created_ms": p.created_ms, "tool": p.tool, "summary": p.summary,
-        "changes": p.changes.iter().map(change_json).collect::<Vec<_>>(),
-    });
-    serde_json::to_string_pretty(&v).unwrap_or_default()
 }
 
 /// A change from its action object, checked against the vault's stack folders: `create_note`,
