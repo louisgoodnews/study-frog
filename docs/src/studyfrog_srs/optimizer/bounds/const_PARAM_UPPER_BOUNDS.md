@@ -1,13 +1,13 @@
-# `compute_numerical_gradients`
+# `PARAM_UPPER_BOUNDS`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_srs`
-- **Source:** `src/optimizer.rs:157`
+- **Source:** `src/optimizer/bounds.rs:12`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Numerical gradient estimation using central finite differences.
+Clamping upper bounds for each of the 21 FSRS parameters.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `OptimizationResult`
+# `ReviewRecord`
 
 - **Kind:** struct
 - **Crate:** `studyfrog_srs`
-- **Source:** `src/optimizer.rs:95`
+- **Source:** `src/optimizer/records.rs:5`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Results produced by parameter optimization.
+Historical review log record used for calibration.
 
 ## Notes
 

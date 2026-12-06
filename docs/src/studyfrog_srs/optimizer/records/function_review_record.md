@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_srs`
-- **Source:** `src/optimizer.rs:35`
+- **Source:** `src/optimizer/records.rs:17`
 - **Visibility:** `pub`
 
 ## Purpose

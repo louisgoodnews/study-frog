@@ -1,13 +1,13 @@
-# `ReviewRecord`
+# `clamp_weights`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_srs`
-- **Source:** `src/optimizer.rs:23`
+- **Source:** `src/optimizer/bounds.rs:18`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Historical review log record used for calibration.
+Clamp weights into valid physical parameter intervals.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `optimize_fsrs_parameters`
+# `PARAM_LOWER_BOUNDS`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_srs`
-- **Source:** `src/optimizer.rs:178`
+- **Source:** `src/optimizer/bounds.rs:6`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Calibrate FSRS weights to historical review samples using Adam gradient descent.
+Clamping lower bounds for each of the 21 FSRS parameters.
 
 ## Notes
 

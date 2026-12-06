@@ -1,13 +1,13 @@
-# `predict_retrievability`
+# `compute_numerical_gradients`
 
 - **Kind:** function
 - **Crate:** `studyfrog_srs`
-- **Source:** `src/optimizer.rs:118`
+- **Source:** `src/optimizer/loss.rs:38`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Probability of recall predicted by FSRS-6 forgetting curve.
+Numerical gradient estimation using central finite differences.
 
 ## Notes
 

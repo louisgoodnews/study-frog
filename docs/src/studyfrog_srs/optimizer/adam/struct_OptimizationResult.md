@@ -1,13 +1,13 @@
-# `PARAM_UPPER_BOUNDS`
+# `OptimizationResult`
 
-- **Kind:** const
+- **Kind:** struct
 - **Crate:** `studyfrog_srs`
-- **Source:** `src/optimizer.rs:16`
+- **Source:** `src/optimizer/adam.rs:39`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Clamping upper bounds for each of the 21 FSRS parameters.
+Results produced by parameter optimization.
 
 ## Notes
 

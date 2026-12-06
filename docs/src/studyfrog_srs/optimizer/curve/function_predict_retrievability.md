@@ -1,13 +1,13 @@
-# `AdamConfig`
+# `predict_retrievability`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_srs`
-- **Source:** `src/optimizer.rs:66`
+- **Source:** `src/optimizer/curve.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Configuration for the Adam gradient descent optimizer.
+Probability of recall predicted by FSRS-6 forgetting curve.
 
 ## Notes
 

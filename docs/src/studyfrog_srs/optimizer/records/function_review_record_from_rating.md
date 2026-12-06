@@ -1,13 +1,13 @@
-# `clamp_weights`
+# `review_record_from_rating`
 
 - **Kind:** function
 - **Crate:** `studyfrog_srs`
-- **Source:** `src/optimizer.rs:107`
+- **Source:** `src/optimizer/records.rs:32`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Clamp weights into valid physical parameter intervals.
+Build [`ReviewRecord`] from numeric rating (1 = Again, >1 = recalled).
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `review_record_from_rating`
+# `optimize_fsrs_parameters`
 
 - **Kind:** function
 - **Crate:** `studyfrog_srs`
-- **Source:** `src/optimizer.rs:50`
+- **Source:** `src/optimizer/adam.rs:51`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Build [`ReviewRecord`] from numeric rating (1 = Again, >1 = recalled).
+Calibrate FSRS weights to historical review samples using Adam gradient descent.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `PARAM_LOWER_BOUNDS`
+# `AdamConfig`
 
-- **Kind:** const
+- **Kind:** struct
 - **Crate:** `studyfrog_srs`
-- **Source:** `src/optimizer.rs:10`
+- **Source:** `src/optimizer/adam.rs:10`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Clamping lower bounds for each of the 21 FSRS parameters.
+Configuration for the Adam gradient descent optimizer.
 
 ## Notes
 
