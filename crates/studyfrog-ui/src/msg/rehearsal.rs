@@ -40,6 +40,8 @@ pub enum MsgRehearsal {
     ItemLoaded(Uid, Result<ItemContent, String>),
     /// A typed answer was compared with its reference.
     AnswerScored(Uid, Result<Scored, String>),
+    /// A push-to-talk event: a press or release of the button, or the result of its recording (STORY-0324).
+    Speech(studyfrog_speech::ptt_state::PttEvent),
     /// "Apply" was activated for a suggested rating.
     ApplySuggestion {
         /// Item UID.

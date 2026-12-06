@@ -11,5 +11,10 @@ authors.workspace = true
 workspace = true
 
 [dependencies]
+serde_json.workspace = true
 sha2.workspace = true
 rodio.workspace = true
+cpal.workspace = true
+
+[dev-dependencies]
+studyfrog-net.workspace = true

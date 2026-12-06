@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [windows, agent, ollama, hardware]
 created: 2026-12-04
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # BUG-0068: Local Ollama agents: the model fit for this computer cannot be determined

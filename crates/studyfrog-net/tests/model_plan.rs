@@ -4,7 +4,7 @@ use std::path::PathBuf;
 
 use studyfrog_agent::model_catalog::default_model_catalog;
 use studyfrog_net::model_fetch::fetch_confirmed;
-use studyfrog_net::model_plan::{gguf_plan, host_of, minilm_plan, total_bytes};
+use studyfrog_net::model_plan::{gguf_plan, host_of, kokoro_voices_plan, minilm_plan, total_bytes};
 
 fn is_hex_digest(s: &str) -> bool {
     s.len() == 64
@@ -25,6 +25,35 @@ fn the_minilm_plan_lists_three_files_from_hugging_face_with_their_sizes() {
     for file in &plan.files {
         assert!(is_hex_digest(&file.sha256), "{}", file.name);
         assert_eq!(host_of(&file.url).as_deref(), Some("huggingface.co"));
+    }
+}
+
+#[test]
+fn the_kokoro_voices_plan_lists_voices_bin_from_hugging_face() {
+    let plan = kokoro_voices_plan();
+    assert_eq!(plan.source_host, "huggingface.co");
+    assert_eq!(plan.files.len(), 1);
+    let file = &plan.files[0];
+    assert_eq!(file.name, "voices.bin");
+    assert_eq!(file.expected_bytes, 28_200_960);
+    assert_eq!(
+        file.sha256,
+        "1c5a5b983d3d50d8586d437a51f3faa2da7919ce76a013c081e65671a3447c29"
+    );
+    assert!(is_hex_digest(&file.sha256));
+    assert_eq!(host_of(&file.url).as_deref(), Some("huggingface.co"));
+    assert!(
+        file.url.ends_with("/resolve/main/voices.bin"),
+        "{}",
+        file.url
+    );
+}
+
+#[test]
+fn the_kokoro_voices_plan_excludes_the_espeak_ng_data_folder() {
+    for file in &kokoro_voices_plan().files {
+        assert!(!file.name.contains("espeak"), "{}", file.name);
+        assert!(!file.url.contains("espeak"), "{}", file.url);
     }
 }
 

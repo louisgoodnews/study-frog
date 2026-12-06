@@ -18,25 +18,8 @@ use studyfrog_ui::state::{NoticeKind, Screen};
 fn the_vault_dialog_opens_a_typed_path_and_the_welcome_page_lists_recent_vaults() {
     let mut model = Model::default();
     model.state.app = AppSettings {
-        first_run: false,
-        memory_best: Vec::new(),
-        vault: None,
         recent: vec!["/v/old".into()],
-        reading_wpm: None,
-        answer_engine: Default::default(),
-        choice_grading: Default::default(),
-        reading: Default::default(),
-        settings_tab: None,
-        views_untracked: false,
-        library_columns: None,
-        calendar_reviews_off: false,
-        slow_answer_notice_off: false,
-        stack_tabs: Vec::new(),
-        tutorial_offered: false,
-        appearance: Default::default(),
-        companion_off: false,
-        companion_skin: None,
-        touch_seen: false,
+        ..AppSettings::default()
     };
     let mut h = harness(model);
     h.run();

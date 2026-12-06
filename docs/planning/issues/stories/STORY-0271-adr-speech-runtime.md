@@ -2,8 +2,8 @@
 id: STORY-0271
 type: story
 title: "ADR: speech runtime, candle against sherpa-onnx"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: EPIC-083
 milestone: null

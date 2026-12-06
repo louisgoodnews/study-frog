@@ -22,7 +22,7 @@ pub fn sections_of(tab: SettingsTab) -> &'static [Section] {
             crate::view::run_slow::setting,
             super::settings_rehearsal_fsrs::draw,
         ],
-        SettingsTab::Answers => &[answer_comparison],
+        SettingsTab::Answers => &[answer_comparison, crate::speech_chooser::draw],
         SettingsTab::Data => &[
             crate::view::backup::draw,
             transfer,

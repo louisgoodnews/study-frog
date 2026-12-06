@@ -145,52 +145,11 @@ pub struct AppSettings {
     pub companion_skin: Option<String>,
     /// A touch has reached the app on this machine, so the viewer starts in the touch layout (BUG-0063, DEC-0011).
     pub touch_seen: bool,
+    /// The speech-to-text model the user chose, by its stored name; `None` is the recommended model (STORY-0320).
+    pub speech_model: Option<String>,
 }
 
-/// The most memory-game records kept.
-pub const MAX_MEMORY_BEST: usize = 200;
-
-/// The best memory-game time of one stack in one vault.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct MemoryBest {
-    /// The vault's path.
-    pub vault: String,
-    /// The stack's folder (empty for the inbox).
-    pub stack: String,
-    /// The best time, in milliseconds.
-    pub best_ms: u64,
-}
-
-/// The best time recorded for a stack in a vault, if any.
-pub fn memory_best_of(settings: &AppSettings, vault: &str, stack: &str) -> Option<u64> {
-    settings
-        .memory_best
-        .iter()
-        .find(|b| b.vault == vault && b.stack == stack)
-        .map(|b| b.best_ms)
-}
-
-/// `settings` with `ms` kept as the stack's best if it beats the stored one (or there is none).
-pub fn with_memory_best(settings: &AppSettings, vault: &str, stack: &str, ms: u64) -> AppSettings {
-    let best = memory_best_of(settings, vault, stack).map_or(ms, |b| b.min(ms));
-    let mut records = vec![MemoryBest {
-        vault: vault.to_owned(),
-        stack: stack.to_owned(),
-        best_ms: best,
-    }];
-    records.extend(
-        settings
-            .memory_best
-            .iter()
-            .filter(|b| !(b.vault == vault && b.stack == stack))
-            .cloned(),
-    );
-    records.truncate(MAX_MEMORY_BEST);
-    AppSettings {
-        memory_best: records,
-        ..settings.clone()
-    }
-}
+pub use crate::settings_memory::{MAX_MEMORY_BEST, MemoryBest, memory_best_of, with_memory_best};
 
 /// Most stacks whose tab is remembered.
 pub const MAX_STACK_TABS: usize = 200;

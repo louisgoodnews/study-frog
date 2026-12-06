@@ -47,10 +47,14 @@ pub struct ModelHost {
     pub minilm_plan: fn() -> PlanView,
     /// Downloads MiniLM into this folder when `confirmed` is true; nothing is contacted otherwise.
     pub fetch_minilm: fn(&Path, bool) -> Result<(), String>,
+    /// The optional speech downloads, in the order the wizard lists them (STORY-0321).
+    pub speech_plans: fn() -> Vec<SpeechView>,
+    /// Downloads speech model `index` into the models folder when `confirmed` is true (STORY-0321).
+    pub fetch_speech: fn(usize, &Path, bool) -> Result<(), String>,
 }
 
-/// A download as the wizard shows it: what it is, where it comes from and its files with their sizes.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// A download as the wizard shows it: what it is, where it comes from, its files with their sizes, and its licence.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct PlanView {
     /// Human-readable title.
     pub title: String,
@@ -58,6 +62,17 @@ pub struct PlanView {
     pub source_host: String,
     /// File name and expected size in bytes, in download order.
     pub files: Vec<(String, u64)>,
+    /// The licence and attribution notice, shown before the click.
+    pub licence: String,
+}
+
+/// A speech download as the wizard shows it: its plan and the folder under the models folder it lands in.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SpeechView {
+    /// The plan as the wizard shows it.
+    pub plan: PlanView,
+    /// The folder, relative to the models folder, that holds its files.
+    pub folder: String,
 }
 
 /// What the user can choose from the registry, as plain text for the views.

@@ -1,9 +1,7 @@
 //! `app.toml`: per-user application settings, outside any vault.
 
 use serde::Deserialize;
-use studyfrog_core::choice_grading::{
-    ChoiceGrading, choice_grading_from_name, choice_grading_name,
-};
+use studyfrog_core::choice_grading::{ChoiceGrading, choice_grading_from_name};
 use studyfrog_core::settings::{
     AnswerEngine, AppSettings, MAX_READING_WPM as MAX_WPM, MIN_READING_WPM as MIN_WPM, MemoryBest,
     ReadingTuning, answer_engine_from_name, answer_engine_name,
@@ -48,6 +46,7 @@ struct RawApp {
     companion_off: Option<bool>,
     companion_skin: Option<String>,
     touch_seen: Option<bool>,
+    speech_model: Option<String>,
 }
 
 /// `value` if it is inside `range`, else an error naming the key and its line.
@@ -143,31 +142,8 @@ pub fn parse_app_settings(text: &str) -> Result<AppSettings, ConfigError> {
         companion_off: raw.companion_off == Some(true),
         companion_skin: raw.companion_skin,
         touch_seen: raw.touch_seen == Some(true),
+        speech_model: raw.speech_model,
     })
-}
-
-/// The `choice_grading` line, empty for the default scheme (STORY-0231).
-fn choice_grading_line(g: ChoiceGrading) -> String {
-    if g == ChoiceGrading::default() {
-        String::new()
-    } else {
-        format!("choice_grading = \"{}\"\n", choice_grading_name(g))
-    }
-}
-
-/// Render companion settings lines for `app.toml`.
-fn companion_lines(s: &AppSettings) -> String {
-    let mut out = String::new();
-    if s.companion_off {
-        out.push_str("companion_off = true\n");
-    }
-    if let Some(skin) = &s.companion_skin {
-        out.push_str(&format!("companion_skin = {}\n", toml_string(skin)));
-    }
-    if s.touch_seen {
-        out.push_str("touch_seen = true\n");
-    }
-    out
 }
 
 /// Render settings as `app.toml`.
@@ -180,7 +156,7 @@ pub fn render_app_settings(s: &AppSettings) -> String {
         let items: Vec<String> = s.recent.iter().map(|p| toml_string(p)).collect();
         out.push_str(&format!("recent = [{}]\n", items.join(", ")));
     }
-    out.push_str(&choice_grading_line(s.choice_grading));
+    out.push_str(&crate::app_lines::choice_grading_line(s.choice_grading));
     if s.answer_engine != AnswerEngine::default() {
         out.push_str(&format!(
             "answer_engine = \"{}\"\n",
@@ -215,7 +191,8 @@ pub fn render_app_settings(s: &AppSettings) -> String {
     if s.slow_answer_notice_off {
         out.push_str("slow_answer_notice = false\n");
     }
-    out.push_str(&companion_lines(s));
+    out.push_str(&crate::app_lines::companion_lines(s));
+    out.push_str(&crate::app_lines::speech_line(s));
     if let Some(columns) = &s.library_columns {
         out.push_str(&format!("library_columns = {}\n", toml_string(columns)));
     }

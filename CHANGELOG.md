@@ -8,6 +8,18 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added the sherpa-onnx v2.0.3 Windows x64 runtime as a setup-wizard download (`STORY-0325`, ADR 0016, DEC-0037, DEC-0038, DEC-0041): one archive from the GitHub release (27 162 680 bytes, SHA-256 from the release asset record), staged as `.part`, checked, then unpacked into `speech/sherpa-onnx` under the models folder. The archive's extracted size is not yet measured.
+- Added Windows library loading for the speech runtime (`STORY-0325`, DEC-0041): the adapters put the runtime's `bin` and `lib` folders in front of `PATH` on Windows (and `LD_LIBRARY_PATH` on Linux), and a failed start now says why: a missing program (named by path), a missing DLL, or a non-zero exit with the first line of its error output.
+- Added the push-to-talk button beside the card's answer field (`STORY-0324`, DEC-0035, DEC-0036, DEC-0040): hold it to record the microphone, release it to transcribe with the chosen model or its fallback, and the transcript replaces the answer text with the model in use named under it. The button is disabled with its reason when no speech model is present, and a recording under 0.2 s is discarded. The state flow is pure in `studyfrog-speech` and is tested with fake recorders and adapters. The real microphone, a real model and the Windows runtime are not yet checked by hand.
+- Added the speech-to-text model chooser (`STORY-0320`, DEC-0035): the setup wizard's speech section and the settings screen's Answers tab offer Parakeet TDT v3 (recommended, pre-selected) or Whisper small, with each option's answer time, download size, accuracy, memory and licence. The choice is saved in `app.toml` as `speech_model`. When the chosen model's files are missing, Whisper is used and the app says so. Nothing is downloaded by choosing.
+- Added the push-to-talk recorder (`STORY-0323`, DEC-0036) in `studyfrog-speech`: it captures the default microphone with `cpal` 0.17 on its own thread while the key is held, resamples to 16 kHz mono, writes a 16-bit PCM WAV for the speech-to-text adapter, and discards recordings under 0.2 s. No microphone or a denied device is an error value. The GUI push-to-talk control is not wired yet.
+- Added the speech-to-text adapter (`STORY-0322`, ADR 0016, DEC-0030, DEC-0034, DEC-0035) in `studyfrog-speech`: it runs the sherpa-onnx offline recognizer as a child process for the chosen model, or the fallback when the chosen model's files are missing, in German or English (Whisper takes the language; Parakeet detects it), and runs off the caller's thread with the result sent on a channel. A missing model or recording is an error value. The GUI push-to-talk control is not wired yet.
+- Added the speech-to-text model choice (`STORY-0320`, DEC-0035) as pure rules in `studyfrog-speech`: Parakeet TDT v3 recommended, Whisper small as the fallback when the chosen model cannot load, the chooser text without a Parakeet memory figure or a latency budget, and the in-use message. The GUI chooser and persistence are not built yet.
+- Added `ATTRIBUTIONS.md` (third-party licences and notice duties for the speech stack, with open items) and DEC-0030 (sherpa-onnx for speech, both speech-to-text models shipped, Piper route kept behind a licence check).
+- Added DEC-0031: `espeak-ng-data` is downloaded on first use and never redistributed; ATTRIBUTIONS.md updated.
+- Added the Kokoro voice file `voices.bin` to the model download plan (`TASK-0337`, DEC-0032): fetched from Hugging Face with its size and SHA-256; `espeak-ng-data` is left out (DEC-0031).
+- Added the optional speech model downloads to the setup wizard (`STORY-0321`): Parakeet TDT v3 int8, Whisper small int8 and the Kokoro model with `voices.bin`, each shown with its size, source and licence before its click, checked against SHA-256 before use (a wrong file is discarded and the download can be retried; files are written under `.part` names until checked).
+- Added DEC-0034: the first release ships Whisper small as int8 weights (`TASK-0338`), matching fp32 word error on the three-clip sample and about 30% faster on Windows; the measurement is in `docs/benchmarks/whisper-int8-spike-2026-12-05/`.
 - **Proposed plan for the line-limit baseline (`GAP-009`, DEC-0028, proposed)**: options for burning down the 699 over-limit files and the 15 stale or grown baseline entries, for the owner to decide. No rule or check changed.
 - **PowerShell gate for Windows (`scripts/check.ps1`, DEC-0026)**: the same steps as `scripts/check.sh`, in the same order, for machines without a Linux shell. The shared build directory is set from DEC-0026 when `CARGO_TARGET_DIR` is unset.
 - **Log level rules change in a running process (`GAP-002`, DEC-0024, in progress)**: `studyfrog_logging::set_directives` and `Guard::handle` replace the scope rules of the running subscriber; a bad directive changes nothing. The cli control channel is not built yet.
@@ -18,6 +30,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- **Wizard message module split under the 150-line limit (`TASK-0339`, `STORY-0321`)**: `view/wizard/update.rs` is now the message dispatch, with opening and closing, step moves and the MiniLM download in `update/lifecycle.rs`, `update/navigate.rs` and `update/minilm.rs`. No behaviour change.
 - **Line-limit regressions cleared (`GAP-009`, DEC-0029)**: the files over their baseline ceiling and `pdf_ui/ink/apply.rs` are split into sibling modules, each with one purpose; no ceiling was raised and no entry was added.
 - **Line limit documented as 150 everywhere (`GAP-009`)**: `STATUS.md`, `README.md`, `docs/specs/frogscript.md` and `docs/research/mcp-architecture.md` no longer say 250; the GAP-009 file count is corrected to 699.
 - **PDF rearrange applies in place (`BUG-0064`, DEC-0027)**: `pdf_arrange_ui::apply` takes `&mut State`; the plan edits are in `pdf_arrange_edit.rs` and the run outcomes in `pdf_arrange_run.rs`.
@@ -71,6 +84,8 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Fixed
 - **The local-model audit reads memory and NVIDIA video memory on Windows (`BUG-0068`)**: total and free memory come from PowerShell (`Win32_OperatingSystem`), NVIDIA cards from `nvidia-smi`; a probe that fails or gives nothing is named in the audit instead of leaving every model unknown. AMD and Intel video memory is still not read on Windows and stays unknown.
+- **Six `studyfrog-ui` tests pass on Windows (`BUG-0069`)**: the control line keeps a backslash in a Windows path (it escapes only a space or a quote), and pictures get a `file:///C:/...` address instead of `file://C:\...`, which the image loader read as a network host. The report CSV test compares path parts, not `/`. No test is weakened.
+- **Downloaded speech models are found by the speech-to-text adapter (`TASK-0340`, `STORY-0322`, `STORY-0321`)**: the adapter reads each model from the folder the setup wizard downloads it into (`speech/parakeet-tdt-0.6b-v3-int8`, `speech/whisper-small-int8`), not from the old stored-name folders.
 - **The workspace builds and passes clippy on Windows (`GAP-012`)**: unix-only code and unix-only tests are gated with `cfg(unix)`; the gate's clippy step passes on Windows, the full gate still runs on Linux.
 - **Creating an item works on Windows (`BUG-0066`, `BUG-0065`)**: the random id bytes come from `getrandom` (the system RNG) instead of `/dev/urandom`, which Windows does not have; the same change covers the MCP token.
 
@@ -96,6 +111,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **`scripts/board.sh`, `scripts/priority-list.sh`, `scripts/check-issues.sh` and the matching `tools/repo-lint` modules (`TASK-0319`)**: replaced by `scripts/planning/planning.py`.
 
 ### Changed
+- **Speech runtime ADR revised, still Proposed (`STORY-0271`, `docs/adr/0016-speech-runtime.md`)**: the product now runs sherpa-onnx for English read-aloud, so the "nothing calls the runtime" claim is corrected; the push-to-talk latency is stated as RTF times with no budget set; the German WER point is left open with the measurement that would settle it; the speech output figures cite the English Kokoro results.
 - **The work-in-progress limit is ten items, not three (DEC-0017)**: `tools/repo-lint` counts stories, tasks, subtasks and bugs in `in_progress` against ten; epics stay outside the count (DEC-0001). `BOARD.md` headings read `(n/10)`.
 
 ### Added

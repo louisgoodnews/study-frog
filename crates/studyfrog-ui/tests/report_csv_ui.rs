@@ -48,7 +48,18 @@ fn the_worker_writes_the_csv_into_the_exports_folder_of_the_vault() {
     let Msg::Library(LibraryMsg::Transfer(TransferMsg::Exported(Ok(path)))) = &msgs[0] else {
         panic!("{:?}", msgs[0]);
     };
-    assert!(path.contains("/exports/studyfrog-report-"), "{path}");
+    let target = std::path::Path::new(path);
+    assert_eq!(
+        target.parent().and_then(std::path::Path::file_name),
+        Some(std::ffi::OsStr::new("exports")),
+        "{path}"
+    );
+    assert!(
+        target
+            .file_name()
+            .is_some_and(|n| n.to_string_lossy().starts_with("studyfrog-report-")),
+        "{path}"
+    );
     assert!(path.ends_with(".csv"), "{path}");
     let text = std::fs::read_to_string(path).unwrap();
     let rows: Vec<&str> = text.split("\r\n").filter(|l| !l.is_empty()).collect();

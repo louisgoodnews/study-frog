@@ -6,10 +6,34 @@
 //!
 //! No network call is made here: the crate has no network dependency, and the runtime and the model are local files.
 
+pub mod choice;
+pub mod choice_text;
+pub mod lib_path;
 pub mod model;
 pub mod playback;
+pub mod ptt_mic;
+pub mod ptt_perform;
+pub mod ptt_state;
+pub mod ptt_transcriber;
+pub mod record_background;
+pub mod record_error;
+pub mod record_format;
+pub mod record_outcome;
+pub mod record_resample;
+pub mod record_wav;
 pub mod runner;
+pub mod runtime_failure;
+pub mod runtime_layout;
+pub mod stt_args;
+pub mod stt_background;
+pub mod stt_error;
+pub mod stt_model;
+pub mod stt_parse;
+pub mod stt_run;
 pub mod wav;
+
+mod record_capture;
+mod record_stream;
 
 pub use model::{ModelState, check_installed};
 pub use runner::{SpeechError, SpeechPaths, synthesise};

@@ -45,6 +45,8 @@ pub enum MsgVault {
     SetAnswerEngine(AnswerEngine),
     /// The grading scheme for choice items on the settings screen changed (STORY-0231).
     SetChoiceGrading(studyfrog_core::choice_grading::ChoiceGrading),
+    /// The speech-to-text model chosen in the setup or on the settings screen changed (STORY-0320).
+    SetSpeechModel(studyfrog_speech::choice::SpeechModel),
     /// The user touched the keyboard, the mouse or the screen.
     Activity,
     /// Recording how long items are viewed was switched on or off.
