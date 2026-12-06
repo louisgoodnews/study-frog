@@ -2715,7 +2715,6 @@ lines	crates/studyfrog-store/src/sessions.rs	245
 lines	crates/studyfrog-store/src/settings.rs	177
 lines	crates/studyfrog-store/tests/diary.rs	192
 lines	crates/studyfrog-store/tests/migrate.rs	233
-lines	crates/studyfrog-store/tests/planning.rs	168
 lines	crates/studyfrog-store/tests/rag_store.rs	178
 lines	crates/studyfrog-store/tests/reindex.rs	231
 lines	crates/studyfrog-store/tests/runs.rs	239
