@@ -24,7 +24,8 @@ pub fn draw(run: &RunView, prompt: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
     }
     ui.horizontal(|ui| match run.read {
         ReadState::Reading | ReadState::Playing => {
-            if ui.button("Stop reading").clicked() {
+            let hover = "Stops the read-aloud voice now and drops any audio still queued.";
+            if ui.button("Stop reading").on_hover_text(hover).clicked() {
                 out.push(event(ReadEvent::Stop));
             }
         }
