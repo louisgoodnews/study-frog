@@ -1,13 +1,13 @@
-# `Activity`
+# `feed`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/stack_summary.rs:38`
-- **Visibility:** `pub`
+- **Source:** `src/stack_summary/feed.rs:36`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-One line of the feed.
+The newest `FEED` changes among `items`, newest first; `last` holds each item's latest rehearsal time.
 
 ## Notes
 

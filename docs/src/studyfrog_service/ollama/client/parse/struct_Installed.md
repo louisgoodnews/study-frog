@@ -1,13 +1,13 @@
-# `parse_version`
+# `Installed`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_service`
-- **Source:** `src/ollama/client.rs:71`
+- **Source:** `src/ollama/client/parse.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The version from `/api/version`.
+A model the service has.
 
 ## Notes
 

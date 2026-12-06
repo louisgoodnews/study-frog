@@ -13,38 +13,17 @@ use studyfrog_store::item_meta::{ItemMeta, in_stack, load_item_meta};
 use studyfrog_store::overview::{load_indexed_items, load_overview};
 use studyfrog_store::reviews::load_all_reviews_timed;
 
+pub use self::feed::{Activity, FEED, Happened};
 pub use crate::stack_tree::SubStack;
 use crate::stack_tree::tree;
+
+use self::feed::feed;
+
+mod feed;
 
 const DAY_MS: i64 = 86_400_000;
 /// Days the cards look back and ahead.
 pub const WINDOW_DAYS: i64 = 7;
-/// Most entries of the activity feed.
-pub const FEED: usize = 20;
-
-/// What happened to an item.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Happened {
-    /// It was created.
-    Created,
-    /// Its file was edited.
-    Edited,
-    /// It was rehearsed.
-    Rehearsed,
-}
-
-/// One line of the feed.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Activity {
-    /// The item.
-    pub uid: Uid,
-    /// Its title.
-    pub title: String,
-    /// What happened.
-    pub what: Happened,
-    /// When, in Unix milliseconds.
-    pub at_ms: i64,
-}
 
 /// The Summary of a stack.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -76,31 +55,6 @@ pub(crate) fn status_of(m: &ItemMeta) -> Status {
         m.status.as_deref().and_then(status_from_name),
         m.reviews > 0,
     )
-}
-
-fn feed(items: &[(&Uid, &ItemMeta)], last: &HashMap<Uid, i64>) -> Vec<Activity> {
-    let mut all = Vec::new();
-    for (uid, m) in items {
-        let mut add = |what, at: Option<i64>| {
-            if let Some(at_ms) = at {
-                all.push(Activity {
-                    uid: **uid,
-                    title: m.title.clone(),
-                    what,
-                    at_ms,
-                });
-            }
-        };
-        add(Happened::Created, m.created_ms);
-        add(
-            Happened::Edited,
-            m.updated_ms.filter(|u| Some(*u) != m.created_ms),
-        );
-        add(Happened::Rehearsed, last.get(uid).copied());
-    }
-    all.sort_by(|a, b| b.at_ms.cmp(&a.at_ms).then(a.uid.cmp(&b.uid)));
-    all.truncate(FEED);
-    all
 }
 
 /// The summary of the stack at `folder`, with its sub-stacks' items included.

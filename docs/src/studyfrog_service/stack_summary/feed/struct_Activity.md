@@ -1,13 +1,13 @@
-# `FEED`
+# `Activity`
 
-- **Kind:** const
+- **Kind:** struct
 - **Crate:** `studyfrog_service`
-- **Source:** `src/stack_summary.rs:23`
+- **Source:** `src/stack_summary/feed.rs:24`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Most entries of the activity feed.
+One line of the feed.
 
 ## Notes
 
