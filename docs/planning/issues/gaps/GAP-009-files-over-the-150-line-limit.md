@@ -111,3 +111,10 @@ check passes (2301 files) and `cargo check -p studyfrog-ui --all-targets` passes
 `tests/stack_tabs_scoped.rs` (the stack Reports tab test moves to `stack_tabs_scoped/reports.rs`) are each at
 most 125 lines. Their three `lines` baseline entries are removed. Source check passes (2304 files) and
 `cargo check -p studyfrog-ui --all-targets` passes on Windows.
+
+## Progress (2026-12-06, crate `studyfrog-ui`, test helpers)
+
+`tests/home_columns.rs` (fixture in `home_columns/summary.rs`), `tests/mcp_common/mod.rs` (snapshot helpers in
+`mcp_common/index.rs`) and `tests/control_socket.rs` (ctl argument test in `control_socket/ctl_args.rs`) are each at
+most 122 lines. Their three `lines` baseline entries are removed. `control_socket` is Unix-only and is checked by
+the Linux CI run; the Windows check does not compile it.

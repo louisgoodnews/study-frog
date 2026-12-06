@@ -13,6 +13,9 @@ pub use studyfrog_service::session::open_vault;
 pub use studyfrog_ui::mcp_stdio::{McpArgs, mcp_config_snippet, parse_mcp_args, serve_lines};
 pub use studyfrog_ui::mcp_vault::{VaultCtx, vault_registry};
 
+mod index;
+pub use index::{index_rows, markdown_files};
+
 /// The read-only tools, in the order they are listed.
 pub const READ_ONLY_TOOLS: [&str; 5] = [
     "vault_search_items",
@@ -83,25 +86,6 @@ pub fn titles(answer: &Value) -> Vec<String> {
     t
 }
 
-pub fn markdown_files(root: &Path) -> BTreeMap<String, Vec<u8>> {
-    let mut files = BTreeMap::new();
-    let mut todo = vec![root.to_path_buf()];
-    while let Some(dir) = todo.pop() {
-        for entry in std::fs::read_dir(&dir).unwrap() {
-            let path = entry.unwrap().path();
-            if path.is_dir() {
-                todo.push(path);
-            } else if path.extension().is_some_and(|e| e == "md") {
-                files.insert(
-                    path.strip_prefix(root).unwrap().display().to_string(),
-                    std::fs::read(&path).unwrap(),
-                );
-            }
-        }
-    }
-    files
-}
-
 /// Call a tool; the answer's text parsed as JSON (or as a JSON string when it is not JSON).
 pub fn call(ctx: &mut VaultCtx, policy: McpPolicy, name: &str, args: Value) -> Value {
     let message = request(1, "tools/call", &json!({"name": name, "arguments": args}));
@@ -122,34 +106,4 @@ pub fn read(ctx: &mut VaultCtx, uri: &str) -> Value {
 /// The JSON text of the `n`-th content of a read.
 pub fn content(answer: &Value, n: usize) -> Value {
     serde_json::from_str(answer["result"]["contents"][n]["text"].as_str().unwrap()).unwrap()
-}
-
-/// Every row of every table of the index, as text: a change anywhere shows.
-pub fn index_rows(ctx: &VaultCtx) -> Vec<String> {
-    let conn = &ctx.session.conn;
-    let mut stmt = conn
-        .prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")
-        .unwrap();
-    let tables: Vec<String> = stmt
-        .query_map([], |r| r.get(0))
-        .unwrap()
-        .map(Result::unwrap)
-        .collect();
-    let mut out = Vec::new();
-    for t in tables {
-        let mut rows = conn.prepare(&format!("SELECT * FROM \"{t}\"")).unwrap();
-        let n = rows.column_count();
-        let all: Vec<String> = rows
-            .query_map([], |r| {
-                let cells: Vec<String> = (0..n)
-                    .map(|i| format!("{:?}", r.get::<_, rusqlite::types::Value>(i).unwrap()))
-                    .collect();
-                Ok(cells.join("|"))
-            })
-            .unwrap()
-            .map(Result::unwrap)
-            .collect();
-        out.extend(all.into_iter().map(|row| format!("{t}: {row}")));
-    }
-    out
 }
