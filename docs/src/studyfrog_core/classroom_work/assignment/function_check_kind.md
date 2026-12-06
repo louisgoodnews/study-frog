@@ -1,13 +1,13 @@
-# `check_rubric`
+# `check_kind`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/classroom_work.rs:32`
+- **Source:** `src/classroom_work/assignment.rs:37`
 - **Visibility:** private
 
 ## Purpose
 
-Checks that there is at least one rubric point and that none is blank.
+Checks the assignees of an assignment kind against the session's participants.
 
 ## Notes
 

@@ -1,11 +1,14 @@
 //! The parser of the query language (`docs/specs/query.md`): a hand-written recursive descent over the tokens.
 //! Every error says which column it is about and what was expected.
 
-use crate::query::{Cond, MAX_DEPTH, MAX_ORDER_KEYS, MAX_QUERY_CHARS, Order, Query, QueryError};
-use crate::query_cond::{comparison, field_of};
-use crate::query_cursor::{Cursor, Parsed, fail, is_sym, is_word, missing_at, peek, shown, take};
-use crate::query_fields::{can_sort, field_name};
+use crate::query::{Cond, MAX_DEPTH, MAX_QUERY_CHARS, Query, QueryError};
+use crate::query_cond::comparison;
+use crate::query_cursor::{Cursor, Parsed, fail, is_sym, is_word, peek, shown, take};
 use crate::query_lex::{Token, lex};
+
+mod order;
+
+use order::order_by;
 
 fn nest(c: &mut Cursor, at: &Token) -> Parsed<()> {
     c.depth += 1;
@@ -87,59 +90,6 @@ fn and(c: &mut Cursor) -> Parsed<Cond> {
 
 fn or(c: &mut Cursor) -> Parsed<Cond> {
     joined(c, ("OR", and), Cond::Or)
-}
-
-fn order_by(c: &mut Cursor) -> Parsed<Vec<Order>> {
-    let order = take(c).cloned();
-    let Some(order) = order else {
-        return Ok(Vec::new());
-    };
-    if !is_word(peek(c), "BY") {
-        let col = peek(c).map_or(order.end, |t| t.col);
-        return fail(col, format!("Expected BY after ORDER at column {col}"));
-    }
-    let by = take(c).cloned().unwrap_or(order);
-    let mut keys: Vec<Order> = Vec::new();
-    loop {
-        let (field, ft) = field_of(c, Some(&by))?;
-        if !can_sort(field) {
-            return fail(
-                ft.col,
-                format!(
-                    "A result cannot be sorted by `{}` (column {})",
-                    field_name(field),
-                    ft.col
-                ),
-            );
-        }
-        let descending = is_word(peek(c), "DESC");
-        c.pos += usize::from(descending || is_word(peek(c), "ASC"));
-        keys.push(Order { field, descending });
-        if keys.len() > MAX_ORDER_KEYS {
-            return fail(
-                ft.col,
-                format!(
-                    "ORDER BY takes at most {MAX_ORDER_KEYS} keys (column {})",
-                    ft.col
-                ),
-            );
-        }
-        if !is_sym(peek(c), ",") {
-            return Ok(keys);
-        }
-        c.pos += 1;
-        by_after_comma(c)?;
-    }
-}
-
-fn by_after_comma(c: &Cursor) -> Parsed<()> {
-    match peek(c) {
-        Some(_) => Ok(()),
-        None => fail(
-            missing_at(c),
-            format!("Expected a field after `,` at column {}", missing_at(c)),
-        ),
-    }
 }
 
 /// Read a query. An empty query matches every item.

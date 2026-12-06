@@ -1,13 +1,13 @@
-# `check_kind`
+# `check_groups`
 
 - **Kind:** function
 - **Crate:** `studyfrog_core`
-- **Source:** `src/classroom_work.rs:43`
+- **Source:** `src/classroom_work/assignment.rs:58`
 - **Visibility:** private
 
 ## Purpose
 
-Checks the assignees of an assignment kind against the session's participants.
+Checks every group; `seen` carries the members already placed so none sits in two groups.
 
 ## Notes
 
