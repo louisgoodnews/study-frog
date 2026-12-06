@@ -1,13 +1,13 @@
-# `render_occlusion`
+# `mode_name`
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/occlusion.rs:115`
-- **Visibility:** `pub`
+- **Source:** `src/occlusion_text.rs:42`
+- **Visibility:** private
 
 ## Purpose
 
-The block as written in the front matter (ending in a newline).
+The front-matter name of a mode.
 
 ## Notes
 
