@@ -1,14 +1,15 @@
 //! The Markdown event walker behind [`parse_blocks`](crate::blocks::parse_blocks).
 
-use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
+use pulldown_cmark::{Event, Options, Parser};
 
 use crate::blocks::{Block, Link, ListItem, Span, Style};
-use crate::blocks_heading::level;
 use crate::blocks_table::TableAcc;
-use crate::blocks_text::{end_image, flush_text, style};
+use crate::blocks_tags::{end, start};
+use crate::blocks_text::{flush_text, style};
 use crate::hue::Hue;
 
-enum Frame {
+/// An open container: the root, a quote, a list or a list item.
+pub(crate) enum Frame {
     Root(Vec<Block>),
     Quote(Vec<Block>),
     List {
@@ -19,9 +20,10 @@ enum Frame {
     Item(ListItem),
 }
 
+/// The state of one walk: the open frames, the pending text and styles, and the blocks.
 #[derive(Default)]
 pub(crate) struct Builder {
-    stack: Vec<Frame>,
+    pub(crate) stack: Vec<Frame>,
     pub(crate) spans: Vec<Span>,
     pub(crate) text: String,
     pub(crate) bold: u32,
@@ -31,11 +33,12 @@ pub(crate) struct Builder {
     pub(crate) colors: Vec<Hue>,
     pub(crate) link: Option<Link>,
     pub(crate) soft_break: bool,
-    code: Option<(String, String)>,
-    heading: Option<u8>,
+    pub(crate) code: Option<(String, String)>,
+    pub(crate) heading: Option<u8>,
     pub(crate) table: Option<TableAcc>,
 }
 
+/// Add a finished block to the innermost open container.
 pub(crate) fn push_block(b: &mut Builder, block: Block) {
     match b.stack.last_mut() {
         Some(Frame::Root(v) | Frame::Quote(v)) => v.push(block),
@@ -49,7 +52,8 @@ fn is_toc(spans: &[Span]) -> bool {
     matches!(spans, [s] if s.link.is_none() && s.text.trim().eq_ignore_ascii_case("[toc]"))
 }
 
-fn clear_break(b: &mut Builder) {
+/// A pending soft break becomes a space.
+pub(crate) fn clear_break(b: &mut Builder) {
     if b.soft_break {
         b.text.push(' ');
         b.soft_break = false;
@@ -57,7 +61,7 @@ fn clear_break(b: &mut Builder) {
 }
 
 /// Pending inline content that was not wrapped in a paragraph (tight list items) becomes one.
-fn flush_paragraph(b: &mut Builder) {
+pub(crate) fn flush_paragraph(b: &mut Builder) {
     clear_break(b);
     flush_text(b);
     if !b.spans.is_empty() {
@@ -73,106 +77,7 @@ fn flush_paragraph(b: &mut Builder) {
     }
 }
 
-fn start(b: &mut Builder, tag: Tag) {
-    match tag {
-        Tag::Heading { level: l, .. } => b.heading = Some(level(l)),
-        Tag::BlockQuote(_) => {
-            flush_paragraph(b);
-            b.stack.push(Frame::Quote(Vec::new()));
-        }
-        Tag::List(first) => {
-            flush_paragraph(b);
-            b.stack.push(Frame::List {
-                ordered: first.is_some(),
-                start: first.unwrap_or(1),
-                items: Vec::new(),
-            });
-        }
-        Tag::Item => b.stack.push(Frame::Item(ListItem::default())),
-        Tag::CodeBlock(kind) => {
-            flush_paragraph(b);
-            let lang = match kind {
-                CodeBlockKind::Fenced(info) => info.to_string(),
-                CodeBlockKind::Indented => String::new(),
-            };
-            b.code = Some((lang, String::new()));
-        }
-        Tag::Emphasis => (flush_text(b), b.italic += 1).1,
-        Tag::Strong => (flush_text(b), b.bold += 1).1,
-        Tag::Strikethrough => (flush_text(b), b.strike += 1).1,
-        Tag::Image { dest_url, .. } => {
-            flush_text(b);
-            b.link = Some(Link::Image(dest_url.to_string()));
-        }
-        Tag::Link { dest_url, .. } => {
-            flush_text(b);
-            b.link = Some(Link::Url(dest_url.to_string()));
-        }
-        other => crate::blocks_table::start(b, &other),
-    }
-}
-
-fn end(b: &mut Builder, tag: TagEnd) {
-    match tag {
-        TagEnd::Paragraph => flush_paragraph(b),
-        TagEnd::Heading(_) => {
-            flush_text(b);
-            let spans = std::mem::take(&mut b.spans);
-            let level = b.heading.take().unwrap_or(1);
-            push_block(b, Block::Heading { level, spans });
-        }
-        TagEnd::BlockQuote(_) => {
-            flush_paragraph(b);
-            if let Some(Frame::Quote(v)) = b.stack.pop() {
-                push_block(b, Block::Quote(v));
-            }
-        }
-        TagEnd::List(_) => {
-            if let Some(Frame::List {
-                ordered,
-                start,
-                items,
-            }) = b.stack.pop()
-            {
-                push_block(
-                    b,
-                    Block::List {
-                        ordered,
-                        start,
-                        items,
-                    },
-                );
-            }
-        }
-        TagEnd::Item => {
-            flush_paragraph(b);
-            if let Some(Frame::Item(item)) = b.stack.pop()
-                && let Some(Frame::List { items, .. }) = b.stack.last_mut()
-            {
-                items.push(item);
-            }
-        }
-        TagEnd::CodeBlock => {
-            if let Some((lang, mut text)) = b.code.take() {
-                if text.contains('\t') {
-                    text = text.replace('\t', "    ");
-                }
-                let tokens = crate::highlight::highlight(&lang, &text);
-                push_block(b, Block::Code { lang, text, tokens });
-            }
-        }
-        TagEnd::Emphasis => (flush_text(b), b.italic = b.italic.saturating_sub(1)).1,
-        TagEnd::Strong => (flush_text(b), b.bold = b.bold.saturating_sub(1)).1,
-        TagEnd::Strikethrough => (flush_text(b), b.strike = b.strike.saturating_sub(1)).1,
-        TagEnd::Image => end_image(b),
-        TagEnd::Link => {
-            flush_text(b);
-            b.link = None;
-        }
-        other => crate::blocks_table::end(b, other),
-    }
-}
-
+/// Handle one parser event.
 fn event(b: &mut Builder, ev: Event) {
     match ev {
         Event::Start(tag) => (clear_break(b), start(b, tag)).1,

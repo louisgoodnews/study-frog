@@ -5,6 +5,7 @@ mod blocks_build;
 mod blocks_heading;
 pub mod blocks_list;
 mod blocks_table;
+mod blocks_tags;
 mod blocks_text;
 pub mod build;
 mod build_check;

@@ -198,13 +198,6 @@ doc	crates/studyfrog-graph/src/canvas.rs	default_canvas_version
 doc	crates/studyfrog-graph/src/layout.rs	cell_coord
 doc	crates/studyfrog-graph/src/layout.rs	push_pair
 doc	crates/studyfrog-graph/src/layout.rs	unit
-doc	crates/studyfrog-md/src/blocks_build.rs	Builder
-doc	crates/studyfrog-md/src/blocks_build.rs	Frame
-doc	crates/studyfrog-md/src/blocks_build.rs	clear_break
-doc	crates/studyfrog-md/src/blocks_build.rs	end
-doc	crates/studyfrog-md/src/blocks_build.rs	event
-doc	crates/studyfrog-md/src/blocks_build.rs	push_block
-doc	crates/studyfrog-md/src/blocks_build.rs	start
 doc	crates/studyfrog-md/src/blocks_table.rs	align
 doc	crates/studyfrog-md/src/blocks_table.rs	format_of
 doc	crates/studyfrog-md/src/blocks_text.rs	style
@@ -2438,7 +2431,6 @@ lines	crates/studyfrog-graph/src/quadtree.rs	249
 lines	crates/studyfrog-graph/tests/canvas.rs	218
 lines	crates/studyfrog-graph/tests/layout.rs	172
 lines	crates/studyfrog-graph/tests/quadtree.rs	196
-lines	crates/studyfrog-md/src/blocks_build.rs	241
 lines	crates/studyfrog-md/src/build_diary.rs	249
 lines	crates/studyfrog-md/tests/blocks.rs	230
 lines	crates/studyfrog-md/tests/diary.rs	210
@@ -3234,13 +3226,6 @@ page	crates/studyfrog-graph/src/canvas.rs	default_canvas_version
 page	crates/studyfrog-graph/src/layout.rs	cell_coord
 page	crates/studyfrog-graph/src/layout.rs	push_pair
 page	crates/studyfrog-graph/src/layout.rs	unit
-page	crates/studyfrog-md/src/blocks_build.rs	Builder
-page	crates/studyfrog-md/src/blocks_build.rs	Frame
-page	crates/studyfrog-md/src/blocks_build.rs	clear_break
-page	crates/studyfrog-md/src/blocks_build.rs	end
-page	crates/studyfrog-md/src/blocks_build.rs	event
-page	crates/studyfrog-md/src/blocks_build.rs	push_block
-page	crates/studyfrog-md/src/blocks_build.rs	start
 page	crates/studyfrog-md/src/blocks_table.rs	align
 page	crates/studyfrog-md/src/blocks_table.rs	format_of
 page	crates/studyfrog-md/src/blocks_text.rs	style
