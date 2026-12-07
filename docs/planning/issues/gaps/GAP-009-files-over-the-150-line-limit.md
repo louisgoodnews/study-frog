@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [tooling]
 created: 2026-12-03
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # GAP-009: 699 source files are over the 150-line limit
@@ -169,3 +169,16 @@ gained `///` comments, lose their `doc` and `page` entries. Source check passes 
 ## Progress (2026-12-06, crate `studyfrog-ui`, batch 9)
 
 `view/games/companion.rs` (161 lines) moves `draw_companion_card` to `companion/card.rs` (`pub use` keeps the path); `view/stack_roadmap_view.rs` (162 lines) moves `axis_ticks` to `stack_roadmap_view/axis.rs`. The `lines` entries are removed, and `axis_ticks` (now documented) loses its `doc` and `page` entries. Source check passes (2327 files).
+
+## Progress (2026-12-07, parallel crate burn-down merged to main)
+
+Per-crate branches from the parallel pass are merged into `main` (head `deaf69f2`, CI run 47713646172 succeeded):
+`studyfrog-md`, `studyfrog-script`, `studyfrog-app`, `studyfrog-pdf`, `studyfrog-report`, `studyfrog-core` (16 files),
+`studyfrog-service` (source and integration tests), `studyfrog-store`, `studyfrog-agent`, `studyfrog-achieve`,
+`studyfrog-calendar`, `studyfrog-config`, `studyfrog-graph`, `studyfrog-net`, and `studyfrog-rehearsal`. Each
+merge kept public paths through `pub use`, and each stale `lines` entry was removed. `scripts/source/check_source.py`
+passes on 2610 `.rs` files.
+
+Still over the limit, from the branch reports: `studyfrog-service` `src` 53 and `tests` 37, `studyfrog-report` 18,
+`studyfrog-store` 15, `studyfrog-rehearsal` 7, `studyfrog-agent` 3 (133 in total). `studyfrog-ui` was not re-measured in
+this pass. GAP-009 stays open until the `lines` baseline has no entries left.
