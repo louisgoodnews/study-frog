@@ -99,3 +99,26 @@ Option B) and is the first check.
   the German path is a no-go and the question is an owner or lawyer question; the spike does not decide it.
 - Does the owner accept the voice-data licence of the chosen German voice for offline use in the product? If unclear, it is
   an owner question.
+
+## Progress (2026-12-07): blocked on phonemisation
+
+- **Voice chosen for the spike:** `de_DE-thorsten-medium` (Piper, rhasspy/piper-voices). It is the only de_DE voice whose
+  data licence has been checked (CC0 dataset, DEC-0014 and DEC-0033). This is a spike choice; the product voice stays an
+  owner decision.
+- **Files and SHA-256 (as downloaded 2026-12-07):**
+  - `de_DE-thorsten-medium.onnx` (63 221 984 bytes): `fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f`
+  - `de_DE-thorsten-medium.onnx.json`: `e5bb7410dcbbcc0be6f4544f6bc66612b315ab5cb3099ec44bb46d860bc7cca9`
+  - `MODEL_CARD`: `c638118fb06eb07d59e60270097c250cf2de81a037320a8a6306fec652ad13b0`
+  - sherpa-onnx archive `vits-piper-de_DE-thorsten-medium.tar.bz2` (k2-fsa tts-models release, 67 214 254 bytes):
+    `50487d9c95fdf2191f31d2588569381063ba1591dcd4c7d4bdd30f12b2191714`. It bundles the model, `tokens.txt` and `espeak-ng-data`.
+- **Runtime:** sherpa-onnx 2.0.3 from the pip wheel (Python), the same version as the project's Windows runtime. The wheel is a
+  different package from the app's setup-wizard archive, so this is not yet the same binary.
+- **Blocker:** synthesis returns no audio. The log reads `phoneme_codepoints is empty, no lexicon, and no frontend available`.
+  The eSpeak frontend is not initialised for this model in this build, even with `data_dir` pointing at the bundled
+  `espeak-ng-data`. Each configuration tried (`data_dir`, `data_dir` with `dict_dir`, `lexicon` empty) produced zero samples.
+  The runtime's DLL contains eSpeak-ng and piper-phonemize strings, so the frontend may exist but not be selected.
+- **Not measured:** real-time factor, peak memory and the five listening samples. No WAV files were produced.
+- **Machine:** the measurements would have been taken on a Windows machine. The reference machine (`homebox-ref`, per
+  `docs/benchmarks/reference-1.0.0/machine.txt`) is a different machine, so any timing here would need labelling.
+- **Next:** find out why the frontend is not selected (check sherpa's Piper example with the same archive), or run the spike
+  on the reference machine. Then measure RTF over five runs and peak memory, and produce five WAV files for the owner.
