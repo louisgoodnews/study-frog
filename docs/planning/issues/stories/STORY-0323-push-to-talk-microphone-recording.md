@@ -71,3 +71,5 @@ resampling and WAV writer are ours. Rejected: `rodio` (playback only), `hound` (
     error check (privacy setting not changed).
 - Result: the device opens and writes the correct WAV format. The acceptance item for device capture stays unchecked
   until the spoken-words, short-release and disabled-microphone checks are done.
+
+- Machine checks (2026-12-07): docs/manual-checks/speech-machine-checks-2026-12-07.md. The owner's manual checks stay open.

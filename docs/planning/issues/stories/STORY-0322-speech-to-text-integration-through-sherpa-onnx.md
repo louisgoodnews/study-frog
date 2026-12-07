@@ -64,3 +64,5 @@ the runtime: sherpa-onnx as a child process. The chooser rules (`choice.rs`, STO
     took 2.746 s (RTF 0.426). It is not the 10-second answer the acceptance item asks for, so the item stays unchecked.
   - The acceptance item for the test (stub argument tests plus the clip test) stays unchecked: this run covered only the
     clip part; the stub-file tests were not re-checked here.
+
+- Machine checks (2026-12-07): docs/manual-checks/speech-machine-checks-2026-12-07.md. The owner's manual checks stay open.

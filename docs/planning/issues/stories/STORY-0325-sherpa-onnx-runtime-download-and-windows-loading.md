@@ -62,3 +62,5 @@ about 25.9 MB (rounded, from GitHub's asset list), licence Apache-2.0 (ATTRIBUTI
     mono, of the known sentence "When you call someone who is thousands of miles away, you are using a satellite." The
     transcript is not an exact match. The FLEURS clips from the spike are not on this machine, so no FLEURS clip was used.
   - Recorded only the Whisper runtime path. The Parakeet path on Windows is unchecked.
+
+- Machine checks (2026-12-07): docs/manual-checks/speech-machine-checks-2026-12-07.md. The owner's manual checks stay open.

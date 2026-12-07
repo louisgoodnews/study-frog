@@ -44,3 +44,5 @@ As a learner answering a card aloud, I want to hold a button to speak my answer 
   checked (STORY-0322); if the adapter cannot find its libraries on Windows, this story reports it rather than working
   around it silently.
 - No latency budget is set (DEC-0030); the screen must not state one.
+
+- Machine checks (2026-12-07): docs/manual-checks/speech-machine-checks-2026-12-07.md. The owner's manual checks stay open.
