@@ -12,7 +12,7 @@ blocks: []
 relates_to: []
 duplicate_of: null
 references: []
-commits: [cf45e008, 3d5085b8, 5ac42307, 18ffd907, eb837001, 4f343984, f7307dd7, 57bbabd9, 0255a3fa, 332c8d1f, 0014fe0e]
+commits: [cf45e008, 3d5085b8, 5ac42307, 18ffd907, eb837001, 4f343984, f7307dd7, 57bbabd9, 0255a3fa, 332c8d1f, 0014fe0e, d608354f]
 pull_requests: []
 labels: [m14, slm]
 estimate: 5
@@ -51,7 +51,7 @@ and an audible check on a real audio device.
 
 The language rule for German cards is done (DEC-0045, accepted by default, owner may revisit): read-aloud is enabled only when
 the item's front-matter `language` is English; a German or unset language disables the control with "Read aloud is English
-only for now", and the card keeps its text. Commit: see `commits` (the rule's commit on `feat/story-0272-german-rule`).
+only for now", and the card keeps its text. Commit: `d608354f` on `feat/story-0272-german-rule`.
 
 ## Notes
 

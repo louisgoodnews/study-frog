@@ -5,6 +5,7 @@
 - **Decided by:** coordinator under the owner's delegation. The owner may revisit this decision.
 - **Research:** none; the rule follows from DEC-0014 (English-only read-aloud now) and the open item of STORY-0272
 - **Items affected:** STORY-0272, crates/studyfrog-speech, crates/studyfrog-service, crates/studyfrog-ui
+- **Commit:** d608354f (`feat/story-0272-german-rule`)
 - **ADR:** none
 
 ## Question
