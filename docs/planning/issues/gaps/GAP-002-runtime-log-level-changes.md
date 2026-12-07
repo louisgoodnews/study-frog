@@ -13,12 +13,12 @@ blocked_by: []
 blocks: []
 relates_to: [GAP-001]
 duplicate_of: null
-references: [docs/decisions/DEC-0023-adopt-the-template-standard-crates.md]
+references: [docs/decisions/DEC-0023-adopt-the-template-standard-crates.md, docs/decisions/DEC-0024-live-log-rules.md, docs/decisions/DEC-0047-log-directive-control-command.md]
 commits: []
 pull_requests: []
 labels: [crate-logging, crate-cli]
 created: 2026-12-03
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # GAP-002: Log levels cannot be changed in a running process
@@ -45,3 +45,10 @@ which change the rules of the running subscriber (DEC-0024; `crates/logging/src/
 channel the cli can reach, so `studyfrog ctl` or the app can send a directive to the process. Not checked
 on the Linux gate (`scripts/check.sh`), which this Windows session cannot run; the logging crate passes
 `cargo test`, `cargo clippy -D warnings` and `cargo fmt --check` here.
+
+Update (2026-12-07): the control channel is not built. Adding a `log` command is a new command and a new
+auth rule, so it is proposed in DEC-0047 (status proposed) and waits for the owner. Reuse is planned: the
+socket and `control_conn::answer` of `studyfrog-ui`, with the `LogHandle` passed from `studyfrog-app`.
+Still open: (1) owner decision on DEC-0047 (script sockets, the stdio session, persistence); (2) the
+`log set` / `log show` command, its parse arm, the `ConnCtx` field and tests, after acceptance; (3) the
+Linux gate for the app crate. No code changed under this item yet.
