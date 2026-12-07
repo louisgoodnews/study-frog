@@ -11,6 +11,7 @@ use studyfrog_rehearsal::session::Session;
 pub use studyfrog_service::compare::Scored;
 use studyfrog_speech::ptt_state::{PttCommand, PttState};
 use studyfrog_speech::read_state::ReadState;
+use studyfrog_speech::stt_args::Language;
 
 pub mod choice;
 pub use studyfrog_service::content::ItemContent;
@@ -140,7 +141,7 @@ pub enum AnswerEffect {
         scheme: studyfrog_core::choice_grading::ChoiceGrading,
     },
     /// Push-to-talk: start the recording, or stop it and transcribe what it captured (STORY-0324).
-    Speech(PttCommand),
+    Speech(PttCommand, Language),
     /// Read aloud: synthesise this English text on the worker thread (STORY-0272).
     ReadAloud(String),
 }
