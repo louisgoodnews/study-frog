@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: read-aloud is English only (`STORY-0272`, DEC-0045): a card is read aloud only when its front-matter `language` is English; a German or unset language disables the Read aloud button with the message "Read aloud is English only for now", and the card keeps its text.
 - Added: DEC-0043 (eSpeak-ng data accepted as Apache-2.0 by the owner, for STORY-0270) and DEC-0044 (agents verify the Linux gate with a CI dispatch run, for GAP-012).
 - Added read-aloud for English cards (`STORY-0272`, DEC-0014, DEC-0020, DEC-0031, DEC-0032): a Read aloud button under the card's prompt runs the pinned Kokoro voice `af_heart` through the sherpa-onnx TTS release and plays it from memory with rodio; a Stop button ends the audio and drops anything still queued. With the voice not installed the button is disabled with a message and the card keeps its text. No audio file is kept and no network call is made.
 - Added the sherpa-onnx v2.0.3 Windows x64 runtime as a setup-wizard download (`STORY-0325`, ADR 0016, DEC-0037, DEC-0038, DEC-0041): one archive from the GitHub release (27 162 680 bytes, SHA-256 from the release asset record), staged as `.part`, checked, then unpacked into `speech/sherpa-onnx` under the models folder. The archive's extracted size is 80 342 310 bytes (measured 2026-12-06), and the wizard's licence line now states it.

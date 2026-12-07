@@ -69,18 +69,11 @@ pub fn long_run(model: &mut Model) -> Vec<Effect> {
         .collect::<Vec<_>>()
         .join("\n\n");
     let content = ItemContent {
-        case: None,
-        answer_type: None,
         title: "Long item".into(),
         prompt: "Explain the reliability coefficient in full.".into(),
         answer,
-        previous: None,
-        source: None,
         color: Some("teal".into()),
-        expected: None,
-        occlusion: None,
-        is_note: false,
-        comments: Vec::new(),
+        ..Default::default()
     };
     let _ = apply(
         model,

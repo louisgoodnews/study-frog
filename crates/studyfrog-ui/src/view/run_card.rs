@@ -124,7 +124,7 @@ pub(crate) fn item(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<
     let on_screen = choice::shown(run);
     let prompt = choice::prompt_or(run, prompt);
     markdown(ui, &prompt, heading, None, out);
-    crate::speech_choice::read_view::draw(run, &content.prompt, ui, out);
+    crate::speech_choice::read_view::draw(run, content, ui, out);
     if let Some(v) = &content.occlusion {
         let shown = awaiting_rating(run) && !crate::exam_ui::is_exam(run);
         crate::view::occlusion_paint::run_picture(ui, v, shown);

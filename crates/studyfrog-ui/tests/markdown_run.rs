@@ -16,18 +16,10 @@ use studyfrog_ui::msg::Msg;
 fn the_prompt_and_the_answer_are_drawn_as_markdown() {
     let mut m = running_model(RunMode::Flip);
     let content = ItemContent {
-        case: None,
         title: "t".into(),
         prompt: "Capital of **France** and *Spain*?".into(),
         answer: "- `Paris`\n- Madrid".into(),
-        previous: None,
-        source: None,
-        color: None,
-        expected: None,
-        occlusion: None,
-        is_note: false,
-        answer_type: None,
-        comments: Vec::new(),
+        ..Default::default()
     };
     apply(
         &mut m,
