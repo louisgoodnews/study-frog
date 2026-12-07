@@ -1,8 +1,10 @@
 # StudyFrog Features
 
-StudyFrog is a Linux-native, offline-first desktop learning environment built in Rust. It stores all of your learning material as plain, human-readable Markdown files inside a folder on disk (your **vault**) while maintaining a fast local SQLite index (`.studyfrog/index.sqlite`) for spaced-repetition scheduling, search, analytics, and graph visualization.
+StudyFrog is an offline-first desktop learning environment built in Rust. It stores all of your learning material as plain, human-readable Markdown files inside a folder on disk (your **vault**) while maintaining a fast local SQLite index (`.studyfrog/index.sqlite`) for spaced-repetition scheduling, search, analytics, and graph visualization.
 
-> Looking for upcoming roadmap items? See **[PLANNED_FEATURES.md](PLANNED_FEATURES.md)**.
+The current release is **1.4.0** (2026-11-26). Linux builds ship as an AppImage and a tarball. Windows builds run from source; a packaged Windows release is planned.
+
+> Sections 1 to 9 describe the product as a whole. Sections 10 to 13 list what each release added, and section 14 lists changes not yet released. Looking for upcoming roadmap items? See **[PLANNED_FEATURES.md](PLANNED_FEATURES.md)**.
 
 ---
 
@@ -163,4 +165,68 @@ The right-hand column of the item editor organizes metadata into a four-tab note
 - **Appearance:** OKLCH palettes with an APCA contrast test, a four-size type scale, tonal surfaces and one primary button per view, and Zen mode (Ctrl+Shift+F, F11).
 - **PDF viewer:** sharp at every zoom (including 400 % on a high-density display), caches dropped by last use, measured frame times.
 - **Other:** "Test connection" for each provider, per-stack numbers in the CSV export, "Open logs folder", worker events in the log.
+
+---
+
+## 12. Added in 0.7.0 to 0.9.0
+
+- **Linking and comments:** wikilink expansions, a Comments notebook tab, and search filters (0.7.0).
+- **Typed active recall in intermittent sessions:** a setup sampling ratio and card views that switch dynamically (0.7.0).
+- **Timetable and calendar:** weekly recurring lectures and lessons projected onto the calendar, with daily and weekly schedule views (0.7.0).
+- **Editing:** extended macro tokens with `{#...}` escaping, and `-`, `*`, numbered, and `a)` / `b.` list markers (0.7.0).
+- **Navigation and profiles:** overhauled profile and vault switchers, a file navigator dialog, and an in-rehearsal comments drawer; a floating burger navigation menu (0.7.0).
+- **Mascot:** the Breviceps Macrops rain-frog icon, drawn as vector art across themes (0.7.0).
+- **FrogScript:** a domain-specific scripting language (0.8.0), with a ScriptStudio multi-tab workbench and an in-app run console. Scripts run from the console; standard output and standard error are separate streams with filtering. Lifecycle events feed the scripts (0.8.0).
+- **FrogCanvas:** a 2D spatial mind map and concept board (0.9.0).
+- **PDF cropping:** precision area crops and one-click split navigation (0.9.0).
+- **Priority queue:** a continuous priority queue with anti-paralysis slicing of large queues (0.9.0).
+- **Match mode and distractor exams:** gamified active recall (0.9.0).
+- **FSRS tuning and inline cards:** FSRS parameters tuned automatically from review history, and cards written inline in notes (0.9.0).
+- **Offline local assistant:** an internal SLM assistant that runs on this computer (0.9.0).
+- **Prompt library in German:** the prompt library's German translations (0.9.0).
+- **Transfer and import:** one universal transfer and import dialog (0.9.0).
+
+---
+
+## 13. Added in 1.0.0 to 1.4.0
+
+### 1.0.0
+- **Classroom simulation:** a Classroom screen with a simulated AI teacher and students, lecture chat, saved sessions with Markdown export, solo and group assignments with rubric points, turn-in, and teacher grading with a keyword fallback.
+- **Mock exams:** a format-selection dialog with six formats, interactive answering, deterministic objective grading, a pass mark setting, a German grade scale, mock exams from notes or from a lecture PDF, and grading by a selected local model.
+- **Case studies:** vignette, decision, options, and rubric; scored in runs and by a local model.
+- **Math drill:** standard-error problems with optional working rows, hints, and standard scores.
+- **Memory game:** a card-matching game with a stopwatch or countdown mode and saved best times.
+- **Learn modes:** a canvas to build, check, save, and run custom learning graphs, with a report per mode.
+- **Cognitive profile:** item difficulty estimates, learning velocity, answer-time distribution, and consolidation charts.
+- **Homework planner:** a Homework screen with tabs, deadlines, reminders, and timetable filtering.
+- **Ollama setup assistant:** a hardware audit, local Ollama status, suggested models, and a confirmed model download in the setup wizard.
+- **Control protocol:** the widget tree, and commands for the board, diary, reports, calendar, homework, PDF, and stack operations (`studyfrog ctl`).
+- **Other:** a FrogScript reference and cookbook in ScriptStudio, hover explanations for every text button, and scheduled and event-bound jobs in the Console.
+
+### 1.1.0 and 1.1.1
+- **Redesign:** the whole app moved to the new card, rail, and gradient-headline style, with a violet default accent.
+- **Gate fix:** the release CI builds its test binaries without debug info (CI only).
+
+### 1.2.0
+- **Folders view:** a file-manager layout with back, forward, and up history, a breadcrumb path bar, a filter field, and grid or list views.
+
+### 1.3.0
+- **Match mode:** loads real card and question pairs from the vault.
+- **Rehearse setup:** the active preset is highlighted, and run item-limit chips (No limit, 10, 20) are offered.
+- **Import and export:** question answer types survive JSON, TOML, RON, and CSV round trips.
+
+### 1.4.0
+- **Exam scheduler:** links exams to items and adapts the preparation window from your statistics.
+- **Complexity warnings:** a personal warning when a work-in-progress item is more complex than your baseline.
+
+---
+
+## 14. Unreleased (after 1.4.0)
+
+- **Speech-to-text dictation:** hold the push-to-talk button beside a card's answer field to record your voice; release it to transcribe. The transcript fills the answer field, and the model in use is shown. German cards are transcribed in German. Two models are offered in the setup wizard and in Settings > Answers: Parakeet TDT v3 (recommended) and Whisper small. Models download with their size and licence shown, and are checked against SHA-256 before use. Transcription runs in a child process, off the UI thread.
+- **Speech runtime on Windows:** the setup wizard downloads the sherpa-onnx runtime, checks it, and loads its libraries on Windows. A failed start says why.
+- **Read aloud:** a Read aloud button under English cards reads the prompt with a local voice; the Stop button ends it. German or unset-language cards show "Read aloud is English only for now" and keep their text.
+- **Logging:** log configuration can come from a file and from flags (`--log-config`, `--log-level`, `--log-directives`); span helpers carry an ID into every event in a request or command; crash reports include the effective logging configuration and the last 200 log lines.
+- **Windows fixes:** the backup archive's settings are valid TOML, creating items works, and the test suite passes on Windows.
+- **Performance:** rehearsal, reports, and several screens update their state in place, which cuts the stack memory the debug build needs (BUG-0064, in progress).
 
