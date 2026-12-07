@@ -65,8 +65,8 @@ pub fn answer(w: &mut Worker, effect: AnswerEffect, now_ns: i64) -> Msg {
             picked,
             scheme,
         } => choice(w, (run, item), &picked, scheme, now_ns),
-        AnswerEffect::Speech(command) => Msg::Rehearsal(MsgRehearsal::Speech(
-            crate::speech_choice::ptt::run(command),
+        AnswerEffect::Speech(command, language) => Msg::Rehearsal(MsgRehearsal::Speech(
+            crate::speech_choice::ptt::run(command, language),
         )),
         AnswerEffect::ReadAloud(text) => Msg::Rehearsal(MsgRehearsal::ReadAloud(
             crate::speech_choice::read_exec::run(&text),

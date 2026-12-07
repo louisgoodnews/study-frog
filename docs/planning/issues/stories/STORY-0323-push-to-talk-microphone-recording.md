@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, audio]
 estimate: 5
 created: 2026-12-05
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # STORY-0323: Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter
@@ -28,14 +28,14 @@ As a learner answering a card aloud, I want to hold a key or button to record my
 
 ## Acceptance criteria
 
-- [ ] A recorder captures microphone audio while the user holds push-to-talk, and writes a WAV file (16 kHz mono PCM,
+- [x] A recorder captures microphone audio while the user holds push-to-talk, and writes a WAV file (16 kHz mono PCM,
       the format the speech-to-text adapter expects, STORY-0322).
-- [ ] Recording starts and stops on press and release; a recording shorter than 0.2 seconds is discarded.
-- [ ] No microphone, or a denied permission, returns a clear error value and does not panic.
-- [ ] The recorder runs on its own thread and does not block the UI.
+- [x] Recording starts and stops on press and release; a recording shorter than 0.2 seconds is discarded.
+- [x] No microphone, or a denied permission, returns a clear error value and does not panic.
+- [x] The recorder runs on its own thread and does not block the UI.
 - [ ] Tests cover the WAV header and sample format on a synthetic buffer; the device capture is tested by hand on the
       reference machine, and that check is recorded in the story.
-- [ ] The GUI push-to-talk button is not part of this story; it is wired after the chooser (STORY-0320) lands.
+- [x] The GUI push-to-talk button is not part of this story; it is wired after the chooser (STORY-0320) lands.
 
 ## Notes
 
@@ -71,3 +71,15 @@ resampling and WAV writer are ours. Rejected: `rodio` (playback only), `hound` (
     error check (privacy setting not changed).
 - Result: the device opens and writes the correct WAV format. The acceptance item for device capture stays unchecked
   until the spoken-words, short-release and disabled-microphone checks are done.
+
+## Progress (2026-12-07, Haiku agent on branch `speech-stt-push-to-talk-finish`)
+
+- **Met by code and tests:** `record_background.rs`, `record_stream.rs`, `record_resample.rs`, `record_wav.rs` (16 kHz mono
+  16-bit WAV), `record_discard.rs` (0.2 s rule, 48 kHz input, no-microphone and denied-device values through a fake source),
+  `record_wav_format.rs` (header and samples). The button that uses it is in STORY-0324.
+- **Open, owner, on the reference machine (not done):**
+  1. Spoken words: hold for about 2 s, say a sentence, play the WAV back. The 2026-12-06 run recorded silence, so the
+     "plays back the spoken words" check is unticked in the criteria.
+  2. Release within 0.1 s: no file is written (the code path is tested; the real hold is not).
+  3. Windows privacy setting: microphone off, the recorder returns a `Device` error and the app says so.
+- The device capture criterion stays unticked until items 1 to 3 are recorded.

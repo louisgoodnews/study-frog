@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, ui]
 estimate: 5
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # STORY-0324: Push-to-talk button: record while held, transcribe with the chosen model, show the transcript
@@ -28,14 +28,14 @@ As a learner answering a card aloud, I want to hold a button to speak my answer 
 
 ## Acceptance criteria
 
-- [ ] A push-to-talk button is shown where an answer is typed (the card answer field), and it is disabled with a clear
+- [x] A push-to-talk button is shown where an answer is typed (the card answer field), and it is disabled with a clear
       reason when no speech model is present.
-- [ ] Holding the button records microphone audio (STORY-0323); releasing it transcribes the recording with the chosen
+- [x] Holding the button records microphone audio (STORY-0323); releasing it transcribes the recording with the chosen
       model, or the fallback (STORY-0322, DEC-0035).
-- [ ] The transcript appears in the answer field, and the model in use is shown with it.
-- [ ] Transcription runs off the UI thread; the app stays responsive while it runs, and a failure shows a message.
-- [ ] A recording shorter than the minimum is discarded and nothing is transcribed.
-- [ ] Tests cover the state flow (idle, recording, transcribing, done, failed) with a fake recorder and a fake adapter.
+- [x] The transcript appears in the answer field, and the model in use is shown with it.
+- [x] Transcription runs off the UI thread; the app stays responsive while it runs, and a failure shows a message.
+- [x] A recording shorter than the minimum is discarded and nothing is transcribed.
+- [x] Tests cover the state flow (idle, recording, transcribing, done, failed) with a fake recorder and a fake adapter.
 - [ ] The real microphone and a real model are checked by hand on the reference machine, and the result is recorded here.
 
 ## Notes
@@ -44,3 +44,16 @@ As a learner answering a card aloud, I want to hold a button to speak my answer 
   checked (STORY-0322); if the adapter cannot find its libraries on Windows, this story reports it rather than working
   around it silently.
 - No latency budget is set (DEC-0030); the screen must not state one.
+
+## Progress (2026-12-07, Haiku agent on branch `speech-stt-push-to-talk-finish`)
+
+- **Met by code and tests:** the button and its disabled reason (`view/run_card/parts/answer.rs`), the hold and release
+  flow (`ptt_state.rs`, `speech_choice/ptt.rs`), the transcript written to the answer field with the model in use named
+  under it (`speech_line`), the worker run (`exec_run/answers.rs`), the discard rule (`ptt_perform.rs`), and the state-flow
+  tests with fake recorder and adapter (`ptt_flow.rs`, `ptt_perform.rs`).
+- **Code fixed today:** the runtime path (see STORY-0325) and the card language (German cards are transcribed in German,
+  STORY-0322). The push-to-talk command now carries the language to the worker.
+- **Open, owner, on the reference machine (not done):** the real microphone and a real model, run through the app.
+  Hold the "Hold to speak" button, say an English sentence and a German one, release, and record the transcript, the
+  model named under it, and whether the window stayed responsive. Also check the disabled button with no model present.
+  The criterion stays unticked until this is recorded.

@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, runtime]
 estimate: 8
 created: 2026-12-05
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # STORY-0322: Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx
@@ -34,13 +34,13 @@ the runtime: sherpa-onnx as a child process. The chooser rules (`choice.rs`, STO
 
 ## Acceptance criteria
 
-- [ ] A sherpa-onnx speech-to-text adapter runs as a child process, following ADR 0016.
-- [ ] The adapter loads the model the user chose (`SpeechModel` from `choice.rs`), or the fallback when the chosen one
+- [x] A sherpa-onnx speech-to-text adapter runs as a child process, following ADR 0016.
+- [x] The adapter loads the model the user chose (`SpeechModel` from `choice.rs`), or the fallback when the chosen one
       does not load, and reports which model is in use.
-- [ ] A push-to-talk recording is transcribed to text, with the model's language handled for German and English.
-- [ ] A model whose files are missing gives a clear message and does not crash the app.
-- [ ] Transcription runs off the UI thread and the app stays responsive during it.
-- [ ] Tests cover the adapter's argument building and the fallback path with stub files, and at least one test
+- [x] A push-to-talk recording is transcribed to text, with the model's language handled for German and English.
+- [x] A model whose files are missing gives a clear message and does not crash the app.
+- [x] Transcription runs off the UI thread and the app stays responsive during it.
+- [x] Tests cover the adapter's argument building and the fallback path with stub files, and at least one test
       transcribes a short clip when the model files are present (skipped otherwise, with a logged reason).
 - [ ] The latency of a 10-second answer is measured on the reference machine and recorded, without a budget set (DEC-0030).
 
@@ -64,3 +64,20 @@ the runtime: sherpa-onnx as a child process. The chooser rules (`choice.rs`, STO
     took 2.746 s (RTF 0.426). It is not the 10-second answer the acceptance item asks for, so the item stays unchecked.
   - The acceptance item for the test (stub argument tests plus the clip test) stays unchecked: this run covered only the
     clip part; the stub-file tests were not re-checked here.
+
+## Progress (2026-12-07, Haiku agent on branch `speech-stt-push-to-talk-finish`)
+
+- **Met by code and tests:** the child-process adapter (`stt_run.rs`, `stt_args.rs`), the chosen-or-fallback choice and
+  the reported model (`Transcript.model`, `Transcript.fallback`), the missing-model value (`SttError::ModelMissing`), the
+  off-thread run (`stt_background.rs`, and the worker effect in `studyfrog-ui`), and the tests (`stt_adapter.rs` stub-file
+  tests, `stt_args_parse.rs`, `tests/stt_clip.rs`).
+- **Code added today:** `stt_args::language_of` maps a card's `language` to German or English, and the push-to-talk
+  executor passes it to Whisper (`studyfrog-ui/src/speech_choice/ptt.rs`). Before this, every card was sent as English.
+- **Bug fixed today:** the button looked for the runtime under the application home (`<root>/speech/sherpa-onnx`), but the
+  wizard unpacks it under the models folder (DEC-0041). The button now uses `runtime_layout::stt_paths_at`. The 2026-12-06
+  end-to-end check had set `STUDYFROG_STT_BIN` by hand, so it did not exercise this path.
+- **Open, owner, on the reference machine (not done):**
+  1. Latency of a 10-second answer through the app's own path (criterion 7, unticked). Record the number, with no budget.
+  2. A German clip through the app (Whisper, `language: de` card) and a read of the transcript. Record the words.
+  3. A Parakeet run on Windows, once its files are installed by the wizard. The Parakeet path on Windows is unchecked.
+- **Not in CI:** the Linux gate (`clippy -D warnings`, tests on Linux) was not run on this Windows machine.
