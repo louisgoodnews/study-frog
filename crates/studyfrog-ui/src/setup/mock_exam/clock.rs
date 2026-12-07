@@ -4,7 +4,7 @@
 
 use studyfrog_rehearsal::mock_timer::{TimerAlert, alerts_between};
 
-use super::{MockExamUi, finish, with_ui};
+use super::{MockExamUi, finish};
 use crate::effect::Effect;
 use crate::state::State;
 
@@ -14,29 +14,28 @@ pub fn elapsed_sec(now: f64, started: f64) -> u32 {
     secs.min(f64::from(u32::MAX)) as u32
 }
 
-/// Advance the clock of a running exam. When its time runs out, the exam is submitted, as "Finish and grade" is.
-pub fn tick(state: State) -> (State, Vec<Effect>) {
+/// Advance the clock of a running exam, in place. When its time runs out, the exam is submitted, as "Finish and
+/// grade" is; the submit takes the state by value, so it is moved out and back here.
+pub fn tick_in_place(state: &mut State) -> Vec<Effect> {
     let Some(ui) = state.rehearse.mock.clone() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let (Some(started), Some(g), true) =
         (ui.started_at, ui.result.as_ref(), ui.started && !ui.locked)
     else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let limit = g.exam.time_limit_min * 60;
     let elapsed = elapsed_sec(state.now, started);
     let expired = alerts_between(limit, ui.elapsed_sec, elapsed).contains(&TimerAlert::Expired);
-    let state = with_ui(
-        state,
-        Some(MockExamUi {
-            elapsed_sec: elapsed,
-            ..ui
-        }),
-    );
-    if expired {
-        finish::finish(state)
-    } else {
-        (state, Vec::new())
+    state.rehearse.mock = Some(MockExamUi {
+        elapsed_sec: elapsed,
+        ..ui
+    });
+    if !expired {
+        return Vec::new();
     }
+    let (next, effects) = finish::finish(std::mem::take(state));
+    *state = next;
+    effects
 }

@@ -76,16 +76,18 @@ pub fn clock_of(state: &State, run: &RunView) -> Option<Clock> {
     }
 }
 
-/// End a countdown whose time is up: the engine finishes the run on a tick at or after the limit.
-pub fn tick(state: State) -> (State, Vec<Effect>) {
+/// End a countdown whose time is up: the engine finishes the run on a tick at or after the limit. The state
+/// changes in place; the run's own update still takes the state by value, so it is moved out and back here.
+pub fn tick_in_place(state: &mut State) -> Vec<Effect> {
     let up = state.rehearse.run.as_ref().is_some_and(|run| {
         let s = &run.session;
         let t = engine_ms(state.now, run.started_time, s.last_t_ms);
         s.run.state == RunState::Running && remaining_ms(s, t) == Some(0)
     });
-    if up {
-        crate::run_update::act(state, Action::Tick)
-    } else {
-        (state, Vec::new())
+    if !up {
+        return Vec::new();
     }
+    let (next, effects) = crate::run_update::act(std::mem::take(state), Action::Tick);
+    *state = next;
+    effects
 }

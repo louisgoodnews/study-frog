@@ -1,13 +1,14 @@
-# `tick`
+# `tick_in_place`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/setup/mock_exam/clock.rs:18`
+- **Source:** `src/run_clock.rs:81`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Advance the clock of a running exam. When its time runs out, the exam is submitted, as "Finish and grade" is.
+End a countdown whose time is up: the engine finishes the run on a tick at or after the limit. The state
+changes in place; the run's own update still takes the state by value, so it is moved out and back here.
 
 ## Notes
 
