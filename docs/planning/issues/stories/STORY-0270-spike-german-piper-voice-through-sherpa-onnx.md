@@ -149,3 +149,19 @@ Option B) and is the first check.
   not reported as the spike's result.
 - **Next:** the spike needs an answer from sherpa's Piper input handling, or a runtime change that the owner approves.
 
+## Result (2026-12-07, fourth pass): measured through sherpa, not on the reference machine
+
+- **Input path found.** The release CLI (`sherpa-onnx-offline-tts`, v2.0.3) deprecates `--vits-data-dir` since v2.0.0 and points
+  to `GenerationConfig.phoneme_codepoints` with an external phonemiser (upstream `python-api-examples/test-offline-tts-piper-phonemize.py`).
+  The shape is one inner list of codepoints per sentence string. The earlier one-list-per-symbol shape was the fault.
+- **Measured** (`de_DE-thorsten-medium`, sherpa archive model, 4 threads, five sentences, five runs): RTF per run 0.105, 0.106,
+  0.103, 0.108, 0.100. **Median RTF 0.105.** Audio per run about 16 s. **Peak RSS 281 MB.**
+- **Machine:** Windows, Intel family 6 model 181. This is not the reference machine (`homebox-ref`), so these figures are not
+  reference-machine figures. Re-run on `homebox-ref` before the go/no-go is final.
+- **Phonemes from piper-tts** (GPL-3.0, scratch environment only, DEC-0046). Nothing GPL is shipped.
+- **Not measured:** the product runtime. The app's release CLI takes no phoneme input, so the product path needs a Python or
+  C API integration, or a phonemiser that ships. Either is a decision.
+- **Listening:** five WAV files (`sentence-1.wav` to `sentence-5.wav`) are for the owner to listen to. Not yet heard.
+- **Go/no-go (speed and licence only, per the story):** speed passes on this machine (RTF 0.105). Licence is open: the
+  phonemiser is GPL-3.0, so a product path cannot use it without a separate decision. The story remains `backlog`.
+
