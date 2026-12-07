@@ -17,7 +17,7 @@ pull_requests: []
 labels: [m14, docs, slm]
 estimate: 3
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-07
 ---
 
 # STORY-0270: Spike: German Piper voice through sherpa-onnx
@@ -80,6 +80,8 @@ Option B) and is the first check.
 - The listening check is recorded as a file in the results folder (one pass or fail line per sentence, with the owner's name
   or handle as given). It is not claimed in the story or in a commit message without that file.
 - Model files and WAV output stay outside git, as the spike clips do.
+
+- Owner decision DEC-0043 (2026-12-07) accepts the eSpeak-ng data as Apache-2.0, so the precondition in criterion 2 is met by that decision. The source names GPL-3.0 or later for the program; the reading is the owner's, and DEC-0043 is reversed if the data proves GPL-3.0.
 
 ### Dependencies
 
