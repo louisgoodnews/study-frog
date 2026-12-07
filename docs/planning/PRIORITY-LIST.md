@@ -86,8 +86,9 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 78 | [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) | Settings: the panels in each tab should expand in X | task | medium | - | backlog | - |
 | 79 | [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) | Help: panels and content should expand in X, with more padding from the scrollbar | task | medium | - | backlog | - |
 | 80 | [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) | Home: the 'first steps' panel should expand in X | task | medium | - | backlog | - |
-| 81 | [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) | Hovering the focus timer shows two hints | bug | low | minor | open | - |
-| 82 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
-| 83 | [GAP-008](issues/gaps/GAP-008-app-run-loop.md) | The app group only greets; there is no run loop to drive | gap | low | - | open | - |
-| 84 | [TASK-0323](issues/tasks/TASK-0323-folders-items-in-view-panel-spans-the-full-width.md) | Folders: the 'x items in view' panel should span the full width | task | low | - | backlog | - |
-| 85 | [TASK-0324](issues/tasks/TASK-0324-items-empty-state-fills-and-centres.md) | Items: the 'No items here yet' panel should fill the space and centre its text | task | low | - | backlog | - |
+| 81 | [TASK-0341](issues/tasks/TASK-0341-rename-the-standard-crate-directories-with-the-studyfrog-prefix.md) | Rename the standard crate directories to studyfrog-cli, studyfrog-debugging and studyfrog-logging | task | medium | - | in-progress | - |
+| 82 | [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) | Hovering the focus timer shows two hints | bug | low | minor | open | - |
+| 83 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
+| 84 | [GAP-008](issues/gaps/GAP-008-app-run-loop.md) | The app group only greets; there is no run loop to drive | gap | low | - | open | - |
+| 85 | [TASK-0323](issues/tasks/TASK-0323-folders-items-in-view-panel-spans-the-full-width.md) | Folders: the 'x items in view' panel should span the full width | task | low | - | backlog | - |
+| 86 | [TASK-0324](issues/tasks/TASK-0324-items-empty-state-fills-and-centres.md) | Items: the 'No items here yet' panel should fill the space and centre its text | task | low | - | backlog | - |
