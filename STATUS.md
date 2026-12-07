@@ -14,24 +14,13 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
   and FrogScript automation.
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, planning checks via `scripts/planning/planning.py`).
 
-## Active work (2026-12-06)
-- **Live board:** [BOARD.md](docs/planning/BOARD.md) (regenerated each commit). This section is the human summary of what is open.
-- **Speech (EPIC-083), merged to `main`:** DEC-0030 (runtime and models), DEC-0031 to DEC-0034 (espeak data, Kokoro voices, Piper credit notice, Whisper int8), DEC-0035 (model chooser), DEC-0036 (microphone library), DEC-0037 and DEC-0038 (download staging and folders), DEC-0039 (chooser persistence), DEC-0040 (push-to-talk flow), DEC-0041 (runtime location; accepted), DEC-0042 (AMD and Intel unknown on Windows). ADR 0016 accepted. STORY-0320 (chooser), STORY-0321 (wizard downloads), STORY-0323 (recorder) and STORY-0322 (adapter) are merged.
-- **Open, speech:**
-  - `STORY-0324` push-to-talk button (merged; open: real microphone, real model and Windows runtime checked by hand).
-  - `STORY-0325` sherpa-onnx runtime download and Windows library path (merged; open: the archive is not downloaded, so its layout and extracted size are unmeasured; the Windows end-to-end transcription is not checked by hand).
-  - `STORY-0323` recorder (merged; open: manual device check on the reference machine).
-  - `STORY-0272` English read-aloud (done on `feat/story-0272-read-aloud`, not merged; Linux gate green on `0014fe0e`; open: the control shows on every card, so German cards are read with the English voice; no audible check on a device; the owner's budget decision).
-- **Closed 2026-12-06:** `BUG-0070` (Windows backup and four service tests; the bug was in the test fixtures and path joins, not the settings writer).
-- **Open, other:**
-  - `BUG-0068` Ollama model fit on Windows (fix merged; open: a real audit run on the reference machine).
-    - `BUG-0067` focus timer shows two hints.
-  - `TASK-0335` convert the 51 functions over 100 KB to in-place updates (in progress since 2026-12-04).
-  - `STORY-0203` replace provisional budgets with measured baselines (in progress).
-  - `STORY-0263` and `STORY-0267` handwriting research and conversion (in progress; owner handwriting samples needed).
-  - `GAP-009` and `GAP-010` line-limit and doc-comment burn-down (owner decision on DEC-0028 pending: keep 150 with a burn-down, or raise to 250).
-  - Windows test flakiness: one `images flow` test failed once in a full run and passed on rerun (BUG-0069).
-- **Decisions open for the owner:** DEC-0028 (line-limit path) and the BUG-0068 reference-machine audit result.
+## Active work (2026-12-07)
+- **Main:** the GAP-009 crate burn-down is merged (md, script, app, pdf, report, core, service source and tests, store, agent, achieve, calendar, config, graph, net, rehearsal), and CI passes on main. The footer on `e0bcd277` now reads `Refs: EPIC-090` (main was force-pushed, 2026-12-07).
+- **Decisions:** DEC-0043 (eSpeak-ng data accepted as Apache-2.0, for STORY-0270). DEC-0044 (agents verify the Linux gate with a CI dispatch run, for GAP-012). DEC-0045 (read-aloud English only; German and unset-language cards are disabled, pending its commit on `feat/story-0272-german-rule`).
+- **Closed:** BUG-0068 `wont-fix` (no NVIDIA hardware available). BUG-0070 stays `fixed`, but its Windows GUI check was not completed (the desktop locked during the run); the note is on `docs/bug-0070-gui-check`.
+- **Speech (EPIC-083):** the machine checks are in `docs/manual-checks/speech-machine-checks-2026-12-07.md` (branch `docs/speech-machine-checks-2026-12-07`, not merged). The speech-to-text round trip failed on a 10-second clip, and the runtime's `onnxruntime.dll` loads from System32 when run outside `bin`, which needs a decision. STORY-0322 to STORY-0325 stay open for the owner's listening and device checks.
+- **Open:** STORY-0272 (German-card rule written, not yet compiled or committed; the audible check is the owner's). STORY-0270 German Piper spike (`backlog`: voice choice, measurements, listening check). STORY-0203 (measurements on an idle machine). GAP-009, now post-release: about 133 files are still over the limit.
+- **Windows tests:** the full workspace suite passed on Windows (all unit and integration tests). The doc-test failures came from concurrent builds and pass when run alone. The GAP-012 causes no longer fail; Unix-only tests are skipped on Windows.
 
 ## Latest
 - **1.4.0 released (2026-11-26):** exam scheduler with an adaptive preparation window (EPIC-076) and WIP complexity warnings in the Create dialog (EPIC-077). See `docs/RELEASE_NOTES_1.4.0.md`.

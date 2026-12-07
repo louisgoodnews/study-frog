@@ -2,8 +2,8 @@
 id: BUG-0068
 type: bug
 title: "Local Ollama agents: the model fit for this computer cannot be determined"
-status: in-progress
-resolution: null
+status: wont-fix
+resolution: wont-fix
 severity: major
 priority: high
 story: STORY-0206
@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [windows, agent, ollama, hardware]
 created: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # BUG-0068: Local Ollama agents: the model fit for this computer cannot be determined
@@ -76,3 +76,6 @@ Run with the built binary: `studyfrog --control-stdio --no-control-socket`, requ
 
 Still open: the NVIDIA video-memory probe needs a machine with an NVIDIA card and `nvidia-smi`. BUG-0068 stays open until that is checked.
 
+## Resolution (2026-12-07)
+
+Won't do. The remaining check was an NVIDIA audit on the reference machine, and the project has no access to a computer with an NVIDIA card. The Windows fit probe stays as built (NVIDIA through `nvidia-smi`; AMD and Intel reported as unknown, DEC-0042). Nothing else on this bug is open.

@@ -87,9 +87,8 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (9)
+## In Progress (8)
 
-- [BUG-0068](issues/bugs/BUG-0068-ollama-model-fit-cannot-be-determined-on-local-hardware.md) Local Ollama agents: the model fit for this computer cannot be determined · bug · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
 - [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options · story · high
 - [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) Convert handwriting to a reviewed Markdown note · story · high
@@ -103,11 +102,12 @@
 
 _None._
 
-## Closed (748)
+## Closed (749)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
 - [BUG-0065](issues/bugs/BUG-0065-board-view-never-loads-no-randomness-available-error.md) Board view never loads: 'no randomness available' error · bug · high
+- [BUG-0068](issues/bugs/BUG-0068-ollama-model-fit-cannot-be-determined-on-local-hardware.md) Local Ollama agents: the model fit for this computer cannot be determined · bug · high
 - [BUG-0069](issues/bugs/BUG-0069-six-ui-tests-fail-on-windows-paths-and-picture-uris.md) Six studyfrog-ui tests fail on Windows: backslash paths in control lines and picture URIs · bug · high
 - [BUG-0070](issues/bugs/BUG-0070-windows-backup-writes-invalid-settings-and-four-tests-fail.md) On Windows, backup writes settings with unescaped backslashes, and four service tests fail · bug · high
 - [EPIC-085](issues/epics/EPIC-085-adopt-the-agentic-starter-structure.md) Adopt the agentic starter structure · epic · high

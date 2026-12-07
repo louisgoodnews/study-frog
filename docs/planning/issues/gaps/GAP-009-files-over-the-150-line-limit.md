@@ -182,3 +182,7 @@ passes on 2610 `.rs` files.
 Still over the limit, from the branch reports: `studyfrog-service` `src` 53 and `tests` 37, `studyfrog-report` 18,
 `studyfrog-store` 15, `studyfrog-rehearsal` 7, `studyfrog-agent` 3 (133 in total). `studyfrog-ui` was not re-measured in
 this pass. GAP-009 stays open until the `lines` baseline has no entries left.
+
+## Scope (2026-12-07)
+
+Not a release blocker. The owner moved the remaining work to after the release. Still open: about 133 files over the limit (service `src` 53, service `tests` 37, report 18, store 15, rehearsal 7, agent 3), plus `studyfrog-ui`, which has not been measured since the parallel pass.
