@@ -43,3 +43,11 @@ Open.
 
 The missing doc comments and docs/src pages that the source check reported are added (37 comments,
 162 pages). The items still exempt in the baseline stay open until their entries are removed (DEC-0028).
+
+## Progress (2026-12-07)
+
+Crate done: `studyfrog-achieve` (1 `doc` entry before, 0 after; `stats_of` documented, page
+`docs/src/studyfrog_achieve/stats/function_stats_of.md`). `studyfrog-board` and `studyfrog-ext` also
+had one entry each and are the next candidates. Remaining `doc` entries in the workspace: 2142
+(`page` entries: 2142). Gate: `cargo test`, `cargo clippy -D warnings` and `cargo fmt --check` for the
+crate, and `scripts/source/check_source.py`, pass on Windows; the Linux gate was not run.

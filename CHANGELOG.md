@@ -33,6 +33,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- Changed: `studyfrog-achieve` `stats_of` has a `///` comment and a `docs/src/` page, and its `doc` and `page` baseline entries are removed (`GAP-010`).
 - Changed: split 20 over-limit `studyfrog-rehearsal` source and test files under the 150-line limit (GAP-009); behaviour unchanged.
 - Changed: split 18 over-limit `studyfrog-service` integration test files into files of at most 150 lines (GAP-009); test names and assertions are unchanged.
 - Changed: split over-limit `studyfrog-service`, `studyfrog-store`, `studyfrog-agent`, `studyfrog-achieve`, `studyfrog-calendar`, `studyfrog-config`, `studyfrog-graph` and `studyfrog-net` source and test files under the 150-line limit (GAP-009); public paths are unchanged.

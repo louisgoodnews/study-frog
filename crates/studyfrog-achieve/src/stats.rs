@@ -44,6 +44,9 @@ pub fn streak_days(days: &BTreeSet<i64>, today: i64) -> u32 {
     n
 }
 
+/// The figures for one group of reviews: how many were rated, how many were Easy, how many distinct
+/// items, the mastered count passed in, and the streak ending at `today`. `compute_stats` uses it
+/// for all facts and once per stack.
 fn stats_of<'a>(facts: impl Iterator<Item = &'a Fact>, mastered: u32, today: i64) -> Stats {
     let (mut s, mut items, mut days) = (Stats::default(), BTreeSet::new(), BTreeSet::new());
     for f in facts {

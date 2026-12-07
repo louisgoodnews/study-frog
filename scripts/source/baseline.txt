@@ -1,6 +1,5 @@
 # Shrinking baseline for scripts/source/check_source.py (DEC-0022). Never add entries.
 # Remove an entry when its problem is fixed; the check fails while it is stale.
-doc	crates/studyfrog-achieve/src/stats.rs	stats_of
 doc	crates/studyfrog-agent/src/exam.rs	verdict_of
 doc	crates/studyfrog-agent/src/exam_gen.rs	Reply
 doc	crates/studyfrog-agent/src/exam_grade.rs	WireCriterion
@@ -2605,7 +2604,6 @@ lines	crates/studyfrog-ui/tests/view_time.rs	213
 lines	crates/studyfrog-ui/tests/views.rs	218
 lines	crates/studyfrog-ui/tests/visual_rhythm.rs	165
 lines	crates/studyfrog-ui/tests/window_fit_layout.rs	161
-page	crates/studyfrog-achieve/src/stats.rs	stats_of
 page	crates/studyfrog-agent/src/exam.rs	verdict_of
 page	crates/studyfrog-agent/src/exam_gen.rs	Reply
 page	crates/studyfrog-agent/src/exam_grade.rs	WireCriterion
