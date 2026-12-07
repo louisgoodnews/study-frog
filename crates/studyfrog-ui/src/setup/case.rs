@@ -127,10 +127,10 @@ pub fn picked_names(cs: &CaseUi) -> Vec<String> {
 
 pub(super) fn with_case(state: State, case: Option<CaseUi>) -> State {
     State {
-        rehearse: crate::setup::Rehearse {
+        rehearse: Box::new(crate::setup::Rehearse {
             case_study: case,
-            ..state.rehearse.clone()
-        },
+            ..(*state.rehearse).clone()
+        }),
         ..state
     }
 }

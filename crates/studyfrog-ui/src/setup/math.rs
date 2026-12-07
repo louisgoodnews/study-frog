@@ -78,11 +78,11 @@ pub fn update(
     };
     let rehearse = crate::setup::Rehearse {
         math: drill,
-        ..state_in.rehearse.clone()
+        ..(*state_in.rehearse).clone()
     };
     (
         crate::state::State {
-            rehearse,
+            rehearse: Box::new(rehearse),
             ..state_in
         },
         Vec::new(),

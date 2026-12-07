@@ -114,20 +114,20 @@ pub fn run_on_screen(state: &State) -> bool {
 
 pub(super) fn with_memory(state: State, memory: Option<MemoryUi>) -> State {
     State {
-        rehearse: crate::setup::Rehearse {
+        rehearse: Box::new(crate::setup::Rehearse {
             memory,
-            ..state.rehearse.clone()
-        },
+            ..(*state.rehearse).clone()
+        }),
         ..state
     }
 }
 
 fn with_timer(state: State, timer: MemoryTimer) -> State {
     State {
-        rehearse: crate::setup::Rehearse {
+        rehearse: Box::new(crate::setup::Rehearse {
             memory_timer: timer,
-            ..state.rehearse.clone()
-        },
+            ..(*state.rehearse).clone()
+        }),
         ..state
     }
 }
@@ -227,10 +227,10 @@ fn put(state: State, memory: MemoryUi, session: MemorySession) -> (State, Vec<Ef
     let next = State {
         app,
         modal: modal.or(state.modal.clone()),
-        rehearse: crate::setup::Rehearse {
+        rehearse: Box::new(crate::setup::Rehearse {
             memory: Some(memory),
-            ..state.rehearse.clone()
-        },
+            ..(*state.rehearse).clone()
+        }),
         ..state
     };
     (next, effects)

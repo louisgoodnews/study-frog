@@ -112,19 +112,19 @@ pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
         Msg::Rehearsal(MsgRehearsal::Setup(edit)) => {
             let form = apply_edit(state.rehearse.form.clone(), edit);
             refresh_preview(State {
-                rehearse: Rehearse {
+                rehearse: Box::new(Rehearse {
                     form,
-                    ..state.rehearse.clone()
-                },
+                    ..(*state.rehearse).clone()
+                }),
                 ..state
             })
         }
         Msg::Rehearsal(MsgRehearsal::SetupStep(step)) => (
             State {
-                rehearse: Rehearse {
+                rehearse: Box::new(Rehearse {
                     step,
-                    ..state.rehearse.clone()
-                },
+                    ..(*state.rehearse).clone()
+                }),
                 ..state
             },
             Vec::new(),
@@ -136,10 +136,10 @@ pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
             };
             (
                 State {
-                    rehearse: Rehearse {
+                    rehearse: Box::new(Rehearse {
                         preview,
-                        ..state.rehearse.clone()
-                    },
+                        ..(*state.rehearse).clone()
+                    }),
                     ..state
                 },
                 Vec::new(),
