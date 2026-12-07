@@ -2,12 +2,13 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/editor_save.rs:123`
-- **Visibility:** private
+- **Source:** `src/editor_save.rs:101`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Saves when the unsaved edit is older than `SAVE_AFTER_MS`, no save is running and there is no conflict.
+The once-a-second check for the 5 second limit and for the retry of a failed save. Saves when the unsaved
+edit is older than `SAVE_AFTER_MS`, no save is running and there is no conflict.
 
 ## Notes
 

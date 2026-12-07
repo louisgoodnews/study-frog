@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/update/vault.rs:68`
+- **Source:** `src/update/vault.rs:78`
 - **Visibility:** private
 
 ## Purpose

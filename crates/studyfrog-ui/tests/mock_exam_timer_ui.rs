@@ -26,7 +26,7 @@ fn confirm_open() -> State {
 /// BUG-0045: the clock warns at ten and two minutes and submits the exam when its time is up.
 #[test]
 fn the_clock_counts_down_and_submits_the_exam_when_the_time_runs_out() {
-    use studyfrog_ui::setup::mock_exam::clock::tick;
+    use studyfrog_ui::setup::mock_exam::clock::tick_in_place;
     let g = generate(
         &studyfrog_rehearsal::curriculum::chunk_markdown(notes()),
         4,
@@ -45,14 +45,13 @@ fn the_clock_counts_down_and_submits_the_exam_when_the_time_runs_out() {
 
     let mut state = state;
     state.now = 100.0 + f64::from(limit - 600);
-    let (state, effects) = tick(state);
+    let effects = tick_in_place(&mut state);
     let ui = state.rehearse.mock.clone().unwrap();
     assert_eq!(ui.elapsed_sec, limit - 600);
     assert!(effects.is_empty() && !ui.locked && ui.graded.is_none());
 
-    let mut state = state;
     state.now = 100.0 + f64::from(limit) + 0.5;
-    let (state, _) = tick(state);
+    tick_in_place(&mut state);
     let ui = state.rehearse.mock.clone().unwrap();
     assert!(
         ui.graded.is_some(),

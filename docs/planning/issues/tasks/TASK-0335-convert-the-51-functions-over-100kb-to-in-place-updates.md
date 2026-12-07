@@ -89,3 +89,18 @@ Functions over 100 KB (measured 2026-12-04, debug build):
 Measured on the working tree with `llvm-objdump` prologue frames (`studyfrog_ui` debug rlib, Windows, rustc 1.99.1; the reference machine differs). Of the 51 listed functions, 23 were still over 100,000 bytes at the start of this task, because earlier BUG-0064 batches had already moved most of them in place. Converted in this task: `setup::mock_exam::format_modal::update` (147,568 bytes, now in place as `format_modal::apply`), `setup::memory::update` (177,936 to 32,240) and `planner_rehearse::memory` (144,960 to 272). `update::vault::tick` fell from 209,456 to 177,328 but stays over 100 KB: its `run_clock::tick` calls `run_update::act` by value and its `mock_exam::clock::tick` calls `finish::finish` by value.
 
 Still over 100 KB and not converted: `planner::exam_sched::update_impl::update`, `view::wizard::update::update`, `run_update::update`, `run_update::choice::update`, `vault_ui::vault_opened`, `editor::update`, `editor::loaded::loaded`, `hooks::around` (the step is a by-value fn pointer, so converting it needs every group function in place: a design choice, not made here), `poll_ui::vault_polled`, `agent_chat::send_chat_message`, `setup::mock_exam::update` (128,816: open, slides and finish stay by value), `setup::case::check::submit`, `agent_run::send_wiki`, `agent_run::chat`, `update::vault::open_group`, `agent_types::progress::built`, `agent_ui::update`, `agent_ui::calls::exam_group`, `setup::case::update`. Four names in the list no longer exist (`history::go`, `help_edit::update`, `editor_save::flush_before`, `modal::click_toast`) because they were already replaced by in-place functions.
+
+## Progress (2026-12-07, second batch, branch `task-0335-in-place-batch-2`)
+
+Measured with the same method on the studyfrog_ui debug rlib built from origin/main (06bd0f07) and again after the change. The `Group` type in `update/route.rs` is unchanged.
+
+| Function | Before (bytes) | After (bytes) | Note |
+|---|---:|---:|---|
+| `update::vault::tick` | 146,528 | 560 | now `tick(&mut State) -> Vec<Effect>`; `tick_group` moves the state in and out |
+| `setup::mock_exam::clock::tick` | 81,248 | 54,736 | now `tick_in_place`; the submit path still calls `finish::finish` by value |
+| `run_clock::tick` | 26,672 | 53,200 | now `tick_in_place`; the timer end calls `run_update::act` by value, so the wrapper moves the state out with `mem::take` |
+| `editor_save::tick` | 26,608 | 72 | now `tick_in_place` (already had an in-place body) |
+
+The wrappers for `run_clock` and the mock-exam clock have larger frames than before: each holds a `State` default, the returned state and the moved-out copy. The deepest chain of one tick is smaller, because the 146 KB caller frame is gone, but the two wrappers are not a final shape. They go away when `run_update::act` (57,272 bytes before) and `setup::mock_exam::finish::finish` (83,696 bytes) are converted in place, which is the next step for this task and needs the same kind of review.
+
+Still by value and not converted in this batch: `run_update::act`, `setup::mock_exam::finish::finish` and the rest of the list above.

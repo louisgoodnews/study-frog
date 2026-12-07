@@ -96,15 +96,9 @@ fn edited_in_place(state: &mut State, finished: bool) -> Vec<Effect> {
     }
 }
 
-/// The once-a-second check for the 5 second limit and for the retry of a failed save.
-pub fn tick(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = tick_in_place(&mut state);
-    (state, fx)
-}
-
-/// Saves when the unsaved edit is older than `SAVE_AFTER_MS`, no save is running and there is no conflict.
-fn tick_in_place(state: &mut State) -> Vec<Effect> {
+/// The once-a-second check for the 5 second limit and for the retry of a failed save. Saves when the unsaved
+/// edit is older than `SAVE_AFTER_MS`, no save is running and there is no conflict.
+pub fn tick_in_place(state: &mut State) -> Vec<Effect> {
     let now = state.wall_ms;
     let due = state.editor.as_ref().is_some_and(|e| {
         is_dirty(e)

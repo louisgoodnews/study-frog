@@ -2303,7 +2303,7 @@ lines	crates/studyfrog-ui/src/diary_scales.rs	246
 lines	crates/studyfrog-ui/src/diary_types.rs	206
 lines	crates/studyfrog-ui/src/edit_form.rs	242
 lines	crates/studyfrog-ui/src/editor.rs	240
-lines	crates/studyfrog-ui/src/editor_save.rs	181
+lines	crates/studyfrog-ui/src/editor_save.rs	171
 lines	crates/studyfrog-ui/src/exam_ui.rs	164
 lines	crates/studyfrog-ui/src/exec.rs	242
 lines	crates/studyfrog-ui/src/exec/areas.rs	187
