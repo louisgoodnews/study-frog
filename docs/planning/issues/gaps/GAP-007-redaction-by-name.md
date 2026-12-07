@@ -2,7 +2,7 @@
 id: GAP-007
 type: gap
 title: "Redaction works by type only, not by field name"
-status: open
+status: planned
 resolution: null
 priority: medium
 area: logging
@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [crate-logging]
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-07
 ---
 
 # GAP-007: Redaction works by type only, not by field name

@@ -32,6 +32,7 @@ fn config_writing_to(dir: &Path) -> LogConfig {
             rotation: Rotation::Never,
             keep: 1,
         }),
+        redact: Vec::new(),
     }
 }
 

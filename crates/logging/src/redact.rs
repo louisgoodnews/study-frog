@@ -1,6 +1,13 @@
 //! Redaction of sensitive values, so that they cannot reach a log sink in plain form.
 
+mod fields;
+mod json;
+mod names;
+
 use std::fmt;
+
+pub(crate) use fields::RedactingFields;
+pub(crate) use json::RedactingJson;
 
 /// The text printed in place of a redacted value.
 pub const PLACEHOLDER: &str = "<redacted>";

@@ -9,6 +9,7 @@ fn from_file() -> LogConfig {
         format: Format::Json,
         console: false,
         file: None,
+        redact: Vec::new(),
     }
 }
 
