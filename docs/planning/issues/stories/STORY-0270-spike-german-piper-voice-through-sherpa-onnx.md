@@ -136,3 +136,16 @@ Option B) and is the first check.
 - With the rhasspy model plus sherpa metadata added, sherpa rejects the `aɪ` token line.
 - **Next:** decide whether to split the multi-character symbols into a sequence of single codepoints the voice was not trained
   on, or to get a sherpa-compatible export of this voice. The second option is the cleaner path. No RTF or memory figures exist yet.
+
+## Progress (2026-12-07, third pass): the model is fine, the sherpa input path is not
+
+- Direct onnxruntime inference with Piper's own phoneme IDs (BOS, pad between phonemes, EOS, scales from the voice JSON) gives
+  1.01 s for "Guten Morgen." with the rhasspy model and 0.71 s with the archive model. Both are plausible durations, so the
+  models are not the cause.
+- sherpa-onnx 2.0.3 with `GenerationConfig.phoneme_codepoints` gives 9 s (no pads) or 18 s (pads) for the same sentence. The
+  input path through sherpa is the fault. The `GenerationConfig.tokens` field does not accept string or integer lists in this
+  version.
+- Not measured: RTF and peak memory through sherpa. Direct onnxruntime figures would not be the spike's runtime, so they are
+  not reported as the spike's result.
+- **Next:** the spike needs an answer from sherpa's Piper input handling, or a runtime change that the owner approves.
+
