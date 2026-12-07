@@ -82,10 +82,9 @@
 - [TASK-0323](issues/tasks/TASK-0323-folders-items-in-view-panel-spans-the-full-width.md) Folders: the 'x items in view' panel should span the full width · task · low
 - [TASK-0324](issues/tasks/TASK-0324-items-empty-state-fills-and-centres.md) Items: the 'No items here yet' panel should fill the space and centre its text · task · low
 
-## Ready (2)
+## Ready (1)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
-- [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) Redaction works by type only, not by field name · gap · medium
 
 ## In Progress (8)
 
@@ -102,7 +101,7 @@
 
 _None._
 
-## Closed (749)
+## Closed (750)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -269,6 +268,7 @@ _None._
 - [GAP-003](issues/gaps/GAP-003-config-from-file-and-flags.md) Logging configuration cannot be loaded from a file or from cli flags · gap · medium
 - [GAP-004](issues/gaps/GAP-004-spans-and-context.md) Spans and context are not re-exported by the logging crate · gap · medium
 - [GAP-006](issues/gaps/GAP-006-crash-report-content.md) Crash reports omit the redacted configuration and recent log lines · gap · medium
+- [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) Redaction works by type only, not by field name · gap · medium
 - [GAP-012](issues/gaps/GAP-012-workspace-does-not-build-on-windows.md) The workspace does not build on Windows, so the gate cannot run there · gap · medium
 - [STORY-0001](issues/stories/STORY-0001-workspace-skeleton.md) Workspace skeleton · story · medium
 - [STORY-0002](issues/stories/STORY-0002-guardrail-scripts.md) Guardrail scripts · story · medium
