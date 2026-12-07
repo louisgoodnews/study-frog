@@ -125,7 +125,11 @@ pub fn update(state: State, msg: PlanMsg) -> (State, Vec<Effect>) {
 /// Sends each calendar message to its group: the state changes in place, the others call their own modules.
 fn update_one(state: State, msg: PlanMsg) -> (State, Vec<Effect>) {
     match msg {
-        PlanMsg::Memory(stack) => crate::planner_rehearse::memory(state, stack),
+        PlanMsg::Memory(stack) => {
+            let mut state = state;
+            let fx = crate::planner_rehearse::memory(&mut state, stack);
+            (state, fx)
+        }
         PlanMsg::Reviews(m) => crate::planner_reviews::update(state, m),
         PlanMsg::ExamSched(m) => exam_sched::update(state, m),
         m => {

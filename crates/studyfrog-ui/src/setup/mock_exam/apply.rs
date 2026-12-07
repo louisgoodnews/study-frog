@@ -2,6 +2,7 @@
 //! the answer key. The messages that open a file or a dialog, and the finish, stay in `mock_exam.rs`.
 
 use super::answer;
+use super::format_modal;
 use super::{MockExamMsg, MockExamUi, grading, save};
 use crate::effect::Effect;
 use crate::state::State;
@@ -45,6 +46,7 @@ pub(super) fn apply(state: &mut State, msg: MockExamMsg) -> Vec<Effect> {
         MockExamMsg::Generated(result) => generated(state, result),
         MockExamMsg::Save => return save::save(state),
         MockExamMsg::Saved(result) => return save::saved(state, result),
+        MockExamMsg::FormatModal(m) => return format_modal::apply(state, m),
         MockExamMsg::Start => {
             let now = state.now;
             edit(state, |ui| MockExamUi {

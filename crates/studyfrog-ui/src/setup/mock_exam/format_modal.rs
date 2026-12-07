@@ -1,15 +1,18 @@
 //! Session modal for selecting mock-exam item formats and mix before generation (STORY-0207). Pure.
+//! The messages are applied in place by `apply.rs`; Confirm is in `confirm.rs`.
 
 use studyfrog_rehearsal::exam_format::{
-    ExamFormatMix, ExamItemFormat, MixMode, default_format_mix, format_index, resolved_mix_total,
-    validate_format_mix,
+    ExamFormatMix, ExamItemFormat, MixMode, validate_format_mix,
 };
 
-use super::open::exam_model;
-use super::{ExamSource, MockExamEffect, MockExamUi, with_ui};
-use crate::effect::Effect;
+use super::ExamSource;
 use crate::modal_types::Modal;
 use crate::state::State;
+
+mod apply;
+mod confirm;
+
+pub(super) use apply::apply;
 
 /// Configuration dialog state before generating a mock exam.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -75,100 +78,7 @@ pub fn modal_for_slide(path: String, title: String, mix: ExamFormatMix) -> MockE
     }
 }
 
-/// Handle a [`FormatModalMsg`].
-pub fn update(state: State, msg: FormatModalMsg) -> (State, Vec<Effect>) {
-    let Some(Modal::MockExamFormat(modal)) = state.modal.clone() else {
-        return (state, Vec::new());
-    };
-    let mut modal = *modal;
-    match msg {
-        FormatModalMsg::ToggleFormat(fmt, on) => {
-            modal.mix.formats[format_index(fmt)].enabled = on;
-            if on && modal.mix.formats[format_index(fmt)].value == 0 {
-                modal.mix.formats[format_index(fmt)].value = 1;
-            }
-            modal.error = validate_format_mix(&modal.mix).err();
-            with_modal(state, modal)
-        }
-        FormatModalMsg::SetValue(fmt, val) => {
-            modal.mix.formats[format_index(fmt)].value = val.min(50);
-            modal.error = validate_format_mix(&modal.mix).err();
-            with_modal(state, modal)
-        }
-        FormatModalMsg::StepValue(fmt, delta) => {
-            let cur = modal.mix.formats[format_index(fmt)].value as isize;
-            modal.mix.formats[format_index(fmt)].value = (cur + delta).clamp(0, 50) as usize;
-            modal.error = validate_format_mix(&modal.mix).err();
-            with_modal(state, modal)
-        }
-        FormatModalMsg::SetMode(mode) => {
-            if modal.mix.mode != mode {
-                if mode == MixMode::Counts {
-                    modal.mix.total_questions = resolved_mix_total(&modal.mix);
-                }
-                modal.mix.mode = mode;
-                modal.error = validate_format_mix(&modal.mix).err();
-            }
-            with_modal(state, modal)
-        }
-        FormatModalMsg::SetTotal(total) => {
-            modal.mix.total_questions = total.min(50);
-            modal.error = validate_format_mix(&modal.mix).err();
-            with_modal(state, modal)
-        }
-        FormatModalMsg::StepTotal(delta) => {
-            let cur = modal.mix.total_questions as isize;
-            modal.mix.total_questions = (cur + delta).clamp(1, 50) as usize;
-            modal.error = validate_format_mix(&modal.mix).err();
-            with_modal(state, modal)
-        }
-        FormatModalMsg::ResetDefaults => {
-            modal.mix = default_format_mix();
-            modal.error = validate_format_mix(&modal.mix).err();
-            with_modal(state, modal)
-        }
-        FormatModalMsg::Confirm => confirm(state, modal),
-    }
-}
-
-fn with_modal(state: State, modal: MockExamFormatModal) -> (State, Vec<Effect>) {
-    (
-        State {
-            modal: Some(Modal::MockExamFormat(Box::new(modal))),
-            ..state
-        },
-        Vec::new(),
-    )
-}
-
-fn confirm(state: State, mut modal: MockExamFormatModal) -> (State, Vec<Effect>) {
-    if let Err(e) = validate_format_mix(&modal.mix) {
-        modal.error = Some(e);
-        return with_modal(state, modal);
-    }
-    let (provider, note) = exam_model(&state);
-    let mut next = State {
-        modal: None,
-        rehearse: Box::new(crate::setup::Rehearse {
-            mock_format_prefs: modal.mix.clone(),
-            ..(*state.rehearse).clone()
-        }),
-        ..state
-    };
-    let ui = MockExamUi {
-        folder: modal.folder,
-        title: modal.title.clone(),
-        loading: true,
-        note,
-        format_mix: modal.mix.clone(),
-        ..MockExamUi::default()
-    };
-    next = with_ui(next, Some(ui));
-    let effect = Effect::MockExam(MockExamEffect::Generate {
-        source: modal.source,
-        mix: modal.mix,
-        title: modal.title,
-        provider,
-    });
-    (next, vec![effect])
+/// Stores the modal in the state, replacing whatever dialog was open.
+fn put_modal(state: &mut State, modal: MockExamFormatModal) {
+    state.modal = Some(Modal::MockExamFormat(Box::new(modal)));
 }

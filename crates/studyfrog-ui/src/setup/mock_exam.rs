@@ -26,7 +26,6 @@ pub fn update(state: State, msg: MockExamMsg) -> (State, Vec<Effect>) {
         MockExamMsg::OpenSlides => open::open_slides(state),
         MockExamMsg::Slides(result) => (open::slides_listed(state, result), Vec::new()),
         MockExamMsg::FromSlide(path) => open::from_slide(state, path),
-        MockExamMsg::FormatModal(m) => format_modal::update(state, m),
         MockExamMsg::Finish => finish::finish(state),
         m => {
             let mut state = state;
