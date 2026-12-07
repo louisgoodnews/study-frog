@@ -5,7 +5,7 @@
 use std::path::Path;
 
 use studyfrog_speech::choice::SpeechModel;
-use studyfrog_speech::stt_args::{Language, build_args, whisper_code};
+use studyfrog_speech::stt_args::{Language, build_args, language_of, whisper_code};
 use studyfrog_speech::stt_parse::parse_text;
 
 fn args_for(model: SpeechModel, language: Language) -> Vec<String> {
@@ -57,4 +57,26 @@ fn parse_takes_the_text_field_of_the_last_json_line() {
 fn parse_is_none_without_a_text_line() {
     assert_eq!(parse_text("Elapsed seconds: 0.1 s\n"), None);
     assert_eq!(parse_text("{\"lang\": \"\"}\n"), None);
+}
+
+#[test]
+fn a_german_card_dictates_in_german_and_others_in_english() {
+    for tag in ["de", "German", "de-DE", "de_AT", " DE "] {
+        assert_eq!(language_of(Some(tag)), Language::German, "{tag}");
+    }
+    for tag in ["en", "English", "en-GB", "fr"] {
+        assert_eq!(language_of(Some(tag)), Language::English, "{tag}");
+    }
+    assert_eq!(language_of(None), Language::English);
+}
+
+#[test]
+fn a_german_card_reaches_whisper_as_de() {
+    let args = build_args(
+        SpeechModel::Whisper,
+        Path::new("/m/x"),
+        language_of(Some("de")),
+        Path::new("/a.wav"),
+    );
+    assert!(args.contains(&"--whisper-language=de".to_string()));
 }

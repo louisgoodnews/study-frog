@@ -30,6 +30,19 @@ pub fn whisper_code(language: Language) -> &'static str {
     }
 }
 
+/// The language of a card's `language` front-matter value: German when it names German (`de`, `de-DE`, `de_AT`,
+/// `German`, in any case), otherwise English. An unset value is English, the app's default dictation language.
+pub fn language_of(tag: Option<&str>) -> Language {
+    let value = tag.unwrap_or("").trim().to_ascii_lowercase();
+    let german =
+        value == "de" || value == "german" || value.starts_with("de-") || value.starts_with("de_");
+    if german {
+        Language::German
+    } else {
+        Language::English
+    }
+}
+
 /// Builds the arguments for one run over `wav`, with the model's files in `dir`. The wav path is the last argument.
 /// No shell is involved, so the paths are passed as they are.
 pub fn build_args(model: SpeechModel, dir: &Path, language: Language, wav: &Path) -> Vec<String> {
