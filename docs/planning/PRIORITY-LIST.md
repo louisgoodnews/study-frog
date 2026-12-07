@@ -6,7 +6,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 
 | # | ID | Title | Type | Priority | Severity | Status | Blocked by |
 |---|----|-------|------|----------|----------|--------|------------|
-| 1 | [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) | Make State cheaper to pass by value | epic | high | - | backlog | - |
+| 1 | [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) | Make State cheaper to pass by value | epic | high | - | in-progress | - |
 | 2 | [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) | Provisional budgets replaced by measured baselines on the owner's machine | story | high | - | in-progress | - |
 | 3 | [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) | Research: stroke format and handwriting recognition options | story | high | - | in-progress | - |
 | 4 | [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) | Convert handwriting to a reviewed Markdown note | story | high | - | in-progress | - |

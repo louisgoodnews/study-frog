@@ -124,7 +124,7 @@ pub struct State {
     /// The stack browser.
     pub browser: Browser,
     /// The rehearse screen.
-    pub rehearse: Rehearse,
+    pub rehearse: Box<Rehearse>,
     /// Seconds on the shell's monotonic clock, refreshed every frame.
     pub now: f64,
     /// The wall clock in Unix milliseconds, set from the system clock at the start of each frame.

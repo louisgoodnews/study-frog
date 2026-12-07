@@ -44,11 +44,11 @@ pub(crate) fn rehearse_in_place(state: &mut State, id: Uid) -> Vec<Effect> {
         form = apply_edit(form, SetupEdit::Stacks(uids, true));
     }
     state.screen = Screen::Rehearse;
-    state.rehearse = Rehearse {
+    *state.rehearse = Rehearse {
         form,
         run: None,
         memory: None,
-        ..state.rehearse.clone()
+        ..(*state.rehearse).clone()
     };
     refresh_preview_in_place(state)
 }

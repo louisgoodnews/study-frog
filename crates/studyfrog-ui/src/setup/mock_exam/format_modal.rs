@@ -149,10 +149,10 @@ fn confirm(state: State, mut modal: MockExamFormatModal) -> (State, Vec<Effect>)
     let (provider, note) = exam_model(&state);
     let mut next = State {
         modal: None,
-        rehearse: crate::setup::Rehearse {
+        rehearse: Box::new(crate::setup::Rehearse {
             mock_format_prefs: modal.mix.clone(),
-            ..state.rehearse.clone()
-        },
+            ..(*state.rehearse).clone()
+        }),
         ..state
     };
     let ui = MockExamUi {

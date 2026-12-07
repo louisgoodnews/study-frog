@@ -38,10 +38,10 @@ pub fn update(state: State, msg: MockExamMsg) -> (State, Vec<Effect>) {
 
 fn with_ui(state: State, ui: Option<MockExamUi>) -> State {
     State {
-        rehearse: crate::setup::Rehearse {
+        rehearse: Box::new(crate::setup::Rehearse {
             mock: ui,
-            ..state.rehearse.clone()
-        },
+            ..(*state.rehearse).clone()
+        }),
         ..state
     }
 }

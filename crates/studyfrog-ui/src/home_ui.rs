@@ -46,11 +46,11 @@ fn loaded(state: State, result: Result<Box<HomeSummary>, String>) -> (State, Vec
 fn start_today(state: State) -> (State, Vec<Effect>) {
     let form = form_for_preset(Preset::Spaced, state.rehearse.form.mode);
     let state = State {
-        rehearse: Rehearse {
+        rehearse: Box::new(Rehearse {
             form,
             run: None,
-            ..state.rehearse.clone()
-        },
+            ..(*state.rehearse).clone()
+        }),
         screen: Screen::Rehearse,
         ..state
     };
@@ -71,12 +71,12 @@ fn rehearse_stack(state: State, folder: &str) -> (State, Vec<Effect>) {
     );
     let (state, _) = navigate(
         State {
-            rehearse: Rehearse {
+            rehearse: Box::new(Rehearse {
                 form,
                 run: None,
                 step: SetupStep::How,
-                ..state.rehearse.clone()
-            },
+                ..(*state.rehearse).clone()
+            }),
             ..state
         },
         Screen::Rehearse,

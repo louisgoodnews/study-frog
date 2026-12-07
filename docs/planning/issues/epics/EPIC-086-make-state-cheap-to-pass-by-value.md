@@ -2,7 +2,7 @@
 id: EPIC-086
 type: epic
 title: "Make State cheaper to pass by value"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 milestone: null
@@ -10,12 +10,12 @@ blocked_by: []
 blocks: [BUG-0064]
 relates_to: [BUG-0064, GAP-012]
 duplicate_of: null
-references: [crates/studyfrog-ui/src/state.rs, crates/studyfrog-ui/src/update.rs, docs/planning/issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md]
+references: [crates/studyfrog-ui/src/state.rs, crates/studyfrog-ui/src/update.rs, docs/planning/issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md, docs/decisions/DEC-0050-box-the-largest-state-field-first.md]
 commits: []
 pull_requests: []
 labels: [windows, ui, perf, architecture]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # EPIC-086: Make State cheaper to pass by value
@@ -38,6 +38,13 @@ changes, so the design needs a decision before work starts.
 - [ ] The interim 4 MB stack in `.cargo/config.toml` is removed
 - [ ] BUG-0064 is closed with a resolution that cites the measurements
 - [ ] Hot paths (update, draw) are measured before and after, per the performance rules
+
+## Progress (2026-12-07)
+
+Step 1 of DEC-0050 (proposed, for owner review): `State.rehearse` is boxed (`Box<Rehearse>`, 2800 B to 8 B). The
+probe measured `State` at 16048 B before; the arithmetic gives 13256 B after (about 13.2 KB). Measured on the Windows
+development machine, not homebox-ref. Behaviour is unchanged. Fields `editor`, `agent`, `planner` and `pdf` remain
+for later steps, and the stack criterion is not met yet, so the epic stays open.
 
 ## Resolution
 

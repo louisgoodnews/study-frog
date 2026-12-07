@@ -235,7 +235,7 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 
 ## Unscheduled epics
 
-- [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · backlog · 0/0 stories closed
+- [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · in-progress · 0/0 stories closed
 - [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · backlog · 0/46 stories closed
 - [EPIC-089](issues/epics/EPIC-089-cross-platform-build-gate-and-ci.md) Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux · backlog · 0/0 stories closed
 - [EPIC-090](issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md) Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS · backlog · 0/0 stories closed

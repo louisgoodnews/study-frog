@@ -88,11 +88,11 @@ fn start_clicked(state: State) -> (State, Vec<Effect>) {
             });
             let rehearse = Rehearse {
                 starting: true,
-                ..state.rehearse.clone()
+                ..(*state.rehearse).clone()
             };
             (
                 State {
-                    rehearse,
+                    rehearse: Box::new(rehearse),
                     notice: None,
                     ..state
                 },
