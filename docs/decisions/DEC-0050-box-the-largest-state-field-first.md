@@ -48,12 +48,17 @@ The size is the measurement recorded here; the stack effect is judged by the Win
 - Behaviour is unchanged: the boxed value is the same `Rehearse`, only on the heap.
 - Reads through the field work by auto-deref. Struct-update expressions need `(*state.rehearse).clone()`. Moving the field
   out needs `*`.
-- The total size after step 1 is 16048 - 2800 + 8 = 13256 B by the probe arithmetic; the after-measurement is recorded in
-  EPIC-086.
+- The total size after step 1 is measured on main at 13248 B (`size_of::<State>()`, debug test profile, 2026-12-07);
+  the probe arithmetic gave 13256 B, 8 B off. Field sizes and frame sizes are in `docs/research/state-size-options.md`.
+- A by-value call moves the whole `State` in and out in a debug build, so copy cost scales with `State` size. That is
+  not timed here, and the release cost is not measured.
 - This step alone does not meet EPIC-086's stack criterion. The epic stays open.
 
 ## Options considered
 
 1. Box the large fields and keep the by-value signatures. Chosen: small, measurable, reversible per field.
+   Research note (2026-12-07): boxing the five largest remaining fields saves about 6 KB (13.2 KB to about 7.2 KB,
+   by arithmetic), but no frame-size gain was measured. Frames are dominated by by-value bodies and the dispatch spine
+   (in-place bodies measure 0.8 to 7.7 KB), so option 2 is the better route for the stack.
 2. Pass `&mut State` into update functions. Changes every update signature; this is TASK-0335's approach, already partly on main.
 3. Split `State` into sub-states per update function. Largest change; needs its own ADR and a design pass.
