@@ -254,4 +254,4 @@ Sections 3.2 and 3.4 were written before STORY-0264 and STORY-0266 shipped. The 
 - **Verdict on the format:** section 3.1 option A stands; the code follows it.
 
 Recogniser status is unchanged: nothing was measured in this pass (no model download, no German or English samples). Criterion 2 of
-STORY-0263 therefore stays open. The decision record is `docs/decisions/DEC-0047-pdf-ink-sidecar-and-recogniser-research.md`.
+STORY-0263 therefore stays open. The decision record is `docs/decisions/DEC-0049-pdf-ink-sidecar-and-recogniser-research.md`.

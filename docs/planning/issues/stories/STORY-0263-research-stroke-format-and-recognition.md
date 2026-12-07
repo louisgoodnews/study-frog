@@ -46,9 +46,9 @@ updated: 2026-12-07
 
 ## Resolution
 
-Open. Criteria 1, 3, 4 and 5 are met (DEC-0047, ADR 0018 proposed, `docs/research/pdf-ink-and-recognition.md` sections 3 to 5 and 10).
+Open. Criteria 1, 3, 4 and 5 are met (DEC-0049, ADR 0018 proposed, `docs/research/pdf-ink-and-recognition.md` sections 3 to 5 and 10).
 Criterion 2 is open: no CPU time or German and English accuracy figure was measured (no model download, no samples in the repository).
-It blocks STORY-0267 criteria 1, 3, 4, 5 and 7. The owner questions (touch hardware, pen pressure, first-release fallback, finger input) are in DEC-0047.
+It blocks STORY-0267 criteria 1, 3, 4, 5 and 7. The owner questions (touch hardware, pen pressure, first-release fallback, finger input) are in DEC-0049.
 
 ## Notes
 

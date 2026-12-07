@@ -2,7 +2,7 @@
 
 - Status: **Proposed** (2026-12-07, awaiting the owner)
 - Date: 2026-12-07
-- Related: EPIC-084, STORY-0263, STORY-0264, STORY-0267, STORY-0268, DEC-0047, DEC-0012, DEC-0018, ADR 0009, ADR 0014, P9, P10
+- Related: EPIC-084, STORY-0263, STORY-0264, STORY-0267, STORY-0268, DEC-0049, DEC-0012, DEC-0018, ADR 0009, ADR 0014, P9, P10
 - Research: `docs/research/pdf-ink-and-recognition.md`
 
 ## Context
@@ -24,5 +24,5 @@ default and never send ink anywhere without consent (ADR 0009).
 
 - Easier: the marks file, its tests and its rename path are reused; the PDF is never touched.
 - Harder: two sidecars per PDF stay in step; a rename made outside the app moves neither file.
-- Not decided: which recogniser (measurement first, DEC-0047); pen pressure; the touch hardware first. These are owner questions.
+- Not decided: which recogniser (measurement first, DEC-0049); pen pressure; the touch hardware first. These are owner questions.
 - Reversal cost is low: the ink file is local and versioned (`version = 1`).

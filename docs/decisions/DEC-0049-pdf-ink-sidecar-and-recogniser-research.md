@@ -1,4 +1,4 @@
-# DEC-0047: Strokes go in a sidecar file; the recogniser is chosen only after measurement
+# DEC-0049: Strokes go in a sidecar file; the recogniser is chosen only after measurement
 
 - **Status:** proposed (the owner moves it to accepted; see the open questions below)
 - **Date:** 2026-12-07
