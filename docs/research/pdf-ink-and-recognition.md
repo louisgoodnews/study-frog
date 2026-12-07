@@ -235,3 +235,23 @@ Added 2026-12-02 under DEC-0018 (decided from this research, status accepted), s
 - **Sample set:** four writers per language (the owner plus three who agree to the fixture in writing), one page of about 10 lines each, written once on paper (scanned at 300 dpi) and, where the hardware allows, once on the touch device. Reference texts are stored in the repository; raw handwriting stays out of git unless a writer agrees. Synthetic samples test the Markdown parse only. CVL (CC BY-NC 3.0) and IAM (non-commercial, registration requested) are external cross-checks, not committed.
 - **Threshold:** per language, on the whole sample set, character error rate at most 8 % and word error rate at most 20 %. German must pass on its own (DEC-0012 go/no-go). A recogniser that misses either bar is rejected and manual entry stays the only path.
 - **Reasoning:** the best published TrOCR figure on IAM is about 3.4 % CER (secondary sources; the paper's table was not read). Own-hand touch samples are expected to be harder, so the bar allows roughly two to two and a half times that. WER runs about two to three times CER for word errors, which gives about 20 %. The reviewer, not the recogniser, is the safety net.
+
+## 10. Update 2026-12-07: the stroke format as built
+
+Sections 3.2 and 3.4 were written before STORY-0264 and STORY-0266 shipped. The code on this branch is the reference now:
+
+- **File:** `name.pdf.ink.toml` beside the PDF (`crates/studyfrog-config/src/pdf_ink.rs`, `INK_SUFFIX`). `version = 1` (`INK_VERSION`).
+- **Header keys:** `version`, `pdf_sha256` (empty when not known), `pdf_pages`. Strokes are `[[stroke]]` tables with `id`, `page`
+  (1-based in the file), `color`, `width`, `points` (`[x, y]` or `[x, y, ms]`), and `pointer` (`mouse`, `touch` or `pen`; optional for
+  strokes written earlier). Source: `crates/studyfrog-config/src/pdf_ink/parse.rs`, `crates/studyfrog-config/src/pdf_ink_pointer.rs`.
+- **Coordinate space:** points in points from the top left of the page, as in the marks file.
+- **Limits in code:** 5 000 strokes per file (`MAX_STROKES`), 500 per page (`MAX_STROKES_PER_PAGE`), 2 000 points per stroke
+  (`MAX_POINTS`), width up to 20 points (`MAX_WIDTH`), colours `black`, `blue`, `red` (`INK_COLORS`). The 8 MB file limit in section 3.2
+  is **not** in the code and is withdrawn unless the owner asks for it.
+- **Pressure:** not stored. The `pointer` value `pen` is reserved and no v1 input path produces it (DEC-0010).
+- **Rename:** `rename_pdf` moves the ink file with the PDF and the marks file (`crates/studyfrog-service/src/pdf_library.rs`, the
+  `ink_from` / `ink_to` pair). Section 3.4's "must be added" is out of date.
+- **Verdict on the format:** section 3.1 option A stands; the code follows it.
+
+Recogniser status is unchanged: nothing was measured in this pass (no model download, no German or English samples). Criterion 2 of
+STORY-0263 therefore stays open. The decision record is `docs/decisions/DEC-0047-pdf-ink-sidecar-and-recogniser-research.md`.
