@@ -2,12 +2,13 @@
 
 use std::fs;
 
-use studyfrog_core::review::Rating;
 use studyfrog_core::uid::Uid;
 use studyfrog_md::doc::{Doc, doc_meta};
 use studyfrog_md::parse::parse_doc;
 use studyfrog_store::overview::item_path;
 use studyfrog_store::schedule::load_reviews;
+
+use studyfrog_core::review::Rating;
 
 use crate::session::{ServiceError, VaultSession};
 
@@ -38,6 +39,8 @@ pub struct ItemContent {
     pub case: Option<Box<studyfrog_rehearsal::case_study::CaseStudyItem>>,
     /// The front-matter `answer_type` (`open`, `single` or `multiple`) of a choice item, if it has one.
     pub answer_type: Option<String>,
+    /// The front-matter `language` (such as `en` or `de`), if it has one. Read aloud is English only (DEC-0045).
+    pub language: Option<String>,
 }
 
 fn content_of(doc: &Doc) -> ItemContent {
@@ -49,71 +52,39 @@ fn content_of(doc: &Doc) -> ItemContent {
             title,
             prompt: shown(&c.front),
             answer: shown(&c.back),
-            previous: None,
-            source: None,
-            color: None,
-            expected: None,
-            occlusion: None,
-            case: None,
-            is_note: false,
             comments,
-            answer_type: None,
+            ..Default::default()
         },
         Doc::Question(q) => ItemContent {
             title,
             prompt: shown(&q.prompt),
             answer: shown(&q.reference),
-            previous: None,
-            source: None,
-            color: None,
-            expected: None,
-            occlusion: None,
-            case: None,
-            is_note: false,
             comments,
-            answer_type: None,
+            ..Default::default()
         },
         Doc::Note(n) => ItemContent {
             prompt: title.clone(),
             title,
             answer: shown(&n.body),
-            previous: None,
-            source: None,
-            color: None,
-            expected: None,
-            occlusion: None,
-            case: None,
             is_note: true,
             comments,
-            answer_type: None,
+            ..Default::default()
         },
         Doc::Stack(s) => ItemContent {
             prompt: title.clone(),
             title,
             answer: shown(&s.description),
-            previous: None,
-            source: None,
-            color: None,
-            expected: None,
-            occlusion: None,
-            case: None,
             is_note: true,
             comments,
-            answer_type: None,
+            ..Default::default()
         },
         Doc::Diary(d) => ItemContent {
             prompt: title.clone(),
             title,
             answer: shown(&d.body),
-            previous: None,
-            source: None,
-            color: None,
-            expected: None,
-            occlusion: None,
-            case: None,
             is_note: true,
             comments,
-            answer_type: None,
+            ..Default::default()
         },
     }
 }
@@ -137,6 +108,7 @@ pub fn load_item_content(session: &VaultSession, uid: Uid) -> Result<ItemContent
             previous,
             source: studyfrog_md::extra::extra_value(&doc, "source"),
             answer_type: studyfrog_md::extra::extra_value(&doc, "answer_type"),
+            language: studyfrog_md::extra::extra_value(&doc, "language"),
             color: studyfrog_md::extra::extra_value(&doc, studyfrog_core::item_color::COLOR_FIELD)
                 .and_then(|c| studyfrog_core::item_color::normalize_color(&c)),
             ..content_of(&doc)

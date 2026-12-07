@@ -180,14 +180,9 @@ fn occluded_run(root: &str, mode: RunMode) -> Model {
         },
     ];
     let content = ItemContent {
-        case: None,
-        answer_type: None,
         title: "Brain".into(),
         prompt: "Name the part.".into(),
         answer: "**Hippocampus**".into(),
-        previous: None,
-        source: None,
-        color: None,
         expected: Some("Hippocampus".into()),
         occlusion: Some(Box::new(OcclusionView {
             image: "assets/brain.png".into(),
@@ -195,8 +190,7 @@ fn occluded_run(root: &str, mode: RunMode) -> Model {
             masks,
             active: 0,
         })),
-        is_note: false,
-        comments: Vec::new(),
+        ..Default::default()
     };
     apply(
         &mut m,

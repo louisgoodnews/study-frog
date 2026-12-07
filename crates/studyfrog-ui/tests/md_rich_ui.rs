@@ -55,18 +55,10 @@ fn every_text_colour_is_readable_on_the_backgrounds_of_both_themes() {
 fn card(prompt: &str, answer: &str) -> egui_kittest::Harness<'static, common::views::App> {
     let mut m = running_model(RunMode::Flip);
     let content = ItemContent {
-        case: None,
         title: "t".into(),
         prompt: prompt.into(),
         answer: answer.into(),
-        previous: None,
-        source: None,
-        color: None,
-        expected: None,
-        occlusion: None,
-        is_note: false,
-        answer_type: None,
-        comments: Vec::new(),
+        ..Default::default()
     };
     apply(
         &mut m,

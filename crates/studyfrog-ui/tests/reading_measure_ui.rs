@@ -55,18 +55,10 @@ fn help_paragraphs_keep_to_the_measure_on_a_wide_window() {
 fn a_long_answer_in_a_run_expands_across_the_card_width() {
     let mut m = running_model(RunMode::Flip);
     let content = ItemContent {
-        case: None,
         title: "Membrane".into(),
         prompt: "Why is the membrane selectively permeable?".into(),
         answer: LONG.into(),
-        previous: None,
-        source: None,
-        color: None,
-        expected: None,
-        occlusion: None,
-        is_note: false,
-        answer_type: None,
-        comments: Vec::new(),
+        ..Default::default()
     };
     apply(
         &mut m,

@@ -1,21 +1,23 @@
-//! The card's read-aloud control (STORY-0272): a Read aloud button under the English prompt, a Stop button while the text
-//! is read, and the line that says why it cannot be used. With the English voice not installed the button is disabled
-//! with a message, and the card keeps its text.
+//! The card's read-aloud control (STORY-0272, DEC-0045): a Read aloud button under the prompt, a Stop button while the
+//! text is read, and the line that says why it cannot be used. Only English items are read; a German or unset language,
+//! or a missing English voice, disables the button with a message, and the card keeps its text.
 
 use std::time::Duration;
 
 use eframe::egui;
-use studyfrog_speech::read_state::{ReadEvent, ReadState, disabled_reason};
+use studyfrog_speech::read_language::read_aloud_reason;
+use studyfrog_speech::read_state::{ReadEvent, ReadState};
 
 use crate::msg::{Msg, MsgRehearsal};
-use crate::run_state::RunView;
+use crate::run_state::{ItemContent, RunView};
 use crate::speech_choice::read_aloud::is_finished;
 use crate::speech_choice::read_exec::voice;
 
-/// Draws the control for the card whose English prompt is `prompt`.
-pub fn draw(run: &RunView, prompt: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+/// Draws the control for the item `content`: its prompt is read, and its front-matter language decides if it can be.
+pub fn draw(run: &RunView, content: &ItemContent, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let prompt = content.prompt.as_str();
     let voice = voice();
-    let reason = disabled_reason(&voice);
+    let reason = read_aloud_reason(content.language.as_deref(), &voice);
     if run.read == ReadState::Playing {
         ui.ctx().request_repaint_after(Duration::from_millis(200));
         if is_finished() {

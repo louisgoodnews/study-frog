@@ -2180,7 +2180,7 @@ lines	crates/studyfrog-service/src/classroom_context.rs	177
 lines	crates/studyfrog-service/src/classroom_group.rs	170
 lines	crates/studyfrog-service/src/classroom_turns.rs	178
 lines	crates/studyfrog-service/src/cognitive_report.rs	184
-lines	crates/studyfrog-service/src/content.rs	215
+lines	crates/studyfrog-service/src/content.rs	187
 lines	crates/studyfrog-service/src/create.rs	243
 lines	crates/studyfrog-service/src/create_more.rs	227
 lines	crates/studyfrog-service/src/exam_gen.rs	178
@@ -2283,7 +2283,7 @@ lines	crates/studyfrog-ui/src/app/frame_times.rs	161
 lines	crates/studyfrog-ui/src/app_settings_ui.rs	188
 lines	crates/studyfrog-ui/src/app_shot.rs	250
 lines	crates/studyfrog-ui/src/app_shot/recall.rs	240
-lines	crates/studyfrog-ui/src/app_shot/recall/mock.rs	213
+lines	crates/studyfrog-ui/src/app_shot/recall/mock.rs	212
 lines	crates/studyfrog-ui/src/appearance_ui.rs	171
 lines	crates/studyfrog-ui/src/canvas/types.rs	229
 lines	crates/studyfrog-ui/src/canvas/ui.rs	184
@@ -2599,7 +2599,6 @@ lines	crates/studyfrog-ui/tests/status_views.rs	172
 lines	crates/studyfrog-ui/tests/subjects.rs	171
 lines	crates/studyfrog-ui/tests/text_button_tooltips.rs	247
 lines	crates/studyfrog-ui/tests/transfer_ui.rs	207
-lines	crates/studyfrog-ui/tests/typed_sample_ui.rs	160
 lines	crates/studyfrog-ui/tests/typography.rs	164
 lines	crates/studyfrog-ui/tests/update.rs	226
 lines	crates/studyfrog-ui/tests/view_time.rs	213

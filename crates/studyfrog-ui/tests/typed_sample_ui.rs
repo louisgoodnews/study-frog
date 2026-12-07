@@ -83,18 +83,11 @@ fn rehearsal_excludes_notes_from_typing_and_shows_flip_controls() {
         ))),
     );
     let note_content = ItemContent {
-        case: None,
-        answer_type: None,
         title: "Note Title".into(),
         prompt: "Note Prompt".into(),
         answer: "Note Answer".into(),
-        previous: None,
-        source: None,
-        color: None,
-        expected: None,
-        occlusion: None,
         is_note: true,
-        comments: Vec::new(),
+        ..Default::default()
     };
     apply(
         &mut m,
@@ -134,18 +127,10 @@ fn rehearsal_card_view_shows_typed_input_when_sampled() {
         ))),
     );
     let card_content = ItemContent {
-        case: None,
-        answer_type: None,
         title: "Card Title".into(),
         prompt: "Card Question".into(),
         answer: "Card Answer".into(),
-        previous: None,
-        source: None,
-        color: None,
-        expected: None,
-        occlusion: None,
-        is_note: false,
-        comments: Vec::new(),
+        ..Default::default()
     };
     apply(
         &mut m,

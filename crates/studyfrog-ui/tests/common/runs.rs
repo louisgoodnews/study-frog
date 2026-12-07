@@ -39,18 +39,11 @@ pub fn finished_run_marked(
 ) -> Model {
     let mut m = running_model(RunMode::Flip);
     let content = ItemContent {
-        case: None,
         title: "Numbers".into(),
         prompt: "Count".into(),
         answer: TWENTY_WORDS.into(),
         previous,
-        source: None,
-        color: None,
-        expected: None,
-        occlusion: None,
-        is_note: false,
-        answer_type: None,
-        comments: Vec::new(),
+        ..Default::default()
     };
     apply(
         &mut m,

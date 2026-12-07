@@ -12,12 +12,12 @@ blocks: []
 relates_to: []
 duplicate_of: null
 references: []
-commits: [cf45e008, 3d5085b8, 5ac42307, 18ffd907, eb837001, 4f343984, f7307dd7, 57bbabd9, 0255a3fa, 332c8d1f, 0014fe0e]
+commits: [cf45e008, 3d5085b8, 5ac42307, 18ffd907, eb837001, 4f343984, f7307dd7, 57bbabd9, 0255a3fa, 332c8d1f, 0014fe0e, d608354f]
 pull_requests: []
 labels: [m14, slm]
 estimate: 5
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # STORY-0272: Feature: read cards aloud in English (TTS only)
@@ -47,7 +47,11 @@ updated: 2026-12-06
 Completed on branch `feat/story-0272-read-aloud` (commits `332c8d1f`, `0014fe0e`). Every criterion is ticked, each with
 its test named in the criterion. The Linux gate (CI `check` and `appimage`) passed on `0014fe0e`. The branch is not merged.
 Open after closing, for the owner: the read-aloud budget (criterion 3's proposal is in the results file, set by the owner),
-the language rule for German cards, and an audible check on a real audio device.
+and an audible check on a real audio device.
+
+The language rule for German cards is done (DEC-0045, accepted by default, owner may revisit): read-aloud is enabled only when
+the item's front-matter `language` is English; a German or unset language disables the control with "Read aloud is English
+only for now", and the card keeps its text. Commit: `d608354f` on `feat/story-0272-german-rule`.
 
 ## Notes
 
