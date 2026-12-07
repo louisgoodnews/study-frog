@@ -1,7 +1,12 @@
 //! The supervisor with real operating-system child processes: they are killed and reaped on shutdown,
 //! and an unexpected exit is noticed.
+//!
+//! The child processes are this test binary running the `os::helper_child` test with an environment
+//! variable that selects the behaviour. This needs no operating-system tools (`sleep`, `true`, `kill`),
+//! so the tests run the same on every platform.
 
-use std::process::Command;
+use std::process::{Child, Command, Stdio};
+use std::time::Duration;
 
 use studyfrog_agent::sidecar_supervisor::{
     SidecarChild, attach_child, check_idle_shutdown, new_sidecar_supervisor, sidecar_status,
@@ -9,13 +14,34 @@ use studyfrog_agent::sidecar_supervisor::{
 };
 use studyfrog_agent::sidecar_types::SidecarStatus;
 
+const HELPER_MODE: &str = "STUDYFROG_SIDECAR_TEST_HELPER";
+
+/// Spawn this test binary to run `os::helper_child` in the given mode.
+fn spawn_helper(mode: &str) -> Child {
+    let exe = std::env::current_exe().expect("test binary path");
+    Command::new(exe)
+        .args(["--exact", "os::helper_child", "--test-threads=1"])
+        .env(HELPER_MODE, mode)
+        .stdout(Stdio::null())
+        .spawn()
+        .expect("failed to spawn the test helper")
+}
+
+/// The body of the helper child. Run normally it does nothing; spawned by `spawn_helper` it sleeps or exits.
+#[test]
+fn helper_child() {
+    match std::env::var(HELPER_MODE).as_deref() {
+        Ok("sleep") => std::thread::sleep(Duration::from_secs(60)),
+        Ok("exit") => {}
+        _ => {}
+    }
+}
+
 #[test]
 fn real_os_child_process_killed_and_reaped_on_idle_shutdown() {
-    // Spawn a long-running real OS child process (sleep 60)
-    let child = Command::new("sleep")
-        .arg("60")
-        .spawn()
-        .expect("failed to spawn test sleep process");
+    // A long-running real OS child process: the helper sleeps for 60 seconds.
+    let child = spawn_helper("sleep");
+    #[cfg(unix)]
     let pid = child.id();
 
     let mut supervisor = new_sidecar_supervisor(300);
@@ -35,25 +61,28 @@ fn real_os_child_process_killed_and_reaped_on_idle_shutdown() {
     assert_eq!(*sidecar_status(&supervisor), SidecarStatus::Stopped);
     assert!(supervisor.child_process.is_none());
 
-    // Verify OS process has been killed and reaped
-    // In Linux, sending signal 0 via kill check confirms process is gone
-    let proc_status = Command::new("kill")
-        .args(["-0", &pid.to_string()])
-        .stderr(std::process::Stdio::null())
-        .status();
-    assert!(
-        proc_status.map_or(true, |s| !s.success()),
-        "Child process {pid} was not killed/reaped on idle auto-shutdown"
-    );
+    // On Unix, signal 0 checks that the OS process has gone. Windows has no such check without an
+    // extra crate, so there only the supervisor's own state is verified above.
+    #[cfg(unix)]
+    {
+        let proc_status = Command::new("kill")
+            .args(["-0", &pid.to_string()])
+            .stderr(Stdio::null())
+            .status();
+        assert!(
+            proc_status.map_or(true, |s| !s.success()),
+            "Child process {pid} was not killed/reaped on idle auto-shutdown"
+        );
+    }
 }
 
 #[test]
 #[allow(clippy::disallowed_methods)]
 fn supervisor_tick_detects_unexpected_child_exit() {
-    // Spawn a process that exits immediately. Wait for it to exit rather than sleeping a fixed
-    // time: `true` is a Git-for-Windows binary whose start-up can take well over 50 ms.
-    let mut child = Command::new("true").spawn().expect("failed to spawn true");
-    child.wait().expect("failed to wait for true");
+    // A child that exits at once. Wait for it to exit rather than sleeping a fixed time,
+    // since process start-up can be slow.
+    let mut child = spawn_helper("exit");
+    child.wait().expect("failed to wait for the helper");
 
     let mut supervisor = new_sidecar_supervisor(300);
     attach_child(&mut supervisor, SidecarChild::Process(child), 1_000);
