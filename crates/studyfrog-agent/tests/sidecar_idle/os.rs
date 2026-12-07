@@ -50,14 +50,13 @@ fn real_os_child_process_killed_and_reaped_on_idle_shutdown() {
 #[test]
 #[allow(clippy::disallowed_methods)]
 fn supervisor_tick_detects_unexpected_child_exit() {
-    // Spawn a process that exits immediately
-    let child = Command::new("true").spawn().expect("failed to spawn true");
+    // Spawn a process that exits immediately. Wait for it to exit rather than sleeping a fixed
+    // time: `true` is a Git-for-Windows binary whose start-up can take well over 50 ms.
+    let mut child = Command::new("true").spawn().expect("failed to spawn true");
+    child.wait().expect("failed to wait for true");
 
     let mut supervisor = new_sidecar_supervisor(300);
     attach_child(&mut supervisor, SidecarChild::Process(child), 1_000);
-
-    // Give process a moment to exit
-    std::thread::sleep(std::time::Duration::from_millis(50));
 
     // Tick before idle timeout detects child exit and transitions to Failed
     let shut = supervisor_tick(&mut supervisor, 1_050);
