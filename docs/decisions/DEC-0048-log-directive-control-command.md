@@ -1,4 +1,4 @@
-# DEC-0047: A `log` control command changes the log directives of a running instance
+# DEC-0048: A `log` control command changes the log directives of a running instance
 
 - **Status:** proposed (for owner decision; no code is written under this DEC yet)
 - **Date:** 2026-12-07
