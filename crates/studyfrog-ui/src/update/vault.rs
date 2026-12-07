@@ -72,7 +72,8 @@ pub(super) fn tick_group(state: State, msg: Msg) -> (State, Vec<Effect>) {
 
 /// One tick of every clock in the app. Their effects are gathered in the order they were produced.
 fn tick(state: State) -> (State, Vec<Effect>) {
-    let (mut state, _) = crate::setup::memory::tick(state);
+    let mut state = state;
+    crate::setup::memory::tick(&mut state);
     let polled = crate::poll_ui::tick(&mut state);
     let more = crate::reminder_ui::tick(&mut state);
     crate::view_time::tick(&mut state);

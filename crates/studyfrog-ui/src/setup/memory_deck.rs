@@ -2,16 +2,13 @@
 
 use studyfrog_rehearsal::memory::new_memory_session;
 
-use super::memory::{MAX_PAIRS, MISMATCH_MS, MemoryUi, limit_ms, with_memory};
-use crate::effect::Effect;
+use super::memory::{MAX_PAIRS, MISMATCH_MS, MemoryUi, limit_ms};
 use crate::state::State;
 
-pub(super) fn loaded(
-    state: State,
-    result: Result<Vec<(String, String)>, String>,
-) -> (State, Vec<Effect>) {
+/// Stores the read cards as the open game's session, or the reason the game cannot start.
+pub(super) fn loaded(state: &mut State, result: Result<Vec<(String, String)>, String>) {
     let Some(memory) = state.rehearse.memory.clone() else {
-        return (state, Vec::new());
+        return;
     };
     let seed = memory.started_ms.unsigned_abs();
     let memory = match result {
@@ -48,7 +45,7 @@ pub(super) fn loaded(
             }
         }
     };
-    (with_memory(state, Some(memory)), Vec::new())
+    state.rehearse.memory = Some(memory);
 }
 
 /// The message when a stack has fewer than two usable cards; it names the stack.

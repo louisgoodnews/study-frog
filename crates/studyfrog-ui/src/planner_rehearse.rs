@@ -54,7 +54,7 @@ pub(crate) fn rehearse_in_place(state: &mut State, id: Uid) -> Vec<Effect> {
 }
 
 /// Open the rehearse screen and start a memory game with the cards of `stack`, as the stack page does.
-pub fn memory(state: State, stack: Uid) -> (State, Vec<Effect>) {
+pub fn memory(state: &mut State, stack: Uid) -> Vec<Effect> {
     let folder = state.vault.as_ref().and_then(|v| {
         v.overview
             .stacks
@@ -63,13 +63,15 @@ pub fn memory(state: State, stack: Uid) -> (State, Vec<Effect>) {
             .map(|s| s.folder.clone())
     });
     let Some(folder) = folder else {
-        return (state, Vec::new());
+        return Vec::new();
     };
-    let (state, mut effects) = crate::nav::navigate(state, Screen::Rehearse);
+    let mut effects = crate::nav::navigate_in_place(state, Screen::Rehearse);
     if state.screen != Screen::Rehearse {
-        return (state, effects);
+        return effects;
     }
-    let (state, more) = crate::setup::memory::update(state, MemoryMsg::StartStack(folder));
-    effects.extend(more);
-    (state, effects)
+    effects.extend(crate::setup::memory::apply(
+        state,
+        MemoryMsg::StartStack(folder),
+    ));
+    effects
 }
