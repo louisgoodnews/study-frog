@@ -122,3 +122,17 @@ Option B) and is the first check.
   `docs/benchmarks/reference-1.0.0/machine.txt`) is a different machine, so any timing here would need labelling.
 - **Next:** find out why the frontend is not selected (check sherpa's Piper example with the same archive), or run the spike
   on the reference machine. Then measure RTF over five runs and peak memory, and produce five WAV files for the owner.
+
+## Progress (2026-12-07, second pass): measurement blocked on phoneme symbols
+
+- The owner allowed a GPL phonemiser for measurement only (DEC-0046). `piper-phonemize` has no Windows wheel. `piper-tts` 1.9.0
+  was installed in a separate scratch environment and its `PiperVoice.phonemize` returns the phonemes.
+- The rhasspy model (`de_DE-thorsten-medium.onnx`, sha `fd270eb3...`) and the archive model (sha `2d98b40b...`) are different
+  files. The archive model is the one sherpa loaded.
+- The rhasspy voice uses multi-character phoneme symbols (for example `aɪ`). sherpa's Piper token reader accepts only
+  single-codepoint lines, and the archive `tokens.txt` drops those 14 symbols.
+- With the archive model, the same sentence ("Guten Morgen.") took 9.3 s to 18 s of audio. The Piper engine takes 0.99 s.
+  Those durations are not usable for RTF.
+- With the rhasspy model plus sherpa metadata added, sherpa rejects the `aɪ` token line.
+- **Next:** decide whether to split the multi-character symbols into a sequence of single codepoints the voice was not trained
+  on, or to get a sherpa-compatible export of this voice. The second option is the cleaner path. No RTF or memory figures exist yet.
