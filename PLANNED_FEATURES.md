@@ -1,39 +1,49 @@
-# StudyFrog open points
+# StudyFrog planned features
 
-Everything planned for phases M12 (`0.5.0`/`0.6.0`, including `EPIC-036`/`STORY-0114` and `EPIC-038`/`STORY-0124`), M13 (`0.7.0`), M14 (`0.8.0`), `EPIC-055` (local Ollama assistant), and v1.0.0 feature epics (`EPIC-056`–`EPIC-063`, plus `STORY-0208` of `EPIC-068`) is complete; what each release holds is in **[FEATURES.md](FEATURES.md)** and the release notes under `docs/`. For live issue statuses see **[BOARD.md](docs/planning/BOARD.md)** (601 of 625 issues done, 24 open across `EPIC-067` and `EPIC-068` as of 2026-11-23).
+What is built and released is in **[FEATURES.md](FEATURES.md)**. This page lists what is still open, as of 2026-12-07, from the generated board **[BOARD.md](docs/planning/BOARD.md)**: 9 in progress, 1 ready, 75 in the backlog and 749 closed, out of 834 items. Issue IDs link to their files. Statuses change often, so the board is the source of truth.
 
-These points are still open:
+## In progress
 
-| Issue | Status | What is open |
-| :--- | :--- | :--- |
-| [EPIC-067](docs/planning/issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md), [STORY-0201](docs/planning/issues/stories/STORY-0201-reference-runs-on-the-owners-machine-with-identity-recorded.md), [STORY-0203](docs/planning/issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) | `blocked` | Reference benchmark runs, 10-run idle spread measurement, and replacing provisional budgets in `BENCHMARKING.md` with measured baselines wait on the owner's local reference machine. |
-| [STORY-0202](docs/planning/issues/stories/STORY-0202-regression-rule-compare-two-runs-flag-only-real-large-changes.md), [TASK-0278](docs/planning/issues/tasks/TASK-0278-reference-run-script-repeated-invocations-medians-and-spread-rule.md) | `review` | Regression comparison rule (`bench-compare`) and reference-run script (`bench-reference.sh`) are built; waiting on full runs on the owner's machine and the release-check documentation (`TASK-0282`). |
-| [STORY-0204](docs/planning/issues/stories/STORY-0204-frame-time-measured-in-the-running-window.md), [STORY-0205](docs/planning/issues/stories/STORY-0205-allocations-in-render-loops-with-dhat-and-a-profile-of-the-slowest-screen.md), [TASK-0279](docs/planning/issues/tasks/TASK-0279-interleaved-paired-runs-of-two-builds.md), [TASK-0282](docs/planning/issues/tasks/TASK-0282-release-check-compares-the-reference-run-with-the-saved-baseline.md)–[TASK-0286](docs/planning/issues/tasks/TASK-0286-profile-the-slowest-screen-and-record-it.md) | `backlog` | Interleaved paired bench runs, pre-release benchmark comparison checklist, in-window frame-time capture on a 10k-note vault, `dhat` render-loop allocation tests, and profiling the slowest screen. |
-| [EPIC-068](docs/planning/issues/epics/EPIC-068-classroom-simulation-with-ai-teacher-and-students.md), [STORY-0209](docs/planning/issues/stories/STORY-0209-ai-teacher-and-simulated-student-lecture-orchestration.md)–[STORY-0211](docs/planning/issues/stories/STORY-0211-classroom-chat-ui-session-browser-and-assignment-workspace.md), [TASK-0289](docs/planning/issues/tasks/TASK-0289-lecture-grounding-context-budgeting-and-persona-prompts.md)–[TASK-0295](docs/planning/issues/tasks/TASK-0295-saved-classroom-sessions-browser-tests-and-control-hooks.md) | `backlog` | Classroom simulation (`STORY-0208` / `TASK-0287`–`0288` done): local/remote-model lecture chat with simulated teacher and students, user participation, individual & group task assignments, turn-in and grading. |
-
-## Completed features in Phase M13 (0.7.0)
-
-All planned epics, stories, and bug fixes for Phase M13 are built, verified, and released in `0.7.0`:
-- **Universal Item Linking & Comments (`EPIC-039`, `STORY-0135`)**: Wikilink expansions, Comments notebook tab, search filters.
-- **Intermittent Typed Active Recall (`EPIC-040`, `STORY-0136`)**: Setup sampling ratio, dynamic card view switching.
-- **System-Driven Architecture & Decoupled Services (`EPIC-041`)**: Vault lifecycle driven surveys and scans.
-- **Interactive AI Content Generation (`EPIC-042`, `STORY-0137`)**: Interactive intake interview prompts.
-- **Navigation, Profile & File Management UX Overhaul (`EPIC-043`, `STORY-0138`, `STORY-0139`, `STORY-0140`)**: Overhauled profile/vault switchers, file navigator dialogue, in-rehearsal comments drawer.
-- **Timetable Schedule Planner (`EPIC-044`, `STORY-0141`)**: Weekly recurring lectures and lessons with calendar projection.
-- **Calendar Daily & Weekly Schedule Views (`EPIC-044`, `STORY-0142`)**: 7-day hourly grid and single-day agendas.
-- **Macro Library Expansion & Escaping (`EPIC-045`, `STORY-0143`, `STORY-0144`)**: Extended macro tokens and `{#...}` escaping.
-- **Markdown List Syntax (`EPIC-046`, `STORY-0145`)**: `-`, `*`, numbers, and `a)`, `b.`, `c.` list markers.
-- **Breviceps Macrops Mascot Icon (`EPIC-047`, `STORY-0146`)**: Stylized vector-drawn rain frog icon across themes.
-- **Floating Burger Navigation (`EPIC-047`, `STORY-0147`)**: Research report and collapsible floating navigation FAB.
-- **ScriptRunner & Internal Automation API (`EPIC-048`, `STORY-0148`)**: In-app code editor, runner, stdout/stderr, and API spec.
-- **Bug Fixes**: BUG-0016 (calibration baseline), BUG-0017 (bold text visibility), BUG-0018 (code block indentations), BUG-0019 (notes stack membership optional), and in-rehearsal item editing with Again queue repositioning.
-
-## Completed features in Phase M14 (0.8.0)
-
-| Epic / Story | Summary |
+| Issue | What is open |
 | :--- | :--- |
-| **[EPIC-049](docs/planning/issues/epics/EPIC-049-expanded-scripting-environment-dsl-job-scheduling-and-execution-logging.md)** | **Expanded Scripting Environment, DSL, Job Scheduling & Logging:** Rebrand ScriptRunner to trademark-safe FrogScript Studio, evaluate lightweight DSL embedding, implement scheduled cron jobs and event-driven triggers, and provide dedicated internal stdout and stderr logging channels. |
-| ↳ **[STORY-0149](docs/planning/issues/stories/STORY-0149-rename-scriptrunner-to-avoid-trademark-conflicts.md)** | **Rename ScriptRunner (Trademark Safety):** Rebrand ScriptRunner across UI, code identifiers, and documentation to FrogScript / FrogScript Studio to prevent conflicts with Adaptavist. |
-| ↳ **[STORY-0150](docs/planning/issues/stories/STORY-0150-in-app-code-execution-console-and-dsl-research.md)** | **In-App Code Execution Console & DSL Research:** Interactive in-app console execution and comprehensive research evaluating zero-dependency embedded DSLs (e.g. Rhai) alongside Python IPC. |
-| ↳ **[STORY-0151](docs/planning/issues/stories/STORY-0151-scripting-ad-hoc-runs-scheduled-jobs-and-event-driven-triggers.md)** | **Ad-Hoc Runs, Scheduled Jobs & Event-Driven Triggers:** UI and service management for one-off ad-hoc runs, recurring cron schedules (`scripts.toml`), and reactive lifecycle hook bindings (`vault_opened`, `item_created`, `rehearsal_finished`). |
-| ↳ **[STORY-0152](docs/planning/issues/stories/STORY-0152-dedicated-internal-stdout-and-stderr-execution-logging.md)** | **Dedicated Internal stdout and stderr Logging:** Distinct ring buffers and visual presentation separating standard output from error diagnostics, with stream filtering and file export. |
+| [STORY-0322](docs/planning/issues/stories/STORY-0322-speech-to-text-integration-through-sherpa-onnx.md), [STORY-0324](docs/planning/issues/stories/STORY-0324-push-to-talk-button-and-transcript.md), [STORY-0325](docs/planning/issues/stories/STORY-0325-sherpa-onnx-runtime-download-and-windows-loading.md) | The code for speech-to-text dictation is merged. Still open: a timed 10-second answer on the reference machine, a German clip checked through the app, the Parakeet path on Windows, and a decision on how the Windows runtime libraries are found (DEC-0041). |
+| [STORY-0323](docs/planning/issues/stories/STORY-0323-push-to-talk-microphone-recording.md) | The recorder is built and its format is tested. Still open: a spoken-words check, a short-release check, and a disabled-microphone check on the reference machine. |
+| [STORY-0263](docs/planning/issues/stories/STORY-0263-research-stroke-format-and-recognition.md), [STORY-0267](docs/planning/issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) | Handwriting on PDF pages. The stroke format is chosen. Still open: a comparison of recognition options (CPU time and German and English accuracy), then converting handwriting to a reviewed note. |
+| [STORY-0203](docs/planning/issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) | Performance budgets are replaced by measurements on the owner's machine. Still open: the run-to-run spread measurement there. |
+| [EPIC-086](docs/planning/issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md), [TASK-0335](docs/planning/issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) | Internal work to reduce the stack the app needs in debug builds (BUG-0064). Part of it is done; the rest is listed in the task. Not user-visible. |
+
+## Ready
+
+- [EPIC-067](docs/planning/issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md): performance benchmarking and continuous improvement.
+
+## Backlog
+
+### Localization
+- [EPIC-087](docs/planning/issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md): all user-visible text comes from a translation catalogue, and each language ships once it is reviewed. The catalogue format must be recorded as a decision before any translation starts. There is no translation code yet.
+- Language stories, one per language, all in the backlog: English ([STORY-0274](docs/planning/issues/stories/STORY-0274-localize-studyfrog-into-english.md)), German ([STORY-0275](docs/planning/issues/stories/STORY-0275-localize-studyfrog-into-german.md)), French, Spanish, Italian, Portuguese, Dutch, Polish, Czech, Slovak, Hungarian, Romanian, Bulgarian, Greek, Swedish, Danish, Norwegian, Finnish, Russian, Ukrainian, Turkish, Arabic, Hebrew, Persian, Hindi, Bengali, Urdu, Chinese (Simplified and Traditional), Japanese, Korean, Vietnamese, Thai, Indonesian, Malay, Filipino, Swahili, Croatian, Serbian, Slovenian, Lithuanian, Latvian, Estonian, Catalan and Icelandic (STORY-0274 to STORY-0318). Each needs a native-speaker review.
+
+### Platforms and packaging
+- [EPIC-089](docs/planning/issues/epics/EPIC-089-cross-platform-build-gate-and-ci.md): the same checks pass on Windows, macOS and Linux.
+- [EPIC-090](docs/planning/issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md): control, IPC and child processes on each operating system.
+- [EPIC-091](docs/planning/issues/epics/EPIC-091-platform-paths-secrets-and-permissions.md): paths, secret files and permissions on each operating system.
+- [EPIC-092](docs/planning/issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md): installable Windows and macOS builds beside the Linux AppImage and tarball.
+- [TASK-0334](docs/planning/issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md): the hardware survey for macOS.
+
+### Voice and handwriting
+- [EPIC-083](docs/planning/issues/epics/EPIC-083-research-voice-handling-local-speech-models.md): research into local models for speech understanding and speech output.
+- [STORY-0270](docs/planning/issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md): a German read-aloud voice through sherpa-onnx. Waiting on the owner's listening check; the licence question is settled by DEC-0047.
+- [STORY-0268](docs/planning/issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md): opt-in cloud handwriting recognition under the provider rules.
+- [EPIC-084](docs/planning/issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md): a PDF editor with touch support and handwritten notes converted into Markdown.
+
+### Logging and quality
+- [GAP-002](docs/planning/issues/gaps/GAP-002-runtime-log-level-changes.md): change log levels in a running process. The proposal (DEC-0048) is on branch `gap-002-runtime-log-control` and awaits the owner.
+- [GAP-007](docs/planning/issues/gaps/GAP-007-redaction-by-name.md): redact log fields by name, not only by type.
+- [GAP-009](docs/planning/issues/gaps/GAP-009-files-over-the-150-line-limit.md): source files over the 150-line limit.
+- [GAP-010](docs/planning/issues/gaps/GAP-010-undocumented-top-level-items.md): top-level items without doc comments or source pages.
+
+### Interface and small items
+- [STORY-0273](docs/planning/issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md): ask whether to keep or discard when a create dialog is cancelled.
+- [STORY-0319](docs/planning/issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md): explain or rename the Achievements filter tabs.
+- TASK-0325 to TASK-0333: make the Rehearse setup, Homework, Reports, Achievements, Prompts, Settings, Help and Home panels use the full width.
+- [TASK-0327](docs/planning/issues/tasks/TASK-0327-errors-should-show-an-error-toast-notification.md): errors show a toast notification.
+- [BUG-0067](docs/planning/issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md): hovering the focus timer shows two hints.
