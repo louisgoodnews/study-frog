@@ -164,4 +164,8 @@ Option B) and is the first check.
 - **Listening:** five WAV files (`sentence-1.wav` to `sentence-5.wav`) are for the owner to listen to. Not yet heard.
 - **Go/no-go (speed and licence only, per the story):** speed passes on this machine (RTF 0.105). Licence is open: the
   phonemiser is GPL-3.0, so a product path cannot use it without a separate decision. The story remains `backlog`.
+- **Known quality limitation.** The Piper phoneme `aɪ` is a multi-character symbol. Through codepoint input it is split into `a`
+  and `ɪ`, which may sound wrong. It occurs in sentences 3, 4 and 5. The listening check must listen for it.
+- **Input shape confirmed.** Sherpa adds the `^`, `_` and `$` markers itself. Pass only the phoneme codepoints, one inner list
+  per sentence, as the measurements did.
 
