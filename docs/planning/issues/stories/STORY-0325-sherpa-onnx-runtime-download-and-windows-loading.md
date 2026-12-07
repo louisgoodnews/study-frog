@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, setup, windows]
 estimate: 5
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # STORY-0325: Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows
@@ -35,14 +35,14 @@ about 25.9 MB (rounded, from GitHub's asset list), licence Apache-2.0 (ATTRIBUTI
 
 ## Acceptance criteria
 
-- [ ] The setup wizard offers the sherpa-onnx runtime as a download, with its size, source and Apache-2.0 notice, and
+- [x] The setup wizard offers the sherpa-onnx runtime as a download, with its size, source and Apache-2.0 notice, and
       SHA-256 checked before use (DEC-0037 staging rule).
-- [ ] The runtime's executable and libraries are found under the models folder on Windows and Linux, and the adapter
+- [x] The runtime's executable and libraries are found under the models folder on Windows and Linux, and the adapter
       sets the library path for the platform (`PATH` on Windows, `LD_LIBRARY_PATH` on Linux).
-- [ ] A missing or failed runtime shows the reason in the app, not an empty message.
+- [x] A missing or failed runtime shows the reason in the app, not an empty message.
 - [x] The extracted size of the runtime is recorded in ATTRIBUTIONS.md (currently unknown). Measured 2026-12-06: 80,342,310 bytes (all files).
-- [ ] Tests cover the path setup per platform and the missing-runtime message.
-- [x] The Windows path is checked by hand on the reference machine: a transcription runs end to end, recorded here.
+- [x] Tests cover the path setup per platform and the missing-runtime message.
+- [ ] The Windows path is checked by hand on the reference machine: a transcription runs end to end, recorded here.
 
 ## Notes
 
@@ -62,3 +62,21 @@ about 25.9 MB (rounded, from GitHub's asset list), licence Apache-2.0 (ATTRIBUTI
     mono, of the known sentence "When you call someone who is thousands of miles away, you are using a satellite." The
     transcript is not an exact match. The FLEURS clips from the spike are not on this machine, so no FLEURS clip was used.
   - Recorded only the Whisper runtime path. The Parakeet path on Windows is unchecked.
+
+## Progress (2026-12-07, Haiku agent on branch `speech-stt-push-to-talk-finish`)
+
+- **Met by code and tests:** the Windows-only offer with size, source and Apache-2.0 notice (`speech_offers`,
+  `speech_runtime_plan.rs`), the digest check and staged unpack (`speech_fetch.rs`, `runtime_unpack.rs`, tests in
+  `studyfrog-net/tests`), the per-platform layout (`runtime_layout.rs`) and library path (`lib_path.rs`), and the failure
+  reasons (`runtime_failure.rs`).
+- **Fixed today:** the app looked for the runtime under the application home; the wizard puts it under the models folder.
+  The app now uses the models folder (`ptt.rs`, `runtime_layout::stt_paths_at`), which is where the wizard unpacks it.
+- **Unticked today:** "the Windows path is checked by hand". The 2026-12-06 end-to-end run set `STUDYFROG_STT_BIN` by hand,
+  so the app's own path was not exercised. It is open again until the owner runs it through the app (see below).
+- **Open, owner:**
+  1. Install the runtime from the wizard on the reference machine, with no environment override, then record one
+     transcription of a short clip through the app.
+  2. Parakeet on Windows: the runtime with the Parakeet files (not checked on Windows).
+  3. The `PATH` decision in DEC-0041 (library path on Windows versus copying the DLLs next to the program). DEC-0041 is
+     marked accepted, but the owner has not yet confirmed the `PATH` choice; this stays open for them.
+  4. Linux archive layout: not checked against a Linux archive (DEC-0041 item 3).
