@@ -51,10 +51,7 @@ fn each_tab_answers_with_its_figures() {
         assert_eq!(r["ok"], true, "{tab}: {r}");
         assert_eq!(r["result"]["tab"], tab, "{r}");
         assert!(r["result"]["reviews"].is_number(), "{tab}: {r}");
-        assert!(
-            r["result"]["figures"].is_object() || r["result"]["figures"].is_null(),
-            "{tab}: {r}"
-        );
+        assert!(r["result"]["figures"].is_object(), "{tab}: {r}");
     }
     let cognitive = ask(&mut e, "reports cognitive");
     assert!(
@@ -83,4 +80,47 @@ fn a_bare_reports_answers_the_tab_on_screen() {
     let r = ask(&mut e, "reports");
     assert_eq!(r["result"]["tab"], "workload", "{r}");
     assert!(r["result"]["figures"]["days"].is_array(), "{r}");
+}
+
+#[test]
+fn reports_bio_loads_persisted_bio_events() {
+    use studyfrog_core::bio::{BioEvent, BioKind};
+    use studyfrog_core::time::UnixMs;
+    use studyfrog_core::uid::Uid;
+
+    let (vault, logs) = (
+        sample_vault("ctl-reports-bio"),
+        temp_dir("ctl-reports-bio-logs"),
+    );
+    {
+        let _init = engine(&vault.path, &logs.path, policy_default());
+    }
+    let db_path = vault.path.join(".studyfrog/index.sqlite");
+    {
+        let conn = rusqlite::Connection::open(&db_path).unwrap();
+        studyfrog_store::bio::insert_bio_event(
+            &conn,
+            &BioEvent {
+                uid: Uid(901),
+                kind: BioKind::Drink,
+                at_ms: UnixMs(1_800_000_050_000),
+                end_ms: None,
+                label: Some("Water".to_owned()),
+                amount: Some("300 ml".to_owned()),
+                note: None,
+            },
+        )
+        .unwrap();
+    }
+    let mut e = engine(&vault.path, &logs.path, policy_default());
+    let r = ask(&mut e, "reports bio");
+    assert_eq!(r["ok"], true, "{r}");
+    assert_eq!(r["result"]["tab"], "bio", "{r}");
+    assert!(r["result"]["figures"].is_object(), "{r}");
+    assert_eq!(r["result"]["figures"]["events_count"], 1, "{r}");
+    assert_eq!(r["result"]["figures"]["drink_count_24h"], 1, "{r}");
+
+    let bare = ask(&mut e, "reports");
+    assert_eq!(bare["result"]["tab"], "bio", "{bare}");
+    assert_eq!(bare["result"]["figures"]["events_count"], 1, "{bare}");
 }

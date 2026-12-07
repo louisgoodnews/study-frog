@@ -17,7 +17,10 @@ use studyfrog_ui::theme_hue::hue_color;
 const TEXT: (f32, f32) = (75.0, 90.0);
 const TEXT_WEAK: (f32, f32) = (58.0, 75.0);
 const COLOURED_TEXT: (f32, f32) = (45.0, 60.0);
-const HEX_TINTS: [&str; 5] = ["#4A90E2", "#D9534F", "#2E8B57", "#000000", "#FFFFFF"];
+const HEX_TINTS: [&str; 11] = [
+    "#4A90E2", "#D9534F", "#2E8B57", "#000000", "#FFFFFF", "#FFFF00", "#00FF00", "#FF00FF",
+    "#00FFFF", "#FF0000", "#0000FF",
+];
 
 fn all_palettes() -> Vec<(String, bool, bool, Palette)> {
     let mut out = Vec::with_capacity(24);
@@ -67,6 +70,7 @@ fn plain_rehearsal_card_answer_text_meets_apca_targets() {
         for (name, c) in [
             ("accent", p.accent),
             ("success", p.success),
+            ("warning", p.warning),
             ("danger", p.danger),
         ] {
             check_apca(
@@ -114,6 +118,7 @@ fn tinted_rehearsal_card_answer_text_meets_apca_targets() {
             for (name, c) in [
                 ("accent", p.accent),
                 ("success", p.success),
+                ("warning", p.warning),
                 ("danger", p.danger),
             ] {
                 check_apca(

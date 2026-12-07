@@ -102,12 +102,9 @@ fn row_box(state: &State, item: &LibraryItem, ui: &mut egui::Ui, out: &mut Vec<M
 
 /// The row's tint from the item's colour (STORY-0097), readable with the list's text.
 fn row_fill(item: &LibraryItem, p: &crate::theme::Palette, dark: bool) -> Option<egui::Color32> {
-    crate::item_look::item_surface(
-        p.surface,
-        &[p.text, p.text_weak, p.accent],
-        item.color.as_deref(),
-        dark,
-    )
+    let texts = [p.text, p.text_weak, p.accent];
+    let hc = crate::item_look::is_high_contrast(p);
+    crate::item_look::item_surface(p.surface, &texts, item.color.as_deref(), dark, hc)
 }
 
 fn paint_fill(ui: &egui::Ui, fill: Option<egui::Color32>) {

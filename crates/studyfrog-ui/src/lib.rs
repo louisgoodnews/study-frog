@@ -104,6 +104,7 @@ pub mod image_ui;
 pub mod images;
 pub mod import_ui;
 pub mod item_look;
+pub mod item_look_apca;
 pub mod kanban;
 pub mod kanban_msg;
 pub mod learn_editor;

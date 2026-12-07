@@ -1103,8 +1103,6 @@ doc	crates/studyfrog-ui/src/import_ui.rs	import_clicked
 doc	crates/studyfrog-ui/src/import_ui.rs	imported
 doc	crates/studyfrog-ui/src/import_ui.rs	notice
 doc	crates/studyfrog-ui/src/import_ui.rs	stack_of
-doc	crates/studyfrog-ui/src/item_look.rs	apca_kept
-doc	crates/studyfrog-ui/src/item_look.rs	card_readable
 doc	crates/studyfrog-ui/src/item_look.rs	linear
 doc	crates/studyfrog-ui/src/item_look.rs	mix
 doc	crates/studyfrog-ui/src/kanban.rs	add
@@ -2323,7 +2321,6 @@ lines	crates/studyfrog-ui/src/graph.rs	204
 lines	crates/studyfrog-ui/src/help_edit.rs	204
 lines	crates/studyfrog-ui/src/help_ui.rs	200
 lines	crates/studyfrog-ui/src/history.rs	204
-lines	crates/studyfrog-ui/src/item_look.rs	175
 lines	crates/studyfrog-ui/src/kanban.rs	230
 lines	crates/studyfrog-ui/src/learn_editor.rs	215
 lines	crates/studyfrog-ui/src/learn_editor/edit.rs	209
@@ -3698,8 +3695,6 @@ page	crates/studyfrog-ui/src/import_ui.rs	import_clicked
 page	crates/studyfrog-ui/src/import_ui.rs	imported
 page	crates/studyfrog-ui/src/import_ui.rs	notice
 page	crates/studyfrog-ui/src/import_ui.rs	stack_of
-page	crates/studyfrog-ui/src/item_look.rs	apca_kept
-page	crates/studyfrog-ui/src/item_look.rs	card_readable
 page	crates/studyfrog-ui/src/item_look.rs	linear
 page	crates/studyfrog-ui/src/item_look.rs	mix
 page	crates/studyfrog-ui/src/kanban.rs	add

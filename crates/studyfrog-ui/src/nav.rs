@@ -50,7 +50,12 @@ fn screen_effects(state: &mut State, screen: Screen) -> Vec<Effect> {
         ],
         Screen::Reports => {
             let ask = crate::explorer_ui::refresh(state);
-            vec![Effect::Reports(EffectReports::BuildReports), ask]
+            let mut fx = vec![Effect::Reports(EffectReports::BuildReports), ask];
+            if state.explorer.tab == crate::explorer_ui::ReportTab::Bio {
+                state.bio.loaded = true;
+                fx.push(Effect::Browse(EffectBrowse::LoadBio));
+            }
+            fx
         }
         Screen::Settings => vec![
             Effect::Reports(EffectReports::BuildReports),
