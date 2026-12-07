@@ -8,9 +8,9 @@ have them created. The binding rule is in [rust.md](../rules/rust.md#standard-cr
 ```text
 Every project you develop must contain three standard crates, created under crates/:
 
-  crates/cli/
-  crates/debugging/
-  crates/logging/
+  crates/studyfrog-cli/
+  crates/studyfrog-debugging/
+  crates/studyfrog-logging/
 
 Create them before any feature work, and wire them into the root Cargo.toml as workspace members.
 Each one is its own package, named <project>-cli, <project>-debugging and <project>-logging. Each

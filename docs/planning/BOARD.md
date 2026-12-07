@@ -2,7 +2,7 @@
 
 # Board
 
-839 work items. Closed items stay in the Closed column so their resolution is visible.
+840 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (80)
 
@@ -107,7 +107,7 @@
 
 _None._
 
-## Closed (749)
+## Closed (750)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -856,6 +856,7 @@ _None._
 - [TASK-0318](issues/tasks/TASK-0318-epics-do-not-count-against-the-wip-limit.md) Epics do not count against the WIP limit · task · medium
 - [TASK-0336](issues/tasks/TASK-0336-record-the-sherpa-onnx-windows-size-in-attributions.md) Record the sherpa-onnx Windows size and the extracted-size gap in ATTRIBUTIONS.md · task · medium
 - [TASK-0339](issues/tasks/TASK-0339-split-the-wizard-update-module-under-150-lines.md) Split the wizard update module under 150 lines, with no behaviour change · task · medium
+- [TASK-0341](issues/tasks/TASK-0341-rename-the-standard-crate-directories-with-the-studyfrog-prefix.md) Rename the standard crate directories to studyfrog-cli, studyfrog-debugging and studyfrog-logging · task · medium
 - [GAP-005](issues/gaps/GAP-005-timing-as-span.md) Timing emits an event, not a span · gap · low
 - [GAP-011](issues/gaps/GAP-011-inline-unit-tests.md) Unit tests are inline instead of in each module's tests/ directory · gap · low
 

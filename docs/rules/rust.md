@@ -75,7 +75,7 @@ tests/                      crate-level integration tests (Cargo's directory)
 
 ## Standard crates
 
-- Every project MUST contain three standard crates under `crates/`: `crates/cli/`, `crates/debugging/` and `crates/logging/`. Each is a workspace member, named `<project>-cli`, `<project>-debugging` and `<project>-logging`. *(review)*
+- Every project MUST contain three standard crates under `crates/`: `crates/<project>-cli/`, `crates/<project>-debugging/` and `crates/<project>-logging/` (for StudyFrog: `studyfrog-cli`, `studyfrog-debugging`, `studyfrog-logging`). Each is a workspace member, named `<project>-cli`, `<project>-debugging` and `<project>-logging`. DEC-0051 superseded the directory prefix rule of DEC-0023. *(review)*
 - `cli` operates the whole application from the command line, for debugging and development.
 - `logging` provides structured console and file logging, configurable per file, module, crate and application.
 - `debugging` provides crash reports, invariants, timing, introspection and health checks, and does not change behaviour while off.

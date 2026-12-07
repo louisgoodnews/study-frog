@@ -34,6 +34,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Changed
 - Changed: the clock ticks run in place with `&mut State` (TASK-0335): `update::vault::tick` falls from 146,528 bytes to 560; `setup::mock_exam::clock::tick` (now `tick_in_place`) from 81,248 to 54,736; `run_clock::tick` (now `tick_in_place`) from 26,672 to 53,200, because the run's update still takes the state by value; `editor_save::tick` (now `tick_in_place`) from 26,608 to 72; behaviour unchanged.
+- Changed: the standard crate directories are `crates/studyfrog-cli`, `crates/studyfrog-debugging` and `crates/studyfrog-logging`, matching their package names (TASK-0341, DEC-0051); package names and imports are unchanged.
 - Changed: `State.rehearse` is boxed (`Box<Rehearse>`, 2800 B to 8 B): `State` falls from 16048 B to about 13.2 KB on the measuring machine (EPIC-086, DEC-0050); behaviour unchanged.
 - Changed: three more mock-exam, memory and planner-rehearse updates run in place with `&mut State` (TASK-0335): the format dialog (`setup::mock_exam::format_modal`, 147,568 bytes before), the memory game (`setup::memory::update`, 177,936 before, 32,240 after) and `planner_rehearse::memory` (144,960 before, 272 after); behaviour unchanged.
 - Changed: split 20 over-limit `studyfrog-rehearsal` source and test files under the 150-line limit (GAP-009); behaviour unchanged.
