@@ -62,3 +62,4 @@ As a learner answering a card aloud, I want to hold a button to speak my answer 
 ## Progress (2026-12-08, Windows machine checks)
 
 - **Machine checks (2026-12-08, Windows):** `rehearse speech press` is refused while no speech model is present, with the same message as the disabled button. Found: a freshly started instance keeps the button disabled until Settings is visited, because the speech probe runs only on navigating to Settings or the wizard (`nav.rs`). Not fixed. Not run: the second instance with no models (empty `STUDYFROG_HOME`), so the disabled button is not yet checked on screen. Status stays in-progress.
+- **Run 2 (2026-12-08, later):** the disabled button with no models is checked on screen: `enabled: false`, the message shown, and the press refused. The second instance was started with an empty home. Status stays in-progress for the owner's spoken checks.

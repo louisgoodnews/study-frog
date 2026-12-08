@@ -46,3 +46,17 @@ over Remote Control. No story box was ticked by this run; the owner records the 
 
 - The sherpa-onnx runtime is now in the app home (models folder). The app home has Parakeet and Whisper already.
 - The Kokoro voice and MiniLM downloads were shown but not clicked.
+
+## Run 2, second instance and short press (2026-12-08, later)
+
+- **PASS, STORY-0324, disabled button with no models.** A second instance with an empty `STUDYFROG_HOME` (no models, no
+  runtime), a vault with an answer card, and an answer run. `ui find "Hold to speak"` reports `enabled: false`. The screen
+  shows the button greyed out with "No speech model is downloaded yet. Download one in the setup, then it is used here."
+  `rehearse speech press` is refused with "the push-to-talk button is disabled: no speech model is present".
+  The instance's first-run wizard was finished through `wizard step skip` and the wizard's own Finish button.
+- **Inconclusive, STORY-0323, release within 0.1 s writes no file.** With the default home (models present), `press` and
+  `release` were sent as two protocol calls. No `cache/push-to-talk.wav` was left afterwards. The gap between the two calls
+  was not controlled or measured, so this does not show the 0.1 s threshold.
+- **Not possible from the protocol, needs the owner's permission:** a microphone capture of the clip (no loopback device is
+  set up; Stereo Mix or a virtual cable would change the audio setup), the privacy-off `Device` error (changes Windows
+  privacy settings), and a timed transcription of a real spoken answer (STORY-0322 item 7).
