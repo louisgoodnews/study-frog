@@ -1,0 +1,36 @@
+# Speech machine checks, 2026-12-08 (Windows 11, driven through the control protocol)
+
+Scope: the wizard, install and push-to-talk checks for STORY-0322 to STORY-0325, run on this Windows machine instead of
+the reference machine. The app was started normally (`studyfrog.exe`), and the checks were driven with
+`studyfrog.exe ctl` (the control protocol, `ui find`, `ui click`, `wizard`, `settle`). Computer-use was not available
+over Remote Control. No story box was ticked by this run; the owner records the hand checks.
+
+## Results
+
+- **PASS, STORY-0325, wizard offer before the click.** The MiniLM step lists the sherpa-onnx v2.0.3 runtime with its size
+  (27.2 MB), source (github.com), extracted size (80,342,310 bytes) and licence (Apache-2.0), before any download.
+- **PASS, STORY-0325, install through the wizard.** The wizard's own "Download (27.2 MB, github.com)" button was clicked.
+  The offer then shows "Installed in the models folder." The earlier 2026-12-07 check unpacked the runtime into a scratch
+  folder and set `STUDYFROG_STT_BIN` by hand; this run used the app's path, which the wizard now fills.
+- **Not checked here, STORY-0325.** Parakeet on Windows through the app, and the PATH decision in DEC-0041 (owner).
+- **Not run, STORY-0324, disabled push-to-talk button with no model.** Needs a vault with an answer-type card and a second
+  instance with no runtime. Not done in this run.
+- **Not run, STORY-0322 and STORY-0323, a timed transcription and device capture through the app.** Push-to-talk needs a
+  real press and hold on the microphone; the control protocol has no press-and-hold, so a click would record nothing
+  usable. The 2026-12-07 direct timings still stand: Parakeet 8.03 to 9.87 s for the 10.11 s clip (RTF 0.226 to 0.331,
+  wall clock including model load), and the transcript that failed on that clip is recorded in
+  `speech-machine-checks-2026-12-07.md`.
+
+## Left for the owner
+
+- Hold "Hold to speak", say an English sentence and a German one, release, and record the transcript, the model under it,
+  and whether the window stayed responsive (STORY-0324).
+- Record the microphone capture: hold about 2 s, say a sentence, play the WAV back; release within 0.1 s writes no file;
+  microphone privacy off gives a `Device` error (STORY-0323).
+- Time a 10-second answer through the app (STORY-0322 item 7).
+- Decide the `PATH` question in DEC-0041 (STORY-0325 item 3).
+
+## State left behind
+
+- The sherpa-onnx runtime is now in the app home (models folder). The app home has Parakeet and Whisper already.
+- The Kokoro voice and MiniLM downloads were shown but not clicked.
