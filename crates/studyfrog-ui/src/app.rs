@@ -1,11 +1,9 @@
 //! The eframe application: glue between the model, the worker and the window.
-use crate::effect::EffectVault;
 
 pub mod frame_times;
-
 use eframe::egui;
 
-use crate::effect::Effect;
+use crate::effect::{Effect, EffectVault};
 use crate::host::{Host, extensions_of};
 use crate::model::{Model, apply, frame};
 use crate::notify::log_new;
@@ -44,6 +42,8 @@ pub struct RunOptions {
     pub control: Option<crate::control_cmd::ControlPolicy>,
     /// Write a CSV of the frame times (`frame,screen,frame_us`) to this path on exit (`--frame-times`).
     pub frame_times: Option<std::path::PathBuf>,
+    /// The level rules of this instance, for the `log` control command (`None`: logging did not start).
+    pub log: Option<studyfrog_logging::LogHandle>,
 }
 
 /// Create the app and ask the worker for the saved settings.
@@ -68,9 +68,9 @@ pub fn app_new_with(ctx: egui::Context, options: RunOptions, host: Host) -> Stud
     model.state.app.appearance = saved;
     model.state.extensions = extensions_of(&host.registry);
     let events = crate::control_events::bus_new();
-    let control = options
-        .control
-        .and_then(|policy| crate::control_window::window_control_new(&ctx, policy, events.clone()));
+    let control = options.control.and_then(|policy| {
+        crate::control_window::window_control_new(&ctx, policy, events.clone(), options.log.clone())
+    });
     let window_ctx = control.as_ref().and_then(|c| c.ctx.clone());
     #[cfg(unix)]
     let runner = window_ctx

@@ -1,6 +1,6 @@
 # DEC-0048: A `log` control command changes the log directives of a running instance
 
-- **Status:** proposed (for owner decision; no code is written under this DEC yet)
+- **Status:** accepted (owner approved the direction on 2026-12-07; the implementation follows the design below)
 - **Date:** 2026-12-07
 - **Decided by:** agent (Claude Code, branch `gap-002-runtime-log-control`), for owner review
 - **Research:** `crates/studyfrog-ui/src/control_conn.rs`, `control_cmd.rs`, `control_socket/`, `control_stdio.rs`;
@@ -61,7 +61,9 @@ A new command and a new rule for who may send it are a new decision, so this DEC
 
 ## Decision
 
-Pending owner review. Until accepted, GAP-002 stays `in-progress`, and no `log` command is added.
+Accepted by the owner on 2026-12-07. The design above is implemented as written, with the proposed
+answers to the open questions: a script's socket gets no `log` access, `log set` also applies to a `--control-stdio`
+instance, and the directives last until the next restart (not persisted).
 
 ## Consequences
 

@@ -77,7 +77,7 @@ modules! {
     pub mod exec_log; pub mod exec_mark; pub mod exec_mcp; pub mod exec_pdf;
     pub mod exec_pdf_export; pub mod exec_pdf_items; pub mod exec_pdf_library; pub mod exec_plan;
     pub mod exec_profile; pub mod exec_prompts; pub mod exec_recall; pub mod exec_report_csv;
-    pub mod exec_run; pub mod exec_transfer; pub mod exec_worker;
+    pub mod exec_run; pub mod exec_transfer; pub mod exec_worker; pub mod control_log;
 }
 pub mod explorer_ui;
 pub mod focus_timer;

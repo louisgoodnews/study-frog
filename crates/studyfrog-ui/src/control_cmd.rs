@@ -94,6 +94,8 @@ pub enum Command {
     Wizard(wizard::WizardCmd),
     /// Read (and maybe follow) the console log.
     Logs(LogsQuery),
+    /// Show the log directives in force, or replace them (`log show`, `log set`; DEC-0048).
+    Log(crate::control_log::LogCmd),
     /// Stream lifecycle events of these kinds (all when empty) until the connection closes.
     Subscribe(Vec<String>),
     /// The recent notifications.
@@ -229,15 +231,6 @@ pub struct ExportArgs {
     pub scheduling: bool,
 }
 
-/// What `logs` asks for.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct LogsQuery {
-    /// How many of the last entries.
-    pub tail: usize,
-    /// Keep sending entries as they are written.
-    pub follow: bool,
-    /// Only entries at least this serious (`info`, `warn`, `error`).
-    pub level: Option<String>,
-}
+pub use crate::control_logs::LogsQuery;
 
 pub use crate::control_policy::{Class, ControlPolicy, allowed, class_of, policy_default};

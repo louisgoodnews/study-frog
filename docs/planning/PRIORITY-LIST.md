@@ -24,7 +24,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 16 | [EPIC-090](issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md) | Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS | epic | medium | - | backlog | - |
 | 17 | [EPIC-091](issues/epics/EPIC-091-platform-paths-secrets-and-permissions.md) | Platform paths, secret files and permissions: the application home, keys and private files on each OS | epic | medium | - | backlog | - |
 | 18 | [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) | Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball | epic | medium | - | backlog | - |
-| 19 | [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) | Log levels cannot be changed in a running process | gap | medium | - | open | - |
+| 19 | [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) | Log levels cannot be changed in a running process | gap | medium | - | planned | - |
 | 20 | [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) | Redaction works by type only, not by field name | gap | medium | - | open | - |
 | 21 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 699 source files are over the 150-line limit | gap | medium | - | open | - |
 | 22 | [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) | 2,534 top-level items have no doc comment or source page | gap | medium | - | open | - |

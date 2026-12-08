@@ -19,9 +19,7 @@ pub mod pdf;
 pub mod reports;
 pub mod ui;
 pub mod wizard;
-use crate::setup::Preset;
-use crate::state::Screen;
-use crate::transfer_types::Format;
+use crate::{setup::Preset, state::Screen, transfer_types::Format};
 
 /// The screen a word names, as the story and the sidebar call them.
 pub fn screen_by_name(name: &str) -> Option<Screen> {
@@ -183,6 +181,7 @@ fn two_words(words: &[String]) -> Result<Command, String> {
         "rehearse" => Command::Rehearse(rehearse(rest)?),
         "screenshot" => Command::Screenshot(arg(0, "PNG path")?.into()),
         "logs" => Command::Logs(logs_query(rest)?),
+        "log" => Command::Log(crate::control_log::parse(rest)?),
         "subscribe" | "events" => Command::Subscribe(rest.to_vec()),
         "export" => {
             let (flags, pos) = split_flags(rest, &["scheduling"])?;

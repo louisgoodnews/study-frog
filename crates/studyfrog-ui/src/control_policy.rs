@@ -72,6 +72,9 @@ pub fn class_of(cmd: &Command) -> Class {
             Class::Read
         }
         C::Rehearse(_) => Class::Write,
+        // Changes the process-wide log rules. The instance's own socket serves it without the
+        // policy; a script's proxy refuses it unless destructive commands are allowed (DEC-0048).
+        C::Log(crate::control_log::LogCmd::Set(_)) => Class::Destructive,
         _ => Class::Read,
     }
 }
