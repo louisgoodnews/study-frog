@@ -83,3 +83,4 @@ resampling and WAV writer are ours. Rejected: `rodio` (playback only), `hound` (
   2. Release within 0.1 s: no file is written (the code path is tested; the real hold is not).
   3. Windows privacy setting: microphone off, the recorder returns a `Device` error and the app says so.
 - The device capture criterion stays unticked until items 1 to 3 are recorded.
+- Machine checks (2026-12-07): docs/manual-checks/speech-machine-checks-2026-12-07.md. The owner's manual checks stay open.

@@ -57,3 +57,4 @@ As a learner answering a card aloud, I want to hold a button to speak my answer 
   Hold the "Hold to speak" button, say an English sentence and a German one, release, and record the transcript, the
   model named under it, and whether the window stayed responsive. Also check the disabled button with no model present.
   The criterion stays unticked until this is recorded.
+- Machine checks (2026-12-07): docs/manual-checks/speech-machine-checks-2026-12-07.md. The owner's manual checks stay open.

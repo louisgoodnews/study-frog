@@ -80,3 +80,4 @@ about 25.9 MB (rounded, from GitHub's asset list), licence Apache-2.0 (ATTRIBUTI
   3. The `PATH` decision in DEC-0041 (library path on Windows versus copying the DLLs next to the program). DEC-0041 is
      marked accepted, but the owner has not yet confirmed the `PATH` choice; this stays open for them.
   4. Linux archive layout: not checked against a Linux archive (DEC-0041 item 3).
+- Machine checks (2026-12-07): docs/manual-checks/speech-machine-checks-2026-12-07.md. The owner's manual checks stay open.

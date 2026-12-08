@@ -81,3 +81,4 @@ the runtime: sherpa-onnx as a child process. The chooser rules (`choice.rs`, STO
   2. A German clip through the app (Whisper, `language: de` card) and a read of the transcript. Record the words.
   3. A Parakeet run on Windows, once its files are installed by the wizard. The Parakeet path on Windows is unchecked.
 - **Not in CI:** the Linux gate (`clippy -D warnings`, tests on Linux) was not run on this Windows machine.
+- Machine checks (2026-12-07): docs/manual-checks/speech-machine-checks-2026-12-07.md. The owner's manual checks stay open.
