@@ -12,7 +12,7 @@ use crate::diary_msg::DiaryMsg;
 use crate::explorer_ui::ExplorerMsg;
 use crate::kanban_msg::BoardMsg;
 use crate::msg::Msg;
-use crate::state::Screen;
+use crate::state::{Screen, State};
 use crate::view::wizard::speech::SpeechMsg;
 use crate::view::wizard::types::WizardMsg;
 
@@ -80,15 +80,30 @@ fn reports(tab: Option<crate::explorer_ui::ReportTab>) -> Plan {
 }
 
 /// The plan for the board, diary and reports commands; any other command has an empty plan.
-pub fn plan(cmd: &Command) -> Result<Plan, String> {
+pub fn plan(state: &State, cmd: &Command) -> Result<Plan, String> {
     Ok(match cmd {
         Command::Board(c) => board(c)?,
         Command::Diary(c) => diary(c),
         Command::Reports(tab) => reports(*tab),
         Command::Audit | Command::Ollama(_) => vec![vec![ollama_check()]],
-        Command::Wizard(cmd) => wizard(cmd),
+        Command::Wizard(c) => wizard_checked(state, c)?,
         _ => Vec::new(),
     })
+}
+
+/// The plan of a wizard word, checked against the state: a speech download needs an index of the list the
+/// wizard shows (`wizard status` lists it), so any other index is refused and nothing is sent.
+pub fn wizard_checked(state: &State, cmd: &WizardCmd) -> Result<Plan, String> {
+    if let WizardCmd::Speech(SpeechOp::Download(index)) = cmd {
+        let listed = state.wizard.speech.len();
+        if *index >= listed {
+            return Err(format!(
+                "there is no speech model {index}; the wizard lists {listed} (indexes 0 to {})",
+                listed.saturating_sub(1)
+            ));
+        }
+    }
+    Ok(wizard(cmd))
 }
 
 /// The plan of one wizard word (STORY-0212, DEC-0053). The status is read, not planned. Each word sends the message

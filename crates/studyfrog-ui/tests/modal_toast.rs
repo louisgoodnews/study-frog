@@ -71,9 +71,10 @@ fn the_first_launch_shows_a_toast_instead_of_asking_for_a_path_and_clicking_it_o
         returning.state.toasts.is_empty(),
         "a known vault is simply opened"
     );
+    assert_eq!(fx.len(), 2, "the vault opens and the speech probe runs");
     assert_eq!(
-        fx,
-        [Effect::Vault(EffectVault::OpenVault("/v/notes".into()))]
+        fx[0],
+        Effect::Vault(EffectVault::OpenVault("/v/notes".into()))
     );
 }
 

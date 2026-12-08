@@ -6,6 +6,7 @@ use studyfrog_core::settings::{AppSettings, with_opened_vault};
 
 use crate::effect::Effect;
 use crate::state::{Notice, NoticeKind, Screen, State, VaultInfo};
+use crate::view::wizard::types::WizardEffect;
 
 pub(crate) fn notice(kind: NoticeKind, text: impl Into<String>) -> Option<Notice> {
     Some(Notice {
@@ -43,7 +44,7 @@ pub(crate) fn started(
         library,
         ..state
     });
-    match last {
+    let (state, mut effects) = match last {
         Some(path) => open(state, path),
         None => (
             State {
@@ -52,7 +53,10 @@ pub(crate) fn started(
             },
             Vec::new(),
         ),
-    }
+    };
+    // The speech probe runs at start-up too, so push-to-talk is ready without a visit to Settings (STORY-0323).
+    effects.push(Effect::Wizard(WizardEffect::Probe));
+    (state, effects)
 }
 
 pub(crate) fn open_typed_path(state: State) -> (State, Vec<Effect>) {

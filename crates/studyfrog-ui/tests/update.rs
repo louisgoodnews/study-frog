@@ -49,21 +49,20 @@ fn starting_with_a_remembered_vault_opens_it() {
         Msg::Vault(MsgVault::Started { app, error: None }),
     );
     assert_eq!((s.path_input.as_str(), s.opening), ("/v/notes", true));
+    assert_eq!(fx.len(), 2, "the vault opens and the speech probe runs");
     assert_eq!(
-        fx,
-        [Effect::Vault(EffectVault::OpenVault("/v/notes".into()))]
+        fx[0],
+        Effect::Vault(EffectVault::OpenVault("/v/notes".into()))
     );
-    assert_eq!(
-        update(
-            State::default(),
-            Msg::Vault(MsgVault::Started {
-                app: AppSettings::default(),
-                error: None
-            })
-        )
-        .1,
-        []
+    assert_eq!(format!("{:?}", fx[1]), "Wizard(Probe)");
+    let (_, fresh) = update(
+        State::default(),
+        Msg::Vault(MsgVault::Started {
+            app: AppSettings::default(),
+            error: None,
+        }),
     );
+    assert_eq!(format!("{fresh:?}"), "[Wizard(Probe)]");
 }
 
 #[test]
@@ -75,7 +74,7 @@ fn unreadable_app_settings_are_reported_but_not_fatal() {
             error: Some("bad".into()),
         }),
     );
-    assert!(fx.is_empty() && s.screen == Screen::Welcome);
+    assert!(s.screen == Screen::Welcome && format!("{fx:?}") == "[Wizard(Probe)]");
     let n = s.notice.unwrap();
     assert_eq!(n.kind, NoticeKind::Error);
     assert!(n.text.contains("bad"));

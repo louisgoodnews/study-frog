@@ -199,6 +199,6 @@ pub fn plan_for(state: &State, cmd: &Command) -> Result<Plan, String> {
             Msg::Modal(ModalMsg::Close),
             Msg::Modal(ModalMsg::Discard),
         ]]),
-        other => screens::plan(other),
+        other => screens::plan(state, other),
     }
 }
