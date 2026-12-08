@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, setup, windows]
 estimate: 5
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # STORY-0325: Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows
@@ -81,3 +81,7 @@ about 25.9 MB (rounded, from GitHub's asset list), licence Apache-2.0 (ATTRIBUTI
      marked accepted, but the owner has not yet confirmed the `PATH` choice; this stays open for them.
   4. Linux archive layout: not checked against a Linux archive (DEC-0041 item 3).
 - Machine checks (2026-12-07): docs/manual-checks/speech-machine-checks-2026-12-07.md. The owner's manual checks stay open.
+
+## Progress (2026-12-08, Windows machine checks)
+
+- **Machine checks (2026-12-08, Windows):** the wizard's runtime offer lists the sherpa-onnx v2.0.3 runtime with its size, source, extracted size and licence before any download (PASS). The install through the wizard's own button succeeded and the offer shows "Installed in the models folder" (PASS). Still open: Parakeet on Windows through the app, and the `PATH` decision in DEC-0041 (owner). Record: docs/manual-checks/speech-machine-checks-2026-12-08.md. Status stays in-progress.

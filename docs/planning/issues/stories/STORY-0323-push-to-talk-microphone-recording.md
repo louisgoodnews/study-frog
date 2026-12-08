@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, audio]
 estimate: 5
 created: 2026-12-05
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # STORY-0323: Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter
@@ -84,3 +84,7 @@ resampling and WAV writer are ours. Rejected: `rodio` (playback only), `hound` (
   3. Windows privacy setting: microphone off, the recorder returns a `Device` error and the app says so.
 - The device capture criterion stays unticked until items 1 to 3 are recorded.
 - Machine checks (2026-12-07): docs/manual-checks/speech-machine-checks-2026-12-07.md. The owner's manual checks stay open.
+
+## Progress (2026-12-08, Windows machine checks)
+
+- **Machine checks (2026-12-08, Windows, through the control protocol):** the record reply now reports the recording's level (samples, peak, RMS). An 11 s hold captured silence (181,440 samples, peak 7), so the capture check is not yet a pass. Not run: release within 0.1 s writes no file; microphone privacy off gives a `Device` error. Record: docs/manual-checks/speech-machine-checks-2026-12-08.md. Status stays in-progress.

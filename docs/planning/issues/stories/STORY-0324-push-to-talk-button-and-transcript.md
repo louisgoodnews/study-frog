@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, ui]
 estimate: 5
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # STORY-0324: Push-to-talk button: record while held, transcribe with the chosen model, show the transcript
@@ -58,3 +58,7 @@ As a learner answering a card aloud, I want to hold a button to speak my answer 
   model named under it, and whether the window stayed responsive. Also check the disabled button with no model present.
   The criterion stays unticked until this is recorded.
 - Machine checks (2026-12-07): docs/manual-checks/speech-machine-checks-2026-12-07.md. The owner's manual checks stay open.
+
+## Progress (2026-12-08, Windows machine checks)
+
+- **Machine checks (2026-12-08, Windows):** `rehearse speech press` is refused while no speech model is present, with the same message as the disabled button. Found: a freshly started instance keeps the button disabled until Settings is visited, because the speech probe runs only on navigating to Settings or the wizard (`nav.rs`). Not fixed. Not run: the second instance with no models (empty `STUDYFROG_HOME`), so the disabled button is not yet checked on screen. Status stays in-progress.

@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, runtime]
 estimate: 8
 created: 2026-12-05
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # STORY-0322: Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx
@@ -82,3 +82,7 @@ the runtime: sherpa-onnx as a child process. The chooser rules (`choice.rs`, STO
   3. A Parakeet run on Windows, once its files are installed by the wizard. The Parakeet path on Windows is unchecked.
 - **Not in CI:** the Linux gate (`clippy -D warnings`, tests on Linux) was not run on this Windows machine.
 - Machine checks (2026-12-07): docs/manual-checks/speech-machine-checks-2026-12-07.md. The owner's manual checks stay open.
+
+## Progress (2026-12-08, Windows machine checks)
+
+- **Machine checks (2026-12-08, Windows, through the control protocol):** `rehearse speech press|release|record <seconds>` added (commit 2db81966). An 11 s hold while the 10 s clip played out loud captured silence (peak 7, RMS 0.20), so the transcript was empty. The criterion 7 timing is still open: the clip has to reach the microphone. Record: docs/manual-checks/speech-machine-checks-2026-12-08.md. Status stays in-progress; the owner's boxes are unchanged.
