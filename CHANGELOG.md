@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: the setup wizard can be run through the control protocol (`STORY-0212`, DEC-0053): `wizard start`, `wizard finish`, `wizard minilm download`, `wizard ollama pull`, `wizard speech choose parakeet|whisper` and `wizard speech download <index>`; `wizard status` lists the speech items with their index and state. A download starts only from its own word.
 - Added: `rehearse speech press|release|record <seconds>` on the control protocol press and release the push-to-talk button of the open run, or hold it for 0.5 to 60 seconds and answer with the transcript, the timings and the recording's level (samples, peak, rms), so the speech checks of `STORY-0322` and `STORY-0323` run without a physical hold; a press is refused while no speech model is present (`STORY-0324`).
 - Added: research on PDF ink storage and handwriting recognition (`STORY-0263`, DEC-0047, ADR 0018 proposed): the stroke sidecar `name.pdf.ink.toml` is confirmed and its as-built schema recorded; no recogniser is chosen until CPU time and German and English accuracy are measured.
 - Added: `log show` and `log set <directives>` on the control protocol change the log levels of a running instance without a restart (`GAP-002`, DEC-0048): the directives use the `log parse` syntax, a bad one changes nothing, and the rules last until the next restart. A script's socket cannot use them, and a headless `--control-stdio` instance accepts them.

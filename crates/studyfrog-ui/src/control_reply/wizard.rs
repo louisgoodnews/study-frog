@@ -27,7 +27,30 @@ pub fn status_json(state: &State) -> Result<Value, String> {
         "open": state.wizard.open,
         "current": name_of(flow::current(&current)),
         "steps": steps,
+        "speech": speech_value(state),
+        "chosen_speech_model": studyfrog_speech::choice::model_name(crate::speech_choice::chosen_of(&state.app)),
+        "minilm": { "downloading": state.wizard.downloading, "error": state.wizard.download_error },
+        "ollama_pull": { "pulling": state.wizard.pulling, "error": state.wizard.pull_error },
     }))
+}
+
+/// The speech downloads the wizard lists, in the order `wizard speech download <index>` takes.
+fn speech_value(state: &State) -> Vec<Value> {
+    state
+        .wizard
+        .speech
+        .iter()
+        .enumerate()
+        .map(|(index, item)| {
+            json!({
+                "index": index,
+                "title": item.plan.title,
+                "installed": item.installed,
+                "downloading": item.downloading,
+                "error": item.error,
+            })
+        })
+        .collect()
 }
 
 fn status_word(status: Status) -> &'static str {

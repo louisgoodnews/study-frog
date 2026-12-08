@@ -6,13 +6,14 @@ use crate::msg::MsgVault;
 use crate::control_cmd::Command;
 use crate::control_cmd::board::BoardCmd;
 use crate::control_cmd::diary::{DiaryCmd, DiaryNew};
-use crate::control_cmd::wizard::{StepOp, WizardCmd};
+use crate::control_cmd::wizard::{SpeechOp, StepOp, WizardCmd};
 use crate::control_plan::Plan;
 use crate::diary_msg::DiaryMsg;
 use crate::explorer_ui::ExplorerMsg;
 use crate::kanban_msg::BoardMsg;
 use crate::msg::Msg;
 use crate::state::Screen;
+use crate::view::wizard::speech::SpeechMsg;
 use crate::view::wizard::types::WizardMsg;
 
 fn open(screen: Screen) -> Vec<Msg> {
@@ -85,17 +86,30 @@ pub fn plan(cmd: &Command) -> Result<Plan, String> {
         Command::Diary(c) => diary(c),
         Command::Reports(tab) => reports(*tab),
         Command::Audit | Command::Ollama(_) => vec![vec![ollama_check()]],
-        Command::Wizard(WizardCmd::Step(op)) => vec![vec![wizard_step(*op)]],
+        Command::Wizard(cmd) => wizard(cmd),
         _ => Vec::new(),
     })
 }
 
-/// The local-model setup's check of this computer and Ollama (STORY-0206); the answer reads it.
-fn ollama_check() -> Msg {
-    crate::agent_types::ollama::msg(crate::agent_types::ollama::OllamaMsg::Refresh)
+/// The plan of one wizard word (STORY-0212, DEC-0053). The status is read, not planned. Each word sends the message
+/// its own button sends.
+fn wizard(cmd: &WizardCmd) -> Plan {
+    let msg = match cmd {
+        WizardCmd::Status => return Vec::new(),
+        WizardCmd::Step(op) => wizard_step(*op),
+        WizardCmd::Start => Msg::Wizard(WizardMsg::Start),
+        WizardCmd::Finish => Msg::Wizard(WizardMsg::Finish),
+        WizardCmd::Minilm => Msg::Wizard(WizardMsg::ConfirmMinilm),
+        WizardCmd::Pull => Msg::Wizard(WizardMsg::ConfirmPull),
+        WizardCmd::Speech(SpeechOp::Choose(model)) => Msg::Vault(MsgVault::SetSpeechModel(*model)),
+        WizardCmd::Speech(SpeechOp::Download(index)) => {
+            Msg::Wizard(WizardMsg::Speech(SpeechMsg::Confirm(*index)))
+        }
+    };
+    vec![vec![msg]]
 }
 
-/// A move of the setup wizard, as the message its own buttons send (STORY-0212). No step starts a download.
+/// A move of the setup wizard, as the message its own buttons send (STORY-0212).
 fn wizard_step(op: StepOp) -> Msg {
     studyfrog_logging::info!("wizard step command received: {:?}", op);
     Msg::Wizard(match op {
@@ -104,4 +118,9 @@ fn wizard_step(op: StepOp) -> Msg {
         StepOp::Skip => WizardMsg::Skip,
         StepOp::Goto(step) => WizardMsg::Goto(step),
     })
+}
+
+/// The local-model setup's check of this computer and Ollama (STORY-0206); the answer reads it.
+fn ollama_check() -> Msg {
+    crate::agent_types::ollama::msg(crate::agent_types::ollama::OllamaMsg::Refresh)
 }
