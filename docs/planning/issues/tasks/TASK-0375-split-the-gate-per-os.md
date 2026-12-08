@@ -49,4 +49,5 @@ When closed: the passing run IDs and head commits.
 
 ## Notes
 
-- The dry run of `gate-linux.ps1` was not exercised against a real push yet.
+- `gate-linux.ps1` was checked for parse errors and its refusal of a dirty tree. It has not dispatched a real run yet. The dispatch needs a pushed feature branch, not `main` (DEC-0044).
+- Cross-target clippy (`--target x86_64-unknown-linux-gnu`) cannot run on Windows: `libsqlite3-sys` needs a Linux C cross-compiler.

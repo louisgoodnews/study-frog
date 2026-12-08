@@ -14,7 +14,10 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
   and FrogScript automation.
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, planning checks via `scripts/planning/planning.py`).
 
-## Active work (2026-12-07)
+## Active work (2026-12-08)
+- **Branches (2026-12-08):** every local and origin branch is merged into `main` (`main` at `afea666c`, pushed). The 14 `gap-009-*` branches and `v1/homework-and-import-hub` were recorded with `git merge -s ours`, because their content was already in `main` or superseded. Only `origin/main` remains on origin. Local agent worktrees are removed.
+- **Gate (TASK-0375, in progress):** `scripts/check.ps1` passes end to end on Windows (2026-12-08). It pins Git Bash and batches rustfmt for `studyfrog-ui`. `scripts/gate-linux.ps1` dispatches `ci.yml` for a pushed branch. The Linux gate is not yet run for this commit: dispatch it with `scripts/gate-linux.ps1` and record the run ID here.
+- **Open for the owner:** the `v1/homework-and-import-hub` branch was recorded as superseded, not merged. `main` keeps its own homework and import code from 1.0.0. Confirm nothing in the branch is still needed.
 - **Main:** the GAP-009 crate burn-down is merged (md, script, app, pdf, report, core, service source and tests, store, agent, achieve, calendar, config, graph, net, rehearsal), and CI passes on main. The footer on `e0bcd277` now reads `Refs: EPIC-090` (main was force-pushed, 2026-12-07).
 - **Decisions:** DEC-0043 (eSpeak-ng data accepted as Apache-2.0, for STORY-0270). DEC-0044 (agents verify the Linux gate with a CI dispatch run, for GAP-012). DEC-0045 (read-aloud English only; German and unset-language cards are disabled, pending its commit on `feat/story-0272-german-rule`).
 - **Closed:** BUG-0068 `wont-fix` (no NVIDIA hardware available). BUG-0070 stays `fixed`, but its Windows GUI check was not completed (the desktop locked during the run); the note is on `docs/bug-0070-gui-check`.
