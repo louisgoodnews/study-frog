@@ -1,6 +1,6 @@
 # DEC-0025: Redact sensitive fields by name before they reach a sink
 
-- **Status:** proposed (for owner review; nothing is built yet)
+- **Status:** accepted. Accepted by the owner 2026-12-07 (implementation tracked in GAP-007)
 - **Date:** 2026-12-04
 - **Decided by:** agent (Claude Code session on `merge/agentic-starter`), pending owner acceptance
 - **Research:** the current `Redacted<T>` wrapper in `crates/logging/src/redact.rs`; `tracing`'s

@@ -4,7 +4,7 @@
 
 842 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (82)
+## Backlog (81)
 
 - [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) Implement a hardware survey for macOS · task · high
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
@@ -21,7 +21,6 @@
 - [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) Inline images in item Markdown · epic · medium
 - [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) Image editor inside the application · epic · medium
 - [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
-- [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) Redaction works by type only, not by field name · gap · medium
 - [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 699 source files are over the 150-line limit · gap · medium
 - [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) 2,534 top-level items have no doc comment or source page · gap · medium
 - [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules · story · medium
@@ -109,7 +108,7 @@
 
 _None._
 
-## Closed (750)
+## Closed (751)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -276,6 +275,7 @@ _None._
 - [GAP-003](issues/gaps/GAP-003-config-from-file-and-flags.md) Logging configuration cannot be loaded from a file or from cli flags · gap · medium
 - [GAP-004](issues/gaps/GAP-004-spans-and-context.md) Spans and context are not re-exported by the logging crate · gap · medium
 - [GAP-006](issues/gaps/GAP-006-crash-report-content.md) Crash reports omit the redacted configuration and recent log lines · gap · medium
+- [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) Redaction works by type only, not by field name · gap · medium
 - [GAP-012](issues/gaps/GAP-012-workspace-does-not-build-on-windows.md) The workspace does not build on Windows, so the gate cannot run there · gap · medium
 - [STORY-0001](issues/stories/STORY-0001-workspace-skeleton.md) Workspace skeleton · story · medium
 - [STORY-0002](issues/stories/STORY-0002-guardrail-scripts.md) Guardrail scripts · story · medium

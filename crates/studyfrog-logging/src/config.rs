@@ -54,6 +54,10 @@ pub struct LogConfig {
     pub console: bool,
     /// The file sink, when enabled.
     pub file: Option<FileConfig>,
+    /// Field names whose values every sink prints as the placeholder, such as `token`.
+    /// Matching is exact and ignores ASCII case. Empty by default.
+    #[serde(default)]
+    pub redact: Vec<String>,
 }
 
 impl Default for LogConfig {
@@ -64,6 +68,7 @@ impl Default for LogConfig {
             format: Format::Human,
             console: true,
             file: None,
+            redact: Vec::new(),
         }
     }
 }

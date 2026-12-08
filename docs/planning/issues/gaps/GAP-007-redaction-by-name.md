@@ -2,8 +2,8 @@
 id: GAP-007
 type: gap
 title: "Redaction works by type only, not by field name"
-status: open
-resolution: null
+status: resolved
+resolution: delivered
 priority: medium
 area: logging
 epic: EPIC-085
@@ -14,11 +14,11 @@ blocks: []
 relates_to: [GAP-006]
 duplicate_of: null
 references: []
-commits: []
+commits: [1bee03e3, dcac69a4]
 pull_requests: []
 labels: [crate-logging]
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-07
 ---
 
 # GAP-007: Redaction works by type only, not by field name
@@ -37,4 +37,4 @@ A forgotten wrapper leaks a secret into the logs.
 
 ## Resolution
 
-Open. The options are recorded in DEC-0025 (proposed, 2026-12-04): a field-name list in `LogConfig`, applied by a custom field formatter in each sink. Nothing is built; the decision needs owner acceptance first.
+Delivered. DEC-0025 accepted by the owner on 2026-12-07 (commit 1bee03e3). The field-name list is `LogConfig::redact`; the human sink uses a custom `FormatFields` and the JSON sink a custom event formatter, in `crates/logging/src/redact/`. Verified with `cargo test -p studyfrog-logging` and `-p studyfrog-cli` on Windows (the Linux gate not run). Recent-lines buffer: it stores only the message text, so no named field reaches it; a secret written into a message string is not covered by this item.

@@ -17,3 +17,12 @@ fn debug_prints_the_placeholder_and_never_the_value() {
 fn clones_compare_equal() {
     assert_eq!(Redacted(1), Redacted(1).clone());
 }
+
+mod sinks;
+
+#[test]
+fn a_listed_name_matches_regardless_of_case() {
+    let names = ["token".to_string()];
+    assert!(super::names::is_listed(&names, "TOKEN"));
+    assert!(!super::names::is_listed(&names, "tokens"));
+}
