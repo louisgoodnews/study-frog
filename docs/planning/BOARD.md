@@ -2,7 +2,7 @@
 
 # Board
 
-847 work items. Closed items stay in the Closed column so their resolution is visible.
+848 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (85)
 
@@ -96,7 +96,7 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (9)
+## In Progress (10)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -107,6 +107,7 @@
 - [STORY-0324](issues/stories/STORY-0324-push-to-talk-button-and-transcript.md) Push-to-talk button: record while held, transcribe with the chosen model, show the transcript · story · high
 - [STORY-0325](issues/stories/STORY-0325-sherpa-onnx-runtime-download-and-windows-loading.md) Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows · story · high
 - [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) Convert the 51 functions over 100 KB to in-place state updates · task · high
+- [TASK-0375](issues/tasks/TASK-0375-split-the-gate-per-os.md) Split the gate per OS: Windows pins Git Bash, Linux gate dispatched from a script · task · high
 
 ## Blocked (1)
 

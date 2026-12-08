@@ -1,11 +1,11 @@
 //! Tests of a sidecar process's lifecycle: the stdin watchdog and the kill.
 
+use super::helper;
+use super::support::port_probe_guard;
 use studyfrog_agent::sidecar_process::{
     close_stdin, is_process_alive, is_sidecar_process_alive, kill_sidecar_process,
     spawn_sidecar_process, wait_for_process_exit,
 };
-use super::helper;
-use super::support::port_probe_guard;
 
 #[test]
 fn test_stdin_watchdog_termination() {

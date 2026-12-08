@@ -25,12 +25,23 @@ function Invoke-Gate([string]$File, [string[]]$Arguments) {
     if ($LASTEXITCODE -ne 0) { throw "failed: $File $($Arguments -join ' ') (exit $LASTEXITCODE)" }
 }
 
-# `cargo fmt --all` passes every file on one command line, which is too long on Windows (os error 206).
+# `cargo fmt` passes every target root on one command line, which exceeds the Windows limit (os error 206)
+# for studyfrog-ui (305 roots). Run rustfmt on the roots in batches; rustfmt follows `mod` declarations itself.
 function Invoke-FmtWorkspace {
     $metadata = (cargo metadata --no-deps --format-version 1) | ConvertFrom-Json
     foreach ($package in $metadata.packages) {
-        Invoke-Gate cargo @('fmt', '-p', $package.name, '--check')
+        $roots = @($package.targets | ForEach-Object { $_.src_path } | Sort-Object -Unique)
+        for ($i = 0; $i -lt $roots.Count; $i += 50) {
+            $batch = $roots[$i..([Math]::Min($i + 49, $roots.Count - 1))]
+            Invoke-Gate rustfmt (@('--check', '--edition', $package.edition) + $batch)
+        }
     }
+}
+
+# The bash scripts run under Git Bash. A bare `bash` can resolve to the WSL launcher on Windows, so use Git Bash's path first.
+$Bash = 'bash'
+foreach ($gitBash in "$env:ProgramFiles\Git\bin\bash.exe", "${env:ProgramFiles(x86)}\Git\bin\bash.exe") {
+    if (Test-Path $gitBash) { $Bash = $gitBash; break }
 }
 
 $Tool = 'tools/repo-lint/Cargo.toml'
@@ -41,8 +52,8 @@ Invoke-Gate cargo @('clippy', '-q', '--manifest-path', $Tool, '--', '-D', 'warni
 Step 'repo-lint tests';                Invoke-Gate cargo @('test', '-q', '--manifest-path', $Tool)
 Step 'cargo clippy -D warnings';       Invoke-Gate cargo @('clippy', '--workspace', '--all-targets', '--', '-D', 'warnings')
 Step 'cargo test';                     Invoke-Gate cargo @('test', '--workspace')
-Step 'dependency direction';           Invoke-Gate bash @('scripts/check-deps.sh')
-Step 'no inherent impl blocks';        Invoke-Gate bash @('scripts/check-impls.sh')
+Step 'dependency direction';           Invoke-Gate $Bash @('scripts/check-deps.sh')
+Step 'no inherent impl blocks';        Invoke-Gate $Bash @('scripts/check-impls.sh')
 Step 'planning items + views';         Invoke-Gate $Py @('scripts/planning/planning.py', 'check')
 Invoke-Gate $Py @('-m', 'unittest', 'discover', '-s', 'scripts/planning', '-p', 'test_*.py')
 Step 'source: 150 lines, docs, pages'; Invoke-Gate $Py @('scripts/source/check_source.py')

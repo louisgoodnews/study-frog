@@ -15,6 +15,9 @@
 
 ## How to run them
 
-- `scripts/check.sh` runs the full local check. It MUST pass before a PR is opened. *(review)*
+- `scripts/check.sh` runs the full local check on Linux. It MUST pass before a PR is opened. *(review)*
+- On Windows, `scripts/check.ps1` runs the same steps; its bash scripts run under Git Bash. Its pass is necessary but not sufficient. *(review)*
+- The Linux gate runs only in CI. Dispatch it for a pushed feature branch with `scripts/gate-linux.ps1` and record the run ID and head commit (DEC-0044). *(CI)*
+- Windows does not compile the `cfg(unix)` code or run the Unix-only tests, so those are covered only by the Linux gate. *(review)*
 - Tests MUST NOT depend on network access, wall-clock time, or the order in which they run. *(review)*
 - Tests that write files MUST use a temporary directory and clean up after themselves. *(review)*
