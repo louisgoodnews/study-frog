@@ -96,7 +96,7 @@
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 - [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
 
-## In Progress (10)
+## In Progress (9)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -107,13 +107,12 @@
 - [STORY-0324](issues/stories/STORY-0324-push-to-talk-button-and-transcript.md) Push-to-talk button: record while held, transcribe with the chosen model, show the transcript · story · high
 - [STORY-0325](issues/stories/STORY-0325-sherpa-onnx-runtime-download-and-windows-loading.md) Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows · story · high
 - [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) Convert the 51 functions over 100 KB to in-place state updates · task · high
-- [TASK-0375](issues/tasks/TASK-0375-split-the-gate-per-os.md) Split the gate per OS: Windows pins Git Bash, Linux gate dispatched from a script · task · high
 
 ## Blocked (1)
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (751)
+## Closed (752)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -133,6 +132,7 @@
 - [TASK-0337](issues/tasks/TASK-0337-add-the-kokoro-voice-file-to-the-setup-download-list.md) Add the Kokoro voice file to the setup download list, alongside the other models · task · high
 - [TASK-0338](issues/tasks/TASK-0338-decide-whisper-small-int8-or-fp32-for-first-release.md) Decide Whisper small int8 or fp32 for the first release, from the int8 quality measurement · task · high
 - [TASK-0340](issues/tasks/TASK-0340-load-downloaded-speech-models-from-the-wizard-folder.md) Make the speech-to-text adapter read the folders the wizard downloads speech models into · task · high
+- [TASK-0375](issues/tasks/TASK-0375-split-the-gate-per-os.md) Split the gate per OS: Windows pins Git Bash, Linux gate dispatched from a script · task · high
 - [BUG-0001](issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used · bug · medium
 - [BUG-0002](issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge · bug · medium
 - [BUG-0003](issues/bugs/BUG-0003-create-dialog-header-is-crowded-when-the-dialog-is-small.md) Create dialog header is crowded when the dialog is small · bug · medium
