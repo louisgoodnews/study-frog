@@ -4,6 +4,7 @@
 //! The child processes are this test binary running the `os::helper_child` test with an environment
 //! variable that selects the behaviour. This needs no operating-system tools (`sleep`, `true`, `kill`),
 //! so the tests run the same on every platform.
+#![allow(clippy::expect_used)] // tests may panic on failure
 
 use std::process::{Child, Command, Stdio};
 use std::time::Duration;
@@ -29,6 +30,7 @@ fn spawn_helper(mode: &str) -> Child {
 
 /// The body of the helper child. Run normally it does nothing; spawned by `spawn_helper` it sleeps or exits.
 #[test]
+#[allow(clippy::disallowed_methods)]
 fn helper_child() {
     match std::env::var(HELPER_MODE).as_deref() {
         Ok("sleep") => std::thread::sleep(Duration::from_secs(60)),

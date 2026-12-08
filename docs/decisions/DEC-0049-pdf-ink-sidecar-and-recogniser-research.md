@@ -1,8 +1,8 @@
 # DEC-0049: Strokes go in a sidecar file; the recogniser is chosen only after measurement
 
-- **Status:** proposed (the owner moves it to accepted; see the open questions below)
+- **Status:** accepted (2026-12-07, by the owner)
 - **Date:** 2026-12-07
-- **Decided by:** coordinator, from the research in `docs/research/pdf-ink-and-recognition.md`
+- **Decided by:** the owner, from the research in `docs/research/pdf-ink-and-recognition.md`, proposed by the coordinator
 - **Research:** `docs/research/pdf-ink-and-recognition.md` (STORY-0263, sections 3 to 7); DEC-0012 (recognition approach), DEC-0018 (sample plan and threshold)
 - **Items affected:** STORY-0263, STORY-0264, STORY-0267, STORY-0268, EPIC-084
 - **ADR:** `docs/adr/0018-pdf-ink-sidecar-and-recogniser-boundary.md`

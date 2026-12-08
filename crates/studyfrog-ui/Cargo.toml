@@ -45,3 +45,8 @@ sha2.workspace = true
 proptest.workspace = true
 lopdf.workspace = true
 rusqlite.workspace = true
+
+[[bin]]
+name = "studyfrog-fake-mcp-ui"
+path = "tests/fixtures/fake_mcp_bin.rs"
+test = false

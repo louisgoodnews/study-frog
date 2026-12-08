@@ -46,12 +46,8 @@ fn fake_model(req: &HttpRequest) -> Result<HttpResponse, String> {
     })
 }
 
-fn script() -> String {
-    format!(
-        "{}/../studyfrog-service/tests/fixtures/fake_mcp_server.sh",
-        env!("CARGO_MANIFEST_DIR")
-    )
-}
+/// The fake server: this crate's `studyfrog-fake-mcp-ui` program (the shared tests/fixtures/fake_mcp.rs).
+const SERVER: &str = env!("CARGO_BIN_EXE_studyfrog-fake-mcp-ui");
 
 fn send(model: &mut Model, worker: &mut Worker, msg: Msg) {
     let fx = apply(model, msg);
@@ -105,7 +101,7 @@ fn ready(label: &str) -> (Model, Worker, common::TempDir) {
     send(
         &mut model,
         &mut worker,
-        mcp(McpMsg::FormLine(format!("sh \"{}\"", script()))),
+        mcp(McpMsg::FormLine(format!("\"{SERVER}\""))),
     );
     send(&mut model, &mut worker, mcp(McpMsg::AddServer));
     send(

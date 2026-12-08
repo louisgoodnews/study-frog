@@ -1,5 +1,6 @@
 //! Integration tests for sidecar process lifecycle, ports, and stdin watchdog (TASK-0271).
-
+#[path = "sidecar_process/helper.rs"]
+mod helper;
 use studyfrog_agent::assistant_backend::{
     AssistantBackend, BackendConfig, BackendError, BackendStatus, new_backend_config,
 };
@@ -133,7 +134,7 @@ fn test_build_sidecar_command() {
 #[test]
 fn test_stdin_watchdog_termination() {
     let _guard = port_probe_guard();
-    let mut cfg = new_sidecar_config("cat", "");
+    let mut cfg = helper::config("stdin");
     cfg.pass_server_args = false;
 
     let mut proc = spawn_sidecar_process(&cfg).expect("failed to spawn cat");
@@ -154,9 +155,8 @@ fn test_stdin_watchdog_termination() {
 #[test]
 fn test_sidecar_process_kill() {
     let _guard = port_probe_guard();
-    let mut cfg = new_sidecar_config("sleep", "");
+    let mut cfg = helper::config("sleep");
     cfg.pass_server_args = false;
-    cfg.extra_args = vec!["60".to_string()];
 
     let mut proc = spawn_sidecar_process(&cfg).expect("failed to spawn sleep");
     let pid = proc.pid;

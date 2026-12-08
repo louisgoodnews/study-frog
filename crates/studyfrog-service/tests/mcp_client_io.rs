@@ -15,19 +15,15 @@ use studyfrog_service::mcp_client_io::{
     call_server_tool, discover_server, discover_with, stdio_close, stdio_open, stdio_request,
 };
 
-fn script() -> String {
-    format!(
-        "{}/tests/fixtures/fake_mcp_server.sh",
-        env!("CARGO_MANIFEST_DIR")
-    )
-}
+/// The fake server: this crate's `studyfrog-fake-mcp` program (tests/fixtures/fake_mcp.rs).
+const SERVER: &str = env!("CARGO_BIN_EXE_studyfrog-fake-mcp");
 
 fn fake(enabled: bool) -> McpServer {
     McpServer {
         name: "fake".into(),
         transport: McpTransport::Stdio {
-            command: "sh".into(),
-            args: vec![script()],
+            command: SERVER.into(),
+            args: vec![],
         },
         enabled,
         trust_read_only: false,
@@ -63,7 +59,7 @@ fn a_program_is_discovered_and_its_tools_are_called_over_its_standard_streams() 
 
 #[test]
 fn a_session_skips_log_lines_reports_errors_and_times_out() {
-    let mut link = stdio_open("sh", &[script()], Duration::from_secs(10)).unwrap();
+    let mut link = stdio_open(SERVER, &[], Duration::from_secs(10)).unwrap();
     let err = stdio_request(&mut link, "nothing/here", &json!({})).unwrap_err();
     assert!(err.contains("no such method"), "{err}");
     let ok = stdio_request(&mut link, "prompts/list", &json!({})).unwrap();
@@ -72,12 +68,7 @@ fn a_session_skips_log_lines_reports_errors_and_times_out() {
         "the log line before the error was skipped"
     );
     stdio_close(link);
-    let mut silent = stdio_open(
-        "sh",
-        &["-c".into(), "sleep 5".into()],
-        Duration::from_millis(200),
-    )
-    .unwrap();
+    let mut silent = stdio_open(SERVER, &["silent".into()], Duration::from_millis(200)).unwrap();
     let late = stdio_request(&mut silent, "ping", &json!({})).unwrap_err();
     assert!(late.contains("in time"), "{late}");
     stdio_close(silent);
