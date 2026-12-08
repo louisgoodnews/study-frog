@@ -195,7 +195,7 @@ pub fn run_cli(words: &[String], host: fn() -> Host) -> u8 {
         Some("daemon") => {
             let mut args = vec!["studyfrog".to_owned(), "--control-stdio".to_owned(), "--daemon".to_owned()];
             args.extend(rest.iter().cloned());
-            Ok(crate::control_stdio::run(&args, host()))
+            Ok(crate::control_stdio::run(&args, host(), None))
         }
         Some("install-client") => {
             let dir = rest.first().map_or_else(|| crate::script_client::lib_dir(&p.scripts), PathBuf::from);

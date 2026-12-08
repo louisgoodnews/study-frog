@@ -171,6 +171,7 @@ pub fn window_control_new(
     ctx: &egui::Context,
     policy: ControlPolicy,
     events: crate::control_events::EventBus,
+    log: Option<studyfrog_logging::LogHandle>,
 ) -> Option<WindowControl> {
     use crate::control_conn::ConnCtx;
     use crate::control_socket::{bind, publish, serve};
@@ -200,6 +201,7 @@ pub fn window_control_new(
         wait: crate::cli::pause,
         events: Some(events),
         scope: None,
+        log,
     };
     serve(listener, ctx.clone(), endpoint.token.clone());
     Some(WindowControl {

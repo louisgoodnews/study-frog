@@ -10,8 +10,18 @@ use serde_json::Value;
 use studyfrog_service::logging::tail_lines;
 
 use crate::cli::read_new;
-use crate::control_cmd::LogsQuery;
 use crate::control_reply::event_line;
+
+/// What `logs` asks for.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LogsQuery {
+    /// How many of the last entries.
+    pub tail: usize,
+    /// Keep sending entries as they are written.
+    pub follow: bool,
+    /// Only entries at least this serious (`info`, `warn`, `error`).
+    pub level: Option<String>,
+}
 
 /// Where answers and events of one connection go; shared by its reader and its log follower.
 pub type SharedOut = Arc<Mutex<Box<dyn Write + Send>>>;

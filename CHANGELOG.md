@@ -9,6 +9,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Added
 - Added: research on PDF ink storage and handwriting recognition (`STORY-0263`, DEC-0047, ADR 0018 proposed): the stroke sidecar `name.pdf.ink.toml` is confirmed and its as-built schema recorded; no recogniser is chosen until CPU time and German and English accuracy are measured.
+- Added: `log show` and `log set <directives>` on the control protocol change the log levels of a running instance without a restart (`GAP-002`, DEC-0048): the directives use the `log parse` syntax, a bad one changes nothing, and the rules last until the next restart. A script's socket cannot use them, and a headless `--control-stdio` instance accepts them.
 - Added: read-aloud is English only (`STORY-0272`, DEC-0045): a card is read aloud only when its front-matter `language` is English; a German or unset language disables the Read aloud button with the message "Read aloud is English only for now", and the card keeps its text.
 - Added: DEC-0043 (eSpeak-ng data accepted as Apache-2.0 by the owner, for STORY-0270) and DEC-0044 (agents verify the Linux gate with a CI dispatch run, for GAP-012).
 - Added the German Piper voice `de_DE-thorsten-medium` as a download plan, not offered in the wizard (`STORY-0270`, DEC-0033, DEC-0043): the model and config with their SHA-256 digests, behind a credit notice. The German spike is blocked until the owner decides the eSpeak-ng data licence (DEC-0031); nothing was downloaded or measured.

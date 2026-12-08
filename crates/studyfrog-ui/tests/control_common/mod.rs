@@ -78,6 +78,7 @@ pub fn conn_ctx(inbox: Inbox, logs: &Path, wait: fn()) -> ConnCtx {
         wait,
         events: None,
         scope: None,
+        log: None,
     }
 }
 

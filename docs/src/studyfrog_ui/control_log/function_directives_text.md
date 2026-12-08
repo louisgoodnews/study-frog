@@ -1,13 +1,13 @@
-# `LogsQuery`
+# `directives_text`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/control_cmd.rs:234`
+- **Source:** `src/control_log.rs:34`
 - **Visibility:** `pub`
 
 ## Purpose
 
-What `logs` asks for.
+The directives for `rules`, in the order they were written, as `log set` reads them.
 
 ## Notes
 

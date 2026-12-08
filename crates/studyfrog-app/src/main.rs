@@ -33,8 +33,9 @@ fn size(args: &[String]) -> Option<(f32, f32)> {
     Some((w.parse().ok()?, h.parse().ok()?))
 }
 
-fn options(args: &[String]) -> RunOptions {
+fn options(args: &[String], log: Option<studyfrog_logging::LogHandle>) -> RunOptions {
     RunOptions {
+        log,
         smoke_frames: value(args, "--smoke-frames").and_then(|v| v.parse().ok()),
         shot: value(args, "--screenshot").map(|path| Shot {
             path: path.into(),
@@ -74,7 +75,8 @@ fn start_logging() -> Option<studyfrog_logging::Guard> {
 }
 
 fn main() -> ExitCode {
-    let _logging = start_logging();
+    let logging = start_logging();
+    let log = logging.as_ref().map(|g| g.handle.clone());
     let args: Vec<String> = std::env::args().collect();
     if args.iter().skip(1).any(|a| a == "--mcp-http") {
         return ExitCode::from(studyfrog_app::mcp_http::run(&args));
@@ -83,6 +85,7 @@ fn main() -> ExitCode {
         return ExitCode::from(studyfrog_ui::control_stdio::run(
             &args,
             studyfrog_app::host(),
+            log,
         ));
     }
     #[cfg(unix)]
@@ -95,7 +98,7 @@ fn main() -> ExitCode {
     if let Some(code) = studyfrog_ui::cli::run(&args) {
         return ExitCode::from(code);
     }
-    match studyfrog_ui::run_with(options(&args), studyfrog_app::host()) {
+    match studyfrog_ui::run_with(options(&args, log), studyfrog_app::host()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
             eprintln!("studyfrog: {e}");

@@ -2,7 +2,6 @@
 //! [--no-control-socket]`: a headless instance driven by control requests, one per line on standard
 //! input, answered on standard output; it also serves the control listener for `studyfrog ctl` (`run/control.sock`, or a loopback port on Windows).
 //! Diagnostics go to standard error only.
-use crate::effect::EffectVault;
 use crate::msg::MsgVault;
 
 use std::io::{self, BufReader};
@@ -15,7 +14,7 @@ use crate::control_cmd::{ControlPolicy, policy_default};
 use crate::control_conn::{ConnCtx, Job, serve_connection};
 use crate::control_engine::{Clock, Engine, engine_loop, run_phase, settle};
 use crate::control_logs::SharedOut;
-use crate::effect::Effect;
+use crate::effect::{Effect, EffectVault};
 use crate::exec::worker_with_host;
 use crate::host::{Host, extensions_of};
 use crate::model::Model;
@@ -151,7 +150,7 @@ pub fn start_scripts(ctx: &ConnCtx) -> Option<crate::script_runner::Runner> {
 }
 
 /// Run the headless instance until standard input ends; the exit code.
-pub fn run(args: &[String], host: Host) -> u8 {
+pub fn run(args: &[String], host: Host, log: Option<studyfrog_logging::LogHandle>) -> u8 {
     let a = match parse_control_args(args.get(1..).unwrap_or_default()) {
         Ok(a) => a,
         Err(e) => {
@@ -173,6 +172,7 @@ pub fn run(args: &[String], host: Host) -> u8 {
         wait: crate::cli::pause,
         events: Some(bus),
         scope: None,
+        log,
     };
     let vault = engine.model.state.vault.as_ref().map(|v| v.root.clone());
     let _guard = if a.no_socket {

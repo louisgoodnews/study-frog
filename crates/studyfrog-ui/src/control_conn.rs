@@ -43,6 +43,8 @@ pub struct ConnCtx {
     pub events: Option<crate::control_events::EventBus>,
     /// The policy of a script's own socket, used in place of the instance's.
     pub scope: Option<ControlPolicy>,
+    /// The level rules of the instance, for `log` (`None` when logging did not start).
+    pub log: Option<studyfrog_logging::LogHandle>,
 }
 
 fn logs(
@@ -102,6 +104,10 @@ pub fn answer(ctx: &ConnCtx, line: &str, out: &SharedOut, alive: &Arc<AtomicBool
             id,
             cmd: Command::Subscribe(kinds),
         }) => crate::control_events::serve_subscribe(ctx.events.as_ref(), &id, &kinds, out, alive),
+        Ok(Request {
+            id,
+            cmd: Command::Log(cmd),
+        }) => crate::control_log::log_reply(ctx.log.as_ref(), ctx.scope.is_some(), &id, &cmd),
         Ok(req) => ask(ctx, req),
     }
 }

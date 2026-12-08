@@ -2,7 +2,7 @@
 id: GAP-002
 type: gap
 title: "Log levels cannot be changed in a running process"
-status: open
+status: planned
 resolution: null
 priority: medium
 area: logging
