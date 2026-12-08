@@ -23,18 +23,36 @@ fn rows(p: &AppPaths) -> [(&'static str, String); 6] {
     ]
 }
 
-/// The section.
+/// The section. The logs button is always shown: without a known home it answers with the error.
 pub fn draw(_state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let weak = palette_of(ui).text_weak;
     kit::section(ui, "Application files");
-    let Some(p) = paths() else {
-        ui.label(RichText::new("No home directory is known.").color(weak));
-        return;
-    };
+    match paths() {
+        Some(p) => grid(ui, &p),
+        None => {
+            ui.label(RichText::new("No home directory is known.").color(weak));
+        }
+    }
+    let open = ui
+        .button("Open logs folder")
+        .on_hover_text("Show the logs folder in the file manager");
+    if open.clicked() {
+        out.push(Msg::Logs(crate::logs_ui::LogsMsg::Open));
+    }
+    ui.label(
+        RichText::new(
+            "Read the log in a terminal with `studyfrog logs --tail 50 [--follow] [--json]`.",
+        )
+        .color(weak),
+    );
+}
+
+/// The rows as a grid of name, copy button and path.
+fn grid(ui: &mut egui::Ui, p: &AppPaths) {
     egui::Grid::new("application-files")
         .num_columns(3)
         .show(ui, |ui| {
-            for (name, path) in rows(&p) {
+            for (name, path) in rows(p) {
                 ui.label(name);
                 // The button comes before the path, so a long path never pushes it off the screen.
                 if ui
@@ -48,16 +66,4 @@ pub fn draw(_state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 ui.end_row();
             }
         });
-    let open = ui
-        .button("Open logs folder")
-        .on_hover_text("Show the logs folder in the file manager");
-    if open.clicked() {
-        out.push(Msg::Logs(crate::logs_ui::LogsMsg::Open));
-    }
-    ui.label(
-        RichText::new(
-            "Read the log in a terminal with `studyfrog logs --tail 50 [--follow] [--json]`.",
-        )
-        .color(weak),
-    );
 }

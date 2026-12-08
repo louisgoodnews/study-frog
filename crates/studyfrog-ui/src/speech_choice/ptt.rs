@@ -13,6 +13,8 @@ use studyfrog_speech::runtime_layout::stt_paths_at;
 use studyfrog_speech::stt_args::{Language, language_of};
 use studyfrog_speech::stt_model::SttPaths;
 
+use super::ptt_level::Measured;
+
 use crate::effect::Effect;
 use crate::run_state::{AnswerEffect, RunView};
 use crate::speech_choice::{chosen_of, in_use};
@@ -61,9 +63,9 @@ pub fn run(command: PttCommand, language: Language) -> PttEvent {
         PttCommand::Finish(model) => model,
         PttCommand::Start => RECOMMENDED,
     };
-    let mut recorder = MicRecorder {
+    let mut recorder = Measured(MicRecorder {
         wav: app.root.join("cache").join("push-to-talk.wav"),
-    };
+    });
     let mut transcriber = SttTranscriber {
         paths: stt_paths(&app),
         chosen,

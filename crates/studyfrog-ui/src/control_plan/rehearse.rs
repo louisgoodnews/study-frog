@@ -29,6 +29,7 @@ pub fn plan(state: &State, cmd: &RehearseCmd) -> Result<Plan, String> {
         RehearseCmd::Pause => act(Action::Pause),
         RehearseCmd::Resume => act(Action::Resume),
         RehearseCmd::Stop => act(Action::Abort),
+        RehearseCmd::Speech(cmd) => crate::control_cmd::speech::plan(state, cmd)?,
         RehearseCmd::Leave | RehearseCmd::Finish => {
             vec![vec![Msg::Rehearsal(MsgRehearsal::LeaveRun)]]
         }

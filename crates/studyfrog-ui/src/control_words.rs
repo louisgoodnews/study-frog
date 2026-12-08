@@ -122,6 +122,7 @@ fn rehearse(words: &[String]) -> Result<RehearseCmd, String> {
         "submit" => RehearseCmd::Submit,
         "choose" => RehearseCmd::Choose(numbers(&words[1..])?),
         "finish" => RehearseCmd::Finish,
+        "speech" => RehearseCmd::Speech(crate::control_cmd::speech::parse(&words[1..])?),
         other => return Err(format!("unknown rehearse step {other:?}")),
     })
 }

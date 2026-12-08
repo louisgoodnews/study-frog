@@ -21,6 +21,18 @@ over Remote Control. No story box was ticked by this run; the owner records the 
   wall clock including model load), and the transcript that failed on that clip is recorded in
   `speech-machine-checks-2026-12-07.md`.
 
+- **Ran, STORY-0322 and STORY-0323, timed record through the protocol.** `rehearse speech record 11` held the button for
+  11 s while `sapi-answer-10s-16k-mono.wav` played through the speakers. The reply reported `samples` 181440 (11.3 s),
+  `peak` 7 and `rms` 0.20: the microphone captured almost nothing, so the transcript was empty. The empty transcript was
+  a silent capture, not a model result. The clip played out loud and the microphone did not pick it up (no loopback).
+  The reply's `release_to_settled_ms` was 3356. Run with a clip played into the microphone or a spoken sentence to time
+  the model itself.
+- **Finding, push-to-talk disabled after a restart.** A freshly started instance reported "the push-to-talk button is
+  disabled: no speech model is present" until Settings was visited. The probe runs only on navigating to Settings or
+  the wizard (`nav.rs`), so a restart with models present still shows the button disabled. Not fixed in this run.
+- **Not run, STORY-0324 second instance.** The disabled check needs an empty `STUDYFROG_HOME` scratch folder and its own
+  vault; not done here.
+
 ## Left for the owner
 
 - Hold "Hold to speak", say an English sentence and a German one, release, and record the transcript, the model under it,

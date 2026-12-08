@@ -850,7 +850,6 @@ doc	crates/studyfrog-ui/src/console_ui/jobs.rs	apply
 doc	crates/studyfrog-ui/src/console_ui/lines.rs	cut
 doc	crates/studyfrog-ui/src/contrast.rs	open
 doc	crates/studyfrog-ui/src/contrast.rs	saved
-doc	crates/studyfrog-ui/src/control_conn.rs	ask
 doc	crates/studyfrog-ui/src/control_conn.rs	logs
 doc	crates/studyfrog-ui/src/control_engine.rs	refuse
 doc	crates/studyfrog-ui/src/control_engine.rs	set_time
@@ -3427,7 +3426,6 @@ page	crates/studyfrog-ui/src/console_ui/jobs.rs	apply
 page	crates/studyfrog-ui/src/console_ui/lines.rs	cut
 page	crates/studyfrog-ui/src/contrast.rs	open
 page	crates/studyfrog-ui/src/contrast.rs	saved
-page	crates/studyfrog-ui/src/control_conn.rs	ask
 page	crates/studyfrog-ui/src/control_conn.rs	logs
 page	crates/studyfrog-ui/src/control_engine.rs	refuse
 page	crates/studyfrog-ui/src/control_engine.rs	set_time

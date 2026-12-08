@@ -14,6 +14,7 @@ pub mod diary;
 pub mod homework;
 pub mod ollama;
 pub mod screens;
+pub mod speech;
 pub mod ui;
 pub mod wizard;
 pub use homework::{HomeworkCmd, HomeworkNew};
@@ -203,6 +204,8 @@ pub enum RehearseCmd {
     Choose(Vec<usize>),
     /// Leave a finished exam's result for the setup; refused while the exam is running.
     Finish,
+    /// Press, release or record with the push-to-talk button (STORY-0322, STORY-0323).
+    Speech(speech::SpeechCmd),
 }
 
 /// The setup of a run; what is not given keeps its value, except the preset (see [`SetupArgs::preset`]).

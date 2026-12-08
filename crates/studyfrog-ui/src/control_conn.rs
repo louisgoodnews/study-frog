@@ -9,7 +9,8 @@ use std::sync::mpsc::{Sender, channel};
 
 use studyfrog_config::paths::LOG_JSON_FILE;
 
-use crate::control_cmd::{Command, ControlPolicy, LogsQuery, Request};
+use crate::control_cmd::speech::SpeechCmd;
+use crate::control_cmd::{Command, ControlPolicy, LogsQuery, RehearseCmd, Request};
 use crate::control_logs::{SharedOut, follow, read_entries, write_line};
 use crate::control_reply::{err_line, ok_line};
 
@@ -71,7 +72,8 @@ fn logs(
     ok_line(id, result)
 }
 
-fn ask(ctx: &ConnCtx, req: Request) -> String {
+/// Sends one request to the owner of the model and returns its reply line.
+pub fn ask(ctx: &ConnCtx, req: Request) -> String {
     let id = req.id.clone();
     let (tx, rx) = channel();
     let job = match ctx.scope {
@@ -108,6 +110,10 @@ pub fn answer(ctx: &ConnCtx, line: &str, out: &SharedOut, alive: &Arc<AtomicBool
             id,
             cmd: Command::Log(cmd),
         }) => crate::control_log::log_reply(ctx.log.as_ref(), ctx.scope.is_some(), &id, &cmd),
+        Ok(Request {
+            id,
+            cmd: Command::Rehearse(RehearseCmd::Speech(SpeechCmd::Record(secs))),
+        }) => crate::control_cmd::speech::record(ctx, &id, secs),
         Ok(req) => ask(ctx, req),
     }
 }

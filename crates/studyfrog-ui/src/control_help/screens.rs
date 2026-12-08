@@ -44,4 +44,9 @@ pub const ROWS: &[Row] = &[
         "Navigate(Reports); Explorer Tab(tab); answer: the tab's figures (performance, memory, familiarity, calibration, cognitive, runs, habits, leeches, workload, bio)",
         "read",
     ),
+    (
+        "rehearse speech press|release|record <seconds>",
+        "Push-to-talk: PttEvent::Pressed or Released; record holds for <seconds> (0.5 to 60) and answers with the transcript and timings; a press is refused while no speech model is present",
+        "write",
+    ),
 ];
