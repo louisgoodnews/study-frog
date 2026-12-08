@@ -66,3 +66,10 @@ over Remote Control. No story box was ticked by this run; the owner records the 
 - **PASS:** wizard start, status (lists the four speech items with index and state), step goto minilm, speech choose whisper and back to parakeet (the saved choice changed each time), finish (open becomes false).
 - **PASS, minor finding:** wizard speech download 99 answers ok and starts nothing (no item has downloading set). Out of range should probably be refused; not changed in this run.
 - **Not run:** the MiniLM, Ollama and speech downloads (no downloads by request).
+
+## Microphone capture and transcription, through the app (2026-12-08, later)
+
+- **Cause of the silent captures:** the app records from the system default input. The default was the Microphone Array, which heard the speakers only faintly. Stereo Mix was enabled but not the default.
+- **Speaker enhancements turned off (owner):** no change to the level. The endpoint change was on the right device.
+- **Stereo Mix set as the default input (owner's OK), console and multimedia roles.** Record of the 10 s clip, 11 s of recording: peak 29079, RMS 7535, 175840 samples. Parakeet transcript: "A satalite orbit source and send signals to receivers" (the clip says "As it all I orbits so and sends signals to receivers on the ground"). Release to settled text: 7785 ms. This is the first transcription through the app's own path.
+- **Restore not done:** the Windows audio policy call crashed the PowerShell session each time, so the default is still Stereo Mix for console and multimedia. The communications role is still the Microphone Array. Restore in the Sound control panel (Aufnahme tab, right-click Microphone Array, Als Standardgerät festlegen).
