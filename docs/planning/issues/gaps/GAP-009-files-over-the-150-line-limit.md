@@ -183,6 +183,25 @@ Still over the limit, from the branch reports: `studyfrog-service` `src` 53 and 
 `studyfrog-store` 15, `studyfrog-rehearsal` 7, `studyfrog-agent` 3 (133 in total). `studyfrog-ui` was not re-measured in
 this pass. GAP-009 stays open until the `lines` baseline has no entries left.
 
+## Progress (2026-12-07, DEC-0028 burn-down, crate `studyfrog-agent`)
+
+Smallest crate with `lines` entries (3 entries, against 7 `studyfrog-rehearsal`, 15 `studyfrog-store`, 17
+`studyfrog-report`, 90 `studyfrog-service` and 330 `studyfrog-ui`). Three files are split with public paths kept:
+`src/mcp_route.rs` (247 lines) keeps the router (`handle_line`, `handle_message`, `RESOURCE_NOT_FOUND`) and
+moves the rest to `mcp_route/` (`dispatch`, `initialize`, `prompts`, `resources`, `tools`);
+`src/sidecar_types.rs` (246 lines) becomes a re-exporting root over `sidecar_types/` (`status`, `handle`,
+`ports`, `config`, `validate`, `errors`); `tests/sidecar_process.rs` (240 lines) moves to
+`tests/sidecar_process/main.rs` with `backend`, `command`, `ports`, `process`, `status`, `support` and
+`validation`. The three `lines` entries and the 22 `doc` and `page` entries for `mcp_route.rs` are removed; the
+eleven functions that lacked a `///` comment now have one and a page.
+
+Remaining `lines` entries: 459 (`studyfrog-ui` 330, `studyfrog-service` 90, `studyfrog-report` 17,
+`studyfrog-store` 15, `studyfrog-rehearsal` 7, `studyfrog-agent` 0). Gate on Windows: `cargo fmt --check` clean,
+`cargo clippy -p studyfrog-agent -- -D warnings` (and `--all-targets`) passes, `cargo test -p studyfrog-agent`
+passes except `sidecar_idle` `os::supervisor_tick_detects_unexpected_child_exit`, which spawns the Unix `true`
+command and fails on Windows (that file is unchanged). `scripts/check.sh` was not run here (Linux only).
+`scripts/source/check_source.py` passes (2630 files).
+
 ## Scope (2026-12-07)
 
 Not a release blocker. The owner moved the remaining work to after the release. Still open: about 133 files over the limit (service `src` 53, service `tests` 37, report 18, store 15, rehearsal 7, agent 3), plus `studyfrog-ui`, which has not been measured since the parallel pass.
