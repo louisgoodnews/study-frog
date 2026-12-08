@@ -85,3 +85,4 @@ about 25.9 MB (rounded, from GitHub's asset list), licence Apache-2.0 (ATTRIBUTI
 ## Progress (2026-12-08, Windows machine checks)
 
 - **Machine checks (2026-12-08, Windows):** the wizard's runtime offer lists the sherpa-onnx v2.0.3 runtime with its size, source, extracted size and licence before any download (PASS). The install through the wizard's own button succeeded and the offer shows "Installed in the models folder" (PASS). Still open: Parakeet on Windows through the app, and the `PATH` decision in DEC-0041 (owner). Record: docs/manual-checks/speech-machine-checks-2026-12-08.md. Status stays in-progress.
+- **Decision (2026-12-08):** the owner chose option A in DEC-0041 item 4: the child process gets the program and lib folders on PATH. The Windows end-to-end run (a transcription through the real runtime) is still open, and needs the microphone capture.

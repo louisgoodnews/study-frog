@@ -32,6 +32,11 @@
 6. **Extraction.** The archive is unpacked with the `bzip2` and `tar` crates (P10: decompression and tar parsing are
    general problems, so they are bought). Entries with `..`, absolute paths or links are refused.
 
+7. **Owner's choice of library path (2026-12-08): option A.** The owner chose to keep item 4 as written: the child
+   process gets `PATH` (Windows) and `LD_LIBRARY_PATH` (Linux) with the program's folder and `lib` prepended. Options
+   considered: B, copying the DLLs next to the program; C, registering the DLL folder in-process (`AddDllDirectory`).
+   Neither was built.
+
 ## Consequences
 
 - Speech-to-text and read-aloud find the runtime at one path on Windows; the app does not yet build the paths (STORY-0322

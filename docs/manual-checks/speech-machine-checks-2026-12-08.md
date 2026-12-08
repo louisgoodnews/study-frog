@@ -60,3 +60,9 @@ over Remote Control. No story box was ticked by this run; the owner records the 
 - **Not possible from the protocol, needs the owner's permission:** a microphone capture of the clip (no loopback device is
   set up; Stereo Mix or a virtual cable would change the audio setup), the privacy-off `Device` error (changes Windows
   privacy settings), and a timed transcription of a real spoken answer (STORY-0322 item 7).
+
+## Wizard words, live check (2026-12-08, scratch home, no downloads)
+
+- **PASS:** wizard start, status (lists the four speech items with index and state), step goto minilm, speech choose whisper and back to parakeet (the saved choice changed each time), finish (open becomes false).
+- **PASS, minor finding:** wizard speech download 99 answers ok and starts nothing (no item has downloading set). Out of range should probably be refused; not changed in this run.
+- **Not run:** the MiniLM, Ollama and speech downloads (no downloads by request).
