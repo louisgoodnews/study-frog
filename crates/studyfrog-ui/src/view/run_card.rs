@@ -182,9 +182,7 @@ fn rating_buttons(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .and_then(|c| c.previous);
     ui.columns(4, |cols| {
         for (i, (rating, label, _)) in RATINGS.into_iter().enumerate() {
-            let c = colors[i];
-            let strong = suggested == Some(rating);
-            let width = cols[i].available_width();
+            let (c, strong) = (colors[i], suggested == Some(rating));
             // One line in every column, so the buttons stay level even in a narrow window. The blank line is space,
             // not a label, so it has no accessible name to report.
             if let Some(text) = last_time_line(&p, previous, rating, line_size) {
@@ -192,10 +190,12 @@ fn rating_buttons(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             } else {
                 cols[i].allocate_exact_size(vec2(0.0, text_height), Sense::hover());
             }
-            let button = Button::new(RichText::new(label).color(c).strong())
-                .fill(tint(c, if strong { 90 } else { 32 }))
+            let fg = if strong { p.on_accent } else { p.text };
+            let fill = if strong { c } else { tint(c, 24) };
+            let button = Button::new(RichText::new(label).color(fg).strong())
+                .fill(fill)
                 .stroke(Stroke::new(if strong { 2.0 } else { 1.0 }, c))
-                .min_size(vec2(width, 46.0));
+                .min_size(vec2(cols[i].available_width(), 46.0));
             if cols[i]
                 .add(button)
                 .on_hover_text(crate::view::tips::rating(i))

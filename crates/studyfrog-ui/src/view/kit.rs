@@ -1,7 +1,7 @@
 //! The few building blocks every screen is made of: cards, pills, a primary button, stat tiles,
 //! section headings and a progress bar. They take their colours from the theme.
 
-use eframe::egui::{self, Button, Color32, CornerRadius, Frame, Margin, RichText, vec2};
+use eframe::egui::{self, Button, Color32, CornerRadius, Frame, Label, Margin, RichText, vec2};
 
 use crate::theme::{palette_of, tint};
 
@@ -23,7 +23,7 @@ pub fn figure_pill(ui: &mut egui::Ui, text: &str, color: Color32, widest: &str) 
         .inner_margin(Margin::symmetric(8, 2))
         .show(ui, |ui| {
             ui.set_min_width(min);
-            ui.add(egui::Label::new(RichText::new(text).color(color).font(font)).extend());
+            ui.add(Label::new(RichText::new(text).color(palette_of(ui).text).font(font)).extend());
         });
 }
 

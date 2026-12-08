@@ -145,7 +145,13 @@ pub fn apply(state: &mut State, msg: ExplorerMsg) -> Vec<Effect> {
         ExplorerMsg::Horizon(days) => state.explorer.horizon = days,
         ExplorerMsg::Minutes(on) => state.explorer.minutes = on,
         ExplorerMsg::MinBucket(n) => state.explorer.min_bucket = n,
-        ExplorerMsg::Tab(tab) => state.explorer.tab = tab,
+        ExplorerMsg::Tab(tab) => {
+            state.explorer.tab = tab;
+            if tab == ReportTab::Bio {
+                state.bio.loaded = true;
+                return vec![Effect::Browse(crate::effect::EffectBrowse::LoadBio)];
+            }
+        }
         ExplorerMsg::Open(scope) => {
             let period = state.explorer.period;
             return ask(state, scope, period);
