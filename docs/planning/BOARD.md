@@ -4,7 +4,7 @@
 
 842 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (81)
+## Backlog (80)
 
 - [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) Implement a hardware survey for macOS · task · high
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
@@ -24,7 +24,6 @@
 - [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 699 source files are over the 150-line limit · gap · medium
 - [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) 2,534 top-level items have no doc comment or source page · gap · medium
 - [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules · story · medium
-- [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 - [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) Ask to keep or discard when cancelling a create dialog · story · medium
 - [STORY-0274](issues/stories/STORY-0274-localize-studyfrog-into-english.md) Localize StudyFrog into English · story · medium
 - [STORY-0275](issues/stories/STORY-0275-localize-studyfrog-into-german.md) Localize StudyFrog into German · story · medium
@@ -104,9 +103,9 @@
 - [STORY-0325](issues/stories/STORY-0325-sherpa-onnx-runtime-download-and-windows-loading.md) Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows · story · high
 - [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) Convert the 51 functions over 100 KB to in-place state updates · task · high
 
-## Blocked (0)
+## Blocked (1)
 
-_None._
+- [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
 ## Closed (751)
 

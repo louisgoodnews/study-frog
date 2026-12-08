@@ -6,6 +6,7 @@ pub mod mcp_http;
 pub mod model_download;
 pub mod model_fetch;
 pub mod model_plan;
+pub mod piper_plan;
 pub mod runtime_unpack;
 pub mod sidecar_client;
 pub mod speech_fetch;

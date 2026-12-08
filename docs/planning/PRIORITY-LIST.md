@@ -34,7 +34,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 26 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 699 source files are over the 150-line limit | gap | medium | - | open | - |
 | 27 | [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) | 2,534 top-level items have no doc comment or source page | gap | medium | - | open | - |
 | 28 | [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) | Opt-in cloud handwriting recognition under the provider rules | story | medium | - | backlog | - |
-| 29 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | backlog | - |
+| 29 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | blocked | - |
 | 30 | [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) | Ask to keep or discard when cancelling a create dialog | story | medium | - | backlog | - |
 | 31 | [STORY-0274](issues/stories/STORY-0274-localize-studyfrog-into-english.md) | Localize StudyFrog into English | story | medium | - | backlog | - |
 | 32 | [STORY-0275](issues/stories/STORY-0275-localize-studyfrog-into-german.md) | Localize StudyFrog into German | story | medium | - | backlog | - |
