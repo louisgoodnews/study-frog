@@ -2,7 +2,7 @@
 id: TASK-0374
 type: task
 title: "Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 story: null
@@ -11,12 +11,12 @@ blocked_by: [TASK-0370]
 blocks: []
 relates_to: [EPIC-087]
 duplicate_of: null
-references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0051-translation-catalogue-format.md]
+references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0052-translation-catalogue-format.md]
 commits: []
 pull_requests: []
 labels: [localization, spike]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # TASK-0374: Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story
