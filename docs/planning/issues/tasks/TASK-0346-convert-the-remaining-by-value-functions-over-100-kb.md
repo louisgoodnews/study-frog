@@ -2,8 +2,8 @@
 id: TASK-0346
 type: task
 title: "Convert the remaining by-value functions over 100 KB to in-place updates"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 story: null
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [EPIC-086, BUG-0064]
 duplicate_of: null
 references: [docs/decisions/DEC-0060-start-task-0346-on-the-linux-frame-sizes.md, docs/research/state-size-options.md, crates/studyfrog-ui/src/update/vault.rs, crates/studyfrog-ui/src/vault_ui.rs, crates/studyfrog-ui/src/editor.rs, crates/studyfrog-ui/src/poll_ui.rs, crates/studyfrog-ui/src/agent_chat.rs, crates/studyfrog-ui/src/agent_run.rs, crates/studyfrog-ui/src/setup/mock_exam.rs, crates/studyfrog-ui/src/setup/case.rs]
-commits: []
+commits: [05eed565]
 pull_requests: []
 labels: [windows, ui, perf]
 created: 2026-12-07
@@ -44,12 +44,19 @@ on its own path.
 
 ## Acceptance criteria
 
-- [ ] Each function above has an in-place path, and its frame (TASK-0342 script) is 10,000 bytes or less
-- [ ] `cargo test -p studyfrog-ui` passes at least as many tests as before this change
-- [ ] No function on this list is larger than 10,000 bytes after the change, and no new function is over 100,000
-- [ ] Each file touched stays at 150 lines or fewer; `editor.rs` is already over the limit and is split as part of
+- [x] Each function above has an in-place path, and its frame (TASK-0342 script) is 10,000 bytes or less
+- [x] `cargo test -p studyfrog-ui` passes at least as many tests as before this change
+- [x] No function on this list is larger than 10,000 bytes after the change, and no new function is over 100,000
+- [x] Each file touched stays at 150 lines or fewer; `editor.rs` is already over the limit and is split as part of
       the editor work
-- [ ] A changelog line under `## [Unreleased]` names TASK-0346
+- [x] A changelog line under `## [Unreleased]` names TASK-0346
+
+## Resolution
+
+Delivered in 05eed565 (2026-12-09). The ten by-value functions over 100 KB take `&mut State`, each 8,424 bytes or
+less on the Linux debug rlib (DEC-0060); `update::vault::tick` was already 536 bytes. No new function is over
+100,000 bytes. `editor.rs` is split. `cargo test -p studyfrog-ui`: 1,257 passed before and after. Measured figures
+are in the Notes.
 
 ## Notes
 
