@@ -4,12 +4,11 @@
 
 851 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (80)
+## Backlog (79)
 
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
 - [TASK-0344](issues/tasks/TASK-0344-convert-the-largest-frames-on-the-worst-chains-in-place.md) Convert the four largest frames on the worst update chains to in-place updates · task · high · blocked by TASK-0342
 - [TASK-0345](issues/tasks/TASK-0345-convert-the-dispatch-spine-to-mut-state.md) Convert the dispatch spine (hooks::around, update::step, Group) to &mut State · task · high · blocked by TASK-0344
-- [TASK-0376](issues/tasks/TASK-0376-scripted-wizard-step-for-the-frame-time-run.md) Add a first-run wizard step to the scripted frame-time visit, and correct the script's person-at-the-window note · task · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
 - [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
 - [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · epic · medium
@@ -113,7 +112,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (754)
+## Closed (755)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -136,6 +135,7 @@
 - [TASK-0340](issues/tasks/TASK-0340-load-downloaded-speech-models-from-the-wizard-folder.md) Make the speech-to-text adapter read the folders the wizard downloads speech models into · task · high
 - [TASK-0372](issues/tasks/TASK-0372-check-catalogue-keys-plurals-and-literals.md) Check the catalogue: key coverage, Fluent parse and resolver errors, plurals and a hard-coded string ratchet · task · high · blocked by TASK-0370
 - [TASK-0375](issues/tasks/TASK-0375-split-the-gate-per-os.md) Split the gate per OS: Windows pins Git Bash, Linux gate dispatched from a script · task · high
+- [TASK-0376](issues/tasks/TASK-0376-scripted-wizard-step-for-the-frame-time-run.md) Add a first-run wizard step to the scripted frame-time visit, and correct the script's person-at-the-window note · task · high
 - [BUG-0001](issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used · bug · medium
 - [BUG-0002](issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge · bug · medium
 - [BUG-0003](issues/bugs/BUG-0003-create-dialog-header-is-crowded-when-the-dialog-is-small.md) Create dialog header is crowded when the dialog is small · bug · medium

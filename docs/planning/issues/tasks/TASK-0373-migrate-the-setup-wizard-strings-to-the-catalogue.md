@@ -115,17 +115,41 @@ reference machine. If the owner's frame-time run shows the cost, the cache (a fi
 
 ### Open: frame-time measurement (owner)
 
-The box above is left open on purpose. Two facts first. `scripts/bench-frame-time.sh` measures the rehearsal card, the reports
-screen and the console; its scripted visit does not open the first-run wizard, so it cannot give the wizard screen's frame time as
-it is. The owner decides how the wizard is measured: add a wizard step to the scripted visit (TASK-0284), or measure it by hand
-with the window and a frame-time capture. Then, with a person at the window:
+The box above is open until the owner runs the measurement on `homebox-ref`. It needs no person at the window now:
+TASK-0376 added the wizard visit to `scripts/bench-frame-time.sh` (a `wizard` row in `summary.txt`) and the script closes
+each window itself. The wizard's frames are filed as `wizard` only from a binary that has the TASK-0376 label change
+(`control_state::capture_screen`), so the before binary is built from `788a3486` with that change applied.
 
-1. At the before commit `788a3486` and at the after commit (the one that carries this change), measure the first-run wizard screen
-   the same way, on the same machine with the same vault and app home. Record the median frame time of each.
-2. Accept the change only if the median stays inside the noise floor of `docs/guides/BENCHMARKING.md`. Write both numbers in the
-   Resolution, tick the box, and only then close the item. Keep `status: in-progress` until then.
+Commands for the owner, on `homebox-ref`, in a logged-in session (`DISPLAY=:0`, startable over SSH). Replace `<after>` with
+the TASK-0376 product commit (the one whose subject starts `feat(bench)`). Keep the paths short: the control socket
+must stay under 108 bytes.
 
-The script's usage, for reference: `scripts/bench-frame-time.sh <vault-dir> <out-dir> [passes=3]`, with `STUDYFROG_BIN` set.
+```sh
+cd ~/study-frog && git checkout <after> && cargo build --release -p studyfrog-app
+cp target/release/studyfrog ~/sf-bin-after
+git worktree add ~/sf-before 788a3486 && cd ~/sf-before
+git show <after> -- crates/studyfrog-ui/src/app.rs crates/studyfrog-ui/src/control_state.rs | git apply   # stop if it does not apply
+cargo build --release -p studyfrog-app && cp target/release/studyfrog ~/sf-bin-before
+cd ~/study-frog
+# Warm-up, discarded: makes the app home pre-warmed (config/app.toml with first_run=false), as in the 1.4.0 baseline
+DISPLAY=:0 FRAME_TIME_MACHINE=homebox-ref STUDYFROG_HOME=$HOME/sf-ref STUDYFROG_BIN=~/sf-bin-after \
+  scripts/bench-frame-time.sh ~/frame-vault-10k ~/frame-time-0373/warm-up 1
+# Measured, 3 passes each, the same vault, home and script (the script closes each window itself)
+DISPLAY=:0 FRAME_TIME_MACHINE=homebox-ref STUDYFROG_HOME=$HOME/sf-ref STUDYFROG_BIN=~/sf-bin-before \
+  scripts/bench-frame-time.sh ~/frame-vault-10k ~/frame-time-0373/before-788a3486 3
+DISPLAY=:0 FRAME_TIME_MACHINE=homebox-ref STUDYFROG_HOME=$HOME/sf-ref STUDYFROG_BIN=~/sf-bin-after \
+  scripts/bench-frame-time.sh ~/frame-vault-10k ~/frame-time-0373/after-18c4adc4 3
+```
+
+A run counts only if `machine.txt` names `homebox-ref`, every pass has a `wizard` row in `summary.csv`, and `steps.csv` has no
+refused step. Check the `wizard` median and p95 in each `summary.txt` against each other (the wizard is the screen under test).
+No product code changed between `18c4adc4` and the TASK-0376 commit, so the after binary is the migration itself.
+
+Then, the owner:
+
+1. Records the median of the `wizard` row of each run (before and after) in the Resolution and in the commit message.
+2. Accepts the change only if the median stays inside the noise floor of `docs/guides/BENCHMARKING.md`, ticks the box, and
+   only then closes the item. Keep `status: in-progress` until then.
 
 ### Gate
 

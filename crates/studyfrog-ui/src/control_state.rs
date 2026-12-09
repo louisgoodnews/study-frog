@@ -37,6 +37,15 @@ pub fn screen_name(screen: Screen) -> &'static str {
     }
 }
 
+/// The screen a frame is filed under by the frame-time capture: `wizard` while the setup wizard covers the
+/// screen (it replaces the central panel), else the screen's own name (TASK-0376).
+pub fn capture_screen(state: &State) -> &'static str {
+    if state.wizard.open {
+        return "wizard";
+    }
+    screen_name(state.screen)
+}
+
 fn kind_name(kind: NoticeKind) -> &'static str {
     match kind {
         NoticeKind::Info => "info",

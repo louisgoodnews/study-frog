@@ -149,7 +149,7 @@ pub fn app_ui(app: &mut StudyFrogApp, ui: &mut egui::Ui) {
     }
     if let (Some(rec), Some(started)) = (app.frame_times.as_mut(), started) {
         let frame_us = u64::try_from(started.elapsed().as_micros()).unwrap_or(u64::MAX);
-        let screen = crate::control_state::screen_name(app.model.state.screen);
+        let screen = crate::control_state::capture_screen(&app.model.state);
         frame_times::push(rec, screen, frame_us);
     }
 }

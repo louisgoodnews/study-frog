@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Frame time of the rehearsal card, the reports screen and the console, measured in the running window
-# (EPIC-067, STORY-0204, TASK-0283 capture, TASK-0284 scripted visit).
+# Frame time of the first-run setup wizard, the rehearsal card, the reports screen and the console, measured in
+# the running window (EPIC-067, STORY-0204, TASK-0283 capture, TASK-0284 scripted visit, TASK-0376 wizard step).
 #
 # Usage: scripts/bench-frame-time.sh <vault-dir> <out-dir> [passes=3]
 #   <vault-dir>  a vault to open; if missing or empty it is made by scripts/gen-vault-10k.sh (10,000 notes)
@@ -8,13 +8,27 @@
 #   [passes=3]   each pass is a separate app run, so each pass starts with a fresh process
 #   Environment:
 #     STUDYFROG_BIN          the app binary (default: studyfrog)
+#     STUDYFROG_HOME         the app home (default: the user's own). A counting run uses a pre-warmed home (below)
 #     STUDYFROG_SOCKET       passed to `ctl --socket` when set
-#     FRAME_TIME_MACHINE     machine label written into the identity (default: unlabelled)
-#     FRAME_TIME_CLOSE_WAIT  seconds to wait for each window to close (default: 1800)
+#     FRAME_TIME_MACHINE     machine label written into the identity (default: unlabelled; a counting run
+#                            uses homebox-ref, the reference machine of docs/guides/BENCHMARKING.md)
+#     FRAME_TIME_CLOSE_WAIT  seconds to wait for each window to close after its close command (default: 1800)
+#
+# What a counting run needs (no person is needed; the script closes every window itself):
+#   - the reference machine: homebox-ref (ADR 0014), with the governor and turbo settings the owner set before the
+#     run (scripts/bench-machine.sh warns about the rest);
+#   - a logged-in desktop session: DISPLAY and, under Wayland, the session's WAYLAND_DISPLAY are set, so the window
+#     opens on it. Over SSH this is `DISPLAY=:0` (plus the session's XAUTHORITY), in a session that is already logged in;
+#   - a pre-warmed app home: STUDYFROG_HOME holds a config/app.toml with first_run=false (a first boot would also
+#     show the wizard, which the visit opens itself, so the first pass would start differently from the others);
+#   - a built release binary, STUDYFROG_BIN=target/release/studyfrog, built from the commit being measured.
+#   The window is closed by the script: `ctl ui click "Exit StudyFrog"` at the end of each pass, then the capture is
+#   written on exit (eframe's exit hook). Only that normal exit writes the frames file.
 #
 # Writes into <out-dir>:
 #   machine.txt            machine identity (scripts/bench-machine.sh); warnings in machine-warnings.txt
-#   frames-<pass>.csv      the app's own capture: columns frame,screen,frame_us (one row per frame drawn)
+#   frames-<pass>.csv      the app's own capture: columns frame,screen,frame_us (one row per frame drawn; the screen
+#                          is `wizard` while the setup wizard covers the screen)
 #   app-<pass>.log         the app's output for the pass
 #   steps.csv              one row per control command: pass,screen,step,elapsed_ms,ok,note
 #   summary.csv            one row per pass and screen: median, p95, worst (microseconds) with the identity
@@ -30,16 +44,19 @@
 #   Every frame drawn while a screen was showing counts, including idle repaints, so the frame count depends on
 #   how often egui redraws. A screen with no frames in a pass is reported as not measured.
 #
-# NEEDS A DISPLAY AND A PERSON AT THE WINDOW (owner's machine for numbers that count). The app runs with a
-# window (no headless mode for this capture). The window is closed by hand at the end of each pass: no
-# control command closes it, and the capture is written only when the window closes normally (eframe's exit
-# hook). If the window is still open after FRAME_TIME_CLOSE_WAIT seconds, the pass is stopped with SIGTERM and
-# its frames file is probably missing; the summary says so. A container with a virtual display can run the
-# script, but it is not a reference machine (docs/guides/BENCHMARKING.md).
+# NEEDS A DISPLAY (a logged-in session, see above) but no person at the window. The app runs with a window (no
+# headless mode for this capture). Each pass ends with `ctl ui click "Exit StudyFrog"`. If the window is still open
+# after FRAME_TIME_CLOSE_WAIT seconds, the pass is stopped with SIGTERM and its frames file is missing; the summary
+# says so. A container with a virtual display can run the script for a dry run, but it is not a reference machine
+# (docs/guides/BENCHMARKING.md), and its numbers do not count.
 #
 # NEEDS NO DISPLAY: the 10k vault (scripts/gen-vault-10k.sh), the machine identity and the summary (python3,
 # standard library only). The out-dir must be new: a folder with results is refused, so a run is never mixed
 # with an older one.
+#
+# The wizard visit (TASK-0376) moves only between the wizard's screens: `wizard start`, `wizard step goto` to each
+# step, `wizard status`, then `wizard finish`. Nothing is downloaded: a download starts only from its own word
+# (`wizard minilm download`, `wizard ollama pull`, `wizard speech download`), and the visit never sends one (DEC-0053).
 #
 # Not measured here: GPU time, compositor and display latency, input latency. Only the UI-thread CPU time
 # the app sees for each frame is recorded.
@@ -112,7 +129,23 @@ step() {
     return 0
 }
 
-# The three visits, in the same order each pass. Each is a fixed list of control commands.
+# The four visits, in the same order each pass. Each is a fixed list of control commands.
+# The wizard visit opens the wizard (on a first boot it is already open; then this restarts it at its first
+# optional step), moves through its steps and closes it. Only moves and reads: no download is started.
+visit_wizard() {
+    local pass="$1" name
+    step "$pass" wizard start wizard start
+    step "$pass" wizard settle settle
+    step "$pass" wizard status wizard status
+    for name in local_model remote_provider minilm summary; do
+        step "$pass" wizard "goto_$name" wizard step goto "$name"
+        step "$pass" wizard "settle_$name" settle
+    done
+    step "$pass" wizard back wizard step previous
+    step "$pass" wizard settle_back settle
+    step "$pass" wizard finish wizard finish
+}
+
 visit_rehearsal() {
     local pass="$1"
     step "$pass" rehearse nav nav rehearse
@@ -163,13 +196,16 @@ run_pass() {
     done
     log "pass $pass: window answering; opening the vault"
     step "$pass" setup vault_open vault open "$vault"
+    visit_wizard "$pass"
+    log "pass $pass: wizard visit done"
     visit_rehearsal "$pass"
     log "pass $pass: rehearsal visit done"
     visit_reports "$pass"
     log "pass $pass: reports visit done"
     visit_console "$pass"
     log "pass $pass: console visit done"
-    log "pass $pass: close the StudyFrog window now (it writes $frames on exit; up to $close_wait s)"
+    step "$pass" close ui_click ui click "Exit StudyFrog"
+    log "pass $pass: closing the window through the control protocol (it writes $frames on exit; up to $close_wait s)"
     i=0
     while kill -0 "$pid" 2>/dev/null; do
         i=$((i + 1))
@@ -211,7 +247,7 @@ import os
 import sys
 
 out, passes, label = sys.argv[1], int(sys.argv[2]), sys.argv[3]
-EXPECTED = ["rehearse", "reports", "console"]  # the three screens of TASK-0284, by their ctl names
+EXPECTED = ["wizard", "rehearse", "reports", "console"]  # the screens of the visit (TASK-0284, TASK-0376), by name
 CAP = 1_000_000  # frame_times::MAX_SAMPLES; a pass that reaches it lost the frames after it
 
 
@@ -326,7 +362,7 @@ for p in range(1, passes + 1):
     if gone:
         lines.append(f"  pass {p}: not measured: {', '.join(gone)}")
     else:
-        lines.append(f"  pass {p}: rehearse, reports and console measured")
+        lines.append(f"  pass {p}: {', '.join(EXPECTED)} measured")
     if p in capped:
         lines.append(f"  pass {p}: the capture reached {CAP} frames; later frames were counted, not stored")
 lines += ["", "Steps the app refused (steps.csv; the visit went on):"]
