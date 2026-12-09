@@ -193,7 +193,11 @@ fn click(state: State, index: usize) -> (State, Vec<Effect>) {
         .and_then(|g| g.graph.nodes.get(index))
         .map(|n| n.uid);
     match uid {
-        Some(uid) => crate::editor::update(state, Msg::Browse(MsgBrowse::OpenItem(uid))),
+        Some(uid) => {
+            let mut state = state;
+            let fx = crate::editor::update(&mut state, Msg::Browse(MsgBrowse::OpenItem(uid)));
+            (state, fx)
+        }
         None => (state, Vec::new()),
     }
 }

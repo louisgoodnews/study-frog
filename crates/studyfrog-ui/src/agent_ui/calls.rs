@@ -48,7 +48,7 @@ pub(super) fn wiki_group(state: State, msg: AgentMsg) -> (State, Vec<Effect>) {
             with_in_place(&mut state, |a| AgentState { busy: false, ..a });
             crate::agent_run::prepared(state, r)
         }
-        AgentMsg::SendWiki => crate::agent_run::send_wiki(state),
+        AgentMsg::SendWiki => send_wiki(state),
         AgentMsg::WikiReplied(r) => crate::agent_run::wiki_replied(state, r),
         _ => unreachable!("the router sends only this group's messages here"),
     }
@@ -67,7 +67,7 @@ pub(super) fn exam_group(state: State, msg: AgentMsg) -> (State, Vec<Effect>) {
                 },
                 ..a
             });
-            crate::agent_run::chat(
+            exam_chat(
                 state,
                 vec![Message {
                     role: Role::User,
@@ -93,7 +93,7 @@ pub(super) fn exam_group(state: State, msg: AgentMsg) -> (State, Vec<Effect>) {
                 },
                 ..a
             });
-            crate::agent_run::chat(state, messages)
+            exam_chat(state, messages)
         }
         AgentMsg::ExamReplied(r) => crate::agent_run::exam_replied(state, r),
         _ => unreachable!("the router sends only this group's messages here"),
@@ -103,11 +103,32 @@ pub(super) fn exam_group(state: State, msg: AgentMsg) -> (State, Vec<Effect>) {
 /// The chat with the assistant, and the progress report.
 pub(super) fn chat_group(state: State, msg: AgentMsg) -> (State, Vec<Effect>) {
     match msg {
-        AgentMsg::ChatSend => crate::agent_chat::send_chat_message(state),
+        AgentMsg::ChatSend => chat_send(state),
         AgentMsg::ChatReplied(r) => crate::agent_chat::chat_replied(state, r),
         AgentMsg::ProgressRequest => crate::agent_types::progress::request(state),
         AgentMsg::ProgressBuilt(r) => crate::agent_types::progress::built(state, r),
         AgentMsg::ProgressReplied(r) => crate::agent_types::progress::replied(state, r),
         _ => unreachable!("the router sends only this group's messages here"),
     }
+}
+
+/// The wiki request, applied in place and handed back by value to its group.
+fn send_wiki(state: State) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = crate::agent_run::send_wiki(&mut state);
+    (state, fx)
+}
+
+/// An exam turn, applied in place and handed back by value to its group.
+fn exam_chat(state: State, messages: Vec<Message>) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = crate::agent_run::chat(&mut state, messages);
+    (state, fx)
+}
+
+/// The chat message, applied in place and handed back by value to its group.
+fn chat_send(state: State) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = crate::agent_chat::send_chat_message(&mut state);
+    (state, fx)
 }

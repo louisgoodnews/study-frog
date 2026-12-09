@@ -1,13 +1,13 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! The mock exam from a lecture PDF and the model (STORY-0186, STORY-0187, STORY-0207).
 
+mod common;
+use common::mock_exam::update;
 use studyfrog_service::exam_gen::generate;
 use studyfrog_ui::effect::Effect;
 use studyfrog_ui::modal_types::Modal;
 use studyfrog_ui::setup::mock_exam::format_modal::FormatModalMsg;
-use studyfrog_ui::setup::mock_exam::{
-    ExamSource, MockExamEffect, MockExamMsg, SlideChoice, update,
-};
+use studyfrog_ui::setup::mock_exam::{ExamSource, MockExamEffect, MockExamMsg, SlideChoice};
 use studyfrog_ui::state::{Selection, State};
 
 fn notes() -> &'static str {

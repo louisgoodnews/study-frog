@@ -75,8 +75,8 @@ pub struct CaseUi {
 /// are applied in place by [`apply`].
 pub fn update(state: State, msg: CaseMsg) -> (State, Vec<Effect>) {
     match msg {
-        CaseMsg::Open => open(state),
-        CaseMsg::Submit => check::submit(state),
+        CaseMsg::Open => open_step(state),
+        CaseMsg::Submit => submit_step(state),
         CaseMsg::RunPick(i, on) => (run::pick(state, i, on), Vec::new()),
         CaseMsg::RunCheck => run::check(state),
         m => {
@@ -92,6 +92,20 @@ fn edit(state: &mut State, f: impl FnOnce(CaseUi) -> CaseUi) {
     if let Some(cs) = state.rehearse.case_study.take() {
         state.rehearse.case_study = Some(f(cs));
     }
+}
+
+/// Opening the case studies, applied in place and handed back by value to [`update`].
+fn open_step(state: State) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = open(&mut state);
+    (state, fx)
+}
+
+/// Checking the answer, applied in place and handed back by value to [`update`].
+fn submit_step(state: State) -> (State, Vec<Effect>) {
+    let mut state = state;
+    let fx = check::submit(&mut state);
+    (state, fx)
 }
 
 /// Applies one case-study message to the state in place and returns its effects.
@@ -125,18 +139,13 @@ pub fn picked_names(cs: &CaseUi) -> Vec<String> {
         .collect()
 }
 
-pub(super) fn with_case(state: State, case: Option<CaseUi>) -> State {
-    State {
-        rehearse: Box::new(crate::setup::Rehearse {
-            case_study: case,
-            ..(*state.rehearse).clone()
-        }),
-        ..state
-    }
+/// Sets the open case view (`None` closes it).
+pub(super) fn with_case(state: &mut State, case: Option<CaseUi>) {
+    state.rehearse.case_study = case;
 }
 
-fn open(state: State) -> (State, Vec<Effect>) {
-    let folder = match stack_source(&state) {
+fn open(state: &mut State) -> Vec<Effect> {
+    let folder = match stack_source(state) {
         StackSource::Stack(f) => Some(f),
         StackSource::Inbox => None,
         StackSource::Nothing => {
@@ -147,17 +156,16 @@ fn open(state: State) -> (State, Vec<Effect>) {
                 ),
                 ..CaseUi::default()
             };
-            return (with_case(state, Some(cs)), Vec::new());
+            with_case(state, Some(cs));
+            return Vec::new();
         }
     };
     let cs = CaseUi {
         loading: true,
         ..CaseUi::default()
     };
-    (
-        with_case(state, Some(cs)),
-        vec![Effect::Browse(EffectBrowse::LoadCases(folder))],
-    )
+    with_case(state, Some(cs));
+    vec![Effect::Browse(EffectBrowse::LoadCases(folder))]
 }
 
 fn loaded(cs: CaseUi, result: Result<Vec<(Uid, CaseStudyItem)>, String>) -> CaseUi {

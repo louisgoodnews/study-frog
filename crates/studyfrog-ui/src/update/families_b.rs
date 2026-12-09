@@ -8,7 +8,7 @@ use crate::state::State;
 /// Exam, learning, explorer, backup, profile and agent messages.
 pub(super) fn exam_learn_group(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
-        Msg::MockExam(m) => in_place(state, |s| crate::setup::mock_exam::update(s, m)),
+        Msg::MockExam(m) => crate::setup::mock_exam::update(state, m),
         Msg::Learn(m) => in_place(state, |s| crate::learn_editor::update(s, m)),
         Msg::Explorer(m) => in_place(state, |s| crate::explorer_ui::update(s, m)),
         Msg::Backup(m) => in_place(state, |s| crate::backup_ui::update(s, m)),

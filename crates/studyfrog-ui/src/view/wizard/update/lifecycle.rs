@@ -9,11 +9,9 @@ use crate::state::State;
 use crate::view::wizard::types::{WizardEffect, flow_of, name_of};
 
 /// The wizard after the first vault is chosen: the vault was the only thing remembered before (STORY-0212).
-/// By value, for the callers not yet converted to in-place `begin`.
-pub fn first_boot(mut state: State) -> (State, Vec<Effect>) {
+pub fn first_boot(state: &mut State) -> Vec<Effect> {
     studyfrog_logging::info!("first boot: the first vault is chosen, the setup wizard starts");
-    let effects = begin(&mut state);
-    (state, effects)
+    begin(state)
 }
 
 /// Open the wizard at its first optional step, in place. The checks start here (the MiniLM files, the Ollama

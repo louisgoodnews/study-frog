@@ -14,12 +14,12 @@ use crate::state::State;
 
 /// Check the answer. The keyword check gives a report at once. A selected local model is asked to check
 /// the justification as well; a remote one is not, because the answer is the student's own text.
-pub(super) fn submit(state: State) -> (State, Vec<Effect>) {
+pub(super) fn submit(state: &mut State) -> Vec<Effect> {
     let Some(cs) = state.rehearse.case_study.clone() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let Some((_, case)) = cs.cases.get(cs.current) else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let picked = picked_names(&cs);
     let valid = choice_is_correct(case, &picked);
@@ -33,7 +33,10 @@ pub(super) fn submit(state: State) -> (State, Vec<Effect>) {
     };
     let provider = selected_provider(&state.agent);
     match provider {
-        None => (with_case(state, Some(base)), Vec::new()),
+        None => {
+            with_case(state, Some(base));
+            Vec::new()
+        }
         Some(p) if !is_local(&p) => {
             let note =
                 "Only a local model checks the justification, so the keyword check is shown.";
@@ -41,7 +44,8 @@ pub(super) fn submit(state: State) -> (State, Vec<Effect>) {
                 note: Some(note.to_owned()),
                 ..base
             };
-            (with_case(state, Some(cs)), Vec::new())
+            with_case(state, Some(cs));
+            Vec::new()
         }
         Some(p) => {
             let system = case_system(
@@ -70,7 +74,8 @@ pub(super) fn submit(state: State) -> (State, Vec<Effect>) {
                 pending: true,
                 ..base
             };
-            (with_case(state, Some(cs)), vec![effect])
+            with_case(state, Some(cs));
+            vec![effect]
         }
     }
 }

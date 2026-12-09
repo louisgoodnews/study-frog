@@ -84,10 +84,10 @@ pub fn start_screen(a: &Appearance) -> Screen {
 }
 
 /// Go to the start screen after a vault opened (it opens on Home, so only another one needs a step).
-pub fn go_start(state: State) -> (State, Vec<Effect>) {
+pub fn go_start(state: &mut State) -> Vec<Effect> {
     match start_screen(&state.app.appearance) {
-        Screen::Home => (state, Vec::new()),
-        other => crate::nav::navigate(state, other),
+        Screen::Home => Vec::new(),
+        other => crate::nav::navigate_in_place(state, other),
     }
 }
 

@@ -12,39 +12,38 @@ use crate::state::{NoticeKind, State};
 
 /// Keep the curve of the open item.
 pub(crate) fn curve(
-    state: State,
+    state: &mut State,
     uid: Uid,
     curve: Box<studyfrog_service::fam_curve::ItemCurve>,
-) -> (State, Vec<Effect>) {
-    let mut state = state;
+) {
     if let Some(e) = state.editor.as_mut().filter(|e| e.uid == uid) {
         e.curve = Some(curve);
     }
-    (state, Vec::new())
 }
 
+/// Keep the links to the open item, or say why they could not be found.
 pub(crate) fn backlinks(
-    state: State,
+    state: &mut State,
     uid: Uid,
     result: Result<Vec<studyfrog_store::overview::ItemRow>, String>,
-) -> (State, Vec<Effect>) {
-    let mut state = state;
-    match (&mut state.editor, result) {
-        (Some(e), Ok(rows)) if e.uid == uid => e.backlinks = rows,
-        (_, Err(why)) => {
-            return notice(
-                state,
-                NoticeKind::Error,
-                format!("Could not find links: {why}"),
-            );
+) -> Vec<Effect> {
+    match result {
+        Ok(rows) => {
+            if let Some(e) = state.editor.as_mut().filter(|e| e.uid == uid) {
+                e.backlinks = rows;
+            }
         }
-        _ => {}
+        Err(why) => notice(
+            state,
+            NoticeKind::Error,
+            format!("Could not find links: {why}"),
+        ),
     }
-    (state, Vec::new())
+    Vec::new()
 }
 
-pub(crate) fn edit(state: State, action: EditAction) -> (State, Vec<Effect>) {
-    let mut state = state;
+/// Applies one edit of the open document, then saves it when the edit is finished.
+pub(crate) fn edit(state: &mut State, action: EditAction) -> Vec<Effect> {
     let mut finished = true;
     if let Some(e) = &mut state.editor {
         match action {
@@ -81,7 +80,7 @@ pub(crate) fn edit(state: State, action: EditAction) -> (State, Vec<Effect>) {
             EditAction::AskDelete(on) => {
                 state.modal =
                     on.then(|| crate::modal_types::Modal::DeleteItem(e.uid, e.form.title.clone()));
-                return (state, Vec::new());
+                return Vec::new();
             }
             EditAction::ConfirmDelete => {
                 let uid = e.uid;
@@ -91,7 +90,7 @@ pub(crate) fn edit(state: State, action: EditAction) -> (State, Vec<Effect>) {
                     vec![uid],
                     studyfrog_service::bulk::BulkEdit::Delete,
                 ));
-                return (state, vec![effect]);
+                return vec![effect];
             }
             EditAction::Field(i, text) => {
                 if let Some(f) = e.form.fields.get_mut(i) {

@@ -1,13 +1,16 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! The mock exam's clock and locked answers (STORY-0185, BUG-0045), and PDF title (BUG-0039).
 
+mod common;
+
+use common::mock_exam::update;
 use studyfrog_rehearsal::exam_answer::ExamAnswer;
 use studyfrog_service::exam_gen::generate;
 
 use studyfrog_ui::effect::Effect;
 use studyfrog_ui::modal_types::Modal;
 use studyfrog_ui::setup::mock_exam::format_modal::FormatModalMsg;
-use studyfrog_ui::setup::mock_exam::{MockExamEffect, MockExamMsg, update};
+use studyfrog_ui::setup::mock_exam::{MockExamEffect, MockExamMsg};
 use studyfrog_ui::state::{Selection, State};
 
 fn notes() -> &'static str {

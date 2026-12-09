@@ -44,7 +44,7 @@ pub(super) fn recent_group(state: &mut State, msg: Msg) -> Vec<Effect> {
                 path,
             )
         }),
-        Msg::Vault(MsgVault::VaultOpened(result)) => in_place(state, |s| vault_opened(s, result)),
+        Msg::Vault(MsgVault::VaultOpened(result)) => vault_opened(state, result),
         Msg::Vault(MsgVault::Navigate(screen)) => {
             in_place(state, |s| crate::nav::navigate(s, screen))
         }
@@ -90,9 +90,7 @@ pub(super) fn settings_group(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Vault(MsgVault::RemindersDue(r)) => {
             in_place(state, |s| crate::reminder_ui::arrived(s, r))
         }
-        Msg::Vault(MsgVault::VaultPolled(result)) => {
-            in_place(state, |s| crate::poll_ui::vault_polled(s, result))
-        }
+        Msg::Vault(MsgVault::VaultPolled(result)) => crate::poll_ui::vault_polled(state, result),
         Msg::Vault(MsgVault::AppSettingsSaved(result)) => {
             in_place(state, |s| crate::app_settings_ui::saved(s, result))
         }

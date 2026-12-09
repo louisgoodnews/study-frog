@@ -18,29 +18,22 @@ use crate::state::State;
 /// Default question count for mock exam generation.
 pub const EXAM_QUESTIONS: usize = 10;
 
-/// Handle a mock-exam message. The files, the dialog and the finish call their own modules by value; the rest are
-/// applied in place.
-pub fn update(state: State, msg: MockExamMsg) -> (State, Vec<Effect>) {
+/// Handle a mock-exam message in place. Every message changes the state and returns its effects.
+pub fn update(state: &mut State, msg: MockExamMsg) -> Vec<Effect> {
     match msg {
         MockExamMsg::Open => open::open(state),
         MockExamMsg::OpenSlides => open::open_slides(state),
-        MockExamMsg::Slides(result) => (open::slides_listed(state, result), Vec::new()),
+        MockExamMsg::Slides(result) => {
+            open::slides_listed(state, result);
+            Vec::new()
+        }
         MockExamMsg::FromSlide(path) => open::from_slide(state, path),
         MockExamMsg::Finish => finish::finish(state),
-        m => {
-            let mut state = state;
-            let fx = apply::apply(&mut state, m);
-            (state, fx)
-        }
+        m => apply::apply(state, m),
     }
 }
 
-fn with_ui(state: State, ui: Option<MockExamUi>) -> State {
-    State {
-        rehearse: Box::new(crate::setup::Rehearse {
-            mock: ui,
-            ..(*state.rehearse).clone()
-        }),
-        ..state
-    }
+/// Sets the open exam's panel state (`None` closes it).
+fn with_ui(state: &mut State, ui: Option<MockExamUi>) {
+    state.rehearse.mock = ui;
 }

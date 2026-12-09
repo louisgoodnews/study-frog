@@ -7,13 +7,16 @@
 use crate::edit_form::apply_form;
 use crate::editor::is_dirty;
 use crate::effect::{Effect, EffectEditor};
-use crate::msg::Msg;
 use crate::state::{Notice, NoticeKind, State};
 use studyfrog_service::document::Saved;
 
 /// Carrying on after a save finishes.
 mod carry_on;
 use carry_on::carry_on_in_place;
+
+/// Saving before another screen or item opens.
+mod flush;
+pub(crate) use flush::flush_before_in_place;
 
 /// Token completion checks for the editor's save flow.
 pub mod token;
@@ -31,15 +34,9 @@ fn notice_in_place(state: &mut State, kind: NoticeKind, text: impl Into<String>)
     });
 }
 
-/// Save now, or right after the save that is running.
-pub fn save(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = save_in_place(&mut state);
-    (state, fx)
-}
-
-/// Starts a save of the open document if it is unsaved. While a save runs, it asks for another save after it.
-fn save_in_place(state: &mut State) -> Vec<Effect> {
+/// Save now, or right after the save that is running. Starts a save of the open document if it is unsaved; while a
+/// save runs, it asks for another save after it.
+pub fn save(state: &mut State) -> Vec<Effect> {
     let Some(e) = &state.editor else {
         return Vec::new();
     };
@@ -71,15 +68,9 @@ fn save_in_place(state: &mut State) -> Vec<Effect> {
     }
 }
 
-/// Note that the form changed: start the clock of the first unsaved edit, or stop it when nothing differs.
-pub fn edited(state: State, finished: bool) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = edited_in_place(&mut state, finished);
-    (state, fx)
-}
-
-/// Starts the unsaved-edit clock, stops it when nothing differs, and saves at once when the edit is finished.
-fn edited_in_place(state: &mut State, finished: bool) -> Vec<Effect> {
+/// Note that the form changed: start the clock of the first unsaved edit, or stop it when nothing differs, and save
+/// at once when the edit is finished.
+pub fn edited(state: &mut State, finished: bool) -> Vec<Effect> {
     let now = state.wall_ms;
     let Some(e) = &mut state.editor else {
         return Vec::new();
@@ -90,7 +81,7 @@ fn edited_in_place(state: &mut State, finished: bool) -> Vec<Effect> {
     }
     e.dirty_since.get_or_insert(now);
     if finished && !e.conflict {
-        save_in_place(state)
+        save(state)
     } else {
         Vec::new()
     }
@@ -106,22 +97,11 @@ pub fn tick_in_place(state: &mut State) -> Vec<Effect> {
             && !e.conflict
             && e.dirty_since.is_some_and(|t| now - t >= SAVE_AFTER_MS)
     });
-    if due {
-        save_in_place(state)
-    } else {
-        Vec::new()
-    }
+    if due { save(state) } else { Vec::new() }
 }
 
-/// The answer of a save.
-pub fn saved(state: State, result: Result<Saved, String>) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = saved_in_place(&mut state, result);
-    (state, fx)
-}
-
-/// Applies the answer of a save: success adopts the saved document and hash, failure keeps the error and any conflict.
-fn saved_in_place(state: &mut State, result: Result<Saved, String>) -> Vec<Effect> {
+/// The answer of a save: success adopts the saved document and hash, failure keeps the error and any conflict.
+pub fn saved(state: &mut State, result: Result<Saved, String>) -> Vec<Effect> {
     let now = state.wall_ms;
     let Some(e) = &mut state.editor else {
         return Vec::new();
@@ -147,25 +127,4 @@ fn saved_in_place(state: &mut State, result: Result<Saved, String>) -> Vec<Effec
             Vec::new()
         }
     }
-}
-
-/// Saves unsaved edits, queuing `then` to run after the save. `None` means nothing was pending.
-/// On a conflict it shows an error notice, queues nothing and returns no effects.
-pub(crate) fn flush_before_in_place(state: &mut State, then: Msg) -> Option<Vec<Effect>> {
-    let busy = state
-        .editor
-        .as_ref()
-        .is_some_and(|e| is_dirty(e) || e.saving.is_some());
-    if !busy {
-        return None;
-    }
-    if state.editor.as_ref().is_some_and(|e| e.conflict) {
-        let why = "The file changed outside StudyFrog. Use Reload from disk or Keep mine first.";
-        notice_in_place(state, NoticeKind::Error, why);
-        return Some(Vec::new());
-    }
-    if let Some(e) = &mut state.editor {
-        e.after = Some(Box::new(then));
-    }
-    Some(save_in_place(state))
 }

@@ -9,7 +9,7 @@ use studyfrog_agent::wiki::{wiki_system, wiki_user};
 use crate::agent_types::{
     AgentState, ChatPurpose, ExamState, Pending, Reviewing, selected_provider,
 };
-use crate::agent_ui::{fail, need_provider, with};
+use crate::agent_ui::{fail, need_provider, with, with_in_place};
 use crate::effect::Effect;
 use crate::state::State;
 
@@ -37,40 +37,39 @@ pub(crate) fn prepared(
         ..a
     });
     if local {
-        send_wiki(state)
+        let mut state = state;
+        let fx = send_wiki(&mut state);
+        (state, fx)
     } else {
         (state, Vec::new())
     }
 }
 
-pub(crate) fn send_wiki(state: State) -> (State, Vec<Effect>) {
+pub(crate) fn send_wiki(state: &mut State) -> Vec<Effect> {
     let (Some(p), Some(pending)) = (selected_provider(&state.agent), state.agent.pending.clone())
     else {
-        return (state, Vec::new());
+        return Vec::new();
     };
-    let (state, system) = crate::mcp_tool_calls::with_tools(state, wiki_system());
+    let system = crate::mcp_tool_calls::with_tools(state, wiki_system());
     let user = wiki_user(&state.agent.instruction, &pending.stacks, &pending.items);
     let messages = vec![Message {
         role: Role::User,
         content: user,
     }];
-    let (state, _) = with(state, |a| AgentState {
+    with_in_place(state, |a| AgentState {
         busy: true,
         pending: None,
         ..a
     });
-    (
-        state,
-        vec![Effect::Assistant(EffectAssistant::AgentChat {
-            provider: p,
-            system,
-            messages,
-            purpose: ChatPurpose::Wiki(
-                pending.items.iter().map(|i| i.uid.clone()).collect(),
-                pending.stacks.iter().map(|s| s.0.clone()).collect(),
-            ),
-        })],
-    )
+    vec![Effect::Assistant(EffectAssistant::AgentChat {
+        provider: p,
+        system,
+        messages,
+        purpose: ChatPurpose::Wiki(
+            pending.items.iter().map(|i| i.uid.clone()).collect(),
+            pending.stacks.iter().map(|s| s.0.clone()).collect(),
+        ),
+    })]
 }
 
 pub(crate) fn wiki_replied(
@@ -130,13 +129,13 @@ pub(crate) fn start_exam(state: State) -> (State, Vec<Effect>) {
     }
 }
 
-pub(crate) fn chat(state: State, messages: Vec<Message>) -> (State, Vec<Effect>) {
+pub(crate) fn chat(state: &mut State, messages: Vec<Message>) -> Vec<Effect> {
     let Some(p) = selected_provider(&state.agent) else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let system = exam_system(&state.agent.exam.items);
-    let (state, system) = crate::mcp_tool_calls::with_tools(state, system);
-    let (state, _) = with(state, |a| AgentState {
+    let system = crate::mcp_tool_calls::with_tools(state, system);
+    with_in_place(state, |a| AgentState {
         busy: true,
         exam: ExamState {
             chat: messages.clone(),
@@ -144,15 +143,12 @@ pub(crate) fn chat(state: State, messages: Vec<Message>) -> (State, Vec<Effect>)
         },
         ..a
     });
-    (
-        state,
-        vec![Effect::Assistant(EffectAssistant::AgentChat {
-            provider: p,
-            system,
-            messages,
-            purpose: ChatPurpose::Exam,
-        })],
-    )
+    vec![Effect::Assistant(EffectAssistant::AgentChat {
+        provider: p,
+        system,
+        messages,
+        purpose: ChatPurpose::Exam,
+    })]
 }
 
 pub(crate) fn exam_replied(state: State, result: Result<String, String>) -> (State, Vec<Effect>) {

@@ -16,11 +16,11 @@ type Step = (State, Vec<Effect>);
 
 /// The instructions with the usable tools added, and a fresh count of tool calls; used whenever a
 /// conversation turn starts from the user.
-pub fn with_tools(mut state: State, system: String) -> (State, String) {
+pub fn with_tools(state: &mut State, system: String) -> String {
     let m = &mut state.agent.mcp;
     let system = system + &tools_block(&m.servers, &m.found);
     m.rounds = 0;
-    (state, system)
+    system
 }
 
 /// Hand a result (or why the call was not run) back to the model.

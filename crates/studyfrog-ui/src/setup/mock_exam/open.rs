@@ -17,8 +17,8 @@ pub const NO_MODEL: &str = "No model is selected, so the questions come from tem
 pub const REMOTE_NOT_ALLOWED: &str = "The selected model is remote and may not see your notes, so the questions come from templates. Allow it in Agent settings, or select a local model.";
 
 /// Validate the open stack and open the item format configuration modal.
-pub fn open(state: State) -> (State, Vec<Effect>) {
-    let folder = match stack_source(&state) {
+pub fn open(state: &mut State) -> Vec<Effect> {
+    let folder = match stack_source(state) {
         StackSource::Stack(f) => Some(f),
         StackSource::Inbox => None,
         StackSource::Nothing => {
@@ -29,7 +29,8 @@ pub fn open(state: State) -> (State, Vec<Effect>) {
                 ),
                 ..MockExamUi::default()
             };
-            return (with_ui(state, Some(ui)), Vec::new());
+            with_ui(state, Some(ui));
+            return Vec::new();
         }
     };
     let title = match &folder {
@@ -37,34 +38,27 @@ pub fn open(state: State) -> (State, Vec<Effect>) {
         None => "Mock exam: inbox".to_owned(),
     };
     let modal = modal_for_notes(folder, title, state.rehearse.mock_format_prefs.clone());
-    (
-        State {
-            modal: Some(Modal::MockExamFormat(Box::new(modal))),
-            ..state
-        },
-        Vec::new(),
-    )
+    state.modal = Some(Modal::MockExamFormat(Box::new(modal)));
+    Vec::new()
 }
 
 /// Ask the vault for its lecture PDFs, to choose the one an exam is made from.
-pub fn open_slides(state: State) -> (State, Vec<Effect>) {
-    let (_, note) = exam_model(&state);
+pub fn open_slides(state: &mut State) -> Vec<Effect> {
+    let (_, note) = exam_model(state);
     let ui = MockExamUi {
         title: "Mock exam from a lecture PDF".to_owned(),
         loading: true,
         note,
         ..MockExamUi::default()
     };
-    (
-        with_ui(state, Some(ui)),
-        vec![Effect::MockExam(MockExamEffect::ListSlides)],
-    )
+    with_ui(state, Some(ui));
+    vec![Effect::MockExam(MockExamEffect::ListSlides)]
 }
 
 /// The PDFs listed (or why they could not be). Nothing changes when the exam view was closed meanwhile.
-pub fn slides_listed(state: State, result: Result<Vec<SlideChoice>, String>) -> State {
+pub fn slides_listed(state: &mut State, result: Result<Vec<SlideChoice>, String>) {
     let Some(ui) = state.rehearse.mock.clone() else {
-        return state;
+        return;
     };
     let ui = match result {
         Ok(list) => MockExamUi {
@@ -78,20 +72,15 @@ pub fn slides_listed(state: State, result: Result<Vec<SlideChoice>, String>) -> 
             ..ui
         },
     };
-    with_ui(state, Some(ui))
+    with_ui(state, Some(ui));
 }
 
 /// Open the item format configuration modal for the lecture PDF at `path`.
-pub fn from_slide(state: State, path: String) -> (State, Vec<Effect>) {
+pub fn from_slide(state: &mut State, path: String) -> Vec<Effect> {
     let title = format!("Mock exam: {}", file_name(&path));
     let modal = modal_for_slide(path, title, state.rehearse.mock_format_prefs.clone());
-    (
-        State {
-            modal: Some(Modal::MockExamFormat(Box::new(modal))),
-            ..state
-        },
-        Vec::new(),
-    )
+    state.modal = Some(Modal::MockExamFormat(Box::new(modal)));
+    Vec::new()
 }
 
 /// The model that writes the questions, and the note for the student when there is none.

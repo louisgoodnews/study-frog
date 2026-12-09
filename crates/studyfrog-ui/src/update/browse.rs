@@ -21,14 +21,14 @@ pub(super) fn browse_group(state: &mut State, msg: Msg) -> Vec<Effect> {
             m @ (MsgBrowse::OpenItem(_)
             | MsgBrowse::BacklinksLoaded(..)
             | MsgBrowse::FamCurveLoaded(..)),
-        ) => in_place(state, |s| crate::editor::update(s, Msg::Browse(m))),
+        ) => crate::editor::update(state, Msg::Browse(m)),
         _ => unreachable!("the router sends only this group's messages here"),
     }
 }
 
 /// Editor messages: the document, the edits, saving and the links in it.
 pub(super) fn editor_group(state: &mut State, msg: Msg) -> Vec<Effect> {
-    in_place(state, |s| crate::editor::update(s, msg))
+    crate::editor::update(state, msg)
 }
 
 /// Graph messages: loading, frames, pan, zoom, hover and clicks.

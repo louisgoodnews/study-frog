@@ -8,12 +8,11 @@ use studyfrog_rehearsal::exam_answer::ExamAnswer;
 use studyfrog_rehearsal::exam_format::ExamItemFormat;
 use studyfrog_service::exam_gen::generate;
 
+use common::mock_exam::update;
 use studyfrog_ui::effect::Effect;
 use studyfrog_ui::modal_types::Modal;
 use studyfrog_ui::setup::mock_exam::format_modal::FormatModalMsg;
-use studyfrog_ui::setup::mock_exam::{
-    EXAM_QUESTIONS, ExamSource, MockExamEffect, MockExamMsg, update,
-};
+use studyfrog_ui::setup::mock_exam::{EXAM_QUESTIONS, ExamSource, MockExamEffect, MockExamMsg};
 use studyfrog_ui::state::{Selection, State};
 
 fn notes() -> &'static str {

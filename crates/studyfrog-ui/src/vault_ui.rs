@@ -82,59 +82,46 @@ pub(crate) fn open(state: State, path: String) -> (State, Vec<Effect>) {
     )
 }
 
-pub(crate) fn vault_opened(
-    state: State,
-    result: Result<VaultInfo, String>,
-) -> (State, Vec<Effect>) {
+/// The vault opened: its settings are saved, the home screen loads, and the first boot starts the wizard.
+pub(crate) fn vault_opened(state: &mut State, result: Result<VaultInfo, String>) -> Vec<Effect> {
     match result {
-        Ok(info) => {
-            // No vault remembered before means this is the first boot: the setup wizard starts after the vault (STORY-0212).
-            let first_boot = state.app.first_run;
-            let app = AppSettings {
-                first_run: false,
-                ..with_opened_vault(&state.app, &info.root)
-            };
-            let state = State {
-                screen: Screen::Home,
-                home: None,
-                reminder_ticks: 0,
-                modal: None,
-                toasts: Vec::new(),
-                vault: Some(info),
-                app,
-                opening: false,
-                notice: None,
-                ..state
-            };
-            let (state, go) = crate::appearance_ui::go_start(state);
-            let mut effects = vec![
-                Effect::Vault(EffectVault::SaveAppSettings(state.app.clone())),
-                Effect::Vault(EffectVault::LoadHome),
-                Effect::Vault(EffectVault::LoadSubjects),
-                Effect::Folders(crate::folders_types::FolderEffect::Scan),
-                crate::pdf_library_ui::load(),
-            ];
-            effects.extend(go);
-            let (state, wizard) = if first_boot {
-                crate::view::wizard::update::first_boot(state)
-            } else {
-                (state, Vec::new())
-            };
-            effects.extend(wizard);
-            (state, effects)
-        }
+        Ok(info) => opened(state, info),
         Err(e) => {
-            let notice = notice(NoticeKind::Error, format!("Could not open the vault: {e}"));
-            (
-                State {
-                    opening: false,
-                    screen: Screen::Welcome,
-                    vault: None,
-                    notice,
-                    ..state
-                },
-                Vec::new(),
-            )
+            state.notice = notice(NoticeKind::Error, format!("Could not open the vault: {e}"));
+            state.opening = false;
+            state.screen = Screen::Welcome;
+            state.vault = None;
+            Vec::new()
         }
     }
+}
+
+/// The vault's info is kept, the home screen is shown and the screen's data loads.
+fn opened(state: &mut State, info: VaultInfo) -> Vec<Effect> {
+    // No vault remembered before means this is the first boot: the setup wizard starts after the vault (STORY-0212).
+    let first_boot = state.app.first_run;
+    state.app = AppSettings {
+        first_run: false,
+        ..with_opened_vault(&state.app, &info.root)
+    };
+    state.screen = Screen::Home;
+    state.home = None;
+    state.reminder_ticks = 0;
+    state.modal = None;
+    state.toasts = Vec::new();
+    state.vault = Some(info);
+    state.opening = false;
+    state.notice = None;
+    let mut effects = vec![
+        Effect::Vault(EffectVault::SaveAppSettings(state.app.clone())),
+        Effect::Vault(EffectVault::LoadHome),
+        Effect::Vault(EffectVault::LoadSubjects),
+        Effect::Folders(crate::folders_types::FolderEffect::Scan),
+        crate::pdf_library_ui::load(),
+    ];
+    effects.extend(crate::appearance_ui::go_start(state));
+    if first_boot {
+        effects.extend(crate::view::wizard::update::first_boot(state));
+    }
+    effects
 }

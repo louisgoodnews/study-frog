@@ -23,36 +23,25 @@ pub fn tick(state: &mut State) -> Vec<Effect> {
 }
 
 /// A change check finished: refresh what depends on the vault.
-pub fn vault_polled(
-    state: State,
-    result: Result<Option<VaultInfo>, String>,
-) -> (State, Vec<Effect>) {
-    let state = State {
-        polling: false,
-        ..state
-    };
+pub fn vault_polled(state: &mut State, result: Result<Option<VaultInfo>, String>) -> Vec<Effect> {
+    state.polling = false;
     match result {
         Ok(Some(info)) if state.vault.is_some() => {
             let mut effects = crate::browse::reload(&state.browser.selection);
             effects.push(crate::pdf_library_ui::load());
-            let state = State {
-                vault: Some(info),
-                ..state
-            };
+            state.vault = Some(info);
             if state.screen == Screen::Graph {
                 effects.push(Effect::Editor(EffectEditor::LoadGraph));
             }
-            if state.screen != Screen::Rehearse {
-                return (state, effects);
+            if state.screen == Screen::Rehearse {
+                effects.extend(crate::setup::refresh_preview_in_place(state));
             }
-            let (state, preview) = crate::setup::refresh_preview(state);
-            effects.extend(preview);
-            (state, effects)
+            effects
         }
-        Ok(_) => (state, Vec::new()),
+        Ok(_) => Vec::new(),
         Err(e) => {
-            let notice = notice(NoticeKind::Error, format!("Checking the vault failed: {e}"));
-            (State { notice, ..state }, Vec::new())
+            state.notice = notice(NoticeKind::Error, format!("Checking the vault failed: {e}"));
+            Vec::new()
         }
     }
 }

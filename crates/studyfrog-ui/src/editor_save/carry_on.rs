@@ -1,6 +1,6 @@
 //! Carrying on after a save finishes: the next save runs when edits were made meanwhile.
 
-use super::save_in_place;
+use super::save;
 use crate::editor::is_dirty;
 use crate::effect::Effect;
 use crate::state::State;
@@ -9,7 +9,7 @@ use crate::state::State;
 pub(super) fn carry_on_in_place(state: &mut State, more: bool) -> Vec<Effect> {
     let dirty = state.editor.as_ref().is_some_and(is_dirty);
     if dirty && more {
-        return save_in_place(state);
+        return save(state);
     }
     let waiting = state.editor.as_mut().and_then(|e| e.after.take());
     match (dirty, waiting) {

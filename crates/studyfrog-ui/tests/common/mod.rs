@@ -4,6 +4,7 @@
 pub mod analytics;
 pub mod ext;
 pub mod flow;
+pub mod mock_exam;
 pub mod reports;
 pub mod runs;
 pub mod views;

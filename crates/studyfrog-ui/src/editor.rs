@@ -1,17 +1,15 @@
 //! The editor: state and update logic. Pure.
-use crate::effect::EffectEditor;
 use crate::msg::MsgBrowse;
 use crate::msg::MsgEditor;
 
 use studyfrog_core::uid::Uid;
-use studyfrog_md::blocks::{Block, parse_blocks};
+use studyfrog_md::blocks::Block;
 use studyfrog_md::doc::Doc;
-use studyfrog_service::document::LoadedDoc;
 
-use crate::edit_form::{EditForm, form_from_doc};
+use crate::edit_form::EditForm;
 use crate::effect::Effect;
 use crate::msg::Msg;
-use crate::state::{Notice, NoticeKind, Screen, State};
+use crate::state::{NoticeKind, State};
 
 /// A document open for editing.
 pub type EditorState = Editor;
@@ -62,55 +60,19 @@ pub fn is_dirty(e: &Editor) -> bool {
     e.form != e.original
 }
 
-pub(crate) fn notice(
-    state: State,
-    kind: NoticeKind,
-    text: impl Into<String>,
-) -> (State, Vec<Effect>) {
-    (
-        State {
-            notice: Some(Notice {
-                kind,
-                text: text.into(),
-            }),
-            ..state
-        },
-        Vec::new(),
-    )
-}
-
-fn previews(form: &EditForm) -> Vec<Vec<Block>> {
-    form.fields.iter().map(|f| parse_blocks(&f.text)).collect()
-}
-
-fn editor_new(loaded: LoadedDoc, uid: Uid) -> Editor {
-    let form = form_from_doc(&loaded.doc);
-    Editor {
-        uid,
-        path: loaded.path,
-        doc: loaded.doc,
-        hash: loaded.hash,
-        previews: previews(&form),
-        original: form.clone(),
-        form,
-        saving: None,
-        dirty_since: None,
-        again: false,
-        fail: None,
-        conflict: false,
-        saves: 0,
-        after: None,
-        keep_mine: false,
-        backlinks: Vec::new(),
-        curve: None,
-        confirm_delete: false,
-    }
-}
-
 /// Unsaved edits that navigation or opening another item must not lose.
 pub fn has_unsaved_changes(state: &State) -> bool {
     state.editor.as_ref().is_some_and(is_dirty)
 }
+
+/// Building an editor from a loaded document, and the notices it shows.
+mod build;
+pub(crate) use build::notice;
+use build::{editor_new, previews};
+
+/// Applying the editor's in-place messages: keep mine, revert, reload, close and opening another item.
+mod apply;
+use apply::{apply, open_item};
 
 mod link;
 use link::link_resolved;
@@ -119,13 +81,13 @@ use link::link_resolved;
 mod loaded;
 use loaded::loaded;
 
-/// Handle the editor's messages. Keep mine, revert, reload and a link to resolve are applied in place by [`apply`];
-/// the rest call their own modules by value.
-pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
+/// Handle the editor's messages in place. Every message changes the state and returns its effects.
+pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
         Msg::Editor(MsgEditor::DocumentLoaded(uid, result)) => loaded(state, uid, result),
         Msg::Browse(MsgBrowse::FamCurveLoaded(uid, Ok(curve))) => {
-            crate::editor_edit::curve(state, uid, curve)
+            crate::editor_edit::curve(state, uid, curve);
+            Vec::new()
         }
         Msg::Browse(MsgBrowse::BacklinksLoaded(uid, result)) => {
             crate::editor_edit::backlinks(state, uid, result)
@@ -137,78 +99,13 @@ pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
             link_resolved(state, &target, result)
         }
         Msg::Editor(
-            MsgEditor::KeepMineClicked | MsgEditor::RevertClicked | MsgEditor::ReloadClicked,
+            MsgEditor::KeepMineClicked
+            | MsgEditor::RevertClicked
+            | MsgEditor::ReloadClicked
+            | MsgEditor::OpenLink(_)
+            | MsgEditor::CloseEditor,
         )
-        | Msg::Editor(MsgEditor::OpenLink(_) | MsgEditor::CloseEditor)
-        | Msg::Browse(MsgBrowse::OpenItem(_)) => {
-            let mut state = state;
-            let fx = apply(&mut state, msg);
-            (state, fx)
-        }
-        _ => (state, Vec::new()),
-    }
-}
-
-/// Applies the editor's in-place messages to the state and returns their effects.
-fn apply(state: &mut State, msg: Msg) -> Vec<Effect> {
-    match msg {
-        Msg::Editor(MsgEditor::KeepMineClicked) => keep_mine(state),
-        Msg::Editor(MsgEditor::RevertClicked) => {
-            revert(state);
-            Vec::new()
-        }
-        Msg::Editor(MsgEditor::ReloadClicked) => reload(state),
-        Msg::Editor(MsgEditor::OpenLink(target)) => {
-            vec![Effect::Editor(EffectEditor::ResolveLink(target))]
-        }
-        Msg::Editor(MsgEditor::CloseEditor) => close(state),
-        Msg::Browse(MsgBrowse::OpenItem(uid)) => open_item(state, uid),
+        | Msg::Browse(MsgBrowse::OpenItem(_)) => apply(state, msg),
         _ => Vec::new(),
     }
-}
-
-/// Opens another item: unsaved edits to the open one are saved first.
-fn open_item(state: &mut State, uid: Uid) -> Vec<Effect> {
-    if state.editor.as_ref().is_some_and(|e| e.uid != uid) {
-        let then = Msg::Browse(MsgBrowse::OpenItem(uid));
-        if let Some(effects) = crate::editor_save::flush_before_in_place(state, then) {
-            return effects;
-        }
-    }
-    vec![Effect::Editor(EffectEditor::LoadDocument(uid))]
-}
-
-/// "Keep mine" after a conflict: read the file again for its new fingerprint and save the edits over it.
-fn keep_mine(state: &mut State) -> Vec<Effect> {
-    let Some(e) = state.editor.as_mut().filter(|e| e.conflict) else {
-        return Vec::new();
-    };
-    e.keep_mine = true;
-    vec![Effect::Editor(EffectEditor::LoadDocument(e.uid))]
-}
-
-fn revert(state: &mut State) {
-    if let Some(e) = state.editor.as_mut() {
-        e.form = e.original.clone();
-        e.previews = previews(&e.form);
-    }
-}
-
-fn reload(state: &State) -> Vec<Effect> {
-    match &state.editor {
-        Some(e) => vec![Effect::Editor(EffectEditor::LoadDocument(e.uid))],
-        None => Vec::new(),
-    }
-}
-
-/// Closes the editor after unsaved edits are saved, then shows the library.
-fn close(state: &mut State) -> Vec<Effect> {
-    if let Some(effects) =
-        crate::editor_save::flush_before_in_place(state, Msg::Editor(MsgEditor::CloseEditor))
-    {
-        return effects;
-    }
-    state.editor = None;
-    state.screen = Screen::Library;
-    Vec::new()
 }

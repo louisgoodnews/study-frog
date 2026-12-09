@@ -15,7 +15,7 @@ pub fn elapsed_sec(now: f64, started: f64) -> u32 {
 }
 
 /// Advance the clock of a running exam, in place. When its time runs out, the exam is submitted, as "Finish and
-/// grade" is; the submit takes the state by value, so it is moved out and back here.
+/// grade" is.
 pub fn tick_in_place(state: &mut State) -> Vec<Effect> {
     let Some(ui) = state.rehearse.mock.clone() else {
         return Vec::new();
@@ -35,7 +35,5 @@ pub fn tick_in_place(state: &mut State) -> Vec<Effect> {
     if !expired {
         return Vec::new();
     }
-    let (next, effects) = finish::finish(std::mem::take(state));
-    *state = next;
-    effects
+    finish::finish(state)
 }

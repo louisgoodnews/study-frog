@@ -976,14 +976,6 @@ doc	crates/studyfrog-ui/src/edit_form.rs	field
 doc	crates/studyfrog-ui/src/edit_form.rs	single_line
 doc	crates/studyfrog-ui/src/edit_form.rs	tags_of
 doc	crates/studyfrog-ui/src/edit_form.rs	text
-doc	crates/studyfrog-ui/src/editor.rs	editor_new
-doc	crates/studyfrog-ui/src/editor.rs	notice
-doc	crates/studyfrog-ui/src/editor.rs	previews
-doc	crates/studyfrog-ui/src/editor.rs	reload
-doc	crates/studyfrog-ui/src/editor.rs	revert
-doc	crates/studyfrog-ui/src/editor/link.rs	link_resolved
-doc	crates/studyfrog-ui/src/editor_edit.rs	backlinks
-doc	crates/studyfrog-ui/src/editor_edit.rs	edit
 doc	crates/studyfrog-ui/src/effect/editor.rs	EffectEditor
 doc	crates/studyfrog-ui/src/effect/vault.rs	EffectVault
 doc	crates/studyfrog-ui/src/exec.rs	open
@@ -1287,7 +1279,6 @@ doc	crates/studyfrog-ui/src/setup/case.rs	loaded
 doc	crates/studyfrog-ui/src/setup/case.rs	open
 doc	crates/studyfrog-ui/src/setup/case.rs	options_of
 doc	crates/studyfrog-ui/src/setup/case.rs	pick
-doc	crates/studyfrog-ui/src/setup/case.rs	with_case
 doc	crates/studyfrog-ui/src/setup/case/run.rs	with_run
 doc	crates/studyfrog-ui/src/setup/games.rs	chosen_stack
 doc	crates/studyfrog-ui/src/setup/games.rs	map_encode
@@ -1297,7 +1288,6 @@ doc	crates/studyfrog-ui/src/setup/games.rs	map_survival
 doc	crates/studyfrog-ui/src/setup/games.rs	put_session
 doc	crates/studyfrog-ui/src/setup/games.rs	with_notice
 doc	crates/studyfrog-ui/src/setup/math.rs	apply
-doc	crates/studyfrog-ui/src/setup/mock_exam.rs	with_ui
 doc	crates/studyfrog-ui/src/setup/stack_source.rs	ticked_stack
 doc	crates/studyfrog-ui/src/setup_fam.rs	limit
 doc	crates/studyfrog-ui/src/setup_fam.rs	number
@@ -1338,7 +1328,6 @@ doc	crates/studyfrog-ui/src/vault_ui.rs	notice
 doc	crates/studyfrog-ui/src/vault_ui.rs	open
 doc	crates/studyfrog-ui/src/vault_ui.rs	open_typed_path
 doc	crates/studyfrog-ui/src/vault_ui.rs	started
-doc	crates/studyfrog-ui/src/vault_ui.rs	vault_opened
 doc	crates/studyfrog-ui/src/view/achievements.rs	group_card
 doc	crates/studyfrog-ui/src/view/achievements.rs	open_row
 doc	crates/studyfrog-ui/src/view/achievements.rs	send
@@ -2247,8 +2236,6 @@ lines	crates/studyfrog-ui/src/diary_prompt.rs	185
 lines	crates/studyfrog-ui/src/diary_scales.rs	246
 lines	crates/studyfrog-ui/src/diary_types.rs	206
 lines	crates/studyfrog-ui/src/edit_form.rs	242
-lines	crates/studyfrog-ui/src/editor.rs	240
-lines	crates/studyfrog-ui/src/editor_save.rs	171
 lines	crates/studyfrog-ui/src/exec.rs	242
 lines	crates/studyfrog-ui/src/exec/areas.rs	187
 lines	crates/studyfrog-ui/src/exec/classroom.rs	209
@@ -3508,14 +3495,6 @@ page	crates/studyfrog-ui/src/edit_form.rs	field
 page	crates/studyfrog-ui/src/edit_form.rs	single_line
 page	crates/studyfrog-ui/src/edit_form.rs	tags_of
 page	crates/studyfrog-ui/src/edit_form.rs	text
-page	crates/studyfrog-ui/src/editor.rs	editor_new
-page	crates/studyfrog-ui/src/editor.rs	notice
-page	crates/studyfrog-ui/src/editor.rs	previews
-page	crates/studyfrog-ui/src/editor.rs	reload
-page	crates/studyfrog-ui/src/editor.rs	revert
-page	crates/studyfrog-ui/src/editor/link.rs	link_resolved
-page	crates/studyfrog-ui/src/editor_edit.rs	backlinks
-page	crates/studyfrog-ui/src/editor_edit.rs	edit
 page	crates/studyfrog-ui/src/effect/editor.rs	EffectEditor
 page	crates/studyfrog-ui/src/effect/vault.rs	EffectVault
 page	crates/studyfrog-ui/src/exec.rs	open
@@ -3819,7 +3798,6 @@ page	crates/studyfrog-ui/src/setup/case.rs	loaded
 page	crates/studyfrog-ui/src/setup/case.rs	open
 page	crates/studyfrog-ui/src/setup/case.rs	options_of
 page	crates/studyfrog-ui/src/setup/case.rs	pick
-page	crates/studyfrog-ui/src/setup/case.rs	with_case
 page	crates/studyfrog-ui/src/setup/case/run.rs	with_run
 page	crates/studyfrog-ui/src/setup/games.rs	chosen_stack
 page	crates/studyfrog-ui/src/setup/games.rs	map_encode
@@ -3829,7 +3807,6 @@ page	crates/studyfrog-ui/src/setup/games.rs	map_survival
 page	crates/studyfrog-ui/src/setup/games.rs	put_session
 page	crates/studyfrog-ui/src/setup/games.rs	with_notice
 page	crates/studyfrog-ui/src/setup/math.rs	apply
-page	crates/studyfrog-ui/src/setup/mock_exam.rs	with_ui
 page	crates/studyfrog-ui/src/setup/stack_source.rs	ticked_stack
 page	crates/studyfrog-ui/src/setup_fam.rs	limit
 page	crates/studyfrog-ui/src/setup_fam.rs	number
@@ -3870,7 +3847,6 @@ page	crates/studyfrog-ui/src/vault_ui.rs	notice
 page	crates/studyfrog-ui/src/vault_ui.rs	open
 page	crates/studyfrog-ui/src/vault_ui.rs	open_typed_path
 page	crates/studyfrog-ui/src/vault_ui.rs	started
-page	crates/studyfrog-ui/src/vault_ui.rs	vault_opened
 page	crates/studyfrog-ui/src/view/achievements.rs	group_card
 page	crates/studyfrog-ui/src/view/achievements.rs	open_row
 page	crates/studyfrog-ui/src/view/achievements.rs	send

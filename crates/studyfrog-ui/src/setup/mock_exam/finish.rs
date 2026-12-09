@@ -12,12 +12,12 @@ use crate::setup::mock_exam::{MockExamEffect, MockExamUi};
 use crate::state::State;
 
 /// Grade the answers written so far.
-pub fn finish(state: State) -> (State, Vec<Effect>) {
+pub fn finish(state: &mut State) -> Vec<Effect> {
     let Some(ui) = state.rehearse.mock.clone() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let Some(g) = ui.result.clone() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let needs_model = all_questions(&g.exam)
         .iter()
@@ -39,7 +39,8 @@ pub fn finish(state: State) -> (State, Vec<Effect>) {
                 graded: None,
                 ..ui
             };
-            (super::with_ui(state, Some(ui)), vec![effect])
+            super::with_ui(state, Some(ui));
+            vec![effect]
         }
         None => {
             let graded = grading::grade(&g.exam, &g.keys, &ui.answers);
@@ -48,7 +49,8 @@ pub fn finish(state: State) -> (State, Vec<Effect>) {
                 graded: Some(graded),
                 ..ui
             };
-            (super::with_ui(state, Some(ui)), Vec::new())
+            super::with_ui(state, Some(ui));
+            Vec::new()
         }
     }
 }
