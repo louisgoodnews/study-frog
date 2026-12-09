@@ -1,51 +1,42 @@
-//! Results of work done for a run after the fact: answer comparisons and changed ratings. Pure.
-use crate::effect::EffectReports;
-
+//! Results of work done for a run after the fact: answer comparisons and changed ratings. Applied in place.
+use studyfrog_core::uid::Uid;
 use studyfrog_rehearsal::session::current_item;
 
-use crate::effect::Effect;
+use crate::effect::{Effect, EffectReports};
+use crate::run_state::{RunView, Scored};
 use crate::state::{Notice, NoticeKind, State};
 
-fn error(state: State, text: impl Into<String>) -> (State, Vec<Effect>) {
-    let notice = Some(Notice {
+/// Shows `text` as an error notice.
+fn set_error(state: &mut State, text: impl Into<String>) {
+    state.notice = Some(Notice {
         kind: NoticeKind::Error,
         text: text.into(),
     });
-    (State { notice, ..state }, Vec::new())
 }
 
-fn with_run(
-    state: State,
-    f: impl FnOnce(crate::run_state::RunView) -> crate::run_state::RunView,
-) -> (State, Vec<Effect>) {
-    let mut state = state;
+/// Replaces the run's view with `f` of it, when a run is on screen.
+fn with_run(state: &mut State, f: impl FnOnce(RunView) -> RunView) {
     state.rehearse.run = state.rehearse.run.take().map(f);
-    (state, Vec::new())
 }
 
 /// Keep the score if it is for the item now on screen; a late answer for an item already rated is
 /// dropped. A failure is reported but never blocks rating: the user can always rate by hand.
-pub fn answer_scored(
-    state: State,
-    uid: studyfrog_core::uid::Uid,
-    result: Result<crate::run_state::Scored, String>,
-) -> (State, Vec<Effect>) {
+pub fn answer_scored(state: &mut State, uid: Uid, result: Result<Scored, String>) -> Vec<Effect> {
     if state
         .rehearse
         .run
         .as_ref()
         .is_some_and(crate::exam_ui::is_exam)
     {
-        return crate::exam_ui::score_arrived(state, uid, result);
+        return score_arrived(state, uid, result);
     }
-    let mut state = state;
     let current = state
         .rehearse
         .run
         .as_ref()
         .and_then(|r| current_item(&r.session));
     if current != Some(uid) {
-        return (state, Vec::new());
+        return Vec::new();
     }
     match result {
         Ok(scored) => {
@@ -53,29 +44,51 @@ pub fn answer_scored(
                 run.scores.insert(uid, scored.clone());
                 run.scored = Some(scored);
             }
-            (state, Vec::new())
+            Vec::new()
         }
-        Err(e) => error(state, format!("Could not compare your answer: {e}")),
+        Err(e) => {
+            set_error(state, format!("Could not compare your answer: {e}"));
+            Vec::new()
+        }
     }
 }
 
+/// A comparison arrived for an exam answer (any item: the exam has moved on by then).
+fn score_arrived(state: &mut State, uid: Uid, result: Result<Scored, String>) -> Vec<Effect> {
+    let mut effects = Vec::new();
+    if let Err(e) = &result {
+        set_error(
+            state,
+            format!("Could not compare an answer; it counts 0: {e}"),
+        );
+    }
+    if let Some(run) = &mut state.rehearse.run {
+        match result {
+            Ok(scored) => {
+                run.scores.insert(uid, scored);
+            }
+            Err(_) => {
+                run.exam.unscored.insert(uid);
+            }
+        }
+        effects.extend(crate::exam_ui::grade_when_ready(run));
+    }
+    effects
+}
+
 /// A rating was replaced (or not): remember it for the review, and check achievements again.
-pub fn rerated(
-    state: State,
-    uid: studyfrog_core::uid::Uid,
-    result: Result<(), String>,
-) -> (State, Vec<Effect>) {
+pub fn rerated(state: &mut State, uid: Uid, result: Result<(), String>) -> Vec<Effect> {
     match result {
         Ok(()) => {
-            let (state, _) = with_run(state, |mut r| {
+            with_run(state, |mut r| {
                 r.applied.insert(uid);
                 r
             });
-            (
-                state,
-                vec![Effect::Reports(EffectReports::CheckAchievements)],
-            )
+            vec![Effect::Reports(EffectReports::CheckAchievements)]
         }
-        Err(e) => error(state, format!("Could not change the rating: {e}")),
+        Err(e) => {
+            set_error(state, format!("Could not change the rating: {e}"));
+            Vec::new()
+        }
     }
 }

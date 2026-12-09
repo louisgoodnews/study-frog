@@ -2,13 +2,13 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/run_update/choice.rs:149`
+- **Source:** `src/run_update/choice_apply.rs:56`
 - **Visibility:** private
 
 ## Purpose
 
-Logs why a choice message was ignored and returns the state unchanged. Keeping the log call
-here keeps `update` and `submit` below clippy's complexity limit.
+Logs why a choice message was ignored and returns no effects. Keeping the log call here keeps `apply` and
+`submit` below clippy's complexity limit.
 
 ## Notes
 

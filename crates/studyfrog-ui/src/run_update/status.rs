@@ -1,5 +1,8 @@
 //! Whether a run is over and which control of the current item is on screen.
-use super::*;
+use studyfrog_core::run::RunState;
+use studyfrog_rehearsal::session::ItemPhase;
+
+use crate::run_state::RunView;
 
 /// True once the run has finished or been aborted.
 pub fn is_over(run: &RunView) -> bool {

@@ -16,8 +16,14 @@ use crate::view::wizard::installed::installed_of;
 use crate::view::wizard::pull;
 use crate::view::wizard::types::{Probe, WizardMsg};
 
-/// Advance the wizard by one message.
-pub fn update(state: State, msg: WizardMsg) -> (State, Vec<Effect>) {
+/// Advance the wizard by one message, by value. Kept for the callers not yet converted to `apply`.
+pub fn update(mut state: State, msg: WizardMsg) -> (State, Vec<Effect>) {
+    let effects = apply(&mut state, msg);
+    (state, effects)
+}
+
+/// Advance the wizard by one message in place and return its effects.
+pub fn apply(state: &mut State, msg: WizardMsg) -> Vec<Effect> {
     match msg {
         WizardMsg::Start => {
             studyfrog_logging::info!("setup wizard reopened from Settings");
@@ -33,16 +39,16 @@ pub fn update(state: State, msg: WizardMsg) -> (State, Vec<Effect>) {
         WizardMsg::Fetched(result) => minilm::fetched(state, result),
         WizardMsg::ConfirmPull => pull::confirm_pull(state),
         WizardMsg::Pulled(result) => pull::pulled(state, result),
-        WizardMsg::Speech(msg) => crate::view::wizard::speech::update(state, msg),
+        WizardMsg::Speech(msg) => crate::view::wizard::speech::apply(state, msg),
     }
 }
 
 /// Store what the probe found: the MiniLM files, the plan, and the speech models.
-fn probed(mut state: State, probe: Probe) -> (State, Vec<Effect>) {
+fn probed(state: &mut State, probe: Probe) -> Vec<Effect> {
     state.wizard.minilm_installed = probe.minilm_installed;
     state.wizard.plan = probe.plan;
     state.wizard.speech = crate::view::wizard::speech::merge(&state.wizard.speech, probe.speech);
     state.wizard.speech_present = probe.speech_present;
-    studyfrog_debugging::dump("ui.wizard", "installed", &installed_of(&state));
-    (state, Vec::new())
+    studyfrog_debugging::dump("ui.wizard", "installed", &installed_of(state));
+    Vec::new()
 }

@@ -4,7 +4,7 @@
 use studyfrog_service::ollama::client::OllamaState;
 use studyfrog_service::ollama::fit::{Suggestion, fits};
 
-use crate::agent_types::ollama::{OllamaMsg, Snapshot, update as ollama_update};
+use crate::agent_types::ollama::{OllamaMsg, Snapshot, apply as ollama_apply};
 use crate::effect::Effect;
 use crate::state::State;
 use crate::view::wizard::types::WizardEffect;
@@ -25,9 +25,9 @@ pub fn pick_of(snap: &Snapshot) -> Option<&Suggestion> {
 }
 
 /// The user clicked the download: start the pull of the offered model, unless one runs or none is offered.
-pub fn confirm_pull(mut state: State) -> (State, Vec<Effect>) {
+pub fn confirm_pull(state: &mut State) -> Vec<Effect> {
     if !state.wizard.open || state.wizard.pulling {
-        return (state, Vec::new());
+        return Vec::new();
     }
     let offered = state
         .agent
@@ -37,16 +37,16 @@ pub fn confirm_pull(mut state: State) -> (State, Vec<Effect>) {
         .and_then(pick_of)
         .map(|s| s.name.clone());
     let Some(name) = offered else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     state.wizard.pulling = true;
     state.wizard.pull_error = None;
     studyfrog_logging::info!("model download confirmed by the user");
-    (state, vec![Effect::Wizard(WizardEffect::PullModel(name))])
+    vec![Effect::Wizard(WizardEffect::PullModel(name))]
 }
 
 /// The pull ended. On success the Ollama check runs again, so the new model shows as installed.
-pub fn pulled(mut state: State, result: Result<(), String>) -> (State, Vec<Effect>) {
+pub fn pulled(state: &mut State, result: Result<(), String>) -> Vec<Effect> {
     state.wizard.pulling = false;
     match result {
         Ok(()) => {
@@ -54,12 +54,12 @@ pub fn pulled(mut state: State, result: Result<(), String>) -> (State, Vec<Effec
                 "model download finished; the Ollama service is checked again",
             );
             state.wizard.pull_error = None;
-            ollama_update(state, OllamaMsg::Refresh)
+            ollama_apply(state, OllamaMsg::Refresh)
         }
         Err(e) => {
             log_failed(&e);
             state.wizard.pull_error = Some(e);
-            (state, Vec::new())
+            Vec::new()
         }
     }
 }

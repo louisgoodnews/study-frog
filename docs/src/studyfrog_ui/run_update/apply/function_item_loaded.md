@@ -1,13 +1,13 @@
-# `store`
+# `item_loaded`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/run_update/choice.rs:207`
+- **Source:** `src/run_update/apply.rs:100`
 - **Visibility:** private
 
 ## Purpose
 
-Keep the selection of `item`; its flags must match the item's `len` options.
+An item's content arrived: it is stored for the run, and its choice block is noted.
 
 ## Notes
 

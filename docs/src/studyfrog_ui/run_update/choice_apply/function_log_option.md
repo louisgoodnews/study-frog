@@ -1,13 +1,13 @@
-# `prefetch`
+# `log_option`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/run_update.rs:195`
+- **Source:** `src/run_update/choice_apply.rs:101`
 - **Visibility:** private
 
 ## Purpose
 
-Request the content of the current item and the next few that are not loaded yet.
+Logs one option chosen, with how many are chosen now.
 
 ## Notes
 

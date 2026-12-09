@@ -16,6 +16,7 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
 
 ## Active work (2026-12-09)
 - **Next (2026-12-09):** agents run TASK-0342 (frame-size script) and TASK-0374 (bidi and script fonts spike). Waiting on the owner: DEC-0054 and ADR 0019 (TASK-0371), DEC-0055 (TASK-0373), the TASK-0370 lookup bench and the TASK-0373 wizard frame time on `homebox-ref` (the latter needs TASK-0376 first). New: STORY-0326 (hint field, DEC-0056 and DEC-0057), TASK-0377 (wider literal counter).
+- **Frames in place (TASK-0344, done 2026-12-09):** the four largest by-value frames on the planner and rehearsal chains have in-place `apply` paths (each 952 to 3,400 bytes); the planner chain drops by 167,760 bytes; the task Resolution has the table.
 - **Frame-time visit with the wizard (TASK-0376, done 2026-12-09):** `scripts/bench-frame-time.sh` visits the first-run wizard, closes each window itself and writes a `wizard` row; the TASK-0373 before and after runs on `homebox-ref` are the owner's (commands in its Notes).
 - **Catalogue checks (TASK-0372, done 2026-12-09):** key coverage, Fluent parse and resolver tests, the plural rule and the UI literal ratchet (1,267 literals in 211 files) gate the catalogue; the task Resolution has the details.
 - **Localization (TASK-0370, in progress):** the `studyfrog-i18n` crate (Fluent lookup, English fallback, key registry) is built and tested; the lookup bench ran on the development machine (450 lookups about 12.5 us). The reference-machine bench run is open, so the task stays in progress.

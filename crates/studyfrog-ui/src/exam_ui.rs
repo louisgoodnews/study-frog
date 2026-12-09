@@ -10,7 +10,7 @@ use studyfrog_core::run::{RunMode, RunState};
 use studyfrog_core::uid::Uid;
 
 use crate::effect::Effect;
-use crate::run_state::{RunView, Scored};
+use crate::run_state::RunView;
 use crate::state::{Notice, NoticeKind, State};
 
 /// What the window knows about the exam on screen.
@@ -82,34 +82,6 @@ pub fn grade_when_ready(run: &mut RunView) -> Option<Effect> {
         run.exam.grading = true;
         Effect::Exam(ExamEffect::Grade(run.session.run.uid))
     })
-}
-
-/// A comparison arrived for an exam answer (any item: the exam has moved on by then).
-pub fn score_arrived(
-    state: State,
-    uid: Uid,
-    result: Result<Scored, String>,
-) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let mut effects = Vec::new();
-    if let Err(e) = &result {
-        state.notice = Some(Notice {
-            kind: NoticeKind::Error,
-            text: format!("Could not compare an answer; it counts 0: {e}"),
-        });
-    }
-    if let Some(run) = &mut state.rehearse.run {
-        match result {
-            Ok(scored) => {
-                run.scores.insert(uid, scored);
-            }
-            Err(_) => {
-                run.exam.unscored.insert(uid);
-            }
-        }
-        effects.extend(grade_when_ready(run));
-    }
-    (state, effects)
 }
 
 /// The result as one line, for the diary note.

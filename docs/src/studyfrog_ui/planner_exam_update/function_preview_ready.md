@@ -1,13 +1,13 @@
-# `score_arrived`
+# `preview_ready`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/exam_ui.rs:88`
-- **Visibility:** `pub`
+- **Source:** `src/planner_exam_update.rs:35`
+- **Visibility:** private
 
 ## Purpose
 
-A comparison arrived for an exam answer (any item: the exam has moved on by then).
+Stores the proposed window and the preview on the open form, and clears its error.
 
 ## Notes
 

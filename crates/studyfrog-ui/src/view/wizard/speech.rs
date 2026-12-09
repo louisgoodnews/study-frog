@@ -14,8 +14,8 @@ pub enum SpeechMsg {
     Fetched(usize, Result<(), String>),
 }
 
-/// Advance the speech downloads by one message.
-pub fn update(state: State, msg: SpeechMsg) -> (State, Vec<Effect>) {
+/// Advance the speech downloads by one message, in place.
+pub fn apply(state: &mut State, msg: SpeechMsg) -> Vec<Effect> {
     match msg {
         SpeechMsg::Confirm(index) => confirm(state, index),
         SpeechMsg::Fetched(index, result) => fetched(state, index, result),
@@ -38,32 +38,28 @@ pub fn merge(old: &[SpeechItem], found: Vec<SpeechItem>) -> Vec<SpeechItem> {
 }
 
 /// Starts the download of an item that is not installed, when the wizard is open and no download is running.
-fn confirm(mut state: State, index: usize) -> (State, Vec<Effect>) {
+fn confirm(state: &mut State, index: usize) -> Vec<Effect> {
     let idle = state.wizard.open
         && !state.wizard.downloading
         && !state.wizard.speech.iter().any(|s| s.downloading);
     let startable = state.wizard.speech.get(index).is_some_and(|s| !s.installed);
     if !idle || !startable {
-        return (state, Vec::new());
+        return Vec::new();
     }
     let item = &mut state.wizard.speech[index];
     item.downloading = true;
     item.error = None;
     studyfrog_logging::info!("speech model {index} download confirmed by the user");
-    (
-        state,
-        vec![Effect::Wizard(WizardEffect::FetchSpeech(index))],
-    )
+    vec![Effect::Wizard(WizardEffect::FetchSpeech(index))]
 }
 
 /// Records the answer. A success probes the files again; a failure keeps its reason for the retry.
-fn fetched(mut state: State, index: usize, result: Result<(), String>) -> (State, Vec<Effect>) {
+fn fetched(state: &mut State, index: usize, result: Result<(), String>) -> Vec<Effect> {
     let Some(item) = state.wizard.speech.get_mut(index) else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     item.downloading = false;
-    let effects = settle(item, index, result);
-    (state, effects)
+    settle(item, index, result)
 }
 
 /// Writes the answer into the item: a success clears the error and asks for a fresh probe, a failure keeps its reason.

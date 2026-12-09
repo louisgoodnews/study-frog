@@ -1,29 +1,108 @@
-//! Exam Scheduler update handler (EPIC-076, STORY-0248).
+//! Exam Scheduler update handler (EPIC-076, STORY-0248). `apply` changes the state in place and returns the
+//! effects; `update` keeps the by-value entry point for the callers that are not converted yet.
 
 use studyfrog_calendar::exam_plan::ExamTarget;
+use studyfrog_calendar::exam_schedule::ExamScheduleOutput;
+use studyfrog_calendar::exam_window::ProposedWindow;
+use studyfrog_core::civil::Date;
 
 use crate::effect::{Effect, EffectPlanner};
-use crate::planner::Planner;
 use crate::planner::exam_sched::{
     ExamSchedEffect, ExamSchedForm, ExamSchedMsg, build_plan_from_form, form_from, form_new,
     preview_effect, toggle_target,
 };
 use crate::state::State;
 
-fn set_form(state: State, form: Option<ExamSchedForm>, fx: Vec<Effect>) -> (State, Vec<Effect>) {
-    let planner = Planner {
-        exam_form: form,
-        ..state.planner
-    };
-    (State { planner, ..state }, fx)
-}
-
+/// Wraps one exam scheduler effect as the list of app effects it produces.
 fn fx(e: ExamSchedEffect) -> Vec<Effect> {
     vec![Effect::Planner(EffectPlanner::ExamSched(e))]
 }
 
-/// Pure update handler for `ExamSchedMsg`.
-pub fn update(state: State, msg: ExamSchedMsg) -> (State, Vec<Effect>) {
+/// Sets the open form (`None` closes it) and returns `effects`.
+fn set_form(state: &mut State, form: Option<ExamSchedForm>, effects: Vec<Effect>) -> Vec<Effect> {
+    state.planner.exam_form = form;
+    effects
+}
+
+/// Stores `error` on the open form, when a form is open.
+fn set_error(state: &mut State, error: String) {
+    if let Some(f) = state.planner.exam_form.as_mut() {
+        f.error = Some(error);
+    }
+}
+
+/// Stores the proposed window and the preview on the open form, and clears its error.
+fn preview_ready(state: &mut State, prop: Option<ProposedWindow>, out: ExamScheduleOutput) {
+    if let Some(f) = state.planner.exam_form.as_mut() {
+        if let Some(pr) = prop {
+            f.proposed = Some(pr);
+        }
+        f.preview = Some(out);
+        f.error = None;
+    }
+}
+
+/// Validates the open form. A valid form asks to be saved; an invalid one keeps its error.
+fn apply_form(state: &mut State, today: Date) -> Vec<Effect> {
+    let Some(f) = state.planner.exam_form.as_ref() else {
+        return Vec::new();
+    };
+    match build_plan_from_form(f, today) {
+        Ok(plan) => fx(ExamSchedEffect::SavePlan(plan)),
+        Err(e) => {
+            set_error(state, e);
+            Vec::new()
+        }
+    }
+}
+
+/// Applies one field edit to the open form. Returns whether the preview must be recomputed.
+fn edit_field(f: &mut ExamSchedForm, msg: ExamSchedMsg) -> bool {
+    match msg {
+        ExamSchedMsg::SetTitle(t) => {
+            f.title = t;
+            false
+        }
+        ExamSchedMsg::SetDate(d) => {
+            f.exam_date = d;
+            true
+        }
+        ExamSchedMsg::SetUseProposed(u) => {
+            f.use_proposed = u;
+            true
+        }
+        ExamSchedMsg::SetCustomWeeks(w) => {
+            f.custom_weeks = w;
+            true
+        }
+        ExamSchedMsg::ToggleStack(s) => {
+            toggle_target(&mut f.targets, ExamTarget::Stack(s));
+            true
+        }
+        ExamSchedMsg::ToggleItem(u) => {
+            toggle_target(&mut f.targets, ExamTarget::Item(u));
+            true
+        }
+        ExamSchedMsg::RefreshPreview => true,
+        _ => false,
+    }
+}
+
+/// Edits the open form (if any), and asks for a preview when the edit changes what it shows.
+fn edit_form(state: &mut State, msg: ExamSchedMsg) -> Vec<Effect> {
+    let mut want_preview = false;
+    if let Some(f) = state.planner.exam_form.as_mut() {
+        f.error = None;
+        want_preview = edit_field(f, msg);
+    }
+    match state.planner.exam_form.as_ref() {
+        Some(f) if want_preview => preview_effect(f).into_iter().collect(),
+        _ => Vec::new(),
+    }
+}
+
+/// Pure update handler for `ExamSchedMsg`, applied to the state in place. Returns the effects.
+pub fn apply(state: &mut State, msg: ExamSchedMsg) -> Vec<Effect> {
     let today = state.planner.today;
     match msg {
         ExamSchedMsg::OpenNew => set_form(state, Some(form_new(today)), Vec::new()),
@@ -34,93 +113,34 @@ pub fn update(state: State, msg: ExamSchedMsg) -> (State, Vec<Effect>) {
                 .iter()
                 .find(|e| e.id == id)
                 .map(form_from);
-            let fxs = form.as_ref().and_then(preview_effect).into_iter().collect();
-            set_form(state, form, fxs)
+            let effects = form.as_ref().and_then(preview_effect).into_iter().collect();
+            set_form(state, form, effects)
         }
         ExamSchedMsg::Close => set_form(state, None, Vec::new()),
         ExamSchedMsg::PlansLoaded(Ok(plans)) | ExamSchedMsg::Saved(Ok(plans)) => {
-            let planner = Planner {
-                exam_plans: plans,
-                exam_form: None,
-                ..state.planner
-            };
-            (State { planner, ..state }, Vec::new())
+            state.planner.exam_plans = plans;
+            set_form(state, None, Vec::new())
         }
         ExamSchedMsg::PlansLoaded(Err(e))
         | ExamSchedMsg::Saved(Err(e))
         | ExamSchedMsg::PreviewReady(Err(e)) => {
-            let mut form = state.planner.exam_form.clone();
-            if let Some(ref mut f) = form {
-                f.error = Some(e);
-            }
-            set_form(state, form, Vec::new())
+            set_error(state, e);
+            Vec::new()
         }
         ExamSchedMsg::PreviewReady(Ok((prop, out))) => {
-            let mut form = state.planner.exam_form.clone();
-            if let Some(ref mut f) = form {
-                if let Some(pr) = prop {
-                    f.proposed = Some(pr);
-                }
-                f.preview = Some(out);
-                f.error = None;
-            }
-            set_form(state, form, Vec::new())
+            preview_ready(state, prop, out);
+            Vec::new()
         }
-        ExamSchedMsg::Rebalance(id) => (state, fx(ExamSchedEffect::RebalancePlan(id))),
-        ExamSchedMsg::Delete(id) => (state, fx(ExamSchedEffect::DeletePlan(id))),
-        ExamSchedMsg::RehearseBlock(uids) => (state, fx(ExamSchedEffect::StartExamRun(uids))),
-        ExamSchedMsg::Apply => match state.planner.exam_form.as_ref() {
-            Some(f) => match build_plan_from_form(f, today) {
-                Ok(plan) => (state, fx(ExamSchedEffect::SavePlan(plan))),
-                Err(e) => {
-                    let mut form = state.planner.exam_form.clone();
-                    if let Some(ref mut fm) = form {
-                        fm.error = Some(e);
-                    }
-                    set_form(state, form, Vec::new())
-                }
-            },
-            None => (state, Vec::new()),
-        },
+        ExamSchedMsg::Rebalance(id) => fx(ExamSchedEffect::RebalancePlan(id)),
+        ExamSchedMsg::Delete(id) => fx(ExamSchedEffect::DeletePlan(id)),
+        ExamSchedMsg::RehearseBlock(uids) => fx(ExamSchedEffect::StartExamRun(uids)),
+        ExamSchedMsg::Apply => apply_form(state, today),
         other => edit_form(state, other),
     }
 }
 
-fn edit_form(state: State, msg: ExamSchedMsg) -> (State, Vec<Effect>) {
-    let mut form = state.planner.exam_form.clone();
-    let mut want_preview = false;
-    if let Some(ref mut f) = form {
-        f.error = None;
-        match msg {
-            ExamSchedMsg::SetTitle(t) => f.title = t,
-            ExamSchedMsg::SetDate(d) => {
-                f.exam_date = d;
-                want_preview = true;
-            }
-            ExamSchedMsg::SetUseProposed(u) => {
-                f.use_proposed = u;
-                want_preview = true;
-            }
-            ExamSchedMsg::SetCustomWeeks(w) => {
-                f.custom_weeks = w;
-                want_preview = true;
-            }
-            ExamSchedMsg::ToggleStack(s) => {
-                toggle_target(&mut f.targets, ExamTarget::Stack(s));
-                want_preview = true;
-            }
-            ExamSchedMsg::ToggleItem(u) => {
-                toggle_target(&mut f.targets, ExamTarget::Item(u));
-                want_preview = true;
-            }
-            ExamSchedMsg::RefreshPreview => want_preview = true,
-            _ => {}
-        }
-    }
-    let fxs = if want_preview {
-        form.as_ref().and_then(preview_effect).into_iter().collect()
-    } else {
-        Vec::new()
-    };
-    set_form(state, form, fxs)
+/// Pure update handler for `ExamSchedMsg`, by value. Kept for the callers not yet converted to `apply`.
+pub fn update(mut state: State, msg: ExamSchedMsg) -> (State, Vec<Effect>) {
+    let effects = apply(&mut state, msg);
+    (state, effects)
 }

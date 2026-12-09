@@ -1,13 +1,13 @@
-# `submit`
+# `apply`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/run_update/choice.rs:157`
-- **Visibility:** private
+- **Source:** `src/planner_exam_update.rs:105`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Grade the selection and send it through the typed-answer path; the service then records it.
+Pure update handler for `ExamSchedMsg`, applied to the state in place. Returns the effects.
 
 ## Notes
 

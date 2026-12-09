@@ -126,6 +126,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **PDF library changes apply in place (`BUG-0064`, DEC-0027)**: `pdf_library_ui::apply` takes `&mut State`.
 - **PDF strokes and handwriting review apply in place (`BUG-0064`, DEC-0027)**: `pdf_ui/ink/apply.rs` and `pdf_ui/review.rs` take `&mut State`; the ink geometry stays in `pdf_ui/ink.rs`.
 - **PDF viewer state changes apply in place (`BUG-0064`, DEC-0027)**: the viewer's page, zoom, search, selection and load results take `&mut State` (`pdf_ui/apply.rs`, `pdf_load.rs`, `pdf_cache.rs`); `pdf_ui::update` drops from about 505 KB to about 257 KB of frame on the debug build.
+- **The four largest update frames apply in place (`TASK-0344`, DEC-0058)**: `planner::exam_sched::update_impl::apply`, `view::wizard::update::apply`, `run_update::apply::apply` and `run_update::choice_apply::apply` take `&mut State` and return the effects; their by-value wrappers stay for the callers not yet converted. The worst planner chain drops by 167,760 bytes of debug frames.
 
 ### Fixed
 - **Push-to-talk is ready at start-up (`STORY-0323`)**: the speech-model probe now runs when the vault opens, not only on a visit to Settings or the wizard, so the push-to-talk button is enabled after a restart without that visit.

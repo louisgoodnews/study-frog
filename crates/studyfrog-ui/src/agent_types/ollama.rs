@@ -62,8 +62,14 @@ pub struct OllamaPanel {
     pub error: Option<String>,
 }
 
-/// Handle a message of the panel; the state is changed in place.
+/// Handle a message of the panel, by value. Kept for the callers not yet converted to `apply`.
 pub fn update(mut state: State, msg: OllamaMsg) -> (State, Vec<Effect>) {
+    let effects = apply(&mut state, msg);
+    (state, effects)
+}
+
+/// Handle a message of the panel; the state is changed in place and the effects are returned.
+pub fn apply(state: &mut State, msg: OllamaMsg) -> Vec<Effect> {
     let effects = match msg {
         OllamaMsg::Refresh => {
             state.agent.ollama.busy = true;
@@ -74,14 +80,14 @@ pub fn update(mut state: State, msg: OllamaMsg) -> (State, Vec<Effect>) {
             state.agent.ollama.snapshot = Some(snap);
             Vec::new()
         }
-        OllamaMsg::Choose(name) => choose(&mut state, name),
-        OllamaMsg::Tested(name, result) => tested(&mut state, name, result),
+        OllamaMsg::Choose(name) => choose(state, name),
+        OllamaMsg::Tested(name, result) => tested(state, name, result),
         OllamaMsg::LocalSet(result) => {
-            local_set(&mut state, result);
+            local_set(state, result);
             Vec::new()
         }
     };
-    (state, effects.into_iter().map(Effect::Agent).collect())
+    effects.into_iter().map(Effect::Agent).collect()
 }
 
 fn choose(state: &mut State, name: String) -> Vec<AgentEffect> {
