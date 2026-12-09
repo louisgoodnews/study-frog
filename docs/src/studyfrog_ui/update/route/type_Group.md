@@ -7,7 +7,7 @@
 
 ## Purpose
 
-One group of arms: takes a message of its family and returns the next state with its effects.
+One group of arms: changes the state in place for a message of its family and returns its effects.
 
 ## Notes
 

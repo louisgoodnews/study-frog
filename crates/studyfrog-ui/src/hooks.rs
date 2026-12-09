@@ -3,32 +3,30 @@
 use crate::effect::Effect;
 use crate::state::{Notice, State};
 
-/// What one update does: the next state and the work it asks for.
-pub type Stepped = (State, Vec<Effect>);
-
 /// Run `step` for `msg` and follow it with what the change makes necessary; the place the user was at before is
-/// noted for the history. The follow-up changes work on the state in place, so each step moves it once.
+/// noted for the history. The state is changed in place: nothing moves it on each message, and the loop runs again
+/// only when the step asks for a replay.
 pub fn around(
-    state: State,
+    state: &mut State,
     msg: crate::msg::Msg,
-    step: fn(State, crate::msg::Msg) -> Stepped,
-) -> Stepped {
-    let (mut state, mut msg) = (state, msg);
+    step: fn(&mut State, crate::msg::Msg) -> Vec<Effect>,
+) -> Vec<Effect> {
+    let mut msg = msg;
     let mut all = Vec::new();
     loop {
         let before = state.notice.clone();
-        let there = crate::history::place_of(&state);
+        let there = crate::history::place_of(state);
         let reload = crate::library_ui::wants_reload(&msg);
-        let visit = crate::editor_leave::visit(&state);
-        let (mut next, effects) = step(state, msg);
-        crate::editor_leave::after(visit, &mut next);
+        let visit = crate::editor_leave::visit(state);
+        let effects = step(state, msg);
+        crate::editor_leave::after(visit, state);
         all.extend(effects);
-        all.extend(after(&mut next, &before, reload));
-        crate::history::record(&mut next, there);
-        all.extend(crate::appearance_ui::remember_screen(&mut next));
-        match next.replay.take() {
-            Some(again) => (state, msg) = (next, *again),
-            None => return (next, all),
+        all.extend(after(state, &before, reload));
+        crate::history::record(state, there);
+        all.extend(crate::appearance_ui::remember_screen(state));
+        match state.replay.take() {
+            Some(again) => msg = *again,
+            None => return all,
         }
     }
 }

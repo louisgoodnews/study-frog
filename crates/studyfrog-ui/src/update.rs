@@ -4,6 +4,7 @@ use crate::effect::Effect;
 use crate::msg::Msg;
 use crate::state::State;
 
+mod bridge;
 mod browse;
 mod families_a;
 mod families_b;
@@ -18,13 +19,14 @@ mod route;
 mod vault;
 
 /// Advance the state by one message. Every new notice also goes to the notification list.
-pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
-    crate::hooks::around(state, msg, step)
+pub fn update(mut state: State, msg: Msg) -> (State, Vec<Effect>) {
+    let effects = crate::hooks::around(&mut state, msg, step);
+    (state, effects)
 }
 
 /// Sends the message to the group that handles it. There are no match arms here: each arm reserves its own
 /// stack space in a debug build, which overflowed the first frame (BUG-0064).
-fn step(state: State, msg: Msg) -> (State, Vec<Effect>) {
+fn step(state: &mut State, msg: Msg) -> Vec<Effect> {
     let group = route::route(&msg);
     group(state, msg)
 }

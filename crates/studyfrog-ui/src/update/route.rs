@@ -10,8 +10,8 @@ use super::{
 };
 use super::{import, rehearsal, vault};
 
-/// One group of arms: takes a message of its family and returns the next state with its effects.
-pub(super) type Group = fn(State, Msg) -> (State, Vec<Effect>);
+/// One group of arms: changes the state in place for a message of its family and returns its effects.
+pub(super) type Group = fn(&mut State, Msg) -> Vec<Effect>;
 
 /// The group that handles `msg`.
 pub(super) fn route(msg: &Msg) -> Group {
