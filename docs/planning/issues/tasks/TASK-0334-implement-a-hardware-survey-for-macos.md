@@ -12,7 +12,7 @@ blocks: []
 relates_to: [BUG-0068, STORY-0206]
 duplicate_of: null
 references: [crates/studyfrog-service/src/ollama/audit_probe.rs, crates/studyfrog-service/src/ollama/audit_parse.rs, crates/studyfrog-service/src/ollama/fit.rs]
-commits: []
+commits: [f474c35e]
 pull_requests: []
 labels: [macos, agent, ollama, hardware]
 created: 2026-12-04
