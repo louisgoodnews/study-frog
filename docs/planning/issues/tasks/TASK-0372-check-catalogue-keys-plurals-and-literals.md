@@ -12,7 +12,7 @@ blocks: []
 relates_to: [EPIC-087]
 duplicate_of: null
 references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0052-translation-catalogue-format.md, docs/decisions/DEC-0022-shrinking-baseline-for-source-checks.md]
-commits: []
+commits: [7dea45fdbcb6ea9a129fdae4800f11883439724a]
 pull_requests: []
 labels: [localization]
 created: 2026-12-07
