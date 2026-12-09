@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: `scripts/measure/frame_sizes.py` prints the stack frame, copy count and demangled name of each function in the debug `studyfrog_ui` rlib, largest first, with a regex filter; prologue forms for Windows and Linux, unit tests in `scripts/measure` (`TASK-0342`, EPIC-086).
 - Added: the catalogue checks (`TASK-0372`, DEC-0052): key coverage and the 300-line cap for `.ftl` files (`scripts/i18n/check_catalogue.py`), Rust tests that every `.ftl` parses and every English message resolves without errors with the same `$arguments` in each language, a hand-written plural rule (`check_plurals.py`, 19 reviewed hits) and a ratchet on hard-coded UI literals (`check_literals.py`, 1,267 in 211 files), run as a new step of `scripts/check.sh`.
 - Added: the `language` key in `app.toml` (`TASK-0371`, DEC-0054, ADR 0019): `auto` (the default) follows the operating system locale, a language tag such as `de-AT` selects its catalogue with English as the fallback; a Language picker on the Appearance tab lists the catalogue languages and changes the interface labels on the next frame, without a restart.
 - Added: the `studyfrog-i18n` crate (`TASK-0370`, DEC-0052): one Fluent bundle per language built from `include_str!` sources, lookup `t` and `t_with` with the English then key fallback, a key registry and a `thiserror` error enum; English only, not yet used by any crate.
