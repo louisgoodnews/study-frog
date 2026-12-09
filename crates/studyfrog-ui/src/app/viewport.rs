@@ -1,6 +1,7 @@
 //! The window to open at start-up: the size asked for, or the remembered or the default one.
 
 use eframe::egui;
+use studyfrog_i18n::{load_embedded, t};
 
 use super::RunOptions;
 
@@ -23,7 +24,7 @@ pub(super) fn viewport_for(options: &RunOptions) -> egui::ViewportBuilder {
         .with_inner_size([w, h])
         .with_min_inner_size([640.0, 420.0])
         .with_decorations(false)
-        .with_title("StudyFrog");
+        .with_title(window_title());
     if let Ok(icon) =
         eframe::icon_data::from_png_bytes(include_bytes!("../../../../packaging/studyfrog.png"))
     {
@@ -41,4 +42,12 @@ pub(super) fn viewport_for(options: &RunOptions) -> egui::ViewportBuilder {
         None => {}
     }
     view
+}
+
+/// The window's title: the product name from the English catalogue. It is set before the first frame, so the
+/// language setting is not read yet; the name is the same in every language (TASK-0373).
+fn window_title() -> String {
+    load_embedded("en")
+        .map(|c| t(&c, "app-name").into_owned())
+        .unwrap_or_default()
 }

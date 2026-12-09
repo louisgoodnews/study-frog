@@ -17,6 +17,16 @@ pub fn t_with<'a>(catalogue: &'a Catalogue, key: &'a str, args: &FluentArgs<'_>)
     resolve(catalogue, key, Some(args)).unwrap_or(Cow::Borrowed(key))
 }
 
+/// Like [`t_with`], for string arguments given as `(name, value)` pairs, and owned: the caller builds the text it
+/// needs without holding any argument.
+pub fn t_args(catalogue: &Catalogue, key: &str, pairs: &[(&str, &str)]) -> String {
+    let mut args = FluentArgs::new();
+    for (name, value) in pairs {
+        args.set(*name, *value);
+    }
+    t_with(catalogue, key, &args).into_owned()
+}
+
 /// Like [`t`], but a key found in neither language is an error instead of the key itself.
 pub fn try_t<'a>(catalogue: &'a Catalogue, key: &'a str) -> Result<Cow<'a, str>, I18nError> {
     resolve(catalogue, key, None).ok_or_else(|| I18nError::MissingKey {

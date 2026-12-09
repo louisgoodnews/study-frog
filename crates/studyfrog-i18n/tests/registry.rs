@@ -38,7 +38,7 @@ fn every_registry_entry_is_the_english_source_text() {
 #[test]
 fn plain_registry_keys_resolve_to_their_english_text() {
     let catalogue = load_embedded("en").expect("embedded English loads");
-    for entry in KEYS.iter().filter(|entry| !entry.english.contains("{ $")) {
+    for entry in KEYS.iter().filter(|entry| !entry.english.contains('{')) {
         let text = try_t(&catalogue, entry.key).expect("key exists");
         assert_eq!(text, entry.english, "key {}", entry.key);
     }

@@ -15,15 +15,23 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 I18N = ROOT / "crates" / "studyfrog-i18n"
 EMBEDDED = I18N / "src" / "embedded.rs"
-SOURCE_ENTRY = re.compile(r'\(\s*"([^"]+)"\s*,\s*include_str!\(\s*"([^"]+)"\s*\)\s*\)')
+SOURCE_ENTRY = re.compile(r'\(\s*"([^"]+)"\s*,((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)')
+INCLUDE = re.compile(r'include_str!\(\s*"([^"]+)"\s*\)')
 MESSAGE = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*)\s*=(.*)$")
 
 
 def sources(path: pathlib.Path = EMBEDDED) -> list:
-    """`(language tag, resolved .ftl path)` for each entry of `SOURCES`, in table order."""
+    """`(language tag, resolved .ftl path)` for each file of each entry of `SOURCES`, in table order.
+
+    A language may have several files (`concat!` of `include_str!`), so a tag can appear more than once.
+    """
     text = path.read_text(encoding="utf-8")
     block = text.split("pub const SOURCES", 1)[1].split("];", 1)[0]
-    return [(tag, (path.parent / rel).resolve()) for tag, rel in SOURCE_ENTRY.findall(block)]
+    return [
+        (tag, (path.parent / rel).resolve())
+        for tag, body in SOURCE_ENTRY.findall(block)
+        for rel in INCLUDE.findall(body)
+    ]
 
 
 def message_keys(path: pathlib.Path) -> dict:

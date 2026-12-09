@@ -2,7 +2,7 @@
 id: TASK-0373
 type: task
 title: "Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 story: null
@@ -11,12 +11,12 @@ blocked_by: [TASK-0370, TASK-0371, TASK-0372]
 blocks: []
 relates_to: [EPIC-087]
 duplicate_of: null
-references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0051-translation-catalogue-format.md]
+references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0052-translation-catalogue-format.md]
 commits: []
 pull_requests: []
 labels: [localization, wizard]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # TASK-0373: Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical
@@ -39,20 +39,100 @@ and the label queries in `crates/studyfrog-ui/tests` must pass unchanged.
 
 ## Definition of done
 
-- [ ] Every literal in the listed modules is a key; `check_literals.py` count for those files is zero
-- [ ] `en` catalogue text equals the removed literal for every key (a script diff over the commit, shown in the commit message)
-- [ ] `cargo test -p studyfrog-ui` passes on Linux (clippy and tests need Linux, see the gate note in CLAUDE.md)
+- [x] Every literal in the listed modules is a key; `check_literals.py` count for those files is zero
+- [x] `en` catalogue text equals the removed literal for every key (a script diff over the commit, shown in the commit message)
+- [x] `cargo test -p studyfrog-ui` passes on Linux (clippy and tests need Linux, see the gate note in CLAUDE.md)
 - [ ] Frame time of the wizard screen is measured before and after with `scripts/bench-frame-time.sh` on the reference
       machine (needs a person at the window); both numbers are recorded in the commit message, and the change is
       accepted only if the median stays inside the noise floor of docs/guides/BENCHMARKING.md
-- [ ] `scripts/check.sh` passes
-- [ ] CHANGELOG.md line under Unreleased names TASK-0373
+- [x] `scripts/check.sh` passes
+- [x] CHANGELOG.md line under Unreleased names TASK-0373
 
 ## Resolution
 
-When closed: the key count, the frame-time before and after, and any file split. When dropped: why.
+Not closed: the frame-time box is the owner's (see Notes). Done so far:
+
+- Key count: 232 keys in `en` (setup, setup-review, shell, wizard, wizard-pull `.ftl` files; six files in all with `common`), each in the key registry.
+- Byte identity: 223 distinct texts, all matched with an identical English value; 58 literals are not displayed text (listed in the commit message).
+- Literals: the in-scope files count zero; the ratchet went from 1,267 in 211 files to 1,217 in 200 files.
+- Splits: `setup.rs`, `setup_how.rs`, `setup_review.rs`, `navbar.rs`, `window_frame.rs`, `wizard/steps.rs`, `wizard.rs` and `registry.rs` now have submodules (see Notes); every touched file is within 150 lines.
+- Gate: `scripts/check.sh` ends with `check: all gates passed` (log in the scratchpad, `gate-0373.log`, run with the commit's working tree).
+- Frame time: not measured. Before `788a3486`, after this commit; the owner runs the measurement (see Notes).
 
 ## Notes
+
+### Scope (files as they were at HEAD 788a3486, before any split)
+
+- Setup: `crates/studyfrog-ui/src/view/setup.rs`, `setup_how.rs`, `setup_how/format.rs`, `setup_pacing.rs`, `setup_review.rs`, `setup_what.rs`.
+- Wizard: `crates/studyfrog-ui/src/view/wizard.rs` and `view/wizard/` (`installed`, `pull`, `pull_view`, `speech`, `speech_view`, `steps`, `steps/summary`, `types`, `update`, `update/lifecycle`, `update/minilm`, `update/navigate`).
+- Window shell: `crates/studyfrog-ui/src/app/viewport.rs` (window title), `view/navbar.rs`, `view/navbar_history.rs`, `view/window_frame.rs` (window buttons), `view/zen.rs` (top bar button).
+- Not text, left as they are: the `log`/`checkpoint` and protocol words in `wizard/update*`, `pull.rs` and `speech.rs`; element ids such as `"setup-nav"` and `"titlebar-drag"`; the path prefix `"{outer}/"`; the separator `", "` between stack titles; the empty placeholders of `text_field`; the limit chips, which now show their numbers (`"10"` to `"50"`) from a list of values.
+- Dead text removed: the three hints of the `STEPS` table in `setup.rs` (`Choose the stacks`, `Configure your run`, `Check and begin`) were never drawn.
+
+### Splits (each file within 150 lines)
+
+`setup.rs` gives `setup/nav.rs` (Back, Next, the games and drills) and `setup/start.rs` (Start and the count). `setup_how.rs` gives
+`setup_how/limits.rs` and `setup_how/more.rs`. `setup_review.rs` gives `setup_review/words.rs`. `navbar.rs` gives `navbar/brand.rs`
+and `navbar/right.rs`. `window_frame.rs` gives `window_frame/buttons.rs` and `window_frame/resize.rs`. `wizard/steps.rs` gives
+`wizard/steps/minilm.rs`, and `wizard/nav.rs` holds the step buttons. `registry.rs` gives `registry/*.rs` (the key table in parts).
+
+### Keys
+
+232 keys: 96 in `setup.ftl` (the run setup), 50 in `setup-review.ftl` (its summary words), 16 in `shell.ftl`, 54 in `wizard.ftl`
+and 18 in `wizard-pull.ftl`. Each is named by role (`wizard-minilm-download-button`, `wizard-speech-download-button`). Every key is
+in `registry/` with its English text, and the English catalogue is one `concat!` of the five files (`embedded.rs`, DEC-0055).
+Dynamic text uses named string arguments through `label_args` (new in `model/ui_language.rs`, over `t_args` in `studyfrog-i18n`).
+The count "N items match" is not a Fluent selector: it is the English text byte for byte, so `1 items match` stays as it was. The
+owner decides with the first translation story whether the one-item form is a selector.
+
+### Byte-identity check
+
+`/tmp/claude-1000/-home-louisgoodnews-Dokumente-study-frog/edb795f0-ef97-5944-9884-2fb3a6143cea/scratchpad/check_bytes.py` compares
+the 302 literals saved before the migration (`0373-literals-before.txt`) with the en `.ftl` values, after the same normalisation
+(placeholders, doubled braces, Rust string continuations). Result: 223 distinct texts, all matched; 58 literals are not displayed text
+(listed by the script with the reason). Its summary is in the commit message.
+
+### Pre-first-frame keys
+
+`label()` returns the key while no catalogue is built, and the catalogue is built in `model::frame` before any view draws. Every
+view runs inside `frame`, and every test harness in `crates/studyfrog-ui/tests` goes through `frame` (`build_ui_state` with
+`frame(model, ui)`), so the tests see English without any change. The window title is set before the first frame, so `viewport.rs`
+reads `app-name` from the English table built at that point (`load_embedded("en")`). No product change was needed for the tests.
+
+### Product changes needed by the task
+
+- `studyfrog-i18n` builds each bundle with bidi isolation marks off (`bundle.rs`): otherwise the rendered text would contain
+  U+2068 and U+2069 and differ from the removed literal. DEC-0055 records it; TASK-0374 revisits it for right-to-left languages.
+- `SOURCES` joins the `.ftl` files of a language with `concat!`, and `check_catalogue.py` reads every file of a tag (DEC-0055).
+- The registry test that picked the plain keys filters on `'{'` (was `"{ $"`), because the hover text with `{{c1::gaps}}` is written
+  with Fluent braces escapes and so has a placeable without an argument.
+
+### Cache (research 8.3)
+
+Not built in this task. Each label is one Fluent lookup (about 1 us on the development machine, TASK-0370), and a wizard frame reads
+about 60 labels, so the lookup cost is on the order of 0.06 ms per frame there. This is a first-order figure, not a measurement on the
+reference machine. If the owner's frame-time run shows the cost, the cache (a field read per key per language generation) is the next step.
+
+### Open: frame-time measurement (owner)
+
+The box above is left open on purpose. Two facts first. `scripts/bench-frame-time.sh` measures the rehearsal card, the reports
+screen and the console; its scripted visit does not open the first-run wizard, so it cannot give the wizard screen's frame time as
+it is. The owner decides how the wizard is measured: add a wizard step to the scripted visit (TASK-0284), or measure it by hand
+with the window and a frame-time capture. Then, with a person at the window:
+
+1. At the before commit `788a3486` and at the after commit (the one that carries this change), measure the first-run wizard screen
+   the same way, on the same machine with the same vault and app home. Record the median frame time of each.
+2. Accept the change only if the median stays inside the noise floor of `docs/guides/BENCHMARKING.md`. Write both numbers in the
+   Resolution, tick the box, and only then close the item. Keep `status: in-progress` until then.
+
+The script's usage, for reference: `scripts/bench-frame-time.sh <vault-dir> <out-dir> [passes=3]`, with `STUDYFROG_BIN` set.
+
+### Gate
+
+`scripts/check.sh` on Linux ends with `check: all gates passed`. Two earlier runs failed and were fixed in this change:
+`no_hardcoded_colours` (the red close button had moved out of `view/window_frame.rs`, so the colour now stays in that file) and
+`typography` (the unread badge font size had moved out of `view/navbar.rs`, so the badge now stays in that file). The gate's
+worktree step printed that it removed the merged local branch `task/task-001-x`; that is the script's own housekeeping, not part of this change.
 
 - Depends on the rails from TASK-0370 to TASK-0372. The `en` catalogue is the source of truth; the first language
   translation story (STORY-0274) starts only after this task and its key list is stable.

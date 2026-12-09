@@ -1,48 +1,60 @@
 //! Step 2 of the run setup: preset, mode, order, size and what happens to the schedule. The rarer
 //! filters sit under "More options".
 mod format;
-
-use crate::msg::MsgRehearsal;
+mod limits;
+mod more;
 
 use eframe::egui;
-use studyfrog_core::plan::{Order, ScheduleEffect, StateFilter};
+use studyfrog_core::plan::{Order, StateFilter};
 use studyfrog_core::run::RunMode;
 
-use crate::msg::Msg;
-use crate::setup::{Preset, SetupEdit, SetupForm};
+use crate::model::ui_language::label;
+use crate::msg::{Msg, MsgRehearsal};
+use crate::setup::{Preset, SetupEdit};
 use crate::state::State;
-use crate::view::widgets::text_field;
 
+/// The presets, each with its label key.
 const PRESETS: [(Preset, &str); 5] = [
-    (Preset::Spaced, "Spaced repetition"),
-    (Preset::EverythingInOrder, "Everything, in order"),
-    (Preset::Shuffled, "Everything, shuffled"),
-    (Preset::Hardest, "Hardest first"),
-    (Preset::Stalest, "Not seen for longest"),
+    (Preset::Spaced, "setup-preset-spaced"),
+    (Preset::EverythingInOrder, "setup-preset-in-order"),
+    (Preset::Shuffled, "setup-preset-shuffled"),
+    (Preset::Hardest, "setup-preset-hardest"),
+    (Preset::Stalest, "setup-preset-stalest"),
 ];
 
+/// The orders, each with its label key.
 const ORDERS: [(Order, &str); 7] = [
-    (Order::Due, "Due first"),
-    (Order::Sequential, "In order"),
-    (Order::HardestFirst, "Hardest first"),
-    (Order::EasiestFirst, "Easiest first"),
-    (Order::StalestFirst, "Not seen for longest"),
-    (Order::LowestRetrievability, "Most likely forgotten"),
-    (Order::LeastFamiliar, "Least familiar first"),
+    (Order::Due, "setup-order-due"),
+    (Order::Sequential, "setup-order-sequential"),
+    (Order::HardestFirst, "setup-order-hardest"),
+    (Order::EasiestFirst, "setup-order-easiest"),
+    (Order::StalestFirst, "setup-order-stalest"),
+    (
+        Order::LowestRetrievability,
+        "setup-order-lowest-retrievability",
+    ),
+    (Order::LeastFamiliar, "setup-order-least-familiar"),
 ];
 
+/// The states of the items, each with its label key.
 const STATES: [(StateFilter, &str); 5] = [
-    (StateFilter::Any, "Any"),
-    (StateFilter::New, "New only"),
-    (StateFilter::Learned, "Already learned"),
-    (StateFilter::Due, "Due now"),
-    (StateFilter::NotDue, "Not due yet"),
+    (StateFilter::Any, "setup-state-any"),
+    (StateFilter::New, "setup-state-new"),
+    (StateFilter::Learned, "setup-state-learned"),
+    (StateFilter::Due, "setup-state-due"),
+    (StateFilter::NotDue, "setup-state-not-due"),
+];
+
+/// The shares of the items in a typed run, each with its label key.
+const SAMPLING: [(u8, &str); 4] = [
+    (100, "setup-sampling-all"),
+    (75, "setup-sampling-random-75"),
+    (50, "setup-sampling-random-50"),
+    (25, "setup-sampling-random-25"),
 ];
 
 /// What an exam is, as the setup states it.
-pub const EXAM_RULES: &str = "Exam: every card and question once, answered in writing. You cannot skip, go \
-     back or see an answer; a submitted answer is locked. Your answers are compared with the references and \
-     graded at the end (60 % to pass, A+ / 1+ from 95 %). Notes are left out.";
+const EXAM_RULES: &str = "setup-exam-rules";
 
 fn edit(out: &mut Vec<Msg>, e: SetupEdit) {
     out.push(Msg::Rehearsal(MsgRehearsal::Setup(e)));
@@ -53,10 +65,10 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let form = &state.rehearse.form;
     let active_preset = crate::setup::preset_of(form);
     ui.horizontal_wrapped(|ui| {
-        for (preset, label) in PRESETS {
+        for (preset, key) in PRESETS {
             if ui
-                .selectable_label(active_preset == Some(preset), label)
-                .on_hover_text("Uses this preset for the run.")
+                .selectable_label(active_preset == Some(preset), label(&state.lang, key))
+                .on_hover_text(label(&state.lang, "setup-preset-hint"))
                 .clicked()
             {
                 edit(out, SetupEdit::Preset(preset));
@@ -64,152 +76,56 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         }
     });
     ui.add_space(6.0);
-    crate::view::setup_pacing::draw(form, ui, out);
+    crate::view::setup_pacing::draw(state, ui, out);
     ui.add_space(6.0);
-    format::draw(form, ui, out);
+    format::draw(state, ui, out);
     crate::view::games::draw_setup_buttons(ui, out);
     if form.mode == RunMode::Exam {
-        ui.weak(EXAM_RULES);
+        ui.weak(label(&state.lang, EXAM_RULES));
     }
     if form.mode == RunMode::Answer {
-        ui.horizontal(|ui| {
-            ui.label("Typed sampling:");
-            for (pct, label) in [
-                (100, "All items (100%)"),
-                (75, "Random 75%"),
-                (50, "Random 50%"),
-                (25, "Random 25%"),
-            ] {
-                let chosen = form.typed_sample.unwrap_or(100) == pct;
-                if ui.selectable_label(chosen, label).clicked() {
-                    let val = if pct == 100 { None } else { Some(pct) };
-                    edit(out, SetupEdit::TypedSample(val));
-                }
-            }
-        });
-        ui.weak("Cards and questions are randomly sampled for typing; remaining items flip and notes are readable references.");
+        typed_sampling(state, ui, out);
     }
-    ui.label("Order");
+    ui.label(label(&state.lang, "setup-order-label"));
     ui.horizontal_wrapped(|ui| {
-        for (order, label) in ORDERS {
-            if ui.selectable_label(form.order == order, label).clicked() {
+        for (order, key) in ORDERS {
+            if ui
+                .selectable_label(form.order == order, label(&state.lang, key))
+                .clicked()
+            {
                 edit(out, SetupEdit::Order(order));
             }
         }
     });
     let mut shuffle = form.shuffle;
     if ui
-        .checkbox(&mut shuffle, "Shuffle the order of the chosen items")
+        .checkbox(&mut shuffle, label(&state.lang, "setup-shuffle-checkbox"))
         .changed()
     {
         edit(out, SetupEdit::Shuffle(shuffle));
     }
-    limit_controls(form, ui, out);
-    schedule(form, ui, out);
-    ui.collapsing("More options", |ui| more(form, ui, out));
+    limits::limit_controls(state, ui, out);
+    limits::schedule(state, ui, out);
+    ui.collapsing(label(&state.lang, "setup-more-options"), |ui| {
+        more::more(state, ui, out)
+    });
 }
 
-fn limit_controls(form: &SetupForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.horizontal_wrapped(|ui| {
-        ui.label("Run item limit");
-        for (val, label) in [
-            ("", "No limit"),
-            ("10", "10"),
-            ("20", "20"),
-            ("30", "30"),
-            ("50", "50"),
-        ] {
-            let active = form.limit.trim() == val;
+/// The share of the items that a typed run samples, and the note on what the rest does.
+fn typed_sampling(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let form = &state.rehearse.form;
+    ui.horizontal(|ui| {
+        ui.label(label(&state.lang, "setup-sampling-label"));
+        for (pct, key) in SAMPLING {
+            let chosen = form.typed_sample.unwrap_or(100) == pct;
             if ui
-                .selectable_label(active, label)
-                .on_hover_text("Caps how many items are included in this run.")
+                .selectable_label(chosen, label(&state.lang, key))
                 .clicked()
             {
-                edit(out, SetupEdit::Limit(val.to_owned()));
+                let val = if pct == 100 { None } else { Some(pct) };
+                edit(out, SetupEdit::TypedSample(val));
             }
         }
     });
-    if let Some(text) = text_field(ui, "Maximum number of items", &form.limit, "no limit", 1) {
-        edit(out, SetupEdit::Limit(text));
-    }
-    let trimmed = form.limit.trim();
-    if !trimmed.is_empty() && trimmed.parse::<usize>().ok().filter(|&n| n > 0).is_none() {
-        ui.colored_label(
-            crate::theme::palette_of(ui).danger,
-            "Enter a whole number greater than 0, or leave empty for no limit.",
-        );
-    }
-}
-
-fn schedule(form: &SetupForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    if form.mode == RunMode::Exam {
-        ui.weak("An exam never changes your review schedule.");
-        return;
-    }
-    if form.mode == RunMode::Match {
-        ui.weak("A match round never changes your review schedule; it is saved in your history.");
-        return;
-    }
-    let mut update = form.effect == ScheduleEffect::UpdateSchedule;
-    if ui
-        .checkbox(&mut update, "Update my review schedule with these ratings")
-        .changed()
-    {
-        let effect = if update {
-            ScheduleEffect::UpdateSchedule
-        } else {
-            ScheduleEffect::PracticeOnly
-        };
-        edit(out, SetupEdit::Effect(effect));
-    }
-    if !update {
-        ui.weak("Practice only: your ratings and timings are recorded, but the schedule does not change.");
-    }
-}
-
-fn more(form: &SetupForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let mut requeue = form.requeue_again;
-    if ui
-        .checkbox(
-            &mut requeue,
-            "Show items I rate Again once more in this run",
-        )
-        .changed()
-    {
-        edit(out, SetupEdit::Requeue(requeue));
-    }
-    ui.horizontal_wrapped(|ui| {
-        for (s, label) in STATES {
-            if ui.selectable_label(form.state == s, label).clicked() {
-                edit(out, SetupEdit::State(s));
-            }
-        }
-    });
-    let mut on = form.difficulty_on;
-    if ui
-        .checkbox(&mut on, "Only items within a difficulty range")
-        .changed()
-    {
-        edit(out, SetupEdit::DifficultyOn(on));
-    }
-    if form.difficulty_on {
-        if let Some(text) = text_field(ui, "Lowest difficulty (1-10)", &form.diff_min, "", 1) {
-            edit(out, SetupEdit::DiffMin(text));
-        }
-        if let Some(text) = text_field(ui, "Highest difficulty (1-10)", &form.diff_max, "", 1) {
-            edit(out, SetupEdit::DiffMax(text));
-        }
-    }
-    let mut fam = form.fam_on;
-    if ui
-        .checkbox(&mut fam, "Only items I am less familiar with than a level")
-        .changed()
-    {
-        edit(out, SetupEdit::FamOn(fam));
-    }
-    if form.fam_on
-        && let Some(text) = text_field(ui, "Less familiar than (percent)", &form.fam_below, "", 1)
-    {
-        edit(out, SetupEdit::FamBelow(text));
-    }
+    ui.weak(label(&state.lang, "setup-sampling-note"));
 }

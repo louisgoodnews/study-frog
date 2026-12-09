@@ -1,14 +1,17 @@
 use eframe::egui::{self, Color32};
 use studyfrog_config::wizard::{self as flow, Installed, Status, Step, Wizard};
 
+use crate::model::ui_language::label;
+use crate::state::State;
 use crate::theme::palette_of;
 use crate::view::kit;
-use crate::view::wizard::types::title_of;
+use crate::view::wizard::types::title_key;
 
 /// What is set up and what was skipped, one row per step.
-pub(super) fn summary(current: &Wizard, installed: &Installed, ui: &mut egui::Ui) {
-    kit::section(ui, "Summary");
-    ui.weak("What is set up on this computer and what you skipped. Settings runs the setup again.");
+pub(super) fn summary(state: &State, current: &Wizard, installed: &Installed, ui: &mut egui::Ui) {
+    let lang = &state.lang;
+    kit::section(ui, &label(lang, "wizard-summary-heading"));
+    ui.weak(label(lang, "wizard-summary-note"));
     for step in [
         Step::Vault,
         Step::LocalModel,
@@ -17,20 +20,20 @@ pub(super) fn summary(current: &Wizard, installed: &Installed, ui: &mut egui::Ui
     ] {
         let status = flow::status(step, installed, current);
         ui.horizontal(|ui| {
-            ui.label(title_of(step));
+            ui.label(label(lang, title_key(step)));
             let color = status_color(ui, status);
-            kit::pill(ui, status_word(status), color);
+            kit::pill(ui, &label(lang, status_key(status)), color);
         });
     }
 }
 
-/// The word that says where a step stands: open, set up, skipped or not set up.
-fn status_word(status: Status) -> &'static str {
+/// The key of the word that says where a step stands: open, set up, skipped or not set up.
+fn status_key(status: Status) -> &'static str {
     match status {
-        Status::Current => "Open now",
-        Status::Done => "Set up",
-        Status::Skipped => "Skipped",
-        Status::Pending => "Not set up",
+        Status::Current => "wizard-status-current",
+        Status::Done => "wizard-status-done",
+        Status::Skipped => "wizard-status-skipped",
+        Status::Pending => "wizard-status-pending",
     }
 }
 

@@ -1,11 +1,11 @@
 //! The pacing choice of the run setup: no clock, a countdown with presets and a custom time, or a count up.
-use crate::msg::MsgRehearsal;
-
 use eframe::egui;
 
-use crate::msg::Msg;
-use crate::setup::{SetupEdit, SetupForm};
+use crate::model::ui_language::{label, label_args};
+use crate::msg::{Msg, MsgRehearsal};
+use crate::setup::SetupEdit;
 use crate::setup_pacing::{PRESET_MINUTES, PacingEdit, PacingKind};
+use crate::state::State;
 use crate::view::widgets::text_field;
 
 fn edit(out: &mut Vec<Msg>, e: PacingEdit) {
@@ -13,16 +13,18 @@ fn edit(out: &mut Vec<Msg>, e: PacingEdit) {
 }
 
 /// The section.
-pub fn draw(form: &SetupForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.label("Time");
+pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let lang = &state.lang;
+    let form = &state.rehearse.form;
+    ui.label(label(lang, "setup-time-label"));
     ui.horizontal_wrapped(|ui| {
-        for (kind, label) in [
-            (PacingKind::Free, "No clock"),
-            (PacingKind::Countdown, "Countdown"),
-            (PacingKind::CountUp, "Count up"),
+        for (kind, key) in [
+            (PacingKind::Free, "setup-pacing-free"),
+            (PacingKind::Countdown, "setup-pacing-countdown"),
+            (PacingKind::CountUp, "setup-pacing-count-up"),
         ] {
             if ui
-                .selectable_label(form.pacing.kind == kind, label)
+                .selectable_label(form.pacing.kind == kind, label(lang, key))
                 .clicked()
             {
                 edit(out, PacingEdit::Kind(kind));
@@ -32,25 +34,29 @@ pub fn draw(form: &SetupForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     match form.pacing.kind {
         PacingKind::Free => {}
         PacingKind::CountUp => {
-            ui.weak(
-                "The time used is shown. The run goes on until the last item or until you stop it.",
-            );
+            ui.weak(label(lang, "setup-pacing-count-up-note"));
         }
-        PacingKind::Countdown => {
-            ui.weak("The run ends by itself when the time is up; the item on screen then counts as not answered.");
-            ui.horizontal_wrapped(|ui| {
-                for m in PRESET_MINUTES {
-                    let on = form.pacing.minutes.trim() == m.to_string();
-                    if ui.selectable_label(on, format!("{m} minutes")).clicked() {
-                        edit(out, PacingEdit::Minutes(m.to_string()));
-                    }
-                }
-            });
-            if let Some(text) =
-                text_field(ui, "Countdown minutes (1-180)", &form.pacing.minutes, "", 1)
-            {
-                edit(out, PacingEdit::Minutes(text));
+        PacingKind::Countdown => countdown(state, ui, out),
+    }
+}
+
+/// The countdown: its note, the presets in minutes and the field for another number of minutes.
+fn countdown(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let lang = &state.lang;
+    let form = &state.rehearse.form;
+    ui.weak(label(lang, "setup-pacing-countdown-note"));
+    ui.horizontal_wrapped(|ui| {
+        for m in PRESET_MINUTES {
+            let on = form.pacing.minutes.trim() == m.to_string();
+            let minutes = m.to_string();
+            let text = label_args(lang, "setup-pacing-minutes", &[("minutes", &minutes)]);
+            if ui.selectable_label(on, text).clicked() {
+                edit(out, PacingEdit::Minutes(minutes));
             }
         }
+    });
+    let field = label(lang, "setup-pacing-minutes-field");
+    if let Some(text) = text_field(ui, &field, &form.pacing.minutes, "", 1) {
+        edit(out, PacingEdit::Minutes(text));
     }
 }

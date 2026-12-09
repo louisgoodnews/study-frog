@@ -28,21 +28,19 @@ STRICT_MISSING = False  # Becomes True when the localization stories close (EPIC
 
 
 def check(langs: list, files: list | None = None) -> tuple:
-    """Return `(errors, warnings)` for the `(tag, path)` pairs of the catalogue table and the `.ftl` files."""
+    """Return `(errors, warnings)` for the `(tag, path)` pairs of the catalogue table and the `.ftl` files.
+
+    A tag may come from several files; its keys are the union of them, and a key in two of its files is an error.
+    """
     errors, warnings = [], []
-    tags = dict(langs)
-    if "en" not in tags:
+    if "en" not in dict(langs):
         return ["no `en` entry in SOURCES (crates/studyfrog-i18n/src/embedded.rs)"], []
-    english = message_keys(tags["en"])
-    for tag, path in langs:
-        if not path.exists():
-            errors.append(f"{tag}: {rel(path)} does not exist")
-            continue
-        found = message_keys(path)
+    english = keys_by_tag(langs, "en", errors)
+    for tag in dict.fromkeys(tag for tag, _ in langs):
+        found = keys_by_tag(langs, tag, errors)
         for key in sorted(set(found) - set(english)):
             errors.append(f"{tag}: key `{key}` is not in English")
-        missing = sorted(set(english) - set(found))
-        for key in missing:
+        for key in sorted(set(english) - set(found)):
             text = f"{tag}: key `{key}` is missing"
             (errors if STRICT_MISSING else warnings).append(text)
     for path in ftl_files() if files is None else files:
@@ -50,6 +48,22 @@ def check(langs: list, files: list | None = None) -> tuple:
         if count > MAX_FTL_LINES:
             errors.append(f"{rel(path)}: {count} lines, limit is {MAX_FTL_LINES}")
     return errors, warnings
+
+
+def keys_by_tag(langs: list, tag: str, errors: list) -> dict:
+    """The message ids of every file of `tag`, read as one set; a missing file or a repeated key is an error."""
+    found: dict = {}
+    for name, path in langs:
+        if name != tag:
+            continue
+        if not path.exists():
+            errors.append(f"{tag}: {rel(path)} does not exist")
+            continue
+        for key, value in message_keys(path).items():
+            if key in found:
+                errors.append(f"{tag}: key `{key}` is defined in more than one file")
+            found[key] = value
+    return found
 
 
 def main() -> int:
@@ -62,7 +76,8 @@ def main() -> int:
         for text in errors:
             print(f"  - {text}", file=sys.stderr)
         return 1
-    print(f"Catalogue checks passed ({len(langs)} languages, {len(warnings)} warnings).")
+    print(f"Catalogue checks passed ({len(dict.fromkeys(tag for tag, _ in langs))} languages, "
+          f"{len(warnings)} warnings).")
     return 0
 
 

@@ -138,7 +138,6 @@ crates/studyfrog-ui/src/view/modal_transfer.rs	11
 crates/studyfrog-ui/src/view/modal_transfer_import.rs	4
 crates/studyfrog-ui/src/view/modal_transfer_preview.rs	4
 crates/studyfrog-ui/src/view/modal_unmark.rs	7
-crates/studyfrog-ui/src/view/navbar.rs	1
 crates/studyfrog-ui/src/view/notifications.rs	4
 crates/studyfrog-ui/src/view/occlusion_edit.rs	6
 crates/studyfrog-ui/src/view/pdf.rs	4
@@ -183,12 +182,6 @@ crates/studyfrog-ui/src/view/settings_choice.rs	1
 crates/studyfrog-ui/src/view/settings_files.rs	5
 crates/studyfrog-ui/src/view/settings_reading.rs	14
 crates/studyfrog-ui/src/view/settings_rehearsal_fsrs.rs	7
-crates/studyfrog-ui/src/view/setup.rs	16
-crates/studyfrog-ui/src/view/setup_how.rs	5
-crates/studyfrog-ui/src/view/setup_how/format.rs	4
-crates/studyfrog-ui/src/view/setup_pacing.rs	1
-crates/studyfrog-ui/src/view/setup_review.rs	1
-crates/studyfrog-ui/src/view/setup_what.rs	2
 crates/studyfrog-ui/src/view/stack_achievements.rs	1
 crates/studyfrog-ui/src/view/stack_backlog_view.rs	2
 crates/studyfrog-ui/src/view/stack_board_view.rs	3
@@ -207,7 +200,3 @@ crates/studyfrog-ui/src/view/toast.rs	1
 crates/studyfrog-ui/src/view/tutorial.rs	8
 crates/studyfrog-ui/src/view/vault_menu.rs	4
 crates/studyfrog-ui/src/view/welcome.rs	6
-crates/studyfrog-ui/src/view/wizard.rs	8
-crates/studyfrog-ui/src/view/wizard/pull_view.rs	2
-crates/studyfrog-ui/src/view/wizard/speech_view.rs	3
-crates/studyfrog-ui/src/view/wizard/steps.rs	7

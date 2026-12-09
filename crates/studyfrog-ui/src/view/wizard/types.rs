@@ -118,13 +118,13 @@ pub fn name_of(step: Step) -> &'static str {
     }
 }
 
-/// The step's title on screen.
-pub fn title_of(step: Step) -> &'static str {
+/// The key of the step's title on screen.
+pub fn title_key(step: Step) -> &'static str {
     match step {
-        Step::Vault => "Vault",
-        Step::LocalModel => "Local model",
-        Step::RemoteProvider => "Remote provider",
-        Step::Minilm => "MiniLM",
-        Step::Summary => "Summary",
+        Step::Vault => "wizard-step-vault",
+        Step::LocalModel => "wizard-step-local-model",
+        Step::RemoteProvider => "wizard-step-remote-provider",
+        Step::Minilm => "wizard-step-minilm",
+        Step::Summary => "wizard-step-summary",
     }
 }

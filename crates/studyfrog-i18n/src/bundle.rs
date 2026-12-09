@@ -17,6 +17,8 @@ pub fn build_bundle(
             errors,
         })?;
     let mut bundle = FluentBundle::new(vec![language]);
+    // No bidi isolation marks around placeables: the text on screen is the text in the catalogue (TASK-0373).
+    bundle.set_use_isolating(false);
     bundle
         .add_resource(resource)
         .map_err(|errors| I18nError::Bundle {

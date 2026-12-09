@@ -2,11 +2,11 @@
 //! each step's status (current, done, skipped or pending). Pure.
 
 use serde_json::{Value, json};
-use studyfrog_config::wizard::{self as flow, STEPS, Status};
+use studyfrog_config::wizard::{self as flow, STEPS, Status, Step};
 
 use crate::state::State;
 use crate::view::wizard::installed::installed_of;
-use crate::view::wizard::types::{flow_of, name_of, title_of};
+use crate::view::wizard::types::{flow_of, name_of};
 
 /// The wizard's state: `open`, the current step and every step with its status.
 pub fn status_json(state: &State) -> Result<Value, String> {
@@ -17,7 +17,7 @@ pub fn status_json(state: &State) -> Result<Value, String> {
         .map(|step| {
             json!({
                 "step": name_of(step),
-                "title": title_of(step),
+                "title": title_word(step),
                 "status": status_word(flow::status(step, &installed, &current)),
             })
         })
@@ -59,5 +59,16 @@ fn status_word(status: Status) -> &'static str {
         Status::Done => "done",
         Status::Skipped => "skipped",
         Status::Pending => "pending",
+    }
+}
+
+/// The step's title in the control protocol: English, as the protocol has always written it.
+fn title_word(step: Step) -> &'static str {
+    match step {
+        Step::Vault => "Vault",
+        Step::LocalModel => "Local model",
+        Step::RemoteProvider => "Remote provider",
+        Step::Minilm => "MiniLM",
+        Step::Summary => "Summary",
     }
 }

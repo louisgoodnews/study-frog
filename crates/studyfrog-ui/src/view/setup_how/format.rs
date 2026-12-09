@@ -4,34 +4,43 @@
 use eframe::egui;
 use studyfrog_core::run::RunMode;
 
+use crate::model::ui_language::label;
 use crate::msg::{Msg, MsgRehearsal};
-use crate::setup::{SetupEdit, SetupForm};
+use crate::setup::SetupEdit;
+use crate::state::State;
 
-/// What a match round is, as the setup states it.
-pub const MATCH_RULES: &str = "Match: the pairs of your items, shown as tiles to join in pairs. Each pair counts \
-     as a rating in your history; it does not change your review schedule.";
+/// The key of what a match round is, as the setup states it.
+const MATCH_RULES: &str = "setup-match-rules";
+
+/// The formats, each with its label key.
+const MODES: [(RunMode, &str); 4] = [
+    (RunMode::Flip, "setup-mode-flip"),
+    (RunMode::Answer, "setup-mode-answer"),
+    (RunMode::Exam, "setup-mode-exam"),
+    (RunMode::Match, "setup-mode-match"),
+];
 
 fn edit(out: &mut Vec<Msg>, e: SetupEdit) {
     out.push(Msg::Rehearsal(MsgRehearsal::Setup(e)));
 }
 
 /// The format row, the cloze choice and the match drill button.
-pub fn draw(form: &SetupForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.label("How");
+pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let form = &state.rehearse.form;
+    let lang = &state.lang;
+    ui.label(label(lang, "setup-format-label"));
     ui.horizontal_wrapped(|ui| {
-        for (mode, label) in [
-            (RunMode::Flip, "Flip cards"),
-            (RunMode::Answer, "Type answers"),
-            (RunMode::Exam, "Exam"),
-            (RunMode::Match, "Match"),
-        ] {
-            if ui.selectable_label(form.mode == mode, label).clicked() {
+        for (mode, key) in MODES {
+            if ui
+                .selectable_label(form.mode == mode, label(lang, key))
+                .clicked()
+            {
                 edit(out, SetupEdit::Mode(mode));
             }
         }
         if ui
-            .button("Match Mode Drill")
-            .on_hover_text("Starts a match drill.")
+            .button(label(lang, "setup-match-drill-button"))
+            .on_hover_text(label(lang, "setup-match-drill-hint"))
             .clicked()
         {
             out.push(Msg::Match(crate::match_ui::MatchMsg::StartFromVault));
@@ -40,14 +49,14 @@ pub fn draw(form: &SetupForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if matches!(form.mode, RunMode::Flip | RunMode::Answer) {
         let mut cloze = form.cloze_only;
         if ui
-            .checkbox(&mut cloze, "Cloze cards only (items with gaps)")
-            .on_hover_text("Runs only the items whose text has {{c1::gaps}}.")
+            .checkbox(&mut cloze, label(lang, "setup-cloze-checkbox"))
+            .on_hover_text(label(lang, "setup-cloze-hint"))
             .changed()
         {
             edit(out, SetupEdit::ClozeOnly(cloze));
         }
     }
     if form.mode == RunMode::Match {
-        ui.weak(MATCH_RULES);
+        ui.weak(label(lang, MATCH_RULES));
     }
 }

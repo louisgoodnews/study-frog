@@ -7,7 +7,7 @@ use std::rc::Rc;
 
 use studyfrog_core::settings::AppSettings;
 use studyfrog_i18n::embedded::SOURCES;
-use studyfrog_i18n::{AUTO, Catalogue, load_catalogue, requested_tag, t};
+use studyfrog_i18n::{AUTO, Catalogue, load_catalogue, requested_tag, t, t_args};
 
 use crate::effect::{Effect, EffectVault};
 use crate::state::State;
@@ -69,6 +69,14 @@ pub fn label<'a>(lang: &'a LangState, key: &'a str) -> Cow<'a, str> {
     match &lang.catalogue {
         Some(built) => t(&built.0, key),
         None => Cow::Borrowed(key),
+    }
+}
+
+/// The text of `key` with named string arguments (`(name, value)` pairs); the key itself when no catalogue is built.
+pub fn label_args(lang: &LangState, key: &str, pairs: &[(&str, &str)]) -> String {
+    match &lang.catalogue {
+        Some(built) => t_args(&built.0, key, pairs),
+        None => key.to_owned(),
     }
 }
 
