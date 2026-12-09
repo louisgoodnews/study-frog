@@ -1,0 +1,82 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
+//! TASK-0371: the interface language is chosen on the Appearance tab and shows on the next frame, with no restart.
+mod common;
+
+use common::views::{harness, open_model};
+use egui_kittest::kittest::Queryable;
+use studyfrog_ui::model::ui_language::LanguageMsg;
+use studyfrog_ui::model::{apply, ui_language::use_sources};
+use studyfrog_ui::msg::Msg;
+use studyfrog_ui::state::Screen;
+
+/// A second catalogue for the test: German translates two keys, the rest fall back to English.
+const SOURCES: &[(&str, &str)] = &[
+    (
+        "en",
+        "settings-language-title = Language\nsettings-language-auto = Follow the system language\n",
+    ),
+    (
+        "de",
+        "settings-language-title = Sprache\nsettings-language-auto = Systemsprache folgen\n",
+    ),
+];
+
+fn settings_model() -> studyfrog_ui::model::Model {
+    let mut m = open_model();
+    m.state.toasts.clear();
+    m.state.screen = Screen::Settings;
+    m.state.app.settings_tab = Some("appearance".into());
+    m
+}
+
+#[test]
+fn choosing_a_language_changes_the_labels_on_the_next_frame() {
+    let mut m = settings_model();
+    use_sources(&mut m.state.lang, SOURCES);
+    let mut h = harness(m);
+    h.run_steps(2);
+    h.get_by_label("Language");
+    apply(
+        &mut h.state_mut().0,
+        Msg::Language(LanguageMsg::Choose(Some("de".into()))),
+    );
+    h.run_steps(1);
+    h.get_by_label("Sprache");
+    assert!(
+        h.query_by_label("Language").is_none(),
+        "the old heading is gone"
+    );
+    assert_eq!(h.state().0.state.app.language.as_deref(), Some("de"));
+}
+
+#[test]
+fn the_picker_lists_the_catalogue_languages_and_follows_the_system_by_default() {
+    let mut h = harness(settings_model());
+    h.run_steps(2);
+    h.get_by_label("Language: Follow the system language");
+    h.get_by_label("Language: English");
+    assert!(h.query_by_label("Language: Deutsch").is_none());
+}
+
+#[test]
+fn clicking_a_language_in_the_picker_switches_the_labels() {
+    let mut m = settings_model();
+    use_sources(&mut m.state.lang, SOURCES);
+    let mut h = harness(m);
+    h.run_steps(2);
+    h.get_by_label("Language: de").click();
+    h.run_steps(2);
+    h.get_by_label("Sprache");
+    assert_eq!(h.state().0.state.app.language.as_deref(), Some("de"));
+}
+
+#[test]
+fn the_system_locale_selects_a_regional_german_catalogue_when_set_to_auto() {
+    let mut m = settings_model();
+    use_sources(&mut m.state.lang, SOURCES);
+    m.state.lang.os_locale = Some("de-AT".into());
+    let mut h = harness(m);
+    h.run_steps(2);
+    h.get_by_label("Sprache");
+    h.get_by_label("Language: de");
+}

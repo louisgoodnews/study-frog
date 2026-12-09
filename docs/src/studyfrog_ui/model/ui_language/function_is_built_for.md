@@ -1,13 +1,13 @@
-# `NoticeKind`
+# `is_built_for`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/state.rs:25`
-- **Visibility:** `pub`
+- **Source:** `src/model/ui_language.rs:94`
+- **Visibility:** private
 
 ## Purpose
 
-Severity of a notice.
+True when the catalogue in `lang` was built for this setting and this OS locale.
 
 ## Notes
 

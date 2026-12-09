@@ -4,13 +4,12 @@
 
 848 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (82)
+## Backlog (81)
 
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
 - [TASK-0344](issues/tasks/TASK-0344-convert-the-largest-frames-on-the-worst-chains-in-place.md) Convert the four largest frames on the worst update chains to in-place updates · task · high · blocked by TASK-0342
 - [TASK-0345](issues/tasks/TASK-0345-convert-the-dispatch-spine-to-mut-state.md) Convert the dispatch spine (hooks::around, update::step, Group) to &mut State · task · high · blocked by TASK-0344
-- [TASK-0371](issues/tasks/TASK-0371-choose-the-ui-language-in-app-toml.md) Choose the UI language in app.toml, with an OS-locale default and a Settings picker · task · high · blocked by TASK-0370
 - [TASK-0372](issues/tasks/TASK-0372-check-catalogue-keys-plurals-and-literals.md) Check the catalogue: key coverage, Fluent parse and resolver errors, plurals and a hard-coded string ratchet · task · high · blocked by TASK-0370
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
 - [TASK-0374](issues/tasks/TASK-0374-prove-bidi-and-script-fonts-in-an-egui-window.md) Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story · task · high · blocked by TASK-0370
@@ -94,7 +93,7 @@
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 - [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
 
-## In Progress (10)
+## In Progress (11)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -106,6 +105,7 @@
 - [STORY-0325](issues/stories/STORY-0325-sherpa-onnx-runtime-download-and-windows-loading.md) Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows · story · high
 - [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) Convert the 51 functions over 100 KB to in-place state updates · task · high
 - [TASK-0370](issues/tasks/TASK-0370-add-studyfrog-i18n-crate-with-fluent-catalogue.md) Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback · task · high
+- [TASK-0371](issues/tasks/TASK-0371-choose-the-ui-language-in-app-toml.md) Choose the UI language in app.toml, with an OS-locale default and a Settings picker · task · high · blocked by TASK-0370
 
 ## Blocked (1)
 

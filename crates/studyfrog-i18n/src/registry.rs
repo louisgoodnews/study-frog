@@ -34,4 +34,14 @@ pub const KEYS: &[KeyEntry] = &[
         english: "Hello, { $name }!",
         area: "common",
     },
+    KeyEntry {
+        key: "settings-language-title",
+        english: "Language",
+        area: "common",
+    },
+    KeyEntry {
+        key: "settings-language-auto",
+        english: "Follow the system language",
+        area: "common",
+    },
 ];

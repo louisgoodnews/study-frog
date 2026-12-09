@@ -1,5 +1,7 @@
 //! The model the app owns: state plus the frame bookkeeping, and the frame function that ties the
 //! views to `update`. No threads here, so tests can drive it frame by frame.
+pub mod ui_language;
+
 use crate::msg::MsgVault;
 
 use std::time::Duration;
@@ -38,6 +40,7 @@ pub fn apply(model: &mut Model, msg: Msg) -> Vec<Effect> {
 pub fn frame(model: &mut Model, ui: &mut egui::Ui) -> Vec<Effect> {
     let now = ui.input(|i| i.time);
     crate::theme_apply::sync(ui.ctx(), &model.state.app.appearance);
+    ui_language::sync(&mut model.state.lang, model.state.app.language.as_deref());
     model.state.now = now;
     model.state.wall_ms = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)

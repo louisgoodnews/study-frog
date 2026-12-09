@@ -1,14 +1,13 @@
-# `viewport_for`
+# `language_option`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app.rs:204`
+- **Source:** `src/view/settings_appearance/sections.rs:23`
 - **Visibility:** private
 
 ## Purpose
 
-The window to open: the size asked for, else the remembered one (when remembering is on and it can be read), else the
-screen (maximised); the remembered place and maximised state go with it.
+One choice of the picker: selected or not, named "Language: `name`", and a click sends `value` (`None` is auto).
 
 ## Notes
 

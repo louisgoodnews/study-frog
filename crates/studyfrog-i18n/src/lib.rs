@@ -11,8 +11,10 @@ pub mod error;
 pub mod lookup;
 pub mod negotiate;
 pub mod registry;
+pub mod resolve;
 
 pub use catalogue::{Catalogue, load_catalogue};
 pub use embedded::load_embedded;
 pub use error::I18nError;
 pub use lookup::{t, t_with, try_t};
+pub use resolve::{AUTO, normalise_locale, requested_tag};

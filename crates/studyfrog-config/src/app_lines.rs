@@ -43,3 +43,11 @@ pub(crate) fn speech_line(s: &AppSettings) -> String {
         })
         .unwrap_or_default()
 }
+
+/// The `language` line, absent when the language follows the operating system (TASK-0371).
+pub(crate) fn language_line(s: &AppSettings) -> String {
+    s.language
+        .as_ref()
+        .map(|tag| format!("language = {}\n", toml_string(tag)))
+        .unwrap_or_default()
+}

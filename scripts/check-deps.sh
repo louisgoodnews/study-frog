@@ -29,7 +29,7 @@ declare -A allowed=(
   [i18n]=""
   [script]="core"
   [service]="core md config calendar board store srs rehearsal slm achieve report ext agent pdf script logging debugging"
-  [ui]="core md config graph store srs rehearsal slm speech report achieve board calendar service ext agent pdf script logging debugging"
+  [ui]="core md config graph store srs rehearsal slm speech report achieve board calendar service ext agent pdf script logging debugging i18n"
   [app]="ui slm candle speech ext agent net logging"
 )
 
@@ -40,7 +40,7 @@ for crate in "${!allowed[@]}"; do
   [ -f "crates/$crate/Cargo.toml" ] && manifest="crates/$crate/Cargo.toml"
   [ -f "$manifest" ] || { echo "missing $manifest"; status=1; continue; }
   deps=$(sed -n '/^\[\(dev-\|build-\)\?dependencies\]/,/^\[/p' "$manifest" \
-    | grep -oE '^studyfrog-[a-z]+' | sed 's/^studyfrog-//' || true)
+    | grep -oE '^studyfrog-[a-z0-9]+' | sed 's/^studyfrog-//' || true)
   for dep in $deps; do
     case " ${allowed[$crate]} " in
       *" $dep "*) ;;

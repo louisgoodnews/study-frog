@@ -2,7 +2,7 @@
 
 - **Kind:** struct
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/state.rs:34`
+- **Source:** `src/state/types.rs:67`
 - **Visibility:** `pub`
 
 ## Purpose

@@ -123,28 +123,12 @@ pub struct AppSettings {
     pub touch_seen: bool,
     /// The speech-to-text model the user chose, by its stored name; `None` is the recommended model (STORY-0320).
     pub speech_model: Option<String>,
+    /// The interface language as a tag such as `de`; `None` is `auto`, which follows the operating system (TASK-0371).
+    pub language: Option<String>,
 }
 
 pub use crate::settings_memory::{MAX_MEMORY_BEST, MemoryBest, memory_best_of, with_memory_best};
+pub use crate::settings_vault::with_opened_vault;
 
 /// Most stacks whose tab is remembered.
 pub const MAX_STACK_TABS: usize = 200;
-
-/// `settings` after opening `path`: it becomes the current vault and moves to the front of the recent list.
-pub fn with_opened_vault(settings: &AppSettings, path: &str) -> AppSettings {
-    let mut recent: Vec<String> = std::iter::once(path.to_owned())
-        .chain(
-            settings
-                .recent
-                .iter()
-                .filter(|p| p.as_str() != path)
-                .cloned(),
-        )
-        .collect();
-    recent.truncate(MAX_RECENT_VAULTS);
-    AppSettings {
-        vault: Some(path.to_owned()),
-        recent,
-        ..settings.clone()
-    }
-}

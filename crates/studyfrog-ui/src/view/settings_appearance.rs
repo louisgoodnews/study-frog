@@ -2,7 +2,7 @@
 //! stored, saved and shown at once; the sample at the end shows what the choices make of the interface.
 
 mod sections;
-pub(super) use self::sections::{defaults_section, sample_section};
+pub(super) use self::sections::{defaults_section, language_section, sample_section};
 use eframe::egui::{self, Color32, RichText, Role, Sense, Stroke, WidgetInfo, vec2};
 use studyfrog_core::appearance::{
     ACCENT_LIST, Accent, Density, StartScreen, TEXT_SIZES, ThemeChoice, ZOOMS, accent_name,

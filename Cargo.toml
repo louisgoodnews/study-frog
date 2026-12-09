@@ -74,6 +74,7 @@ studyfrog-i18n = { path = "crates/studyfrog-i18n" }
 # third party (added at first use)
 criterion = { version = "0.8", default-features = false }
 proptest = "1"
+sys-locale = "0.3"
 rusqlite = { version = "0.41", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
 serde-saphyr = "2"

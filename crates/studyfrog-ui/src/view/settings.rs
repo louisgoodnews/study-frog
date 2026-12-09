@@ -1,12 +1,11 @@
 //! The settings screen: tabs by domain, with the effective settings (read-only), the reading-speed test and more.
-use crate::msg::MsgVault;
 
 use eframe::egui::{self, Grid, Key};
 use studyfrog_core::scheduler::scheduler_name;
 use studyfrog_core::settings::AnswerEngine;
 
 use crate::app_settings_ui::{SettingsTab, SettingsTabMsg, current_tab};
-use crate::msg::Msg;
+use crate::msg::{Msg, MsgVault};
 use crate::state::State;
 use crate::view::{home_hero, kit, screen_title};
 
@@ -32,6 +31,7 @@ pub fn sections_of(tab: SettingsTab) -> &'static [Section] {
         SettingsTab::Subjects => &[crate::view::subjects::draw],
         SettingsTab::Diary => &[crate::view::diary::settings::draw],
         SettingsTab::Appearance => &[
+            super::settings_appearance::language_section,
             super::settings_appearance::theme_section,
             super::settings_appearance::size_section,
             super::settings_appearance::colours_section,

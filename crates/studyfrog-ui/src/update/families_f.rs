@@ -12,6 +12,7 @@ pub(super) fn tools_group(state: State, msg: Msg) -> (State, Vec<Effect>) {
         Msg::Help(m) => crate::help_ui::update(state, m),
         Msg::Exam(m) => crate::exam_ui::update(state, m),
         Msg::Appearance(m) => crate::appearance_ui::update(state, m),
+        Msg::Language(m) => crate::model::ui_language::update(state, m),
         Msg::RehearsalEdit(m) => crate::rehearsal_edit::update(state, m),
         _ => unreachable!("the router sends only this group's messages here"),
     }

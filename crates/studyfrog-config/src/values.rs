@@ -65,3 +65,23 @@ pub fn toml_string(text: &str) -> String {
     out.push('"');
     out
 }
+
+/// `value` if it is inside `range`, else an error naming the key and its line.
+pub(crate) fn in_range(
+    text: &str,
+    key: &str,
+    value: Option<u32>,
+    range: std::ops::RangeInclusive<u32>,
+) -> Result<Option<u32>, ConfigError> {
+    match value {
+        Some(v) if !range.contains(&v) => Err(config_error(
+            line_of_key(text, key),
+            format!(
+                "{key} must be between {} and {}, not {v}",
+                range.start(),
+                range.end()
+            ),
+        )),
+        other => Ok(other),
+    }
+}

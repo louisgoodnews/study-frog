@@ -57,6 +57,7 @@ pub(super) fn route(msg: &Msg) -> Group {
         | Msg::Help(_)
         | Msg::Exam(_)
         | Msg::Appearance(_)
+        | Msg::Language(_)
         | Msg::RehearsalEdit(_) => families_f::tools_group,
         Msg::Canvas(_) | Msg::Match(_) | Msg::Reports(_) => families_g::canvas_group,
     }

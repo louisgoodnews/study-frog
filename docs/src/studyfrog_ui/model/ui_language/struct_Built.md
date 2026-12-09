@@ -1,13 +1,13 @@
-# `with_opened_vault`
+# `Built`
 
-- **Kind:** function
-- **Crate:** `studyfrog_core`
-- **Source:** `src/settings.rs:199`
+- **Kind:** struct
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/model/ui_language.rs:17`
 - **Visibility:** `pub`
 
 ## Purpose
 
-`settings` after opening `path`: it becomes the current vault and moves to the front of the recent list.
+A built catalogue, shared by reference count so the state stays cloneable.
 
 ## Notes
 

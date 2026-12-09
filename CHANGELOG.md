@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: the `language` key in `app.toml` (`TASK-0371`, DEC-0054, ADR 0019): `auto` (the default) follows the operating system locale, a language tag such as `de-AT` selects its catalogue with English as the fallback; a Language picker on the Appearance tab lists the catalogue languages and changes the interface labels on the next frame, without a restart.
 - Added: the `studyfrog-i18n` crate (`TASK-0370`, DEC-0052): one Fluent bundle per language built from `include_str!` sources, lookup `t` and `t_with` with the English then key fallback, a key registry and a `thiserror` error enum; English only, not yet used by any crate.
 - Added: macOS hardware survey in `studyfrog-service` (`TASK-0334`): reads GPU model, core count, and discrete/shared VRAM via `system_profiler SPDisplaysDataType -json` alongside `sysctl` and `vm_stat`, marks Apple Silicon unified memory as `shared: true` for `fit.rs`, and records the failing probe name in `Audit::notes` whenever a probe fails or yields no value.
 - Added: the setup wizard can be run through the control protocol (`STORY-0212`, DEC-0053): `wizard start`, `wizard finish`, `wizard minilm download`, `wizard ollama pull`, `wizard speech choose parakeet|whisper` and `wizard speech download <index>`; `wizard status` lists the speech items with their index and state. A download starts only from its own word.

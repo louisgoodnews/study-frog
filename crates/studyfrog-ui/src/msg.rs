@@ -99,6 +99,8 @@ pub enum Msg {
     Library(crate::library_ui::LibraryMsg),
     /// An appearance or start-up setting changed.
     Appearance(crate::appearance_ui::AppearanceMsg),
+    /// The interface language was chosen in the picker (TASK-0371).
+    Language(crate::model::ui_language::LanguageMsg),
     /// Something happened on the help screen.
     Help(crate::help_types::HelpMsg),
     /// A tab of the settings screen was chosen or stepped to.

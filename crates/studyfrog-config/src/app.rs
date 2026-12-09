@@ -8,6 +8,7 @@ use studyfrog_core::settings::{
 };
 
 use crate::error::{ConfigError, config_error, from_toml, line_of_key};
+use crate::values::in_range;
 
 mod render;
 
@@ -50,26 +51,7 @@ struct RawApp {
     companion_skin: Option<String>,
     touch_seen: Option<bool>,
     speech_model: Option<String>,
-}
-
-/// `value` if it is inside `range`, else an error naming the key and its line.
-fn in_range(
-    text: &str,
-    key: &str,
-    value: Option<u32>,
-    range: std::ops::RangeInclusive<u32>,
-) -> Result<Option<u32>, ConfigError> {
-    match value {
-        Some(v) if !range.contains(&v) => Err(config_error(
-            line_of_key(text, key),
-            format!(
-                "{key} must be between {} and {}, not {v}",
-                range.start(),
-                range.end()
-            ),
-        )),
-        other => Ok(other),
-    }
+    language: Option<String>,
 }
 
 /// Parse `app.toml`. Unknown keys are errors.
@@ -146,5 +128,6 @@ pub fn parse_app_settings(text: &str) -> Result<AppSettings, ConfigError> {
         companion_skin: raw.companion_skin,
         touch_seen: raw.touch_seen == Some(true),
         speech_model: raw.speech_model,
+        language: crate::app_language::parse(text, raw.language)?,
     })
 }

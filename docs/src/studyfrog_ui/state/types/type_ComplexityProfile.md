@@ -1,13 +1,13 @@
-# `in_range`
+# `ComplexityProfile`
 
-- **Kind:** function
-- **Crate:** `studyfrog_config`
-- **Source:** `src/app.rs:54`
-- **Visibility:** private
+- **Kind:** type
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/state/types.rs:4`
+- **Visibility:** `pub`
 
 ## Purpose
 
-`value` if it is inside `range`, else an error naming the key and its line.
+The retention complexity baseline behind the WIP hints (EPIC-077).
 
 ## Notes
 

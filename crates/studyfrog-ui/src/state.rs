@@ -18,25 +18,7 @@ use crate::setup::Rehearse;
 pub use studyfrog_store::overview::ItemRow;
 
 mod types;
-pub use types::Screen;
-
-/// Severity of a notice.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum NoticeKind {
-    /// Something worked.
-    Info,
-    /// Something failed.
-    Error,
-}
-
-/// A message for the status bar.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Notice {
-    /// Severity.
-    pub kind: NoticeKind,
-    /// Text shown to the user.
-    pub text: String,
-}
+pub use types::{Notice, NoticeKind, Screen};
 
 /// What the library screen shows on its right-hand side.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -206,10 +188,11 @@ pub struct State {
     /// The first-run setup wizard: open or not, its step and what its MiniLM step has read (STORY-0212).
     pub wizard: crate::view::wizard::types::WizardState,
     /// Personalized retained-complexity baseline for WIP authoring hints (EPIC-077, STORY-0252).
-    pub complexity_profile:
-        Option<studyfrog_report::complexity_baseline::RetentionComplexityProfile>,
+    pub complexity_profile: Option<types::ComplexityProfile>,
     /// Queued celebratory achievement unlock reveals (`STORY-0255`).
     pub unlock_queue: crate::achievements::UnlockQueue,
     /// Bio recording timeline, 24h summary, and check-in prompt state (`EPIC-078`, `STORY-0253`).
     pub bio: crate::setup::bio::BioUiState,
+    /// The interface language: the catalogue in use (TASK-0371).
+    pub lang: crate::model::ui_language::LangState,
 }

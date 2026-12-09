@@ -1,4 +1,7 @@
-//! Screens of the application, as plain data.
+//! Screens of the application and notices, as plain data.
+
+/// The retention complexity baseline behind the WIP hints (EPIC-077).
+pub type ComplexityProfile = studyfrog_report::complexity_baseline::RetentionComplexityProfile;
 
 /// Which screen is showing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -48,4 +51,22 @@ pub enum Screen {
     Match,
     /// Teach a simulated lecture: a chat with a teacher, simulated students and you.
     Classroom,
+}
+
+/// Severity of a notice.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NoticeKind {
+    /// Something worked.
+    Info,
+    /// Something failed.
+    Error,
+}
+
+/// A message for the status bar.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Notice {
+    /// Severity.
+    pub kind: NoticeKind,
+    /// Text shown to the user.
+    pub text: String,
 }
