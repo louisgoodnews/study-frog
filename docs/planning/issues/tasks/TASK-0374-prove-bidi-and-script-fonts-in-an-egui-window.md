@@ -39,16 +39,16 @@ words are in the right order, and the binary and memory cost of each font.
 
 ## Definition of done
 
-- [ ] A throwaway example (not merged into product code) renders the five scripts; a screenshot of each is attached to
+- [x] A throwaway example (not merged into product code) renders the five scripts; a screenshot of each is attached to
       the task Notes (path in the repo's docs, or in the commit)
-- [ ] The word order of the Arabic and Hebrew lines is recorded as right or wrong, with and without the `unicode-bidi`
+- [x] The word order of the Arabic and Hebrew lines is recorded as right or wrong, with and without the `unicode-bidi`
       pass
-- [ ] Each font file's size, its licence file (OFL) and its download source are recorded; a Windows system font is not
+- [x] Each font file's size, its licence file (OFL) and its download source are recorded; a Windows system font is not
       bundled, and the note says why
 - [ ] The binary size and start-up memory with and without the fonts are measured on the reference machine
-- [ ] A recommendation goes to the owner: which scripts ship in the first release, and whether the reorder pass is our
+- [x] A recommendation goes to the owner: which scripts ship in the first release, and whether the reorder pass is our
       code or a crate (P10 comparison in Notes)
-- [ ] CHANGELOG.md is not required (spike); the Notes section names the result
+- [x] CHANGELOG.md is not required (spike); the Notes section names the result
 
 ## Resolution
 
@@ -58,3 +58,50 @@ When closed: the screenshots, the sizes, and the recommendation. When dropped: w
 
 - Do not change product code in this task; the spike lives in a scratch example that is not committed.
 - Persian and Urdu need extra glyphs beyond Noto Sans Arabic; check Urdu separately if it is in scope.
+
+### Results (2026-12-09, development machine)
+
+Full write-up: [bidi-and-script-fonts-spike.md](../../../research/bidi-and-script-fonts-spike.md). Screenshots and
+per-script crops: [docs/research/assets/task-0374/](../../../research/assets/task-0374/). The spike source is in a
+scratch folder and is not committed.
+
+| Line | Glyphs | Shaping | Word order as-is | Codepoint pass (`reorder_line`) | Run-level pass |
+|---|---|---|---|---|---|
+| Arabic (one run) | yes | joined | right | wrong (first word left, letters reversed) | right, joined |
+| Hebrew (one run) | yes | n/a | right | wrong (first word left, letters reversed) | right |
+| Devanagari | yes | conjuncts formed | n/a | n/a | n/a |
+| Thai | yes | marks stacked | n/a | n/a | n/a |
+| Chinese (Simplified) | yes | n/a | n/a | n/a | n/a |
+| Mixed Arabic and Hebrew (extra) | yes | joined | wrong (runs in logical order) | run order right, letters reversed | right |
+
+No script font: tofu for all five. Single-direction RTL is right as-is, so the "wrong order" expectation holds only
+for mixed-direction text.
+
+Fonts (OFL 1.1 for all; sources are the notofonts GitHub releases, because the Google Fonts download returned HTML):
+
+| Font | Bytes | Release |
+|---|---|---|
+| Noto Sans Arabic Regular | 142,140 | NotoSansArabic-v2.013 |
+| Noto Sans Hebrew Regular | 16,836 | NotoSansHebrew-v3.001 |
+| Noto Sans Devanagari Regular | 184,228 | NotoSansDevanagari-v2.007 |
+| Noto Sans Thai Regular | 72,772 | NotoSansThai-v2.002 |
+| Noto Sans SC Regular (OTF) | 16,437,364 | noto-cjk Sans2.004 (SubsetOTF SC: 8,331,336, not tested) |
+
+Windows system fonts are not bundled: their licences normally forbid redistribution and their look depends on the OS.
+
+Binary (release, unstripped): no script fonts 19.8 MB; all five 36.7 MB (+16.9 MB). Chinese alone is +16.5 MB; the
+other four together are about +0.52 MB.
+
+Start-up VmRSS after frame 3: 63.4 MB with no script fonts, 68.8 MB with all five (+5.4 MB; about +2.4 MB heap).
+These are development-machine figures (Intel i5-10210U, 16 GB, Arch Linux, Wayland). The reference-machine box stays open.
+
+P10: the reorder pass is our code (about 15 lines) on `unicode-bidi` 0.3.18, which does the UAX #9 algorithm. Whole
+text-layout crates (parley, cosmic-text) would replace egui's text layout and were not tested. Keep the crate, write the glue.
+
+Recommendation to the owner:
+
+1. The reorder pass is our code, run-level, on `unicode-bidi`'s runs. Build it before any mixed-direction RTL story.
+   Never hand the codepoint-reordered string to egui.
+2. First release: Arabic, Hebrew, Devanagari and Thai (about 0.52 MB). Arabic and Hebrew need item 1 for mixed text.
+3. Chinese: do not ship the full 16.5 MB font. Defer, or ship the 8.3 MB SubsetOTF SC after a measurement. Owner decides.
+4. Not tested: Persian, Urdu (Nastaliq is not in Noto Sans Arabic), Bengali, Japanese, Korean, wrapped RTL lines.
