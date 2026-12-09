@@ -7,16 +7,16 @@ resolution: null
 priority: high
 story: null
 milestone: null
-blocked_by: [TASK-0342]
+blocked_by: []
 blocks: [TASK-0345]
 relates_to: [EPIC-086, BUG-0064]
 duplicate_of: null
-references: [docs/research/state-size-options.md, crates/studyfrog-ui/src/planner.rs, crates/studyfrog-ui/src/update/rehearsal.rs, crates/studyfrog-ui/src/run_update.rs, crates/studyfrog-ui/src/view/wizard/update.rs]
+references: [docs/research/state-size-options.md, docs/decisions/DEC-0058-start-task-0344-on-the-linux-frame-sizes.md, crates/studyfrog-ui/src/planner.rs, crates/studyfrog-ui/src/update/rehearsal.rs, crates/studyfrog-ui/src/run_update.rs, crates/studyfrog-ui/src/view/wizard/update.rs]
 commits: []
 pull_requests: []
 labels: [windows, ui, perf]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # TASK-0344: Convert the four largest frames on the worst update chains to in-place updates
@@ -45,5 +45,8 @@ by-value caller is gone. Behaviour does not change. Measure with the TASK-0342 s
 - [ ] A changelog line under `## [Unreleased]` names TASK-0344
 
 ## Notes
+
+Unblocked on 2026-12-09 by DEC-0058: measured with the TASK-0342 script on the Linux debug rlib, before TASK-0342's
+Windows measurement.
 
 Keep `hooks::around` and `update::step` by value in this task; TASK-0345 converts them.

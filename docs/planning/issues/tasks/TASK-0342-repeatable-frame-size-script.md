@@ -2,13 +2,13 @@
 id: TASK-0342
 type: task
 title: "Add a repeatable frame-size script for the studyfrog_ui debug rlib"
-status: in-progress
+status: backlog
 resolution: null
 priority: high
 story: null
 milestone: null
 blocked_by: []
-blocks: [TASK-0344, TASK-0345, TASK-0346]
+blocks: [TASK-0345, TASK-0346]
 relates_to: [EPIC-086, BUG-0064]
 duplicate_of: null
 references: [docs/research/state-size-options.md, docs/decisions/DEC-0050-box-the-largest-state-field-first.md, scripts/planning/planning.py]
@@ -47,6 +47,9 @@ read from the first 30 instructions of the function. Objdump is the one shipped 
 - [x] The script is 150 lines or fewer, or it is split
 
 ## Notes
+
+- Deferred by the owner on 2026-12-09 (DEC-0058): the script is committed (e9c766fb, 6cb5207d) and is used by
+  TASK-0344 on Linux; the Windows measurement box waits until the owner picks this task up again.
 
 The method is a stand-in for a stack measurement: it gives frame reservations, not stack depth (TASK-0343).
 
