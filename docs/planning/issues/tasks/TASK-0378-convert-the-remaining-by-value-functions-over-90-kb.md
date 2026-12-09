@@ -2,8 +2,8 @@
 id: TASK-0378
 type: task
 title: "Convert the remaining by-value functions over 90 KB and the bridge callees to in-place updates"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 story: null
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [EPIC-086, BUG-0064, TASK-0346, TASK-0345]
 duplicate_of: null
 references: [docs/decisions/DEC-0059-bridge-by-value-updates-in-the-dispatch-spine.md, docs/decisions/DEC-0060-start-task-0346-on-the-linux-frame-sizes.md, scripts/measure/frame_sizes.py]
-commits: []
+commits: [8b68cffd]
 pull_requests: []
 labels: [windows, ui, perf]
 created: 2026-12-09
@@ -48,7 +48,11 @@ at 2026-12-09 (DEC-0060):
 
 ## Resolution
 
-When closed: the before and after figures, the chain sums and the test count. When dropped: why.
+Completed in 8b68cffd. The seven functions take `&mut State` and return only effects; each is 1,432 bytes
+or less (was 81,080 to 96,456) on the Linux debug rlib (DEC-0060). Planner chain 212,056 -> 51,200 bytes; rehearsal
+chain unchanged (its callees are not in scope). Eight bridge instances removed (DEC-0059 dated note). `cargo test -p
+studyfrog-ui`: 1,257 passed, 0 failed. Full gate passed. Still large and out of scope: `folders_ui::open`, `canvas::ui::update`,
+`library_ui::update`, `reading_test::update`, `stack_view_ui::update`, `setup::update`.
 
 ## Notes
 

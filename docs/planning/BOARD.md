@@ -89,7 +89,7 @@
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 - [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
 
-## In Progress (14)
+## In Progress (13)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -104,13 +104,12 @@
 - [TASK-0371](issues/tasks/TASK-0371-choose-the-ui-language-in-app-toml.md) Choose the UI language in app.toml, with an OS-locale default and a Settings picker · task · high · blocked by TASK-0370
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
 - [TASK-0374](issues/tasks/TASK-0374-prove-bidi-and-script-fonts-in-an-egui-window.md) Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story · task · high · blocked by TASK-0370
-- [TASK-0378](issues/tasks/TASK-0378-convert-the-remaining-by-value-functions-over-90-kb.md) Convert the remaining by-value functions over 90 KB and the bridge callees to in-place updates · task · high
 
 ## Blocked (1)
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (758)
+## Closed (759)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -136,6 +135,7 @@
 - [TASK-0372](issues/tasks/TASK-0372-check-catalogue-keys-plurals-and-literals.md) Check the catalogue: key coverage, Fluent parse and resolver errors, plurals and a hard-coded string ratchet · task · high · blocked by TASK-0370
 - [TASK-0375](issues/tasks/TASK-0375-split-the-gate-per-os.md) Split the gate per OS: Windows pins Git Bash, Linux gate dispatched from a script · task · high
 - [TASK-0376](issues/tasks/TASK-0376-scripted-wizard-step-for-the-frame-time-run.md) Add a first-run wizard step to the scripted frame-time visit, and correct the script's person-at-the-window note · task · high
+- [TASK-0378](issues/tasks/TASK-0378-convert-the-remaining-by-value-functions-over-90-kb.md) Convert the remaining by-value functions over 90 KB and the bridge callees to in-place updates · task · high
 - [BUG-0001](issues/bugs/BUG-0001-teacher-and-subject-names-with-a-comma-cannot-be-used.md) Teacher and subject names with a comma cannot be used · bug · medium
 - [BUG-0002](issues/bugs/BUG-0002-the-stack-page-has-no-padding-at-its-left-edge.md) The stack page has no padding at its left edge · bug · medium
 - [BUG-0003](issues/bugs/BUG-0003-create-dialog-header-is-crowded-when-the-dialog-is-small.md) Create dialog header is crowded when the dialog is small · bug · medium
