@@ -2,8 +2,8 @@
 id: TASK-0345
 type: task
 title: "Convert the dispatch spine (hooks::around, update::step, Group) to &mut State"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 story: null
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [EPIC-086, BUG-0064]
 duplicate_of: null
 references: [docs/research/state-size-options.md, crates/studyfrog-ui/src/hooks.rs, crates/studyfrog-ui/src/update.rs, crates/studyfrog-ui/src/update/route.rs]
-commits: []
+commits: [36ba72fa]
 pull_requests: []
 labels: [windows, ui, perf]
 created: 2026-12-07
@@ -35,15 +35,23 @@ on each message.
 
 ## Acceptance criteria
 
-- [ ] `hooks::around` frame is 20,000 bytes or less (TASK-0342 script)
-- [ ] `update::step` frame is 20,000 bytes or less
-- [ ] Each of the nine group functions is 20,000 bytes or less
-- [ ] The static worst chain, recomputed with the same script, is 300,000 bytes or less (research note chains
+- [x] `hooks::around` frame is 20,000 bytes or less (TASK-0342 script)
+- [x] `update::step` frame is 20,000 bytes or less
+- [x] Each of the nine group functions is 20,000 bytes or less
+- [x] The static worst chain, recomputed with the same script, is 300,000 bytes or less (research note chains
       recomputed on the commit of this change)
-- [ ] `cargo test -p studyfrog-ui` passes at least as many tests as before this change
-- [ ] `update::update` keeps its public signature `(State, Msg) -> (State, Vec<Effect>)`, or the callers in
+- [x] `cargo test -p studyfrog-ui` passes at least as many tests as before this change
+- [x] `update::update` keeps its public signature `(State, Msg) -> (State, Vec<Effect>)`, or the callers in
       `app` are updated in the same commit (state the choice in the commit body)
-- [ ] A changelog line under `## [Unreleased]` names TASK-0345
+- [x] A changelog line under `## [Unreleased]` names TASK-0345
+
+## Resolution
+
+Delivered in 36ba72fa (2026-12-09). The spine (`hooks::around`, `update::step`, `Group` and all 17 group functions)
+runs on `&mut State`; callees still by value go through `update::bridge::in_place` (DEC-0059) until TASK-0346.
+`update::update` keeps its public signature. Linux debug rlib (DEC-0058): `hooks::around` 123,928 to 1,912 bytes,
+`update::step` 13,944 to 552, every group 72 to 1,656, planner chain 395,200 to 246,832, rehearsal chain 234,816 to
+99,152. `cargo test -p studyfrog-ui`: 1,257 passed before and after.
 
 ## Notes
 
