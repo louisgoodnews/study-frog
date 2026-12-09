@@ -7,16 +7,16 @@ resolution: null
 priority: medium
 story: null
 milestone: null
-blocked_by: [TASK-0342]
+blocked_by: []
 blocks: []
 relates_to: [EPIC-086, BUG-0064]
 duplicate_of: null
-references: [docs/research/state-size-options.md, crates/studyfrog-ui/src/update/vault.rs, crates/studyfrog-ui/src/vault_ui.rs, crates/studyfrog-ui/src/editor.rs, crates/studyfrog-ui/src/poll_ui.rs, crates/studyfrog-ui/src/agent_chat.rs, crates/studyfrog-ui/src/agent_run.rs, crates/studyfrog-ui/src/setup/mock_exam.rs, crates/studyfrog-ui/src/setup/case.rs]
+references: [docs/decisions/DEC-0060-start-task-0346-on-the-linux-frame-sizes.md, docs/research/state-size-options.md, crates/studyfrog-ui/src/update/vault.rs, crates/studyfrog-ui/src/vault_ui.rs, crates/studyfrog-ui/src/editor.rs, crates/studyfrog-ui/src/poll_ui.rs, crates/studyfrog-ui/src/agent_chat.rs, crates/studyfrog-ui/src/agent_run.rs, crates/studyfrog-ui/src/setup/mock_exam.rs, crates/studyfrog-ui/src/setup/case.rs]
 commits: []
 pull_requests: []
 labels: [windows, ui, perf]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # TASK-0346: Convert the remaining by-value functions over 100 KB to in-place updates
@@ -52,6 +52,8 @@ on its own path.
 - [ ] A changelog line under `## [Unreleased]` names TASK-0346
 
 ## Notes
+
+Unblocked on 2026-12-09 by DEC-0060: measured with the TASK-0342 script on the Linux debug rlib.
 
 Work one function per commit, in the table's order. Some of these call modules by value (for example
 `editor::update` calls `editor_save::flush_before`); convert the callee first where that is the blocker.

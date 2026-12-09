@@ -8,7 +8,7 @@ priority: high
 story: null
 milestone: null
 blocked_by: []
-blocks: [TASK-0345, TASK-0346]
+blocks: [TASK-0345]
 relates_to: [EPIC-086, BUG-0064]
 duplicate_of: null
 references: [docs/research/state-size-options.md, docs/decisions/DEC-0050-box-the-largest-state-field-first.md, scripts/planning/planning.py]

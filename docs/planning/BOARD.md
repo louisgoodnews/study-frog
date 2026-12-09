@@ -77,7 +77,7 @@
 - [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) Settings: the panels in each tab should expand in X · task · medium
 - [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) Help: panels and content should expand in X, with more padding from the scrollbar · task · medium
 - [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) Home: the 'first steps' panel should expand in X · task · medium
-- [TASK-0346](issues/tasks/TASK-0346-convert-the-remaining-by-value-functions-over-100-kb.md) Convert the remaining by-value functions over 100 KB to in-place updates · task · medium · blocked by TASK-0342
+- [TASK-0346](issues/tasks/TASK-0346-convert-the-remaining-by-value-functions-over-100-kb.md) Convert the remaining by-value functions over 100 KB to in-place updates · task · medium
 - [TASK-0377](issues/tasks/TASK-0377-widen-the-ui-literal-counter.md) Widen the UI literal counter to the call forms it misses (weak, checkbox, collapsing, colored_label, kit helpers) · task · medium
 - [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) Hovering the focus timer shows two hints · bug · low
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
