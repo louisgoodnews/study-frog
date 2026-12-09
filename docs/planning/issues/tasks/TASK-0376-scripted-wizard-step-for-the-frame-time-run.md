@@ -12,7 +12,7 @@ blocks: []
 relates_to: [TASK-0373, TASK-0284, EPIC-067, STORY-0212]
 duplicate_of: null
 references: [scripts/bench-frame-time.sh, docs/guides/BENCHMARKING.md, docs/decisions/DEC-0053-wizard-downloads-through-the-control-protocol.md]
-commits: []
+commits: [1a656b95]
 pull_requests: []
 labels: [perf, wizard, bench]
 created: 2026-12-09

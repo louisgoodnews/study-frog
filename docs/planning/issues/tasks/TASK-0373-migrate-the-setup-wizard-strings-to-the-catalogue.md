@@ -120,15 +120,15 @@ TASK-0376 added the wizard visit to `scripts/bench-frame-time.sh` (a `wizard` ro
 each window itself. The wizard's frames are filed as `wizard` only from a binary that has the TASK-0376 label change
 (`control_state::capture_screen`), so the before binary is built from `788a3486` with that change applied.
 
-Commands for the owner, on `homebox-ref`, in a logged-in session (`DISPLAY=:0`, startable over SSH). Replace `<after>` with
-the TASK-0376 product commit (the one whose subject starts `feat(bench)`). Keep the paths short: the control socket
+Commands for the owner, on `homebox-ref`, in a logged-in session (`DISPLAY=:0`, startable over SSH). `1a656b95` is the
+TASK-0376 product commit (`feat(bench): measure the first-run wizard ...`). Keep the paths short: the control socket
 must stay under 108 bytes.
 
 ```sh
-cd ~/study-frog && git checkout <after> && cargo build --release -p studyfrog-app
+cd ~/study-frog && git checkout 1a656b95 && cargo build --release -p studyfrog-app
 cp target/release/studyfrog ~/sf-bin-after
 git worktree add ~/sf-before 788a3486 && cd ~/sf-before
-git show <after> -- crates/studyfrog-ui/src/app.rs crates/studyfrog-ui/src/control_state.rs | git apply   # stop if it does not apply
+git show 1a656b95 -- crates/studyfrog-ui/src/app.rs crates/studyfrog-ui/src/control_state.rs | git apply   # stop if it does not apply
 cargo build --release -p studyfrog-app && cp target/release/studyfrog ~/sf-bin-before
 cd ~/study-frog
 # Warm-up, discarded: makes the app home pre-warmed (config/app.toml with first_run=false), as in the 1.4.0 baseline
