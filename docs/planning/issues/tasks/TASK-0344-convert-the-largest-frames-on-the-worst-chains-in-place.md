@@ -12,7 +12,7 @@ blocks: [TASK-0345]
 relates_to: [EPIC-086, BUG-0064]
 duplicate_of: null
 references: [docs/research/state-size-options.md, docs/decisions/DEC-0058-start-task-0344-on-the-linux-frame-sizes.md, crates/studyfrog-ui/src/planner.rs, crates/studyfrog-ui/src/update/rehearsal.rs, crates/studyfrog-ui/src/run_update.rs, crates/studyfrog-ui/src/view/wizard/update.rs]
-commits: []
+commits: [cdf12a7f]
 pull_requests: []
 labels: [windows, ui, perf]
 created: 2026-12-07
@@ -71,8 +71,7 @@ Keep `hooks::around` and `update::step` by value in this task; TASK-0345 convert
 ### Before and after (Linux debug rlib, DEC-0058)
 
 Measured with `scripts/measure/frame_sizes.py --rlib` on the newest `target/debug/deps/libstudyfrog_ui-*.rlib`, at
-commit cdbbc819 (before) and on the working tree of this change (after; the commit hash is recorded in `commits:` in the
-follow-up `docs(planning)` commit). rustc 1.99.1, llvm-objdump LLVM 23.1.5. Raw output:
+commit cdbbc819 (before) and at commit cdf12a7f (after). rustc 1.99.1, llvm-objdump LLVM 23.1.5. Raw output:
 `frames-0344-before.txt` and `frames-0344-after.txt` in the session scratchpad.
 
 | Function | Before (bytes) | After, by-value wrapper (bytes) | After, `apply` (bytes) |
