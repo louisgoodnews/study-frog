@@ -2,8 +2,8 @@
 id: TASK-0334
 type: task
 title: "Implement a hardware survey for macOS"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: high
 story: STORY-0206
 milestone: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [macos, agent, ollama, hardware]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # TASK-0334: Implement a hardware survey for macOS
@@ -40,16 +40,16 @@ Use the existing `run_timeout` probe and the parsers in `audit_parse.rs`. The GP
 
 ## Definition of done
 
-- [ ] Apple Silicon and Intel Macs each report their GPU model, and the unified memory of Apple Silicon is marked shared
-- [ ] Each probe that fails is named in the audit, instead of leaving a silent unknown
-- [ ] Parsers are tested with recorded command output from both Mac kinds; no test needs a Mac
-- [ ] The fit rule (`fit.rs`) gives a fit for the Macs covered by the recorded outputs
-- [ ] `scripts/check.ps1` or `scripts/check.sh` passes
-- [ ] Docs updated, and the CHANGELOG names this item
+- [x] Apple Silicon and Intel Macs each report their GPU model, and the unified memory of Apple Silicon is marked shared
+- [x] Each probe that fails is named in the audit, instead of leaving a silent unknown
+- [x] Parsers are tested with recorded command output from both Mac kinds; no test needs a Mac
+- [x] The fit rule (`fit.rs`) gives a fit for the Macs covered by the recorded outputs
+- [x] `scripts/check.ps1` or `scripts/check.sh` passes
+- [x] Docs updated, and the CHANGELOG names this item
 
 ## Resolution
 
-When closed: what was delivered, with links to commits or PRs. When dropped: why.
+Implemented `audit_macos` and `audit_mac_parse` in `studyfrog-service` (`system_profiler SPDisplaysDataType -json`, `sysctl`, and `vm_stat`), reporting Apple Silicon GPU models/core counts with `shared: true` unified memory and Intel Mac discrete/integrated GPUs, naming failed probes in `Audit::notes`, and verified with recorded Mac outputs in `ollama_audit_macos.rs`.
 
 ## Notes
 

@@ -5,14 +5,12 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use super::audit_gpu::nvidia_gpus;
-use super::audit_parse::{
-    mac_x86_flags, parse_cpuinfo, parse_df_available, parse_meminfo, parse_number,
-    parse_vm_stat_free,
-};
+use super::audit_macos::mac_hardware;
+use super::audit_parse::{parse_cpuinfo, parse_df_available, parse_meminfo};
 use super::audit_sysfs::sysfs_gpus;
 use super::audit_types::{Audit, CpuInfo, GpuInfo, Os};
 use super::audit_windows::windows_hardware;
-use super::run::{run_reason, run_timeout};
+use super::run::run_timeout;
 
 /// Seconds a probe command may take.
 const PROBE_SECS: u64 = 3;
@@ -88,41 +86,6 @@ fn linux_hardware(notes: &mut Vec<String>) -> Hardware {
     };
     let mut gpus = nvidia_gpus(notes);
     gpus.extend(sysfs_gpus());
-    (cpu, total, free, gpus)
-}
-
-/// macOS: `sysctl` for the processor and total memory, `vm_stat` for free memory, and the Apple GPU.
-fn mac_hardware(notes: &mut Vec<String>) -> Hardware {
-    let text = |args: &[&str]| run_timeout("sysctl", args, PROBE_SECS).ok();
-    let number = |key: &str| text(&["-n", key]).and_then(|t| parse_number(&t));
-    let arm = number("hw.optional.arm64") == Some(1);
-    let features = text(&["-n", "machdep.cpu.features"]).unwrap_or_default();
-    let leaf7 = text(&["-n", "machdep.cpu.leaf7_features"]).unwrap_or_default();
-    let mut cpu = mac_x86_flags(&features, &leaf7);
-    cpu.model = text(&["-n", "machdep.cpu.brand_string"]).map(|t| t.trim().to_owned());
-    cpu.logical_cores = number("hw.ncpu").and_then(|n| u32::try_from(n).ok());
-    cpu.neon = arm.then_some(true);
-    let total = number("hw.memsize");
-    if total.is_none() {
-        notes.push("Memory: sysctl gave no total memory.".to_owned());
-    }
-    let free = match run_timeout("vm_stat", &[], PROBE_SECS) {
-        Ok(t) => parse_vm_stat_free(&t),
-        Err(e) => {
-            notes.push(format!("Memory: vm_stat did not run ({}).", run_reason(e)));
-            None
-        }
-    };
-    let gpus = if arm {
-        vec![GpuInfo {
-            name: "Apple GPU".to_owned(),
-            vram_total: None,
-            vram_free: None,
-            shared: true,
-        }]
-    } else {
-        Vec::new()
-    };
     (cpu, total, free, gpus)
 }
 

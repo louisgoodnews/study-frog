@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: macOS hardware survey in `studyfrog-service` (`TASK-0334`): reads GPU model, core count, and discrete/shared VRAM via `system_profiler SPDisplaysDataType -json` alongside `sysctl` and `vm_stat`, marks Apple Silicon unified memory as `shared: true` for `fit.rs`, and records the failing probe name in `Audit::notes` whenever a probe fails or yields no value.
 - Added: the setup wizard can be run through the control protocol (`STORY-0212`, DEC-0053): `wizard start`, `wizard finish`, `wizard minilm download`, `wizard ollama pull`, `wizard speech choose parakeet|whisper` and `wizard speech download <index>`; `wizard status` lists the speech items with their index and state. A download starts only from its own word.
 - Added: `rehearse speech press|release|record <seconds>` on the control protocol press and release the push-to-talk button of the open run, or hold it for 0.5 to 60 seconds and answer with the transcript, the timings and the recording's level (samples, peak, rms), so the speech checks of `STORY-0322` and `STORY-0323` run without a physical hold; a press is refused while no speech model is present (`STORY-0324`).
 - Added: research on PDF ink storage and handwriting recognition (`STORY-0263`, DEC-0047, ADR 0018 proposed): the stroke sidecar `name.pdf.ink.toml` is confirmed and its as-built schema recorded; no recogniser is chosen until CPU time and German and English accuracy are measured.

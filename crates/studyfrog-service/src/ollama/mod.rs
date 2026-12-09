@@ -4,6 +4,8 @@
 //! host, so this crate links no network library.
 
 pub mod audit_gpu;
+pub mod audit_mac_parse;
+pub mod audit_macos;
 pub mod audit_parse;
 pub mod audit_probe;
 pub mod audit_sysfs;
