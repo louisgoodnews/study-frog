@@ -1,10 +1,9 @@
+"""Frame-size script tests; fixtures use objdump's `addr: bytes<TAB>mnemonic operands` and `-r` formats."""
 import unittest
-
 from frame_forms import frame_bytes
 from frame_parse import copy_count, measure, normalise, split_functions, strip_hash
 from frame_sizes import rows
 
-# Fixtures in objdump's `addr: bytes<TAB>mnemonic operands` and `-r` relocation formats.
 WINDOWS_CHKSTK = """\
 0000000000000000 <studyfrog_ui::update::step::h0123456789abcdef>:
    0:\t55 \tpushq\t%rbp
@@ -143,8 +142,8 @@ class MeasureTests(unittest.TestCase):
     def test_rows_filter_and_sort_largest_first(self):
         table = table_of(LINUX_DIRECT + UNROLLED + LOOP)
         picked = rows(table, "update::")
-        self.assertEqual([name for _, _, name in picked],
-                         ["studyfrog_ui::update::looped", "studyfrog_ui::update::unrolled"])
+        names = [n for _, _, n in picked]
+        self.assertEqual(names, ["studyfrog_ui::update::looped", "studyfrog_ui::update::unrolled"])
 
 
 if __name__ == "__main__":
