@@ -11,10 +11,10 @@ blocked_by: []
 blocks: []
 relates_to: [EPIC-007, EPIC-065, EPIC-035]
 duplicate_of: null
-references: [docs/decisions/DEC-0056-an-opened-hint-lowers-the-rating-by-one-step.md]
+references: [docs/decisions/DEC-0056-an-opened-hint-lowers-the-rating-by-one-step.md, docs/decisions/DEC-0057-hint-use-in-reports-and-a-familiarity-penalty.md, docs/specs/familiarity.md]
 commits: []
 pull_requests: []
-labels: [items, rehearsal, ui, store]
+labels: [items, rehearsal, ui, store, report, familiarity]
 created: 2026-12-09
 updated: 2026-12-09
 ---
@@ -48,6 +48,18 @@ needed one.
       hint was opened, then it is lowered the same way
 - [ ] Given a finished run, when I look at its review, then the items whose hint was opened are marked, with the
       rating pressed and the rating saved
+- [ ] Given an opened hint, when familiarity is computed, then it reads the saved (lowered) rating and then takes off
+      a further share `loss_hint` (a new `FamParams` value below `loss_again`, documented in
+      `docs/specs/familiarity.md`), so a hinted item always ends below an unaided one with the same saved rating
+      (DEC-0057; cases added to `crates/studyfrog-report/tests/familiarity_validation.rs`)
+- [ ] Given runs with hints, when I open the retention report, then it shows the hint-use rate per stack over time and
+      retention with and without a hint
+- [ ] Given runs with hints, when I open the familiarity report, then it shows the hint count per item beside its
+      familiarity, and the items that most often needed a hint
+- [ ] Given runs with hints, when I open the answer-time report, then it shows the time until the hint was opened
+      beside the answer time
+- [ ] The report benches are rerun before and after, and the added work stays inside the noise floor of
+      `docs/guides/BENCHMARKING.md`
 - [ ] Given the control protocol, when a test drives a run, then it can open the hint and read whether it was
       recorded, so the check runs without a person
 - [ ] The hint text and the collapsible's labels go through the translation catalogue (TASK-0372 literal ratchet
@@ -66,8 +78,11 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
   owner says otherwise. Cloze hints (`{{c1::answer::hint}}`, EPIC-035) are a separate, inline mechanism and stay
   as they are.
 - Decided (DEC-0056, 2026-12-09): an opened hint lowers the rating by one step, and the rating buttons show it.
-- Open for the owner before work starts:
-  - Should the reports (retention, answer time) show hint use? Not in this story unless decided.
+- Decided (DEC-0057, 2026-12-09): hint use shows in the run review and the retention, familiarity and answer-time
+  reports, and an opened hint costs familiarity a further `loss_hint` share beyond the lowered rating.
 - Likely touches: `studyfrog-core` (item fields and `RunEvent`), `studyfrog-store` (persistence and schema),
-  `studyfrog-rehearsal` (event capture), `studyfrog-ui` (edit dialogs, rehearsal view, run review), the control
-  protocol. Split into tasks when it moves to `ready`.
+  `studyfrog-rehearsal` (event capture and the rating step), `studyfrog-srs` (the lowered rating),
+  `studyfrog-report` (familiarity and the three reports), `studyfrog-ui` (edit dialogs, rehearsal view, rating
+  buttons, run review, report screens), the control protocol. This is large: split into tasks when it moves to
+  `ready` (for example: item field and store; rehearsal collapsible, event and lowered rating; familiarity penalty;
+  reports).
