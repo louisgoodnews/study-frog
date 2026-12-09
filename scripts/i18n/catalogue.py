@@ -1,0 +1,49 @@
+"""Reads the translation catalogue the way studyfrog-i18n defines it (DEC-0052).
+
+The languages are the entries of `SOURCES` in crates/studyfrog-i18n/src/embedded.rs, each
+`("tag", include_str!("../locales/<tag>/<file>.ftl"))`. No language list is written here, so a
+story that adds a language adds one line to `SOURCES` and nothing in these scripts.
+
+Standard library only.
+"""
+
+from __future__ import annotations
+
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+I18N = ROOT / "crates" / "studyfrog-i18n"
+EMBEDDED = I18N / "src" / "embedded.rs"
+SOURCE_ENTRY = re.compile(r'\(\s*"([^"]+)"\s*,\s*include_str!\(\s*"([^"]+)"\s*\)\s*\)')
+MESSAGE = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*)\s*=(.*)$")
+
+
+def sources(path: pathlib.Path = EMBEDDED) -> list:
+    """`(language tag, resolved .ftl path)` for each entry of `SOURCES`, in table order."""
+    text = path.read_text(encoding="utf-8")
+    block = text.split("pub const SOURCES", 1)[1].split("];", 1)[0]
+    return [(tag, (path.parent / rel).resolve()) for tag, rel in SOURCE_ENTRY.findall(block)]
+
+
+def message_keys(path: pathlib.Path) -> dict:
+    """Map each message id of a `.ftl` file to its raw value. Terms, attributes and comments are skipped."""
+    keys = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        found = MESSAGE.match(line)
+        if found:
+            keys[found.group(1)] = found.group(2).strip()
+    return keys
+
+
+def ftl_files() -> list:
+    """Every `.ftl` file under the crate's locales directory, sorted."""
+    return sorted((I18N / "locales").rglob("*.ftl"))
+
+
+def rel(path: pathlib.Path) -> str:
+    """A path relative to the repository root, with forward slashes, for messages."""
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()

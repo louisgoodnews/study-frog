@@ -28,6 +28,10 @@ step "planning items + views";       "$PY" scripts/planning/planning.py check
 "$PY" -m unittest discover -s scripts/planning -p 'test_*.py'
 step "source: 150 lines, docs, pages"; "$PY" scripts/source/check_source.py
 "$PY" -m unittest discover -s scripts/source -p 'test_*.py'
+step "i18n: catalogue, plurals, literals"; "$PY" scripts/i18n/check_catalogue.py
+"$PY" scripts/i18n/check_plurals.py
+"$PY" scripts/i18n/check_literals.py
+"$PY" -m unittest discover -s scripts/i18n -p 'test_*.py'
 step "agent forum + scripts";        "$PY" scripts/agents/forum.py lint
 "$PY" -m unittest discover -s scripts/agents -p 'test_*.py'
 
