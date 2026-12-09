@@ -29,7 +29,7 @@ pub fn result_of<'a>(t: &'a ConnTests, name: &str) -> Option<&'a Result<String, 
 }
 
 /// Handle a message; the state is changed in place.
-pub fn update(mut state: State, msg: TestMsg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, msg: TestMsg) -> Vec<Effect> {
     let tests = &mut state.agent.conn_tests;
     match msg {
         TestMsg::Start(name) => {
@@ -41,17 +41,17 @@ pub fn update(mut state: State, msg: TestMsg) -> (State, Vec<Effect>) {
                 .find(|p| p.name == name)
                 .cloned();
             let Some(p) = provider.filter(|_| !tests.running.contains(&name)) else {
-                return (state, Vec::new());
+                return Vec::new();
             };
             tests.results.retain(|(n, _)| *n != name);
             tests.running.push(name);
-            (state, vec![Effect::Agent(AgentEffect::TestConnection(p))])
+            vec![Effect::Agent(AgentEffect::TestConnection(p))]
         }
         TestMsg::Done(name, result) => {
             tests.running.retain(|n| *n != name);
             tests.results.retain(|(n, _)| *n != name);
             tests.results.push((name, result));
-            (state, Vec::new())
+            Vec::new()
         }
     }
 }

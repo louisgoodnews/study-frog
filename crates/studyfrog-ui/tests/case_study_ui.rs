@@ -41,8 +41,9 @@ fn with_case(cs: CaseUi) -> State {
     state
 }
 
-fn send(state: State, m: CaseMsg) -> State {
-    update(state, m).0
+fn send(mut state: State, m: CaseMsg) -> State {
+    update(&mut state, m);
+    state
 }
 
 fn view(state: &State) -> &CaseUi {
@@ -77,7 +78,7 @@ fn provider(url: &str) -> studyfrog_agent::provider::Provider {
 fn opening_the_cases_of_a_stack_reads_them() {
     let mut state = State::default();
     state.browser.selection = Selection::Stack("bio".to_owned());
-    let (state, effects) = update(state, CaseMsg::Open);
+    let effects = update(&mut state, CaseMsg::Open);
     assert!(view(&state).loading);
     assert_eq!(
         effects,
@@ -155,11 +156,9 @@ fn the_view_shows_the_case_and_the_evaluation() {
 
 #[test]
 fn a_local_model_is_asked_to_check_the_justification() {
-    let state = send(
-        with_provider("http://localhost:11434"),
-        CaseMsg::Pick(0, true),
-    );
-    let (state, effects) = update(state, CaseMsg::Submit);
+    let provider = with_provider("http://localhost:11434");
+    let mut state = send(provider, CaseMsg::Pick(0, true));
+    let effects = update(&mut state, CaseMsg::Submit);
     assert!(
         view(&state).report.as_ref().is_some_and(|r| !r.from_model),
         "the keyword check shows at once"
@@ -189,11 +188,9 @@ fn a_local_model_is_asked_to_check_the_justification() {
 
 #[test]
 fn an_unreadable_model_reply_keeps_the_keyword_check_and_says_why() {
-    let state = send(
-        with_provider("http://localhost:11434"),
-        CaseMsg::Pick(0, true),
-    );
-    let (state, _) = update(state, CaseMsg::Submit);
+    let provider = with_provider("http://localhost:11434");
+    let mut state = send(provider, CaseMsg::Pick(0, true));
+    update(&mut state, CaseMsg::Submit);
     let state = send(state, CaseMsg::ModelReplied(Ok("I cannot say.".to_owned())));
     assert!(!view(&state).checked_by_model);
     assert!(

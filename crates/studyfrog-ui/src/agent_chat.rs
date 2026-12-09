@@ -4,7 +4,7 @@ use crate::effect::EffectAssistant;
 use studyfrog_agent::provider::{Message, Role};
 
 use crate::agent_types::{AgentState, ChatPurpose, selected_provider};
-use crate::agent_ui::{fail_in_place, with, with_in_place};
+use crate::agent_ui::{fail_in_place, with_in_place};
 use crate::effect::Effect;
 use crate::state::State;
 
@@ -43,7 +43,7 @@ pub fn send_chat_message(state: &mut State) -> Vec<Effect> {
 }
 
 /// The model replied to a chat message.
-pub fn chat_replied(state: State, result: Result<String, String>) -> (State, Vec<Effect>) {
+pub fn chat_replied(state: &mut State, result: Result<String, String>) -> Vec<Effect> {
     match result {
         Ok(reply) => {
             let mut messages = state.agent.chat_messages.clone();
@@ -51,7 +51,7 @@ pub fn chat_replied(state: State, result: Result<String, String>) -> (State, Vec
                 role: Role::Assistant,
                 content: reply,
             });
-            with(state, |a| AgentState {
+            with_in_place(state, |a| AgentState {
                 chat_busy: false,
                 chat_messages: messages,
                 error: None,
@@ -64,7 +64,7 @@ pub fn chat_replied(state: State, result: Result<String, String>) -> (State, Vec
                 role: Role::Assistant,
                 content: format!("Error: {e}"),
             });
-            with(state, |a| AgentState {
+            with_in_place(state, |a| AgentState {
                 chat_busy: false,
                 chat_messages: messages,
                 error: Some(e),

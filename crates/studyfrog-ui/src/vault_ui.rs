@@ -25,61 +25,51 @@ fn vault_toast() -> crate::modal::Toast {
     }
 }
 
+/// Start-up: the saved settings are kept, and the last vault is opened (or the invitation shown).
 pub(crate) fn started(
-    state: State,
+    state: &mut State,
     app: studyfrog_core::settings::AppSettings,
     error: Option<String>,
-) -> (State, Vec<Effect>) {
-    let notice =
-        error.and_then(|e| notice(NoticeKind::Error, format!("App settings not used: {e}")));
+) -> Vec<Effect> {
     let last = app.vault.clone();
-    let mut library = state.library.clone();
+    state.notice =
+        error.and_then(|e| notice(NoticeKind::Error, format!("App settings not used: {e}")));
     if let Some(text) = &app.library_columns {
-        library.columns = crate::library_ui::columns_from_text(text);
+        state.library.columns = crate::library_ui::columns_from_text(text);
     }
-    let state = crate::appearance_ui::on_start(State {
-        path_input: last.clone().unwrap_or_default(),
-        app,
-        notice,
-        library,
-        ..state
-    });
-    let (state, mut effects) = match last {
+    state.path_input = last.clone().unwrap_or_default();
+    state.app = app;
+    crate::appearance_ui::on_start(state);
+    let mut effects = match last {
         Some(path) => open(state, path),
-        None => (
-            State {
-                toasts: vec![vault_toast()],
-                ..state
-            },
-            Vec::new(),
-        ),
+        None => {
+            state.toasts = vec![vault_toast()];
+            Vec::new()
+        }
     };
     // The speech probe runs at start-up too, so push-to-talk is ready without a visit to Settings (STORY-0323).
     effects.push(Effect::Wizard(WizardEffect::Probe));
-    (state, effects)
+    effects
 }
 
-pub(crate) fn open_typed_path(state: State) -> (State, Vec<Effect>) {
+/// Opens the vault whose path is typed in the path field.
+pub(crate) fn open_typed_path(state: &mut State) -> Vec<Effect> {
     let path = state.path_input.trim().to_owned();
     if path.is_empty() {
-        let notice = notice(NoticeKind::Error, "Enter the path of a vault folder first.");
-        return (State { notice, ..state }, Vec::new());
+        state.notice = notice(NoticeKind::Error, "Enter the path of a vault folder first.");
+        return Vec::new();
     }
     open(state, path)
 }
 
-pub(crate) fn open(state: State, path: String) -> (State, Vec<Effect>) {
+/// Asks the worker to open the vault at `path`, unless one is already being opened.
+pub(crate) fn open(state: &mut State, path: String) -> Vec<Effect> {
     if state.opening {
-        return (state, Vec::new());
+        return Vec::new();
     }
-    (
-        State {
-            opening: true,
-            notice: None,
-            ..state
-        },
-        vec![Effect::Vault(EffectVault::OpenVault(path))],
-    )
+    state.opening = true;
+    state.notice = None;
+    vec![Effect::Vault(EffectVault::OpenVault(path))]
 }
 
 /// The vault opened: its settings are saved, the home screen loads, and the first boot starts the wizard.

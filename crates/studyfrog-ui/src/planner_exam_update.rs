@@ -138,9 +138,3 @@ pub fn apply(state: &mut State, msg: ExamSchedMsg) -> Vec<Effect> {
         other => edit_form(state, other),
     }
 }
-
-/// Pure update handler for `ExamSchedMsg`, by value. Kept for the callers not yet converted to `apply`.
-pub fn update(mut state: State, msg: ExamSchedMsg) -> (State, Vec<Effect>) {
-    let effects = apply(&mut state, msg);
-    (state, effects)
-}

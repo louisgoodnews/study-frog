@@ -71,19 +71,17 @@ pub struct CaseUi {
     pub error: Option<String>,
 }
 
-/// Handle a case-study message. Opening, checking and the run's answers call their own modules by value; the rest
-/// are applied in place by [`apply`].
-pub fn update(state: State, msg: CaseMsg) -> (State, Vec<Effect>) {
+/// Handle a case-study message. Every step works on the state in place and returns its effects.
+pub fn update(state: &mut State, msg: CaseMsg) -> Vec<Effect> {
     match msg {
-        CaseMsg::Open => open_step(state),
-        CaseMsg::Submit => submit_step(state),
-        CaseMsg::RunPick(i, on) => (run::pick(state, i, on), Vec::new()),
-        CaseMsg::RunCheck => run::check(state),
-        m => {
-            let mut state = state;
-            let fx = apply(&mut state, m);
-            (state, fx)
+        CaseMsg::Open => open(state),
+        CaseMsg::Submit => check::submit(state),
+        CaseMsg::RunPick(i, on) => {
+            run::pick(state, i, on);
+            Vec::new()
         }
+        CaseMsg::RunCheck => run::check(state),
+        m => apply(state, m),
     }
 }
 
@@ -92,20 +90,6 @@ fn edit(state: &mut State, f: impl FnOnce(CaseUi) -> CaseUi) {
     if let Some(cs) = state.rehearse.case_study.take() {
         state.rehearse.case_study = Some(f(cs));
     }
-}
-
-/// Opening the case studies, applied in place and handed back by value to [`update`].
-fn open_step(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = open(&mut state);
-    (state, fx)
-}
-
-/// Checking the answer, applied in place and handed back by value to [`update`].
-fn submit_step(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = check::submit(&mut state);
-    (state, fx)
 }
 
 /// Applies one case-study message to the state in place and returns its effects.

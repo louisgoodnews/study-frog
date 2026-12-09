@@ -11,8 +11,6 @@ use crate::agent_ui::fail_in_place;
 use crate::effect::Effect;
 use crate::state::State;
 
-type Step = (State, Vec<Effect>);
-
 fn save(servers: Vec<McpServer>) -> Vec<Effect> {
     vec![Effect::Agent(AgentEffect::SaveServers(servers))]
 }
@@ -93,9 +91,9 @@ fn discovered(state: &mut State, d: studyfrog_agent::mcp_client::Discovered) {
     found.push(d);
 }
 
-/// Handle the tool-server messages of the assistant (see [`handles`]). The tool-call messages call
-/// their module by value and stay here; the rest are applied in place by [`apply`].
-pub fn update(state: State, msg: McpMsg) -> Step {
+/// Handle the tool-server messages of the assistant (see [`handles`]). The tool-call messages go to their
+/// module; the rest are applied by [`apply`].
+pub fn update(state: &mut State, msg: McpMsg) -> Vec<Effect> {
     match msg {
         McpMsg::Servers(_)
         | McpMsg::Discovered(_)
@@ -106,11 +104,7 @@ pub fn update(state: State, msg: McpMsg) -> Step {
         | McpMsg::Enable(..)
         | McpMsg::Trust(..)
         | McpMsg::Allow(..)
-        | McpMsg::Discover(_) => {
-            let mut state = state;
-            let fx = apply(&mut state, msg);
-            (state, fx)
-        }
+        | McpMsg::Discover(_) => apply(state, msg),
         other => crate::mcp_tool_calls::update(state, other),
     }
 }

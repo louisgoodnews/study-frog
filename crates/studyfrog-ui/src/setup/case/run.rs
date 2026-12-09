@@ -28,7 +28,7 @@ pub struct CaseRun {
 }
 
 /// Tick or untick an option of the case on screen.
-pub fn pick(state: State, i: usize, on: bool) -> State {
+pub fn pick(state: &mut State, i: usize, on: bool) {
     with_run(state, |run| {
         let mut picks = run.case_run.picks.clone();
         let len = picks.len().max(i + 1);
@@ -41,13 +41,13 @@ pub fn pick(state: State, i: usize, on: bool) -> State {
             },
             ..run
         }
-    })
+    });
 }
 
 /// Check the answer against the case's expected choice and rubric, and suggest a rating.
-pub fn check(state: State) -> (State, Vec<Effect>) {
+pub fn check(state: &mut State) -> Vec<Effect> {
     let mut effects = Vec::new();
-    let state = with_run(state, |run| {
+    with_run(state, |run| {
         let Some(uid) = current_item(&run.session) else {
             return run;
         };
@@ -86,7 +86,7 @@ pub fn check(state: State) -> (State, Vec<Effect>) {
             ..run
         }
     });
-    (state, effects)
+    effects
 }
 
 /// The rating the check suggests: by the overall score, at most Hard when the choice is wrong, and Again
@@ -111,10 +111,9 @@ pub fn suggested_rating(report: &EvalReport) -> Rating {
     }
 }
 
-fn with_run(state: State, f: impl FnOnce(RunView) -> RunView) -> State {
-    let mut state = state;
+/// Replaces the run on screen with `f` of it. Does nothing when no run is open.
+fn with_run(state: &mut State, f: impl FnOnce(RunView) -> RunView) {
     if let Some(run) = state.rehearse.run.take() {
         state.rehearse.run = Some(f(run));
     }
-    state
 }

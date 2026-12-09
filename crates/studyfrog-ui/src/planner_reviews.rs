@@ -164,10 +164,8 @@ fn open_stack(state: &mut State, stack: Option<Uid>) -> Vec<Effect> {
 }
 
 /// Handle a message about the planned reviews. Every change is applied in place by [`apply`].
-pub fn update(state: State, msg: ReviewMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
+pub fn update(state: &mut State, msg: ReviewMsg) -> Vec<Effect> {
+    apply(state, msg)
 }
 
 /// Applies a message about the planned reviews to the state and returns its effects.

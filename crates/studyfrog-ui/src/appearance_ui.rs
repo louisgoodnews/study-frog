@@ -92,10 +92,8 @@ pub fn go_start(state: &mut State) -> Vec<Effect> {
 }
 
 /// The sidebar's state at start-up, from the saved setting.
-pub fn on_start(state: State) -> State {
-    let mut state = state;
+pub fn on_start(state: &mut State) {
     state.chrome.sidebar_hidden = state.app.appearance.sidebar_folded;
-    state
 }
 
 /// Keep the last screen for the next start when that is what the user asked for.

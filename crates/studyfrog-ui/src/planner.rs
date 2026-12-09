@@ -105,7 +105,7 @@ pub fn grid_of(month: (i32, u8)) -> [Date; 42] {
 }
 
 /// Handle the calendar messages.
-pub fn update(state: State, msg: PlanMsg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, msg: PlanMsg) -> Vec<Effect> {
     let refresh = matches!(
         msg,
         PlanMsg::Loaded(Ok(_))
@@ -114,28 +114,20 @@ pub fn update(state: State, msg: PlanMsg) -> (State, Vec<Effect>) {
             | PlanMsg::ShiftPeriod(_)
             | PlanMsg::Today
     );
-    let (state, mut effects) = update_one(state, msg);
+    let mut effects = update_one(state, msg);
     if refresh {
-        effects.extend(crate::planner_reviews::reload(&state));
+        effects.extend(crate::planner_reviews::reload(state));
         effects.push(Effect::LoadHomework);
     }
-    (state, effects)
+    effects
 }
 
 /// Sends each calendar message to its group: the state changes in place, the others call their own modules.
-fn update_one(state: State, msg: PlanMsg) -> (State, Vec<Effect>) {
+fn update_one(state: &mut State, msg: PlanMsg) -> Vec<Effect> {
     match msg {
-        PlanMsg::Memory(stack) => {
-            let mut state = state;
-            let fx = crate::planner_rehearse::memory(&mut state, stack);
-            (state, fx)
-        }
+        PlanMsg::Memory(stack) => crate::planner_rehearse::memory(state, stack),
         PlanMsg::Reviews(m) => crate::planner_reviews::update(state, m),
         PlanMsg::ExamSched(m) => exam_sched::update(state, m),
-        m => {
-            let mut state = state;
-            let fx = apply::apply(&mut state, m);
-            (state, fx)
-        }
+        m => apply::apply(state, m),
     }
 }

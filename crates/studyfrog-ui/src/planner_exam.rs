@@ -214,7 +214,7 @@ pub(super) fn build_plan_from_form(f: &ExamSchedForm, today: Date) -> Result<Exa
     Ok(plan)
 }
 
-/// Pure update handler for `ExamSchedMsg`.
-pub fn update(state: State, msg: ExamSchedMsg) -> (State, Vec<Effect>) {
-    update_impl::update(state, msg)
+/// Pure update handler for `ExamSchedMsg`, applied in place.
+pub fn update(state: &mut State, msg: ExamSchedMsg) -> Vec<Effect> {
+    update_impl::apply(state, msg)
 }

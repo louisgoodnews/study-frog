@@ -9,20 +9,20 @@ use studyfrog_agent::wiki::{wiki_system, wiki_user};
 use crate::agent_types::{
     AgentState, ChatPurpose, ExamState, Pending, Reviewing, selected_provider,
 };
-use crate::agent_ui::{fail, need_provider, with, with_in_place};
+use crate::agent_ui::{fail_in_place, need_provider, with_in_place};
 use crate::effect::Effect;
 use crate::state::State;
 
 pub(crate) fn prepared(
-    state: State,
+    state: &mut State,
     ctx: Result<Box<studyfrog_service::agent_vault::WikiContext>, String>,
-) -> (State, Vec<Effect>) {
+) -> Vec<Effect> {
     let ctx = match ctx {
         Ok(c) if state.agent.help_pages => {
             studyfrog_service::agent_help::with_help_pages(*c, &state.help.user)
         }
         Ok(c) => *c,
-        Err(e) => return fail(state, e),
+        Err(e) => return fail_in_place(state, e),
     };
     let pending = Pending {
         stacks: ctx.stacks,
@@ -31,18 +31,12 @@ pub(crate) fn prepared(
         left_out: ctx.left_out,
     };
     let local = selected_provider(&state.agent).is_some_and(|p| is_local(&p));
-    let (state, _) = with(state, |a| AgentState {
+    with_in_place(state, |a| AgentState {
         pending: Some(pending),
         error: None,
         ..a
     });
-    if local {
-        let mut state = state;
-        let fx = send_wiki(&mut state);
-        (state, fx)
-    } else {
-        (state, Vec::new())
-    }
+    if local { send_wiki(state) } else { Vec::new() }
 }
 
 pub(crate) fn send_wiki(state: &mut State) -> Vec<Effect> {
@@ -73,14 +67,14 @@ pub(crate) fn send_wiki(state: &mut State) -> Vec<Effect> {
 }
 
 pub(crate) fn wiki_replied(
-    state: State,
+    state: &mut State,
     result: Result<Box<studyfrog_agent::wiki::Proposal>, String>,
-) -> (State, Vec<Effect>) {
+) -> Vec<Effect> {
     match result {
-        Err(e) => fail(state, e),
+        Err(e) => fail_in_place(state, e),
         Ok(p) => {
             let accepted = vec![true; p.changes.len()];
-            with(state, |a| AgentState {
+            with_in_place(state, |a| AgentState {
                 busy: false,
                 error: None,
                 applied: None,
@@ -94,7 +88,7 @@ pub(crate) fn wiki_replied(
     }
 }
 
-pub(crate) fn start_exam(state: State) -> (State, Vec<Effect>) {
+pub(crate) fn start_exam(state: &mut State) -> Vec<Effect> {
     let count = state
         .agent
         .exam_count
@@ -103,28 +97,25 @@ pub(crate) fn start_exam(state: State) -> (State, Vec<Effect>) {
         .ok()
         .filter(|n| (1..=50).contains(n));
     let Some(count) = count else {
-        return fail(
+        return fail_in_place(
             state,
             "The number of questions is between 1 and 50.".to_owned(),
         );
     };
     match need_provider(&state.agent) {
-        Err(e) => fail(state, e),
+        Err(e) => fail_in_place(state, e),
         Ok(_) => {
             let folders = state.agent.folders.clone();
-            let (state, _) = with(state, |a| AgentState {
+            with_in_place(state, |a| AgentState {
                 busy: true,
                 error: None,
                 exam: ExamState::default(),
                 ..a
             });
-            (
-                state,
-                vec![Effect::Assistant(EffectAssistant::PrepareExam {
-                    folders,
-                    count,
-                })],
-            )
+            vec![Effect::Assistant(EffectAssistant::PrepareExam {
+                folders,
+                count,
+            })]
         }
     }
 }
@@ -151,10 +142,10 @@ pub(crate) fn chat(state: &mut State, messages: Vec<Message>) -> Vec<Effect> {
     })]
 }
 
-pub(crate) fn exam_replied(state: State, result: Result<String, String>) -> (State, Vec<Effect>) {
+pub(crate) fn exam_replied(state: &mut State, result: Result<String, String>) -> Vec<Effect> {
     let text = match result {
         Ok(t) => t,
-        Err(e) => return fail(state, e),
+        Err(e) => return fail_in_place(state, e),
     };
     let uids: Vec<String> = state
         .agent
@@ -168,7 +159,7 @@ pub(crate) fn exam_replied(state: State, result: Result<String, String>) -> (Sta
         role: Role::Assistant,
         content: text.clone(),
     };
-    with(state, |a| {
+    with_in_place(state, |a| {
         let mut chat = a.exam.chat.clone();
         chat.push(Message {
             content: without_results(&shown.content),

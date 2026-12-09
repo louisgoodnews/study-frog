@@ -62,12 +62,6 @@ pub struct OllamaPanel {
     pub error: Option<String>,
 }
 
-/// Handle a message of the panel, by value. Kept for the callers not yet converted to `apply`.
-pub fn update(mut state: State, msg: OllamaMsg) -> (State, Vec<Effect>) {
-    let effects = apply(&mut state, msg);
-    (state, effects)
-}
-
 /// Handle a message of the panel; the state is changed in place and the effects are returned.
 pub fn apply(state: &mut State, msg: OllamaMsg) -> Vec<Effect> {
     let effects = match msg {

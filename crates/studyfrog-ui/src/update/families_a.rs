@@ -12,7 +12,7 @@ pub(super) fn setup_group(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Phase2(m) => in_place(state, |s| crate::setup::games::update(s, m)),
         Msg::Bio(m) => in_place(state, |s| crate::setup::bio::update(s, m)),
         Msg::Srs(m) => in_place(state, |s| crate::app_settings_ui::srs(s, m)),
-        Msg::Case(m) => in_place(state, |s| crate::setup::case::update(s, m)),
+        Msg::Case(m) => crate::setup::case::update(state, m),
         Msg::Math(m) => in_place(state, |s| crate::setup::math::update(s, m)),
         _ => unreachable!("the router sends only this group's messages here"),
     }

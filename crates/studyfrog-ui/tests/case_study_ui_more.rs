@@ -11,7 +11,9 @@ use studyfrog_ui::state::{Selection, State};
 mod common;
 
 fn send(state: State, m: CaseMsg) -> State {
-    update(state, m).0
+    let mut state = state;
+    update(&mut state, m);
+    state
 }
 
 fn view(state: &State) -> &CaseUi {
@@ -69,7 +71,8 @@ fn a_remote_model_is_not_sent_the_students_text() {
         with_provider("https://api.example.com"),
         CaseMsg::Pick(0, true),
     );
-    let (state, effects) = update(state, CaseMsg::Submit);
+    let mut state = state;
+    let effects = update(&mut state, CaseMsg::Submit);
     assert!(effects.is_empty(), "{effects:?}");
     assert!(
         view(&state)
@@ -87,7 +90,8 @@ fn the_case_study_reads_the_stack_ticked_in_the_setup_not_the_open_one() {
     };
     state.rehearse.form.stacks = vec![Uid(2)];
     state.browser.selection = Selection::Stack("bio".to_owned());
-    let (_, effects) = update(state, CaseMsg::Open);
+    let mut state = state;
+    let effects = update(&mut state, CaseMsg::Open);
     assert_eq!(
         effects,
         vec![Effect::Browse(EffectBrowse::LoadCases(Some(
@@ -98,7 +102,8 @@ fn the_case_study_reads_the_stack_ticked_in_the_setup_not_the_open_one() {
 
 #[test]
 fn with_nothing_ticked_or_open_the_case_study_says_to_tick_or_open_one() {
-    let (state, effects) = update(State::default(), CaseMsg::Open);
+    let mut state = State::default();
+    let effects = update(&mut state, CaseMsg::Open);
     assert!(effects.is_empty());
     let error = view(&state).error.clone().unwrap_or_default();
     assert!(

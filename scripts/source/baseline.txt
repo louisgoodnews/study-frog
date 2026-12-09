@@ -1110,7 +1110,6 @@ doc	crates/studyfrog-ui/src/match_ui/load.rs	deal_from_pool
 doc	crates/studyfrog-ui/src/match_ui/mod.rs	apply_round_action
 doc	crates/studyfrog-ui/src/match_ui/mod.rs	empty_match_ui
 doc	crates/studyfrog-ui/src/mcp_analytics.rs	count
-doc	crates/studyfrog-ui/src/mcp_client_ui.rs	Step
 doc	crates/studyfrog-ui/src/mcp_client_ui.rs	add_server
 doc	crates/studyfrog-ui/src/mcp_client_ui.rs	discover
 doc	crates/studyfrog-ui/src/mcp_client_ui.rs	discovered
@@ -1144,7 +1143,6 @@ doc	crates/studyfrog-ui/src/mcp_structural.rs	delete_item
 doc	crates/studyfrog-ui/src/mcp_structural.rs	destructive
 doc	crates/studyfrog-ui/src/mcp_structural.rs	keep_undo
 doc	crates/studyfrog-ui/src/mcp_structural.rs	move_stack
-doc	crates/studyfrog-ui/src/mcp_tool_calls.rs	Step
 doc	crates/studyfrog-ui/src/mcp_tool_calls.rs	run
 doc	crates/studyfrog-ui/src/mcp_ui.rs	undone
 doc	crates/studyfrog-ui/src/mcp_vault.rs	MS_PER_DAY
@@ -1279,7 +1277,6 @@ doc	crates/studyfrog-ui/src/setup/case.rs	loaded
 doc	crates/studyfrog-ui/src/setup/case.rs	open
 doc	crates/studyfrog-ui/src/setup/case.rs	options_of
 doc	crates/studyfrog-ui/src/setup/case.rs	pick
-doc	crates/studyfrog-ui/src/setup/case/run.rs	with_run
 doc	crates/studyfrog-ui/src/setup/games.rs	chosen_stack
 doc	crates/studyfrog-ui/src/setup/games.rs	map_encode
 doc	crates/studyfrog-ui/src/setup/games.rs	map_quiz
@@ -1325,9 +1322,6 @@ doc	crates/studyfrog-ui/src/transfer_ui.rs	say
 doc	crates/studyfrog-ui/src/tutorial.rs	begin
 doc	crates/studyfrog-ui/src/tutorial.rs	stop
 doc	crates/studyfrog-ui/src/vault_ui.rs	notice
-doc	crates/studyfrog-ui/src/vault_ui.rs	open
-doc	crates/studyfrog-ui/src/vault_ui.rs	open_typed_path
-doc	crates/studyfrog-ui/src/vault_ui.rs	started
 doc	crates/studyfrog-ui/src/view/achievements.rs	group_card
 doc	crates/studyfrog-ui/src/view/achievements.rs	open_row
 doc	crates/studyfrog-ui/src/view/achievements.rs	send
@@ -2202,7 +2196,7 @@ lines	crates/studyfrog-store/tests/reindex.rs	231
 lines	crates/studyfrog-store/tests/runs.rs	239
 lines	crates/studyfrog-store/tests/stack_config.rs	210
 lines	crates/studyfrog-ui/src/achievements.rs	245
-lines	crates/studyfrog-ui/src/agent_run.rs	192
+lines	crates/studyfrog-ui/src/agent_run.rs	179
 lines	crates/studyfrog-ui/src/agent_types.rs	239
 lines	crates/studyfrog-ui/src/app.rs	239
 lines	crates/studyfrog-ui/src/app/frame_times.rs	161
@@ -2277,7 +2271,7 @@ lines	crates/studyfrog-ui/src/pdf_load.rs	170
 lines	crates/studyfrog-ui/src/pdf_types.rs	225
 lines	crates/studyfrog-ui/src/planner_exam.rs	220
 lines	crates/studyfrog-ui/src/planner_ops.rs	186
-lines	crates/studyfrog-ui/src/planner_reviews.rs	238
+lines	crates/studyfrog-ui/src/planner_reviews.rs	232
 lines	crates/studyfrog-ui/src/prompt_run.rs	235
 lines	crates/studyfrog-ui/src/rehearsal_edit.rs	236
 lines	crates/studyfrog-ui/src/script_cli.rs	215
@@ -2287,7 +2281,7 @@ lines	crates/studyfrog-ui/src/script_studio.rs	217
 lines	crates/studyfrog-ui/src/script_studio_exec.rs	165
 lines	crates/studyfrog-ui/src/session_form.rs	246
 lines	crates/studyfrog-ui/src/setup.rs	191
-lines	crates/studyfrog-ui/src/setup/case.rs	218
+lines	crates/studyfrog-ui/src/setup/case.rs	200
 lines	crates/studyfrog-ui/src/setup/games.rs	216
 lines	crates/studyfrog-ui/src/setup/math.rs	190
 lines	crates/studyfrog-ui/src/setup/mock_exam/grading.rs	192
@@ -2413,7 +2407,7 @@ lines	crates/studyfrog-ui/tests/browse.rs	167
 lines	crates/studyfrog-ui/tests/calendar_timetable.rs	202
 lines	crates/studyfrog-ui/tests/canvas_edit.rs	189
 lines	crates/studyfrog-ui/tests/canvas_open_save.rs	200
-lines	crates/studyfrog-ui/tests/case_study_ui.rs	206
+lines	crates/studyfrog-ui/tests/case_study_ui.rs	203
 lines	crates/studyfrog-ui/tests/chrome_views.rs	158
 lines	crates/studyfrog-ui/tests/classroom_saved_ui.rs	203
 lines	crates/studyfrog-ui/tests/classroom_ui.rs	161
@@ -3629,7 +3623,6 @@ page	crates/studyfrog-ui/src/match_ui/load.rs	deal_from_pool
 page	crates/studyfrog-ui/src/match_ui/mod.rs	apply_round_action
 page	crates/studyfrog-ui/src/match_ui/mod.rs	empty_match_ui
 page	crates/studyfrog-ui/src/mcp_analytics.rs	count
-page	crates/studyfrog-ui/src/mcp_client_ui.rs	Step
 page	crates/studyfrog-ui/src/mcp_client_ui.rs	add_server
 page	crates/studyfrog-ui/src/mcp_client_ui.rs	discover
 page	crates/studyfrog-ui/src/mcp_client_ui.rs	discovered
@@ -3663,7 +3656,6 @@ page	crates/studyfrog-ui/src/mcp_structural.rs	delete_item
 page	crates/studyfrog-ui/src/mcp_structural.rs	destructive
 page	crates/studyfrog-ui/src/mcp_structural.rs	keep_undo
 page	crates/studyfrog-ui/src/mcp_structural.rs	move_stack
-page	crates/studyfrog-ui/src/mcp_tool_calls.rs	Step
 page	crates/studyfrog-ui/src/mcp_tool_calls.rs	run
 page	crates/studyfrog-ui/src/mcp_ui.rs	undone
 page	crates/studyfrog-ui/src/mcp_vault.rs	MS_PER_DAY

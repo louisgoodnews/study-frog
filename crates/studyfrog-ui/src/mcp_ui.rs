@@ -19,14 +19,12 @@ fn undone(state: &mut State, info: VaultInfo) -> Vec<Effect> {
 }
 
 /// Handle the MCP messages of the assistant. The state is edited in place: it is large, and copies
-/// of it fill the stack. Messages of the client module are handed on by value and stay here.
-pub fn update(state: State, msg: McpMsg) -> (State, Vec<Effect>) {
+/// of it fill the stack. Messages of the client module go to that module.
+pub fn update(state: &mut State, msg: McpMsg) -> Vec<Effect> {
     if crate::mcp_client_ui::handles(&msg) {
         return crate::mcp_client_ui::update(state, msg);
     }
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
+    apply(state, msg)
 }
 
 /// Applies an MCP message to the state and returns its effects.
@@ -77,14 +75,7 @@ fn review(state: &mut State, id: &str) -> Vec<Effect> {
 }
 
 /// A proposal was applied: say so, refresh, and remove it if it was a staged one.
-pub fn applied(state: State, (applied, info): (Applied, VaultInfo)) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = applied_in_place(&mut state, applied, info);
-    (state, fx)
-}
-
-/// Shows the counts of an MCP apply (created, updated, failed), stops the reviewing state and stores the vault info.
-fn applied_in_place(state: &mut State, applied: Applied, info: VaultInfo) -> Vec<Effect> {
+pub fn applied(state: &mut State, (applied, info): (Applied, VaultInfo)) -> Vec<Effect> {
     let text = format!(
         "Applied: {} created, {} updated, {} failed.",
         applied.created,

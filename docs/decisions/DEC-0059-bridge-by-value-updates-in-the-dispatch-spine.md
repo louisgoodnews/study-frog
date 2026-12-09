@@ -27,3 +27,4 @@ still take `State` by value (TASK-0346 is not done). How are they called, and do
 - `take` leaves a default `State` in place during the callee; a panic in the callee leaves that default behind, as a
   panic in the by-value code did with the moved value.
 - Measured on the Linux debug rlib (DEC-0058). Table and chain sums are in TASK-0345's Notes.
+- **2026-12-09, TASK-0378:** eight bridge instances were removed, where their callee became in place: `Msg::Plan` (`planner::update`, families_e), `Msg::Case` (`setup::case::update`, families_a), `Msg::Profile` and `Msg::Agent` (families_b), and the four vault arms `Started`, `VaultFolderPicked(Some)`, `OpenVaultClicked` and `OpenRecent` (update/vault.rs). The rehearsal group keeps its bridges: `setup::update`, `run_update`, the choice, speech and read-aloud updates are still by value and were not in TASK-0378.

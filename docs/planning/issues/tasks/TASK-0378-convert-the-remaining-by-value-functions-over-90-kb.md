@@ -52,5 +52,34 @@ When closed: the before and after figures, the chain sums and the test count. Wh
 
 ## Notes
 
+### Measurements (TASK-0378)
+
+Base commit 80746d26. rustc 1.99.1, LLVM 23.1.5 (`llvm-objdump`). Linux debug rlib, DEC-0060, `scripts/measure/frame_sizes.py`.
+Frames in bytes, before -> after:
+
+| Function | Before | After |
+|---|---:|---:|
+| `vault_ui::started` | 96,456 | 1,224 |
+| `agent_types::progress::built` | 95,208 | 1,432 |
+| `agent_ui::update` | 94,680 | 952 |
+| `agent_run::prepared` | 94,328 | 584 |
+| `agent_ui::calls::exam_group` | 94,312 | 568 |
+| `setup::case::update` | 93,912 | 152 |
+| `planner::update_one` | 81,080 | 712 |
+| `planner::update` (wrapper, was by value) | 54,216 | 632 |
+
+Chain sums (each function counted once in the filtered listing): planner (`planner::*`) 212,056 -> 51,200;
+rehearsal (`rehearsal*`, without bridge closures) 244,224 -> 244,224 (unchanged, its callees are not converted).
+
+Bridge instances removed: 8 (`Msg::Plan`, `Msg::Case`, `Msg::Profile`, `Msg::Agent`, and the four vault arms
+`Started`, `VaultFolderPicked(Some)`, `OpenVaultClicked`, `OpenRecent`). The rehearsal group keeps its bridges, because
+`setup::update`, `run_update`, the choice, speech and read-aloud updates are still by value.
+
+Largest remaining functions (not in this task): `folders_ui::open` 81,336; `canvas::ui::update` 81,160;
+`library_ui::update` 80,904; `reading_test::update` 80,744; `stack_view_ui::update` 80,744; `setup::update` 71,672
+(rehearsal chain); `planner::apply::apply` 39,912 (already in place before this task).
+
+Tests: `cargo test -p studyfrog-ui` 1,257 passed, 0 failed, before and after. Clippy `-D warnings` clean.
+
 - Work one function at a time; build and test after each. The gate runs once on the final tree.
 - Use `cargo clean` when free space is under 30 GB.

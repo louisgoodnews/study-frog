@@ -48,19 +48,15 @@ fn failed(state: &mut State, text: String) -> Vec<Effect> {
     Vec::new()
 }
 
-/// Handle the profile messages. A finished switch opens the profile's vault by value; the rest are applied in place
-/// by [`apply`].
-pub fn update(state: State, msg: ProfileMsg) -> (State, Vec<Effect>) {
+/// Handle the profile messages. A finished switch opens the profile's vault; the rest are applied in place by
+/// [`apply`].
+pub fn update(state: &mut State, msg: ProfileMsg) -> Vec<Effect> {
     match msg {
         ProfileMsg::Changed(Ok(both)) => {
             let (list, app) = *both;
             changed(state, list, app)
         }
-        m => {
-            let mut state = state;
-            let fx = apply(&mut state, m);
-            (state, fx)
-        }
+        m => apply(state, m),
     }
 }
 
@@ -97,25 +93,21 @@ pub fn apply(state: &mut State, msg: ProfileMsg) -> Vec<Effect> {
 
 /// The profile in use changed (or only the list did): close the vault when the settings changed and
 /// reopen the profile's own last vault.
-fn changed(state: State, list: Profiles, app: AppSettings) -> (State, Vec<Effect>) {
+fn changed(state: &mut State, list: Profiles, app: AppSettings) -> Vec<Effect> {
     let switched = list.current != state.profiles.list.current;
-    let profiles = ProfileState {
+    state.profiles = ProfileState {
         list,
         draft: String::new(),
         confirm_delete: None,
     };
     if !switched {
-        return (State { profiles, ..state }, Vec::new());
+        return Vec::new();
     }
-    let state = State {
-        profiles,
-        vault: None,
-        screen: Screen::Welcome,
-        polling: false,
-        home: None,
-        editor: None,
-        modal: None,
-        ..state
-    };
+    state.vault = None;
+    state.screen = Screen::Welcome;
+    state.polling = false;
+    state.home = None;
+    state.editor = None;
+    state.modal = None;
     crate::vault_ui::started(state, app, None)
 }

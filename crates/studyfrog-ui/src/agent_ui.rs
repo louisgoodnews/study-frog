@@ -1,6 +1,6 @@
 //! The assistant screen's update logic: connections, wiki proposals and exams. Pure.
 //! The messages that only change the assistant's state are in `agent_ui/apply.rs` and `agent_ui/exam.rs`; they work
-//! on the state in place. The messages that call other modules are here and take the state by value.
+//! on the state in place. The messages that call other modules are grouped in `agent_ui/calls.rs`, also in place.
 use studyfrog_agent::exam::exam_opening;
 use studyfrog_agent::provider::{Message, Provider, Role, may_send};
 use studyfrog_agent::wiki::parse_proposal;
@@ -41,20 +41,6 @@ pub(crate) fn notice_in_place(state: &mut State, text: String) -> Vec<Effect> {
     Vec::new()
 }
 
-/// [`with_in_place`] for the callers that pass the state on by value.
-pub(crate) fn with(state: State, f: impl FnOnce(AgentState) -> AgentState) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = with_in_place(&mut state, f);
-    (state, fx)
-}
-
-/// [`fail_in_place`] for the callers that pass the state on by value.
-pub(crate) fn fail(state: State, why: String) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = fail_in_place(&mut state, why);
-    (state, fx)
-}
-
 pub(crate) fn need_provider(a: &AgentState) -> Result<Provider, String> {
     let p = selected_provider(a).ok_or("Choose a connection first (the Connections tab).")?;
     if a.folders.is_empty() {
@@ -70,7 +56,7 @@ pub(crate) fn need_provider(a: &AgentState) -> Result<Provider, String> {
 }
 
 /// Handle the assistant's messages: each one goes to the group that handles it.
-pub fn update(state: State, msg: AgentMsg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, msg: AgentMsg) -> Vec<Effect> {
     match msg {
         AgentMsg::Loaded(_)
         | AgentMsg::Saved(Ok(_))
@@ -91,11 +77,7 @@ pub fn update(state: State, msg: AgentMsg) -> (State, Vec<Effect>) {
         | AgentMsg::ProgressRequest
         | AgentMsg::ProgressBuilt(_)
         | AgentMsg::ProgressReplied(_) => calls::chat_group(state, msg),
-        m => {
-            let mut state = state;
-            let fx = apply::apply(&mut state, m);
-            (state, fx)
-        }
+        m => apply::apply(state, m),
     }
 }
 

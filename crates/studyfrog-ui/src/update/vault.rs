@@ -9,7 +9,7 @@ use crate::vault_ui::{open, open_typed_path, started, vault_opened};
 /// Messages that start or open the vault, and the path being typed for it.
 pub(super) fn open_group(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
-        Msg::Vault(MsgVault::Started { app, error }) => in_place(state, |s| started(s, app, error)),
+        Msg::Vault(MsgVault::Started { app, error }) => started(state, app, error),
         Msg::Vault(MsgVault::PathEdited(text)) => {
             state.path_input = text;
             Vec::new()
@@ -17,17 +17,12 @@ pub(super) fn open_group(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Vault(MsgVault::BrowseVaultClicked) => {
             vec![Effect::Vault(EffectVault::PickVaultFolder)]
         }
-        Msg::Vault(MsgVault::VaultFolderPicked(Some(path))) => in_place(state, |s| {
-            open(
-                State {
-                    path_input: path.clone(),
-                    ..s
-                },
-                path,
-            )
-        }),
+        Msg::Vault(MsgVault::VaultFolderPicked(Some(path))) => {
+            state.path_input = path.clone();
+            open(state, path)
+        }
         Msg::Vault(MsgVault::VaultFolderPicked(None)) => Vec::new(),
-        Msg::Vault(MsgVault::OpenVaultClicked) => in_place(state, open_typed_path),
+        Msg::Vault(MsgVault::OpenVaultClicked) => open_typed_path(state),
         _ => unreachable!("the router sends only this group's messages here"),
     }
 }
@@ -35,15 +30,10 @@ pub(super) fn open_group(state: &mut State, msg: Msg) -> Vec<Effect> {
 /// Messages about a vault that is open: recent vaults, its loading result, navigation and closing.
 pub(super) fn recent_group(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
-        Msg::Vault(MsgVault::OpenRecent(path)) => in_place(state, |s| {
-            open(
-                State {
-                    path_input: path.clone(),
-                    ..s
-                },
-                path,
-            )
-        }),
+        Msg::Vault(MsgVault::OpenRecent(path)) => {
+            state.path_input = path.clone();
+            open(state, path)
+        }
         Msg::Vault(MsgVault::VaultOpened(result)) => vault_opened(state, result),
         Msg::Vault(MsgVault::Navigate(screen)) => {
             in_place(state, |s| crate::nav::navigate(s, screen))
