@@ -26,6 +26,7 @@ declare -A allowed=(
   [board]="core"
   [calendar]="core"
   [ext]=""
+  [i18n]=""
   [script]="core"
   [service]="core md config calendar board store srs rehearsal slm achieve report ext agent pdf script logging debugging"
   [ui]="core md config graph store srs rehearsal slm speech report achieve board calendar service ext agent pdf script logging debugging"

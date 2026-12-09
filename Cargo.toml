@@ -27,6 +27,7 @@ members = [
     "crates/studyfrog-script",
     "crates/studyfrog-ui",
     "crates/studyfrog-app",
+    "crates/studyfrog-i18n",
 ]
 
 [workspace.package]
@@ -68,6 +69,7 @@ studyfrog-service = { path = "crates/studyfrog-service" }
 studyfrog-ext = { path = "crates/studyfrog-ext" }
 studyfrog-ext-example = { path = "examples/studyfrog-ext-example" }
 studyfrog-ui = { path = "crates/studyfrog-ui" }
+studyfrog-i18n = { path = "crates/studyfrog-i18n" }
 
 # third party (added at first use)
 criterion = { version = "0.8", default-features = false }

@@ -2,7 +2,7 @@
 id: TASK-0370
 type: task
 title: "Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 story: null
@@ -11,12 +11,12 @@ blocked_by: []
 blocks: []
 relates_to: [EPIC-087]
 duplicate_of: null
-references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0051-translation-catalogue-format.md]
+references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0052-translation-catalogue-format.md]
 commits: []
 pull_requests: []
 labels: [localization]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # TASK-0370: Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback
@@ -40,16 +40,16 @@ default bundle is not `Send` (research section 2.4). The UI thread owns the defa
 
 ## Definition of done
 
-- [ ] `crates/studyfrog-i18n` builds in the workspace, with `#![forbid(unsafe_code)]` and no inherent `impl` block
-- [ ] `scripts/check-deps.sh` prints `check-deps: ok` with `[i18n]` added and no other edge changed
-- [ ] A unit test shows a missing key in the selected language returns the English text, and a key missing in both
+- [x] `crates/studyfrog-i18n` builds in the workspace, with `#![forbid(unsafe_code)]` and no inherent `impl` block
+- [x] `scripts/check-deps.sh` prints `check-deps: ok` with `[i18n]` added and no other edge changed
+- [x] A unit test shows a missing key in the selected language returns the English text, and a key missing in both
       returns the key itself (measured by `cargo test -p studyfrog-i18n`)
-- [ ] A test feeds a malformed `.ftl` string and asserts the error carries the parser error (not a panic)
+- [x] A test feeds a malformed `.ftl` string and asserts the error carries the parser error (not a panic)
 - [ ] A criterion bench in the crate measures the lookup for 1, 100 and 450 keys per frame, on the reference machine
       (docs/guides/BENCHMARKING.md), with the numbers in the commit message; the figure must be recorded before the
       cache design (research section 8.3) is accepted
-- [ ] `scripts/source/check_source.py` prints `Source checks passed`
-- [ ] CHANGELOG.md line under Unreleased names TASK-0370
+- [x] `scripts/source/check_source.py` prints `Source checks passed`
+- [x] CHANGELOG.md line under Unreleased names TASK-0370
 
 ## Resolution
 
@@ -61,3 +61,22 @@ When closed: what was delivered and the measured lookup cost. When dropped: why.
   registry and fallback. Compare with `fluent-templates` 0.15.1 (not read yet) in this task's notes before writing code.
 - Probe numbers (development machine, not the reference machine): about 0.9 microseconds per lookup, about 411 us per
   simulated frame of 450 lookups with keys prebuilt (research section 8.2).
+- Build-vs-buy decision (2026-12-09, P10): `fluent-templates` 0.15.1 was read in the Cargo registry (`src/loader.rs`,
+  `src/loader/static_loader.rs`, `src/loader/arc_loader.rs`). It does not fit this task: its `ArcLoader` builds from a
+  locale folder on disk at run time, where DEC-0052 requires `include_str!`; its `Loader::lookup` returns a `String` and
+  calls `negotiate_languages` on every lookup, an allocation per call in the frame loop (P7); its missing-key text is
+  `Unknown localization key: ...`, not the key itself; and its parse errors are not returned to the caller. Its
+  compile-time `static_loader!` reads a folder at build time (`fluent-template-macros`, not read in full). Choice: build on
+  `fluent-bundle` 0.16 (syntax, selectors, CLDR plurals, isolation marks), with `unic-langid` 0.9 for tags and
+  `fluent-syntax` 0.12 so the error enum can hold the `ParserError` itself. The loader, fallback, key registry and error
+  enum are ours, in ten small files under `crates/studyfrog-i18n/src/`.
+- Lookup cost, development machine (Intel Core i5-10210U @ 1.60 GHz, 8 logical CPUs, kernel 7.3.7, rustc 1.99,
+  governor `powersave`; `cargo bench -p studyfrog-i18n`, criterion median): 1 lookup 26.6 ns; 100 lookups 2.57 us; 450
+  lookups 12.5 us per frame (about 0.08 percent of 16.6 ms). Plain messages, no arguments, keys prebuilt, 450 generated
+  messages. Arguments and a non-Latin language are not measured here.
+- Reference machine: NOT confirmed. The CPU model matches the reference in `docs/guides/BENCHMARKING.md`, but the host is
+  `lodego_mobil` (the reference runs record `homebox-ref`), the kernel is 7.3.7 (the reference runs 7.3.5) and the
+  governor is `powersave`. These numbers are development-machine numbers. The Definition-of-done bench box stays open
+  until the reference-machine run is recorded. The research section 8.3 cache design waits for that figure.
+- Open at this point: the reference-machine bench run. Everything else in the Definition of done is met.
+

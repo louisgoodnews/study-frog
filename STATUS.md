@@ -14,7 +14,8 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
   and FrogScript automation.
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, planning checks via `scripts/planning/planning.py`).
 
-## Active work (2026-12-08)
+## Active work (2026-12-09)
+- **Localization (TASK-0370, in progress):** the `studyfrog-i18n` crate (Fluent lookup, English fallback, key registry) is built and tested; the lookup bench ran on the development machine (450 lookups about 12.5 us). The reference-machine bench run is open, so the task stays in progress.
 - **Branches (2026-12-08):** every local and origin branch is merged into `main` (`main` at `afea666c`, pushed). The 14 `gap-009-*` branches and `v1/homework-and-import-hub` were recorded with `git merge -s ours`, because their content was already in `main` or superseded. Only `origin/main` remains on origin. Local agent worktrees are removed.
 - **Gate (TASK-0375, in progress):** `scripts/check.ps1` passes end to end on Windows (2026-12-08). It pins Git Bash and batches rustfmt for `studyfrog-ui`. `scripts/gate-linux.ps1` dispatches `ci.yml` for a pushed branch. The Linux gate is not yet run for this commit: dispatch it with `scripts/gate-linux.ps1` and record the run ID here.
 - **Open for the owner:** the `v1/homework-and-import-hub` branch was recorded as superseded, not merged. `main` keeps its own homework and import code from 1.0.0. Confirm nothing in the branch is still needed.
