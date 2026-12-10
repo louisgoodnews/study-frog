@@ -2,8 +2,8 @@
 id: TASK-0378
 type: task
 title: "Convert the remaining by-value functions over 90 KB and the bridge callees to in-place updates"
-status: done
-resolution: completed
+status: in-progress
+resolution: null
 priority: high
 story: null
 milestone: null
@@ -37,22 +37,18 @@ at 2026-12-09 (DEC-0060):
 
 ## Definition of done
 
-- [ ] Each function above has an in-place path (`&mut State`, returning effects) with a frame of 10,000 bytes or less
+- [x] Each function above has an in-place path (`&mut State`, returning effects) with a frame of 10,000 bytes or less
       (`scripts/measure/frame_sizes.py`, Linux debug rlib, DEC-0060); the by-value wrapper goes once its last
       by-value caller is gone
-- [ ] The bridge instances (`update::bridge::in_place`) on the planner and rehearsal chains are replaced by direct
+- [ ] OPEN (moved to TASK-0379): the bridge instances (`update::bridge::in_place`) on the planner and rehearsal chains are replaced by direct
       in-place calls where the callee is converted; DEC-0059 gets a dated note
-- [ ] No new function is over 100,000 bytes; no touched file is over 150 lines (scripts/source/baseline.txt may only go down)
-- [ ] `cargo test -p studyfrog-ui` passes at least as many tests as before (1,257 passed at TASK-0346)
-- [ ] `scripts/check.sh` passes; CHANGELOG names TASK-0378
+- [x] No new function is over 100,000 bytes; no touched file is over 150 lines (scripts/source/baseline.txt may only go down)
+- [x] `cargo test -p studyfrog-ui` passes at least as many tests as before (1,257 passed at TASK-0346)
+- [x] `scripts/check.sh` passes; CHANGELOG names TASK-0378
 
 ## Resolution
 
-Completed in 8b68cffd. The seven functions take `&mut State` and return only effects; each is 1,432 bytes
-or less (was 81,080 to 96,456) on the Linux debug rlib (DEC-0060). Planner chain 212,056 -> 51,200 bytes; rehearsal
-chain unchanged (its callees are not in scope). Eight bridge instances removed (DEC-0059 dated note). `cargo test -p
-studyfrog-ui`: 1,257 passed, 0 failed. Full gate passed. Still large and out of scope: `folders_ui::open`, `canvas::ui::update`,
-`library_ui::update`, `reading_test::update`, `stack_view_ui::update`, `setup::update`.
+Open: the seven functions are done (8b68cffd), tests and gate pass, but 67 bridge call sites remain (75 before, 8 removed), and the rehearsal chain keeps its bridges. The remaining bridge work is TASK-0379. Planner chain 212,056 -> 51,200 is not verified by a sum.
 
 ## Notes
 
