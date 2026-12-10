@@ -88,7 +88,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 80 | [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) | Rehearse: the setup should use the full width | task | medium | - | in-progress | - |
 | 81 | [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) | Homework: the two panels should expand in Y | task | medium | - | in-progress | - |
 | 82 | [TASK-0328](issues/tasks/TASK-0328-reports-tab-views-should-expand-in-x-within-the-tabs.md) | Reports: tab views should expand in X within the tabs | task | medium | - | in-progress | - |
-| 83 | [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) | Achievements: tab views should expand in X within the tabs | task | medium | - | backlog | - |
+| 83 | [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) | Achievements: tab views should expand in X within the tabs | task | medium | - | in-progress | - |
 | 84 | [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) | Prompts: the panels should expand in X | task | medium | - | backlog | - |
 | 85 | [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) | Settings: the panels in each tab should expand in X | task | medium | - | backlog | - |
 | 86 | [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) | Help: panels and content should expand in X, with more padding from the scrollbar | task | medium | - | backlog | - |
