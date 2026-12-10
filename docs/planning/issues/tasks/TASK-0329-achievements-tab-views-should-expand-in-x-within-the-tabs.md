@@ -2,7 +2,7 @@
 id: TASK-0329
 type: task
 title: "Achievements: tab views should expand in X within the tabs"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 story: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-10
 ---
 
 # TASK-0329: Achievements: tab views should expand in X within the tabs
