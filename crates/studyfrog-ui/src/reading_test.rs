@@ -116,21 +116,23 @@ pub fn update(state: State, msg: ReadingTestMsg) -> (State, Vec<Effect>) {
 }
 
 /// Remember how typed answers should be compared.
-pub fn set_answer_engine(state: State, engine: AnswerEngine) -> (State, Vec<Effect>) {
+pub fn set_answer_engine(state: &mut State, engine: AnswerEngine) -> Vec<Effect> {
     let app = AppSettings {
         answer_engine: engine,
         ..state.app.clone()
     };
     let effects = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
-    (State { app, ..state }, effects)
+    state.app = app;
+    effects
 }
 
 /// Remember how choice items earn credit (STORY-0231).
-pub fn set_choice_grading(state: State, scheme: ChoiceGrading) -> (State, Vec<Effect>) {
+pub fn set_choice_grading(state: &mut State, scheme: ChoiceGrading) -> Vec<Effect> {
     let app = AppSettings {
         choice_grading: scheme,
         ..state.app.clone()
     };
     let effects = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
-    (State { app, ..state }, effects)
+    state.app = app;
+    effects
 }

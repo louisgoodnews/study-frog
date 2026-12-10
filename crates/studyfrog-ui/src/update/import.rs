@@ -18,7 +18,7 @@ pub(super) fn import_group(state: &mut State, msg: Msg) -> Vec<Effect> {
             | MsgImport::ImportFilePicked(_)
             | MsgImport::ImportClicked
             | MsgImport::Imported(_)),
-        ) => in_place(state, |s| crate::import_ui::update(s, Msg::Import(m))),
+        ) => crate::import_ui::update(state, Msg::Import(m)),
         _ => unreachable!("the router sends only this group's messages here"),
     }
 }

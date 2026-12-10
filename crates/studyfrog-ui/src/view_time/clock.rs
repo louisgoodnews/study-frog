@@ -5,13 +5,12 @@ use crate::effect::Effect;
 use crate::state::State;
 
 /// Input happened: the user is here.
-pub fn activity(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub fn activity(state: &mut State) -> Vec<Effect> {
     let now = state.now;
     if let Some(t) = &mut state.view {
         t.last_input = now;
     }
-    (state, Vec::new())
+    Vec::new()
 }
 
 /// A tick passed: add the time since the last one if the user is not idle, and notice edits.

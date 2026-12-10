@@ -70,14 +70,7 @@ pub fn tick(state: &mut State) -> Vec<Effect> {
 
 /// Show what came due: a toast and a notification each. A failure is shown too, so a broken
 /// calendar does not fail silently.
-pub fn arrived(state: State, result: Result<DueAll, String>) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = arrived_in_place(&mut state, result);
-    (state, fx)
-}
-
-/// Shows the due sessions and homework. A failed check becomes an error notice.
-fn arrived_in_place(state: &mut State, result: Result<DueAll, String>) -> Vec<Effect> {
+pub fn arrived(state: &mut State, result: Result<DueAll, String>) -> Vec<Effect> {
     match result {
         Ok(all) => {
             let mut effects = show_sessions(state, &all.sessions);

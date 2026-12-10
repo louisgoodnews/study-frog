@@ -94,16 +94,16 @@ pub enum SettingsTabMsg {
 }
 
 /// `state` with one app setting changed by `edit`, and the app settings saved to `app.toml`.
-fn change(state: State, edit: impl FnOnce(&mut AppSettings)) -> (State, Vec<Effect>) {
-    let mut app = state.app.clone();
-    edit(&mut app);
-    let effects = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
-    (State { app, ..state }, effects)
+fn change(state: &mut State, edit: impl FnOnce(&mut AppSettings)) -> Vec<Effect> {
+    edit(&mut state.app);
+    vec![Effect::Vault(EffectVault::SaveAppSettings(
+        state.app.clone(),
+    ))]
 }
 
-fn select(state: State, tab: SettingsTab) -> (State, Vec<Effect>) {
+fn select(state: &mut State, tab: SettingsTab) -> Vec<Effect> {
     if current_tab(&state.app) == tab {
-        return (state, Vec::new());
+        return Vec::new();
     }
     change(state, |app| {
         app.settings_tab = Some(tab_key(tab).to_owned())
@@ -111,43 +111,41 @@ fn select(state: State, tab: SettingsTab) -> (State, Vec<Effect>) {
 }
 
 /// Handle a tab message.
-pub fn update(state: State, msg: SettingsTabMsg) -> (State, Vec<Effect>) {
-    match msg {
-        SettingsTabMsg::Select(tab) => select(state, tab),
+pub fn update(mut state: State, msg: SettingsTabMsg) -> (State, Vec<Effect>) {
+    let effects = match msg {
+        SettingsTabMsg::Select(tab) => select(&mut state, tab),
         SettingsTabMsg::SlowAnswerNotice(on) => {
-            change(state, |app| app.slow_answer_notice_off = !on)
+            change(&mut state, |app| app.slow_answer_notice_off = !on)
         }
         SettingsTabMsg::Step(by) => {
             let at = SHOWN.iter().position(|t| *t == current_tab(&state.app));
             let n = SHOWN.len() as i32;
             let next = (at.unwrap_or(0) as i32 + by).rem_euclid(n) as usize;
-            select(state, SHOWN[next])
+            select(&mut state, SHOWN[next])
         }
-    }
+    };
+    (state, effects)
 }
 
 /// Switch the recording of item views on or off.
-pub fn set_track_views(state: State, on: bool) -> (State, Vec<Effect>) {
+pub fn set_track_views(state: &mut State, on: bool) -> Vec<Effect> {
     change(state, |app| app.views_untracked = !on)
 }
 
 /// A touch reached the app for the first time: store it, so later launches start in the touch layout (BUG-0063).
-pub fn touch_seen(state: State) -> (State, Vec<Effect>) {
+pub fn touch_seen(state: &mut State) -> Vec<Effect> {
     change(state, |app| app.touch_seen = true)
 }
 
 /// The result of storing `app.toml`: a failure is reported, success changes nothing.
-pub fn saved(state: State, result: Result<(), String>) -> (State, Vec<Effect>) {
-    match result {
-        Ok(()) => (state, Vec::new()),
-        Err(e) => {
-            let notice = Some(Notice {
-                kind: NoticeKind::Error,
-                text: format!("Could not remember the vault: {e}"),
-            });
-            (State { notice, ..state }, Vec::new())
-        }
+pub fn saved(state: &mut State, result: Result<(), String>) -> Vec<Effect> {
+    if let Err(e) = result {
+        state.notice = Some(Notice {
+            kind: NoticeKind::Error,
+            text: format!("Could not remember the vault: {e}"),
+        });
     }
+    Vec::new()
 }
 
 /// Messages of the vault's scheduling switches.

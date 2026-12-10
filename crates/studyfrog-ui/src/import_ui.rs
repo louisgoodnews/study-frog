@@ -113,9 +113,8 @@ fn imported(state: &mut State, result: Result<ImportOutcome, String>) -> Vec<Eff
 }
 
 /// Handle the import and card-type messages; anything else is returned unchanged.
-pub fn update(mut state: State, msg: Msg) -> (State, Vec<Effect>) {
-    let fx = apply(&mut state, msg);
-    (state, fx)
+pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
+    apply(state, msg)
 }
 
 /// Applies an import or card-type message to the state and returns its effects.

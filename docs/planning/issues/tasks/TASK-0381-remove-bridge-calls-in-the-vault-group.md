@@ -2,7 +2,7 @@
 id: TASK-0381
 type: task
 title: "Remove the bridge calls in the vault group (10 sites) and their callees"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 story: null

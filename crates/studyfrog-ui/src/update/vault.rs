@@ -1,6 +1,5 @@
 //! Vault messages: opening and closing the vault, navigation, the clock and the settings kept in it.
 
-use super::bridge::in_place;
 use crate::effect::{Effect, EffectVault};
 use crate::msg::{Msg, MsgVault};
 use crate::state::{Screen, State};
@@ -35,9 +34,7 @@ pub(super) fn recent_group(state: &mut State, msg: Msg) -> Vec<Effect> {
             open(state, path)
         }
         Msg::Vault(MsgVault::VaultOpened(result)) => vault_opened(state, result),
-        Msg::Vault(MsgVault::Navigate(screen)) => {
-            in_place(state, |s| crate::nav::navigate(s, screen))
-        }
+        Msg::Vault(MsgVault::Navigate(screen)) => crate::nav::navigate_in_place(state, screen),
         Msg::Vault(MsgVault::CloseVault) => {
             state.vault = None;
             state.screen = Screen::Welcome;
@@ -77,22 +74,20 @@ fn tick(state: &mut State) -> Vec<Effect> {
 /// Results of background work and the vault's settings: reminders, polls, saved settings, reading options.
 pub(super) fn settings_group(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
-        Msg::Vault(MsgVault::RemindersDue(r)) => {
-            in_place(state, |s| crate::reminder_ui::arrived(s, r))
-        }
+        Msg::Vault(MsgVault::RemindersDue(r)) => crate::reminder_ui::arrived(state, r),
         Msg::Vault(MsgVault::VaultPolled(result)) => crate::poll_ui::vault_polled(state, result),
         Msg::Vault(MsgVault::AppSettingsSaved(result)) => {
-            in_place(state, |s| crate::app_settings_ui::saved(s, result))
+            crate::app_settings_ui::saved(state, result)
         }
         Msg::Vault(MsgVault::SetAnswerEngine(engine)) => {
-            in_place(state, |s| crate::reading_test::set_answer_engine(s, engine))
+            crate::reading_test::set_answer_engine(state, engine)
         }
-        Msg::Vault(MsgVault::SetChoiceGrading(scheme)) => in_place(state, |s| {
-            crate::reading_test::set_choice_grading(s, scheme)
-        }),
+        Msg::Vault(MsgVault::SetChoiceGrading(scheme)) => {
+            crate::reading_test::set_choice_grading(state, scheme)
+        }
         Msg::Vault(MsgVault::SetSpeechModel(model)) => crate::speech_choice::set(state, model),
         Msg::Vault(MsgVault::SetTrackViews(on)) => {
-            in_place(state, |s| crate::app_settings_ui::set_track_views(s, on))
+            crate::app_settings_ui::set_track_views(state, on)
         }
         _ => unreachable!("the router sends only this group's messages here"),
     }
@@ -101,10 +96,10 @@ pub(super) fn settings_group(state: &mut State, msg: Msg) -> Vec<Effect> {
 /// Activity, the first-visit mark and the card type chosen on create (which the import screen uses).
 pub(super) fn flags_group(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
-        Msg::Vault(MsgVault::Activity) => in_place(state, crate::view_time::activity),
-        Msg::Vault(MsgVault::TouchSeen) => in_place(state, crate::app_settings_ui::touch_seen),
+        Msg::Vault(MsgVault::Activity) => crate::view_time::activity(state),
+        Msg::Vault(MsgVault::TouchSeen) => crate::app_settings_ui::touch_seen(state),
         Msg::Vault(m @ MsgVault::CardTypeChosen(_)) => {
-            in_place(state, |s| crate::import_ui::update(s, Msg::Vault(m)))
+            crate::import_ui::update(state, Msg::Vault(m))
         }
         _ => unreachable!("the router sends only this group's messages here"),
     }
