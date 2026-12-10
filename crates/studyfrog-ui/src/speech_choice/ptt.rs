@@ -27,13 +27,13 @@ pub fn ready(state: &State) -> bool {
 
 /// Moves the push-to-talk button of the open run for one event and asks for the command it needs. A transcript
 /// replaces the answer field's text. A press is ignored while no speech model is present.
-pub fn update(mut state: State, event: PttEvent) -> (State, Vec<Effect>) {
-    if event == PttEvent::Pressed && !ready(&state) {
-        return (state, Vec::new());
+pub fn update(state: &mut State, event: PttEvent) -> Vec<Effect> {
+    if event == PttEvent::Pressed && !ready(state) {
+        return Vec::new();
     }
     let chosen = chosen_of(&state.app);
     let Some(run) = state.rehearse.run.as_mut() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let language = card_language(run);
     let (speech, command) = next(&run.speech, event.clone(), chosen);
@@ -41,11 +41,10 @@ pub fn update(mut state: State, event: PttEvent) -> (State, Vec<Effect>) {
     if let (PttEvent::Finished(_), PttState::Done { text, .. }) = (&event, &run.speech) {
         run.answer = text.clone();
     }
-    let effects = command
+    command
         .map(|c| Effect::Answer(AnswerEffect::Speech(c, language)))
         .into_iter()
-        .collect();
-    (state, effects)
+        .collect()
 }
 
 /// The dictation language of the card on screen, from its `language` front-matter value. English when unset.

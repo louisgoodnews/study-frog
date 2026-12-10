@@ -45,7 +45,7 @@ fn loaded(state: State, result: Result<Box<HomeSummary>, String>) -> (State, Vec
 
 fn start_today(state: State) -> (State, Vec<Effect>) {
     let form = form_for_preset(Preset::Spaced, state.rehearse.form.mode);
-    let state = State {
+    let mut state = State {
         rehearse: Box::new(Rehearse {
             form,
             run: None,
@@ -54,7 +54,8 @@ fn start_today(state: State) -> (State, Vec<Effect>) {
         screen: Screen::Rehearse,
         ..state
     };
-    run_update::update(state, Msg::Rehearsal(MsgRehearsal::StartRunClicked))
+    let effects = run_update::update(&mut state, Msg::Rehearsal(MsgRehearsal::StartRunClicked));
+    (state, effects)
 }
 
 fn rehearse_stack(state: State, folder: &str) -> (State, Vec<Effect>) {

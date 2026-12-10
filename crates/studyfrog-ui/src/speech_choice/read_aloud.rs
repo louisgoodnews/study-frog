@@ -18,9 +18,9 @@ thread_local! {
 
 /// Moves the read-aloud control of the open run for one event and runs the command it needs. The synthesis goes to
 /// the worker; playing and stopping happen here, on the thread that holds the output.
-pub fn update(mut state: State, event: ReadEvent) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, event: ReadEvent) -> Vec<Effect> {
     let Some(run) = state.rehearse.run.as_mut() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let (read, command) = next(&run.read, event);
     run.read = read;
@@ -37,7 +37,7 @@ pub fn update(mut state: State, event: ReadEvent) -> (State, Vec<Effect>) {
         Some(ReadCommand::Stop) => stop_if_open(),
         None => {}
     }
-    (state, effects)
+    effects
 }
 
 /// True when the clip that was played has reached its end, so the control can return to idle. False when no output

@@ -35,12 +35,13 @@ pub fn in_use(state: &State) -> Option<Resolved> {
     resolve(chosen_of(&state.app), |m| present.contains(&m))
 }
 
-/// Remember the model the user chose, and save the app settings.
-pub fn set(state: State, model: SpeechModel) -> (State, Vec<Effect>) {
+/// Remember the model the user chose, in place, and return the effect that saves the app settings.
+pub fn set(state: &mut State, model: SpeechModel) -> Vec<Effect> {
     let app = AppSettings {
         speech_model: Some(model_name(model).to_owned()),
         ..state.app.clone()
     };
     let effects = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
-    (State { app, ..state }, effects)
+    state.app = app;
+    effects
 }

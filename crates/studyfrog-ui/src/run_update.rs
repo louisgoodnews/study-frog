@@ -1,6 +1,6 @@
 //! Update logic of a rehearsal run. The pure engine (`step`) is called right here; the shell only
 //! supplies the time (`State::now`) and executes the effects that save progress. The state changes are made
-//! in place by `apply`, `engine` and `choice_apply`. `update`, `act`, `begin_run` and `error` keep the by-value
+//! in place by `apply`, `engine` and `choice_apply`. `act`, `begin_run` and `error` keep the by-value
 //! entry points for the callers not yet converted.
 use studyfrog_rehearsal::input::Action;
 use studyfrog_rehearsal::learn_graph::LearnGraph;
@@ -25,10 +25,9 @@ pub(crate) fn error(mut state: State, text: impl Into<String>) -> (State, Vec<Ef
     (state, Vec::new())
 }
 
-/// Handle the run messages.
-pub fn update(mut state: State, msg: Msg) -> (State, Vec<Effect>) {
-    let effects = apply::apply(&mut state, msg);
-    (state, effects)
+/// Handle the run messages, changing the state in place.
+pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
+    apply::apply(state, msg)
 }
 
 /// Feed one action to the engine, by value. See `engine::act_in_place`.

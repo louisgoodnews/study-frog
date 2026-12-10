@@ -2,7 +2,7 @@
 id: TASK-0380
 type: task
 title: "Remove the bridge calls in the rehearsal group (5 sites) and their callees"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 story: null

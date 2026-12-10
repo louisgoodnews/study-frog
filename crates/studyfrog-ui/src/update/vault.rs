@@ -90,9 +90,7 @@ pub(super) fn settings_group(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Vault(MsgVault::SetChoiceGrading(scheme)) => in_place(state, |s| {
             crate::reading_test::set_choice_grading(s, scheme)
         }),
-        Msg::Vault(MsgVault::SetSpeechModel(model)) => {
-            in_place(state, |s| crate::speech_choice::set(s, model))
-        }
+        Msg::Vault(MsgVault::SetSpeechModel(model)) => crate::speech_choice::set(state, model),
         Msg::Vault(MsgVault::SetTrackViews(on)) => {
             in_place(state, |s| crate::app_settings_ui::set_track_views(s, on))
         }

@@ -102,8 +102,7 @@ pub(crate) fn check_choose(state: &State, numbers: &[usize]) -> Result<Vec<usize
     Ok(indices)
 }
 
-/// Handle a choice message, by value: the selection changes, or a submit is graded and sent on.
-pub(crate) fn update(mut state: State, msg: ChoiceMsg) -> (State, Vec<Effect>) {
-    let effects = super::choice_apply::apply(&mut state, msg);
-    (state, effects)
+/// Handle a choice message in place: the selection changes, or a submit is graded and sent on.
+pub(crate) fn update(state: &mut State, msg: ChoiceMsg) -> Vec<Effect> {
+    super::choice_apply::apply(state, msg)
 }

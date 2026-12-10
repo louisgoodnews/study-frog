@@ -1,6 +1,5 @@
 //! Rehearsal messages: the setup, the choice of answer and the run itself.
 
-use super::bridge::in_place;
 use crate::effect::Effect;
 use crate::msg::{Msg, MsgRehearsal};
 use crate::state::State;
@@ -12,10 +11,8 @@ pub(super) fn rehearsal_group(state: &mut State, msg: Msg) -> Vec<Effect> {
             m @ (MsgRehearsal::Setup(_)
             | MsgRehearsal::SetupStep(_)
             | MsgRehearsal::PreviewReady(_)),
-        ) => in_place(state, |s| crate::setup::update(s, Msg::Rehearsal(m))),
-        Msg::Rehearsal(MsgRehearsal::Choice(m)) => {
-            in_place(state, |s| crate::run_update::choice::update(s, m))
-        }
+        ) => crate::setup::update(state, Msg::Rehearsal(m)),
+        Msg::Rehearsal(MsgRehearsal::Choice(m)) => crate::run_update::choice::update(state, m),
         Msg::Rehearsal(
             m @ (MsgRehearsal::StartRunClicked
             | MsgRehearsal::RunReady(_)
@@ -27,13 +24,13 @@ pub(super) fn rehearsal_group(state: &mut State, msg: Msg) -> Vec<Effect> {
             | MsgRehearsal::Rerated(..)
             | MsgRehearsal::StepRecorded(_)
             | MsgRehearsal::LeaveRun),
-        ) => in_place(state, |s| crate::run_update::update(s, Msg::Rehearsal(m))),
+        ) => crate::run_update::update(state, Msg::Rehearsal(m)),
         Msg::Rehearsal(MsgRehearsal::Speech(event)) => {
-            in_place(state, |s| crate::speech_choice::ptt::update(s, event))
+            crate::speech_choice::ptt::update(state, event)
         }
-        Msg::Rehearsal(MsgRehearsal::ReadAloud(event)) => in_place(state, |s| {
-            crate::speech_choice::read_aloud::update(s, event)
-        }),
+        Msg::Rehearsal(MsgRehearsal::ReadAloud(event)) => {
+            crate::speech_choice::read_aloud::update(state, event)
+        }
         _ => unreachable!("the router sends only this group's messages here"),
     }
 }

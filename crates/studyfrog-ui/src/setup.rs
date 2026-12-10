@@ -106,46 +106,25 @@ pub(crate) fn refresh_preview_in_place(state: &mut State) -> Vec<Effect> {
     }
 }
 
-/// Handle the setup messages.
-pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
+/// Handle the setup messages, changing the state in place.
+pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
         Msg::Rehearsal(MsgRehearsal::Setup(edit)) => {
-            let form = apply_edit(state.rehearse.form.clone(), edit);
-            refresh_preview(State {
-                rehearse: Box::new(Rehearse {
-                    form,
-                    ..(*state.rehearse).clone()
-                }),
-                ..state
-            })
+            state.rehearse.form = apply_edit(state.rehearse.form.clone(), edit);
+            refresh_preview_in_place(state)
         }
-        Msg::Rehearsal(MsgRehearsal::SetupStep(step)) => (
-            State {
-                rehearse: Box::new(Rehearse {
-                    step,
-                    ..(*state.rehearse).clone()
-                }),
-                ..state
-            },
-            Vec::new(),
-        ),
+        Msg::Rehearsal(MsgRehearsal::SetupStep(step)) => {
+            state.rehearse.step = step;
+            Vec::new()
+        }
         Msg::Rehearsal(MsgRehearsal::PreviewReady(result)) => {
-            let preview = match result {
+            state.rehearse.preview = match result {
                 Ok(n) => Preview::Count(n),
                 Err(e) => Preview::Failed(e),
             };
-            (
-                State {
-                    rehearse: Box::new(Rehearse {
-                        preview,
-                        ..(*state.rehearse).clone()
-                    }),
-                    ..state
-                },
-                Vec::new(),
-            )
+            Vec::new()
         }
-        _ => (state, Vec::new()),
+        _ => Vec::new(),
     }
 }
 
