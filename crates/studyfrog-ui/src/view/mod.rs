@@ -77,7 +77,7 @@ mod item_fam;
 pub mod item_stacks;
 mod items;
 pub(crate) mod kit;
-mod kit_card;
+pub mod kit_card;
 pub mod learn_editor;
 mod library;
 pub mod library_bulk;

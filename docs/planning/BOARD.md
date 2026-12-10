@@ -4,7 +4,7 @@
 
 856 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (75)
+## Backlog (74)
 
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
@@ -79,7 +79,6 @@
 - [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) Hovering the focus timer shows two hints · bug · low
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 - [GAP-008](issues/gaps/GAP-008-app-run-loop.md) The app group only greets; there is no run loop to drive · gap · low
-- [TASK-0323](issues/tasks/TASK-0323-folders-items-in-view-panel-spans-the-full-width.md) Folders: the 'x items in view' panel should span the full width · task · low
 - [TASK-0324](issues/tasks/TASK-0324-items-empty-state-fills-and-centres.md) Items: the 'No items here yet' panel should fill the space and centre its text · task · low
 
 ## Ready (2)
@@ -87,7 +86,7 @@
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 - [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
 
-## In Progress (13)
+## In Progress (14)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -102,6 +101,7 @@
 - [TASK-0371](issues/tasks/TASK-0371-choose-the-ui-language-in-app-toml.md) Choose the UI language in app.toml, with an OS-locale default and a Settings picker · task · high · blocked by TASK-0370
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
 - [TASK-0374](issues/tasks/TASK-0374-prove-bidi-and-script-fonts-in-an-egui-window.md) Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story · task · high · blocked by TASK-0370
+- [TASK-0323](issues/tasks/TASK-0323-folders-items-in-view-panel-spans-the-full-width.md) Folders: the 'x items in view' panel should span the full width · task · low
 
 ## Blocked (1)
 

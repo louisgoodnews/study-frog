@@ -7,6 +7,7 @@ use crate::folders_tree::entries_from_vault;
 use crate::folders_types::FolderEntry;
 use crate::state::State;
 use crate::theme::palette_of;
+use crate::view::kit_card::spanning_frame;
 
 /// Human-readable file size (`"512 B"`, `"14.2 KB"`, `"2.4 MB"`).
 pub(super) fn format_size(bytes: u64) -> String {
@@ -74,13 +75,13 @@ pub fn draw(state: &State, ui: &mut egui::Ui) {
     };
 
     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-        egui::Frame::new()
+        let frame = egui::Frame::new()
             .fill(pal.surface)
             .stroke(Stroke::new(1.0, pal.border))
             .corner_radius(CornerRadius::same(6))
-            .inner_margin(egui::Margin::symmetric(10, 4))
-            .show(ui, |ui| {
-                ui.label(RichText::new(text).small().color(pal.text_weak));
-            });
+            .inner_margin(egui::Margin::symmetric(10, 4));
+        spanning_frame(ui, frame, |ui| {
+            ui.label(RichText::new(text).small().color(pal.text_weak));
+        });
     });
 }

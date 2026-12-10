@@ -114,3 +114,17 @@ pub fn group<R>(ui: &mut egui::Ui, title: &str, add: impl FnOnce(&mut egui::Ui) 
         add(ui)
     })
 }
+
+/// A frame as wide as the row it is drawn in, so a panel spans the whole width whatever its content is (TASK-0323).
+/// The frame's outer rect is the row's width, and `add` lays out the content inside it. Use it for any panel that
+/// must span the row, instead of a second copy of the frame code.
+pub fn spanning_frame<R>(
+    ui: &mut egui::Ui,
+    frame: Frame,
+    add: impl FnOnce(&mut egui::Ui) -> R,
+) -> egui::InnerResponse<R> {
+    frame.show(ui, |ui| {
+        ui.set_min_width(ui.available_width());
+        add(ui)
+    })
+}

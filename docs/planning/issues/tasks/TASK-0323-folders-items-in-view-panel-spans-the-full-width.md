@@ -2,7 +2,7 @@
 id: TASK-0323
 type: task
 title: "Folders: the 'x items in view' panel should span the full width"
-status: backlog
+status: in-progress
 resolution: null
 priority: low
 story: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui, folders]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-10
 ---
 
 # TASK-0323: Folders: the 'x items in view' panel should span the full width
