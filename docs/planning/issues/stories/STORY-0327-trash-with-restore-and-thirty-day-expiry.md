@@ -1,0 +1,59 @@
+---
+id: STORY-0327
+type: story
+title: "Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand"
+status: backlog
+resolution: null
+priority: medium
+epic: null
+milestone: null
+blocked_by: []
+blocks: []
+relates_to: []
+duplicate_of: null
+references: []
+commits: []
+pull_requests: []
+labels: [vault, items, ui, store]
+created: 2026-12-10
+updated: 2026-12-10
+---
+
+# STORY-0327: Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand
+
+## User story
+
+As a user, I want to delete items and restore them later, so that a deletion I regret can be undone.
+
+## Acceptance criteria
+
+- [ ] Given an item (note, card, question) in a vault, when I delete it, then it moves into the vault's `.trash` folder
+      and disappears from its stack, folder and rehearsal queues
+- [ ] Given an item in `.trash`, when I restore it, then it returns to its original place with its content, links and
+      history unchanged
+- [ ] Given an item in `.trash` for 30 days, when the app checks the trash, then the item is deleted for good
+- [ ] Given I choose to empty the trash, when I confirm, then every item in `.trash` is deleted for good at once
+- [ ] Given a vault, when I open the trash view, then I see each item with its deletion date and the days left before
+      it expires, and can restore or delete it
+- [ ] Given a deletion, when the vault is synced or moved to another machine, then `.trash` travels with it
+- [ ] Tests cover delete, restore, expiry and emptying, and the control protocol can drive delete and restore; the
+      accessibility audit passes; `scripts/check.sh` passes; CHANGELOG names this story
+
+## Resolution
+
+When closed: what was delivered. When dropped: why the story is no longer wanted.
+
+## Notes
+
+- Requested by the owner on 2026-12-10: "delete and restore items; StudyFrog keeps a `.trash` dir in a vault and
+  auto-deletes after 30 days or on clicking the button".
+- Open for the owner before work starts:
+  - Which kinds of item go to the trash: notes, cards, questions, or also stacks (with all their items)?
+  - "or on clicking the button": is that a button that empties the whole trash, or a per-item delete that skips the 30
+    days? The criteria above assume an empty-trash button and a per-item delete that is permanent.
+  - Are the 30 days counted from deletion, and does the app check on start-up, on a timer, or both?
+  - What happens to rehearsal history and the review events of a deleted item: kept in `.trash` with it, or dropped?
+  - Does the expiry prompt the user first, or is it silent?
+- Likely touches: `studyfrog-store` (move and restore on disk, expiry), `studyfrog-core` (the deletion date), the
+  rehearsal and stack queues (exclude trashed items), `studyfrog-ui` (a trash view and the delete and restore
+  actions), the control protocol.
