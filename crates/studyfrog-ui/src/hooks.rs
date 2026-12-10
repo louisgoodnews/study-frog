@@ -3,6 +3,8 @@
 use crate::effect::Effect;
 use crate::state::{Notice, State};
 
+mod errors;
+
 /// Run `step` for `msg` and follow it with what the change makes necessary; the place the user was at before is
 /// noted for the history. The state is changed in place: nothing moves it on each message, and the loop runs again
 /// only when the step asks for a replay.
@@ -15,6 +17,7 @@ pub fn around(
     let mut all = Vec::new();
     loop {
         let before = state.notice.clone();
+        let before_errors = errors::shown(state);
         let there = crate::history::place_of(state);
         let reload = crate::library_ui::wants_reload(&msg);
         let visit = crate::editor_leave::visit(state);
@@ -22,6 +25,7 @@ pub fn around(
         crate::editor_leave::after(visit, state);
         all.extend(effects);
         all.extend(after(state, &before, reload));
+        errors::track(&before_errors, state);
         crate::history::record(state, there);
         all.extend(crate::appearance_ui::remember_screen(state));
         match state.replay.take() {

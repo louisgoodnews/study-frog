@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: an error raises an error toast as well as the red status-bar line or the dialog's message, so it is seen when those are out of view; the toast stays until dismissed (`TASK-0327`, `hooks/errors.rs`).
 - Added: the scripted frame-time visit (`scripts/bench-frame-time.sh`) measures the first-run wizard as a `wizard` row in `summary.txt` and `summary.csv`, moving only between the wizard's steps; each pass closes its window through `ctl ui click "Exit StudyFrog"`, so no person is needed; the capture files the wizard's frames under `wizard` (`TASK-0376`, `control_state::capture_screen`).
 - Added: `scripts/measure/frame_sizes.py` prints the stack frame, copy count and demangled name of each function in the debug `studyfrog_ui` rlib, largest first, with a regex filter; prologue forms for Windows and Linux, unit tests in `scripts/measure` (`TASK-0342`, EPIC-086).
 - Added: the catalogue checks (`TASK-0372`, DEC-0052): key coverage and the 300-line cap for `.ftl` files (`scripts/i18n/check_catalogue.py`), Rust tests that every `.ftl` parses and every English message resolves without errors with the same `$arguments` in each language, a hand-written plural rule (`check_plurals.py`, 19 reviewed hits) and a ratchet on hard-coded UI literals (`check_literals.py`, 1,267 in 211 files), run as a new step of `scripts/check.sh`.
