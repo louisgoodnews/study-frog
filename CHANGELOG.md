@@ -45,6 +45,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- Changed: the rehearse setup (What, How, Review and its navigation row) spans the full window width instead of a centred 780-pixel column, using the shared `spanning_frame` (`TASK-0325`, `view/setup.rs`).
 - Changed: the UI literal counter (`scripts/i18n/check_literals.py`, `ui_forms.py`) counts the egui text forms (`weak`, `checkbox`, `collapsing`, `colored_label` and their siblings) and the `kit` helpers that take visible text, so the baseline rises once from 1,217 to 1,677 literals in 210 files and then only goes down (`TASK-0377`).
 - Changed: the Folders "N items in view" status pill spans the full width of the row; the shared `spanning_frame` helper in `view/kit_card.rs` draws any full-width panel (`TASK-0323`).
 - Changed: the families, browse and import groups' last 40 bridge calls are gone, and `update/bridge.rs` is deleted (`TASK-0382`, part of `TASK-0379`, DEC-0059, DEC-0060): every callee takes `&mut State`; the group chain sum on the Linux debug rlib falls from 5,294,560 to 108,488 bytes.

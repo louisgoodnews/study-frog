@@ -7,6 +7,7 @@ use crate::msg::Msg;
 use crate::setup::SetupStep;
 use crate::state::State;
 use crate::theme::palette_of;
+use crate::view::kit_card::spanning_frame;
 use crate::view::{gradient_panel, kit, setup_how, setup_review, setup_what};
 
 mod nav;
@@ -56,12 +57,12 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .show_separator_line(false)
         .frame(egui::Frame::new().inner_margin(egui::Margin::symmetric(0, 8)))
         .show(ui, |ui| {
-            kit::column(ui, kit::READING_WIDTH, |ui| navigation(state, ui, out));
+            spanning_frame(ui, egui::Frame::new(), |ui| navigation(state, ui, out));
         });
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])
         .show(ui, |ui| {
-            kit::column(ui, kit::READING_WIDTH, |ui| {
+            spanning_frame(ui, egui::Frame::new(), |ui| {
                 header(state, step, ui);
                 ui.add_space(8.0);
                 step_bar(state, step, ui, out);
