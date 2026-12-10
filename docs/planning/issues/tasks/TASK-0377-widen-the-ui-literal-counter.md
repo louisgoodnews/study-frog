@@ -2,8 +2,8 @@
 id: TASK-0377
 type: task
 title: "Widen the UI literal counter to the call forms it misses (weak, checkbox, collapsing, colored_label, kit helpers)"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 story: null
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [TASK-0372, TASK-0373, EPIC-087]
 duplicate_of: null
 references: [scripts/i18n/check_literals.py, scripts/i18n/literal-baseline.txt, docs/research/fluent-catalogue-strategy.md]
-commits: []
+commits: [519963a77fd28ddd0ee510e454ab8007d5764a8c]
 pull_requests: []
 labels: [localization, tooling]
 created: 2026-12-09
