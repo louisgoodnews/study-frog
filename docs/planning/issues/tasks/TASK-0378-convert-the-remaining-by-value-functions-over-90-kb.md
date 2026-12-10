@@ -2,8 +2,8 @@
 id: TASK-0378
 type: task
 title: "Convert the remaining by-value functions over 90 KB and the bridge callees to in-place updates"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 story: null
 milestone: null
@@ -16,7 +16,7 @@ commits: [8b68cffd]
 pull_requests: []
 labels: [windows, ui, perf]
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # TASK-0378: Convert the remaining by-value functions over 90 KB and the bridge callees to in-place updates
@@ -40,7 +40,7 @@ at 2026-12-09 (DEC-0060):
 - [x] Each function above has an in-place path (`&mut State`, returning effects) with a frame of 10,000 bytes or less
       (`scripts/measure/frame_sizes.py`, Linux debug rlib, DEC-0060); the by-value wrapper goes once its last
       by-value caller is gone
-- [ ] OPEN (moved to TASK-0379): the bridge instances (`update::bridge::in_place`) on the planner and rehearsal chains are replaced by direct
+- [x] Done in TASK-0379 (611ed898, closed as c5f0bdb6): the bridge is gone (moved to TASK-0379): the bridge instances (`update::bridge::in_place`) on the planner and rehearsal chains are replaced by direct
       in-place calls where the callee is converted; DEC-0059 gets a dated note
 - [x] No new function is over 100,000 bytes; no touched file is over 150 lines (scripts/source/baseline.txt may only go down)
 - [x] `cargo test -p studyfrog-ui` passes at least as many tests as before (1,257 passed at TASK-0346)
@@ -48,7 +48,7 @@ at 2026-12-09 (DEC-0060):
 
 ## Resolution
 
-Open: the seven functions are done (8b68cffd), tests and gate pass, but 67 bridge call sites remain (75 before, 8 removed), and the rehearsal chain keeps its bridges. The remaining bridge work is TASK-0379. Planner chain 212,056 -> 51,200 is not verified by a sum.
+Completed: the seven functions are in place (8b68cffd, frames 1,432 bytes or less). The bridge calls were removed by TASK-0379 (611ed898), which deleted `bridge.rs`. Tests: 1,257 passed, 0 failed. The planner chain figure (212,056 to 51,200 bytes) in the earlier notes was not verified by a sum.
 
 ## Notes
 
