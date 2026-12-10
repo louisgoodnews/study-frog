@@ -2,8 +2,8 @@
 id: TASK-0327
 type: task
 title: "Errors should show an error toast notification"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 story: null
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: []
 duplicate_of: null
 references: []
-commits: []
+commits: [133d7aebe5398e9e599e532992aeafc364a9a914]
 pull_requests: []
 labels: [ui, errors]
 created: 2026-12-04
@@ -29,13 +29,13 @@ even when the status bar or dialog is out of view.
 
 ## Definition of done
 
-- [ ] Errors raise an error toast with the message and a dismiss action
-- [ ] Unit tests cover the error-to-toast path
-- [ ] `scripts/check.sh` passes
+- [x] Errors raise an error toast with the message and a dismiss action
+- [x] Unit tests cover the error-to-toast path
+- [x] `scripts/check.sh` passes
 
 ## Resolution
 
-When closed: what was delivered, with links to commits or PRs. When dropped: why.
+Delivered in 133d7aeb: each error on screen (status-bar line, Create and PDF export dialog errors) raises an error toast with the message and a dismiss action, through `hooks/errors.rs` and the existing toast list. Tests: `tests/error_toast.rs`. studyfrog-ui: 1,261 passed, 0 failed (1,257 before). Gate: `scripts/check.sh` passed. Not covered: inline page errors outside those dialogs (about 40 `error` fields), and an identical error that stays on screen raises no second toast.
 
 ## Notes
 
