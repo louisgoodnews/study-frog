@@ -31,6 +31,10 @@ As a user, I want to delete items and restore them later, so that a deletion I r
       and disappears from its stack, folder and rehearsal queues
 - [ ] Given an item in `.trash`, when I restore it, then it returns to its original place with its content, links and
       history unchanged
+- [ ] Given a stack, when I delete it, then the stack and every item in it move into `.trash` together, and restoring
+      the stack brings all of them back
+- [ ] Given a question, when I delete it, then its related items move into `.trash` together with it, and restoring
+      it brings them back (which items count as related is open, see Notes)
 - [ ] Given an item in `.trash` for 30 days, when the app checks the trash, then the item is deleted for good
 - [ ] Given I choose to empty the trash, when I confirm, then every item in `.trash` is deleted for good at once
 - [ ] Given a vault, when I open the trash view, then I see each item with its deletion date and the days left before
@@ -48,7 +52,9 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
 - Requested by the owner on 2026-12-10: "delete and restore items; StudyFrog keeps a `.trash` dir in a vault and
   auto-deletes after 30 days or on clicking the button".
 - Open for the owner before work starts:
-  - Which kinds of item go to the trash: notes, cards, questions, or also stacks (with all their items)?
+  - Deleting a stack takes all its items with it (owner, 2026-12-10). Which items count as "related" to a question is
+    not yet decided: its answers and review history, the notes it is linked to, or the card it was made from?
+  - Which kinds of item go to the trash on their own: notes, cards, questions?
   - "or on clicking the button": is that a button that empties the whole trash, or a per-item delete that skips the 30
     days? The criteria above assume an empty-trash button and a per-item delete that is permanent.
   - Are the 30 days counted from deletion, and does the app check on start-up, on a timer, or both?
