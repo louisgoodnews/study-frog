@@ -15,6 +15,7 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, planning checks via `scripts/planning/planning.py`).
 
 ## Active work (2026-12-09)
+- **Full-width panels (TASK-0323, done 2026-12-10):** the Folders status pill spans the row through the shared `spanning_frame` helper (`view/kit_card.rs`) that TASK-0324 and later folders tasks reuse; commit `aecd8bed`.
 - **Next (2026-12-09):** agents run TASK-0342 (frame-size script) and TASK-0374 (bidi and script fonts spike). Waiting on the owner: DEC-0054 and ADR 0019 (TASK-0371), DEC-0055 (TASK-0373), the TASK-0370 lookup bench and the TASK-0373 wizard frame time on `homebox-ref` (the latter needs TASK-0376 first). New: STORY-0326 (hint field, DEC-0056 and DEC-0057), TASK-0377 (wider literal counter).
 - **Remaining large frames in place (TASK-0378, done 2026-12-09):** the seven by-value functions over 90 KB take `&mut State` (each 1,432 bytes or less, Linux, DEC-0060); eight bridge instances removed; the next largest by-value frames are `folders_ui::open`, `canvas::ui::update` and `library_ui::update` (about 81 KB each).
 - **UI literal counter (TASK-0377, done 2026-12-10):** the ratchet counts the egui text forms and the `kit` helpers it missed; the baseline rises once from 1,217 to 1,677 literals in 210 files and then only goes down; the wizard files still count zero.

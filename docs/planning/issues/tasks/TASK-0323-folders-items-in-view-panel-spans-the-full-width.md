@@ -2,8 +2,8 @@
 id: TASK-0323
 type: task
 title: "Folders: the 'x items in view' panel should span the full width"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 story: null
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [EPIC-074]
 duplicate_of: null
 references: [crates/studyfrog-ui/src/view/folders/status.rs]
-commits: []
+commits: [aecd8bed]
 pull_requests: []
 labels: [ui, folders]
 created: 2026-12-04
@@ -40,7 +40,11 @@ centred as the design decides, and keep the selected-item variant ("... selected
 
 ## Resolution
 
-When closed: what was delivered, with links to commits or PRs. When dropped: why.
+Delivered in `aecd8bed`. The status pill in `view/folders/status.rs` now draws through the shared helper
+`spanning_frame` in `view/kit_card.rs` (public as `view::kit_card::spanning_frame`): it makes a frame as wide as the row
+it sits in. TASK-0324 and the other full-width folders tasks reuse that helper. Layout test:
+`tests/kit_card_spanning.rs` (the frame's width equals the row's width for short and long text). Other panels are unchanged.
+The full gate passed (3,209 tests across the workspace, 0 failed); the studyfrog-ui count is 1,261 before the change plus the one new test.
 
 ## Notes
 

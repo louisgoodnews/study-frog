@@ -95,5 +95,4 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 87 | [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) | Hovering the focus timer shows two hints | bug | low | minor | open | - |
 | 88 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
 | 89 | [GAP-008](issues/gaps/GAP-008-app-run-loop.md) | The app group only greets; there is no run loop to drive | gap | low | - | open | - |
-| 90 | [TASK-0323](issues/tasks/TASK-0323-folders-items-in-view-panel-spans-the-full-width.md) | Folders: the 'x items in view' panel should span the full width | task | low | - | in-progress | - |
-| 91 | [TASK-0324](issues/tasks/TASK-0324-items-empty-state-fills-and-centres.md) | Items: the 'No items here yet' panel should fill the space and centre its text | task | low | - | backlog | - |
+| 90 | [TASK-0324](issues/tasks/TASK-0324-items-empty-state-fills-and-centres.md) | Items: the 'No items here yet' panel should fill the space and centre its text | task | low | - | backlog | - |
