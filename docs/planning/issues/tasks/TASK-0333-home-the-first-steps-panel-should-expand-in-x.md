@@ -2,7 +2,7 @@
 id: TASK-0333
 type: task
 title: "Home: the 'first steps' panel should expand in X"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 story: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-10
 ---
 
 # TASK-0333: Home: the 'first steps' panel should expand in X
