@@ -10,7 +10,7 @@ use studyfrog_report::fatigue::{FatigueReport, PaceBucket, pace_rate};
 use crate::explorer_ui::ExplorerMsg;
 use crate::msg::Msg;
 use crate::state::State;
-use crate::view::kit::{self, READING_WIDTH};
+use crate::view::kit;
 use crate::view::report_rows::{DetailRow, detail_rows};
 
 const WEEKDAYS: [&str; 7] = [
@@ -80,7 +80,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     };
     let chrono = with_windows(a.chronotype.clone(), min);
     egui::ScrollArea::vertical().show(ui, |ui| {
-        kit::column(ui, READING_WIDTH, |ui| {
+        crate::view::kit_card::spanning_frame(ui, egui::Frame::new(), |ui| {
             clock(&chrono, min, ui, out);
             ui.add_space(16.0);
             fatigue(&a.fatigue, ui);

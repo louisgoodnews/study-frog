@@ -77,7 +77,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         return;
     }
     egui::ScrollArea::vertical().show(ui, |ui| {
-        crate::view::kit::column(ui, crate::view::kit::READING_WIDTH, |ui| {
+        crate::view::kit_card::spanning_frame(ui, egui::Frame::new(), |ui| {
             crate::view::home_hero::card(ui, |ui| {
                 ui.set_width(ui.available_width());
                 for r in shown {

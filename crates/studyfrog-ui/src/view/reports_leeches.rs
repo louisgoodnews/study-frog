@@ -9,7 +9,7 @@ use studyfrog_service::analytics_leech::{LeechRow, PairRow};
 use crate::explorer_ui::ExplorerMsg;
 use crate::msg::Msg;
 use crate::state::State;
-use crate::view::kit::{self, READING_WIDTH};
+use crate::view::{kit, kit_card};
 
 fn reason(r: LeechReason) -> &'static str {
     match r {
@@ -151,9 +151,9 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         return;
     };
     let leeches: Vec<&LeechRow> = r.analytics.leeches.iter().collect();
-    let pairs: Vec<&PairRow> = r.analytics.pairs.iter().collect();
+    let pair: Vec<&PairRow> = r.analytics.pairs.iter().collect();
     egui::ScrollArea::vertical().show(ui, |ui| {
-        kit::column(ui, READING_WIDTH, |ui| lists(&leeches, &pairs, ui, out));
+        kit_card::spanning_frame(ui, egui::Frame::new(), |ui| lists(&leeches, &pair, ui, out));
     });
 }
 

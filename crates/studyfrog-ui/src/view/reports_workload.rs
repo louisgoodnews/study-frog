@@ -8,7 +8,7 @@ use studyfrog_service::analytics_plan::Plan;
 use crate::explorer_ui::ExplorerMsg;
 use crate::msg::Msg;
 use crate::state::State;
-use crate::view::kit::{self, READING_WIDTH};
+use crate::view::kit;
 use crate::view::report_rows::{DetailRow, detail_rows};
 
 /// The horizons offered.
@@ -147,7 +147,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     };
     let plan = &r.analytics.plan;
     egui::ScrollArea::vertical().show(ui, |ui| {
-        kit::column(ui, READING_WIDTH, |ui| {
+        crate::view::kit_card::spanning_frame(ui, egui::Frame::new(), |ui| {
             forecast(plan, state, ui, out);
             kit::section(ui, "Exam pacer");
             if plan.pacers.is_empty() {

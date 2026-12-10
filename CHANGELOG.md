@@ -45,6 +45,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- Changed: the Reports tabs (Memory, Familiarity, Calibration, Cognitive, Runs, Habits, Leeches, Workload, Bio) use the full width of their tab instead of a centred 780-pixel column, through the shared `spanning_frame` (`TASK-0328`, `view/reports*.rs`).
 - Changed: the Homework timetable card, and the empty-list card, fill the window's height instead of their content's height, using the shared `filling_frame` (the vertical sibling of `spanning_frame`) in `view/kit_card.rs` (`TASK-0326`, `view/homework.rs`).
 - Changed: the rehearse setup (What, How, Review and its navigation row) spans the full window width instead of a centred 780-pixel column, using the shared `spanning_frame` (`TASK-0325`, `view/setup.rs`).
 - Changed: the UI literal counter (`scripts/i18n/check_literals.py`, `ui_forms.py`) counts the egui text forms (`weak`, `checkbox`, `collapsing`, `colored_label` and their siblings) and the `kit` helpers that take visible text, so the baseline rises once from 1,217 to 1,677 literals in 210 files and then only goes down (`TASK-0377`).

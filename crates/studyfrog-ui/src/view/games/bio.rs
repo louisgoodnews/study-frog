@@ -120,7 +120,7 @@ pub fn draw_bio_report(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
     let p = palette_of(ui);
     ui.add_space(6.0);
-    kit::column(ui, kit::READING_WIDTH, |ui| {
+    crate::view::kit_card::spanning_frame(ui, egui::Frame::new(), |ui| {
         crate::view::home_hero::card(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.label(text(ui, "Quick log", Tier::Heading).strong());

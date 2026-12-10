@@ -28,7 +28,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, _out: &mut Vec<Msg>) {
     };
     let p = &reports.cognitive;
     egui::ScrollArea::vertical().show(ui, |ui| {
-        kit::column(ui, kit::READING_WIDTH, |ui| {
+        crate::view::kit_card::spanning_frame(ui, egui::Frame::new(), |ui| {
             ui.label(format!(
                 "{} reviews in the history, {} with answer timing.",
                 p.answers, p.timed

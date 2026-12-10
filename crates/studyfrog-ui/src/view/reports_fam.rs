@@ -70,7 +70,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         return;
     };
     egui::ScrollArea::vertical().show(ui, |ui| {
-        crate::view::kit::column(ui, crate::view::kit::READING_WIDTH, |ui| {
+        crate::view::kit_card::spanning_frame(ui, egui::Frame::new(), |ui| {
             spread(&b.familiarity, ui);
             ui.add_space(16.0);
             groups("By stack", &b.familiarity.stacks, ui, out);

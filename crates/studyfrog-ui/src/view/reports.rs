@@ -11,7 +11,7 @@ use crate::explorer_ui::ReportTab;
 use crate::msg::Msg;
 use crate::state::State;
 use crate::view::home_hero;
-use crate::view::kit::{self, BarRow, READING_WIDTH};
+use crate::view::kit::{self, BarRow};
 use crate::view::reports_header;
 
 fn seconds(ms: u32) -> String {
@@ -75,7 +75,7 @@ fn memory(state: &State, ui: &mut egui::Ui) {
         ui.label("There are no reviews yet. Rehearse a few items and come back.");
     }
     egui::ScrollArea::vertical().show(ui, |ui| {
-        kit::column(ui, READING_WIDTH, |ui| {
+        crate::view::kit_card::spanning_frame(ui, egui::Frame::new(), |ui| {
             retention(r, ui);
             crate::view::reports_survival::draw(&r.analytics.survival, ui);
             ui.add_space(16.0);

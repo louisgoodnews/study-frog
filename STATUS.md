@@ -15,6 +15,7 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, planning checks via `scripts/planning/planning.py`).
 
 ## Active work (2026-12-09)
+- **Reports tabs full width (TASK-0328, in progress 2026-12-10):** the report tabs' content uses the shared `spanning_frame` instead of the centred 780-pixel column; the layout test is in `tests/reports_tabs_spanning.rs`. Screenshot check at phone and desktop widths is still open.
 - **Homework panels fill the height (TASK-0326, in progress 2026-12-10):** the timetable card and the empty-list card use the shared `filling_frame` (`view/kit_card.rs`, the vertical sibling of `spanning_frame`); the layout test is in `tests/kit_card_filling.rs`; screenshots at phone and desktop widths are still open; 1,264 UI tests pass.
 - **Rehearse setup full width (TASK-0325, in progress 2026-12-10):** the setup's body and navigation row use the shared `spanning_frame` instead of the centred 780-pixel column; the layout test is in `tests/rehearse_setup_spanning.rs`. Screenshot check at phone and desktop widths is still open.
 - **Full-width panels (TASK-0323, done 2026-12-10):** the Folders status pill spans the row through the shared `spanning_frame` helper (`view/kit_card.rs`) that TASK-0324 and later folders tasks reuse; commit `aecd8bed`.
