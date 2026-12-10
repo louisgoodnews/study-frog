@@ -2,7 +2,7 @@
 id: TASK-0324
 type: task
 title: "Items: the 'No items here yet' panel should fill the space and centre its text"
-status: backlog
+status: in-progress
 resolution: null
 priority: low
 story: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui, items]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-10
 ---
 
 # TASK-0324: Items: the 'No items here yet' panel should fill the space and centre its text
