@@ -2,7 +2,7 @@
 id: TASK-0326
 type: task
 title: "Homework: the two panels should expand in Y"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 story: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-10
 ---
 
 # TASK-0326: Homework: the two panels should expand in Y
@@ -33,6 +33,19 @@ Area: `crates/studyfrog-ui/src/view/homework*`. Use the same full-width layout a
 - [ ] Unit and integration tests added or updated where the layout is testable
 - [ ] `scripts/check.sh` passes
 - [ ] Screenshots checked at phone and desktop widths
+
+## Notes
+
+- Helper for later tasks (TASK-0328 to TASK-0333): `studyfrog_ui::view::kit_card::filling_frame` in
+  `crates/studyfrog-ui/src/view/kit_card.rs`, the vertical sibling of `spanning_frame` (TASK-0323). It makes the
+  frame as tall as the space left in its column (`ui.available_height()`), and keeps the content's height when the
+  column has no bound (inside a scroll area). A panel that must fill the window uses it with `spanning_frame`
+  for the width when needed.
+- The card look is `view/home_hero.rs::card_filling`, which shares its frame with `card`.
+- Applied to the timetable card (right column) and the empty-list card (left column) of the side-by-side layout.
+  The stacked layout below 640 px is unchanged. The list rows already filled the height inside their scroll area.
+- Test: `crates/studyfrog-ui/tests/kit_card_filling.rs` proves the frame's height equals the column's height for
+  short and long text.
 
 ## Resolution
 

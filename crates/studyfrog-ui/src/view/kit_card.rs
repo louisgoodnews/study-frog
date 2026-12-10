@@ -128,3 +128,21 @@ pub fn spanning_frame<R>(
         add(ui)
     })
 }
+
+/// A frame as tall as the space left in its column, so a panel fills the height of the window (TASK-0326). The
+/// frame's outer rect is the available height, and `add` lays out the content inside it. The sibling of
+/// `spanning_frame` for the vertical axis: a panel that must fill the row and the column uses both. A column with no
+/// height bound (inside a scroll area) keeps its content's height.
+pub fn filling_frame<R>(
+    ui: &mut egui::Ui,
+    frame: Frame,
+    add: impl FnOnce(&mut egui::Ui) -> R,
+) -> egui::InnerResponse<R> {
+    frame.show(ui, |ui| {
+        let height = ui.available_height();
+        if height.is_finite() {
+            ui.set_min_height(height);
+        }
+        add(ui)
+    })
+}

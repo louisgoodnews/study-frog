@@ -199,7 +199,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// The timetable of the lessons, on a card of its own beside the list (its layout is the Calendar's).
 fn timetable_card(state: &State, ui: &mut egui::Ui) {
-    home_hero::card(ui, |ui| {
+    home_hero::card_filling(ui, |ui| {
         ui.set_width(ui.available_width());
         timetable_panel(state, ui);
     });
@@ -214,7 +214,7 @@ fn list(
     out: &mut Vec<Msg>,
 ) {
     if items.is_empty() {
-        home_hero::card(ui, |ui| {
+        home_hero::card_filling(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.label("Nothing here yet.");
         });

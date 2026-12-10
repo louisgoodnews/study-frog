@@ -13,6 +13,7 @@ use crate::state::Screen;
 use crate::theme::palette_of;
 use crate::theme::style::{CARD_RADIUS, style_of};
 use crate::theme_space::rhythm_of;
+use crate::view::kit_card::filling_frame;
 use crate::view::{gradient_panel, kit};
 use ring::ring_card;
 
@@ -20,13 +21,22 @@ const HEADLINE_HEIGHT: f32 = 220.0;
 
 /// A card in the redesign style: the surface fill, the outline and the card radius.
 pub(super) fn card(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
+    card_frame(ui).show(ui, add);
+}
+
+/// The same card, as tall as the space left in its column (TASK-0326): a panel that fills the window's height.
+pub(super) fn card_filling(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
+    filling_frame(ui, card_frame(ui), add);
+}
+
+/// The frame of a redesign card: the surface fill, the outline, the card radius and the card padding.
+fn card_frame(ui: &egui::Ui) -> egui::Frame {
     let s = style_of(&palette_of(ui));
     egui::Frame::new()
         .fill(s.card)
         .stroke(Stroke::new(1.0, s.card_edge))
         .corner_radius(CARD_RADIUS)
         .inner_margin(rhythm_of(ui).card.round() as i8)
-        .show(ui, add);
 }
 
 /// The headline (left) and the statistic ring (right), sharing one row.
