@@ -38,6 +38,10 @@ Area: `crates/studyfrog-ui/src/view/achievements.rs`. Use the same full-width la
 - [ ] `scripts/check.sh` passes
 - [ ] Screenshots checked at phone and desktop widths
 
+## Notes
+
+- Research: docs/research/ui-layout-open-problems.md#task-0329
+
 ## Resolution
 
 When closed: what was delivered, with links to commits or PRs. When dropped: why.

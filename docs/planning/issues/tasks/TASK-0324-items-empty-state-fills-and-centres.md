@@ -44,5 +44,7 @@ When closed: what was delivered, with links to commits or PRs. When dropped: why
 
 ## Notes
 
+- Research: docs/research/ui-layout-open-problems.md#task-0324
+
 Same kind of layout fix as TASK-0323 (Folders status panel). Verify with a screenshot of the Items view when
 the list is empty, at phone and desktop widths.

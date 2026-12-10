@@ -34,6 +34,10 @@ Area: `crates/studyfrog-ui/src/view/prompts*`. Use the same full-width layout as
 - [ ] `scripts/check.sh` passes
 - [ ] Screenshots checked at phone and desktop widths
 
+## Notes
+
+- Research: docs/research/ui-layout-open-problems.md#task-0330
+
 ## Resolution
 
 When closed: what was delivered, with links to commits or PRs. When dropped: why.
