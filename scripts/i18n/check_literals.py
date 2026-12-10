@@ -2,7 +2,7 @@
 """Ratchet on hard-coded UI strings (TASK-0372, DEC-0052 section 6.2, DEC-0022).
 
 A string literal in a UI call position should come from the catalogue. This script counts them
-per file in crates/*/src/**/*.rs with CALL below, and compares with `literal-baseline.txt`:
+per file in crates/*/src/**/*.rs with the call forms of ui_forms.py, and compares with `literal-baseline.txt`:
 - a file may not have more literals than its baseline entry; a file without an entry has allowance 0;
 - an entry above the current count is stale and fails, so the baseline only goes down;
 - `--write` lowers the baseline to the current counts (it never raises an entry). With no
@@ -20,15 +20,12 @@ Standard library only.
 from __future__ import annotations
 
 import pathlib
-import re
 import sys
 
 from catalogue import ROOT
+from ui_forms import count_literals
 
 BASELINE = pathlib.Path(__file__).with_name("literal-baseline.txt")
-# A UI call whose first argument is a string literal: `.label("x")`, `RichText::new("x")`, ...
-CALL = re.compile(r'\.(?:label|button|heading|on_hover_text|hint_text|selectable_label|small)\(\s*"'
-                  r'|RichText::new\(\s*"')
 HEADER = (
     "# Hard-coded UI literals per file (TASK-0372, DEC-0052 section 6.2). Written by",
     "# scripts/i18n/check_literals.py --write. Never raise an entry; a file may only go down.",
@@ -39,7 +36,7 @@ def counts(root: pathlib.Path = ROOT) -> dict:
     """Map each `crates/*/src` `.rs` file with UI literals to its number of them."""
     found = {}
     for path in sorted(root.glob("crates/*/src/**/*.rs")):
-        hits = len(CALL.findall(path.read_text(encoding="utf-8")))
+        hits = count_literals(path.read_text(encoding="utf-8"))
         if hits:
             found[path.relative_to(root).as_posix()] = hits
     return found

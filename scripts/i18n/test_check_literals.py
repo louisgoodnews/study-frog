@@ -2,16 +2,17 @@ import pathlib
 import tempfile
 import unittest
 
-from check_literals import CALL, counts, load, lowered, problems, save
+from check_literals import counts, load, lowered, problems, save
+from ui_forms import count_literals
 
 
 class CallTests(unittest.TestCase):
     def test_matches_ui_call_positions(self):
         text = 'ui.label("x"); ui.button("y"); RichText::new("z"); .on_hover_text("h");\n .hint_text("p")'
-        self.assertEqual(len(CALL.findall(text)), 5)
+        self.assertEqual(count_literals(text), 5)
 
     def test_ignores_calls_with_no_literal(self):
-        self.assertEqual(CALL.findall("ui.label(text); ui.button(label_for(x))"), [])
+        self.assertEqual(count_literals("ui.label(text); ui.button(label_for(x))"), 0)
 
 
 class RatchetTests(unittest.TestCase):
