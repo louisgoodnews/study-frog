@@ -2,7 +2,7 @@
 id: TASK-0379
 type: task
 title: "Remove the remaining update::bridge::in_place calls so the dispatch groups stop carrying about 54 KB each"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 story: null
@@ -23,7 +23,7 @@ updated: 2026-12-10
 
 ## Description
 
-`update::bridge::in_place` (DEC-0059) still has 67 call sites in `studyfrog_ui` (75 before TASK-0378). Each bridged
+`update::bridge::in_place` (DEC-0059) still has 56 call sites in `studyfrog_ui` (plus 11 `use super::bridge::in_place;` imports; the earlier figure of 67 counted both). Before TASK-0378 there were 75 uses counted the same way. Each bridged
 group arm adds one `in_place` instance of about 54 KB to the chain, and the rehearsal group keeps all of its
 bridges. Remove each call by converting its callee to `&mut State` (in place), the same way TASK-0378 did for the
 seven functions, and delete `bridge.rs` when nothing calls it.
@@ -42,5 +42,7 @@ When closed: the bridge call count before and after, the chain sums and the test
 
 ## Notes
 
-- Follow-up to TASK-0378, which left 67 bridge calls and kept the rehearsal group's bridges.
+- Follow-up to TASK-0378, which left 56 bridge call sites and kept the rehearsal group's bridges.
 - Work one callee at a time; build and test after each.
+- Baseline (2026-12-10): 1,257 passed, 0 failed. Call sites: browse 2, families_a 5, families_b 3, families_c 6, families_d 6, families_e 5, families_f 7, families_g 4, import 3, rehearsal 5, vault 10. Many callees are thin by-value wrappers; home_ui, nav, setup and speech_choice need struct-update rewrites and their by-value callers changed too.
+- Attempt 1 (agent, 2026-12-10) converted nothing: the scope needs several build and test cycles. Split it by group (rehearsal first, then vault, then families_a to g) in separate runs.
