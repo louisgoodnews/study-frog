@@ -2,8 +2,8 @@
 id: TASK-0379
 type: task
 title: "Remove the remaining update::bridge::in_place calls so the dispatch groups stop carrying about 54 KB each"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 story: null
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [TASK-0378, TASK-0345, EPIC-086, BUG-0064]
 duplicate_of: null
 references: [docs/decisions/DEC-0059-bridge-by-value-updates-in-the-dispatch-spine.md, scripts/measure/frame_sizes.py]
-commits: []
+commits: [4d49cecd, 81115062, 611ed898]
 pull_requests: []
 labels: [windows, ui, perf]
 created: 2026-12-10
@@ -30,17 +30,19 @@ seven functions, and delete `bridge.rs` when nothing calls it.
 
 ## Definition of done
 
-- [ ] `update::bridge::in_place` has no callers (or each remaining caller is recorded with the reason in the Notes)
-- [ ] Each group function's frame, and the rehearsal chain, measured with `scripts/measure/frame_sizes.py`
-      (Linux debug rlib, DEC-0060), before and after; the chain sums are recorded
-- [ ] `cargo test -p studyfrog-ui` passes at least as many tests as before (1,257 passed)
-- [ ] `scripts/check.sh` passes; CHANGELOG names TASK-0379
+- [x] `update::bridge::in_place` has no callers: `update/bridge.rs` and its docs page are deleted (TASK-0382)
+- [x] Each group function's frame, and the rehearsal chain, measured with `scripts/measure/frame_sizes.py`
+      (Linux debug rlib, DEC-0060), before and after; the chain sums are recorded (TASK-0380, TASK-0381, TASK-0382)
+- [x] `cargo test -p studyfrog-ui` passes at least as many tests as before (1,257 passed)
+- [x] `scripts/check.sh` passes; CHANGELOG names TASK-0379 (its line for TASK-0382 names this task too)
 
 ## Resolution
 
-Split on 2026-12-10 into TASK-0380 (rehearsal, 5 sites), TASK-0381 (vault, 10 sites) and TASK-0382 (families, browse and import, 41 sites, then delete bridge.rs). This task closes when all three are done.
+Done. The three children are done: TASK-0380 (rehearsal, commit 4d49cecd), TASK-0381 (vault, commit 81115062) and TASK-0382 (families, browse and import, commit 611ed898, which also deletes `update/bridge.rs`).
 
-When closed: the bridge call count before and after, the chain sums and the test count. When dropped: why.
+- Call sites: 56 removed in total, as the planning count said: 6 by TASK-0380 (5 in rehearsal, 1 in vault), 10 by TASK-0381 (9 in vault, 1 in import) and 40 by TASK-0382. After 611ed898 none remain and `update/bridge.rs` is gone.
+- Chain sums, Linux debug rlib (DEC-0060): rehearsal 506,816 to 5,136 bytes (TASK-0380); vault 713,552 to 14,272 bytes (TASK-0381); families, browse and import 5,294,560 to 108,488 bytes (TASK-0382; 81,648 without the uncalled `nav::navigate`).
+- Tests: `cargo test -p studyfrog-ui` 1,257 passed, 0 failed, at every step.
 
 ## Notes
 
