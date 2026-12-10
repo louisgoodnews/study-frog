@@ -9,6 +9,7 @@ pub mod match_ui;
 pub mod mock_exam;
 pub mod reports;
 pub mod runs;
+pub mod scroll;
 pub mod views;
 
 use std::fs;

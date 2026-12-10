@@ -137,7 +137,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         } else {
             "No items match. Clear the search?"
         };
-        ui.label(text);
+        ui.centered_and_justified(|ui| ui.label(text));
         return;
     }
     let weak = palette_of(ui).text_weak;
