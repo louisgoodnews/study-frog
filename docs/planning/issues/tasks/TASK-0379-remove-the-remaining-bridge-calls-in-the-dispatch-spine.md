@@ -38,6 +38,8 @@ seven functions, and delete `bridge.rs` when nothing calls it.
 
 ## Resolution
 
+Split on 2026-12-10 into TASK-0380 (rehearsal, 5 sites), TASK-0381 (vault, 10 sites) and TASK-0382 (families, browse and import, 41 sites, then delete bridge.rs). This task closes when all three are done.
+
 When closed: the bridge call count before and after, the chain sums and the test count. When dropped: why.
 
 ## Notes
