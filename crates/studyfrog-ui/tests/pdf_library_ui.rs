@@ -134,8 +134,8 @@ fn the_stack_page_shows_its_pdfs_with_page_counts_and_the_home_page_lists_them()
     h.run_steps(2);
     assert!(h.query_by_label("Add PDF ...").is_some());
     assert!(h.query_by_label_contains("(3 pages)").is_some());
-    let link = h.get_by_label_contains("(3 pages)");
-    link.click();
+    common::scroll::wheel_down(&mut h, -400.0);
+    h.get_by_label_contains("(3 pages)").click();
     h.run_steps(2);
     assert_eq!(
         h.state().0.state.pdf.as_ref().unwrap().path,
