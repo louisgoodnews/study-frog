@@ -31,14 +31,7 @@ pub(crate) fn fail(state: &mut State, text: String) -> Vec<Effect> {
 }
 
 /// Open a PDF file in the viewer.
-pub fn open(state: State, path: String, page: usize) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = open_in_place(&mut state, path, page);
-    (state, fx)
-}
-
-/// [`open`] applied in place.
-pub(crate) fn open_in_place(state: &mut State, path: String, page: usize) -> Vec<Effect> {
+pub fn open(state: &mut State, path: String, page: usize) -> Vec<Effect> {
     let mut effects = crate::nav::navigate_in_place(state, Screen::Pdf);
     if state.screen != Screen::Pdf {
         return effects;
@@ -99,16 +92,15 @@ pub(crate) fn zoom_step(view: &PdfView, up: bool) -> Zoom {
     Zoom::Percent(next.unwrap_or(now))
 }
 
-/// Handle the viewer's messages. The opening, closing, split and the sub-module calls go by value here; the rest are
+/// Handle the viewer's messages. The opening, closing, split and the sub-module calls are made here; the rest are
 /// applied in place.
-pub fn update(state: State, msg: PdfMsg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, msg: PdfMsg) -> Vec<Effect> {
     match msg {
         PdfMsg::Open(path, p) => open(state, path, p),
-        PdfMsg::Close => crate::nav::navigate(State { pdf: None, ..state }, Screen::Library),
-        m => {
-            let mut state = state;
-            let fx = apply::apply(&mut state, m);
-            (state, fx)
+        PdfMsg::Close => {
+            state.pdf = None;
+            crate::nav::navigate_in_place(state, Screen::Library)
         }
+        m => apply::apply(state, m),
     }
 }

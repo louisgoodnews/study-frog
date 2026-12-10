@@ -4,11 +4,12 @@
 
 use studyfrog_service::scripting::config::Access;
 use studyfrog_service::scripting::jobs::JobRow;
-use studyfrog_ui::console_ui::jobs::{JobsEffect, JobsMsg, Loaded, update};
+use studyfrog_ui::console_ui::jobs::{JobsEffect, JobsMsg, Loaded};
 use studyfrog_ui::console_ui::{ConsoleEffect, ConsoleMsg};
-use studyfrog_ui::effect::Effect;
-use studyfrog_ui::modal::Modal;
-use studyfrog_ui::state::State;
+use studyfrog_ui::{effect::Effect, modal::Modal, state::State};
+
+mod common;
+use common::jobs::update;
 
 fn job(name: &str) -> JobRow {
     JobRow {
@@ -75,7 +76,6 @@ fn edits_make_the_form_dirty_and_a_save_asks_for_the_checked_write() {
     assert!(!e.rows[0].enabled);
     assert_eq!(e.rows[0].schedule, "30 8 * * mon-fri");
     assert_eq!(e.rows[0].on, vec!["vault_opened".to_owned()]);
-
     let (state, fx) = update(state, JobsMsg::Save);
     assert!(
         matches!(&fx[..], [Effect::Console(ConsoleEffect::Jobs(JobsEffect::Save(rows, python)))] if rows.len() == 1 && python == "python3")

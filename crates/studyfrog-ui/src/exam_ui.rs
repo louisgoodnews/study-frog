@@ -95,8 +95,7 @@ pub fn result_line(r: &ExamResult) -> String {
 }
 
 /// Handle exam messages.
-pub fn update(state: State, msg: ExamMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub fn update(state: &mut State, msg: ExamMsg) -> Vec<Effect> {
     let ExamMsg::Graded(uid, result) = msg;
     let Some(run) = state
         .rehearse
@@ -104,7 +103,7 @@ pub fn update(state: State, msg: ExamMsg) -> (State, Vec<Effect>) {
         .as_mut()
         .filter(|r| r.session.run.uid == uid)
     else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     run.exam.grading = false;
     match result {
@@ -113,7 +112,7 @@ pub fn update(state: State, msg: ExamMsg) -> (State, Vec<Effect>) {
                 p.note = result_line(&r);
             }
             run.exam.result = Some(r);
-            (state, Vec::new())
+            Vec::new()
         }
         Err(e) => {
             run.exam.error = Some(e.clone());
@@ -121,7 +120,7 @@ pub fn update(state: State, msg: ExamMsg) -> (State, Vec<Effect>) {
                 kind: NoticeKind::Error,
                 text: format!("Could not grade the exam: {e}"),
             });
-            (state, Vec::new())
+            Vec::new()
         }
     }
 }

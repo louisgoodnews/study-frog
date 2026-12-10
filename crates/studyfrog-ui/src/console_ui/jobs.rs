@@ -98,8 +98,7 @@ pub enum JobsMsg {
 }
 
 /// Open the editor: the dialog shows at once and the jobs are read.
-pub fn open(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub fn open(state: &mut State) -> Vec<Effect> {
     state.modal = Some(Modal::ScriptJobs(Box::new(JobsEditor {
         rows: Vec::new(),
         errors: Vec::new(),
@@ -114,27 +113,22 @@ pub fn open(state: State) -> (State, Vec<Effect>) {
         dirty: false,
         notice: Some("Reading the jobs…".into()),
     })));
-    (
-        state,
-        vec![Effect::Console(ConsoleEffect::Jobs(JobsEffect::Load))],
-    )
+    vec![Effect::Console(ConsoleEffect::Jobs(JobsEffect::Load))]
 }
 
 /// Apply a message to the job editor in the open dialog.
-pub fn update(state: State, m: JobsMsg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, m: JobsMsg) -> Vec<Effect> {
     if m == JobsMsg::Open {
         return open(state);
     }
-    let mut state = state;
     let asked = match state.modal.as_mut() {
         Some(Modal::ScriptJobs(e)) => apply(e, m),
         _ => Vec::new(),
     };
-    let effects = asked
+    asked
         .into_iter()
         .map(|a| Effect::Console(ConsoleEffect::Jobs(a)))
-        .collect();
-    (state, effects)
+        .collect()
 }
 
 fn apply(e: &mut JobsEditor, m: JobsMsg) -> Vec<JobsEffect> {

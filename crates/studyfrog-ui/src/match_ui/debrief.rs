@@ -119,13 +119,13 @@ pub fn missed_drill_uids(ms: &MatchUiState) -> Vec<Uid> {
 }
 
 /// Launches a practice-only active recall drill over the missed items from the completed round.
-pub fn drill_missed(state: State) -> (State, Vec<Effect>) {
+pub fn drill_missed(state: &mut State) -> Vec<Effect> {
     let Some(ms) = state.match_state.as_deref() else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     let uids = missed_drill_uids(ms);
     if uids.is_empty() || state.vault.is_none() {
-        return (state, Vec::new());
+        return Vec::new();
     }
     crate::reports::drill(state, uids)
 }

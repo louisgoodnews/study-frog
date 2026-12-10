@@ -115,17 +115,13 @@ fn ask(state: &mut State, scope: Scope, period: Period) -> Vec<Effect> {
     vec![Effect::Reports(EffectReports::Explore { scope, period })]
 }
 
-/// Handle the explorer's messages. Practising and the retention change call the reports by value; the rest are
-/// applied in place by [`apply`].
-pub fn update(state: State, msg: ExplorerMsg) -> (State, Vec<Effect>) {
+/// Handle the explorer's messages. Practising and the retention change call the reports; the rest are
+/// applied by [`apply`].
+pub fn update(state: &mut State, msg: ExplorerMsg) -> Vec<Effect> {
     match msg {
         ExplorerMsg::Drill(items) => crate::reports::drill(state, items),
         ExplorerMsg::RetentionApplied(result) => crate::reports::retention_applied(state, result),
-        m => {
-            let mut state = state;
-            let fx = apply(&mut state, m);
-            (state, fx)
-        }
+        m => apply(state, m),
     }
 }
 

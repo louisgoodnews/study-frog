@@ -66,27 +66,13 @@ pub struct Feedback {
 }
 
 /// Handle a math-drill message.
-pub fn update(
-    state: crate::state::State,
-    msg: MathMsg,
-) -> (crate::state::State, Vec<crate::effect::Effect>) {
-    let state_in = state;
-    let drill = match msg {
-        MathMsg::Open => Some(new_drill(state_in.wall_ms as u64)),
+pub fn update(state: &mut crate::state::State, msg: MathMsg) -> Vec<crate::effect::Effect> {
+    state.rehearse.math = match msg {
+        MathMsg::Open => Some(new_drill(state.wall_ms as u64)),
         MathMsg::Close => None,
-        other => state_in.rehearse.math.clone().map(|d| apply(d, other)),
+        other => state.rehearse.math.clone().map(|d| apply(d, other)),
     };
-    let rehearse = crate::setup::Rehearse {
-        math: drill,
-        ..(*state_in.rehearse).clone()
-    };
-    (
-        crate::state::State {
-            rehearse: Box::new(rehearse),
-            ..state_in
-        },
-        Vec::new(),
-    )
+    Vec::new()
 }
 
 /// A fresh drill for `seed`.

@@ -102,16 +102,12 @@ fn error_notice(state: &mut State, text: String) {
     });
 }
 
-/// Handle the graph messages. A click opens the node's item by value; the rest are applied in place by [`apply`].
-pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
+/// Handle the graph messages, changing the state in place. A click opens the node's item; the rest are applied by [`apply`].
+pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
         Msg::Graph(MsgGraph::GraphClick(i)) => click(state, i),
-        Msg::Graph(m) => {
-            let mut state = state;
-            let fx = apply(&mut state, m);
-            (state, fx)
-        }
-        _ => (state, Vec::new()),
+        Msg::Graph(m) => apply(state, m),
+        _ => Vec::new(),
     }
 }
 
@@ -186,18 +182,14 @@ fn restart(g: &mut GraphState) {
     };
 }
 
-fn click(state: State, index: usize) -> (State, Vec<Effect>) {
+fn click(state: &mut State, index: usize) -> Vec<Effect> {
     let uid = state
         .graph
         .as_ref()
         .and_then(|g| g.graph.nodes.get(index))
         .map(|n| n.uid);
     match uid {
-        Some(uid) => {
-            let mut state = state;
-            let fx = crate::editor::update(&mut state, Msg::Browse(MsgBrowse::OpenItem(uid)));
-            (state, fx)
-        }
-        None => (state, Vec::new()),
+        Some(uid) => crate::editor::update(state, Msg::Browse(MsgBrowse::OpenItem(uid))),
+        None => Vec::new(),
     }
 }

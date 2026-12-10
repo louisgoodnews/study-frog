@@ -74,16 +74,11 @@ fn say(state: &mut State, kind: NoticeKind, text: String) {
     state.notice = Some(Notice { kind, text });
 }
 
-/// Handle the Prompts tab. The run steps call the run module by value and stay here; every other
-/// message is applied in place by [`apply`].
-pub fn update(state: State, msg: PromptsMsg) -> (State, Vec<Effect>) {
+/// Handle the Prompts tab. The run steps call the run module; every other message is applied by [`apply`].
+pub fn update(state: &mut State, msg: PromptsMsg) -> Vec<Effect> {
     match msg {
         PromptsMsg::Run(m) => crate::prompt_run::update(state, m),
-        other => {
-            let mut state = state;
-            let fx = apply(&mut state, other);
-            (state, fx)
-        }
+        other => apply(state, other),
     }
 }
 
@@ -113,7 +108,7 @@ fn apply(state: &mut State, msg: PromptsMsg) -> Vec<Effect> {
             picks.push((key.to_owned(), at));
             Vec::new()
         }
-        PromptsMsg::Run(_) => Vec::new(), // handled by update, which runs the run module by value
+        PromptsMsg::Run(_) => Vec::new(), // handled by update, which runs the run module
         PromptsMsg::Saved(Ok(Some(text))) => {
             say(state, NoticeKind::Info, text);
             Vec::new()

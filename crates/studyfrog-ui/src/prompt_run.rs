@@ -158,22 +158,20 @@ fn import_reply(state: &mut State) -> Vec<Effect> {
     }
 }
 
-fn open_import(state: State, path: String) -> (State, Vec<Effect>) {
+fn open_import(state: &mut State, path: String) -> Vec<Effect> {
     let steps = [
         TransferMsg::Open(Tab::Import, None),
         TransferMsg::Path(path),
         TransferMsg::Preview,
     ];
-    steps
-        .into_iter()
-        .fold((state, Vec::new()), |(state, mut all), step| {
-            let (state, more) = crate::transfer_ui::update(state, step);
-            all.extend(more);
-            (state, all)
-        })
+    let mut all = Vec::new();
+    for step in steps {
+        all.extend(crate::transfer_ui::update(state, step));
+    }
+    all
 }
 
-fn ask_to_fix(state: State) -> (State, Vec<Effect>) {
+fn ask_to_fix(state: &mut State) -> Vec<Effect> {
     let problems = state
         .transfer
         .preview
@@ -181,10 +179,9 @@ fn ask_to_fix(state: State) -> (State, Vec<Effect>) {
         .and_then(|p| p.csv.as_ref())
         .map(|c| c.problems.clone())
         .unwrap_or_default();
-    let mut state = state;
     if problems.is_empty() || state.prompt_run.convo.is_empty() {
-        failed(&mut state, "There is nothing to send back.");
-        return (state, Vec::new());
+        failed(state, "There is nothing to send back.");
+        return Vec::new();
     }
     let mut messages = state.prompt_run.convo.clone();
     messages.push(Message {
@@ -194,20 +191,16 @@ fn ask_to_fix(state: State) -> (State, Vec<Effect>) {
     state.prompt_run.outgoing = Some(messages);
     state.prompt_run.error = None;
     state.modal = None;
-    crate::nav::navigate(state, crate::state::Screen::Agent)
+    crate::nav::navigate_in_place(state, crate::state::Screen::Agent)
 }
 
-/// Handle the run. Opening the import and returning to the agent screen call other modules by value,
-/// so they stay here; every other step is applied in place by [`apply`].
-pub fn update(state: State, msg: PromptRunMsg) -> (State, Vec<Effect>) {
+/// Handle the run. Opening the import and returning to the agent screen call other modules; every other step
+/// is applied in place by [`apply`].
+pub fn update(state: &mut State, msg: PromptRunMsg) -> Vec<Effect> {
     match msg {
         PromptRunMsg::Written(Ok(path)) => open_import(state, path),
         PromptRunMsg::AskToFix => ask_to_fix(state),
-        other => {
-            let mut state = state;
-            let fx = apply(&mut state, other);
-            (state, fx)
-        }
+        other => apply(state, other),
     }
 }
 

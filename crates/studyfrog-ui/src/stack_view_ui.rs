@@ -89,17 +89,13 @@ fn notice(state: &mut State, kind: NoticeKind, text: String) {
 
 /// Handle a message of the stack page. The goals and the presentation steps call other modules by
 /// value and stay here; every other message is applied in place by [`apply`].
-pub fn update(state: State, msg: StackViewMsg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, msg: StackViewMsg) -> Vec<Effect> {
     match msg {
         StackViewMsg::GoalsSave => crate::stack_goals::save_goals(state),
         StackViewMsg::GoalsSaved(result) => crate::stack_goals::goals_saved(state, result),
         StackViewMsg::Presentation(m) => presentation::update(state, m),
         StackViewMsg::FormatSwitch(m) => format_switch::update(state, m),
-        other => {
-            let mut state = state;
-            let fx = apply(&mut state, other);
-            (state, fx)
-        }
+        other => apply(state, other),
     }
 }
 

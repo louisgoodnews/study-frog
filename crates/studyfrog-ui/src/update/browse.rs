@@ -1,6 +1,5 @@
 //! Browser, editor and graph messages. Opening an item is handled by the editor, the rest by the browser.
 
-use super::bridge::in_place;
 use crate::effect::Effect;
 use crate::msg::{Msg, MsgBrowse};
 use crate::state::State;
@@ -16,7 +15,7 @@ pub(super) fn browse_group(state: &mut State, msg: Msg) -> Vec<Effect> {
             | MsgBrowse::DraftEdited(..)
             | MsgBrowse::AddCardClicked
             | MsgBrowse::Created(_)),
-        ) => in_place(state, |s| crate::browse::update(s, Msg::Browse(m))),
+        ) => crate::browse::update(state, Msg::Browse(m)),
         Msg::Browse(
             m @ (MsgBrowse::OpenItem(_)
             | MsgBrowse::BacklinksLoaded(..)
@@ -33,5 +32,5 @@ pub(super) fn editor_group(state: &mut State, msg: Msg) -> Vec<Effect> {
 
 /// Graph messages: loading, frames, pan, zoom, hover and clicks.
 pub(super) fn graph_group(state: &mut State, msg: Msg) -> Vec<Effect> {
-    in_place(state, |s| crate::graph::update(s, msg))
+    crate::graph::update(state, msg)
 }

@@ -185,7 +185,7 @@ fn apply_round_action(ms: &mut MatchUiState, msg: &MatchMsg, now_ms: u32, seed: 
 }
 
 /// Top-level update handler for `Msg::Match`.
-pub fn update(mut state: State, msg: MatchMsg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, msg: MatchMsg) -> Vec<Effect> {
     let now_ms = (state.now * 1000.0) as u32;
     let seed = (state.wall_ms as u64) ^ ((now_ms as u64) << 16);
     let mut fx = Vec::new();
@@ -198,23 +198,23 @@ pub fn update(mut state: State, msg: MatchMsg) -> (State, Vec<Effect>) {
         }
         MatchMsg::StartFromVault => {
             state.screen = crate::state::Screen::Match;
-            fx = request_load(&mut state);
+            fx = request_load(state);
         }
-        MatchMsg::PairsLoaded(res) => load::apply_pairs_loaded(&mut state, res, now_ms, seed),
-        MatchMsg::EntriesLoaded(res) => load::apply_entries_loaded(&mut state, res, now_ms, seed),
+        MatchMsg::PairsLoaded(res) => load::apply_pairs_loaded(state, res, now_ms, seed),
+        MatchMsg::EntriesLoaded(res) => load::apply_entries_loaded(state, res, now_ms, seed),
         MatchMsg::SetScope(stack_folder) => {
             state
                 .match_state
                 .get_or_insert_with(|| Box::new(empty_match_ui(None, MatchFilter::DueFirst, true)))
                 .stack_path = stack_folder;
-            fx = request_load(&mut state);
+            fx = request_load(state);
         }
         MatchMsg::SetFilter(filter) => {
             state
                 .match_state
                 .get_or_insert_with(|| Box::new(empty_match_ui(None, filter, true)))
                 .filter = filter;
-            fx = request_load(&mut state);
+            fx = request_load(state);
         }
         MatchMsg::SetPairCount(_)
         | MatchMsg::NewRound
@@ -233,5 +233,5 @@ pub fn update(mut state: State, msg: MatchMsg) -> (State, Vec<Effect>) {
             }
         }
     }
-    (state, fx)
+    fx
 }

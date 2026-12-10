@@ -23,25 +23,25 @@ pub struct Goals {
     pub saving: bool,
 }
 
-pub(crate) fn save_goals(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let uid = open_folder(&state).and_then(|f| {
+pub(crate) fn save_goals(state: &mut State) -> Vec<Effect> {
+    let uid = open_folder(state).and_then(|f| {
         let stacks = &state.vault.as_ref()?.overview.stacks;
         stacks.iter().find(|s| s.folder == f).map(|s| s.uid)
     });
     let (Some(uid), Some(g)) = (uid, state.library.stack_view.goals.as_mut()) else {
-        return (state, Vec::new());
+        return Vec::new();
     };
     g.saving = true;
-    let effect = Effect::Library(LibraryEffect::SaveGoals(uid, g.draft.clone()));
-    (state, vec![effect])
+    vec![Effect::Library(LibraryEffect::SaveGoals(
+        uid,
+        g.draft.clone(),
+    ))]
 }
 
 pub(crate) fn goals_saved(
-    state: State,
+    state: &mut State,
     result: Result<Box<VaultInfo>, String>,
-) -> (State, Vec<Effect>) {
-    let mut state = state;
+) -> Vec<Effect> {
     if let Some(g) = &mut state.library.stack_view.goals {
         g.saving = false;
     }
@@ -51,15 +51,15 @@ pub(crate) fn goals_saved(
             if let Some(g) = &mut state.library.stack_view.goals {
                 g.saved = g.draft.clone();
             }
-            notice(&mut state, NoticeKind::Info, "Goals saved.".to_owned());
+            notice(state, NoticeKind::Info, "Goals saved.".to_owned());
         }
         Err(e) => notice(
-            &mut state,
+            state,
             NoticeKind::Error,
             format!("Could not save the goals: {e}"),
         ),
     }
-    (state, Vec::new())
+    Vec::new()
 }
 
 /// Read the goals when the Goals tab of a stack is on screen and the ones held are for another stack.

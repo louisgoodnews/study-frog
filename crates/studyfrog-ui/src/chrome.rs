@@ -163,15 +163,11 @@ fn pdf_results(
 }
 
 /// Handle the chrome's messages. Its own changes are applied in place by [`apply`]; the messages
-/// that call another module by value stay here.
-pub fn update(state: State, msg: ChromeMsg) -> (State, Vec<Effect>) {
+/// that call another module are handled here.
+pub fn update(state: &mut State, msg: ChromeMsg) -> Vec<Effect> {
     match msg {
         ChromeMsg::History(m) => crate::history::update(state, m),
-        _ => {
-            let mut state = state;
-            let fx = apply(&mut state, msg);
-            (state, fx)
-        }
+        _ => apply(state, msg),
     }
 }
 

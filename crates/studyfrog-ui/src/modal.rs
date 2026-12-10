@@ -24,16 +24,14 @@ fn click_toast_in_place(state: &mut State, i: usize) -> Vec<Effect> {
         ToastAction::UndoMark(snap) => vec![Effect::StackMark(
             crate::stack_mark_ui::StackMarkEffect::Undo(snap),
         )],
-        ToastAction::OpenPdf(path) => crate::pdf_ui::open_in_place(state, path, 0),
+        ToastAction::OpenPdf(path) => crate::pdf_ui::open(state, path, 0),
         ToastAction::OpenFolder(_) => crate::nav::navigate_in_place(state, Screen::Folders),
     }
 }
 
 /// Handle the modal and toast messages. Every change is applied in place by [`apply`].
-pub fn update(state: State, msg: ModalMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
+pub fn update(state: &mut State, msg: ModalMsg) -> Vec<Effect> {
+    apply(state, msg)
 }
 
 /// Applies a modal or toast message to the state and returns its effects.

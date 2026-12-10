@@ -85,21 +85,17 @@ pub use crate::rehearsal_edit_doc::from_loaded;
 mod save;
 use save::save_edit;
 
-/// Handle messages for in-rehearsal quick card editing. Opening pauses the run first, which takes
-/// the state by value; every other message is applied in place by [`apply`].
-pub fn update(state: State, msg: RehearsalEditMsg) -> (State, Vec<Effect>) {
+/// Handle messages for in-rehearsal quick card editing. Opening pauses the run first; every other message is
+/// applied by [`apply`].
+pub fn update(state: &mut State, msg: RehearsalEditMsg) -> Vec<Effect> {
     match msg {
         RehearsalEditMsg::Open(uid) => open_edit(state, uid),
-        other => {
-            let mut state = state;
-            let fx = apply(&mut state, other);
-            (state, fx)
-        }
+        other => apply(state, other),
     }
 }
 
 /// Applies a rehearsal edit message to the state and returns its effects. `Open` never reaches here:
-/// [`update`] handles it, because it pauses the run by value first.
+/// [`update`] handles it, because it pauses the run first.
 fn apply(state: &mut State, msg: RehearsalEditMsg) -> Vec<Effect> {
     match msg {
         RehearsalEditMsg::Open(_) => Vec::new(),
@@ -176,19 +172,19 @@ fn with_modal(state: &mut State, f: impl FnOnce(&mut EditCardModal)) {
     }
 }
 
-fn open_edit(state: State, uid: Uid) -> (State, Vec<Effect>) {
+fn open_edit(state: &mut State, uid: Uid) -> Vec<Effect> {
     let running = state
         .rehearse
         .run
         .as_ref()
         .is_some_and(|r| r.session.run.state == studyfrog_core::run::RunState::Running);
-    let (state, mut effects) = if running {
+    let mut effects = if running {
         crate::run_update::act(state, Action::Pause)
     } else {
-        (state, Vec::new())
+        Vec::new()
     };
     effects.push(Effect::RehearsalEdit(RehearsalEditEffect::Load(uid)));
-    (state, effects)
+    effects
 }
 
 fn doc_loaded(state: &mut State, uid: Uid, res: Result<LoadedDoc, String>) {

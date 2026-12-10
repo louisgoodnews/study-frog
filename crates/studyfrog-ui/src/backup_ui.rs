@@ -117,8 +117,6 @@ pub fn apply(state: &mut State, msg: BackupMsg) -> Vec<Effect> {
 }
 
 /// Handle the messages of the backup section. The state changes are applied in place by [`apply`].
-pub fn update(state: State, msg: BackupMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
+pub fn update(state: &mut State, msg: BackupMsg) -> Vec<Effect> {
+    apply(state, msg)
 }

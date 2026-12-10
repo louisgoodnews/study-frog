@@ -157,9 +157,9 @@ pub fn update_canvas(canvas: &mut CanvasState, msg: CanvasMsg) {
 
 /// Pure top-level update step for `Msg::Canvas`. Loading, saving and ending a drag can need effects; the rest only
 /// changes the open canvas.
-pub fn update(mut state: State, msg: CanvasMsg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, msg: CanvasMsg) -> Vec<Effect> {
     match msg {
-        CanvasMsg::Loaded { stack, result } => (flow::loaded(state, stack, result), Vec::new()),
+        CanvasMsg::Loaded { stack, result } => flow::loaded(state, stack, result),
         CanvasMsg::Saved { stack, result } => flow::saved(state, &stack, result),
         CanvasMsg::DragEnd => flow::drag_end(state),
         edit_msg if edit::is_edit_msg(&edit_msg) => {
@@ -167,18 +167,17 @@ pub fn update(mut state: State, msg: CanvasMsg) -> (State, Vec<Effect>) {
                 .canvas
                 .as_mut()
                 .is_some_and(|c| edit::apply(c, &edit_msg));
-            let fx = if done {
-                flow::edited(&state)
+            if done {
+                flow::edited(state)
             } else {
                 Vec::new()
-            };
-            (state, fx)
+            }
         }
         other => {
             if let Some(canvas) = &mut state.canvas {
                 update_canvas(canvas, other);
             }
-            (state, Vec::new())
+            Vec::new()
         }
     }
 }

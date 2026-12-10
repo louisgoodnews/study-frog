@@ -47,7 +47,8 @@ fn unlock_reveal_queues_equips_and_dismisses_cleanly() {
     let mut m = open_model();
     m.state.screen = Screen::Achievements;
     m.state.app.appearance.reduced_motion = true;
-    let (mut s, _) = checked(m.state, Ok(report_with_two_unlocks()));
+    let mut s = m.state;
+    let _ = checked(&mut s, Ok(report_with_two_unlocks()));
     s.notice = None;
     m.state = s;
 

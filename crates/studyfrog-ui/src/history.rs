@@ -182,10 +182,8 @@ fn set_replay(state: &mut State, msg: Msg) {
 }
 
 /// Handle Back, Forward and a jump. The change is applied in place by [`apply`].
-pub fn update(state: State, msg: HistoryMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
+pub fn update(state: &mut State, msg: HistoryMsg) -> Vec<Effect> {
+    apply(state, msg)
 }
 
 /// Applies Back, Forward or a jump to the state and returns its effects.

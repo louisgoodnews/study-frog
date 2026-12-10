@@ -17,22 +17,21 @@ pub(crate) fn notice(state: &mut State, kind: NoticeKind, text: String) {
 }
 
 /// Handle one message.
-pub fn update(mut state: State, msg: RecallMsg) -> (State, Vec<Effect>) {
-    let fx = match msg {
-        RecallMsg::ExtractPreview(note, body) => preview(&mut state, note, body),
-        RecallMsg::ExtractPlanned(r) => planned(&mut state, r),
-        RecallMsg::ExtractSync => sync(&mut state),
-        RecallMsg::ExtractSynced(r) => synced(&mut state, r),
-        RecallMsg::Focus(m) => crate::focus_ui::update(&mut state, m),
-        RecallMsg::Contrast(m) => crate::contrast::update(&mut state, m),
-        RecallMsg::OcclusionCard(folder, image) => occlusion_card(&mut state, folder, image),
-        RecallMsg::OcclusionMade(r) => occlusion_made(&mut state, r),
+pub fn update(state: &mut State, msg: RecallMsg) -> Vec<Effect> {
+    match msg {
+        RecallMsg::ExtractPreview(note, body) => preview(state, note, body),
+        RecallMsg::ExtractPlanned(r) => planned(state, r),
+        RecallMsg::ExtractSync => sync(state),
+        RecallMsg::ExtractSynced(r) => synced(state, r),
+        RecallMsg::Focus(m) => crate::focus_ui::update(state, m),
+        RecallMsg::Contrast(m) => crate::contrast::update(state, m),
+        RecallMsg::OcclusionCard(folder, image) => occlusion_card(state, folder, image),
+        RecallMsg::OcclusionMade(r) => occlusion_made(state, r),
         RecallMsg::ExtractClose => {
             state.recall.extract = Default::default();
             Vec::new()
         }
-    };
-    (state, fx)
+    }
 }
 
 fn preview(state: &mut State, note: studyfrog_core::uid::Uid, body: String) -> Vec<Effect> {

@@ -13,16 +13,12 @@ use crate::effect::Effect;
 use crate::folders_types::{FolderEffect, FoldersMsg};
 use crate::state::{Notice, NoticeKind, State};
 
-/// Update Folders state and produce effects. Opening an item moves the whole state, so it stays by value; every
-/// other message goes to [`apply`], which works on the state in place.
-pub fn update(state: State, msg: FoldersMsg) -> (State, Vec<Effect>) {
+/// Update Folders state in place and produce effects. Opening an item goes to [`open`]; every other message
+/// goes to [`apply`].
+pub fn update(state: &mut State, msg: FoldersMsg) -> Vec<Effect> {
     match msg {
         FoldersMsg::Open(path) => open(state, path),
-        msg => {
-            let mut state = state;
-            let fx = apply(&mut state, msg);
-            (state, fx)
-        }
+        msg => apply(state, msg),
     }
 }
 
@@ -101,21 +97,21 @@ pub fn apply(state: &mut State, msg: FoldersMsg) -> Vec<Effect> {
     }
 }
 
-/// Opens a PDF in its viewer, or a note in the editor. Both change the whole state, so they take it by value.
-fn open(state: State, path: String) -> (State, Vec<Effect>) {
+/// Opens a PDF in its viewer, or a note in the editor.
+fn open(state: &mut State, path: String) -> Vec<Effect> {
     if path.ends_with(".pdf") {
         return crate::pdf_ui::open(state, path, 0);
     }
-    if let Some(item) = state
+    let uid = state
         .library
         .items
         .iter()
         .find(|i| i.row.path.as_str() == path)
-    {
-        let uid = item.uid;
-        let (state, mut fx) = crate::nav::navigate(state, crate::state::Screen::Editor);
-        fx.push(Effect::Editor(EffectEditor::LoadDocument(uid)));
-        return (state, fx);
-    }
-    (state, Vec::new())
+        .map(|item| item.uid);
+    let Some(uid) = uid else {
+        return Vec::new();
+    };
+    let mut fx = crate::nav::navigate_in_place(state, crate::state::Screen::Editor);
+    fx.push(Effect::Editor(EffectEditor::LoadDocument(uid)));
+    fx
 }

@@ -15,9 +15,9 @@ pub enum LogsMsg {
 }
 
 /// Handle a message; the state is changed in place.
-pub fn update(mut state: State, msg: LogsMsg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, msg: LogsMsg) -> Vec<Effect> {
     match msg {
-        LogsMsg::Open => (state, vec![Effect::Notifications(NotifyEffect::OpenLogs)]),
+        LogsMsg::Open => vec![Effect::Notifications(NotifyEffect::OpenLogs)],
         LogsMsg::Opened(result) => {
             let (kind, text) = match result {
                 Ok(dir) => (NoticeKind::Info, format!("Opened the logs folder {dir}.")),
@@ -27,7 +27,7 @@ pub fn update(mut state: State, msg: LogsMsg) -> (State, Vec<Effect>) {
                 ),
             };
             state.notice = Some(Notice { kind, text });
-            (state, Vec::new())
+            Vec::new()
         }
     }
 }

@@ -127,7 +127,7 @@ pub fn effective(state: &State) -> Result<Query, QueryError> {
     }
 }
 
-fn to_query_mode(mut state: State) -> State {
+fn to_query_mode(state: &mut State) {
     let q = standard_query(
         &state.browser.search,
         &state.library.search,
@@ -135,10 +135,9 @@ fn to_query_mode(mut state: State) -> State {
     );
     state.library.search.query = print_query(&q);
     state.library.search.mode = SearchMode::Query;
-    state
 }
 
-fn to_standard_mode(mut state: State) -> State {
+fn to_standard_mode(state: &mut State) {
     let parsed = parse_query(&state.library.search.query)
         .ok()
         .and_then(|q| fields_of(&q).map(|f| (f, q.order)));
@@ -162,15 +161,13 @@ fn to_standard_mode(mut state: State) -> State {
         }
     }
     state.library.search.mode = SearchMode::Standard;
-    state
 }
 
 /// Handle a message of the bar.
-pub fn update(state: State, msg: SearchMsg) -> State {
-    let mut state = state;
+pub fn update(state: &mut State, msg: SearchMsg) {
     match msg {
-        SearchMsg::Mode(true) => return to_query_mode(state),
-        SearchMsg::Mode(false) => return to_standard_mode(state),
+        SearchMsg::Mode(true) => to_query_mode(state),
+        SearchMsg::Mode(false) => to_standard_mode(state),
         SearchMsg::Kind(k) => state.library.search.kind = k,
         SearchMsg::Status(v) => state.library.search.status = v,
         SearchMsg::Priority(p) => state.library.search.priority = p,
@@ -182,5 +179,4 @@ pub fn update(state: State, msg: SearchMsg) -> State {
             }
         }
     }
-    state
 }

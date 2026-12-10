@@ -177,8 +177,6 @@ pub fn apply(state: &mut State, msg: BoardMsg) -> Vec<Effect> {
 }
 
 /// Handle the board messages. The changes are applied in place by [`apply`].
-pub fn update(state: State, msg: BoardMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
+pub fn update(state: &mut State, msg: BoardMsg) -> Vec<Effect> {
+    apply(state, msg)
 }

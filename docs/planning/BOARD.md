@@ -4,11 +4,10 @@
 
 856 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (78)
+## Backlog (77)
 
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
-- [TASK-0382](issues/tasks/TASK-0382-remove-bridge-calls-in-the-families-and-browse-groups.md) Remove the remaining bridge calls in the families, browse and import groups (41 sites) and delete bridge.rs · task · high · blocked by TASK-0381
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
 - [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
 - [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · epic · medium
@@ -90,7 +89,7 @@
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 - [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
 
-## In Progress (15)
+## In Progress (16)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -107,6 +106,7 @@
 - [TASK-0374](issues/tasks/TASK-0374-prove-bidi-and-script-fonts-in-an-egui-window.md) Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story · task · high · blocked by TASK-0370
 - [TASK-0378](issues/tasks/TASK-0378-convert-the-remaining-by-value-functions-over-90-kb.md) Convert the remaining by-value functions over 90 KB and the bridge callees to in-place updates · task · high
 - [TASK-0379](issues/tasks/TASK-0379-remove-the-remaining-bridge-calls-in-the-dispatch-spine.md) Remove the remaining update::bridge::in_place calls so the dispatch groups stop carrying about 54 KB each · task · high
+- [TASK-0382](issues/tasks/TASK-0382-remove-bridge-calls-in-the-families-and-browse-groups.md) Remove the remaining bridge calls in the families, browse and import groups (41 sites) and delete bridge.rs · task · high · blocked by TASK-0381
 
 ## Blocked (1)
 

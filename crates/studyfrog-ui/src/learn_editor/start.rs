@@ -29,9 +29,9 @@ pub(super) fn start(state: &mut State) -> Vec<Effect> {
 
 /// The run of a learn mode is made: it begins, or the error is shown.
 pub(super) fn started(
-    state: State,
+    state: &mut State,
     result: Result<(studyfrog_core::run::Run, LearnGraph), String>,
-) -> (State, Vec<Effect>) {
+) -> Vec<Effect> {
     match result {
         Ok((run, graph)) => {
             let started = crate::msg::rehearsal::StartedRun {
@@ -41,7 +41,6 @@ pub(super) fn started(
             crate::run_update::begin_run(state, started, Some(graph))
         }
         Err(why) => {
-            let mut state = state;
             state.rehearse.starting = false;
             crate::run_update::error(state, format!("Could not start the run: {why}"))
         }

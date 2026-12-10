@@ -58,8 +58,6 @@ fn failed(state: &mut State, text: String) -> Vec<Effect> {
 }
 
 /// Handle the messages of the subjects section. The changes are applied in place by [`apply::apply`].
-pub fn update(state: State, msg: SubjectsMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply::apply(&mut state, msg);
-    (state, fx)
+pub fn update(state: &mut State, msg: SubjectsMsg) -> Vec<Effect> {
+    apply::apply(state, msg)
 }

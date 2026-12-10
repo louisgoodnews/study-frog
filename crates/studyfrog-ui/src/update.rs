@@ -4,7 +4,6 @@ use crate::effect::Effect;
 use crate::msg::Msg;
 use crate::state::State;
 
-mod bridge;
 mod browse;
 mod families_a;
 mod families_b;

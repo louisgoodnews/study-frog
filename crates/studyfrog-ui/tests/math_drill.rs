@@ -8,11 +8,12 @@ use common::views::{harness, open_model};
 use egui_kittest::kittest::Queryable;
 use studyfrog_rehearsal::formula_gen::generate_formula_exercise;
 use studyfrog_rehearsal::formula_trace::{Mistake, se_trace};
-use studyfrog_ui::setup::math::{MathMsg, update};
+use studyfrog_ui::setup::math::MathMsg;
 use studyfrog_ui::state::{Screen, State};
 
-fn send(state: State, m: MathMsg) -> State {
-    update(state, m).0
+fn send(mut state: State, m: MathMsg) -> State {
+    studyfrog_ui::setup::math::update(&mut state, m);
+    state
 }
 
 fn opened(seed: u64) -> State {

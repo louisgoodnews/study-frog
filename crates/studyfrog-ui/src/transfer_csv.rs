@@ -53,8 +53,7 @@ fn set(map: &mut Mapping, role: Role, at: Option<usize>) {
 }
 
 /// Apply the choice and ask for the preview again.
-pub fn update(state: State, change: CsvChange) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub fn update(state: &mut State, change: CsvChange) -> Vec<Effect> {
     let used = state
         .transfer
         .preview
@@ -76,5 +75,5 @@ pub fn update(state: State, change: CsvChange) -> (State, Vec<Effect>) {
     t.busy = true;
     t.status = None;
     let job = TransferJob::Preview(t.path.trim().to_owned(), t.scope.clone(), t.csv.clone());
-    (state, vec![Effect::Library(LibraryEffect::Transfer(job))])
+    vec![Effect::Library(LibraryEffect::Transfer(job))]
 }

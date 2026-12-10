@@ -4,6 +4,8 @@
 pub mod analytics;
 pub mod ext;
 pub mod flow;
+pub mod jobs;
+pub mod match_ui;
 pub mod mock_exam;
 pub mod reports;
 pub mod runs;

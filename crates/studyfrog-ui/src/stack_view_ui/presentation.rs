@@ -16,25 +16,23 @@ pub enum PresentationMsg {
 }
 
 /// The presentation message's state change and the effects it starts.
-pub fn update(state: State, msg: PresentationMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub fn update(state: &mut State, msg: PresentationMsg) -> Vec<Effect> {
     match msg {
         PresentationMsg::Set(folder, p) => {
             let effect = Effect::Vault(EffectVault::SetPresentation(folder, p));
-            (state, vec![effect])
+            vec![effect]
         }
         PresentationMsg::Applied(Ok(info)) => {
             state.vault = Some(*info);
             state.library.stale = true;
-            let reload = crate::browse::reload(&state.browser.selection);
-            (state, reload)
+            crate::browse::reload(&state.browser.selection)
         }
         PresentationMsg::Applied(Err(e)) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
                 text: format!("Could not set the presentation: {e}"),
             });
-            (state, Vec::new())
+            Vec::new()
         }
     }
 }

@@ -163,16 +163,11 @@ pub enum LearnMsg {
     Started(Result<(studyfrog_core::run::Run, LearnGraph), String>),
 }
 
-/// Handle a learn message. Starting a run calls the run module by value and stays here; every other
-/// message is applied in place by [`apply`].
-pub fn update(state: State, msg: LearnMsg) -> (State, Vec<Effect>) {
+/// Handle a learn message. Starting a run calls the run module; every other message is applied by [`apply`].
+pub fn update(state: &mut State, msg: LearnMsg) -> Vec<Effect> {
     match msg {
         LearnMsg::Started(result) => started(state, result),
-        msg => {
-            let mut state = state;
-            let fx = apply(&mut state, msg);
-            (state, fx)
-        }
+        msg => apply(state, msg),
     }
 }
 

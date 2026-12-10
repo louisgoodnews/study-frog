@@ -128,17 +128,16 @@ pub fn wants_reload(msg: &crate::msg::Msg) -> bool {
 }
 
 /// Handle a library message. The search bar, the stack page and the import and export dialog are
-/// called by value and stay here; every other message is applied in place by [`apply`].
-pub fn update(state: State, msg: LibraryMsg) -> (State, Vec<Effect>) {
+/// called from here; every other message is applied by [`apply`].
+pub fn update(state: &mut State, msg: LibraryMsg) -> Vec<Effect> {
     match msg {
-        LibraryMsg::Search(m) => (crate::library_search::update(state, m), Vec::new()),
+        LibraryMsg::Search(m) => {
+            crate::library_search::update(state, m);
+            Vec::new()
+        }
         LibraryMsg::Stack(m) => crate::stack_view_ui::update(state, m),
         LibraryMsg::Transfer(m) => crate::transfer_ui::update(state, m),
-        msg => {
-            let mut state = state;
-            let fx = apply(&mut state, msg);
-            (state, fx)
-        }
+        msg => apply(state, msg),
     }
 }
 

@@ -5,10 +5,8 @@ use crate::effect::Effect;
 use crate::state::State;
 
 /// Update diary state in response to a [`DiaryMsg`]. Every message is applied in place.
-pub fn update_diary(state: State, msg: DiaryMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
+pub fn update_diary(state: &mut State, msg: DiaryMsg) -> Vec<Effect> {
+    apply(state, msg)
 }
 
 /// Routes a diary message: prompt messages go to the prompt module, all others to `diary_apply`.

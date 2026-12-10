@@ -19,9 +19,8 @@ pub use selection::{chosen_provider, is_chosen, user_index};
 pub const MAX_STUDENTS: usize = PRESET_PERSONAS.len();
 
 /// Advance the Classroom screen by one message and return the effects to run.
-pub fn update(mut state: State, msg: ClassroomMsg) -> (State, Vec<Effect>) {
-    let fx = apply(&mut state, msg);
-    (state, fx)
+pub fn update(state: &mut State, msg: ClassroomMsg) -> Vec<Effect> {
+    apply(state, msg)
 }
 
 fn apply(state: &mut State, msg: ClassroomMsg) -> Vec<Effect> {

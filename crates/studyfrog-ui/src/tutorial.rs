@@ -135,10 +135,8 @@ fn stop(state: &mut State) -> Vec<Effect> {
 }
 
 /// Handle what the user did with the tutorial.
-pub fn update(state: State, msg: TutorialMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
+pub fn update(state: &mut State, msg: TutorialMsg) -> Vec<Effect> {
+    apply(state, msg)
 }
 
 /// Applies what the user did with the tutorial to the state and returns its effects.

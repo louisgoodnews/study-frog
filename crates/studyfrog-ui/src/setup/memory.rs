@@ -58,10 +58,8 @@ pub struct MemoryUi {
 }
 
 /// Handle a memory message. Every change is applied in place by [`apply`].
-pub fn update(state: State, msg: MemoryMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
+pub fn update(state: &mut State, msg: MemoryMsg) -> Vec<Effect> {
+    apply(state, msg)
 }
 
 /// Applies a memory message to the state in place and returns its effects.

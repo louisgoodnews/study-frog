@@ -54,10 +54,8 @@ fn load() -> Vec<Effect> {
 }
 
 /// Go to the help screen at `page`, remembering where the user came from.
-pub fn open_at(state: State, page: PageRef) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = open_at_in_place(&mut state, page);
-    (state, fx)
+pub fn open_at(state: &mut State, page: PageRef) -> Vec<Effect> {
+    open_at_in_place(state, page)
 }
 
 /// Opens `page` on the help screen in place. Keeps the origin of an open help screen, otherwise
@@ -99,14 +97,14 @@ fn back(state: &mut State) -> Vec<Effect> {
     Vec::new()
 }
 
-fn leave(state: State) -> (State, Vec<Effect>) {
+fn leave(state: &mut State) -> Vec<Effect> {
     let to = state.help.came_from.unwrap_or(Screen::Welcome);
     let to = if state.vault.is_none() {
         Screen::Welcome
     } else {
         to
     };
-    crate::nav::navigate(state, to)
+    crate::nav::navigate_in_place(state, to)
 }
 
 fn searched(state: &mut State, text: String) {
@@ -140,15 +138,11 @@ fn loaded(state: &mut State, result: Result<Vec<studyfrog_service::help::UserPag
 
 /// Handle a message of the help screen. Leaving the screen and the tutorial call their modules by
 /// value and stay here; every other message is applied in place by [`apply`].
-pub fn update(state: State, msg: HelpMsg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, msg: HelpMsg) -> Vec<Effect> {
     match msg {
         HelpMsg::Leave => leave(state),
         HelpMsg::Tutorial(m) => crate::tutorial::update(state, m),
-        msg => {
-            let mut state = state;
-            let fx = apply(&mut state, msg);
-            (state, fx)
-        }
+        msg => apply(state, msg),
     }
 }
 

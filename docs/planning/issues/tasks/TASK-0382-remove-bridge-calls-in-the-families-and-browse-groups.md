@@ -2,7 +2,7 @@
 id: TASK-0382
 type: task
 title: "Remove the remaining bridge calls in the families, browse and import groups (41 sites) and delete bridge.rs"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 story: null

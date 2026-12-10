@@ -178,8 +178,7 @@ pub fn apply_console(c: &mut ConsoleState, m: ConsoleMsg, now: f64) {
 }
 
 /// The console's part of `update`: the state is changed in place.
-pub fn update(state: State, m: ConsoleMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub fn update(state: &mut State, m: ConsoleMsg) -> Vec<Effect> {
     let now = state.now;
     match m {
         ConsoleMsg::StudioSelectTab(_)
@@ -192,14 +191,14 @@ pub fn update(state: State, m: ConsoleMsg) -> (State, Vec<Effect>) {
         | ConsoleMsg::StudioSetFilter(_)
         | ConsoleMsg::StudioToggleExpanded
         | ConsoleMsg::StudioRefreshList => {
-            crate::script_studio_exec::apply_studio_msg(&mut state, m);
+            crate::script_studio_exec::apply_studio_msg(state, m);
         }
         ConsoleMsg::Wiki(w) => crate::script_studio::wiki_panel::apply(&mut state.console, w),
         ConsoleMsg::OpenJobs => return jobs::open(state),
         ConsoleMsg::Jobs(j) => return jobs::update(state, j),
         ConsoleMsg::ExportLog => {
             let text = crate::console_ui::lines::export_text(&state.console);
-            return (state, vec![Effect::Console(ConsoleEffect::Export(text))]);
+            return vec![Effect::Console(ConsoleEffect::Export(text))];
         }
         ConsoleMsg::Exported(Ok(path)) => {
             state.notice = Some(Notice {
@@ -215,5 +214,5 @@ pub fn update(state: State, m: ConsoleMsg) -> (State, Vec<Effect>) {
         }
         _ => apply_console(&mut state.console, m, now),
     }
-    (state, Vec::new())
+    Vec::new()
 }

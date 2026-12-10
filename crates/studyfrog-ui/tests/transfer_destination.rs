@@ -5,8 +5,9 @@ use studyfrog_ui::state::State;
 use studyfrog_ui::transfer_types::import_target;
 use studyfrog_ui::transfer_ui::{TransferMsg, update};
 
-fn send(state: State, m: TransferMsg) -> State {
-    update(state, m).0
+fn send(mut state: State, m: TransferMsg) -> State {
+    update(&mut state, m);
+    state
 }
 
 #[test]
@@ -42,7 +43,8 @@ fn a_new_stack_needs_a_name_and_replaces_the_scope() {
 #[test]
 fn an_import_without_a_name_is_refused_with_the_reason() {
     let s = send(State::default(), TransferMsg::ChooseNewStack);
-    let (s, fx) = update(s, TransferMsg::Import);
+    let mut s = s;
+    let fx = update(&mut s, TransferMsg::Import);
     assert!(fx.is_empty());
     assert!(s.transfer.status.unwrap().contains("Name the new stack"));
     assert!(!s.transfer.busy);

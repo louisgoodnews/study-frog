@@ -58,37 +58,28 @@ pub fn current_wpm(state: &State) -> u32 {
     state.app.reading_wpm.unwrap_or(DEFAULT_WPM)
 }
 
-fn phase(state: State, phase: TestPhase) -> (State, Vec<Effect>) {
-    (
-        State {
-            reading_test: ReadingTest { phase },
-            ..state
-        },
-        Vec::new(),
-    )
+fn phase(state: &mut State, phase: TestPhase) -> Vec<Effect> {
+    state.reading_test = ReadingTest { phase };
+    Vec::new()
 }
 
-fn store(state: State, wpm: Option<u32>, text: String) -> (State, Vec<Effect>) {
+fn store(state: &mut State, wpm: Option<u32>, text: String) -> Vec<Effect> {
     let app = AppSettings {
         reading_wpm: wpm,
         ..state.app.clone()
     };
-    let notice = Some(Notice {
+    let effects = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
+    state.app = app;
+    state.notice = Some(Notice {
         kind: NoticeKind::Info,
         text,
     });
-    let effects = vec![Effect::Vault(EffectVault::SaveAppSettings(app.clone()))];
-    let state = State {
-        app,
-        notice,
-        reading_test: ReadingTest::default(),
-        ..state
-    };
-    (state, effects)
+    state.reading_test = ReadingTest::default();
+    effects
 }
 
 /// Handle the test's messages.
-pub fn update(state: State, msg: ReadingTestMsg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, msg: ReadingTestMsg) -> Vec<Effect> {
     let current = state.reading_test.phase;
     match (msg, current) {
         (ReadingTestMsg::Start, _) => {
@@ -111,7 +102,7 @@ pub fn update(state: State, msg: ReadingTestMsg) -> (State, Vec<Effect>) {
             format!("Reading speed reset to the default of {DEFAULT_WPM} words per minute."),
         ),
         (ReadingTestMsg::Discard, _) => phase(state, TestPhase::Idle),
-        _ => (state, Vec::new()),
+        _ => Vec::new(),
     }
 }
 

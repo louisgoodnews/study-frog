@@ -156,13 +156,12 @@ fn changed(a: &mut Appearance, msg: AppearanceMsg) {
 }
 
 /// Handle a change of a setting: it is stored and saved at once.
-pub fn update(state: State, msg: AppearanceMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub fn update(state: &mut State, msg: AppearanceMsg) -> Vec<Effect> {
     let before = state.app.appearance.clone();
     changed(&mut state.app.appearance, msg);
     if state.app.appearance == before {
-        return (state, Vec::new());
+        return Vec::new();
     }
     let save = Effect::Vault(EffectVault::SaveAppSettings(state.app.clone()));
-    (state, vec![save])
+    vec![save]
 }

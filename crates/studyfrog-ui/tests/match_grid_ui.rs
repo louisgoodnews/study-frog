@@ -1,9 +1,12 @@
 //! Tests for Match Mode UI integration, message handling, and grid rendering.
 
 use studyfrog_rehearsal::match_mode::{TileKind, TileStatus, compute_match_score};
-use studyfrog_ui::match_ui::{MatchMsg, default_match_pairs, new_match_ui, update};
+use studyfrog_ui::match_ui::{MatchMsg, default_match_pairs, new_match_ui};
 use studyfrog_ui::state::{Screen, State};
 use studyfrog_ui::view::match_grid;
+
+mod common;
+use common::match_ui::update;
 
 fn test_state() -> State {
     State {
@@ -43,7 +46,6 @@ fn test_match_ui_selection_and_streak() {
     let mut state = test_state();
     let (s1, _) = update(state, MatchMsg::Start(default_match_pairs()));
     state = s1;
-
     let p0 = state
         .match_state
         .as_ref()
@@ -62,14 +64,12 @@ fn test_match_ui_selection_and_streak() {
         .iter()
         .position(|t| t.pair_id == 0 && t.kind == TileKind::Answer)
         .unwrap();
-
     let (s2, _) = update(state, MatchMsg::SelectTile(p0));
     state = s2;
     assert_eq!(
         state.match_state.as_ref().unwrap().session.tiles[p0].status,
         TileStatus::Selected
     );
-
     let (s3, _) = update(state, MatchMsg::SelectTile(a0));
     state = s3;
     assert_eq!(

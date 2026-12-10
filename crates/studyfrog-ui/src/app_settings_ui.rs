@@ -111,20 +111,19 @@ fn select(state: &mut State, tab: SettingsTab) -> Vec<Effect> {
 }
 
 /// Handle a tab message.
-pub fn update(mut state: State, msg: SettingsTabMsg) -> (State, Vec<Effect>) {
-    let effects = match msg {
-        SettingsTabMsg::Select(tab) => select(&mut state, tab),
+pub fn update(state: &mut State, msg: SettingsTabMsg) -> Vec<Effect> {
+    match msg {
+        SettingsTabMsg::Select(tab) => select(state, tab),
         SettingsTabMsg::SlowAnswerNotice(on) => {
-            change(&mut state, |app| app.slow_answer_notice_off = !on)
+            change(state, |app| app.slow_answer_notice_off = !on)
         }
         SettingsTabMsg::Step(by) => {
             let at = SHOWN.iter().position(|t| *t == current_tab(&state.app));
             let n = SHOWN.len() as i32;
             let next = (at.unwrap_or(0) as i32 + by).rem_euclid(n) as usize;
-            select(&mut state, SHOWN[next])
+            select(state, SHOWN[next])
         }
-    };
-    (state, effects)
+    }
 }
 
 /// Switch the recording of item views on or off.
@@ -158,29 +157,24 @@ pub enum SrsMsg {
 }
 
 /// Ask for the switch to be written, and keep the refreshed vault (or say why it failed).
-pub fn srs(state: State, msg: SrsMsg) -> (State, Vec<Effect>) {
+pub fn srs(state: &mut State, msg: SrsMsg) -> Vec<Effect> {
     match msg {
-        SrsMsg::CalibratedStart(on) => (
-            state,
-            vec![Effect::Vault(EffectVault::SetCalibratedStart(on))],
-        ),
+        SrsMsg::CalibratedStart(on) => vec![Effect::Vault(EffectVault::SetCalibratedStart(on))],
         SrsMsg::CalibratedStartApplied(Ok(info)) => {
-            let mut state = state;
             state.vault = Some(*info);
             state.notice = Some(Notice {
                 kind: NoticeKind::Info,
                 text: "The starting difficulty setting was saved; new cards use it from their first answer."
                     .to_owned(),
             });
-            (state, Vec::new())
+            Vec::new()
         }
         SrsMsg::CalibratedStartApplied(Err(e)) => {
-            let mut state = state;
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
                 text: format!("Could not save the starting difficulty setting: {e}"),
             });
-            (state, Vec::new())
+            Vec::new()
         }
     }
 }

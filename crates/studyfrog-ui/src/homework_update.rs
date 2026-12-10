@@ -7,8 +7,6 @@ use crate::homework_msg::HomeworkMsg;
 use crate::state::State;
 
 /// Apply one homework screen message.
-pub fn update(state: State, msg: HomeworkMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
+pub fn update(state: &mut State, msg: HomeworkMsg) -> Vec<Effect> {
+    apply(state, msg)
 }

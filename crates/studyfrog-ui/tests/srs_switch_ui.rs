@@ -8,7 +8,8 @@ use studyfrog_ui::state::{NoticeKind, State};
 
 #[test]
 fn asking_for_the_switch_asks_for_the_write() {
-    let (_, effects) = srs(State::default(), SrsMsg::CalibratedStart(false));
+    let mut state = State::default();
+    let effects = srs(&mut state, SrsMsg::CalibratedStart(false));
     assert_eq!(
         effects,
         vec![Effect::Vault(EffectVault::SetCalibratedStart(false))]
@@ -17,8 +18,9 @@ fn asking_for_the_switch_asks_for_the_write() {
 
 #[test]
 fn a_failed_write_is_reported() {
-    let (state, effects) = srs(
-        State::default(),
+    let mut state = State::default();
+    let effects = srs(
+        &mut state,
         SrsMsg::CalibratedStartApplied(Err("no vault is open".to_owned())),
     );
     assert!(effects.is_empty());

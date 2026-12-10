@@ -16,10 +16,9 @@ use crate::view::wizard::installed::installed_of;
 use crate::view::wizard::pull;
 use crate::view::wizard::types::{Probe, WizardMsg};
 
-/// Advance the wizard by one message, by value. Kept for the callers not yet converted to `apply`.
-pub fn update(mut state: State, msg: WizardMsg) -> (State, Vec<Effect>) {
-    let effects = apply(&mut state, msg);
-    (state, effects)
+/// Advance the wizard by one message in place and return its effects.
+pub fn update(state: &mut State, msg: WizardMsg) -> Vec<Effect> {
+    apply(state, msg)
 }
 
 /// Advance the wizard by one message in place and return its effects.

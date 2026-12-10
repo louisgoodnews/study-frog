@@ -42,18 +42,14 @@ pub fn filter_items<'a>(items: &'a [ItemRow], query: &str) -> Vec<&'a ItemRow> {
         .collect()
 }
 
-/// Handle the browser's messages; anything else is returned unchanged. Adding from a card type calls
-/// the import module by value and stays here; every other message is applied in place by [`apply`].
-pub fn update(state: State, msg: Msg) -> (State, Vec<Effect>) {
+/// Handle the browser's messages, changing the state in place. Adding from a card type calls the import
+/// module; every other message is applied by [`apply`].
+pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
         Msg::Browse(MsgBrowse::AddCardClicked) if state.browser.card_type.is_some() => {
             crate::import_ui::add_from_type(state)
         }
-        msg => {
-            let mut state = state;
-            let fx = apply(&mut state, msg);
-            (state, fx)
-        }
+        msg => apply(state, msg),
     }
 }
 

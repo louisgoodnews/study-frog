@@ -66,7 +66,8 @@ fn pdf_export_execution_outcome_status_and_notification() {
         ToastAction::OpenPdf(dest.display().to_string())
     );
 
-    let (next_state, _) = studyfrog_ui::modal::update(model.state, ModalMsg::ToastClicked(0));
+    let mut next_state = model.state;
+    studyfrog_ui::modal::update(&mut next_state, ModalMsg::ToastClicked(0));
     assert_eq!(next_state.screen, Screen::Pdf);
     assert!(next_state.pdf.is_some());
     assert_eq!(

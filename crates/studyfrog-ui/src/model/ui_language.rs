@@ -5,7 +5,6 @@ use std::borrow::Cow;
 use std::fmt;
 use std::rc::Rc;
 
-use studyfrog_core::settings::AppSettings;
 use studyfrog_i18n::embedded::SOURCES;
 use studyfrog_i18n::{AUTO, Catalogue, load_catalogue, requested_tag, t, t_args};
 
@@ -121,16 +120,12 @@ pub fn use_sources(lang: &mut LangState, sources: &'static [(&'static str, &'sta
 }
 
 /// Store the language chosen and save the app settings; the labels change on the next frame.
-pub fn update(state: State, msg: LanguageMsg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, msg: LanguageMsg) -> Vec<Effect> {
     let LanguageMsg::Choose(tag) = msg;
-    let mut state = state;
     if state.app.language == tag {
-        return (state, Vec::new());
+        return Vec::new();
     }
-    state.app = AppSettings {
-        language: tag,
-        ..state.app
-    };
+    state.app.language = tag;
     let save = Effect::Vault(EffectVault::SaveAppSettings(state.app.clone()));
-    (state, vec![save])
+    vec![save]
 }

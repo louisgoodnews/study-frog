@@ -8,8 +8,9 @@ use studyfrog_ui::modal::Modal;
 use studyfrog_ui::state::State;
 use studyfrog_ui::view::learn_editor::canvas::{NODE, distance_to_path, wire_path};
 
-fn send(state: State, m: LearnMsg) -> (State, Vec<Effect>) {
-    update(state, m)
+fn send(mut state: State, m: LearnMsg) -> (State, Vec<Effect>) {
+    let fx = update(&mut state, m);
+    (state, fx)
 }
 
 fn editor(state: &State) -> &studyfrog_ui::learn_editor::LearnEditor {

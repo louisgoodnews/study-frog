@@ -81,16 +81,12 @@ fn say(state: &mut State, text: String, kind: NoticeKind) {
     state.notice = Some(Notice { kind, text });
 }
 
-/// Handle a message of the dialog. The CSV steps call the CSV module by value and stay here; every
-/// other message is applied in place by [`apply`].
-pub fn update(state: State, msg: TransferMsg) -> (State, Vec<Effect>) {
+/// Handle a message of the dialog. The CSV steps call the CSV module; every other message is applied in place
+/// by [`apply`].
+pub fn update(state: &mut State, msg: TransferMsg) -> Vec<Effect> {
     match msg {
         TransferMsg::Csv(change) => crate::transfer_csv::update(state, change),
-        other => {
-            let mut state = state;
-            let fx = apply(&mut state, other);
-            (state, fx)
-        }
+        other => apply(state, other),
     }
 }
 

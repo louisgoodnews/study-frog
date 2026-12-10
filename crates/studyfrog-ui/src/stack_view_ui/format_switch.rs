@@ -14,25 +14,23 @@ pub enum FormatMsg {
 }
 
 /// The switch message's state change and the effects it starts.
-pub fn update(state: State, msg: FormatMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
+pub fn update(state: &mut State, msg: FormatMsg) -> Vec<Effect> {
     match msg {
         FormatMsg::Set(folder, on) => {
             let effect = Effect::Vault(EffectVault::SetFormatComparison(folder, on));
-            (state, vec![effect])
+            vec![effect]
         }
         FormatMsg::Applied(Ok(info)) => {
             state.vault = Some(*info);
             state.library.stale = true;
-            let reload = crate::browse::reload(&state.browser.selection);
-            (state, reload)
+            crate::browse::reload(&state.browser.selection)
         }
         FormatMsg::Applied(Err(e)) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
                 text: format!("Could not change the format comparison: {e}"),
             });
-            (state, Vec::new())
+            Vec::new()
         }
     }
 }

@@ -60,10 +60,8 @@ pub enum AchievementsMsg {
 }
 
 /// Handle the achievements messages, applied in place by [`apply`].
-pub fn update(state: State, msg: AchievementsMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
+pub fn update(state: &mut State, msg: AchievementsMsg) -> Vec<Effect> {
+    apply(state, msg)
 }
 
 /// Applies an achievements message to the state and returns its effects.
@@ -192,10 +190,8 @@ pub fn unlock_text(report: &AchievementReport) -> Option<String> {
 }
 
 /// Keep the report; announce new unlocks. A failed check is reported but never interrupts anything.
-pub fn checked(state: State, result: Result<AchievementReport, String>) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = checked_apply(&mut state, result);
-    (state, fx)
+pub fn checked(state: &mut State, result: Result<AchievementReport, String>) -> Vec<Effect> {
+    checked_apply(state, result)
 }
 
 /// Applies an achievement check to the state: queues an unlock reveal per new entry, shows the unlock text

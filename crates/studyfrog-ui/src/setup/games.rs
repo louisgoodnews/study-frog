@@ -145,20 +145,15 @@ fn map_quiz(state: &mut State, f: impl FnOnce(&QuizGridSession) -> QuizGridSessi
     put_session(state, Some(next));
 }
 
-/// Apply one `Phase2Msg` to `State`. The drill calls the reports module by value, so it is handled here; the rest
+/// Apply one `Phase2Msg` to `State`. The drill calls the reports module, so it is handled here; the rest
 /// work on the state in place in `apply`.
-pub fn update(state: State, msg: Phase2Msg) -> (State, Vec<Effect>) {
+pub fn update(state: &mut State, msg: Phase2Msg) -> Vec<Effect> {
     match msg {
         Phase2Msg::DrillMissed(uids) if !uids.is_empty() => {
-            let mut state = state;
-            put_session(&mut state, None);
+            put_session(state, None);
             crate::reports::drill(state, uids)
         }
-        msg => {
-            let mut state = state;
-            let fx = apply(&mut state, msg);
-            (state, fx)
-        }
+        msg => apply(state, msg),
     }
 }
 

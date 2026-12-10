@@ -60,16 +60,20 @@ fn save_effect(canvas: &CanvasState) -> Effect {
 }
 
 /// A stack's canvas was read. An open layout with unsaved edits is kept, so that no edit is lost.
-pub fn loaded(mut state: State, stack: String, result: Result<Option<CanvasDoc>, String>) -> State {
+pub fn loaded(
+    state: &mut State,
+    stack: String,
+    result: Result<Option<CanvasDoc>, String>,
+) -> Vec<Effect> {
     if state.canvas.as_ref().is_some_and(|c| c.dirty) {
-        return state;
+        return Vec::new();
     }
     state.canvas = Some(match result {
         Ok(Some(doc)) => new_canvas_state(doc, stack),
         Ok(None) => new_status_canvas(stack, CanvasStatus::Absent),
         Err(text) => new_status_canvas(stack, CanvasStatus::Unreadable(text)),
     });
-    state
+    Vec::new()
 }
 
 /// A completed edit (a node added, deleted or linked) is saved at once.
@@ -84,7 +88,7 @@ pub fn edited(state: &State) -> Vec<Effect> {
 }
 
 /// The drag of a node ended: a moved node is saved once, here, and not on every frame of the drag.
-pub fn drag_end(mut state: State) -> (State, Vec<Effect>) {
+pub fn drag_end(state: &mut State) -> Vec<Effect> {
     let fx = state
         .canvas
         .as_ref()
@@ -95,23 +99,23 @@ pub fn drag_end(mut state: State) -> (State, Vec<Effect>) {
     if let Some(canvas) = &mut state.canvas {
         end_drag(canvas);
     }
-    (state, fx)
+    fx
 }
 
 /// A save finished. Success clears the unsaved mark; a failure is reported and the layout stays as it is.
-pub fn saved(mut state: State, stack: &str, result: Result<(), String>) -> (State, Vec<Effect>) {
+pub fn saved(state: &mut State, stack: &str, result: Result<(), String>) -> Vec<Effect> {
     match result {
         Ok(()) => {
             if let Some(canvas) = state.canvas.as_mut().filter(|c| c.stack_path == stack) {
                 canvas.dirty = false;
             }
-            (state, Vec::new())
+            Vec::new()
         }
         Err(text) => {
             let message = format!(
                 "The canvas of {stack} could not be saved: {text}. The layout is kept; the next edit tries again."
             );
-            notify::push(
+            notify::push_in_place(
                 state,
                 (NoticeKind::Error, message),
                 Some(NotifyTarget::Screen(Screen::Canvas)),

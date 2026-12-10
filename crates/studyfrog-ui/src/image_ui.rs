@@ -20,8 +20,8 @@ pub enum ImageTarget {
 pub type Added = Result<Option<String>, String>;
 
 /// The user asked to add a picture.
-pub fn pick(state: State, target: ImageTarget) -> (State, Vec<Effect>) {
-    (state, vec![Effect::Import(EffectImport::AddImage(target))])
+pub fn pick(target: ImageTarget) -> Vec<Effect> {
+    vec![Effect::Import(EffectImport::AddImage(target))]
 }
 
 fn insert_into(text: &str, rel: &str) -> String {
@@ -43,19 +43,19 @@ fn into_create(form: CreateForm, field: Field, rel: &str) -> CreateForm {
 }
 
 /// The picture was copied (or the user cancelled, or it failed).
-pub fn added(state: State, target: ImageTarget, result: Added) -> (State, Vec<Effect>) {
+pub fn added(state: &mut State, target: ImageTarget, result: Added) -> Vec<Effect> {
     let rel = match result {
         Ok(Some(rel)) => rel,
-        Ok(None) => return (state, Vec::new()),
+        Ok(None) => return Vec::new(),
         Err(e) => {
             let notice = Some(Notice {
                 kind: NoticeKind::Error,
                 text: format!("Could not add the picture: {e}"),
             });
-            return (State { notice, ..state }, Vec::new());
+            state.notice = notice;
+            return Vec::new();
         }
     };
-    let mut state = state;
     match target {
         ImageTarget::Item(i) => {
             if let Some(f) = state.editor.as_mut().and_then(|e| e.form.fields.get_mut(i)) {
@@ -68,5 +68,5 @@ pub fn added(state: State, target: ImageTarget, result: Added) -> (State, Vec<Ef
             }
         }
     }
-    (state, Vec::new())
+    Vec::new()
 }

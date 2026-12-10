@@ -5,8 +5,14 @@ use studyfrog_core::uid::Uid;
 use studyfrog_rehearsal::match_mode::TileKind;
 use studyfrog_service::match_entries::MatchPairEntry;
 use studyfrog_ui::effect::Effect;
-use studyfrog_ui::match_ui::{MatchEffect, MatchMsg, MatchUiState, new_match_ui, update};
+use studyfrog_ui::match_ui::{MatchEffect, MatchMsg, MatchUiState, new_match_ui};
 use studyfrog_ui::state::{Screen, State};
+
+/// Applies a match message to the state, as the app does, and returns the state with its effects.
+fn update(mut state: State, msg: MatchMsg) -> (State, Vec<studyfrog_ui::effect::Effect>) {
+    let fx = studyfrog_ui::match_ui::update(&mut state, msg);
+    (state, fx)
+}
 
 fn entry(n: u128) -> MatchPairEntry {
     MatchPairEntry {
