@@ -40,6 +40,15 @@ fn category_pills(view: &PromptsView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Lays out prose at the reading measure, from the row's left edge. The cards around it span the row, but a
+/// paragraph stays at the measure so its lines stay readable (TASK-0330).
+pub(super) fn reading_measure(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
+    ui.scope(|ui| {
+        ui.set_max_width(crate::typo::measure(ui));
+        add(ui);
+    });
+}
+
 fn shown(source: &PromptSource, view: &PromptsView) -> Prompt {
     prompt_with(source, &pick_refs(&view.picks))
 }
@@ -61,7 +70,9 @@ pub fn moved_link(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 /// The tab.
 pub fn prompts_tab(state: &crate::state::State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let (weak, view) = (palette_of(ui).text_weak, &state.prompts_view);
-    ui.label(RichText::new("Prompts for any AI chat. Copy one, attach your file (notes, code, data or text from a PDF) and paste the answer into a file ending in .csv; then import it. No connection to an assistant is needed.").color(weak));
+    reading_measure(ui, |ui| {
+        ui.label(RichText::new("Prompts for any AI chat. Copy one, attach your file (notes, code, data or text from a PDF) and paste the answer into a file ending in .csv; then import it. No connection to an assistant is needed.").color(weak));
+    });
     crate::view::home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
         category_pills(view, ui, out);
@@ -85,7 +96,9 @@ pub fn prompts_tab(state: &crate::state::State, ui: &mut egui::Ui, out: &mut Vec
     ui.add_space(8.0);
     let list = visible_prompts(view);
     if list.is_empty() {
-        ui.label(RichText::new("No prompt matches.").color(weak));
+        reading_measure(ui, |ui| {
+            ui.label(RichText::new("No prompt matches.").color(weak));
+        });
     }
     for source in list {
         entry(&shown(source, view), view, ui, out);
