@@ -75,6 +75,11 @@ def main(argv):
         width, height = png_size(argv[2])
         print(f"{width}x{height}")
         return 0
+    if len(argv) == 4 and argv[1] == "scaled":
+        width, height = (int(v) for v in argv[2].split("x"))
+        factor = float(argv[3])
+        print(f"{round(width * factor)}x{round(height * factor)}")
+        return 0
     if len(argv) == 3 and argv[1] == "socket":
         length = len(argv[2].encode())
         print(f"{length} bytes")

@@ -73,10 +73,11 @@ shoot() {
         # (see DEC-0061): then the status says so, and the picture is not used for width checks.
         local got
         got="$(python3 "$here/shots.py" png "$path")"
-        if [ "$got" = "$width" ]; then
-            record "$name" "captured" "$path" "asked $width, picture $got"
+        expected="$(python3 "$here/shots.py" scaled "$width" "${UI_CAPTURE_SCALE:-1}")"
+        if [ "$got" = "$expected" ]; then
+            record "$name" "captured" "$path" "asked $width at scale ${UI_CAPTURE_SCALE:-1}, picture $got"
         else
-            record "$name" "wrong size" "$path" "asked $width, picture $got"
+            record "$name" "wrong size" "$path" "asked $width at scale ${UI_CAPTURE_SCALE:-1}, picture $got"
         fi
     else
         record "$name" "not captured" "" "screenshot: $answer"

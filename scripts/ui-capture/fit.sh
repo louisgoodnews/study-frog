@@ -15,6 +15,8 @@ out="${1:-$work/shots}"
 widths="${2:-1600x900,800x900}"
 bin="${STUDYFROG_BIN:-${CARGO_TARGET_DIR:-$repo/target}/debug/studyfrog}"
 width=""
+# The picture is in physical pixels: asked size times the display scale (UI_CAPTURE_SCALE, default 1).
+scale="${UI_CAPTURE_SCALE:-1}"
 
 # name, the --screen word, and the settings tab ("-" for none)
 SHOTS=(
@@ -72,10 +74,11 @@ shoot() {
         return 0
     fi
     got="$(python3 "$here/shots.py" png "$path")"
-    if [ "$got" = "$width" ]; then
-        record "$name" "captured" "$path" "asked $width, picture $got"
+    expected="$(python3 "$here/shots.py" scaled "$width" "$scale")"
+    if [ "$got" = "$expected" ]; then
+        record "$name" "captured" "$path" "asked $width at scale $scale, picture $got"
     else
-        record "$name" "wrong size" "$path" "asked $width, picture $got"
+        record "$name" "wrong size" "$path" "asked $width at scale $scale, picture $got"
     fi
 }
 
