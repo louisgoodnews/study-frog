@@ -2388,7 +2388,7 @@ lines	crates/studyfrog-ui/src/view/run_card/parts.rs	194
 lines	crates/studyfrog-ui/src/view/run_diary_prompt.rs	193
 lines	crates/studyfrog-ui/src/view/session_form.rs	181
 lines	crates/studyfrog-ui/src/view/settings.rs	233
-lines	crates/studyfrog-ui/src/view/settings_appearance.rs	227
+lines	crates/studyfrog-ui/src/view/settings_appearance.rs	224
 lines	crates/studyfrog-ui/src/view/stack_summary_view.rs	197
 lines	crates/studyfrog-ui/src/view/stack_view.rs	209
 lines	crates/studyfrog-ui/src/view/stack_view/more.rs	201

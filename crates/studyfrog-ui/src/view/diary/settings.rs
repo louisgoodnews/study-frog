@@ -42,7 +42,7 @@ fn home_hint_section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 fn standard_scales_section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     crate::view::kit::section(ui, "Standard rating scales");
-    ui.weak("Select which of the 13 standard self-assessment scales appear in the entry form.");
+    crate::view::home_hero::prose(ui, "Select which of the 13 standard self-assessment scales appear in the entry form.");
     ui.add_space(4.0);
     crate::view::kit::card(ui, |ui| {
         ui.set_width(ui.available_width());
@@ -84,13 +84,13 @@ fn standard_scales_section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>)
 
 fn custom_scales_section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     crate::view::kit::section(ui, "User-defined custom scales");
-    ui.weak("Track personal factors like caffeine, environment, or physical posture.");
+    crate::view::home_hero::prose(ui, "Track personal factors like caffeine, environment, or physical posture.");
     ui.add_space(4.0);
 
     crate::view::kit::card(ui, |ui| {
         ui.set_width(ui.available_width());
         if state.diary.settings.custom_scales.is_empty() {
-            ui.weak("No custom scales defined.");
+            crate::view::home_hero::prose(ui, "No custom scales defined.");
         } else {
             for scale in &state.diary.settings.custom_scales {
                 ui.horizontal(|ui| {

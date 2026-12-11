@@ -61,5 +61,5 @@ pub fn setting(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     {
         out.push(Msg::SettingsTab(SettingsTabMsg::SlowAnswerNotice(on)));
     }
-    ui.weak("At least twice the median of the run's earlier answers and five seconds more; a quiet line under the card.");
+    crate::view::home_hero::prose(ui, "At least twice the median of the run's earlier answers and five seconds more; a quiet line under the card.");
 }
