@@ -111,6 +111,9 @@ run_width() {
     if ! answered_ok "$(ctl vault open "$vault")"; then
         record app "not captured" "" "vault open refused"
     else
+        # The first-run wizard covers the screens in a fresh scratch home; finishing it (in the scratch home only)
+        # lets the pictures show the screens themselves.
+        ctl wizard finish >/dev/null
         replay
     fi
     kill "$pid" 2>/dev/null || true

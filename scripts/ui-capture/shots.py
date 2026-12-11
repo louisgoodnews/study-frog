@@ -13,15 +13,14 @@ REPORT_TABS = [
     "performance", "memory", "familiarity", "calibration", "cognitive",
     "runs", "habits", "leeches", "workload", "bio",
 ]
-# The settings tabs by their key and the label `ui click` finds on the tab (app_settings_ui.rs, KEYS).
+# The settings tabs the UI shows (app_settings_ui.rs, SHOWN), by key and the label `ui click` finds on the tab.
+# General and Notifications have no tab until they get a setting, so they are not in the plan.
 SETTINGS = [
-    ("general", "General"),
     ("appearance", "Appearance"),
     ("study", "Study and scheduling"),
     ("rehearsal", "Rehearsal"),
     ("answers", "Answers and AI"),
     ("diary", "Diary and reflections"),
-    ("notifications", "Notifications"),
     ("data", "Data"),
     ("subjects", "Subjects and teachers"),
 ]
