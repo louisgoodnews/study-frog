@@ -47,6 +47,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ### Changed
 - Changed: the Items view's empty state ("No items here yet." and "No items match. Clear the search?") fills the list panel and centres its text on both axes (`TASK-0324`, `view/library_table.rs`).
 - Changed: the Achievements tab views use the full width of the tab instead of a centred 780 px column; the group cards span the row, and the content keeps its internal layout (`TASK-0329`, `view/achievements.rs`).
+- Changed: the Home "New here? Take the first steps" panel spans the full width of its row instead of shrinking to its text; its content and order are unchanged (`TASK-0333`, `view/home.rs`).
 - Changed: the Reports tabs (Memory, Familiarity, Calibration, Cognitive, Runs, Habits, Leeches, Workload, Bio) use the full width of their tab instead of a centred 780-pixel column, through the shared `spanning_frame` (`TASK-0328`, `view/reports*.rs`).
 - Changed: the Homework timetable card, and the empty-list card, fill the window's height instead of their content's height, using the shared `filling_frame` (the vertical sibling of `spanning_frame`) in `view/kit_card.rs` (`TASK-0326`, `view/homework.rs`).
 - Changed: the rehearse setup (What, How, Review and its navigation row) spans the full window width instead of a centred 780-pixel column, using the shared `spanning_frame` (`TASK-0325`, `view/setup.rs`).
