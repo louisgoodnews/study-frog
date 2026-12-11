@@ -8,7 +8,8 @@
 #   STUDYFROG_BIN    the binary (default: $CARGO_TARGET_DIR/debug/studyfrog, else <repo>/target/debug/studyfrog)
 #   UI_CAPTURE_NOTES notes in the scratch vault, made once (default 200)
 # Needs a desktop session (DISPLAY or WAYLAND_DISPLAY). It only starts and stops the window it opens.
-# manifest.tsv: width, screen, status (captured | not captured), picture path, note (why, when not captured).
+# manifest.tsv: width, screen, status, picture path, note. Status: captured (the picture is the asked size),
+# wrong size (the desktop gave another size; the note has both), not captured (the note says why).
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -68,7 +69,15 @@ shoot() {
     fi
     answer="$(ctl screenshot "$path")"
     if answered_ok "$answer" && [ -s "$path" ]; then
-        record "$name" "captured" "$path" "$(python3 "$here/shots.py" png "$path")"
+        # The picture is the window's framebuffer in physical pixels. The desktop may not give the asked size
+        # (see DEC-0061): then the status says so, and the picture is not used for width checks.
+        local got
+        got="$(python3 "$here/shots.py" png "$path")"
+        if [ "$got" = "$width" ]; then
+            record "$name" "captured" "$path" "asked $width, picture $got"
+        else
+            record "$name" "wrong size" "$path" "asked $width, picture $got"
+        fi
     else
         record "$name" "not captured" "" "screenshot: $answer"
     fi
@@ -128,5 +137,6 @@ done
 
 echo "manifest: $manifest"
 awk -F'\t' 'NR > 1 && $3 == "captured" { print "captured  " $4 }' "$manifest"
-awk -F'\t' 'NR > 1 && $3 != "captured" { print "NOT captured " $1 "/" $2 ": " $5 }' "$manifest"
+awk -F'\t' 'NR > 1 && $3 == "wrong size" { print "WRONG SIZE " $1 "/" $2 ": " $5 " (" $4 ")" }' "$manifest"
+awk -F'\t' 'NR > 1 && $3 == "not captured" { print "NOT captured " $1 "/" $2 ": " $5 }' "$manifest"
 exit "$status"
