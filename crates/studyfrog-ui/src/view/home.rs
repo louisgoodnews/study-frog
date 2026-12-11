@@ -64,17 +64,13 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             let stacks = vault.overview.stacks.len();
             ui.label(RichText::new(format!("{stacks} stacks")).color(palette_of(ui).text_weak));
             ui.add_space(8.0);
-            home_hero::draw(
-                h,
-                vault
-                    .overview
-                    .stacks
-                    .iter()
-                    .map(|s| s.notes + s.cards + s.questions)
-                    .sum(),
-                ui,
-                out,
-            );
+            let items: usize = vault
+                .overview
+                .stacks
+                .iter()
+                .map(|s| s.notes + s.cards + s.questions)
+                .sum();
+            home_hero::draw(h, items, ui, out);
             ui.add_space(10.0);
             home_cards::attention_card(h, ui, out);
             ui.add_space(10.0);
@@ -172,28 +168,31 @@ fn stacks_waiting(h: &HomeSummary, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// The first-run tour offer: it stays until the user starts it or says not now.
 fn tour_card(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let pal = palette_of(ui);
     let frame = egui::Frame::new()
-        .fill(pal.surface)
-        .stroke(egui::Stroke::new(1.0, pal.border))
+        .fill(palette_of(ui).surface)
+        .stroke(egui::Stroke::new(1.0, palette_of(ui).border))
         .corner_radius(10)
         .inner_margin(14);
-    crate::view::kit_card::spanning_frame(ui, frame, |ui| {
-        ui.label(RichText::new("New here? Take the first steps").strong());
-        ui.label("A short tour: a stack, a card, a rehearsal and the calendar. It stays in Help.");
-        ui.horizontal(|ui| {
-            if kit::primary_button(ui, "Start the tour")
-                .on_hover_text("Starts the first-run tour, one step at a time.")
-                .clicked()
-            {
-                out.push(Msg::Modal(crate::modal_types::ModalMsg::TourStart));
-            }
-            if kit::quiet_button(ui, "Not now")
-                .on_hover_text("Hides this card. The tour stays in Help.")
-                .clicked()
-            {
-                out.push(Msg::Modal(crate::modal_types::ModalMsg::TourDecline));
-            }
+    ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
+        crate::view::kit_card::spanning_frame(ui, frame, |ui| {
+            ui.label(RichText::new("New here? Take the first steps").strong());
+            ui.label(
+                "A short tour: a stack, a card, a rehearsal and the calendar. It stays in Help.",
+            );
+            ui.horizontal(|ui| {
+                if kit::primary_button(ui, "Start the tour")
+                    .on_hover_text("Starts the first-run tour, one step at a time.")
+                    .clicked()
+                {
+                    out.push(Msg::Modal(crate::modal_types::ModalMsg::TourStart));
+                }
+                if kit::quiet_button(ui, "Not now")
+                    .on_hover_text("Hides this card. The tour stays in Help.")
+                    .clicked()
+                {
+                    out.push(Msg::Modal(crate::modal_types::ModalMsg::TourDecline));
+                }
+            });
         });
     });
     ui.add_space(12.0);

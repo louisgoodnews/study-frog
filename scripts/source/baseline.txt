@@ -2337,7 +2337,7 @@ lines	crates/studyfrog-ui/src/view/games/bio.rs	237
 lines	crates/studyfrog-ui/src/view/games/modes.rs	169
 lines	crates/studyfrog-ui/src/view/graph.rs	216
 lines	crates/studyfrog-ui/src/view/help.rs	196
-lines	crates/studyfrog-ui/src/view/home.rs	200
+lines	crates/studyfrog-ui/src/view/home.rs	199
 lines	crates/studyfrog-ui/src/view/homework.rs	231
 lines	crates/studyfrog-ui/src/view/homework_form_view.rs	198
 lines	crates/studyfrog-ui/src/view/icons.rs	181
