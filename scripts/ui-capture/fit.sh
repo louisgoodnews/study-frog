@@ -87,6 +87,7 @@ for w in "${width_list[@]}"; do
     width="$w"
     for entry in "${SHOTS[@]}"; do
         read -r name screen tab <<<"$entry"
+        [ -n "${FIT_ONLY:-}" ] && [ "$name" != "$FIT_ONLY" ] && continue
         shoot "$name" "$screen" "$tab"
     done
 done
