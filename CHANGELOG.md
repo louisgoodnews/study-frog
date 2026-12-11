@@ -145,6 +145,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Fixed
 - **The Prompts panels span the row (`TASK-0330`)**: the search card and the prompt cards use the shared `spanning_frame` (`view/kit_card.rs`) instead of the centred 860-pixel column; the intro sentence, the prompt summaries and the prompt text stay at the reading measure. Test in `tests/prompts_spanning.rs`.
+- Fixed: the Settings tabs' panels span the window's width instead of a centred 860 pt column, and the prose in them keeps the reading measure (`TASK-0331`, `home_hero::card_spanning`, `home_hero::measured`).
 - **Push-to-talk is ready at start-up (`STORY-0323`)**: the speech-model probe now runs when the vault opens, not only on a visit to Settings or the wizard, so the push-to-talk button is enabled after a restart without that visit.
 - **`wizard speech download <index>` refuses an index the wizard does not list (`STORY-0212`, DEC-0053)**: the control protocol answers with the list size and starts nothing, where it used to answer ok.
 - **Push-to-talk finds the speech runtime and dictates German (`STORY-0324`, `STORY-0325`, `STORY-0322`, DEC-0041)**: the button looked for the sherpa-onnx runtime under the application home, but the setup wizard unpacks it under the models folder, so it now reads the same place (`runtime_layout::stt_paths_at`). A card whose front-matter `language` is German is transcribed in German with Whisper; other cards stay English. Language is chosen by `stt_args::language_of`.

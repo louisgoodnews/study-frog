@@ -2,6 +2,7 @@
 //! actions as before; only the drawing changes.
 
 mod ring;
+mod width;
 
 use eframe::egui::{self, RichText, Stroke};
 use studyfrog_core::count::counted;
@@ -13,9 +14,10 @@ use crate::state::Screen;
 use crate::theme::palette_of;
 use crate::theme::style::{CARD_RADIUS, style_of};
 use crate::theme_space::rhythm_of;
-use crate::view::kit_card::filling_frame;
+use crate::view::kit_card::{filling_frame, spanning_frame};
 use crate::view::{gradient_panel, kit};
 use ring::ring_card;
+pub(super) use width::{full_row, measured, prose};
 
 const HEADLINE_HEIGHT: f32 = 220.0;
 
@@ -27,6 +29,11 @@ pub(super) fn card(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
 /// The same card, as tall as the space left in its column (TASK-0326): a panel that fills the window's height.
 pub(super) fn card_filling(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
     filling_frame(ui, card_frame(ui), add);
+}
+
+/// The same card, as wide as the row it is drawn in (TASK-0331): a panel that spans the window's width.
+pub(super) fn card_spanning(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
+    spanning_frame(ui, card_frame(ui), add);
 }
 
 /// The frame of a redesign card: the surface fill, the outline, the card radius and the card padding.

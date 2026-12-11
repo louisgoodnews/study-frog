@@ -2,7 +2,7 @@
 id: TASK-0331
 type: task
 title: "Settings: the panels in each tab should expand in X"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 story: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-11
 ---
 
 # TASK-0331: Settings: the panels in each tab should expand in X
