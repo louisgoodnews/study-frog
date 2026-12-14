@@ -64,14 +64,16 @@ pub(super) fn entry(p: &Prompt, view: &PromptsView, ui: &mut egui::Ui, out: &mut
         egui::CollapsingHeader::new("Show the prompt")
             .id_salt(("prompt", id))
             .show(ui, |ui| {
-                ui.add(
-                    egui::Label::new(
-                        RichText::new(&p.text)
-                            .monospace()
-                            .size(crate::typo::size(ui, crate::typo::Tier::Caption)),
-                    )
-                    .wrap(),
-                );
+                crate::view::kit::reading(ui, |ui| {
+                    ui.add(
+                        egui::Label::new(
+                            RichText::new(&p.text)
+                                .monospace()
+                                .size(crate::typo::size(ui, crate::typo::Tier::Caption)),
+                        )
+                        .wrap(),
+                    );
+                });
             });
     });
 }

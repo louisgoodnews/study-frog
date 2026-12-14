@@ -8,6 +8,7 @@ use studyfrog_service::prompts_meta::{CATEGORIES, category_name};
 use crate::msg::Msg;
 use crate::prompts_ui::{PromptsMsg, PromptsView, pick_refs, visible_prompts};
 use crate::theme::palette_of;
+use crate::view::kit;
 use crate::view::widgets::text_field;
 
 mod entry;
@@ -61,7 +62,9 @@ pub fn moved_link(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 /// The tab.
 pub fn prompts_tab(state: &crate::state::State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let (weak, view) = (palette_of(ui).text_weak, &state.prompts_view);
-    ui.label(RichText::new("Prompts for any AI chat. Copy one, attach your file (notes, code, data or text from a PDF) and paste the answer into a file ending in .csv; then import it. No connection to an assistant is needed.").color(weak));
+    kit::reading(ui, |ui| {
+        ui.label(RichText::new("Prompts for any AI chat. Copy one, attach your file (notes, code, data or text from a PDF) and paste the answer into a file ending in .csv; then import it. No connection to an assistant is needed.").color(weak));
+    });
     crate::view::home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
         category_pills(view, ui, out);
