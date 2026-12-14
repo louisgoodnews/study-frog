@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: the screen capture harness (`scripts/ui-capture/capture.sh`, `shots.py`) starts the window at a desktop width (1600x900) and a narrow one (800x900) in a scratch home and vault, drives each named screen through `studyfrog ctl` and saves a PNG per screen (DEC-0061).
 - Added: an error raises an error toast as well as the red status-bar line or the dialog's message, so it is seen when those are out of view; the toast stays until dismissed (`TASK-0327`, `hooks/errors.rs`).
 - Added: the scripted frame-time visit (`scripts/bench-frame-time.sh`) measures the first-run wizard as a `wizard` row in `summary.txt` and `summary.csv`, moving only between the wizard's steps; each pass closes its window through `ctl ui click "Exit StudyFrog"`, so no person is needed; the capture files the wizard's frames under `wizard` (`TASK-0376`, `control_state::capture_screen`).
 - Added: `scripts/measure/frame_sizes.py` prints the stack frame, copy count and demangled name of each function in the debug `studyfrog_ui` rlib, largest first, with a regex filter; prologue forms for Windows and Linux, unit tests in `scripts/measure` (`TASK-0342`, EPIC-086).
