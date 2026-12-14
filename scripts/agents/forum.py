@@ -33,7 +33,7 @@ DEPLOY_FIELDS = ("agent", "worktree", "branch")
 
 AGENT_ID = re.compile(r"AGT-\d{3}")
 WORKTREE = re.compile(r"[a-z0-9][a-z0-9-]*")
-ITEM = re.compile(r"(MS|EPIC|STORY|TASK|SUB|BUG|GAP)-\d{3}")
+ITEM = re.compile(r"(MS|EPIC|STORY|TASK|SUB|BUG|GAP)-\d{3,}")
 HEADER = re.compile(r"## (\S+) \| (\S+) \| (\S+) \| ([A-Z-]+)(?: (\S+))?")
 
 
@@ -86,7 +86,7 @@ def validate(agent: str, worktree: str, entry_type: str, item: str | None) -> li
         if entry_type in COORDINATOR_TYPES:
             problems.append(f"only {COORDINATOR} may post {entry_type}")
     if item is not None and not ITEM.fullmatch(item):
-        problems.append(f"item ID {item!r} must look like TASK-004")
+        problems.append(f"item ID {item!r} must look like TASK-004 or TASK-0004")
     return problems
 
 
