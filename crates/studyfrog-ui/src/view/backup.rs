@@ -18,10 +18,12 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let b = &state.backup;
     let weak = palette_of(ui).text_weak;
     kit::section(ui, "Backup and restore");
-    ui.label(
-        RichText::new("A backup is one .tar file with your notes, pictures, review history, board, calendar and settings.")
-            .color(weak),
-    );
+    kit::reading(ui, |ui| {
+        ui.label(
+            RichText::new("A backup is one .tar file with your notes, pictures, review history, board, calendar and settings.")
+                .color(weak),
+        );
+    });
     let mut keys = b.include_keys;
     if ui
         .checkbox(
