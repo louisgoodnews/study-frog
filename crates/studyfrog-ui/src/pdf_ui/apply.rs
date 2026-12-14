@@ -103,7 +103,7 @@ fn opened(
                     title,
                     side,
                     page,
-                    ..view
+                    ..*view
                 },
             );
             vec![
@@ -120,7 +120,7 @@ fn opened(
                 PdfView {
                     mark_to_delete: None,
                     error: Some(e),
-                    ..view
+                    ..*view
                 },
             );
             Vec::new()
@@ -134,6 +134,6 @@ fn scanned(state: &mut State, path: String, result: Result<Vec<usize>, String>) 
         return Vec::new();
     };
     let scanned = result.unwrap_or_default();
-    set_view(state, PdfView { scanned, ..view });
+    set_view(state, PdfView { scanned, ..*view });
     Vec::new()
 }

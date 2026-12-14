@@ -46,6 +46,13 @@ probe measured `State` at 16048 B before; the arithmetic gives 13256 B after (ab
 development machine, not homebox-ref. Behaviour is unchanged. Fields `editor`, `agent`, `planner` and `pdf` remain
 for later steps, and the stack criterion is not met yet, so the epic stays open.
 
+## Progress (2026-12-14)
+
+DEC-0050 step 2: `State.editor`, `State.planner`, `State.agent` and `State.pdf` are boxed (`Option<Box<Editor>>`,
+`Box<Planner>`, `Box<AgentState>`, `Option<Box<PdfView>>`). The UI crate's 1,268 tests pass and `scripts/check.sh`
+passes on branch `claude/great-pascal-02l86a-epic086`. The `State` size and the stack criterion are not re-measured
+yet, so the epic stays open.
+
 ## Resolution
 
 When closed: what was delivered. When dropped: why the work is no longer wanted.

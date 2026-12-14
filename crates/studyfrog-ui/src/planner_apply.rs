@@ -13,7 +13,7 @@ use crate::timetable_form::{timetable_form_from, timetable_form_new};
 
 /// Applies one calendar message to the state in place and returns its effects.
 pub(super) fn apply(state: &mut State, msg: PlanMsg) -> Vec<Effect> {
-    let p = state.planner.clone();
+    let p = (*state.planner).clone();
     match msg {
         PlanMsg::Loaded(Ok((sessions, today))) => with(state, loaded(p, sessions, today)),
         PlanMsg::Loaded(Err(e)) => failed(state, e),

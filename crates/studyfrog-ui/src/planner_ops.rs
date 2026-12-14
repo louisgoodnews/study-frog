@@ -23,7 +23,7 @@ pub fn failed(state: &mut State, text: String) -> Vec<Effect> {
 
 /// Transition state with a new planner value.
 pub fn with(state: &mut State, p: Planner) -> Vec<Effect> {
-    state.planner = p;
+    *state.planner = p;
     Vec::new()
 }
 
@@ -131,7 +131,7 @@ pub fn save(state: &mut State) -> Vec<Effect> {
         Err(e) => {
             let planner = Planner {
                 form_error: Some(e),
-                ..state.planner.clone()
+                ..(*state.planner).clone()
             };
             with(state, planner)
         }
@@ -148,7 +148,7 @@ pub fn save_timetable(state: &mut State) -> Vec<Effect> {
         Err(e) => {
             let planner = Planner {
                 timetable_error: Some(e),
-                ..state.planner.clone()
+                ..(*state.planner).clone()
             };
             with(state, planner)
         }
@@ -162,14 +162,14 @@ pub fn changed(state: &mut State, result: Result<Vec<Session>, String>) -> Vec<E
             let p = Planner {
                 form: None,
                 form_error: None,
-                ..state.planner.clone()
+                ..(*state.planner).clone()
             };
             with(state, with_sessions(p, sessions))
         }
         Err(e) if state.planner.form.is_some() => {
             let planner = Planner {
                 form_error: Some(e),
-                ..state.planner.clone()
+                ..(*state.planner).clone()
             };
             with(state, planner)
         }
