@@ -17,7 +17,7 @@
 - [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball · epic · medium
 - [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) Inline images in item Markdown · epic · medium
 - [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) Image editor inside the application · epic · medium
-- [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 699 source files are over the 150-line limit · gap · medium
+- [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 447 source files are over the 150-line limit · gap · medium
 - [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) 2,534 top-level items have no doc comment or source page · gap · medium
 - [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules · story · medium
 - [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) Ask to keep or discard when cancelling a create dialog · story · medium

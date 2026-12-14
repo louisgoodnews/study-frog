@@ -1,7 +1,7 @@
 ---
 id: GAP-009
 type: gap
-title: "699 source files are over the 150-line limit"
+title: "447 source files are over the 150-line limit"
 status: open
 resolution: null
 priority: medium
@@ -18,14 +18,16 @@ commits: []
 pull_requests: []
 labels: [tooling]
 created: 2026-12-03
-updated: 2026-12-07
+updated: 2026-12-14
 ---
 
-# GAP-009: 699 source files are over the 150-line limit
+# GAP-009: 447 source files are over the 150-line limit
 
 ## Current state
 
-699 tracked `.rs` files are longer than 150 lines (the largest is 272 lines, `crates/studyfrog-ui/src/library_bulk.rs`), counted with `git ls-files '*.rs'` at 2026-12-05. `scripts/source/baseline.txt` has 713 `lines` entries, which lets the listed files not grow. Of those entries, 15 are stale (the file is now at or under 150 lines) and `crates/studyfrog-ui/src/pdf_ui/ink/apply.rs` (155 lines) is over the limit with no entry.
+Recount (2026-12-14): 447 tracked `.rs` files are over 150 lines and `scripts/source/baseline.txt` has 447 `lines` entries (the largest file is 250 lines, `crates/studyfrog-ui/tests/homework_screen.rs`); by crate: 318 `studyfrog-ui`, 90 `studyfrog-service`, 17 `studyfrog-report`, 15 `studyfrog-store`, 7 `studyfrog-rehearsal`, the rest elsewhere. The earlier 699 and the "about 133" in STATUS.md were both stale. The paragraph below is the 2026-12-05 snapshot.
+
+Snapshot (2026-12-05): 699 tracked `.rs` files are longer than 150 lines (the largest is 272 lines, `crates/studyfrog-ui/src/library_bulk.rs`), counted with `git ls-files '*.rs'` at 2026-12-05. `scripts/source/baseline.txt` has 713 `lines` entries, which lets the listed files not grow. Of those entries, 15 are stale (the file is now at or under 150 lines) and `crates/studyfrog-ui/src/pdf_ui/ink/apply.rs` (155 lines) is over the limit with no entry.
 
 ## Desired state
 

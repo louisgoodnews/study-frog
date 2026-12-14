@@ -32,7 +32,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 24 | [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) | Inline images in item Markdown | epic | medium | - | backlog | - |
 | 25 | [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) | Image editor inside the application | epic | medium | - | backlog | - |
 | 26 | [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) | Log levels cannot be changed in a running process | gap | medium | - | planned | - |
-| 27 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 699 source files are over the 150-line limit | gap | medium | - | open | - |
+| 27 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 447 source files are over the 150-line limit | gap | medium | - | open | - |
 | 28 | [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) | 2,534 top-level items have no doc comment or source page | gap | medium | - | open | - |
 | 29 | [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) | Opt-in cloud handwriting recognition under the provider rules | story | medium | - | backlog | - |
 | 30 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | blocked | - |
