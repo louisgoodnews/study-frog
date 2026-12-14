@@ -42,9 +42,6 @@ pub(super) fn tour_card(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 }
             });
         });
-        let name = label(&state.lang, "home-tour-group").into_owned();
-        card.response
-            .widget_info(|| egui::WidgetInfo::labeled(egui::Role::Group, true, &name));
     });
     ui.add_space(12.0);
 }

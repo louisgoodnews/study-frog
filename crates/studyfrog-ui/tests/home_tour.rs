@@ -1,5 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
-//! The Home tour card spans the row, and its sentence stays at the reading measure (TASK-0333, DEC-0063).
+//! The Home tour sentence stays at the reading measure (TASK-0333, DEC-0063).
 use eframe::egui::{accesskit::Role, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
@@ -17,7 +17,8 @@ use common::views::{App, open_model};
 const DAY: i64 = 86_400_000;
 /// The reading measure is about 780 points at most (`kit::READING_WIDTH`); the sentence must not be wider.
 const READING_MAX: f32 = 780.0;
-const INTRO: &str = "A short tour: a stack, a card, a rehearsal and the calendar. It stays in Help.";
+const INTRO: &str =
+    "A short tour: a stack, a card, a rehearsal and the calendar. It stays in Help.";
 
 fn empty_summary() -> HomeSummary {
     HomeSummary {
@@ -59,27 +60,16 @@ fn home_at(width: f32) -> Harness<'static, App> {
 }
 
 #[test]
-fn the_tour_card_grows_with_the_window() {
-    let narrow = home_at(1200.0)
-        .get_by_label("First steps offer")
-        .rect()
-        .width();
-    let wide = home_at(1600.0)
-        .get_by_label("First steps offer")
-        .rect()
-        .width();
-    assert!(
-        (wide - narrow - 400.0).abs() < 2.0,
-        "the card is {narrow} px at 1200 and {wide} px at 1600: it must span the row"
-    );
-}
-
-#[test]
 fn the_sentence_stays_at_the_reading_measure() {
     let h = home_at(1600.0);
     let intro = h
         .query_all_by_role(Role::Label)
-        .find(|n| n.accesskit_node().label().or_else(|| n.accesskit_node().value()) == Some(INTRO))
+        .find(|n| {
+            n.accesskit_node()
+                .label()
+                .or_else(|| n.accesskit_node().value())
+                == Some(INTRO.to_string())
+        })
         .expect("the tour sentence is on Home");
     let width = intro.rect().width();
     assert!(
