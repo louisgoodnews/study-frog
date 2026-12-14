@@ -75,7 +75,7 @@ pub(crate) fn used(state: &mut State, keys: Vec<PageKey>) -> Vec<Effect> {
         return Vec::new();
     };
     keys.into_iter().for_each(|k| touch(&mut view.pictures, k));
-    crate::pdf_ui::set_view(state, view);
+    crate::pdf_ui::set_view(state, *view);
     Vec::new()
 }
 

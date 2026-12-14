@@ -18,7 +18,7 @@ fn stem(path: &str) -> String {
 
 /// Replaces the open PDF's view.
 pub(crate) fn set_view(state: &mut State, view: PdfView) {
-    state.pdf = Some(view);
+    state.pdf = Some(Box::new(view));
 }
 
 /// Shows `text` as the error notice. Returns no effects.
@@ -73,7 +73,7 @@ pub(crate) fn go_to(state: &mut State, page: usize) -> Vec<Effect> {
             page,
             text: None,
             selection: Vec::new(),
-            ..view
+            ..*view
         },
     );
     vec![ask]

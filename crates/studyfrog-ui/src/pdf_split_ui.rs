@@ -47,14 +47,14 @@ pub fn open_crop(state: &mut State, anchor: PdfCropAnchor) -> Vec<Effect> {
         })];
     }
     let path = anchor.path.clone();
-    state.pdf = Some(PdfView {
+    state.pdf = Some(Box::new(PdfView {
         mark_to_delete: None,
         title: stem(&path),
         path: path.clone(),
         page: target_page,
         color: "yellow".to_owned(),
         ..PdfView::default()
-    });
+    }));
     vec![Effect::Pdf(PdfEffect::Open(path))]
 }
 

@@ -62,7 +62,7 @@ pub fn is_dirty(e: &Editor) -> bool {
 
 /// Unsaved edits that navigation or opening another item must not lose.
 pub fn has_unsaved_changes(state: &State) -> bool {
-    state.editor.as_ref().is_some_and(is_dirty)
+    state.editor.as_deref().is_some_and(is_dirty)
 }
 
 /// Building an editor from a loaded document, and the notices it shows.

@@ -19,7 +19,7 @@ fn reading_time(state: &State, e: &crate::editor::Editor) -> Option<u32> {
 fn on_page(state: &State) -> Option<&crate::editor::Editor> {
     state
         .editor
-        .as_ref()
+        .as_deref()
         .filter(|_| state.screen == Screen::Editor)
 }
 

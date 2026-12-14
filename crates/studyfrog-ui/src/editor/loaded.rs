@@ -32,7 +32,7 @@ pub(super) fn loaded(
         (editor.form, editor.dirty_since) = (form, Some(state.wall_ms));
     }
     let ask = Effect::Browse(EffectBrowse::LoadBacklinks(uid, editor.form.title.clone()));
-    state.editor = Some(editor);
+    state.editor = Some(Box::new(editor));
     state.screen = Screen::Editor;
     state.notice = None;
     if !kept {

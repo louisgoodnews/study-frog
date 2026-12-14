@@ -18,16 +18,16 @@ pub(crate) fn with_in_place(
     state: &mut State,
     f: impl FnOnce(AgentState) -> AgentState,
 ) -> Vec<Effect> {
-    state.agent = f(state.agent.clone());
+    *state.agent = f((*state.agent).clone());
     Vec::new()
 }
 
 /// Stops the assistant's work and shows `why` as its error. Returns no effects.
 pub(crate) fn fail_in_place(state: &mut State, why: String) -> Vec<Effect> {
-    state.agent = AgentState {
+    *state.agent = AgentState {
         busy: false,
         error: Some(why),
-        ..state.agent.clone()
+        ..(*state.agent).clone()
     };
     Vec::new()
 }
