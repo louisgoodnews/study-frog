@@ -41,8 +41,9 @@ Area: `crates/studyfrog-ui/src/view/prompts*`. Use the same full-width layout as
   search card and the prompt cards span the row; the intro line and each prompt's long text (Show the prompt) stay in
   `kit::reading`.
 - Test: `crates/studyfrog-ui/tests/prompts_spanning.rs` opens Screen::Prompts at 1200 and 1600 px and checks that the
-  search field grows by the window's 400 px and is wider than the old 860 px column at 1600 px. It does not check
-  "headline width minus 12" exactly: the headline's width is not exposed to the headless tests.
+  search field (found by its label) grows by the window's 400 px, within 1 px, and is wider than the old 860 px column
+  at 1600 px. It does not check "headline width minus 12" exactly: the gradient headline paints no accessible node,
+  so its rect is not readable headlessly. Gate: scripts/check.sh run in wave 2 (DEC-0062).
 - Screenshot check at phone and desktop widths is open for the owner.
 
 ## Resolution

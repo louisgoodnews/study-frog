@@ -4,7 +4,7 @@
 use eframe::egui::accesskit::Role;
 use eframe::egui::vec2;
 use egui_kittest::Harness;
-use egui_kittest::kittest::Queryable;
+use egui_kittest::kittest::{NodeT, Queryable};
 use studyfrog_ui::model::{apply, frame};
 use studyfrog_ui::msg::{Msg, MsgVault};
 use studyfrog_ui::state::Screen;
@@ -28,7 +28,11 @@ fn search_width(width: f32) -> f32 {
             (m, Vec::new()),
         );
     h.run();
-    h.get_by_role(Role::TextInput).rect().width()
+    let field = h
+        .query_all_by_role(Role::TextInput)
+        .find(|n| n.accesskit_node().label().as_deref() == Some("Search prompts"))
+        .expect("the search field, labelled \"Search prompts\"");
+    field.rect().width()
 }
 
 #[test]
@@ -37,7 +41,7 @@ fn the_search_card_spans_the_row_as_the_window_grows() {
     let wide = search_width(1600.0);
     assert!(
         wide > OLD_COLUMN,
-        "at 1600 px the search card is {wide} wide, still the old 860 px column"
+        "at 1600 px the search card is {wide} wide (1200 px: {narrow}), still the old 860 px column"
     );
     assert!(
         (wide - narrow - 400.0).abs() < 1.0,
