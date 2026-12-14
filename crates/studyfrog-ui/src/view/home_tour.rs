@@ -16,7 +16,7 @@ pub(super) fn tour_card(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .corner_radius(10)
         .inner_margin(14);
     ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
-        let card = kit_card::spanning_frame(ui, frame, |ui| {
+        kit_card::spanning_frame(ui, frame, |ui| {
             let title = label(&state.lang, "home-tour-title").into_owned();
             ui.label(RichText::new(title).strong());
             let intro = label(&state.lang, "home-tour-intro").into_owned();
