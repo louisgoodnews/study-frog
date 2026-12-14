@@ -15,7 +15,7 @@ commits: []
 pull_requests: []
 labels: [windows, ui, perf, architecture]
 created: 2026-12-04
-updated: 2026-12-07
+updated: 2026-12-14
 ---
 
 # EPIC-086: Make State cheaper to pass by value
@@ -52,6 +52,11 @@ DEC-0050 step 2: `State.editor`, `State.planner`, `State.agent` and `State.pdf` 
 `Box<Planner>`, `Box<AgentState>`, `Option<Box<PdfView>>`). The UI crate's 1,268 tests pass and `scripts/check.sh`
 passes on branch `claude/great-pascal-02l86a-epic086`. The `State` size and the stack criterion are not re-measured
 yet, so the epic stays open.
+
+Re-measured on 2026-12-14 with a temporary probe (`size_of_val` of `State::default()`, debug test profile, Linux,
+`cargo test -p studyfrog-ui`, probe deleted before commit): `State` is 8096 B, down from 13248 B after step 1 and 16048 B
+before. Every boxed field is 8 B; `reports` 744 B, `library` 624 B and `diary` 608 B are the largest unboxed fields. The
+Windows debug stack run (BUG-0064's check) and the hot-path timings are not done, so the epic stays open.
 
 ## Resolution
 
