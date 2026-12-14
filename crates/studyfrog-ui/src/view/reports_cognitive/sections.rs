@@ -15,7 +15,9 @@ pub fn difficulty_list(ui: &mut egui::Ui, items: &[ItemDifficulty]) {
     home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
         if items.is_empty() {
-            ui.label("No item has timed answers yet. Each timed rating records one.");
+            kit::reading(ui, |ui| {
+                ui.label("No item has timed answers yet. Each timed rating records one.")
+            });
             return;
         }
         for it in items {
@@ -53,7 +55,9 @@ pub fn schedule(ui: &mut egui::Ui, c: Option<ScheduleCompare>) {
     home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
         let Some(c) = c.filter(|c| c.items > 0) else {
-            ui.label("No item has a second review yet, so there is nothing to compare.");
+            kit::reading(ui, |ui| {
+                ui.label("No item has a second review yet, so there is nothing to compare.")
+            });
             return;
         };
         ui.label(format!(
