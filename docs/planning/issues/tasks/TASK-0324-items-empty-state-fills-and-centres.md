@@ -2,8 +2,9 @@
 id: TASK-0324
 type: task
 title: "Items: the 'No items here yet' panel should fill the space and centre its text"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
+resolution: completed
 priority: low
 story: null
 milestone: null
@@ -12,11 +13,11 @@ blocks: []
 relates_to: [TASK-0323]
 duplicate_of: null
 references: [crates/studyfrog-ui/src/view/library_table.rs]
-commits: []
+commits: [298d784, b42c7ea]
 pull_requests: []
 labels: [ui, items]
 created: 2026-12-04
-updated: 2026-12-10
+updated: 2026-12-14
 ---
 
 # TASK-0324: Items: the 'No items here yet' panel should fill the space and centre its text
