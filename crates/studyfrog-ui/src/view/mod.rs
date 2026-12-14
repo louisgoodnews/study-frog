@@ -161,7 +161,7 @@ mod screen_title;
 mod screens;
 pub mod search_focus;
 mod session_form;
-mod settings;
+pub mod settings;
 mod settings_appearance;
 pub mod settings_choice;
 mod settings_files;
