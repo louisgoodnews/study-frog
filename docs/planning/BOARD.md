@@ -80,7 +80,7 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (19)
+## In Progress (18)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -90,7 +90,6 @@
 - [STORY-0323](issues/stories/STORY-0323-push-to-talk-microphone-recording.md) Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter · story · high
 - [STORY-0324](issues/stories/STORY-0324-push-to-talk-button-and-transcript.md) Push-to-talk button: record while held, transcribe with the chosen model, show the transcript · story · high
 - [STORY-0325](issues/stories/STORY-0325-sherpa-onnx-runtime-download-and-windows-loading.md) Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows · story · high
-- [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) Convert the 51 functions over 100 KB to in-place state updates · task · high
 - [TASK-0370](issues/tasks/TASK-0370-add-studyfrog-i18n-crate-with-fluent-catalogue.md) Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback · task · high
 - [TASK-0371](issues/tasks/TASK-0371-choose-the-ui-language-in-app-toml.md) Choose the UI language in app.toml, with an OS-locale default and a Settings picker · task · high · blocked by TASK-0370
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
@@ -106,7 +105,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (767)
+## Closed (768)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -124,6 +123,7 @@
 - [TASK-0321](issues/tasks/TASK-0321-per-item-source-docs-and-line-limit.md) Per-item source docs and the 150-line limit · task · high
 - [TASK-0322](issues/tasks/TASK-0322-reconcile-standard-crates.md) Adopt the template's standard crates · task · high
 - [TASK-0334](issues/tasks/TASK-0334-implement-a-hardware-survey-for-macos.md) Implement a hardware survey for macOS · task · high
+- [TASK-0335](issues/tasks/TASK-0335-convert-the-51-functions-over-100kb-to-in-place-updates.md) Convert the 51 functions over 100 KB to in-place state updates · task · high
 - [TASK-0337](issues/tasks/TASK-0337-add-the-kokoro-voice-file-to-the-setup-download-list.md) Add the Kokoro voice file to the setup download list, alongside the other models · task · high
 - [TASK-0338](issues/tasks/TASK-0338-decide-whisper-small-int8-or-fp32-for-first-release.md) Decide Whisper small int8 or fp32 for the first release, from the int8 quality measurement · task · high
 - [TASK-0340](issues/tasks/TASK-0340-load-downloaded-speech-models-from-the-wizard-folder.md) Make the speech-to-text adapter read the folders the wizard downloads speech models into · task · high
