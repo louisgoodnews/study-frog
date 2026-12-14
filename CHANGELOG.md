@@ -149,6 +149,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **The four largest update frames apply in place (`TASK-0344`, DEC-0058)**: `planner::exam_sched::update_impl::apply`, `view::wizard::update::apply`, `run_update::apply::apply` and `run_update::choice_apply::apply` take `&mut State` and return the effects; their by-value wrappers stay for the callers not yet converted. The worst planner chain drops by 167,760 bytes of debug frames.
 
 ### Fixed
+- Fixed: hovering the focus timer shows one hint with its name and explanation, not two (`BUG-0067`, 18c4adc).
 - Fixed: `scripts/agents/forum.py` accepts item IDs with four or more digits (`TASK-0330`), as the planning README allows, so a coordinator can post `DEPLOY` for this project's items (EPIC-085, DEC-0062).
 - **Push-to-talk is ready at start-up (`STORY-0323`)**: the speech-model probe now runs when the vault opens, not only on a visit to Settings or the wizard, so the push-to-talk button is enabled after a restart without that visit.
 - **`wizard speech download <index>` refuses an index the wizard does not list (`STORY-0212`, DEC-0053)**: the control protocol answers with the list size and starts nothing, where it used to answer ok.
