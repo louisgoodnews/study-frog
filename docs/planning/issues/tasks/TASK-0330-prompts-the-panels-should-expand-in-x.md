@@ -2,7 +2,7 @@
 id: TASK-0330
 type: task
 title: "Prompts: the panels should expand in X"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 story: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-14
 ---
 
 # TASK-0330: Prompts: the panels should expand in X
@@ -37,6 +37,13 @@ Area: `crates/studyfrog-ui/src/view/prompts*`. Use the same full-width layout as
 ## Notes
 
 - Research: docs/research/ui-layout-open-problems.md#task-0330
+- Built under DEC-0063 option (a): the Prompts column (860 pt `kit::column`) is replaced by `spanning_frame`; the
+  search card and the prompt cards span the row; the intro line and each prompt's long text (Show the prompt) stay in
+  `kit::reading`.
+- Test: `crates/studyfrog-ui/tests/prompts_spanning.rs` opens Screen::Prompts at 1200 and 1600 px and checks that the
+  search field grows by the window's 400 px and is wider than the old 860 px column at 1600 px. It does not check
+  "headline width minus 12" exactly: the headline's width is not exposed to the headless tests.
+- Screenshot check at phone and desktop widths is open for the owner.
 
 ## Resolution
 

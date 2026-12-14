@@ -45,6 +45,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- Changed: the Prompts screen's panels span the row instead of a centred 860 pt column: the search card and the prompt cards are full width, and the intro line and each prompt's long text stay at the reading measure (`TASK-0330`, DEC-0063, `prompts_screen.rs`, `prompts_spanning.rs`).
 - Changed: the Items view's empty state ("No items here yet." and "No items match. Clear the search?") fills the list panel and centres its text on both axes (`TASK-0324`, `view/library_table.rs`).
 - Changed: the Achievements tab views use the full width of the tab instead of a centred 780 px column; the group cards span the row, and the content keeps its internal layout (`TASK-0329`, `view/achievements.rs`).
 - Changed: the Home "New here? Take the first steps" panel spans the full width of its row instead of shrinking to its text; its content and order are unchanged (`TASK-0333`, `view/home.rs`).
