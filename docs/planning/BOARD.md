@@ -76,10 +76,9 @@
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 - [GAP-008](issues/gaps/GAP-008-app-run-loop.md) The app group only greets; there is no run loop to drive · gap · low
 
-## Ready (2)
+## Ready (1)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
-- [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
 
 ## In Progress (18)
 
@@ -106,7 +105,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (767)
+## Closed (768)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -282,6 +281,7 @@
 - [EPIC-080](issues/epics/EPIC-080-rehearsal-modes-new-learning-vs-active-recall-serious-games.md) Rehearsal modes: initial learning (encoding) vs. active recall grounded in serious-games science · epic · medium
 - [EPIC-081](issues/epics/EPIC-081-studyfrog-tamagotchi-companion-skins-and-gamification.md) StudyFrog as Tamagotchi: companion frog, achievement-unlocked skins, and non-punitive gamification · epic · medium
 - [EPIC-082](issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them · epic · medium
+- [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
 - [GAP-003](issues/gaps/GAP-003-config-from-file-and-flags.md) Logging configuration cannot be loaded from a file or from cli flags · gap · medium
 - [GAP-004](issues/gaps/GAP-004-spans-and-context.md) Spans and context are not re-exported by the logging crate · gap · medium
 - [GAP-006](issues/gaps/GAP-006-crash-report-content.md) Crash reports omit the redacted configuration and recent log lines · gap · medium

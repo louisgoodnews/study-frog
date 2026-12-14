@@ -78,7 +78,11 @@ fn all_expected_event_kinds_are_registered() {
 #[test]
 fn item_deleted_event_is_raised_on_confirm_delete() {
     let state = State {
-        editor: Some(mock_editor(Uid(42), "Stale Card", "cards/stale.md")),
+        editor: Some(Box::new(mock_editor(
+            Uid(42),
+            "Stale Card",
+            "cards/stale.md",
+        ))),
         ..Default::default()
     };
 
