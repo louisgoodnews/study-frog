@@ -1,0 +1,57 @@
+---
+id: 01M9T6S2G0HDRPTEFB8EPSSVEY
+kind: note
+title: "Asia overview"
+tags: ["geography", "asia"]
+created: 2026-12-14T12:00:00.000Z
+---
+# Asia overview
+
+46 sovereign states. Back to [[Capitals index]].
+
+- [[Capital of Afghanistan|Afghanistan]]
+- [[Capital of Armenia|Armenia]]
+- [[Capital of Azerbaijan|Azerbaijan]]
+- [[Capital of Bahrain|Bahrain]]
+- [[Capital of Bangladesh|Bangladesh]]
+- [[Capital of Bhutan|Bhutan]]
+- [[Capital of Brunei|Brunei]]
+- [[Capital of Cambodia|Cambodia]]
+- [[Capital of China|China]]
+- [[Capital of Georgia|Georgia]]
+- [[Capital of India|India]]
+- [[Capital of Indonesia|Indonesia]]
+- [[Capital of Iran|Iran]]
+- [[Capital of Iraq|Iraq]]
+- [[Capital of Israel|Israel]]
+- [[Capital of Japan|Japan]]
+- [[Capital of Jordan|Jordan]]
+- [[Capital of Kazakhstan|Kazakhstan]]
+- [[Capital of Kuwait|Kuwait]]
+- [[Capital of Kyrgyzstan|Kyrgyzstan]]
+- [[Capital of Laos|Laos]]
+- [[Capital of Lebanon|Lebanon]]
+- [[Capital of Malaysia|Malaysia]]
+- [[Capital of Maldives|Maldives]]
+- [[Capital of Mongolia|Mongolia]]
+- [[Capital of Myanmar|Myanmar]]
+- [[Capital of Nepal|Nepal]]
+- [[Capital of North Korea|North Korea]]
+- [[Capital of Oman|Oman]]
+- [[Capital of Pakistan|Pakistan]]
+- [[Capital of Philippines|Philippines]]
+- [[Capital of Qatar|Qatar]]
+- [[Capital of Saudi Arabia|Saudi Arabia]]
+- [[Capital of Singapore|Singapore]]
+- [[Capital of South Korea|South Korea]]
+- [[Capital of Sri Lanka|Sri Lanka]]
+- [[Capital of Syria|Syria]]
+- [[Capital of Tajikistan|Tajikistan]]
+- [[Capital of Thailand|Thailand]]
+- [[Capital of Timor-Leste|Timor-Leste]]
+- [[Capital of Türkiye|Türkiye]]
+- [[Capital of Turkmenistan|Turkmenistan]]
+- [[Capital of United Arab Emirates|United Arab Emirates]]
+- [[Capital of Uzbekistan|Uzbekistan]]
+- [[Capital of Vietnam|Vietnam]]
+- [[Capital of Yemen|Yemen]]
