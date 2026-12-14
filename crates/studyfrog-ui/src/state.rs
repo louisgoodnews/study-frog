@@ -112,7 +112,7 @@ pub struct State {
     /// The wall clock in Unix milliseconds, set from the system clock at the start of each frame.
     pub wall_ms: i64,
     /// The document open for editing.
-    pub editor: Option<Editor>,
+    pub editor: Option<Box<Editor>>,
     /// The physical filesystem explorer.
     pub folders: crate::folders_types::FoldersState,
     /// The list of the library.
@@ -122,7 +122,7 @@ pub struct State {
     /// The link graph.
     pub graph: Option<GraphState>,
     /// The calendar.
-    pub planner: Planner,
+    pub planner: Box<Planner>,
     /// The help screen.
     pub help: crate::help_types::HelpState,
     /// Where the user has been.
@@ -148,7 +148,7 @@ pub struct State {
     /// The home screen's numbers (also the stack badges in the library).
     pub home: Option<HomeSummary>,
     /// The assistant screen.
-    pub agent: crate::agent_types::AgentState,
+    pub agent: Box<crate::agent_types::AgentState>,
     /// The user profiles.
     pub profiles: crate::profile_ui::ProfileState,
     /// Backing up and restoring.
@@ -170,7 +170,7 @@ pub struct State {
     /// The PDFs of the vault, for the library list.
     pub pdf_library: crate::pdf_library_types::PdfLibrary,
     /// The PDF open in the viewer.
-    pub pdf: Option<crate::pdf_types::PdfView>,
+    pub pdf: Option<Box<crate::pdf_types::PdfView>>,
     /// The diary screen and configuration.
     pub diary: crate::diary_types::DiaryState,
     /// The Console screen.
