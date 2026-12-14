@@ -7,7 +7,7 @@ use crate::state::State;
 
 /// After a save: save what was typed meanwhile, or do what was waiting for the file to be safe.
 pub(super) fn carry_on_in_place(state: &mut State, more: bool) -> Vec<Effect> {
-    let dirty = state.editor.as_ref().is_some_and(is_dirty);
+    let dirty = state.editor.as_deref().is_some_and(is_dirty);
     if dirty && more {
         return save(state);
     }

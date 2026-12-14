@@ -46,10 +46,10 @@ pub(crate) fn open_in_place(state: &mut State, stack: Uid) -> Vec<Effect> {
         Some(s) => form_from(s),
         None => blank(state, stack, today),
     };
-    state.planner = Planner {
+    *state.planner = Planner {
         form: Some(form),
         form_error: None,
-        ..state.planner.clone()
+        ..(*state.planner).clone()
     };
     navigate_in_place(state, Screen::Calendar)
 }
