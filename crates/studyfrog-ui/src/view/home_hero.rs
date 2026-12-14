@@ -13,7 +13,7 @@ use crate::state::Screen;
 use crate::theme::palette_of;
 use crate::theme::style::{CARD_RADIUS, style_of};
 use crate::theme_space::rhythm_of;
-use crate::view::kit_card::filling_frame;
+use crate::view::kit_card::{filling_frame, spanning_frame};
 use crate::view::{gradient_panel, kit};
 use ring::ring_card;
 
@@ -37,6 +37,11 @@ fn card_frame(ui: &egui::Ui) -> egui::Frame {
         .stroke(Stroke::new(1.0, s.card_edge))
         .corner_radius(CARD_RADIUS)
         .inner_margin(rhythm_of(ui).card.round() as i8)
+}
+
+/// The same card, as wide as the row it is drawn in (TASK-0331): a Settings panel spans the row (DEC-0063).
+pub(super) fn card_spanning(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
+    spanning_frame(ui, card_frame(ui), add);
 }
 
 /// The headline (left) and the statistic ring (right), sharing one row.

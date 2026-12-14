@@ -7,7 +7,7 @@ use studyfrog_core::settings::AnswerEngine;
 use crate::app_settings_ui::{SettingsTab, SettingsTabMsg, current_tab};
 use crate::msg::{Msg, MsgVault};
 use crate::state::State;
-use crate::view::{home_hero, kit, screen_title};
+use crate::view::{home_hero, kit, kit_card::spanning_frame, screen_title};
 
 /// A part of a tab: draws one group of settings.
 pub type Section = fn(&State, &mut egui::Ui, &mut Vec<Msg>);
@@ -66,7 +66,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])
         .show(ui, |ui| {
-            kit::column(ui, 860.0, |ui| {
+            spanning_frame(ui, egui::Frame::new(), |ui| {
                 for section in sections_of(tab) {
                     // Each group's caption brings the gap between groups (`kit::caption`).
                     section(state, ui, out);
@@ -78,7 +78,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 /// A heading for a group of settings, then a redesign card that holds its controls.
 fn card_section(ui: &mut egui::Ui, title: &str, add: impl FnOnce(&mut egui::Ui)) {
     kit::section(ui, title);
-    home_hero::card(ui, add);
+    home_hero::card_spanning(ui, add);
 }
 
 fn tab_bar(ui: &mut egui::Ui, current: SettingsTab, out: &mut Vec<Msg>) {
