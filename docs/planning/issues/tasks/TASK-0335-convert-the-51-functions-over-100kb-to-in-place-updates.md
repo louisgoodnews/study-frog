@@ -2,8 +2,8 @@
 id: TASK-0335
 type: task
 title: "Convert the 51 functions over 100 KB to in-place state updates"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 story: null
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [BUG-0064, GAP-012]
 duplicate_of: null
 references: [crates/studyfrog-ui/src/chrome.rs, crates/studyfrog-ui/src/editor.rs, crates/studyfrog-ui/src/history.rs, .cargo/config.toml]
-commits: []
+commits: [002c996]
 pull_requests: []
 labels: [windows, ui, perf]
 created: 2026-12-04
@@ -189,3 +189,65 @@ spine), `canvas::flow::enter`, `quit_ui::update`, `setup::refresh_preview`, `set
    listed functions is above 100,000 bytes, close TASK-0335 with the measurement as the resolution. If
    `library_bulk::update` or `nav::navigate` is above the cutoff, convert it in its own change and record it.
 5. Gate before commit: `scripts/check.sh` (same target directory), then the usual commit with `Refs: TASK-0335`.
+
+### Wave 1 measurement (2026-12-14)
+
+Commit measured: 002c996 (the tree had no code change from phase 1). Linux, debug, rustc 1.99.1, the
+container (not homebox-ref). Build: `CARGO_TARGET_DIR=/home/user/study-frog/target CARGO_PROFILE_TEST_DEBUG=0
+cargo build -p studyfrog-ui` (1m 40s). Rlib: `libstudyfrog_ui-2d76f5d11134ee94.rlib` (newest by mtime).
+Command: `python3 scripts/measure/frame_sizes.py --rlib <rlib> --top 40 --objdump /usr/bin/llvm-objdump`.
+
+Top 40 frames (bytes, copies, name):
+
+```text
+frame  copies  name
+54,136  4  studyfrog_ui::model::apply
+44,200  7  studyfrog_ui::control_stdio::engine_new
+39,912  27  studyfrog_ui::planner::apply::apply
+31,352  6  studyfrog_ui::app::app_new_with
+26,920  3  studyfrog_ui::notify::push
+26,904  3  studyfrog_ui::library_bulk::update
+26,840  3  studyfrog_ui::canvas::flow::enter
+26,840  3  studyfrog_ui::nav::navigate
+26,840  3  studyfrog_ui::quit_ui::update
+26,840  3  studyfrog_ui::setup::refresh_preview
+16,232  28  studyfrog_ui::control_plan::plan_for
+15,416  0  studyfrog_ui::control_stdio::run
+15,112  1  studyfrog_ui::app::run_with::{closure#0}
+14,920  37  studyfrog_ui::exec_folders::execute
+13,944  3  studyfrog_ui::update::update
+13,544  10  studyfrog_ui::control_plan::create
+13,496  2  studyfrog_ui::transfer_types::refused
+13,448  2  <studyfrog_ui::model::Model as core::default::Default>::default
+13,448  37  <studyfrog_ui::state::State as core::default::Default>::default
+13,432  2  studyfrog_ui::setup::start_setup
+13,416  2  core::mem::take::<studyfrog_ui::state::State>
+13,272  39  studyfrog_ui::nav::screen_effects
+12,328  23  studyfrog_ui::exec_mark::execute
+11,352  11  studyfrog_ui::view::folders::tree_menu::draw_folder_menu
+10,552  9  studyfrog_ui::app_shot::go
+10,136  35  studyfrog_ui::modal_mark::apply
+10,120  4  studyfrog_ui::planner_ops::changed
+9,848  16  studyfrog_ui::pdf_ui::apply::opened
+9,064  11  studyfrog_ui::run_update::engine::act_in_place
+9,032  8  studyfrog_ui::app_shot::exam::setup
+8,808  13  studyfrog_ui::exec::execute
+8,456  6  studyfrog_ui::planner_rehearse::rehearse_in_place
+8,424  11  studyfrog_ui::editor::loaded::loaded
+8,344  1  core::slice::sort::stable::driftsort_main (7 instances, sort_by_key closures, 8,344 each)
+```
+
+Filtered: `library_bulk::update` 26,904 bytes (3 copies); `nav::navigate` 26,840 bytes (3 copies);
+`nav::navigate_in_place` 1,496 bytes (2 copies).
+
+Decision (case a): no function in the task's list is above 100,000 bytes. The largest frame in the whole
+rlib is 54,136 bytes. The two functions still taking `State` by value are well under the cutoff, so they
+are left as they are. Remaining by-value functions outside the list (`update::update` 13,944 bytes) are
+also far below the threshold. TASK-0335 is closed as `completed`.
+
+## Resolution
+
+Closed by measurement, not by conversion. The 100 KB working threshold is met for all 51 listed functions
+(see the Wave 1 measurement). The earlier 2026-12-07 frames of 100 KB and more were removed by the batches
+listed in the table above (TASK-0344, TASK-0345, TASK-0378, TASK-0380 to TASK-0382 and the bridge removal).
+Commit: 002c996 (phase 1 record); the closing commit is the one that adds this section and the CHANGELOG line.
