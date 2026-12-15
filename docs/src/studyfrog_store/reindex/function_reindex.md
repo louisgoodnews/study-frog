@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_store`
-- **Source:** `src/reindex.rs:127`
+- **Source:** `src/reindex.rs:28`
 - **Visibility:** `pub`
 
 ## Purpose
