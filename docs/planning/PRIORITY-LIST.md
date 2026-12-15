@@ -96,4 +96,3 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 88 | [TASK-0383](issues/tasks/TASK-0383-world-capitals-debugging-vault.md) | Add a world-capitals debugging vault: cards, questions, notes, aliases and references | task | medium | - | in-progress | - |
 | 89 | [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) | Node-based visual prompt editor built from the prompt library | epic | low | - | backlog | - |
 | 90 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
-| 91 | [GAP-008](issues/gaps/GAP-008-app-run-loop.md) | The app group only greets; there is no run loop to drive | gap | low | - | planned | - |

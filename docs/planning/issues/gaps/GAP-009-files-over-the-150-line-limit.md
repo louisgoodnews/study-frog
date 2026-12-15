@@ -25,7 +25,7 @@ updated: 2026-12-15
 
 ## Current state
 
-Recount (2026-12-15, after PR #17, #18 and #21 merged): 408 tracked `.rs` files are over 150 lines. The remaining files are `studyfrog-ui` 318 and `studyfrog-service` 90; `studyfrog-store` (PR #21), `studyfrog-rehearsal` and `studyfrog-report` are now clean. The older 2026-12-14 recount follows:
+Recount (2026-12-15, after PR #17, #18, #21 and #25 merged): 406 tracked `.rs` files are over 150 lines. The remaining files are `studyfrog-ui` 318 and `studyfrog-service` 88; `studyfrog-store` (PR #21), `studyfrog-rehearsal` and `studyfrog-report` are now clean. The older 2026-12-14 recount follows:
 
 Recount (2026-12-14): 447 tracked `.rs` files are over 150 lines and `scripts/source/baseline.txt` has 447 `lines` entries (the largest file is 250 lines, `crates/studyfrog-ui/tests/homework_screen.rs`); by crate: 318 `studyfrog-ui`, 90 `studyfrog-service`, 17 `studyfrog-report`, 15 `studyfrog-store`, 7 `studyfrog-rehearsal`, the rest elsewhere. The earlier 699 and the "about 133" in STATUS.md were both stale. The paragraph below is the 2026-12-05 snapshot.
 
@@ -208,4 +208,4 @@ command and fails on Windows (that file is unchanged). `scripts/check.sh` was no
 
 ## Scope (2026-12-07, updated 2026-12-15)
 
-Not a release blocker. The owner moved the remaining work to after the release. Progress: the rehearsal slice (PR #17) and the report slice (PR #18) are merged. Store slice merged (PR #21, `4df76b66`). Still open: 408 files over the limit (`studyfrog-ui` 318, `studyfrog-service` 90).
+Not a release blocker. The owner moved the remaining work to after the release. Progress: the rehearsal slice (PR #17) and the report slice (PR #18) are merged. Store slice merged (PR #21, `4df76b66`). Service slice started: two files (`classroom_group`, `classroom_turns`) merged in PR #25. Still open: 406 files over the limit (`studyfrog-ui` 318, `studyfrog-service` 88).
