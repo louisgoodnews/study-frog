@@ -62,6 +62,7 @@ pub fn parse_words(line: &str) -> Result<Command, String> {
     match split_first(line) {
         ("query", rest) => Ok(Command::Query(rest.to_owned())),
         ("search", rest) => Ok(search_cmd(rest)),
+        ("quit", "") => Ok(Command::Quit),
         _ => command_from_words(&tokenize(line)?),
     }
 }
@@ -85,7 +86,7 @@ fn parse_json(v: &Value) -> Result<Command, String> {
         Some(other) => vec![arg_text(other)],
     };
     let (first, rest) = split_first(cmd);
-    if matches!(first, "query" | "search") {
+    if matches!(first, "query" | "search" | "quit") {
         let text: Vec<&str> = std::iter::once(rest)
             .chain(args.iter().map(String::as_str))
             .filter(|s| !s.is_empty())

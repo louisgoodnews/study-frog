@@ -1,0 +1,100 @@
+//! Schema versions 4 to 9, kept apart from the later ones so that each file stays under 150 lines.
+
+/// Item priority and difficulty (version 9), stored as checked text.
+pub(crate) const V9: &str = "
+ALTER TABLE item ADD COLUMN priority TEXT CHECK (priority IS NULL OR priority IN ('lowest', 'low', 'medium', 'high', 'highest'));
+ALTER TABLE item ADD COLUMN difficulty TEXT CHECK (difficulty IS NULL OR difficulty IN ('easy', 'medium', 'difficult'));
+";
+
+/// Session kinds and reminders (version 8): the kind of a session, its reminder offsets and the reminders shown.
+pub(crate) const V8: &str = "
+ALTER TABLE session ADD COLUMN kind TEXT NOT NULL DEFAULT 'study'
+    CHECK (kind IN ('study', 'task', 'appointment', 'exam', 'deadline'));
+CREATE TABLE session_reminder (
+    session_id     TEXT NOT NULL REFERENCES session(id) ON DELETE CASCADE,
+    minutes_before INTEGER NOT NULL CHECK (minutes_before >= 0),
+    PRIMARY KEY (session_id, minutes_before)
+) WITHOUT ROWID;
+CREATE TABLE reminder_fired (
+    session_id     TEXT NOT NULL REFERENCES session(id) ON DELETE CASCADE,
+    date           TEXT NOT NULL,
+    minutes_before INTEGER NOT NULL,
+    PRIMARY KEY (session_id, date, minutes_before)
+) WITHOUT ROWID;
+";
+
+/// Run order (version 7): the shuffle switch replaces the shuffled order name.
+pub(crate) const V7: &str = "
+ALTER TABLE run ADD COLUMN shuffle INTEGER NOT NULL DEFAULT 0 CHECK (shuffle IN (0, 1));
+UPDATE run SET shuffle = 1, order_name = 'sequential' WHERE order_name = 'shuffled';
+";
+
+/// Answer scores (version 6): one row per typed answer, with the engine that graded it.
+pub(crate) const V6: &str = "
+CREATE TABLE answer_score (
+    id       INTEGER PRIMARY KEY,
+    run_uid  TEXT NOT NULL,
+    item_uid TEXT NOT NULL,
+    value    REAL NOT NULL CHECK (value BETWEEN 0 AND 1),
+    verdict  TEXT NOT NULL CHECK (verdict IN ('correct', 'partial', 'incorrect')),
+    engine   TEXT NOT NULL,
+    at_ms    INTEGER NOT NULL
+);
+CREATE INDEX answer_score_run ON answer_score(run_uid);
+";
+
+/// Achievement unlocks (history, no foreign keys); `scope_key` is empty when global, else a stack uid.
+pub(crate) const V5: &str = "
+CREATE TABLE achievement_unlock (
+    rule_id     TEXT NOT NULL,
+    scope_key   TEXT NOT NULL,
+    unlocked_ms INTEGER NOT NULL,
+    PRIMARY KEY (rule_id, scope_key)
+) WITHOUT ROWID;
+";
+
+/// Authoritative planning data (ADR 0003): the calendar's sessions and the kanban board. Dates are
+/// ISO `YYYY-MM-DD` text. Cards belong to a column and are ordered by `pos`; deleting a column
+/// would delete its cards, so the service moves them away first.
+pub(crate) const V4: &str = "
+CREATE TABLE session (
+    id            TEXT PRIMARY KEY,
+    title         TEXT NOT NULL,
+    stack_uid     TEXT,
+    start_date    TEXT NOT NULL,
+    start_minute  INTEGER NOT NULL CHECK (start_minute BETWEEN 0 AND 1439),
+    duration_min  INTEGER NOT NULL CHECK (duration_min BETWEEN 1 AND 1440),
+    repeat_kind   TEXT NOT NULL CHECK (repeat_kind IN ('never', 'daily', 'weekly', 'monthly')),
+    repeat_every  INTEGER NOT NULL DEFAULT 1 CHECK (repeat_every >= 1),
+    repeat_days   INTEGER NOT NULL DEFAULT 0 CHECK (repeat_days BETWEEN 0 AND 127),
+    ends_kind     TEXT NOT NULL CHECK (ends_kind IN ('forever', 'on', 'after')),
+    ends_date     TEXT,
+    ends_count    INTEGER,
+    notes         TEXT NOT NULL DEFAULT ''
+) WITHOUT ROWID;
+CREATE INDEX session_start ON session(start_date);
+
+CREATE TABLE session_cancelled (
+    session_id TEXT NOT NULL REFERENCES session(id) ON DELETE CASCADE,
+    date       TEXT NOT NULL,
+    PRIMARY KEY (session_id, date)
+) WITHOUT ROWID;
+
+CREATE TABLE board_column (
+    id        TEXT PRIMARY KEY,
+    pos       INTEGER NOT NULL,
+    name      TEXT NOT NULL,
+    wip_limit INTEGER CHECK (wip_limit IS NULL OR wip_limit >= 0)
+) WITHOUT ROWID;
+
+CREATE TABLE board_card (
+    id        TEXT PRIMARY KEY,
+    column_id TEXT NOT NULL REFERENCES board_column(id) ON DELETE CASCADE,
+    pos       INTEGER NOT NULL,
+    title     TEXT NOT NULL,
+    notes     TEXT NOT NULL DEFAULT '',
+    stack_uid TEXT,
+    points    INTEGER
+) WITHOUT ROWID;
+CREATE INDEX board_card_column ON board_card(column_id, pos);
+";

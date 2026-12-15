@@ -1,0 +1,15 @@
+# `read_turns`
+
+- **Kind:** function
+- **Crate:** `studyfrog_store`
+- **Source:** `src/classroom_read/material.rs:39`
+- **Visibility:** `pub(super)`
+
+## Purpose
+
+Every chat turn of a classroom session, in order.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.
