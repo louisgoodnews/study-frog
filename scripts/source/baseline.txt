@@ -248,7 +248,6 @@ doc	crates/studyfrog-service/src/bulk.rs	tags_of
 doc	crates/studyfrog-service/src/calibration_report.rs	MS_PER_DAY
 doc	crates/studyfrog-service/src/calibration_report.rs	day_of
 doc	crates/studyfrog-service/src/classroom_grade.rs	teacher_name
-doc	crates/studyfrog-service/src/classroom_group.rs	ask_teammate
 doc	crates/studyfrog-service/src/classroom_material.rs	FNV_OFFSET
 doc	crates/studyfrog-service/src/classroom_material.rs	FNV_PRIME
 doc	crates/studyfrog-service/src/classroom_material.rs	SECOND_SEED
@@ -1950,8 +1949,6 @@ lines	crates/studyfrog-service/src/analytics_plan.rs	217
 lines	crates/studyfrog-service/src/backup.rs	211
 lines	crates/studyfrog-service/src/bulk.rs	248
 lines	crates/studyfrog-service/src/classroom_context.rs	177
-lines	crates/studyfrog-service/src/classroom_group.rs	170
-lines	crates/studyfrog-service/src/classroom_turns.rs	178
 lines	crates/studyfrog-service/src/cognitive_report.rs	184
 lines	crates/studyfrog-service/src/content.rs	187
 lines	crates/studyfrog-service/src/create.rs	243
@@ -2598,7 +2595,6 @@ page	crates/studyfrog-service/src/bulk.rs	tags_of
 page	crates/studyfrog-service/src/calibration_report.rs	MS_PER_DAY
 page	crates/studyfrog-service/src/calibration_report.rs	day_of
 page	crates/studyfrog-service/src/classroom_grade.rs	teacher_name
-page	crates/studyfrog-service/src/classroom_group.rs	ask_teammate
 page	crates/studyfrog-service/src/classroom_material.rs	FNV_OFFSET
 page	crates/studyfrog-service/src/classroom_material.rs	FNV_PRIME
 page	crates/studyfrog-service/src/classroom_material.rs	SECOND_SEED

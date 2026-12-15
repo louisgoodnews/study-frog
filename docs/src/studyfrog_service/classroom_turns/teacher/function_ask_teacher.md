@@ -1,13 +1,13 @@
-# `teacher_reply`
+# `ask_teacher`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/classroom_turns.rs:94`
+- **Source:** `src/classroom_turns/teacher.rs:35`
 - **Visibility:** private
 
 ## Purpose
 
-Asks the teacher for one turn of `step`, stores it and returns it.
+Builds the teacher's prompt from the current segment and the recent lines, and returns the reply.
 
 ## Notes
 

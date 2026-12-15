@@ -1,13 +1,13 @@
-# `student_question`
+# `ask_teammate`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/classroom_turns.rs:127`
+- **Source:** `src/classroom_group/contribute.rs:31`
 - **Visibility:** private
 
 ## Purpose
 
-A simulated student asks one question. The question is stored as a turn of that student and returned.
+Asks the model for one teammate's next turn, from the group's task and the thread as it is now.
 
 ## Notes
 

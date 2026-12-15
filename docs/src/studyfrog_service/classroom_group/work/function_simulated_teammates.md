@@ -1,13 +1,14 @@
-# `GroupWork`
+# `simulated_teammates`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/classroom_group.rs:18`
+- **Source:** `src/classroom_group/work.rs:21`
 - **Visibility:** private
 
 ## Purpose
 
-The group's task and its members, read from the session.
+The simulated students in the group, in roster order. The user is a member but never answered by
+the model.
 
 ## Notes
 
