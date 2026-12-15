@@ -2,8 +2,8 @@
 id: BUG-0071
 type: bug
 title: "In an exam, a case's options are plain text, so an exam can only be answered by typing"
-status: in-progress
-resolution: null
+status: fixed
+resolution: fixed
 priority: medium
 severity: major
 story: STORY-0241
@@ -14,7 +14,7 @@ blocks: []
 relates_to: [STORY-0241]
 duplicate_of: null
 references: [agent/fix-exam-choice-options, 455d33fc]
-commits: []
+commits: [334606e6]
 pull_requests: []
 labels: [ui, exam, control]
 created: 2026-12-15

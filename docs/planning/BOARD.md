@@ -79,7 +79,7 @@
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 - [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
 
-## In Progress (22)
+## In Progress (21)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -94,7 +94,6 @@
 - [TASK-0371](issues/tasks/TASK-0371-choose-the-ui-language-in-app-toml.md) Choose the UI language in app.toml, with an OS-locale default and a Settings picker · task · high · blocked by TASK-0370
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
 - [TASK-0374](issues/tasks/TASK-0374-prove-bidi-and-script-fonts-in-an-egui-window.md) Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story · task · high · blocked by TASK-0370
-- [BUG-0071](issues/bugs/BUG-0071-exam-case-options-cannot-be-ticked.md) In an exam, a case's options are plain text, so an exam can only be answered by typing · bug · medium
 - [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) Rehearse: the setup should use the full width · task · medium
 - [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) Homework: the two panels should expand in Y · task · medium
 - [TASK-0328](issues/tasks/TASK-0328-reports-tab-views-should-expand-in-x-within-the-tabs.md) Reports: tab views should expand in X within the tabs · task · medium
@@ -108,7 +107,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (766)
+## Closed (767)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -202,6 +201,7 @@
 - [BUG-0061](issues/bugs/BUG-0061-write-button-has-no-selected-state-in-dark-theme.md) The selected Write button in the PDF viewer has no visible selected state in dark theme · bug · medium
 - [BUG-0062](issues/bugs/BUG-0062-desktop-note-swatches-below-the-24-pt-floor.md) Desktop note colour swatches in the PDF viewer are 22 pt, below the 24 pt floor of DEC-0008 · bug · medium
 - [BUG-0063](issues/bugs/BUG-0063-touch-detection-is-provisional.md) Touch layout is chosen by the first touch event, which is a provisional rule · bug · medium
+- [BUG-0071](issues/bugs/BUG-0071-exam-case-options-cannot-be-ticked.md) In an exam, a case's options are plain text, so an exam can only be answered by typing · bug · medium
 - [EPIC-001](issues/epics/EPIC-001-workspace-and-guardrails.md) Workspace and guardrails · epic · medium
 - [EPIC-002](issues/epics/EPIC-002-documentation-library.md) Documentation library · epic · medium
 - [EPIC-003](issues/epics/EPIC-003-core-domain-types.md) Core domain types · epic · medium

@@ -145,6 +145,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **The four largest update frames apply in place (`TASK-0344`, DEC-0058)**: `planner::exam_sched::update_impl::apply`, `view::wizard::update::apply`, `run_update::apply::apply` and `run_update::choice_apply::apply` take `&mut State` and return the effects; their by-value wrappers stay for the callers not yet converted. The worst planner chain drops by 167,760 bytes of debug frames.
 
 ### Fixed
+- Fixed: in a mock exam a case study's options are ticked as checkboxes, its choice is graded as answer mode grades it, and `rehearse choose` ticks them through the control protocol (`BUG-0071`, `STORY-0241`, `setup/case/run/exam_choice.rs`).
 - **The Prompts panels span the row (`TASK-0330`)**: the search card and the prompt cards use the shared `spanning_frame` (`view/kit_card.rs`) instead of the centred 860-pixel column; the intro sentence, the prompt summaries and the prompt text stay at the reading measure. Test in `tests/prompts_spanning.rs`.
 - Fixed: the Settings tabs' panels span the window's width instead of a centred 860 pt column, and the prose in them keeps the reading measure (`TASK-0331`, `home_hero::card_spanning`, `home_hero::measured`).
 - **Push-to-talk is ready at start-up (`STORY-0323`)**: the speech-model probe now runs when the vault opens, not only on a visit to Settings or the wizard, so the push-to-talk button is enabled after a restart without that visit.
