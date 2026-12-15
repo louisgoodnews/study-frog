@@ -5,7 +5,12 @@ use std::path::{Path, PathBuf};
 
 /// Every `.ftl` file under `locales/<language>/`, as `(language, path)`, sorted.
 pub fn locale_files() -> Vec<(String, PathBuf)> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("locales");
+    let root = Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap_or_else(|_| {
+        std::env::var("CARGO_MANIFEST_DIR")
+            .unwrap_or_else(|_| env!("CARGO_MANIFEST_DIR").to_owned())
+            .to_owned()
+    }))
+    .join("locales");
     let mut found: Vec<(String, PathBuf)> = std::fs::read_dir(&root)
         .unwrap_or_else(|e| panic!("locales directory: {e}"))
         .flatten()
