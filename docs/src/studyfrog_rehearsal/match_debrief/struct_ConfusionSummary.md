@@ -2,7 +2,7 @@
 
 - **Kind:** struct
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/match_debrief.rs:39`
+- **Source:** `src/match_debrief.rs:44`
 - **Visibility:** `pub`
 
 ## Purpose

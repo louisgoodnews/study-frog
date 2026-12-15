@@ -2,12 +2,14 @@
 
 # Board
 
-858 work items. Closed items stay in the Closed column so their resolution is visible.
+862 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (65)
 
+- [STORY-0328](issues/stories/STORY-0328-question-prompts-for-each-answer-format-from-prompt-blocks.md) Question prompts for each answer format, built from standard prompt blocks, with an interactive intake · story · high
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
+- [BUG-0072](issues/bugs/BUG-0072-import-preview-is-unusable-in-a-window.md) The import preview overflows the window, so it cannot be used · bug · medium
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
 - [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
 - [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · epic · medium
@@ -17,7 +19,6 @@
 - [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball · epic · medium
 - [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) Inline images in item Markdown · epic · medium
 - [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) Image editor inside the application · epic · medium
-- [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 447 source files are over the 150-line limit · gap · medium
 - [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) 2,534 top-level items have no doc comment or source page · gap · medium
 - [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules · story · medium
 - [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) Ask to keep or discard when cancelling a create dialog · story · medium
@@ -66,18 +67,18 @@
 - [STORY-0316](issues/stories/STORY-0316-localize-studyfrog-into-estonian.md) Localize StudyFrog into Estonian · story · medium
 - [STORY-0317](issues/stories/STORY-0317-localize-studyfrog-into-catalan.md) Localize StudyFrog into Catalan · story · medium
 - [STORY-0318](issues/stories/STORY-0318-localize-studyfrog-into-icelandic.md) Localize StudyFrog into Icelandic · story · medium
-- [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) Explain or rename the Achievements filter tabs (All, Global, stack tabs) · story · medium
 - [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) Hint field on cards and questions, shown in a collapsible during rehearsal and recorded · story · medium
 - [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand · story · medium
-- [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) Help: panels and content should expand in X, with more padding from the scrollbar · task · medium
+- [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) Node-based visual prompt editor built from the prompt library · epic · low
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 
-## Ready (2)
+## Ready (3)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
+- [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 447 source files are over the 150-line limit · gap · medium
 - [GAP-008](issues/gaps/GAP-008-app-run-loop.md) The app group only greets; there is no run loop to drive · gap · low
 
-## In Progress (21)
+## In Progress (22)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -91,21 +92,22 @@
 - [TASK-0371](issues/tasks/TASK-0371-choose-the-ui-language-in-app-toml.md) Choose the UI language in app.toml, with an OS-locale default and a Settings picker · task · high · blocked by TASK-0370
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
 - [TASK-0374](issues/tasks/TASK-0374-prove-bidi-and-script-fonts-in-an-egui-window.md) Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story · task · high · blocked by TASK-0370
+- [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) Explain or rename the Achievements filter tabs (All, Global, stack tabs) · story · medium
 - [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) Rehearse: the setup should use the full width · task · medium
 - [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) Homework: the two panels should expand in Y · task · medium
 - [TASK-0328](issues/tasks/TASK-0328-reports-tab-views-should-expand-in-x-within-the-tabs.md) Reports: tab views should expand in X within the tabs · task · medium
 - [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) Achievements: tab views should expand in X within the tabs · task · medium
 - [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) Prompts: the panels should expand in X · task · medium
 - [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) Settings: the panels in each tab should expand in X · task · medium
+- [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) Help: panels and content should expand in X, with more padding from the scrollbar · task · medium
 - [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) Home: the 'first steps' panel should expand in X · task · medium
 - [TASK-0383](issues/tasks/TASK-0383-world-capitals-debugging-vault.md) Add a world-capitals debugging vault: cards, questions, notes, aliases and references · task · medium
-- [TASK-0324](issues/tasks/TASK-0324-items-empty-state-fills-and-centres.md) Items: the 'No items here yet' panel should fill the space and centre its text · task · low
 
 ## Blocked (1)
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (769)
+## Closed (771)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -200,6 +202,7 @@
 - [BUG-0061](issues/bugs/BUG-0061-write-button-has-no-selected-state-in-dark-theme.md) The selected Write button in the PDF viewer has no visible selected state in dark theme · bug · medium
 - [BUG-0062](issues/bugs/BUG-0062-desktop-note-swatches-below-the-24-pt-floor.md) Desktop note colour swatches in the PDF viewer are 22 pt, below the 24 pt floor of DEC-0008 · bug · medium
 - [BUG-0063](issues/bugs/BUG-0063-touch-detection-is-provisional.md) Touch layout is chosen by the first touch event, which is a provisional rule · bug · medium
+- [BUG-0071](issues/bugs/BUG-0071-exam-case-options-cannot-be-ticked.md) In an exam, a case's options are plain text, so an exam can only be answered by typing · bug · medium
 - [EPIC-001](issues/epics/EPIC-001-workspace-and-guardrails.md) Workspace and guardrails · epic · medium
 - [EPIC-002](issues/epics/EPIC-002-documentation-library.md) Documentation library · epic · medium
 - [EPIC-003](issues/epics/EPIC-003-core-domain-types.md) Core domain types · epic · medium
@@ -876,4 +879,5 @@
 - [GAP-005](issues/gaps/GAP-005-timing-as-span.md) Timing emits an event, not a span · gap · low
 - [GAP-011](issues/gaps/GAP-011-inline-unit-tests.md) Unit tests are inline instead of in each module's tests/ directory · gap · low
 - [TASK-0323](issues/tasks/TASK-0323-folders-items-in-view-panel-spans-the-full-width.md) Folders: the 'x items in view' panel should span the full width · task · low
+- [TASK-0324](issues/tasks/TASK-0324-items-empty-state-fills-and-centres.md) Items: the 'No items here yet' panel should fill the space and centre its text · task · low
 

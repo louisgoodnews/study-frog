@@ -1,6 +1,7 @@
 //! The key registry: every key, its English text and the area it belongs to. Tests check it against the English
 //! catalogue. The table is joined at compile time from one part per file, so each part stays under the line limit.
 
+mod home;
 mod setup;
 mod setup_2;
 mod setup_3;
@@ -44,6 +45,7 @@ const COMMON: &[KeyEntry] = &[
 
 /// The number of entries in all the parts.
 const TOTAL: usize = COMMON.len()
+    + home::HOME.len()
     + setup::SETUP.len()
     + setup_2::SETUP_2.len()
     + setup_3::SETUP_3.len()
@@ -58,6 +60,7 @@ const TOTAL: usize = COMMON.len()
 /// Every key of the English catalogue.
 pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
     COMMON,
+    home::HOME,
     setup::SETUP,
     setup_2::SETUP_2,
     setup_3::SETUP_3,

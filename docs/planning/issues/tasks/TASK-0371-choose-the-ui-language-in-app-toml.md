@@ -58,7 +58,7 @@ When closed: the key name, the locale crate chosen, and the Settings behaviour. 
   6 in the research document).
 - Negotiation details (tag fallback from `de-AT` to `de`) are part of the unit tests above.
 - **Locale crate (P10, DEC-0054, proposed).** Chosen: `sys-locale` 0.3.2, MIT OR Apache-2.0, 777 lines, no dependency on
-  Linux, macOS or Windows (Android pulls in `libc`, already in the lock). Its `unsafe` is inside its platform modules; our
+  Linux, macOS or Windows (some targets pull in `libc`, already in the lock). Its `unsafe` is inside its platform modules; our
   code has none. Rejected: a hand-written reader (the Windows call needs `unsafe`, which the workspace forbids); reading
   `LANG` only (Windows has no such variable); `fluent-langneg` for matching (not adopted, see below).
 - **Negotiation.** `studyfrog-i18n` `resolve::requested_tag` turns the setting (or the normalised OS locale, `de_AT.UTF-8`

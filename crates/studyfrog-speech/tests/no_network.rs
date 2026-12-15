@@ -5,7 +5,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use std::fs;
-use std::path::Path;
+use std::path::PathBuf;
 
 const NETWORK_NAMES: [&str; 9] = [
     "reqwest",
@@ -19,8 +19,12 @@ const NETWORK_NAMES: [&str; 9] = [
     "http://",
 ];
 
-fn crate_dir() -> &'static Path {
-    Path::new(env!("CARGO_MANIFEST_DIR"))
+/// The crate folder, read at run time so a test binary built in another checkout finds this one.
+fn crate_dir() -> PathBuf {
+    PathBuf::from(
+        std::env::var("CARGO_MANIFEST_DIR")
+            .unwrap_or_else(|_| env!("CARGO_MANIFEST_DIR").to_owned()),
+    )
 }
 
 #[test]

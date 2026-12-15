@@ -117,7 +117,7 @@ pub const COMMANDS: &[Row] = &[
     ),
     (
         "rehearse answer <text>",
-        "AnswerEdited, RunAction(SubmitAnswer) -> Effect::Answer(AnswerEffect::Score)",
+        "AnswerEdited, RunAction(SubmitAnswer) -> Effect::Answer(AnswerEffect::Score); refused in an exam case (rehearse choose first)",
         "write",
     ),
     (
@@ -132,7 +132,7 @@ pub const COMMANDS: &[Row] = &[
     ),
     (
         "rehearse choose <n>[,<n>...]",
-        "Msg::Rehearsal(Choice(Set)) on a choice item; the picks are checked, then rehearse submit grades them",
+        "Msg::Rehearsal(Choice(Set)) on a choice item, or Msg::Case(RunPick) per option of a case (ticks exactly these); the picks are checked, then rehearse submit grades them",
         "write",
     ),
     ("rehearse leave", "Msg::LeaveRun", "read"),

@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-10
+updated: 2026-12-14
 ---
 
 # TASK-0328: Reports: tab views should expand in X within the tabs
@@ -32,7 +32,7 @@ Area: `crates/studyfrog-ui/src/view/reports*`. Use the same full-width layout as
 - [ ] Code implemented
 - [ ] Unit and integration tests added or updated where the layout is testable
 - [ ] `scripts/check.sh` passes
-- [ ] Screenshots checked at phone and desktop widths
+- [ ] Screenshots checked at narrow and desktop widths
 
 ## Resolution
 

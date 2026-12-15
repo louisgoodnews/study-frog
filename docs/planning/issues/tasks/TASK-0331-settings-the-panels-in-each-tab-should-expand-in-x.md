@@ -32,7 +32,7 @@ Area: `crates/studyfrog-ui/src/view/settings*`. Use the same full-width layout a
 - [ ] Code implemented
 - [ ] Unit and integration tests added or updated where the layout is testable
 - [ ] `scripts/check.sh` passes
-- [ ] Screenshots checked at phone and desktop widths
+- [ ] Screenshots checked at narrow and desktop widths
 
 ## Notes
 
@@ -51,7 +51,7 @@ Area: `crates/studyfrog-ui/src/view/settings*`. Use the same full-width layout a
   are wrapped in `kit::reading`. Still wider than the measure, because `settings.rs` is at its baseline: the Familiarity
   note, the Import and export note, the Scheduling footnote, and the Answer comparison sentences (Answers tab).
   `kit::reading` centres its column, so the wrapped sentences sit centred under the left-aligned headings; check it.
-- Screenshot check at phone and desktop widths is open for the owner.
+- Screenshot check at narrow and desktop widths is open for the owner.
 
 ## Resolution
 

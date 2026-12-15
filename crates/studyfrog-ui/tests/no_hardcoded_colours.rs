@@ -56,7 +56,12 @@ fn sources(dir: &Path, out: &mut Vec<PathBuf>) {
 
 #[test]
 fn views_take_their_colours_from_the_theme() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let root = Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap_or_else(|_| {
+        std::env::var("CARGO_MANIFEST_DIR")
+            .unwrap_or_else(|_| env!("CARGO_MANIFEST_DIR").to_owned())
+            .to_owned()
+    }))
+    .join("src");
     let mut files = Vec::new();
     sources(&root, &mut files);
     assert!(files.len() > 100, "found the sources");
@@ -86,7 +91,12 @@ fn views_take_their_colours_from_the_theme() {
 
 #[test]
 fn every_allowed_file_exists_and_still_names_a_colour() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let root = Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap_or_else(|_| {
+        std::env::var("CARGO_MANIFEST_DIR")
+            .unwrap_or_else(|_| env!("CARGO_MANIFEST_DIR").to_owned())
+            .to_owned()
+    }))
+    .join("src");
     for (file, why) in ALLOWED {
         let text = fs::read_to_string(root.join(file)).unwrap_or_else(|_| panic!("{file} is gone"));
         assert!(

@@ -47,8 +47,7 @@ local or remote ref. The format used here follows the front-matter of the issue 
 - egui `MultiTouchInfo` (egui 0.37.0) carries `zoom_delta`, `translation_delta`, `center_pos`, `num_touches`
   (at least 2) and `force`; its docs say the translation units "may depend on hardware and system settings".
   https://docs.rs/egui/0.37.0/egui/struct.MultiTouchInfo.html
-- winit 0.30.13 `Touch.force` is `Option<Force>` and is documented as available on iOS 9 and later, Windows 8
-  and later, Web and Android. The page does not list Linux. https://docs.rs/winit/0.30.13/winit/event/struct.Touch.html
+- winit 0.30.13 `Touch.force` is `Option<Force>` and is documented as available on Windows 8 and later and on the Web. The page does not list Linux. https://docs.rs/winit/0.30.13/winit/event/struct.Touch.html
 - Windows pen pressure is read with `GetPointerPenInfo` for a pointer of type `PT_PEN` (Windows 8 and later,
   desktop apps). https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getpointerpeninfo
   The pressure range was not read on that page (**unverified**).

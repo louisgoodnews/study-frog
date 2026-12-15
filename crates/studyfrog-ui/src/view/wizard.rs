@@ -74,7 +74,7 @@ fn headline(state: &State, ui: &mut egui::Ui, s: Style) {
 pub fn reopen(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let lang = &state.lang;
     kit::section(ui, &label(lang, "wizard-reopen-heading"));
-    ui.weak(label(lang, "wizard-reopen-note"));
+    crate::view::home_hero::prose(ui, label(lang, "wizard-reopen-note"));
     if ui
         .button(label(lang, "wizard-reopen-button"))
         .on_hover_text(label(lang, "wizard-reopen-hint"))

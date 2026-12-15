@@ -2,7 +2,7 @@
 id: TASK-0332
 type: task
 title: "Help: panels and content should expand in X, with more padding from the scrollbar"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 story: null
@@ -33,7 +33,7 @@ Area: `crates/studyfrog-ui/src/view/help*`. Use the same full-width layout as TA
 - [ ] Code implemented
 - [ ] Unit and integration tests added or updated where the layout is testable
 - [ ] `scripts/check.sh` passes
-- [ ] Screenshots checked at phone and desktop widths
+- [ ] Screenshots checked at narrow and desktop widths
 
 ## Notes
 

@@ -86,7 +86,7 @@ crates/studyfrog-ui/src/view/graph.rs	7
 crates/studyfrog-ui/src/view/help.rs	17
 crates/studyfrog-ui/src/view/help_edit.rs	4
 crates/studyfrog-ui/src/view/help_tree.rs	11
-crates/studyfrog-ui/src/view/home.rs	13
+crates/studyfrog-ui/src/view/home.rs	7
 crates/studyfrog-ui/src/view/home_cards.rs	15
 crates/studyfrog-ui/src/view/home_hero.rs	8
 crates/studyfrog-ui/src/view/home_hero/ring.rs	1
@@ -181,7 +181,7 @@ crates/studyfrog-ui/src/view/run_card/parts.rs	11
 crates/studyfrog-ui/src/view/run_card/parts/answer.rs	6
 crates/studyfrog-ui/src/view/run_comments.rs	6
 crates/studyfrog-ui/src/view/run_diary_prompt.rs	14
-crates/studyfrog-ui/src/view/run_slow.rs	5
+crates/studyfrog-ui/src/view/run_slow.rs	4
 crates/studyfrog-ui/src/view/run_strip.rs	6
 crates/studyfrog-ui/src/view/session_form.rs	5
 crates/studyfrog-ui/src/view/settings.rs	15
@@ -189,9 +189,9 @@ crates/studyfrog-ui/src/view/settings_appearance.rs	22
 crates/studyfrog-ui/src/view/settings_appearance/sections.rs	15
 crates/studyfrog-ui/src/view/settings_choice.rs	1
 crates/studyfrog-ui/src/view/settings_files.rs	7
-crates/studyfrog-ui/src/view/settings_reading.rs	16
+crates/studyfrog-ui/src/view/settings_reading.rs	15
 crates/studyfrog-ui/src/view/settings_rehearsal_fsrs.rs	8
-crates/studyfrog-ui/src/view/settings_replay.rs	2
+crates/studyfrog-ui/src/view/settings_replay.rs	1
 crates/studyfrog-ui/src/view/stack_achievements.rs	1
 crates/studyfrog-ui/src/view/stack_backlog_view.rs	4
 crates/studyfrog-ui/src/view/stack_board_view.rs	4
