@@ -4,7 +4,7 @@
 
 859 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (66)
+## Backlog (65)
 
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
@@ -69,7 +69,6 @@
 - [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) Explain or rename the Achievements filter tabs (All, Global, stack tabs) · story · medium
 - [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) Hint field on cards and questions, shown in a collapsible during rehearsal and recorded · story · medium
 - [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand · story · medium
-- [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) Help: panels and content should expand in X, with more padding from the scrollbar · task · medium
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 - [GAP-008](issues/gaps/GAP-008-app-run-loop.md) The app group only greets; there is no run loop to drive · gap · low
 
@@ -77,7 +76,7 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (20)
+## In Progress (21)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -97,6 +96,7 @@
 - [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) Achievements: tab views should expand in X within the tabs · task · medium
 - [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) Prompts: the panels should expand in X · task · medium
 - [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) Settings: the panels in each tab should expand in X · task · medium
+- [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) Help: panels and content should expand in X, with more padding from the scrollbar · task · medium
 - [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) Home: the 'first steps' panel should expand in X · task · medium
 - [TASK-0383](issues/tasks/TASK-0383-world-capitals-debugging-vault.md) Add a world-capitals debugging vault: cards, questions, notes, aliases and references · task · medium
 
@@ -104,7 +104,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (770)
+## Closed (771)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
