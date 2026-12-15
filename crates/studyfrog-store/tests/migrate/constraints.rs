@@ -1,6 +1,5 @@
 //! Constraints, foreign keys and the WAL journal.
 
-use super::common;
 use studyfrog_store::db::{open_db, open_memory};
 use studyfrog_store::migrate::migrate;
 use studyfrog_store::schema::MIGRATIONS;

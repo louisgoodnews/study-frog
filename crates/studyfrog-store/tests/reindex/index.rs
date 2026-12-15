@@ -1,6 +1,5 @@
 //! Cold and warm indexing, and edits that reparse only what changed.
 
-use super::common;
 use super::helpers::bump_mtime;
 use super::helpers::count;
 use super::helpers::db;

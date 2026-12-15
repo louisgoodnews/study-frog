@@ -1,6 +1,5 @@
 //! Stack files, corrupt files and rebuilding the index.
 
-use super::common;
 use super::helpers::count;
 use super::helpers::db;
 use crate::common::vault::{note, stack, write};
