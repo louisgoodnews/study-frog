@@ -97,14 +97,14 @@ fn entries_are_grouped_by_category_then_by_stack_with_unlocked_ones_first() {
 fn the_pills_set_the_filter_and_the_list_follows_it() {
     let mut h = harness(loaded());
     h.run();
-    for pill in ["All", "Global", "French", "Maths"] {
+    for pill in ["All", "Vault-wide", "French", "Maths"] {
         assert!(
             h.query_all_by_label(pill).count() >= 1,
             "missing pill {pill}"
         );
     }
     assert!(h.query_by_label("French (1 / 2 unlocked)").is_some());
-    h.get_by_label("Global").click();
+    h.get_by_label("Vault-wide").click();
     h.run_steps(3);
     assert_eq!(h.state().0.state.achievements_filter, Filter::Global);
     assert!(

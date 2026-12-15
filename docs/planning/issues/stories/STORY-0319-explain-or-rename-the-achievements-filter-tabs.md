@@ -2,7 +2,7 @@
 id: STORY-0319
 type: story
 title: "Explain or rename the Achievements filter tabs (All, Global, stack tabs)"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 epic: null
