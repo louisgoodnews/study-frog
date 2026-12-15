@@ -53,7 +53,7 @@ pub fn found(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             ui.weak("Looking for Obsidian vaults and Anki files…");
         }
         Some(list) if list.is_empty() => {
-            ui.weak("No Obsidian vault or Anki package found in the usual places. Choose a file or folder below.");
+            ui.weak("Nothing found here. Choose a file or folder below.");
         }
         Some(list) => {
             ui.weak("Nothing is read until you choose one; you see a preview first.");

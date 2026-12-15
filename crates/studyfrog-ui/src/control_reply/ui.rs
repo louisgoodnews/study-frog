@@ -24,6 +24,8 @@ pub struct Widget {
     pub value: Option<String>,
     /// Whether the widget takes input.
     pub enabled: bool,
+    /// Where the widget is in window points: left, top, right, bottom (none when it has no place).
+    pub bounds: Option<[f64; 4]>,
 }
 
 fn widget_of(id: NodeId, node: &Node) -> Widget {
@@ -33,6 +35,7 @@ fn widget_of(id: NodeId, node: &Node) -> Widget {
         label: node.label().unwrap_or_default().to_owned(),
         value: node.value().map(str::to_owned),
         enabled: !node.is_disabled(),
+        bounds: node.bounds().map(|r| [r.x0, r.y0, r.x1, r.y1]),
     }
 }
 
@@ -75,6 +78,7 @@ pub fn widgets(update: &TreeUpdate) -> Vec<Widget> {
 fn widget_json(w: &Widget) -> Value {
     json!({
         "role": w.role, "label": w.label, "value": w.value, "enabled": w.enabled,
+        "bounds": w.bounds,
     })
 }
 

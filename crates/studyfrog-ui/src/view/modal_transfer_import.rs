@@ -67,10 +67,7 @@ fn source(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         ui.set_width(ui.available_width());
         super::modal_found::found(state, ui, out);
         super::modal_formats::formats(ui, out);
-    });
-    ui.add_space(6.0);
-    crate::view::kit::card(ui, |ui| {
-        ui.set_width(ui.available_width());
+        ui.add_space(6.0);
         if let Some(text) = text_field(ui, "File or folder to import", &t.path, "/path/to/file", 1)
         {
             send(out, TransferMsg::Path(text));

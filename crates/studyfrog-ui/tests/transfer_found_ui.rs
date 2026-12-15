@@ -82,10 +82,7 @@ fn the_dialog_lists_what_was_found_or_says_nothing_was() {
             .is_some()
     );
     apply_to(&mut h, TransferMsg::Found(Vec::new()));
-    assert!(
-        h.query_by_label_contains("No Obsidian vault or Anki package found")
-            .is_some()
-    );
+    assert!(h.query_by_label_contains("Nothing found here").is_some());
     let anki = Found {
         kind: FoundKind::AnkiProfile,
         name: "User 1".into(),

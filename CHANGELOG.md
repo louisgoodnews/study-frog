@@ -153,8 +153,11 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **PDF viewer state changes apply in place (`BUG-0064`, DEC-0027)**: the viewer's page, zoom, search, selection and load results take `&mut State` (`pdf_ui/apply.rs`, `pdf_load.rs`, `pdf_cache.rs`); `pdf_ui::update` drops from about 505 KB to about 257 KB of frame on the debug build.
 - **The four largest update frames apply in place (`TASK-0344`, DEC-0058)**: `planner::exam_sched::update_impl::apply`, `view::wizard::update::apply`, `run_update::apply::apply` and `run_update::choice_apply::apply` take `&mut State` and return the effects; their by-value wrappers stay for the callers not yet converted. The worst planner chain drops by 167,760 bytes of debug frames.
 
+### Changed
+- Changed: `studyfrog ctl ui find` and `ui tree` answers carry each widget's `bounds` in window points (left, top, right, bottom), so a layout can be measured in a running window (`control_reply/ui.rs`, `BUG-0072`).
+
 ### Fixed
-- Fixed: the import dialog is narrower than the window, so its text is no longer clipped at the left edge; it has Source and Preview tabs. Still open: in a running window the dialog's footer (Import, Cancel) runs past the bottom edge, and the Preview pane's scrolling is not yet checked in a window (`BUG-0072`, `view/modal_transfer_import.rs`, `view/modal_transfer_tabs.rs`).
+- Fixed: the import dialog is narrower than the window, so its text is no longer clipped at the left edge; it has Source and Preview tabs. The Source pane is one card and fits the window with a path set (checked at 1600x900 in a running window); the Preview pane's scrolling is not yet checked in a window (`BUG-0072`, `view/modal_transfer_import.rs`, `view/modal_found.rs`).
 - Fixed: in a mock exam a case study's options are ticked as checkboxes, its choice is graded as answer mode grades it, and `rehearse choose` ticks them through the control protocol (`BUG-0071`, `STORY-0241`, `setup/case/run/exam_choice.rs`).
 - Fixed: hovering the focus timer shows one hint with its name and explanation, not two (`BUG-0067`, 18c4adc).
 - Fixed: `scripts/agents/forum.py` accepts item IDs with four or more digits (`TASK-0330`), as the planning README allows, so a coordinator can post `DEPLOY` for this project's items (EPIC-085, DEC-0062).
