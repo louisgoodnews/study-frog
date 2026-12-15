@@ -49,14 +49,14 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .show(ui, |ui| {
             ScrollArea::vertical()
                 .id_salt("help-tree")
-                .show(ui, |ui| side(state, ui, out));
+                .show(ui, |ui| help_tree::inset(ui, |ui| side(state, ui, out)));
         });
     egui::CentralPanel::default().show(ui, |ui| {
         ScrollArea::vertical()
             .id_salt("help-page")
             .auto_shrink([false, false])
             .show(ui, |ui| {
-                kit::reading(ui, |ui| page(state, help, ui, out));
+                help_tree::inset(ui, |ui| kit::reading(ui, |ui| page(state, help, ui, out)));
             });
     });
 }
