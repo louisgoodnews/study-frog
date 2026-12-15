@@ -2,7 +2,7 @@
 id: BUG-0072
 type: bug
 title: "The import preview overflows the window, so it cannot be used"
-status: open
+status: in-progress
 resolution: null
 priority: medium
 severity: major

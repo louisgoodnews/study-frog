@@ -4,12 +4,11 @@
 
 862 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (65)
+## Backlog (64)
 
 - [STORY-0328](issues/stories/STORY-0328-question-prompts-for-each-answer-format-from-prompt-blocks.md) Question prompts for each answer format, built from standard prompt blocks, with an interactive intake · story · high
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
-- [BUG-0072](issues/bugs/BUG-0072-import-preview-is-unusable-in-a-window.md) The import preview overflows the window, so it cannot be used · bug · medium
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
 - [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
 - [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · epic · medium
@@ -78,7 +77,7 @@
 - [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 447 source files are over the 150-line limit · gap · medium
 - [GAP-008](issues/gaps/GAP-008-app-run-loop.md) The app group only greets; there is no run loop to drive · gap · low
 
-## In Progress (22)
+## In Progress (23)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -92,6 +91,7 @@
 - [TASK-0371](issues/tasks/TASK-0371-choose-the-ui-language-in-app-toml.md) Choose the UI language in app.toml, with an OS-locale default and a Settings picker · task · high · blocked by TASK-0370
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
 - [TASK-0374](issues/tasks/TASK-0374-prove-bidi-and-script-fonts-in-an-egui-window.md) Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story · task · high · blocked by TASK-0370
+- [BUG-0072](issues/bugs/BUG-0072-import-preview-is-unusable-in-a-window.md) The import preview overflows the window, so it cannot be used · bug · medium
 - [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) Explain or rename the Achievements filter tabs (All, Global, stack tabs) · story · medium
 - [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) Rehearse: the setup should use the full width · task · medium
 - [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) Homework: the two panels should expand in Y · task · medium

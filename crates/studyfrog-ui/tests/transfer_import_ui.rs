@@ -121,16 +121,15 @@ fn the_preview_screen_names_its_counts_choices_and_buttons() {
         h.query_by_label_contains("1 to create, 0 already exist")
             .is_some()
     );
-    for name in [
-        "Preview",
-        "Import",
-        "Choose file…",
-        "Choose folder…",
-        "Cancel",
-    ] {
+    for name in ["Preview", "Import", "Cancel"] {
         assert!(h.query_all_by_label(name).count() >= 1, "{name}");
     }
     assert_all_named(&h, "import preview");
+    h.get_by_label("Source").click();
+    h.run_steps(3);
+    for name in ["Choose file…", "Choose folder…"] {
+        assert!(h.query_all_by_label(name).count() >= 1, "{name}");
+    }
     h.get_by_label("Cancel").click();
     h.run_steps(3);
     assert!(h.state().0.state.modal.is_none());
