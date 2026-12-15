@@ -2,7 +2,7 @@
 
 # Board
 
-859 work items. Closed items stay in the Closed column so their resolution is visible.
+860 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (64)
 
@@ -71,9 +71,10 @@
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 - [GAP-008](issues/gaps/GAP-008-app-run-loop.md) The app group only greets; there is no run loop to drive · gap · low
 
-## Ready (1)
+## Ready (2)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
+- [TASK-0384](issues/tasks/TASK-0384-graph-layout-step-over-budget-profile-and-fix.md) Graph layout step over its 8 ms budget on the reference machine: profile, then fix · task · medium
 
 ## In Progress (22)
 
