@@ -2,8 +2,8 @@
 id: GAP-008
 type: gap
 title: "The app group only greets; there is no run loop to drive"
-status: planned
-resolution: null
+status: resolved
+resolution: delivered
 priority: low
 area: cli
 epic: EPIC-085
@@ -14,8 +14,8 @@ blocks: []
 relates_to: [GAP-002]
 duplicate_of: null
 references: []
-commits: []
-pull_requests: []
+commits: [d937df1, 18d5d679]
+pull_requests: [20, 24]
 labels: [crate-cli]
 created: 2026-12-03
 updated: 2026-12-15
@@ -49,11 +49,7 @@ Decided by DEC-0068 (option A): the headless daemon `studyfrog --control-stdio -
 
 ## Not done
 
-- The `quit` reply race is verified: a built daemon answered `ctl quit` and exited in 11 of 11 runs, with the
-  100 ms grace sleep removed (clippy forbids the sleep). The earlier "guess" is no longer open.
-- The signal path is not verified: SIGINT and SIGTERM to the daemon have not been sent and checked.
-- No integration test yet for `quit`, `app run` routing, or the signal path.
-- Option B (the DEC-0023 end state: `studyfrog-app` hands argv to `studyfrog-cli`) stays open, as DEC-0068 says.
+- Option B (the DEC-0023 end state: `studyfrog-app` hands argv to `studyfrog-cli`) was decided against in DEC-0071; the app keeps its current shape.
 
 ## Desired state
 
@@ -67,5 +63,6 @@ The cli can be exercised, but it cannot yet drive a real application.
 
 ## Resolution
 
-Planned: DEC-0068 is accepted, the code is merged (PR #20) and the gate passes on the merged head `6a07794b`.
-The item closes after a verified SIGINT or SIGTERM stop of the daemon.
+Resolved: the run loop, `ctl quit` and the signal stop are merged (PR #20, PR #24, main `18d5d679`). The `quit` reply
+is verified (11 of 11 runs, the grace sleep removed). SIGINT and SIGTERM each stop the daemon cleanly, checked by
+`crates/studyfrog-app/tests/daemon_signal_binary.rs`.

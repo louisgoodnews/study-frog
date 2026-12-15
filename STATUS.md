@@ -15,20 +15,16 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, planning checks via `scripts/planning/planning.py`).
 
 ## Active work (2026-12-15)
-- **Test paths at run time (`ca976582`, `ee77430d`, pushed 2026-12-15):** all test files read `CARGO_MANIFEST_DIR` at run time, including `pdf_export_docs.rs` and `typography.rs`, which now fit their baselines. `presentation.rs` checks its inputs exist before the scan.
-- **Import dialog (BUG-0072, in progress 2026-12-15, commits `ee77430d`, `0c178e13`):** the dialog is narrower than the window, with Source and Preview tabs. With a path set, the Source pane is one card and fits a 1600x900 window (checked in a running window). Still open: the Preview pane's scrolling is not yet checked in a window. `ctl ui find` and `ui tree` now report each widget's bounds, so the layout can be measured.
-- **Import converter and model header (2026-12-15, pushed):** `scripts/vault/convert_choice_csv.py` marks the options named in a `**Richtige Antworten:**` line as correct and sets `answer_type`; the shared creation prompts ask the model to write one `#` line naming itself, and the CSV import reads past leading `#` lines (`xfer_csv::read_cards`). The Gemini question files convert to 9 multiple-select questions; one row with no correct answer is skipped.
-- **Merged today:** GAP-008 `ctl quit` and `app run` (PR #20, `d937df1`); GAP-009 store split (PR #21, `4df76b66`); planning update (PR #22). The `quit` reply is verified (11 of 11 runs); the SIGINT/SIGTERM stop is not.
-- **GAP-008 (`planned`):** closes after a verified signal stop. Still open: no integration tests for `quit`, `app run` or signals; DEC-0023 option B.
-- **GAP-009 (`planned`):** 408 files over the 150-line limit (`studyfrog-ui` 318, `studyfrog-service` 90). `studyfrog-store`, `studyfrog-rehearsal` and `studyfrog-report` are clean.
-- **GAP-010 (`open`):** the doc slice for `studyfrog-board` is prepared on `gap/gap-010-undocumented-items`, not built or committed; waits for a build wave.
-- **EPIC-067 (`ready`):** TASK-0384 (graph layout step over its 8 ms budget, 8.55 ms median on `homebox-ref`) is written on `epic/epic-067-performance-benchmarking`, local only; waits for a build wave.
+- **Merged today:** GAP-008 `ctl quit`, `app run` and the signal stop (PR #20, PR #24); GAP-009 store split (PR #21) and the first two service files (PR #25); planning (PR #22, PR #23).
+- **GAP-008 (`resolved`, delivered):** the `quit` reply and the SIGINT/SIGTERM stop are verified. DEC-0023 option B was closed by DEC-0071 (keep the current shape).
+- **GAP-009 (`planned`):** 406 files over the 150-line limit (`studyfrog-ui` 318, `studyfrog-service` 88). The store, rehearsal and report crates are clean.
+- **GAP-010 (`open`):** the `studyfrog-board` doc slice is prepared on `gap/gap-010-undocumented-items`, not built or committed; waits for a build wave.
+- **EPIC-067 (`ready`):** TASK-0384 (graph layout over its 8 ms budget) is written on `epic/epic-067-performance-benchmarking`, local only; waits for a build wave.
 - **TASK-0383 (`in-progress`):** the cargo gate has not finished cleanly; rerun it.
-- **Screenshot checks open:** TASK-0325, TASK-0326, TASK-0328, TASK-0329, TASK-0330 and TASK-0333 (narrow and desktop widths). TASK-0332 and STORY-0319 wait for the owner's check (DEC-0065).
-- **Localization (`EPIC-087`):** TASK-0370 (the `studyfrog-i18n` crate, built and tested; the reference-machine bench is open), TASK-0371 (interface language picker; DEC-0054 and ADR 0019 await the owner), TASK-0373 (setup wizard strings; frame-time box open for the owner), TASK-0374 (bidi and script font spike).
-- **Prompts, reports, Homework, rehearsal and Settings panels:** full width through the shared `spanning_frame` and `filling_frame` helpers; the layout tests are in `crates/studyfrog-ui/tests/`.
-- **Done since the last update:** TASK-0327 (error toasts), `STORY-0319` code on main (Vault-wide label, DEC-0067), and the Help inset and Home card code on main (DEC-0069, DEC-0063).
-- **Windows-only items deferred:** TASK-0343 (Windows stack measurement), EPIC-086 Windows run, EPIC-089 to EPIC-092.
+- **Screenshot checks open:** TASK-0325, TASK-0326, TASK-0328, TASK-0329, TASK-0330 and TASK-0333 at narrow and desktop widths. TASK-0332 and STORY-0319 wait for the owner's check (DEC-0065).
+- **Localization (`EPIC-087`):** TASK-0370, 0371, 0373 and 0374 are in progress, with owner decisions pending.
+- **BUG-0072 (`in-progress`):** the import preview overflows the window; the redesign is not started.
+- **Windows-only items deferred:** TASK-0343, EPIC-086's Windows run, EPIC-089 to EPIC-092.
 
 ## Latest
 - **1.4.0 released (2026-11-26):** exam scheduler with an adaptive preparation window (EPIC-076) and WIP complexity warnings in the Create dialog (EPIC-077). See `docs/RELEASE_NOTES_1.4.0.md`.
@@ -123,8 +119,7 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
   unverified from memory. The remote `origin` is github.com/louisgoodnews/study-frog. CI (`.github/workflows/ci.yml`) runs on each push to `main`; the last five runs on `main` succeeded (checked 2026-11-30 with `gh run list`).
 
 ## Next
-- **GAP-008:** run a real SIGINT and SIGTERM stop of the daemon and record it; then close the item.
-- **GAP-009:** split the 408 remaining files (`studyfrog-ui` 318, `studyfrog-service` 90), in agent slices on their own branches.
+- **GAP-009:** split the 406 remaining files (`studyfrog-service` 88, `studyfrog-ui` 318) in agent slices on their own branches.
 - **TASK-0383:** rerun the cargo gate on a clean target.
 - **GAP-010 and EPIC-067:** build the prepared slices when a wave opens; then review TASK-0384 and the `studyfrog-board` doc slice.
 
