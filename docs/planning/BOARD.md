@@ -2,7 +2,7 @@
 
 # Board
 
-862 work items. Closed items stay in the Closed column so their resolution is visible.
+863 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (64)
 
@@ -107,7 +107,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (771)
+## Closed (772)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -875,6 +875,7 @@
 - [TASK-0341](issues/tasks/TASK-0341-rename-the-standard-crate-directories-with-the-studyfrog-prefix.md) Rename the standard crate directories to studyfrog-cli, studyfrog-debugging and studyfrog-logging · task · medium
 - [TASK-0346](issues/tasks/TASK-0346-convert-the-remaining-by-value-functions-over-100-kb.md) Convert the remaining by-value functions over 100 KB to in-place updates · task · medium
 - [TASK-0377](issues/tasks/TASK-0377-widen-the-ui-literal-counter.md) Widen the UI literal counter to the call forms it misses (weak, checkbox, collapsing, colored_label, kit helpers) · task · medium
+- [TASK-0384](issues/tasks/TASK-0384-convert-text-marked-choice-csv-to-import-format.md) Convert text-marked choice question CSVs to the import format · task · medium
 - [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) Hovering the focus timer shows two hints · bug · low
 - [GAP-005](issues/gaps/GAP-005-timing-as-span.md) Timing emits an event, not a span · gap · low
 - [GAP-011](issues/gaps/GAP-011-inline-unit-tests.md) Unit tests are inline instead of in each module's tests/ directory · gap · low

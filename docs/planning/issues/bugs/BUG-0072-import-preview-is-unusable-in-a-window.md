@@ -56,3 +56,10 @@ Not yet diagnosed. Candidate locations, to verify before changing them:
 ## Resolution
 
 In progress. The dialog is narrower than the window and has Source and Preview tabs (`ee77430d`). With a path set, the Source pane is one card and fits a 1600x900 window (`0c178e13`, checked in a running window). Still open: the Preview pane's scrolling has not been checked in a running window.
+
+Checked on 2026-12-15 in a running window (1600x900, scratch vault and scratch home, `studyfrog ctl`):
+the Source pane fits the window with its text whole, and the dialog's Import and Cancel buttons are inside it.
+The Preview pane could not be opened through ctl: the tab and the button are both labelled "Preview", and
+`ctl ui click` refuses an ambiguous label. Scrolling needs pointer input, which the CLI cannot send, and no
+pointer tool is installed on this Wayland session. Both remain open. Opening the preview from ctl needs the
+tab or the button to get a label that is not the other's.
