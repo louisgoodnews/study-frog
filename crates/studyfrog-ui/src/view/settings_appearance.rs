@@ -18,13 +18,10 @@ fn send(out: &mut Vec<Msg>, m: AppearanceMsg) {
     out.push(Msg::Appearance(m));
 }
 
-/// A caption and, under it, a redesign card that holds the group's controls.
+/// A caption and, under it, a card across the row that holds the group's controls (TASK-0331).
 fn group(ui: &mut egui::Ui, title: &str, add: impl FnOnce(&mut egui::Ui)) {
     kit::caption(ui, title);
-    home_hero::card(ui, |ui| {
-        ui.set_width(ui.available_width());
-        add(ui);
-    });
+    home_hero::card_spanning(ui, |ui| home_hero::measured(ui, add));
 }
 
 /// A row of choices, one selected; the new choice when one was picked. Each is named "`name`: `label`" for screen readers.

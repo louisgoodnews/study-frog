@@ -2,6 +2,7 @@
 //! actions as before; only the drawing changes.
 
 mod ring;
+mod width;
 
 use eframe::egui::{self, RichText, Stroke};
 use studyfrog_core::count::counted;
@@ -16,6 +17,7 @@ use crate::theme_space::rhythm_of;
 use crate::view::kit_card::{filling_frame, spanning_frame};
 use crate::view::{gradient_panel, kit};
 use ring::ring_card;
+pub(super) use width::{measured, prose};
 
 const HEADLINE_HEIGHT: f32 = 220.0;
 
@@ -29,6 +31,11 @@ pub(super) fn card_filling(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
     filling_frame(ui, card_frame(ui), add);
 }
 
+/// The same card, as wide as the row it is drawn in (TASK-0331): a panel that spans the window's width.
+pub(super) fn card_spanning(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
+    spanning_frame(ui, card_frame(ui), add);
+}
+
 /// The frame of a redesign card: the surface fill, the outline, the card radius and the card padding.
 fn card_frame(ui: &egui::Ui) -> egui::Frame {
     let s = style_of(&palette_of(ui));
@@ -37,11 +44,6 @@ fn card_frame(ui: &egui::Ui) -> egui::Frame {
         .stroke(Stroke::new(1.0, s.card_edge))
         .corner_radius(CARD_RADIUS)
         .inner_margin(rhythm_of(ui).card.round() as i8)
-}
-
-/// The same card, as wide as the row it is drawn in (TASK-0331): a Settings panel spans the row (DEC-0063).
-pub(super) fn card_spanning(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
-    spanning_frame(ui, card_frame(ui), add);
 }
 
 /// The headline (left) and the statistic ring (right), sharing one row.
