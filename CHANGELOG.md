@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: an integration test (`crates/studyfrog-app/tests/daemon_signal_binary.rs`) checks that `studyfrog app run` exits 0 within 10 seconds of SIGINT or SIGTERM and removes its control file (GAP-008).
 - Added: `scripts/vault/convert_choice_csv.py` turns question CSVs that state their correct letters as text (`**Richtige Antworten:**`) into the choice format: correct options marked `- [x]`, `answer_type` single or multiple; a row naming no option is reported and skipped (`scripts/vault/test_convert_choice_csv.py`).
 - Added: `studyfrog app run` names the headless run loop (the control daemon, `studyfrog --control-stdio --daemon`), and `ctl quit` (or `quit` on the protocol) ends it cleanly; SIGINT and SIGTERM end it the same way, through the `signal-hook` crate (GAP-008, DEC-0068).
 - Added: the screen capture harness (`scripts/ui-capture/capture.sh`, `shots.py`) starts the window at a desktop width (1600x900) and a narrow one (800x900) in a scratch home and vault, drives each named screen through `studyfrog ctl` and saves a PNG per screen (DEC-0061).
