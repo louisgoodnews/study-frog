@@ -4,9 +4,11 @@
 use studyfrog_rehearsal::input::Action;
 
 use crate::control_cmd::RehearseCmd;
+use crate::control_exam::on_case;
 use crate::control_plan::Plan;
 use crate::msg::{Msg, MsgRehearsal, MsgVault};
 use crate::run_update::choice::{ChoiceMsg, check_choose, is_pending};
+use crate::setup::case::CaseMsg;
 use crate::state::{Screen, State};
 
 pub fn plan(state: &State, cmd: &RehearseCmd) -> Result<Plan, String> {
@@ -36,25 +38,39 @@ pub fn plan(state: &State, cmd: &RehearseCmd) -> Result<Plan, String> {
         RehearseCmd::Type(text) => vec![vec![Msg::Rehearsal(MsgRehearsal::AnswerEdited(
             text.clone(),
         ))]],
-        RehearseCmd::Choose(numbers) => {
-            let indices = check_choose(state, numbers)?;
-            vec![vec![Msg::Rehearsal(MsgRehearsal::Choice(ChoiceMsg::Set(
-                indices,
-            )))]]
-        }
+        RehearseCmd::Choose(numbers) => match on_case(state) {
+            Some(len) => vec![case_pick_msgs(numbers, len)?],
+            None => {
+                let indices = check_choose(state, numbers)?;
+                vec![vec![Msg::Rehearsal(MsgRehearsal::Choice(ChoiceMsg::Set(
+                    indices,
+                )))]]
+            }
+        },
         RehearseCmd::Submit if is_pending(state) => {
             vec![vec![Msg::Rehearsal(MsgRehearsal::Choice(
                 ChoiceMsg::Submit,
             ))]]
         }
         RehearseCmd::Submit => {
+            // The same text the on-screen Submit sends: a case in an exam locks its choice too.
             let text = state
                 .rehearse
                 .run
                 .as_ref()
-                .map(|r| r.answer.clone())
+                .map(crate::setup::case::run::exam_choice::submit_text)
                 .unwrap_or_default();
             act(Action::SubmitAnswer(text))
         }
     })
+}
+
+/// The messages that tick exactly the options with these 1-based numbers on a case of `len` options.
+fn case_pick_msgs(chosen: &[usize], len: usize) -> Result<Vec<Msg>, String> {
+    if let Some(n) = chosen.iter().find(|&&n| n == 0 || n > len) {
+        return Err(format!("option {n} is not one of the {len}"));
+    }
+    Ok((0..len)
+        .map(|i| Msg::Case(CaseMsg::RunPick(i, chosen.contains(&(i + 1)))))
+        .collect())
 }

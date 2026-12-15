@@ -12,6 +12,23 @@ use crate::run_state::RunView;
 use crate::run_update::choice::{is_pending, is_ready};
 use crate::run_update::is_over;
 use crate::state::State;
+use studyfrog_core::uid::Uid;
+use studyfrog_rehearsal::session::current_item;
+
+/// The number of options of the case study on screen, when the current item is a case (a note is never one).
+pub fn case_len(run: &RunView) -> Option<usize> {
+    let uid: Uid = current_item(&run.session)?;
+    let content = run.content.get(&uid)?;
+    if content.is_note {
+        return None;
+    }
+    content.case.as_ref().map(|case| case.options.len())
+}
+
+/// The option count of the case on screen, when the run on screen shows one.
+pub fn on_case(state: &State) -> Option<usize> {
+    state.rehearse.run.as_ref().and_then(case_len)
+}
 
 /// Why `cmd` is refused in the exam on screen, if it is.
 pub fn check(state: &State, cmd: &RehearseCmd) -> Result<(), String> {
@@ -22,6 +39,7 @@ pub fn check(state: &State, cmd: &RehearseCmd) -> Result<(), String> {
         };
     };
     let blank = |t: &str| t.trim().is_empty();
+    let on_case = case_len(run).is_some();
     match cmd {
         RehearseCmd::Flip | RehearseCmd::Skip | RehearseCmd::Rate(_) | RehearseCmd::Mark(_) => {
             Err("an exam takes only written answers: no flip, skip, rating or mark".to_owned())
@@ -29,10 +47,17 @@ pub fn check(state: &State, cmd: &RehearseCmd) -> Result<(), String> {
         RehearseCmd::Answer(t) if blank(t) => {
             Err("write an answer before submitting it".to_owned())
         }
+        RehearseCmd::Answer(_) if on_case => Err(
+            "a case takes its choice first: rehearse choose <n>, then rehearse type <text> and submit"
+                .to_owned(),
+        ),
         RehearseCmd::Submit if is_pending(state) && !is_ready(state) => {
             Err("the choice is empty: rehearse choose <n> first".to_owned())
         }
-        RehearseCmd::Submit if !is_pending(state) && blank(&run.answer) => {
+        RehearseCmd::Submit if on_case && !run.case_run.picks.iter().any(|on| *on) => {
+            Err("the choice is empty: rehearse choose <n> first".to_owned())
+        }
+        RehearseCmd::Submit if !is_pending(state) && !on_case && blank(&run.answer) => {
             Err("the answer is empty: rehearse type <text> first".to_owned())
         }
         RehearseCmd::Finish if !is_over(run) => Err(

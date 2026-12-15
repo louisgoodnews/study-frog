@@ -10,6 +10,8 @@ use crate::exam_ui::answers;
 use crate::msg::Msg;
 use crate::run_state::RunView;
 use crate::run_update::awaiting_reveal;
+use crate::setup::case::CaseMsg;
+use crate::setup::case::run::exam_choice::{case_of, submit_text};
 use crate::view::kit;
 use crate::view::widgets::text_field;
 
@@ -20,8 +22,8 @@ pub const SUBMIT: &str = "Submit and lock answer";
 pub const EXAM_HINTS: &str = "Exam: write an answer to go on  ·  a submitted answer is locked  ·  no skipping, \
      no going back, no answers shown until the end  ·  P pause";
 
-/// The lines that show a case study's decision and options in an exam: the decision first, then each option,
-/// then how to answer. An exam answers in writing, so the options are shown, not picked (BUG-0022).
+/// The lines that show a case study's decision and options as text, then how to answer. The card draws the
+/// options as checkboxes (`case_question`); these lines are the plain-text form of the same case.
 pub fn case_lines(case: &CaseStudyItem) -> Vec<String> {
     let mut lines = vec![case.decision_prompt.trim().to_owned()];
     lines.extend(case.options.iter().map(|o| format!("- {}", o.trim())));
@@ -29,24 +31,22 @@ pub fn case_lines(case: &CaseStudyItem) -> Vec<String> {
     lines
 }
 
-/// The decision and the options of a case study, above its answer field.
-pub fn case_question(case: &CaseStudyItem, ui: &mut egui::Ui) {
-    let lines = case_lines(case);
-    let Some((decision, rest)) = lines.split_first() else {
-        return;
-    };
-    ui.label(RichText::new(decision.as_str()).strong());
-    if let Some((how, options)) = rest.split_last() {
-        for line in options {
-            ui.label(line.as_str());
+/// The decision of a case study and its options, above the answer: each option is ticked, not read (BUG-0071).
+/// Ticking sends `CaseMsg::RunPick`; the justification field follows in `controls`.
+pub fn case_question(run: &RunView, case: &CaseStudyItem, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    ui.label(RichText::new(case.decision_prompt.trim()).strong());
+    for (i, option) in case.options.iter().enumerate() {
+        let mut on = run.case_run.picks.get(i).copied().unwrap_or(false);
+        if ui.checkbox(&mut on, option.trim()).changed() {
+            out.push(Msg::Case(CaseMsg::RunPick(i, on)));
         }
-        ui.weak(how.as_str());
     }
     ui.add_space(6.0);
 }
 
-/// The answer field and the submit button; a choice item (`choosing`) is answered with its options, which
-/// carry their own submit button, so only the progress line is left here.
+/// The answer field and the submit button. A case's answer is its justification: the choice is ticked above.
+/// A choice item (`choosing`) is answered with its options, which carry their own submit button, so only the
+/// progress line is left here.
 pub fn controls(run: &RunView, choosing: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if !awaiting_reveal(run) {
         return;
@@ -55,10 +55,16 @@ pub fn controls(run: &RunView, choosing: bool, ui: &mut egui::Ui, out: &mut Vec<
         progress(run, ui);
         return;
     }
-    if let Some(text) = text_field(ui, "Your answer", &run.answer, "write your answer", 4) {
+    let (label, hint) = if case_of(run).is_some() {
+        ("Your justification", "explain why this choice")
+    } else {
+        ("Your answer", "write your answer")
+    };
+    if let Some(text) = text_field(ui, label, &run.answer, hint, 4) {
         out.push(Msg::Rehearsal(MsgRehearsal::AnswerEdited(text)));
     }
-    let ready = !run.answer.trim().is_empty();
+    let locked = submit_text(run);
+    let ready = !locked.trim().is_empty();
     ui.add_space(4.0);
     ui.horizontal(|ui| {
         let submit = ui
@@ -68,7 +74,7 @@ pub fn controls(run: &RunView, choosing: bool, ui: &mut egui::Ui, out: &mut Vec<
             .inner;
         if submit.clicked() {
             out.push(Msg::Rehearsal(MsgRehearsal::RunAction(
-                Action::SubmitAnswer(run.answer.clone()),
+                Action::SubmitAnswer(locked),
             )));
         }
         progress(run, ui);

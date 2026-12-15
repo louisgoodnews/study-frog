@@ -12,6 +12,7 @@ use super::timing::rating_timing;
 use crate::effect::{Effect, EffectRehearsal, EffectReports};
 use crate::msg::rehearsal::StartedRun;
 use crate::run_state::{LOOKAHEAD, RunView, engine_ms, run_view_new};
+use crate::setup::case::run::exam_choice;
 use crate::state::State;
 
 /// Feed one action to the engine, in place. Actions the engine refuses (a rating before the answer is
@@ -27,8 +28,13 @@ pub(crate) fn act_in_place(state: &mut State, action: Action) -> Vec<Effect> {
     let clears_answer = matches!(action, Action::Rate(_) | Action::Skip)
         || (crate::exam_ui::is_exam(&run) && matches!(action, Action::SubmitAnswer(_)));
     let mut effects = Vec::new();
+    // An exam's case is graded by its choice (as answer mode grades it), not by comparing the text.
+    let choice = match action {
+        Action::SubmitAnswer(_) => exam_choice::exam_choice_score(&run),
+        _ => None,
+    };
     let submitted = match &action {
-        Action::SubmitAnswer(text) => current_item(&run.session).map(|item| {
+        Action::SubmitAnswer(text) if choice.is_none() => current_item(&run.session).map(|item| {
             Effect::Answer(crate::run_state::AnswerEffect::Score {
                 run: run.session.run.uid,
                 item,
@@ -44,6 +50,9 @@ pub(crate) fn act_in_place(state: &mut State, action: Action) -> Vec<Effect> {
     if let Ok(out) = step(&mut run.session, Input { t_ms, action }) {
         let dwell = out.dwell_ms;
         effects.extend(submitted);
+        if let Some((item, scored)) = choice {
+            effects.push(exam_choice::record_choice(&mut run, item, scored));
+        }
         run.events.extend(out.events.iter().cloned());
         run.latencies.extend(out.latency);
         if clears_answer {
@@ -56,7 +65,6 @@ pub(crate) fn act_in_place(state: &mut State, action: Action) -> Vec<Effect> {
             effects.push(Effect::Reports(EffectReports::CheckAchievements));
             if crate::exam_ui::is_exam(&run) {
                 effects.extend(crate::exam_ui::load_rest(&mut run));
-                effects.extend(crate::exam_ui::grade_when_ready(&mut run));
             }
             if run.diary_prompt.is_none() {
                 run.diary_prompt = Some(crate::diary_prompt::prompt_new(state, &run));
@@ -65,6 +73,10 @@ pub(crate) fn act_in_place(state: &mut State, action: Action) -> Vec<Effect> {
         let mut ctx = step_context(&run.session);
         ctx.timing = rated_item.and_then(|item| rating_timing(&run, item, (dwell, judged)));
         effects.push(Effect::Rehearsal(EffectRehearsal::RecordStep { ctx, out }));
+        // Graded after the finish is recorded, so the worker reads the exam as finished.
+        if is_over(&run) && crate::exam_ui::is_exam(&run) {
+            effects.extend(crate::exam_ui::grade_when_ready(&mut run));
+        }
     }
     state.rehearse.run = Some(run);
     effects
