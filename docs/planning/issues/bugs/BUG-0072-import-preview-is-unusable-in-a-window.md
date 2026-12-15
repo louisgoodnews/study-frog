@@ -14,7 +14,7 @@ blocks: []
 relates_to: []
 duplicate_of: null
 references: []
-commits: []
+commits: [ee77430d, 0c178e13]
 pull_requests: []
 labels: [ui, import, preview]
 created: 2026-12-15
@@ -55,4 +55,4 @@ Not yet diagnosed. Candidate locations, to verify before changing them:
 
 ## Resolution
 
-Filled in when fixed: the commits, the regression test, and the gate run.
+In progress. The dialog is narrower than the window and has Source and Preview tabs (`ee77430d`). With a path set, the Source pane is one card and fits a 1600x900 window (`0c178e13`, checked in a running window). Still open: the Preview pane's scrolling has not been checked in a running window.
