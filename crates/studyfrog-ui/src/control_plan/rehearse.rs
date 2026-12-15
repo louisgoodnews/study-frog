@@ -74,3 +74,6 @@ fn case_pick_msgs(chosen: &[usize], len: usize) -> Result<Vec<Msg>, String> {
         .map(|i| Msg::Case(CaseMsg::RunPick(i, chosen.contains(&(i + 1)))))
         .collect())
 }
+
+#[cfg(test)]
+mod tests;

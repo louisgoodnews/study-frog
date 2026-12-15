@@ -90,3 +90,6 @@ pub fn exam_json(r: &RunView) -> Value {
         "error": r.exam.error, "stopped": r.session.run.state == RunState::Aborted,
     })
 }
+
+#[cfg(test)]
+mod tests;

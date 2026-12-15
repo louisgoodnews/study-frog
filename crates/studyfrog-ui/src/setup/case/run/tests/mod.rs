@@ -27,6 +27,11 @@ fn case_picked_options_follow_the_order_of_the_options() {
 }
 
 #[test]
+fn case_picked_options_is_empty_when_nothing_is_ticked() {
+    assert!(picked_options(&case(), &[false, false, false]).is_empty());
+}
+
+#[test]
 fn case_score_marks_the_expected_choice_as_valid() {
     let (_, report) = score_case(&case(), &[true, false, false], "time available");
     assert!(report.choice_valid);
