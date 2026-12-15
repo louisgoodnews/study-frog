@@ -192,7 +192,7 @@ fn explained(text: &str, at: usize, call: &str) -> bool {
 
 /// Every call in the UI source that has no explanation: "file:line".
 fn unexplained() -> Vec<String> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let root = Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap_or_default()).join("src");
     let mut files = Vec::new();
     sources(&root, &mut files);
     files.sort();

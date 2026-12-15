@@ -47,6 +47,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- The Achievements "Global" filter tab is renamed "Vault-wide" (STORY-0319, DEC-0067).
 - The Help tree cards span the row, and both Help scroll areas are inset from the floating scrollbar by the card padding, keeping the prose at the reading measure (TASK-0332, DEC-0069).
 - Changed: the Home "New here? Take the first steps" card spans its row (`TASK-0333`, DEC-0063): its sentence stays at the reading measure, and its text comes from the catalogue (`home-tour-*` keys, `view/home_tour.rs`).
 - Changed: the Prompts screen's panels span the row instead of a centred 860 pt column: the search card and the prompt cards are full width, and the intro line and each prompt's long text stay at the reading measure (`TASK-0330`, DEC-0063, `prompts_screen.rs`, `prompts_spanning.rs`).
@@ -153,6 +154,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **The four largest update frames apply in place (`TASK-0344`, DEC-0058)**: `planner::exam_sched::update_impl::apply`, `view::wizard::update::apply`, `run_update::apply::apply` and `run_update::choice_apply::apply` take `&mut State` and return the effects; their by-value wrappers stay for the callers not yet converted. The worst planner chain drops by 167,760 bytes of debug frames.
 
 ### Fixed
+- Fixed: the import dialog is narrower than the window, so its text is no longer clipped; the Source and Preview tabs each scroll inside the window (`BUG-0072`, `view/modal_transfer_import.rs`, `view/modal_transfer_tabs.rs`).
 - Fixed: in a mock exam a case study's options are ticked as checkboxes, its choice is graded as answer mode grades it, and `rehearse choose` ticks them through the control protocol (`BUG-0071`, `STORY-0241`, `setup/case/run/exam_choice.rs`).
 - Fixed: hovering the focus timer shows one hint with its name and explanation, not two (`BUG-0067`, 18c4adc).
 - Fixed: `scripts/agents/forum.py` accepts item IDs with four or more digits (`TASK-0330`), as the planning README allows, so a coordinator can post `DEPLOY` for this project's items (EPIC-085, DEC-0062).

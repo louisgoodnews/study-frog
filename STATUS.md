@@ -14,7 +14,9 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
   and FrogScript automation.
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, planning checks via `scripts/planning/planning.py`).
 
-## Active work (2026-12-09)
+## Active work (2026-12-15)
+- **Test paths at run time (main `ca976582`, pushed 2026-12-15):** eleven test files read `CARGO_MANIFEST_DIR` at run time, and `presentation.rs` checks its inputs exist before the scan. The gate passes (`EXIT=0`). Still open: `crates/studyfrog-service/tests/pdf_export_docs.rs` and `crates/studyfrog-ui/tests/typography.rs` keep the compile-time `env!` form, because the conversion pushed them past their line baselines; shorten or split them to fit before converting.
+- **Import preview (BUG-0072, open 2026-12-15):** the preview overflows the window, so it cannot be used. The redesign (smaller modal, tabs, scrollable frames) is not started.
 - **Prompts panels full width (TASK-0330, in progress 2026-12-11):** the search card and the prompt cards use the shared `spanning_frame`; the prose stays at the reading measure. The layout test is in `tests/prompts_spanning.rs`; the Run panel's paragraph is not yet at the measure; screenshots are still open.
 - **Reports tabs full width (TASK-0328, in progress 2026-12-10):** the report tabs' content uses the shared `spanning_frame` instead of the centred 780-pixel column; the layout test is in `tests/reports_tabs_spanning.rs`. Screenshot check at narrow and desktop widths is still open.
 - **Homework panels fill the height (TASK-0326, in progress 2026-12-10):** the timetable card and the empty-list card use the shared `filling_frame` (`view/kit_card.rs`, the vertical sibling of `spanning_frame`); the layout test is in `tests/kit_card_filling.rs`; screenshots at narrow and desktop widths are still open; 1,264 UI tests pass.

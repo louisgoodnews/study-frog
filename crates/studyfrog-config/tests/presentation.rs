@@ -42,6 +42,43 @@ fn an_unknown_presentation_is_an_error_at_its_line() {
     assert!(message.contains("presentation"), "names the key: {message}");
 }
 
+/// Files that name the presentation choice and must not mention learners. Relative to `crates/`.
+const PRESENTATION_FILES: [&str; 6] = [
+    "studyfrog-core/src/presentation.rs",
+    "studyfrog-config/src/stack.rs",
+    "studyfrog-config/src/values.rs",
+    "studyfrog-service/src/stack_presentation.rs",
+    "studyfrog-ui/src/stack_view_ui/presentation.rs",
+    "studyfrog-ui/src/view/stack_view/more.rs",
+];
+
+/// The `crates/` folder, read at run time. A test binary built in another checkout keeps that checkout's
+/// compile-time path, so the run-time variable comes first.
+fn crates_root() -> PathBuf {
+    let manifest = std::env::var_os("CARGO_MANIFEST_DIR")
+        .map_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")), PathBuf::from);
+    manifest.join("..")
+}
+
+/// Runs before the scan: the folder and every listed file must exist, so a stale build fails with the path named.
+#[test]
+fn the_scan_inputs_exist_before_the_scan() {
+    let crates = crates_root();
+    assert!(
+        crates.is_dir(),
+        "the crates folder is missing: {} (rebuild with `cargo clean -p studyfrog-config`)",
+        crates.display()
+    );
+    for rel in PRESENTATION_FILES {
+        let path = crates.join(rel);
+        assert!(
+            path.is_file(),
+            "{} is missing: rename or move the file, then update PRESENTATION_FILES",
+            path.display()
+        );
+    }
+}
+
 fn rust_files(dir: &Path, out: &mut Vec<PathBuf>) {
     for entry in fs::read_dir(dir).unwrap().flatten() {
         let path = entry.path();
@@ -57,7 +94,7 @@ fn rust_files(dir: &Path, out: &mut Vec<PathBuf>) {
 /// named after a learner type; it cannot see a logic path that infers one from other data. Review covers that.
 #[test]
 fn no_source_names_a_learner_type_and_the_presentation_files_never_mention_learners() {
-    let crates = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let crates = crates_root();
     let mut files = Vec::new();
     for krate in fs::read_dir(&crates).unwrap().flatten() {
         let src = krate.path().join("src");
@@ -78,15 +115,7 @@ fn no_source_names_a_learner_type_and_the_presentation_files_never_mention_learn
             assert!(!text.contains(word), "{} names {word}", path.display());
         }
     }
-    let presentation_files = [
-        "studyfrog-core/src/presentation.rs",
-        "studyfrog-config/src/stack.rs",
-        "studyfrog-config/src/values.rs",
-        "studyfrog-service/src/stack_presentation.rs",
-        "studyfrog-ui/src/stack_view_ui/presentation.rs",
-        "studyfrog-ui/src/view/stack_view/more.rs",
-    ];
-    for rel in presentation_files {
+    for rel in PRESENTATION_FILES {
         let text = fs::read_to_string(crates.join(rel)).unwrap();
         assert!(!text.contains("learner"), "{rel} mentions a learner");
     }

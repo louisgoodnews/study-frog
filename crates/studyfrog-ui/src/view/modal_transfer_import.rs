@@ -8,6 +8,10 @@ use crate::theme::palette_of;
 use crate::transfer_ui::TransferMsg;
 use crate::view::widgets::text_field;
 
+#[path = "modal_transfer_tabs.rs"]
+mod transfer_tabs;
+use transfer_tabs::Pane;
+
 fn send(out: &mut Vec<Msg>, m: TransferMsg) {
     out.push(Msg::Library(crate::library_ui::LibraryMsg::Transfer(m)));
 }
@@ -55,8 +59,8 @@ fn destination_menu(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
 }
 
-/// The import tab content.
-pub fn import_tab(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+/// The Source pane: what to import, where it goes, and the Preview button.
+fn source(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let t = &state.transfer;
 
     crate::view::kit::card(ui, |ui| {
@@ -117,21 +121,28 @@ pub fn import_tab(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 .on_hover_text("Shows what the import would do, without writing anything.")
                 .clicked()
             {
+                transfer_tabs::show_preview(ui);
                 send(out, TransferMsg::Preview);
             }
         });
     });
+}
 
-    if t.preview.is_some() {
-        let room = (ui.ctx().content_rect().height() - 360.0).max(160.0);
-        egui::ScrollArea::vertical()
-            .id_salt("transfer-preview-scroll")
-            .max_height(room)
-            .auto_shrink([false, true])
-            .show(ui, |ui| {
-                super::modal_transfer_preview::preview(state, ui, out);
-            });
-    } else {
-        super::modal_transfer_preview::preview(state, ui, out);
+/// The import tab content: a Source and a Preview tab, each pane in one scroll area that fits the window.
+pub fn import_tab(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let pane = transfer_tabs::tabs(ui, state.transfer.preview.is_some());
+    ui.add_space(4.0);
+    match pane {
+        Pane::Source => source(state, ui, out),
+        Pane::Preview => {
+            let room = (ui.ctx().content_rect().height() - 360.0).max(160.0);
+            egui::ScrollArea::vertical()
+                .id_salt("transfer-preview-scroll")
+                .max_height(room)
+                .auto_shrink([false, true])
+                .show(ui, |ui| {
+                    super::modal_transfer_preview::preview(state, ui, out);
+                });
+        }
     }
 }

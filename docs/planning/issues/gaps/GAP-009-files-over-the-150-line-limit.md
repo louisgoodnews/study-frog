@@ -2,7 +2,7 @@
 id: GAP-009
 type: gap
 title: "447 source files are over the 150-line limit"
-status: open
+status: planned
 resolution: null
 priority: medium
 area: code
@@ -24,6 +24,8 @@ updated: 2026-12-14
 # GAP-009: 447 source files are over the 150-line limit
 
 ## Current state
+
+Recount (2026-12-15, after PR #17 and PR #18 merged): 423 tracked `.rs` files are over 150 lines, and the earlier 447 count (2026-12-14) was before the rehearsal and report slices. The remaining files are `studyfrog-ui` 318, `studyfrog-service` 90, `studyfrog-store` 15; `studyfrog-rehearsal` and `studyfrog-report` are now clean. The older 2026-12-14 recount follows:
 
 Recount (2026-12-14): 447 tracked `.rs` files are over 150 lines and `scripts/source/baseline.txt` has 447 `lines` entries (the largest file is 250 lines, `crates/studyfrog-ui/tests/homework_screen.rs`); by crate: 318 `studyfrog-ui`, 90 `studyfrog-service`, 17 `studyfrog-report`, 15 `studyfrog-store`, 7 `studyfrog-rehearsal`, the rest elsewhere. The earlier 699 and the "about 133" in STATUS.md were both stale. The paragraph below is the 2026-12-05 snapshot.
 
@@ -204,6 +206,6 @@ passes except `sidecar_idle` `os::supervisor_tick_detects_unexpected_child_exit`
 command and fails on Windows (that file is unchanged). `scripts/check.sh` was not run here (Linux only).
 `scripts/source/check_source.py` passes (2630 files).
 
-## Scope (2026-12-07)
+## Scope (2026-12-07, updated 2026-12-15)
 
-Not a release blocker. The owner moved the remaining work to after the release. Still open: about 133 files over the limit (service `src` 53, service `tests` 37, report 18, store 15, rehearsal 7, agent 3), plus `studyfrog-ui`, which has not been measured since the parallel pass.
+Not a release blocker. The owner moved the remaining work to after the release. Progress: the rehearsal slice (PR #17) and the report slice (PR #18) are merged. Still open: 423 files over the limit (`studyfrog-ui` 318, `studyfrog-service` 90, `studyfrog-store` 15).

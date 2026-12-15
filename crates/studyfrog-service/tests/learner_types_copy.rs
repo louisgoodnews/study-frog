@@ -26,9 +26,12 @@ const BANNED: [&str; 12] = [
 ];
 
 fn docs_help(file: &str) -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../docs/help")
-        .join(file)
+    PathBuf::from(
+        std::env::var("CARGO_MANIFEST_DIR")
+            .unwrap_or_else(|_| env!("CARGO_MANIFEST_DIR").to_owned()),
+    )
+    .join("../../docs/help")
+    .join(file)
 }
 
 fn copy() -> &'static str {
