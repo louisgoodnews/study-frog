@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: `studyfrog app run` names the headless run loop (the control daemon, `studyfrog --control-stdio --daemon`), and `ctl quit` (or `quit` on the protocol) ends it cleanly; SIGINT and SIGTERM end it the same way, through the `signal-hook` crate (GAP-008, DEC-0068).
 - Added: a world-capitals debugging vault in `examples/vaults/world-capitals/` (`TASK-0383`, DEC-0064): 7 stacks, 194 reversible cards, 13 questions with accepted answers and rubrics, and 7 linked notes, with aliases and `referenced_by`; `scripts/vault/gen_capitals.py` rewrites it from a fixed seed, and `crates/studyfrog-md/tests/example_vault.rs` checks that it parses and its links resolve.
 - Added: an error raises an error toast as well as the red status-bar line or the dialog's message, so it is seen when those are out of view; the toast stays until dismissed (`TASK-0327`, `hooks/errors.rs`).
 - Added: the scripted frame-time visit (`scripts/bench-frame-time.sh`) measures the first-run wizard as a `wizard` row in `summary.txt` and `summary.csv`, moving only between the wizard's steps; each pass closes its window through `ctl ui click "Exit StudyFrog"`, so no person is needed; the capture files the wizard's frames under `wizard` (`TASK-0376`, `control_state::capture_screen`).
@@ -46,6 +47,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- The headless daemon (`studyfrog --control-stdio --daemon`) ends cleanly on SIGINT or SIGTERM instead of being killed mid-write (GAP-008, DEC-0068).
 - Changed: the Prompts screen's panels span the row instead of a centred 860 pt column: the search card and the prompt cards are full width, and the intro line and each prompt's long text stay at the reading measure (`TASK-0330`, DEC-0063, `prompts_screen.rs`, `prompts_spanning.rs`).
 - Changed: the Settings panels span the row instead of a centred 860 pt column; the Settings cards use `home_hero::card_spanning` (`TASK-0331`, DEC-0063).
 - Changed: TASK-0335 closed by measurement: no function listed in it is above 100 KB in the Linux debug frame sizes (largest frame in the rlib 54,136 bytes; `library_bulk::update` and `nav::navigate` are about 26.9 KB and 26.8 KB).

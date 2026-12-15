@@ -68,7 +68,7 @@ pub fn class_of(cmd: &Command) -> Class {
         C::Wizard(_) => Class::Write,
         C::PdfFind(Some(_), _) => Class::Write,
         C::Item(_) | C::Stack(_) | C::Import { .. } | C::Export(_) => Class::Write,
-        C::VaultOpen(_) | C::VaultClose | C::Screenshot(_) => Class::Write,
+        C::VaultOpen(_) | C::VaultClose | C::Screenshot(_) | C::Quit => Class::Write,
         C::Rehearse(RehearseCmd::Setup(_) | RehearseCmd::Leave | RehearseCmd::Finish) => {
             Class::Read
         }

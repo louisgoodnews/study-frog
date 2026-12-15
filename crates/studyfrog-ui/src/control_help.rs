@@ -6,6 +6,7 @@ use serde_json::{Value, json};
 pub mod ollama;
 pub mod panels;
 pub mod screens;
+pub mod session;
 pub mod wizard;
 
 /// One row: usage, what it does in the application (messages or effects), class.
@@ -215,13 +216,6 @@ pub const COMMANDS: &[Row] = &[
         "streams lifecycle events (all kinds when none named) as {\"event\":\"lifecycle\"} lines",
         "read",
     ),
-    ("notices", "the recent notifications", "read"),
-    (
-        "dismiss | close",
-        "Msg::DismissNotice | Modal Close, Discard (what was written in a dialog is lost)",
-        "read",
-    ),
-    ("settle", "wait until background work is done", "read"),
 ];
 
 /// The table as JSON.
@@ -232,6 +226,7 @@ pub fn help_json() -> Value {
         .chain(panels::ROWS.iter())
         .chain(ollama::ROWS.iter())
         .chain(wizard::ROWS.iter())
+        .chain(session::ROWS.iter())
         .map(|(usage, does, class)| json!({"usage": usage, "does": does, "class": class}))
         .collect();
     json!({

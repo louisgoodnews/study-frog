@@ -93,5 +93,5 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 85 | [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) | Home: the 'first steps' panel should expand in X | task | medium | - | in-progress | - |
 | 86 | [TASK-0383](issues/tasks/TASK-0383-world-capitals-debugging-vault.md) | Add a world-capitals debugging vault: cards, questions, notes, aliases and references | task | medium | - | in-progress | - |
 | 87 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
-| 88 | [GAP-008](issues/gaps/GAP-008-app-run-loop.md) | The app group only greets; there is no run loop to drive | gap | low | - | open | - |
+| 88 | [GAP-008](issues/gaps/GAP-008-app-run-loop.md) | The app group only greets; there is no run loop to drive | gap | low | - | planned | - |
 | 89 | [TASK-0324](issues/tasks/TASK-0324-items-empty-state-fills-and-centres.md) | Items: the 'No items here yet' panel should fill the space and centre its text | task | low | - | in-progress | - |
