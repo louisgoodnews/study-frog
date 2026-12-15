@@ -49,3 +49,5 @@ fn case_score_without_a_choice_is_invalid_and_rated_again() {
     assert!(!report.choice_valid);
     assert_eq!(scored.rating, studyfrog_core::review::Rating::Again);
 }
+
+mod exam_choice;

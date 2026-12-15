@@ -7,7 +7,10 @@ use std::hint::black_box;
 use std::sync::Arc;
 
 use criterion::{Criterion, criterion_group, criterion_main};
+use hayro::hayro_interpret::InterpreterSettings;
 use hayro::hayro_syntax::Pdf;
+use hayro::vello_cpu::color::palette::css::WHITE;
+use hayro::{PixmapSettings, RenderCache, RenderSettings, render};
 use lopdf::{Dictionary, Document, Object, Stream, dictionary};
 use studyfrog_pdf::PdfBytes;
 use studyfrog_pdf::doc::pdf_info;
@@ -53,8 +56,45 @@ fn big_pdf() -> PdfBytes {
     Arc::new(out)
 }
 
+fn settings() -> PixmapSettings {
+    PixmapSettings {
+        x_scale: 1.0,
+        y_scale: 1.0,
+        bg_color: WHITE,
+    }
+}
+
+/// Draw 20 pages of one document, with a fresh cache per page or with one cache shared by all.
+fn draw_pages(pdf: &PdfBytes, shared: bool) {
+    let doc = Pdf::new(pdf.clone()).unwrap();
+    let shared_cache = RenderCache::new();
+    for p in doc.pages().iter().take(20) {
+        let fresh = RenderCache::new();
+        let cache = if shared { &shared_cache } else { &fresh };
+        black_box(render(
+            p,
+            cache,
+            &InterpreterSettings::default(),
+            &RenderSettings::default(),
+            &settings(),
+        ));
+    }
+}
+
+/// Compare a fresh cache per page with one shared cache (a shared cache is not adopted: no faster).
+fn render_run(c: &mut Criterion, pdf: &PdfBytes) {
+    let mut group = c.benchmark_group("render_20_pages");
+    group.sample_size(10);
+    group.bench_function("fresh_cache_per_page", |b| {
+        b.iter(|| draw_pages(pdf, false))
+    });
+    group.bench_function("shared_cache", |b| b.iter(|| draw_pages(pdf, true)));
+    group.finish();
+}
+
 fn benches(c: &mut Criterion) {
     let pdf = big_pdf();
+    render_run(c, &pdf);
     let mut group = c.benchmark_group("pdf_500_pages");
     group.sample_size(10);
     group.bench_function("info", |b| b.iter(|| black_box(pdf_info(&pdf).unwrap())));

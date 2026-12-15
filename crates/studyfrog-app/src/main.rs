@@ -10,6 +10,8 @@
 //! `studyfrog --mcp [--vault PATH] [--mcp-allow-write] [--mcp-allow-destructive]` serves the vault to AI
 //! clients over the Model Context Protocol on standard input and output, or with `--mcp-http 127.0.0.1:PORT` on
 //! a local HTTP listener that wants a bearer token.
+//! `studyfrog app run [--vault PATH]` runs the same headless loop as a daemon until a signal or `ctl quit`
+//! ends it (GAP-008, DEC-0068).
 //! `studyfrog --control-stdio [--vault PATH]` runs headless, driven by control requests on standard input, and
 //! `studyfrog ctl <command>` sends one to a running instance (`studyfrog ctl help` lists them). The window serves
 //! `run/control.sock` unless `--no-control` is given; `--control-read-only` and `--control-allow-destructive`
@@ -80,6 +82,13 @@ fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     if args.iter().skip(1).any(|a| a == "--mcp-http") {
         return ExitCode::from(studyfrog_app::mcp_http::run(&args));
+    }
+    if let Some(daemon) = studyfrog_app::app_run::daemon_args(&args) {
+        return ExitCode::from(studyfrog_ui::control_stdio::run(
+            &daemon,
+            studyfrog_app::host(),
+            log,
+        ));
     }
     if args.iter().skip(1).any(|a| a == "--control-stdio") {
         return ExitCode::from(studyfrog_ui::control_stdio::run(

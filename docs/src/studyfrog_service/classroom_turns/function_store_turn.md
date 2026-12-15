@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/classroom_turns.rs:169`
+- **Source:** `src/classroom_turns.rs:96`
 - **Visibility:** `pub(crate)`
 
 ## Purpose

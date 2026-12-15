@@ -10,7 +10,11 @@ use std::process::Command;
 const BIN: &str = env!("CARGO_BIN_EXE_studyfrog");
 
 fn python_dir() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../python")
+    PathBuf::from(
+        std::env::var("CARGO_MANIFEST_DIR")
+            .unwrap_or_else(|_| env!("CARGO_MANIFEST_DIR").to_owned()),
+    )
+    .join("../../python")
 }
 
 fn has_python() -> bool {

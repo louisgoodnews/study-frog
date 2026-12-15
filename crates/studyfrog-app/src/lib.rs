@@ -1,6 +1,7 @@
 //! The application binary's own pieces: the native dialogs and the choice of extensions. Depends on
 //! studyfrog-ui and the optional heavy runtimes; nothing else depends on this crate.
 
+pub mod app_run;
 pub mod mcp_http;
 pub mod model_host;
 pub mod picker;
