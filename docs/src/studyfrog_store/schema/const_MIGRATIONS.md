@@ -2,7 +2,7 @@
 
 - **Kind:** const
 - **Crate:** `studyfrog_store`
-- **Source:** `src/schema.rs:27`
+- **Source:** `src/schema.rs:30`
 - **Visibility:** `pub`
 
 ## Purpose
