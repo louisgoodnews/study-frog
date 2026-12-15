@@ -1798,9 +1798,7 @@ doc	crates/studyfrog-ui/src/view/profiles.rs	send
 doc	crates/studyfrog-ui/src/view/report_cmrr.rs	marks
 doc	crates/studyfrog-ui/src/view/report_cmrr.rs	rows
 doc	crates/studyfrog-ui/src/view/reports.rs	backtest_line
-doc	crates/studyfrog-ui/src/view/reports.rs	bin_label
 doc	crates/studyfrog-ui/src/view/reports.rs	bucket_label
-doc	crates/studyfrog-ui/src/view/reports.rs	day_label
 doc	crates/studyfrog-ui/src/view/reports.rs	forecast
 doc	crates/studyfrog-ui/src/view/reports.rs	latency
 doc	crates/studyfrog-ui/src/view/reports.rs	retention
@@ -4214,9 +4212,7 @@ page	crates/studyfrog-ui/src/view/profiles.rs	send
 page	crates/studyfrog-ui/src/view/report_cmrr.rs	marks
 page	crates/studyfrog-ui/src/view/report_cmrr.rs	rows
 page	crates/studyfrog-ui/src/view/reports.rs	backtest_line
-page	crates/studyfrog-ui/src/view/reports.rs	bin_label
 page	crates/studyfrog-ui/src/view/reports.rs	bucket_label
-page	crates/studyfrog-ui/src/view/reports.rs	day_label
 page	crates/studyfrog-ui/src/view/reports.rs	forecast
 page	crates/studyfrog-ui/src/view/reports.rs	latency
 page	crates/studyfrog-ui/src/view/reports.rs	retention
