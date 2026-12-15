@@ -101,6 +101,7 @@ tar = "0.4"
 bzip2 = "0.5"
 # Operating-system randomness on every platform (replaces reads of /dev/urandom); already in the lock file.
 getrandom = "0.3"
+signal-hook = "0.3"
 rodio = { version = "0.22", default-features = false, features = ["playback"] }
 cpal = "0.17"
 

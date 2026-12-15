@@ -107,6 +107,8 @@ pub enum Command {
     CloseModal,
     /// Do nothing but wait until background work is done.
     Settle,
+    /// Stop a headless instance: its run loop ends after the answer (a window refuses it).
+    Quit,
 }
 
 /// What `item ...` asks for. An item is named by its ULID or its key (`FLASHCARD_12`).

@@ -185,7 +185,7 @@ pub fn run(args: &[String], host: Host, log: Option<studyfrog_logging::LogHandle
         let _ = start_scripts(&ctx);
     }
     if a.daemon {
-        eprintln!("studyfrog: serving the control socket and running scripts until ended");
+        crate::control_stop::serve_until_signal(ctx.inbox.clone());
         engine_loop(&mut engine, &jobs);
         return 0;
     }
