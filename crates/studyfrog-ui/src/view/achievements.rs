@@ -30,7 +30,7 @@ fn filter_pills(state: &State, entries: &[Entry], ui: &mut egui::Ui, out: &mut V
             send(out, Filter::All);
         }
         if ui
-            .selectable_label(*current == Filter::Global, "Global")
+            .selectable_label(*current == Filter::Global, "Vault-wide")
             .on_hover_text("Shows the achievements of the vault as a whole.")
             .clicked()
         {

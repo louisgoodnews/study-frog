@@ -9,6 +9,7 @@ use crate::help_ui::current;
 use crate::msg::{Msg, MsgVault};
 use crate::script_studio::wiki_panel::WikiMsg;
 use crate::state::{Screen, State};
+use crate::theme_space::rhythm_of;
 use crate::view::{home_hero, kit};
 
 fn send(out: &mut Vec<Msg>, m: HelpMsg) {
@@ -27,13 +28,21 @@ fn entry(ui: &mut egui::Ui, open: bool, title: &str, page: PageRef, out: &mut Ve
     }
 }
 
+/// Insets scroll contents from the floating scrollbar by the card padding (TASK-0332, DEC-0069).
+pub(super) fn inset(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
+    let pad = rhythm_of(ui).card.round() as i8;
+    egui::Frame::new()
+        .inner_margin(egui::Margin::symmetric(pad, 0))
+        .show(ui, add);
+}
+
 /// The whole tree: one card for the FrogScript reference, one per group of pages, one for the user's pages.
 pub(super) fn tree(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let shown = current(&state.help);
-    home_hero::card(ui, |ui| frogscript(state, ui, out));
+    home_hero::card_spanning(ui, |ui| frogscript(state, ui, out));
     ui.add_space(6.0);
     for (section, name) in SECTIONS {
-        home_hero::card(ui, |ui| {
+        home_hero::card_spanning(ui, |ui| {
             kit::caption(ui, name);
             for p in PAGES.iter().filter(|p| p.section == section) {
                 let page = PageRef::Supplied(p.id.to_owned());
@@ -42,7 +51,7 @@ pub(super) fn tree(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
         ui.add_space(6.0);
     }
-    home_hero::card(ui, |ui| user_pages(state, &shown, ui, out));
+    home_hero::card_spanning(ui, |ui| user_pages(state, &shown, ui, out));
     ui.add_space(6.0);
     crate::view::tutorial::tutorials(state, ui, out);
 }

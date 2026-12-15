@@ -41,6 +41,13 @@ Area: `crates/studyfrog-ui/src/view/achievements.rs`. Use the same full-width la
 ## Notes
 
 - Research: docs/research/ui-layout-open-problems.md#task-0329
+- Code state (AGT-110, wave-less review): the change is already on this branch. Commit `4722791`
+  ("fix(ui): the achievements tab views use the full width") replaces the 780 pt `kit::column` in
+  `view/achievements.rs::content` with `kit_card::spanning_frame` inside a top-down left-aligned layout, and adds
+  `tests/achievements_spanning.rs` (checks the first group caption's left edge at 1200 and 1600 px). The CHANGELOG
+  line is in place. Open: the test checks the left edge only, not the right edge; `scripts/check.sh` has not been
+  run on that commit; screenshots at phone and desktop widths are not yet checked. Prose is short one-line
+  descriptions inside the cards (DEC-0063: labels may use the card width).
 
 ## Resolution
 

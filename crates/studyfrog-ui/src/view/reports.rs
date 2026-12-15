@@ -3,7 +3,7 @@
 
 use eframe::egui;
 use studyfrog_core::event::{Difficulty, difficulty_name};
-use studyfrog_report::latency::{EDGES_MS, LatencyStats};
+use studyfrog_report::latency::LatencyStats;
 use studyfrog_report::retention::{RetentionBucket, retention_rate};
 use studyfrog_service::reports::{BacktestReport, ReportBundle};
 
@@ -14,6 +14,9 @@ use crate::view::home_hero;
 use crate::view::kit::{self, BarRow};
 use crate::view::reports_header;
 
+mod labels;
+use labels::{bin_label, day_label};
+
 fn seconds(ms: u32) -> String {
     format!("{:.1} s", f64::from(ms) / 1000.0)
 }
@@ -23,23 +26,6 @@ fn bucket_label(b: &RetentionBucket) -> String {
         (f, t) if f == t => format!("{f} day{}", if f == 1 { "" } else { "s" }),
         (f, u32::MAX) => format!("{f}+ days"),
         (f, t) => format!("{f}-{t} days"),
-    }
-}
-
-fn bin_label(i: usize) -> String {
-    let s = |ms: u32| ms / 1000;
-    match i {
-        0 => format!("under {} s", s(EDGES_MS[0])),
-        i if i == EDGES_MS.len() => format!("{} s or more", s(EDGES_MS[i - 1])),
-        i => format!("{}-{} s", s(EDGES_MS[i - 1]), s(EDGES_MS[i])),
-    }
-}
-
-fn day_label(i: usize) -> String {
-    match i {
-        0 => "Today".to_owned(),
-        1 => "Tomorrow".to_owned(),
-        i => format!("In {i} days"),
     }
 }
 
@@ -72,7 +58,9 @@ fn memory(state: &State, ui: &mut egui::Ui) {
         return;
     };
     if r.reviews == 0 {
-        ui.label("There are no reviews yet. Rehearse a few items and come back.");
+        kit::reading(ui, |ui| {
+            ui.label("There are no reviews yet. Rehearse a few items and come back.")
+        });
     }
     egui::ScrollArea::vertical().show(ui, |ui| {
         crate::view::kit_card::spanning_frame(ui, egui::Frame::new(), |ui| {
@@ -89,7 +77,9 @@ fn memory(state: &State, ui: &mut egui::Ui) {
 fn retention(r: &ReportBundle, ui: &mut egui::Ui) {
     ui.add_space(8.0);
     kit::section(ui, "Retention");
-    ui.weak("How often an item was recalled, by the time since its previous review.");
+    kit::reading(ui, |ui| {
+        ui.weak("How often an item was recalled, by the time since its previous review.")
+    });
     let rows: Vec<_> = r
         .retention
         .iter()
@@ -127,7 +117,7 @@ fn latency(r: &ReportBundle, ui: &mut egui::Ui) {
         ui.label("No answer times recorded yet.");
         return;
     };
-    ui.label(stats_line(stats));
+    kit::reading(ui, |ui| ui.label(stats_line(stats)));
     let most = r.histogram.iter().copied().max().unwrap_or(1).max(1);
     let rows: Vec<_> = r
         .histogram
@@ -149,7 +139,9 @@ fn latency(r: &ReportBundle, ui: &mut egui::Ui) {
         let name = m
             .mark
             .map_or("not marked", |d: Difficulty| difficulty_name(d));
-        ui.label(format!("Marked {name}: {}", stats_line(&m.stats)));
+        kit::reading(ui, |ui| {
+            ui.label(format!("Marked {name}: {}", stats_line(&m.stats)))
+        });
     }
 }
 
@@ -203,5 +195,5 @@ fn forecast(r: &ReportBundle, ui: &mut egui::Ui) {
             week * 7 + chunk.len() - 1
         ));
     }
-    ui.weak(backtest_line(&r.backtest));
+    kit::reading(ui, |ui| ui.weak(backtest_line(&r.backtest)));
 }

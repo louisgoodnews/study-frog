@@ -47,6 +47,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- The Achievements "Global" filter tab is renamed "Vault-wide" (STORY-0319, DEC-0067).
+- The Help tree cards span the row, and both Help scroll areas are inset from the floating scrollbar by the card padding, keeping the prose at the reading measure (TASK-0332, DEC-0069).
+- Changed: the Home "New here? Take the first steps" card spans its row (`TASK-0333`, DEC-0063): its sentence stays at the reading measure, and its text comes from the catalogue (`home-tour-*` keys, `view/home_tour.rs`).
 - Changed: the Prompts screen's panels span the row instead of a centred 860 pt column: the search card and the prompt cards are full width, and the intro line and each prompt's long text stay at the reading measure (`TASK-0330`, DEC-0063, `prompts_screen.rs`, `prompts_spanning.rs`).
 - Changed: the Settings panels span the row instead of a centred 860 pt column; the Settings cards use `home_hero::card_spanning` (`TASK-0331`, DEC-0063).
 - Changed: TASK-0335 closed by measurement: no function listed in it is above 100 KB in the Linux debug frame sizes (largest frame in the rlib 54,136 bytes; `library_bulk::update` and `nav::navigate` are about 26.9 KB and 26.8 KB).
@@ -55,6 +58,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: the Achievements tab views use the full width of the tab instead of a centred 780 px column; the group cards span the row, and the content keeps its internal layout (`TASK-0329`, `view/achievements.rs`).
 - Changed: the Home "New here? Take the first steps" panel spans the full width of its row instead of shrinking to its text; its content and order are unchanged (`TASK-0333`, `view/home.rs`).
 - Changed: the Reports tabs (Memory, Familiarity, Calibration, Cognitive, Runs, Habits, Leeches, Workload, Bio) use the full width of their tab instead of a centred 780-pixel column, through the shared `spanning_frame` (`TASK-0328`, `view/reports*.rs`).
+- Changed: the explanatory sentences of the Memory, Calibration, Cognitive (difficulty and schedule), Survival and Workload reports sit at the reading measure through `kit::reading`, while their panels keep the full width (`TASK-0328`, DEC-0063). The Habits, Leeches and Cognitive profile sentences follow once those files are split under the line baseline.
 - Changed: the Homework timetable card, and the empty-list card, fill the window's height instead of their content's height, using the shared `filling_frame` (the vertical sibling of `spanning_frame`) in `view/kit_card.rs` (`TASK-0326`, `view/homework.rs`).
 - Changed: the rehearse setup (What, How, Review and its navigation row) spans the full window width instead of a centred 780-pixel column, using the shared `spanning_frame` (`TASK-0325`, `view/setup.rs`).
 - Changed: the UI literal counter (`scripts/i18n/check_literals.py`, `ui_forms.py`) counts the egui text forms (`weak`, `checkbox`, `collapsing`, `colored_label` and their siblings) and the `kit` helpers that take visible text, so the baseline rises once from 1,217 to 1,677 literals in 210 files and then only goes down (`TASK-0377`).

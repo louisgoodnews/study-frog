@@ -151,7 +151,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             forecast(plan, state, ui, out);
             kit::section(ui, "Exam pacer");
             if plan.pacers.is_empty() {
-                ui.label("No stack has an exam or due date ahead. Set one on the stack page or in the calendar.");
+                kit::reading(ui, |ui| ui.label("No stack has an exam or due date ahead. Set one on the stack page or in the calendar."));
             }
             for p in &plan.pacers {
                 crate::view::report_pacer::draw(p, ui);
