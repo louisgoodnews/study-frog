@@ -3,8 +3,8 @@
 //! height of 1.5, and the fonts' digits are tabular so ticking numbers do not jitter.
 
 use eframe::egui::{self, FontId, TextStyle};
+use std::path::PathBuf;
 use studyfrog_core::appearance::{Appearance, TEXT_SIZES};
-use studyfrog_ui::theme_apply::apply_look;
 use studyfrog_ui::typo::{self, TIERS, Tier};
 
 /// Run one frame with the look for `text` percent installed and hand the `ui` to `f`.
@@ -14,7 +14,7 @@ fn with_ui(text: u16, f: impl FnOnce(&mut egui::Ui)) {
         text,
         ..Appearance::default()
     };
-    apply_look(&ctx, &a);
+    studyfrog_ui::theme_apply::apply_look(&ctx, &a);
     ctx.set_theme(egui::Theme::Dark);
     let mut f = Some(f);
     let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
@@ -108,7 +108,7 @@ const GLYPHS: [&str; 4] = [
 
 #[test]
 fn views_take_their_text_sizes_from_the_type_scale() {
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let root = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap_or_default()).join("src");
     let mut stack = vec![root.clone()];
     let mut bad = Vec::new();
     while let Some(dir) = stack.pop() {
