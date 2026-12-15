@@ -2,7 +2,7 @@
 
 - **Kind:** enum
 - **Crate:** `studyfrog_rehearsal`
-- **Source:** `src/match_mode.rs:55`
+- **Source:** `src/match_mode.rs:65`
 - **Visibility:** `pub`
 
 ## Purpose
