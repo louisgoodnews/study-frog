@@ -50,34 +50,24 @@ covers the PDF viewer's existing controls. It does not change any code, issue or
 Keep `MIN_TARGET = 36` and apply it to all touch-relevant controls.
 
 - Matches what the code already does for primary actions, so the change is small.
-- Below the platform guidance cited in Option B. 36 pt is smaller than the 44 pt of WCAG 2.5.5 (AAA) and Apple (see
+- Below the platform guidance cited in Option B. 36 pt is smaller than the 44 pt of WCAG 2.5.5 (AAA) (see
   below). It is larger than the 24 CSS px of WCAG 2.5.8 (AA).
 - Conflicts with `docs/design/ui-strategy.md`, which says 44 px. Either that document or the code would need to change.
 - Does not solve the fact that ordinary buttons are 26 to 34 pt.
 
 ### Option B: the platform guideline sizes
 
-Use a size from the published guidance on touch. Four sources were checked:
+Use a size from the published guidance on touch. Two sources were checked:
 
 1. **WCAG 2.5.5 Target Size (Enhanced), level AAA:** "The size of the target for pointer inputs is at least 44 by 44
    CSS pixels", with exceptions for equivalent targets, inline text links, user-agent-set sizes and essential
    presentation. Verified: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
 2. **WCAG 2.5.8 Target Size (Minimum), level AA:** "at least 24 by 24 CSS pixels", with exceptions. Verified:
    https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
-3. **Apple Human Interface Guidelines, Buttons:** a hit region of at least 44 x 44 pt, and 60 x 60 pt on visionOS. The
-   figure was taken from a search result snippet on the Apple developer site, not from the fetched page. The fetch
-   returned only the page title, so the wording and visionOS figure are **partly unverified**. Source:
-   https://developer.apple.com/design/human-interface-guidelines/buttons . The Games page table, which lists 44 pt
-   default and 28 pt minimum for iOS and iPadOS, is **unverified** (seen only in a search snippet):
-   https://developer.apple.com/design/human-interface-guidelines/designing-for-games
-4. **Android accessibility, touch target size:** "Consider making sure these elements have a width and height of at
-   least 48dp", about 9 mm physically; a recommended 7 to 10 mm for touchscreen objects. Verified:
-   https://support.google.com/accessibility/android/answer/7101858
 
-Sub-option B1: 44 pt minimum on touch-capable layouts. This follows `docs/design/ui-strategy.md` and WCAG 2.5.5 (AAA),
-and it is close to Apple's 44 pt. It is below Android's 48dp.
+Sub-option B1: 44 pt minimum on touch-capable layouts. This follows `docs/design/ui-strategy.md` and WCAG 2.5.5 (AAA).
 
-Sub-option B2: 48 pt minimum, following Android. This is the largest, and it would enlarge every control on the
+Sub-option B2: 48 pt minimum. This is the largest, and it would enlarge every control on the
 desktop-first layout.
 
 Note: WCAG counts CSS pixels and egui counts points, which scale with the interface zoom. Treating 1 pt as 1 CSS px
@@ -98,7 +88,7 @@ Set a size (for example 44 pt) for the PDF viewer's controls only, and leave the
 **Accepted 2026-12-01 as recommended in this record; see Consequences for what it means for the work items.
 
 Recommendation (for the owner to accept or reject): adopt Option B1 for touch-capable layouts, a 44 pt minimum
-hit height, which matches `docs/design/ui-strategy.md`, WCAG 2.5.5 (AAA) and Apple's 44 pt. Apply it as follows:
+hit height, which matches `docs/design/ui-strategy.md` and WCAG 2.5.5 (AAA). Apply it as follows:
 
 1. The rule applies to every control a touch user can reach: the new controls in EPIC-084 and the PDF viewer's
    existing controls (header Previous, Next and More; the Fit menu; zoom in and out; the search-hit and side-panel
@@ -111,7 +101,7 @@ hit height, which matches `docs/design/ui-strategy.md`, WCAG 2.5.5 (AAA) and App
 4. WCAG 2.5.8 (24 CSS px, AA) is the floor for every control on every layout. The current densities already meet it
    (26 pt minimum default height).
 
-Why B1 over the others: A is below the AAA and Apple figures the project already cites. B2 goes beyond the platform
+Why B1 over the others: A is below the AAA figure the project already cites. B2 goes beyond the platform
 figure the project has chosen, and would enlarge every control on the desktop layout. C creates a second touch rule
 inside one app. B1 is the value the project's own design document already states, so it is the smallest change in
 the number of rules.
@@ -170,9 +160,6 @@ Made for STORY-0265 on branch `feat/story-0265-touch-targets` (2026-12-01).
 
 - WCAG 2.2, 2.5.5 Target Size (Enhanced): https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html (verified)
 - WCAG 2.2, 2.5.8 Target Size (Minimum): https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html (verified)
-- Apple HIG, Buttons: https://developer.apple.com/design/human-interface-guidelines/buttons (44 x 44 pt, from a search snippet; **partly unverified**, the fetched page had no body text)
-- Apple HIG, Designing for games (size table): https://developer.apple.com/design/human-interface-guidelines/designing-for-games (**unverified**, seen only in a search snippet)
-- Android accessibility, touch target size: https://support.google.com/accessibility/android/answer/7101858 (verified: 48dp)
 - Repository: `docs/design/ui-strategy.md` section 6; `docs/specs/ui-colour-and-type.md` line 150;
   `crates/studyfrog-ui/src/theme.rs` line 136; `crates/studyfrog-ui/src/theme_apply.rs` lines 29-36;
   `crates/studyfrog-ui/src/view/kit.rs` line 39; `docs/research/ui-guidelines.md`.
@@ -182,5 +169,4 @@ Made for STORY-0265 on branch `feat/story-0265-touch-targets` (2026-12-01).
 - `docs/decisions/README.md` and the DEC file format: **not found**. `docs/decisions/` did not exist before this
   change. This file follows the front matter of the issue files and the layout of `docs/adr/`. It needs checking
   against the owner's format.
-- The exact Apple wording and the visionOS figure (60 pt) come from a search snippet, not from a fetched page.
 - Treating egui points as CSS pixels for the WCAG figures.
