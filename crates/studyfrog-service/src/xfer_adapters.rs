@@ -53,7 +53,7 @@ fn ron(bytes: &[u8]) -> Result<Bundle, String> {
 }
 
 fn csv(bytes: &[u8]) -> Result<Bundle, String> {
-    crate::xfer_csv_map::read_csv(bytes, &Default::default()).map(|r| r.bundle)
+    crate::xfer_csv::read_cards(bytes, &Default::default()).map(|r| r.bundle)
 }
 
 fn anki(bytes: &[u8]) -> Result<Bundle, String> {
@@ -187,7 +187,7 @@ pub fn read_csv_source(
         return Err(format!("{name} is too large to import"));
     }
     let bytes = fs::read(path).map_err(|e| format!("{name}: {e}"))?;
-    crate::xfer_csv_map::read_csv(&bytes, options)
+    crate::xfer_csv::read_cards(&bytes, options)
         .map_err(|e| format!("{name}: {e}. {} expects: {CSV_LAYOUT}", "CSV or TSV cards"))
 }
 

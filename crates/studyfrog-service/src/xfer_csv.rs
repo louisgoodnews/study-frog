@@ -3,6 +3,7 @@
 
 use studyfrog_core::plan::ItemKind;
 
+use crate::xfer_csv_types::{CsvOptions, CsvRead};
 use crate::xfer_model::Bundle;
 
 const HEADER: [&str; 6] = ["stack", "kind", "title", "front", "back", "tags"];
@@ -87,5 +88,23 @@ pub(crate) fn rows(text: &str, delim: char) -> Vec<Vec<String>> {
 
 /// Read CSV or TSV text with everything detected (see [`crate::xfer_csv_map`] to choose the columns).
 pub fn from_csv(source: &str) -> Result<Bundle, String> {
-    crate::xfer_csv_map::read_csv(source.as_bytes(), &Default::default()).map(|r| r.bundle)
+    read_cards(source.as_bytes(), &Default::default()).map(|r| r.bundle)
+}
+
+/// Read CSV or TSV bytes after dropping the comment lines before the header: a model writes one `#` line
+/// that names itself, and the file is read as if that line were not there.
+pub fn read_cards(bytes: &[u8], o: &CsvOptions) -> Result<CsvRead, String> {
+    crate::xfer_csv_map::read_csv(without_comments(bytes), o)
+}
+
+/// The bytes after any byte order mark and the leading `#` lines.
+fn without_comments(bytes: &[u8]) -> &[u8] {
+    let mut rest = bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(bytes);
+    while rest.first() == Some(&b'#') {
+        rest = match rest.iter().position(|b| *b == b'\n') {
+            Some(i) => &rest[i + 1..],
+            None => &rest[rest.len()..],
+        };
+    }
+    rest
 }
