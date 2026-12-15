@@ -2,7 +2,7 @@
 id: TASK-0332
 type: task
 title: "Help: panels and content should expand in X, with more padding from the scrollbar"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 story: null
