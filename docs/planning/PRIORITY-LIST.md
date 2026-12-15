@@ -30,7 +30,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 22 | [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) | Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball | epic | medium | - | backlog | - |
 | 23 | [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) | Inline images in item Markdown | epic | medium | - | backlog | - |
 | 24 | [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) | Image editor inside the application | epic | medium | - | backlog | - |
-| 25 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 447 source files are over the 150-line limit | gap | medium | - | open | - |
+| 25 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 447 source files are over the 150-line limit | gap | medium | - | planned | - |
 | 26 | [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) | 2,534 top-level items have no doc comment or source page | gap | medium | - | open | - |
 | 27 | [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) | Opt-in cloud handwriting recognition under the provider rules | story | medium | - | backlog | - |
 | 28 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | blocked | - |
@@ -80,7 +80,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 72 | [STORY-0316](issues/stories/STORY-0316-localize-studyfrog-into-estonian.md) | Localize StudyFrog into Estonian | story | medium | - | backlog | - |
 | 73 | [STORY-0317](issues/stories/STORY-0317-localize-studyfrog-into-catalan.md) | Localize StudyFrog into Catalan | story | medium | - | backlog | - |
 | 74 | [STORY-0318](issues/stories/STORY-0318-localize-studyfrog-into-icelandic.md) | Localize StudyFrog into Icelandic | story | medium | - | backlog | - |
-| 75 | [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) | Explain or rename the Achievements filter tabs (All, Global, stack tabs) | story | medium | - | backlog | - |
+| 75 | [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) | Explain or rename the Achievements filter tabs (All, Global, stack tabs) | story | medium | - | in-progress | - |
 | 76 | [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) | Hint field on cards and questions, shown in a collapsible during rehearsal and recorded | story | medium | - | backlog | - |
 | 77 | [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) | Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand | story | medium | - | backlog | - |
 | 78 | [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) | Rehearse: the setup should use the full width | task | medium | - | in-progress | - |
@@ -93,4 +93,4 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 85 | [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) | Home: the 'first steps' panel should expand in X | task | medium | - | in-progress | - |
 | 86 | [TASK-0383](issues/tasks/TASK-0383-world-capitals-debugging-vault.md) | Add a world-capitals debugging vault: cards, questions, notes, aliases and references | task | medium | - | in-progress | - |
 | 87 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
-| 88 | [GAP-008](issues/gaps/GAP-008-app-run-loop.md) | The app group only greets; there is no run loop to drive | gap | low | - | open | - |
+| 88 | [GAP-008](issues/gaps/GAP-008-app-run-loop.md) | The app group only greets; there is no run loop to drive | gap | low | - | planned | - |

@@ -2,7 +2,7 @@
 id: GAP-008
 type: gap
 title: "The app group only greets; there is no run loop to drive"
-status: open
+status: planned
 resolution: null
 priority: low
 area: cli
