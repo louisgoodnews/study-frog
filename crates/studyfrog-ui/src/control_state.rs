@@ -125,7 +125,7 @@ pub fn state_json(state: &State) -> Value {
         "vault": vault_json(state),
         "opening": state.opening,
         "selection": selection_json(&state.browser.selection),
-        "editor": state.editor.as_ref().map(editor_json),
+        "editor": state.editor.as_deref().map(editor_json),
         "modal": state.modal.as_ref().map(modal_json),
         "rehearse": rehearse_json(state),
         "library": library_json(state),

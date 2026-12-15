@@ -9,6 +9,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Added
 - Added: the screen capture harness (`scripts/ui-capture/capture.sh`, `shots.py`) starts the window at a desktop width (1600x900) and a narrow one (800x900) in a scratch home and vault, drives each named screen through `studyfrog ctl` and saves a PNG per screen (DEC-0061).
+- Added: a world-capitals debugging vault in `examples/vaults/world-capitals/` (`TASK-0383`, DEC-0064): 7 stacks, 194 reversible cards, 13 questions with accepted answers and rubrics, and 7 linked notes, with aliases and `referenced_by`; `scripts/vault/gen_capitals.py` rewrites it from a fixed seed, and `crates/studyfrog-md/tests/example_vault.rs` checks that it parses and its links resolve.
 - Added: an error raises an error toast as well as the red status-bar line or the dialog's message, so it is seen when those are out of view; the toast stays until dismissed (`TASK-0327`, `hooks/errors.rs`).
 - Added: the scripted frame-time visit (`scripts/bench-frame-time.sh`) measures the first-run wizard as a `wizard` row in `summary.txt` and `summary.csv`, moving only between the wizard's steps; each pass closes its window through `ctl ui click "Exit StudyFrog"`, so no person is needed; the capture files the wizard's frames under `wizard` (`TASK-0376`, `control_state::capture_screen`).
 - Added: `scripts/measure/frame_sizes.py` prints the stack frame, copy count and demangled name of each function in the debug `studyfrog_ui` rlib, largest first, with a regex filter; prologue forms for Windows and Linux, unit tests in `scripts/measure` (`TASK-0342`, EPIC-086).
@@ -46,6 +47,10 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- Changed: the Prompts screen's panels span the row instead of a centred 860 pt column: the search card and the prompt cards are full width, and the intro line and each prompt's long text stay at the reading measure (`TASK-0330`, DEC-0063, `prompts_screen.rs`, `prompts_spanning.rs`).
+- Changed: the Settings panels span the row instead of a centred 860 pt column; the Settings cards use `home_hero::card_spanning` (`TASK-0331`, DEC-0063).
+- Changed: TASK-0335 closed by measurement: no function listed in it is above 100 KB in the Linux debug frame sizes (largest frame in the rlib 54,136 bytes; `library_bulk::update` and `nav::navigate` are about 26.9 KB and 26.8 KB).
+- Changed: `State` boxes its `editor`, `planner`, `agent` and `pdf` fields, step 2 of DEC-0050 (`EPIC-086`); behaviour is unchanged and the update signatures are untouched. The size of `State` is not re-measured here, so the stack criterion stays open.
 - Changed: the Items view's empty state ("No items here yet." and "No items match. Clear the search?") fills the list panel and centres its text on both axes (`TASK-0324`, `view/library_table.rs`).
 - Changed: the Achievements tab views use the full width of the tab instead of a centred 780 px column; the group cards span the row, and the content keeps its internal layout (`TASK-0329`, `view/achievements.rs`).
 - Changed: the Home "New here? Take the first steps" panel spans the full width of its row instead of shrinking to its text; its content and order are unchanged (`TASK-0333`, `view/home.rs`).
@@ -146,8 +151,8 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Fixed
 - Fixed: in a mock exam a case study's options are ticked as checkboxes, its choice is graded as answer mode grades it, and `rehearse choose` ticks them through the control protocol (`BUG-0071`, `STORY-0241`, `setup/case/run/exam_choice.rs`).
-- **The Prompts panels span the row (`TASK-0330`)**: the search card and the prompt cards use the shared `spanning_frame` (`view/kit_card.rs`) instead of the centred 860-pixel column; the intro sentence, the prompt summaries and the prompt text stay at the reading measure. Test in `tests/prompts_spanning.rs`.
-- Fixed: the Settings tabs' panels span the window's width instead of a centred 860 pt column, and the prose in them keeps the reading measure (`TASK-0331`, `home_hero::card_spanning`, `home_hero::measured`).
+- Fixed: hovering the focus timer shows one hint with its name and explanation, not two (`BUG-0067`, 18c4adc).
+- Fixed: `scripts/agents/forum.py` accepts item IDs with four or more digits (`TASK-0330`), as the planning README allows, so a coordinator can post `DEPLOY` for this project's items (EPIC-085, DEC-0062).
 - **Push-to-talk is ready at start-up (`STORY-0323`)**: the speech-model probe now runs when the vault opens, not only on a visit to Settings or the wizard, so the push-to-talk button is enabled after a restart without that visit.
 - **`wizard speech download <index>` refuses an index the wizard does not list (`STORY-0212`, DEC-0053)**: the control protocol answers with the list size and starts nothing, where it used to answer ok.
 - **Push-to-talk finds the speech runtime and dictates German (`STORY-0324`, `STORY-0325`, `STORY-0322`, DEC-0041)**: the button looked for the sherpa-onnx runtime under the application home, but the setup wizard unpacks it under the models folder, so it now reads the same place (`runtime_layout::stt_paths_at`). A card whose front-matter `language` is German is transcribed in German with Whisper; other cards stay English. Language is chosen by `stt_args::language_of`.

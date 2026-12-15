@@ -11,12 +11,12 @@ blocked_by: []
 blocks: []
 relates_to: []
 duplicate_of: null
-references: []
+references: [docs/decisions/DEC-0063-panels-span-the-row-prose-keeps-the-reading-measure.md, docs/research/ui-layout-open-problems.md]
 commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # TASK-0331: Settings: the panels in each tab should expand in X
@@ -37,6 +37,21 @@ Area: `crates/studyfrog-ui/src/view/settings*`. Use the same full-width layout a
 ## Notes
 
 - Research: docs/research/ui-layout-open-problems.md#task-0331
+
+## Notes (AGT-103)
+
+- Built: `settings.rs` draws each tab in `spanning_frame` instead of the 860 pt `kit::column`; `card_section` calls the new
+  `home_hero::card_spanning` (`spanning_frame(ui, card_frame(ui), add)`), so every Settings card spans the row (DEC-0063).
+  `settings.rs` stays at 233 lines, `home_hero.rs` at 136.
+- Test: `crates/studyfrog-ui/tests/settings_spanning.rs` draws `settings::draw` (now `pub mod settings`) for the Study,
+  Data and Appearance tabs at 1200 and 1600 px and checks that each tab's first panel heading keeps its left edge. On the
+  old 860 pt column it fails (Scheduling: 170 px at 1200, 370 px at 1600). A card's own width is not in the headless
+  tree, so the exact "card = headline minus 12 pt" check is not in the test.
+- Prose at the reading measure (DEC-0063): the sentences in `backup.rs`, `settings_files.rs` and `settings_replay.rs`
+  are wrapped in `kit::reading`. Still wider than the measure, because `settings.rs` is at its baseline: the Familiarity
+  note, the Import and export note, the Scheduling footnote, and the Answer comparison sentences (Answers tab).
+  `kit::reading` centres its column, so the wrapped sentences sit centred under the left-aligned headings; check it.
+- Screenshot check at phone and desktop widths is open for the owner.
 
 ## Resolution
 

@@ -35,6 +35,12 @@ class ValidateTests(unittest.TestCase):
     def test_bad_item_id(self):
         self.assertTrue(forum.validate("AGT-001", "task-001-x", "CLAIM", "T-1"))
 
+    def test_four_digit_item_id(self):
+        self.assertEqual(forum.validate("AGT-101", "task-0330-x", "CLAIM", "TASK-0330"), [])
+
+    def test_two_digit_item_id(self):
+        self.assertTrue(forum.validate("AGT-101", "task-001-x", "CLAIM", "TASK-01"))
+
     def test_unknown_type(self):
         self.assertTrue(forum.validate("AGT-001", "task-001-x", "CHAT", None))
 

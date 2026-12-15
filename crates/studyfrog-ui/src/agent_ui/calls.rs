@@ -25,10 +25,10 @@ fn connections_apply(state: &mut State, msg: AgentMsg) -> Vec<Effect> {
         }
         AgentMsg::Saved(Ok(c)) => {
             crate::agent_conn::loaded(state, c);
-            state.agent = AgentState {
+            *state.agent = AgentState {
                 form: AgentState::default().form,
                 error: None,
-                ..state.agent.clone()
+                ..(*state.agent).clone()
             };
             Vec::new()
         }

@@ -2,8 +2,8 @@
 id: GAP-002
 type: gap
 title: "Log levels cannot be changed in a running process"
-status: planned
-resolution: null
+status: resolved
+resolution: delivered
 priority: medium
 area: logging
 epic: EPIC-085
@@ -14,11 +14,11 @@ blocks: []
 relates_to: [GAP-001]
 duplicate_of: null
 references: [docs/decisions/DEC-0023-adopt-the-template-standard-crates.md, docs/decisions/DEC-0024-live-log-rules.md, docs/decisions/DEC-0048-log-directive-control-command.md]
-commits: []
+commits: [18c4adc]
 pull_requests: []
 labels: [crate-logging, crate-cli]
 created: 2026-12-03
-updated: 2026-12-07
+updated: 2026-12-14
 ---
 
 # GAP-002: Log levels cannot be changed in a running process
@@ -38,6 +38,14 @@ restart.
 Diagnosing an intermittent fault means a restart with new settings, which can hide the fault.
 
 ## Resolution
+
+Delivered (closed 2026-12-14 by the coordinator, from the code on main): `log show` and `log set <directives>` on the
+control protocol change the log levels of a running instance without a restart, as DEC-0048 (accepted) designs.
+Code: `crates/studyfrog-ui/src/control_log.rs`; tests: `crates/studyfrog-ui/tests/control_log.rs`. Both arrived in
+commit 18c4adc, whose subject names the wizard and window-shell text migration, so this item was not closed then.
+The changelog entry is under `[Unreleased]` (`GAP-002`, DEC-0048), and CI (`check`) passes on main. The history
+below is kept as written.
+
 
 In progress (2026-12-04). Done: the logging crate has a `LogHandle` (`Guard::handle`) and `set_directives`,
 which change the rules of the running subscriber (DEC-0024; `crates/studyfrog-logging/src/handle.rs`, tests in

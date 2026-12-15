@@ -11,12 +11,12 @@ blocked_by: []
 blocks: []
 relates_to: []
 duplicate_of: null
-references: []
+references: [docs/decisions/DEC-0063-panels-span-the-row-prose-keeps-the-reading-measure.md, docs/research/ui-layout-open-problems.md]
 commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # TASK-0330: Prompts: the panels should expand in X
@@ -37,6 +37,15 @@ Area: `crates/studyfrog-ui/src/view/prompts*`. Use the same full-width layout as
 ## Notes
 
 - Research: docs/research/ui-layout-open-problems.md#task-0330
+- Built under DEC-0063 option (a): the Prompts column (860 pt `kit::column`) is replaced by `spanning_frame`; the
+  search card and the prompt cards span the row; the intro line and each prompt's long text (Show the prompt) stay in
+  `kit::reading`.
+- Test: `crates/studyfrog-ui/tests/prompts_spanning.rs` draws the screen through `prompts_screen::draw` in a headless
+  harness at 1200 and 1600 px, reads the row (`ui.available_width()`) and the scroll bar's reserved width and the
+  card padding from the app's style, and checks that the search field (found by its label) is the row less the bar and
+  the padding on both sides, within 2 px. At 1600 px it must also be wider than the old 860 px column. `prompts_screen`
+  is now `pub` in `view/mod.rs` for this test only.
+- Screenshot check at phone and desktop widths is open for the owner.
 
 ## Resolution
 

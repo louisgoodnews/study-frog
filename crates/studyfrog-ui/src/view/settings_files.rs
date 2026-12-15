@@ -39,12 +39,14 @@ pub fn draw(_state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if open.clicked() {
         out.push(Msg::Logs(crate::logs_ui::LogsMsg::Open));
     }
-    ui.label(
-        RichText::new(
-            "Read the log in a terminal with `studyfrog logs --tail 50 [--follow] [--json]`.",
-        )
-        .color(weak),
-    );
+    kit::reading(ui, |ui| {
+        ui.label(
+            RichText::new(
+                "Read the log in a terminal with `studyfrog logs --tail 50 [--follow] [--json]`.",
+            )
+            .color(weak),
+        );
+    });
 }
 
 /// The rows as a grid of name, copy button and path.

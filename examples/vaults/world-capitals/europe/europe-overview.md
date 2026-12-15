@@ -1,0 +1,56 @@
+---
+id: 01M9T6S2G0ATZ5WF2KDH0NNH00
+kind: note
+title: "Europe overview"
+tags: ["geography", "europe"]
+created: 2026-12-14T12:00:00.000Z
+---
+# Europe overview
+
+45 sovereign states. Back to [[Capitals index]].
+
+- [[Capital of Albania|Albania]]
+- [[Capital of Andorra|Andorra]]
+- [[Capital of Austria|Austria]]
+- [[Capital of Belarus|Belarus]]
+- [[Capital of Belgium|Belgium]]
+- [[Capital of Bosnia and Herzegovina|Bosnia and Herzegovina]]
+- [[Capital of Bulgaria|Bulgaria]]
+- [[Capital of Croatia|Croatia]]
+- [[Capital of Cyprus|Cyprus]]
+- [[Capital of Czechia|Czechia]]
+- [[Capital of Denmark|Denmark]]
+- [[Capital of Estonia|Estonia]]
+- [[Capital of Finland|Finland]]
+- [[Capital of France|France]]
+- [[Capital of Germany|Germany]]
+- [[Capital of Greece|Greece]]
+- [[Capital of Hungary|Hungary]]
+- [[Capital of Iceland|Iceland]]
+- [[Capital of Ireland|Ireland]]
+- [[Capital of Italy|Italy]]
+- [[Capital of Latvia|Latvia]]
+- [[Capital of Liechtenstein|Liechtenstein]]
+- [[Capital of Lithuania|Lithuania]]
+- [[Capital of Luxembourg|Luxembourg]]
+- [[Capital of Malta|Malta]]
+- [[Capital of Moldova|Moldova]]
+- [[Capital of Monaco|Monaco]]
+- [[Capital of Montenegro|Montenegro]]
+- [[Capital of Netherlands|Netherlands]]
+- [[Capital of North Macedonia|North Macedonia]]
+- [[Capital of Norway|Norway]]
+- [[Capital of Poland|Poland]]
+- [[Capital of Portugal|Portugal]]
+- [[Capital of Romania|Romania]]
+- [[Capital of Russia|Russia]]
+- [[Capital of San Marino|San Marino]]
+- [[Capital of Serbia|Serbia]]
+- [[Capital of Slovakia|Slovakia]]
+- [[Capital of Slovenia|Slovenia]]
+- [[Capital of Spain|Spain]]
+- [[Capital of Sweden|Sweden]]
+- [[Capital of Switzerland|Switzerland]]
+- [[Capital of Ukraine|Ukraine]]
+- [[Capital of United Kingdom|United Kingdom]]
+- [[Capital of Vatican City|Vatican City]]

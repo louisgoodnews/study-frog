@@ -24,7 +24,7 @@ pub(crate) fn need(state: &mut State, key: PageKey) -> Vec<Effect> {
         path: view.path.clone(),
         key,
     });
-    set_view(state, view);
+    set_view(state, *view);
     vec![ask]
 }
 
@@ -49,7 +49,7 @@ pub(crate) fn rendered(
             view.error = (!is_thumb(key)).then_some(e);
         }
     }
-    set_view(state, view);
+    set_view(state, *view);
     Vec::new()
 }
 
@@ -73,7 +73,7 @@ pub(crate) fn text_loaded(
                 PdfView {
                     mark_to_delete: None,
                     text: Some(text),
-                    ..view
+                    ..*view
                 },
             );
             Vec::new()
@@ -107,7 +107,7 @@ pub(crate) fn query(state: &mut State, text: String) -> Vec<Effect> {
             mark_to_delete: None,
             query: text,
             found,
-            ..view
+            ..*view
         },
     );
     ask.into_iter().collect()
@@ -138,7 +138,7 @@ pub(crate) fn found(
                 PdfView {
                     mark_to_delete: None,
                     found: pages,
-                    ..view
+                    ..*view
                 },
             );
             jump.map_or_else(Vec::new, |p| go_to(state, p))

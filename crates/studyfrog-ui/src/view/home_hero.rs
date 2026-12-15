@@ -46,6 +46,11 @@ fn card_frame(ui: &egui::Ui) -> egui::Frame {
         .inner_margin(rhythm_of(ui).card.round() as i8)
 }
 
+/// The same card, as wide as the row it is drawn in (TASK-0331): a Settings panel spans the row (DEC-0063).
+pub(super) fn card_spanning(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
+    spanning_frame(ui, card_frame(ui), add);
+}
+
 /// The headline (left) and the statistic ring (right), sharing one row.
 pub(super) fn draw(h: &HomeSummary, items: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let total = ui.available_width();

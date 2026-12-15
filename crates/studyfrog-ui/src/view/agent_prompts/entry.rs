@@ -4,7 +4,7 @@ use eframe::egui::{self, RichText};
 use studyfrog_service::prompts::Prompt;
 use studyfrog_service::prompts_meta::params_of;
 
-use super::{reading_measure, send};
+use super::send;
 use crate::msg::Msg;
 use crate::prompt_run::PromptRunMsg;
 use crate::prompts_ui::{PromptsMsg, PromptsView};
@@ -36,10 +36,7 @@ pub(super) fn entry(p: &Prompt, view: &PromptsView, ui: &mut egui::Ui, out: &mut
     crate::view::home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.label(RichText::new(&p.title).strong());
-        let weak = palette_of(ui).text_weak;
-        reading_measure(ui, |ui| {
-            ui.label(RichText::new(&p.summary).color(weak));
-        });
+        ui.label(RichText::new(&p.summary).color(palette_of(ui).text_weak));
         options(view, id, ui, out);
         ui.horizontal(|ui| {
             if ui
@@ -67,7 +64,7 @@ pub(super) fn entry(p: &Prompt, view: &PromptsView, ui: &mut egui::Ui, out: &mut
         egui::CollapsingHeader::new("Show the prompt")
             .id_salt(("prompt", id))
             .show(ui, |ui| {
-                reading_measure(ui, |ui| {
+                crate::view::kit::reading(ui, |ui| {
                     ui.add(
                         egui::Label::new(
                             RichText::new(&p.text)

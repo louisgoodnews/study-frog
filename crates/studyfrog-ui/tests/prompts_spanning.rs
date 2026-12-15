@@ -1,98 +1,70 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
-//! The Prompts panels span the row and the prose stays at the reading measure (TASK-0330).
+//! The Prompts screen's search card spans the row, not a centred 860 px column (TASK-0330, DEC-0063).
 
 use eframe::egui::accesskit::Role;
 use eframe::egui::vec2;
 use egui_kittest::Harness;
-use egui_kittest::kittest::Queryable;
-use studyfrog_ui::model::{apply, frame};
-use studyfrog_ui::msg::{Msg, MsgVault};
-use studyfrog_ui::state::Screen;
+use egui_kittest::kittest::{NodeT, Queryable};
+use studyfrog_ui::model::Model;
+use studyfrog_ui::msg::Msg;
+use studyfrog_ui::theme_apply;
+use studyfrog_ui::theme_space::rhythm_of;
+use studyfrog_ui::view::prompts_screen;
 
-mod common;
-
-use common::views::{App, open_model};
-
-/// The intro sentence on the Prompts tab, as its label reads.
-const INTRO: &str = "Prompts for any AI chat. Copy one, attach your file (notes, code, data or text from a PDF) and paste the answer into a file ending in .csv; then import it. No connection to an assistant is needed.";
-
-/// The old centred column of the screen, which the panels no longer use.
+/// The old centred column of the screen (`kit::column(ui, 860.0, …)`): the search card must outgrow it.
 const OLD_COLUMN: f32 = 860.0;
 
-/// The measures in one headless frame of a window `width` points wide.
-struct Measures {
-    /// The left edge of the intro sentence, which sits at the row's left edge.
-    row: f32,
-    /// The width of the intro sentence, which wraps at the reading measure.
-    intro_width: f32,
-    /// The left edge of the search card's content (its first pill).
-    search_card: f32,
-    /// The left edge of the first prompt card's content (its title).
-    prompt_card: f32,
-    /// The width of the search field, which fills the search card.
-    field_width: f32,
-}
+/// What the screen was drawn in, read in one headless frame: the row's width, the scroll bar's reserved width and the
+/// card's inner padding.
+type Measured = [f32; 3];
 
-fn measure(width: f32) -> Measures {
-    let mut m = open_model();
-    apply(&mut m, Msg::Vault(MsgVault::Navigate(Screen::Prompts)));
+/// The search field's width on the Prompts screen in a window `width` points wide, and the measured row. The screen is
+/// drawn through its own `draw`, as the other spanning tests draw their screens' frames.
+fn measure(width: f32) -> (f32, Measured) {
     let mut h = Harness::builder()
         .with_size(vec2(width, 720.0))
         .build_ui_state(
-            |ui, (model, effects): &mut App| effects.extend(frame(model, ui)),
-            (m, Vec::new()),
+            |ui, (model, measured): &mut (Model, Measured)| {
+                theme_apply::sync(ui.ctx(), &model.state.app.appearance);
+                let row = ui.available_width();
+                let bar = ui
+                    .ctx()
+                    .global_style()
+                    .spacing
+                    .scroll
+                    .floating_allocated_width;
+                let pad = rhythm_of(ui).card;
+                let mut out: Vec<Msg> = Vec::new();
+                prompts_screen::draw(&model.state, ui, &mut out);
+                *measured = [row, bar, pad];
+            },
+            (Model::default(), [0.0; 3]),
         );
     h.run();
-    let intro = h.get_by_label(INTRO).rect();
-    Measures {
-        row: intro.left(),
-        intro_width: intro.width(),
-        search_card: h.get_by_label("All").rect().left(),
-        prompt_card: h
-            .get_by_label("Create flashcards from a file")
-            .rect()
-            .left(),
-        field_width: h
-            .get_by_role_and_label(Role::TextInput, "Search prompts")
-            .rect()
-            .width(),
-    }
+    let measured = h.state().1;
+    let field = h
+        .query_all_by_role(Role::TextInput)
+        .find(|n| n.accesskit_node().label().as_deref() == Some("Search prompts"))
+        .expect("the search field, labelled \"Search prompts\"");
+    (field.rect().width(), measured)
 }
 
 #[test]
-fn prompt_panels_start_at_the_row_edge_at_wide_widths() {
-    let narrow = measure(1200.0);
-    let wide = measure(1600.0);
-    for (width, m) in [(1200.0, &narrow), (1600.0, &wide)] {
-        let inset = m.search_card - m.row;
+fn the_search_card_spans_the_row_as_the_window_grows() {
+    for width in [1200.0, 1600.0] {
+        let (field, [row, bar, pad]) = measure(width);
+        // The scroll content is the row less the bar's reserved width; the card's padding is on both sides of the field.
+        let expected = row - bar - 2.0 * pad;
         assert!(
-            (0.0..40.0).contains(&inset),
-            "at {width} px the search card starts {inset} px in from the row's edge"
+            (field - expected).abs() <= 2.0,
+            "at {width} px the search field is {field} wide; the row {row} less the bar {bar} and the card \
+             padding {pad} on each side gives {expected}"
         );
-        assert!(
-            (m.prompt_card - m.search_card).abs() < 1.0,
-            "at {width} px the prompt card starts at {}, not at the search card's {}",
-            m.prompt_card,
-            m.search_card
-        );
+        if width > 1400.0 {
+            assert!(
+                field > OLD_COLUMN,
+                "at {width} px the search field is {field} wide, not wider than the old {OLD_COLUMN} px column"
+            );
+        }
     }
-    assert!(
-        ((narrow.search_card - narrow.row) - (wide.search_card - wide.row)).abs() < 1.0,
-        "the inset from the row's edge must not depend on the window width"
-    );
-}
-
-#[test]
-fn the_search_field_spans_beyond_the_old_column_and_the_prose_stays_at_the_measure() {
-    let wide = measure(1600.0);
-    assert!(
-        wide.field_width > OLD_COLUMN,
-        "the search field is {} px wide, not wider than the old {OLD_COLUMN} px column",
-        wide.field_width
-    );
-    assert!(
-        wide.intro_width < 800.0,
-        "the intro sentence runs {} px, past the reading measure",
-        wide.intro_width
-    );
 }

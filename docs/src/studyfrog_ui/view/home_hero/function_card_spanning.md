@@ -2,12 +2,12 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/home_hero.rs:35`
+- **Source:** `src/view/home_hero.rs:43`
 - **Visibility:** `pub(super)`
 
 ## Purpose
 
-The same card, as wide as the row it is drawn in (TASK-0331): a panel that spans the window's width.
+The same card, as wide as the row it is drawn in (TASK-0331): a Settings panel spans the row (DEC-0063).
 
 ## Notes
 

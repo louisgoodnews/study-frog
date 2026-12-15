@@ -1,57 +1,55 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
-//! The settings cards span the row, not a centred 860 pt column (TASK-0331).
+//! The Settings panels span the row, not a centred 860 pt column (TASK-0331, DEC-0063).
+//!
+//! The test draws the Settings screen's own `draw` in a harness and reads the first panel heading of each tab. A
+//! card's own width is not in the headless tree, so the check is the placement the old column broke: the heading
+//! keeps its left edge as the window widens. Under the 860 pt column the edge moved with the window (centred).
 
 use eframe::egui::vec2;
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
-use studyfrog_ui::app_settings_ui::{SettingsTab, tab_label};
-use studyfrog_ui::model::frame;
-use studyfrog_ui::state::Screen;
+use studyfrog_ui::app_settings_ui::{SettingsTab, tab_key};
+use studyfrog_ui::msg::Msg;
+use studyfrog_ui::state::State;
+use studyfrog_ui::view::settings;
 
-mod common;
+/// The tabs checked, each with the heading of its first panel.
+const TABS: [(SettingsTab, &str); 3] = [
+    (SettingsTab::Study, "Scheduling"),
+    (SettingsTab::Data, "Backup and restore"),
+    (SettingsTab::Appearance, "Theme"),
+];
 
-use common::views::{App, open_model};
-
-/// The left edges of the tab button (the row's edge), the group heading and the first control in its card, measured
-/// in one headless frame of the Study tab in a window `width` points wide.
-fn left_edges(width: f32) -> (f32, f32, f32) {
-    let mut m = open_model();
-    m.state.screen = Screen::Settings;
-    m.state.app.settings_tab = None;
+/// The left edge of a tab's first panel heading in a window `width` points wide. The heading must be unique.
+fn heading_left(tab: SettingsTab, heading: &str, width: f32) -> f32 {
+    let mut state = State::default();
+    state.app.settings_tab = Some(tab_key(tab).to_owned());
     let mut h = Harness::builder()
         .with_size(vec2(width, 720.0))
         .build_ui_state(
-            |ui, (model, effects): &mut App| effects.extend(frame(model, ui)),
-            (m, Vec::new()),
+            |ui, state: &mut State| {
+                let mut out: Vec<Msg> = Vec::new();
+                settings::draw(state, ui, &mut out);
+            },
+            state,
         );
     h.run();
-    let row = h.get_by_label(tab_label(SettingsTab::Study)).rect().left();
-    let heading = h.get_by_label("Familiarity").rect().left();
-    let control = h
-        .get_by_label("Record how long I look at items")
-        .rect()
-        .left();
-    (row, heading, control)
+    assert_eq!(
+        h.query_all_by_label(heading).count(),
+        1,
+        "{heading} must name one panel"
+    );
+    h.get_by_label(heading).rect().left()
 }
 
 #[test]
-fn settings_cards_start_at_the_row_edge_at_wide_widths() {
-    let mut offsets = Vec::new();
-    for width in [1200.0, 1600.0] {
-        let (row, heading, control) = left_edges(width);
+fn each_tabs_first_panel_keeps_its_place_as_the_window_widens() {
+    for (tab, heading) in TABS {
+        let narrow = heading_left(tab, heading, 1200.0);
+        let wide = heading_left(tab, heading, 1600.0);
         assert!(
-            (heading - row).abs() < 1.0,
-            "at {width} px the group starts at {heading}, not at the row's edge {row}"
+            (wide - narrow).abs() < 1.0,
+            "{heading}: starts at {narrow} at 1200 px but at {wide} at 1600 px, so it is still centred"
         );
-        let inset = control - heading;
-        assert!(
-            (0.0..40.0).contains(&inset),
-            "at {width} px the card's first control is {inset} px in, not at the card's padding"
-        );
-        offsets.push(inset);
     }
-    assert!(
-        (offsets[0] - offsets[1]).abs() < 1.0,
-        "the card moves with the window: {offsets:?}"
-    );
 }

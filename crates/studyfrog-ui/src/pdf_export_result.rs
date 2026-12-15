@@ -45,14 +45,14 @@ fn record(
                 .and_then(|s| s.to_str())
                 .unwrap_or("PDF Export")
                 .to_string();
-            state.pdf = Some(PdfView {
+            state.pdf = Some(Box::new(PdfView {
                 mark_to_delete: None,
                 title: stem,
                 path: dest_str.clone(),
                 page: 0,
                 color: "yellow".to_owned(),
                 ..Default::default()
-            });
+            }));
             let expires_ms = Some(state.wall_ms + 10_000);
             state.toasts.push(Toast {
                 title: "PDF exported".to_string(),
