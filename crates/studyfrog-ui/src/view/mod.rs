@@ -66,6 +66,7 @@ mod home;
 mod home_cards;
 mod home_hero;
 mod home_ring;
+mod home_tour;
 pub(crate) mod homework;
 mod homework_form_view;
 mod homework_header;
@@ -198,8 +199,7 @@ pub(crate) mod widgets;
 pub(crate) mod window_frame;
 pub(crate) mod wizard;
 mod zen;
-use crate::appearance_ui::AppearanceMsg;
-use crate::{msg::Msg, state::State};
+use crate::{appearance_ui::AppearanceMsg, msg::Msg, state::State};
 use eframe::egui;
 /// Draw the whole window for `state`.
 pub fn draw(state: &State, ui: &mut egui::Ui) -> Vec<Msg> {

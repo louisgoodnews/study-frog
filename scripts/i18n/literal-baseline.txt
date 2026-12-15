@@ -86,7 +86,7 @@ crates/studyfrog-ui/src/view/graph.rs	7
 crates/studyfrog-ui/src/view/help.rs	17
 crates/studyfrog-ui/src/view/help_edit.rs	4
 crates/studyfrog-ui/src/view/help_tree.rs	11
-crates/studyfrog-ui/src/view/home.rs	13
+crates/studyfrog-ui/src/view/home.rs	7
 crates/studyfrog-ui/src/view/home_cards.rs	15
 crates/studyfrog-ui/src/view/home_hero.rs	8
 crates/studyfrog-ui/src/view/home_hero/ring.rs	1
