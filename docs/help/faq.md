@@ -11,7 +11,7 @@ Linux with Wayland or X11 and OpenGL. The folder and file dialogs go through you
 desktop portal). StudyFrog comes as an AppImage (make it executable and run it) or as a `.tar.gz` with the program,
 a desktop entry and an icon. See [[getting-started|Getting started]].
 
-### Is there a Windows, Mac or phone version?
+### Is there a Windows or Mac version?
 
 No. StudyFrog is for Linux for now.
 

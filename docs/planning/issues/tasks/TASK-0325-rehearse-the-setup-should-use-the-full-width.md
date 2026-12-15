@@ -32,7 +32,7 @@ Area: `crates/studyfrog-ui/src/view/rehearse*`. Use the same full-width layout a
 - [x] Code implemented
 - [x] Unit and integration tests added or updated where the layout is testable
 - [x] `scripts/check.sh` passes
-- [ ] Screenshots checked at phone and desktop widths
+- [ ] Screenshots checked at narrow and desktop widths
 
 ## Resolution
 

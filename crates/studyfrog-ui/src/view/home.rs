@@ -10,7 +10,7 @@ use crate::home_ui::HomeMsg;
 use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
-use crate::view::{home_cards, home_hero, kit, library_pdfs};
+use crate::view::{home_cards, home_hero, home_tour, kit, library_pdfs};
 
 const DAY_MS: i64 = 86_400_000;
 const MIN_COLUMN_HEIGHT: f32 = 240.0;
@@ -59,7 +59,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                     .strong(),
             );
             if crate::tutorial::offered(state) {
-                tour_card(ui, out);
+                home_tour::tour_card(state, ui, out);
             }
             let stacks = vault.overview.stacks.len();
             ui.label(RichText::new(format!("{stacks} stacks")).color(palette_of(ui).text_weak));
@@ -164,36 +164,4 @@ fn stacks_waiting(h: &HomeSummary, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
         ui.add_space(4.0);
     }
-}
-
-/// The first-run tour offer: it stays until the user starts it or says not now.
-fn tour_card(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let frame = egui::Frame::new()
-        .fill(palette_of(ui).surface)
-        .stroke(egui::Stroke::new(1.0, palette_of(ui).border))
-        .corner_radius(10)
-        .inner_margin(14);
-    ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
-        crate::view::kit_card::spanning_frame(ui, frame, |ui| {
-            ui.label(RichText::new("New here? Take the first steps").strong());
-            ui.label(
-                "A short tour: a stack, a card, a rehearsal and the calendar. It stays in Help.",
-            );
-            ui.horizontal(|ui| {
-                if kit::primary_button(ui, "Start the tour")
-                    .on_hover_text("Starts the first-run tour, one step at a time.")
-                    .clicked()
-                {
-                    out.push(Msg::Modal(crate::modal_types::ModalMsg::TourStart));
-                }
-                if kit::quiet_button(ui, "Not now")
-                    .on_hover_text("Hides this card. The tour stays in Help.")
-                    .clicked()
-                {
-                    out.push(Msg::Modal(crate::modal_types::ModalMsg::TourDecline));
-                }
-            });
-        });
-    });
-    ui.add_space(12.0);
 }

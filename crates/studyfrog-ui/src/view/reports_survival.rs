@@ -74,7 +74,9 @@ fn tier(t: &TierCurve, i: usize, ui: &mut egui::Ui) {
 /// The section, under the retention by gap.
 pub fn draw(s: &SurvivalReport, ui: &mut egui::Ui) {
     kit::section(ui, "True retention");
-    ui.weak("Recall of mature items (stability of 21 days or more) reviewed within 20 % of their interval.");
+    kit::reading(ui, |ui| {
+        ui.weak("Recall of mature items (stability of 21 days or more) reviewed within 20 % of their interval.")
+    });
     crate::view::home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.label(kpi_line("True retention", &s.true_retention));
@@ -94,7 +96,9 @@ pub fn draw(s: &SurvivalReport, ui: &mut egui::Ui) {
         };
     });
     kit::section(ui, "Forgetting curves by stability");
-    ui.weak("Recall by the time since the previous review relative to the stability (t/S), measured and predicted.");
+    kit::reading(ui, |ui| {
+        ui.weak("Recall by the time since the previous review relative to the stability (t/S), measured and predicted.")
+    });
     let mut any = false;
     for (i, t) in s
         .tiers

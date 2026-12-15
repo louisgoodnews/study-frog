@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The saved-session browser's rows and layout (TASK-0295): the title, topic, date and counts, the empty
-//! state, and the phone and desktop widths. Headless; the worker reads the sample vault and no model runs.
+//! state, and the narrow and desktop widths. Headless; the worker reads the sample vault and no model runs.
 use classroom_common::{online, sized, started};
 use common::flow::send;
 use egui_kittest::kittest::Queryable;
@@ -74,13 +74,13 @@ fn an_empty_browser_says_so_and_shows_no_rows() {
 }
 
 #[test]
-fn the_browser_fits_phone_and_desktop_widths_without_horizontal_overflow() {
+fn the_browser_fits_narrow_and_desktop_widths_without_horizontal_overflow() {
     for (w_px, h_px) in [(360.0, 640.0), (960.0, 640.0), (1280.0, 800.0)] {
         let (_vault, m, _w, _cfg) = saved_one();
         let mut m = m;
         m.state.screen = Screen::Classroom;
         m.state.classroom.section = studyfrog_ui::classroom_types::ClassroomSection::Saved;
-        // A phone has no room for the 150-point screen list beside the form, so it is folded away.
+        // A narrow window has no room for the 150-point screen list beside the form, so it is folded away.
         m.state.chrome.sidebar_hidden = w_px < 720.0;
         let h = sized(m, w_px, h_px);
         for label in [

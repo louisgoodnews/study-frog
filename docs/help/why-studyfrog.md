@@ -42,7 +42,7 @@ reviews planned by a method that is backed by research, and want to keep your da
 
 - There is no cloud sync and no account. If you want your notes on several computers, sync the folder yourself
   (for example with a sync tool you already use).
-- There is no mobile, Windows or Mac version yet. StudyFrog is for Linux.
+- There is no Windows or Mac version yet. StudyFrog is for Linux.
 - There is no real-time collaboration. StudyFrog has one user per profile.
 - Typed answers are compared by similarity, not checked for truth. See the [[faq]].
 
