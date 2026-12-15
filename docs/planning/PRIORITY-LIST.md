@@ -80,7 +80,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 72 | [STORY-0316](issues/stories/STORY-0316-localize-studyfrog-into-estonian.md) | Localize StudyFrog into Estonian | story | medium | - | backlog | - |
 | 73 | [STORY-0317](issues/stories/STORY-0317-localize-studyfrog-into-catalan.md) | Localize StudyFrog into Catalan | story | medium | - | backlog | - |
 | 74 | [STORY-0318](issues/stories/STORY-0318-localize-studyfrog-into-icelandic.md) | Localize StudyFrog into Icelandic | story | medium | - | backlog | - |
-| 75 | [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) | Explain or rename the Achievements filter tabs (All, Global, stack tabs) | story | medium | - | backlog | - |
+| 75 | [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) | Explain or rename the Achievements filter tabs (All, Global, stack tabs) | story | medium | - | in-progress | - |
 | 76 | [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) | Hint field on cards and questions, shown in a collapsible during rehearsal and recorded | story | medium | - | backlog | - |
 | 77 | [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) | Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand | story | medium | - | backlog | - |
 | 78 | [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) | Rehearse: the setup should use the full width | task | medium | - | in-progress | - |

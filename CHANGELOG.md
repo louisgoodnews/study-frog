@@ -47,6 +47,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- The Achievements "Global" filter tab is renamed "Vault-wide" (STORY-0319, DEC-0067).
 - The Help tree cards span the row, and both Help scroll areas are inset from the floating scrollbar by the card padding, keeping the prose at the reading measure (TASK-0332, DEC-0069).
 - Changed: the Home "New here? Take the first steps" card spans its row (`TASK-0333`, DEC-0063): its sentence stays at the reading measure, and its text comes from the catalogue (`home-tour-*` keys, `view/home_tour.rs`).
 - Changed: the Prompts screen's panels span the row instead of a centred 860 pt column: the search card and the prompt cards are full width, and the intro line and each prompt's long text stay at the reading measure (`TASK-0330`, DEC-0063, `prompts_screen.rs`, `prompts_spanning.rs`).
