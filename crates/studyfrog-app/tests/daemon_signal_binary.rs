@@ -72,7 +72,10 @@ fn wait_exit(child: &mut Child, secs: u64) -> std::process::ExitStatus {
         pause(50);
     }
     let _ = child.kill();
-    panic!("daemon {} did not exit within {secs}s of its signal", child.id());
+    panic!(
+        "daemon {} did not exit within {secs}s of its signal",
+        child.id()
+    );
 }
 
 /// Start a daemon in a fresh home, check it keeps running, send `signal`, and check that it exits 0
@@ -81,7 +84,10 @@ fn stops_on_signal(signal: &str, label: &str) {
     let home = dir(label);
     let (mut child, _rx) = start_daemon(&home);
     pause(200);
-    assert!(child.try_wait().unwrap().is_none(), "daemon ended before any signal");
+    assert!(
+        child.try_wait().unwrap().is_none(),
+        "daemon ended before any signal"
+    );
     send_signal(&child, signal);
     let status = wait_exit(&mut child, EXIT_SECS);
     assert!(status.success(), "daemon exited {status} after SIG{signal}");
