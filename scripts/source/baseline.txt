@@ -3613,7 +3613,6 @@ page	crates/studyfrog-ui/src/setup/case.rs	loaded
 page	crates/studyfrog-ui/src/setup/case.rs	open
 page	crates/studyfrog-ui/src/setup/case.rs	options_of
 page	crates/studyfrog-ui/src/setup/case.rs	pick
-page	crates/studyfrog-ui/src/setup/case/run.rs	with_run
 page	crates/studyfrog-ui/src/setup/games.rs	chosen_stack
 page	crates/studyfrog-ui/src/setup/games.rs	map_encode
 page	crates/studyfrog-ui/src/setup/games.rs	map_quiz
@@ -3659,9 +3658,6 @@ page	crates/studyfrog-ui/src/transfer_ui.rs	say
 page	crates/studyfrog-ui/src/tutorial.rs	begin
 page	crates/studyfrog-ui/src/tutorial.rs	stop
 page	crates/studyfrog-ui/src/vault_ui.rs	notice
-page	crates/studyfrog-ui/src/vault_ui.rs	open
-page	crates/studyfrog-ui/src/vault_ui.rs	open_typed_path
-page	crates/studyfrog-ui/src/vault_ui.rs	started
 page	crates/studyfrog-ui/src/view/achievements.rs	group_card
 page	crates/studyfrog-ui/src/view/achievements.rs	open_row
 page	crates/studyfrog-ui/src/view/achievements.rs	send
