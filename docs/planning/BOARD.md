@@ -2,7 +2,7 @@
 
 # Board
 
-857 work items. Closed items stay in the Closed column so their resolution is visible.
+858 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (67)
 
@@ -107,7 +107,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (766)
+## Closed (767)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -201,6 +201,7 @@
 - [BUG-0061](issues/bugs/BUG-0061-write-button-has-no-selected-state-in-dark-theme.md) The selected Write button in the PDF viewer has no visible selected state in dark theme · bug · medium
 - [BUG-0062](issues/bugs/BUG-0062-desktop-note-swatches-below-the-24-pt-floor.md) Desktop note colour swatches in the PDF viewer are 22 pt, below the 24 pt floor of DEC-0008 · bug · medium
 - [BUG-0063](issues/bugs/BUG-0063-touch-detection-is-provisional.md) Touch layout is chosen by the first touch event, which is a provisional rule · bug · medium
+- [BUG-0071](issues/bugs/BUG-0071-exam-case-options-cannot-be-ticked.md) In an exam, a case's options are plain text, so an exam can only be answered by typing · bug · medium
 - [EPIC-001](issues/epics/EPIC-001-workspace-and-guardrails.md) Workspace and guardrails · epic · medium
 - [EPIC-002](issues/epics/EPIC-002-documentation-library.md) Documentation library · epic · medium
 - [EPIC-003](issues/epics/EPIC-003-core-domain-types.md) Core domain types · epic · medium

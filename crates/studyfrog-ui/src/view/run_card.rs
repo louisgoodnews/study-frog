@@ -133,7 +133,7 @@ pub(crate) fn item(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<
     ui.add_space(8.0);
     let exam = crate::exam_ui::is_exam(run);
     if let (true, Some(case)) = (exam, content.case.as_deref()) {
-        crate::view::exam_card::case_question(case, ui);
+        crate::view::exam_card::case_question(run, case, ui, out);
     }
     if let Some((uid, block)) = on_screen {
         choice::options(run, uid, block, ui, out);
