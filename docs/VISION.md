@@ -28,7 +28,7 @@ their data and running offline on their own hardware.
 ## Non-goals
 
 - Cloud sync, accounts, or a hosted service (a user may sync the vault folder themselves).
-- Mobile or Windows/macOS builds in the initial roadmap (Linux first).
+- Windows/macOS builds in the initial roadmap (Linux first).
 - Anki `.apkg` binary compatibility as a core feature (import/export may come later).
 - Cloud LLM calls. The SLM is local only.
 - A general plugin marketplace; M8 defines internal boundaries only.

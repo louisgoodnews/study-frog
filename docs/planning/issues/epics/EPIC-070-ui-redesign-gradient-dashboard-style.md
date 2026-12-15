@@ -36,7 +36,7 @@ apply it screen by screen. Each screen keeps its function, its keyboard use and 
 - [x] Light and dark appearances both work through the existing setting
 - [x] Colour from palette tokens only; contrast per EPIC-036
 - [x] Gradients are decorative; no body text on a gradient that fails the contrast criteria
-- [x] Desktop only: no phone layout is built
+- [x] Desktop only: no layout for other devices is built
 
 ## Resolution
 

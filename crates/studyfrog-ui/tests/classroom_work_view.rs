@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The Classroom assignments, part 2 (EPIC-068, TASK-0294): the drawer's controls and effects, the graded
-//! view with score, grade, rubric breakdown and feedback, and the layout at phone and desktop widths.
+//! view with score, grade, rubric breakdown and feedback, and the layout at narrow and desktop widths.
 use classroom_common::{
     chat_harness, classroom, group_task, online, open, sized, solo_task, started,
 };
@@ -111,7 +111,7 @@ fn the_drawer_turn_in_button_asks_for_a_turn_in_of_the_drafted_answer() {
 }
 
 #[test]
-fn the_assignments_panel_fits_phone_and_desktop_widths_without_horizontal_overflow() {
+fn the_assignments_panel_fits_narrow_and_desktop_widths_without_horizontal_overflow() {
     for (w_px, h_px) in [(360.0, 640.0), (960.0, 640.0), (1280.0, 800.0)] {
         let (_vault, mut m, mut w) = started();
         let _cfg = online(&mut w);

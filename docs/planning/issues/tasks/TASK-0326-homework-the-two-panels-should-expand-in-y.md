@@ -32,11 +32,11 @@ Area: `crates/studyfrog-ui/src/view/homework*`. Use the same full-width layout a
 - [ ] Code implemented
 - [ ] Unit and integration tests added or updated where the layout is testable
 - [ ] `scripts/check.sh` passes
-- [ ] Screenshots checked at phone and desktop widths
+- [ ] Screenshots checked at narrow and desktop widths
 
 ## Notes
 
-- Desktop check (2026-12-11, 1200x675 picture (asked 1600x900; the compositor limits the window), /tmp/claude-1000/-home-louisgoodnews-Dokumente-study-frog/edb795f0-ef97-5944-9884-2fb3a6143cea/scratchpad/ui-capture/shots/1600x900/homework.png): both panels fill the window height and their bottom edges line up. Phone-width check still open.
+- Desktop check (2026-12-11, 1200x675 picture (asked 1600x900; the compositor limits the window), /tmp/claude-1000/-home-louisgoodnews-Dokumente-study-frog/edb795f0-ef97-5944-9884-2fb3a6143cea/scratchpad/ui-capture/shots/1600x900/homework.png): both panels fill the window height and their bottom edges line up. Narrow-width check still open.
 
 - Helper for later tasks (TASK-0328 to TASK-0333): `studyfrog_ui::view::kit_card::filling_frame` in
   `crates/studyfrog-ui/src/view/kit_card.rs`, the vertical sibling of `spanning_frame` (TASK-0323). It makes the
