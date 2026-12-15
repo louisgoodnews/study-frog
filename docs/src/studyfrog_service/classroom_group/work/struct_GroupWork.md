@@ -1,13 +1,13 @@
-# `ask_student`
+# `GroupWork`
 
-- **Kind:** function
+- **Kind:** struct
 - **Crate:** `studyfrog_service`
-- **Source:** `src/classroom_turns.rs:141`
+- **Source:** `src/classroom_group/work.rs:13`
 - **Visibility:** private
 
 ## Purpose
 
-Builds the student's prompt, with the questions they already asked, and returns the question.
+The group's task and its members, read from the session.
 
 ## Notes
 

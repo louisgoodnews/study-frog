@@ -1,13 +1,13 @@
-# `contribute`
+# `group_work`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/classroom_group.rs:74`
+- **Source:** `src/classroom_group/work.rs:39`
 - **Visibility:** private
 
 ## Purpose
 
-One teammate's contribution: asked from the thread as it is now, then stored.
+The group's task, checked: it must exist, be a group task, have this group, and not be turned in.
 
 ## Notes
 

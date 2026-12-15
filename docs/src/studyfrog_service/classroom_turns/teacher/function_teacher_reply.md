@@ -1,13 +1,13 @@
-# `group_work`
+# `teacher_reply`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/classroom_group.rs:122`
+- **Source:** `src/classroom_turns/teacher.rs:19`
 - **Visibility:** private
 
 ## Purpose
 
-The group's task, checked: it must exist, be a group task, have this group, and not be turned in.
+Asks the teacher for one turn of `step`, stores it and returns it.
 
 ## Notes
 

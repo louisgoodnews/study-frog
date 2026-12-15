@@ -1,13 +1,13 @@
-# `thread_of`
+# `ask_student`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/classroom_group.rs:157`
+- **Source:** `src/classroom_turns/student.rs:31`
 - **Visibility:** private
 
 ## Purpose
 
-The chat turns by the group's members, oldest first, with their names.
+Builds the student's prompt, with the questions they already asked, and returns the question.
 
 ## Notes
 

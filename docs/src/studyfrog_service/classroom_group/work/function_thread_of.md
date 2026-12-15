@@ -1,14 +1,13 @@
-# `simulated_teammates`
+# `thread_of`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/classroom_group.rs:104`
+- **Source:** `src/classroom_group/work.rs:74`
 - **Visibility:** private
 
 ## Purpose
 
-The simulated students in the group, in roster order. The user is a member but never answered by
-the model.
+The chat turns by the group's members, oldest first, with their names.
 
 ## Notes
 

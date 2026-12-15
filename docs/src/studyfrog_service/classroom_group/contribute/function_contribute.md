@@ -1,13 +1,13 @@
-# `ask_teacher`
+# `contribute`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/classroom_turns.rs:110`
+- **Source:** `src/classroom_group/contribute.rs:16`
 - **Visibility:** private
 
 ## Purpose
 
-Builds the teacher's prompt from the current segment and the recent lines, and returns the reply.
+One teammate's contribution: asked from the thread as it is now, then stored.
 
 ## Notes
 
