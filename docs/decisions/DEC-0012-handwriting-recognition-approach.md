@@ -114,7 +114,7 @@ were not confirmed on a primary page in this pass. Claims taken from the researc
 ### Options not shortlisted
 
 - **Google ML Kit Digital Ink Recognition** (https://developers.google.com/ml-kit/vision/digital-ink-recognition):
-  offline on iOS and Android only; no desktop Rust path; licence not stated on the page read.
+  offline in its own SDKs only; no desktop Rust path; licence not stated on the page read.
 - **MyScript iink SDK** (https://myscript.com/ink-recognition-sdk/): licence, offline use and German not
   stated on the page read.
 - **Windows Ink recognition** (https://learn.microsoft.com/en-gb/windows/uwp/ui-input/convert-ink-to-text):

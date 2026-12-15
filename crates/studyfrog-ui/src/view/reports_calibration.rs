@@ -45,9 +45,9 @@ fn overview(cal: &CalibrationReport, ui: &mut egui::Ui) {
 
     if cal.entries_used == 0 {
         ui.add_space(4.0);
-        ui.weak(
-            "No diary entries with self-assessment ratings yet. Record reflections after rehearsal runs to track calibration.",
-        );
+        crate::view::kit::reading(ui, |ui| {
+            ui.weak("No diary entries with self-assessment ratings yet. Record reflections after rehearsal runs to track calibration.")
+        });
         return;
     }
 
@@ -75,7 +75,7 @@ fn overview(cal: &CalibrationReport, ui: &mut egui::Ui) {
             ui.weak(format!("(gap {:+0.1} %)", d * 100.0));
         }
     });
-    ui.weak(bias_explanation(cal.bias));
+    crate::view::kit::reading(ui, |ui| ui.weak(bias_explanation(cal.bias)));
 }
 
 fn metric_card(ui: &mut egui::Ui, title: &str, value: String) {
@@ -93,7 +93,9 @@ fn metric_card(ui: &mut egui::Ui, title: &str, value: String) {
 
 fn over_time(cal: &CalibrationReport, ui: &mut egui::Ui) {
     crate::view::kit::section(ui, "Performance over time");
-    ui.weak("Self-rated grasp alongside measured accuracy and familiarity for each day.");
+    crate::view::kit::reading(ui, |ui| {
+        ui.weak("Self-rated grasp alongside measured accuracy and familiarity for each day.")
+    });
 
     if cal.buckets.is_empty() {
         ui.label("No timeline data recorded yet.");

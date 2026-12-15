@@ -48,4 +48,4 @@ The full gate passed (3,209 tests across the workspace, 0 failed); the studyfrog
 
 ## Notes
 
-Related to EPIC-074 (Folders). Verify visually with a screenshot of the Folders screen at phone and desktop widths.
+Related to EPIC-074 (Folders). Verify visually with a screenshot of the Folders screen at narrow and desktop widths.

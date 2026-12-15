@@ -16,9 +16,9 @@ written in our code needs an ADR. Which crate reads the locale, and does languag
 ## Options
 
 1. **`sys-locale` 0.3.2 (chosen).** MIT OR Apache-2.0. One small crate, 777 lines in total, with no dependency on Linux,
-   macOS or Windows; on Android it depends on `libc`, which is already in the lock. Its `unsafe` is inside its own platform
-   modules (seven uses in total: the Windows `GetUserPreferredUILanguages` call and the Apple and Android calls); our code
-   stays `unsafe`-free. Platforms: Windows, macOS and iOS, Linux and other Unix (from `LC_ALL`, `LC_MESSAGES`, `LANG`), Android,
+   macOS or Windows; some targets depend on `libc`, which is already in the lock. Its `unsafe` is inside its own platform
+   modules (seven uses in total: the Windows `GetUserPreferredUILanguages` call and the Apple calls); our code
+   stays `unsafe`-free. Platforms: Windows, macOS, Linux and other Unix (from `LC_ALL`, `LC_MESSAGES`, `LANG`),
    and wasm with the `js` feature. Not in `Cargo.lock` yet; it is in the local registry cache.
 2. **A hand-written reader in `studyfrog-i18n` or `studyfrog-ui`.** On Linux, reading `LANG` takes ten lines. Windows needs
    `GetUserPreferredUILanguages` through `unsafe`, which the workspace forbids, so it would need its own ADR and a

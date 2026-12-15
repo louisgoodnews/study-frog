@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: the screen capture harness (`scripts/ui-capture/capture.sh`, `shots.py`) starts the window at a desktop width (1600x900) and a narrow one (800x900) in a scratch home and vault, drives each named screen through `studyfrog ctl` and saves a PNG per screen (DEC-0061).
 - Added: a world-capitals debugging vault in `examples/vaults/world-capitals/` (`TASK-0383`, DEC-0064): 7 stacks, 194 reversible cards, 13 questions with accepted answers and rubrics, and 7 linked notes, with aliases and `referenced_by`; `scripts/vault/gen_capitals.py` rewrites it from a fixed seed, and `crates/studyfrog-md/tests/example_vault.rs` checks that it parses and its links resolve.
 - Added: an error raises an error toast as well as the red status-bar line or the dialog's message, so it is seen when those are out of view; the toast stays until dismissed (`TASK-0327`, `hooks/errors.rs`).
 - Added: the scripted frame-time visit (`scripts/bench-frame-time.sh`) measures the first-run wizard as a `wizard` row in `summary.txt` and `summary.csv`, moving only between the wizard's steps; each pass closes its window through `ctl ui click "Exit StudyFrog"`, so no person is needed; the capture files the wizard's frames under `wizard` (`TASK-0376`, `control_state::capture_screen`).
@@ -47,6 +48,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Changed
 - The Help tree cards span the row, and both Help scroll areas are inset from the floating scrollbar by the card padding, keeping the prose at the reading measure (TASK-0332, DEC-0069).
+- Changed: the Home "New here? Take the first steps" card spans its row (`TASK-0333`, DEC-0063): its sentence stays at the reading measure, and its text comes from the catalogue (`home-tour-*` keys, `view/home_tour.rs`).
 - Changed: the Prompts screen's panels span the row instead of a centred 860 pt column: the search card and the prompt cards are full width, and the intro line and each prompt's long text stay at the reading measure (`TASK-0330`, DEC-0063, `prompts_screen.rs`, `prompts_spanning.rs`).
 - Changed: the Settings panels span the row instead of a centred 860 pt column; the Settings cards use `home_hero::card_spanning` (`TASK-0331`, DEC-0063).
 - Changed: TASK-0335 closed by measurement: no function listed in it is above 100 KB in the Linux debug frame sizes (largest frame in the rlib 54,136 bytes; `library_bulk::update` and `nav::navigate` are about 26.9 KB and 26.8 KB).
@@ -55,6 +57,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: the Achievements tab views use the full width of the tab instead of a centred 780 px column; the group cards span the row, and the content keeps its internal layout (`TASK-0329`, `view/achievements.rs`).
 - Changed: the Home "New here? Take the first steps" panel spans the full width of its row instead of shrinking to its text; its content and order are unchanged (`TASK-0333`, `view/home.rs`).
 - Changed: the Reports tabs (Memory, Familiarity, Calibration, Cognitive, Runs, Habits, Leeches, Workload, Bio) use the full width of their tab instead of a centred 780-pixel column, through the shared `spanning_frame` (`TASK-0328`, `view/reports*.rs`).
+- Changed: the explanatory sentences of the Memory, Calibration, Cognitive (difficulty and schedule), Survival and Workload reports sit at the reading measure through `kit::reading`, while their panels keep the full width (`TASK-0328`, DEC-0063). The Habits, Leeches and Cognitive profile sentences follow once those files are split under the line baseline.
 - Changed: the Homework timetable card, and the empty-list card, fill the window's height instead of their content's height, using the shared `filling_frame` (the vertical sibling of `spanning_frame`) in `view/kit_card.rs` (`TASK-0326`, `view/homework.rs`).
 - Changed: the rehearse setup (What, How, Review and its navigation row) spans the full window width instead of a centred 780-pixel column, using the shared `spanning_frame` (`TASK-0325`, `view/setup.rs`).
 - Changed: the UI literal counter (`scripts/i18n/check_literals.py`, `ui_forms.py`) counts the egui text forms (`weak`, `checkbox`, `collapsing`, `colored_label` and their siblings) and the `kit` helpers that take visible text, so the baseline rises once from 1,217 to 1,677 literals in 210 files and then only goes down (`TASK-0377`).
@@ -150,6 +153,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **The four largest update frames apply in place (`TASK-0344`, DEC-0058)**: `planner::exam_sched::update_impl::apply`, `view::wizard::update::apply`, `run_update::apply::apply` and `run_update::choice_apply::apply` take `&mut State` and return the effects; their by-value wrappers stay for the callers not yet converted. The worst planner chain drops by 167,760 bytes of debug frames.
 
 ### Fixed
+- Fixed: in a mock exam a case study's options are ticked as checkboxes, its choice is graded as answer mode grades it, and `rehearse choose` ticks them through the control protocol (`BUG-0071`, `STORY-0241`, `setup/case/run/exam_choice.rs`).
 - Fixed: hovering the focus timer shows one hint with its name and explanation, not two (`BUG-0067`, 18c4adc).
 - Fixed: `scripts/agents/forum.py` accepts item IDs with four or more digits (`TASK-0330`), as the planning README allows, so a coordinator can post `DEPLOY` for this project's items (EPIC-085, DEC-0062).
 - **Push-to-talk is ready at start-up (`STORY-0323`)**: the speech-model probe now runs when the vault opens, not only on a visit to Settings or the wizard, so the push-to-talk button is enabled after a restart without that visit.

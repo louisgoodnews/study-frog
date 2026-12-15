@@ -32,7 +32,7 @@ Area: `crates/studyfrog-ui/src/view/prompts*`. Use the same full-width layout as
 - [ ] Code implemented
 - [ ] Unit and integration tests added or updated where the layout is testable
 - [ ] `scripts/check.sh` passes
-- [ ] Screenshots checked at phone and desktop widths
+- [ ] Screenshots checked at narrow and desktop widths
 
 ## Notes
 
@@ -45,7 +45,7 @@ Area: `crates/studyfrog-ui/src/view/prompts*`. Use the same full-width layout as
   card padding from the app's style, and checks that the search field (found by its label) is the row less the bar and
   the padding on both sides, within 2 px. At 1600 px it must also be wider than the old 860 px column. `prompts_screen`
   is now `pub` in `view/mod.rs` for this test only.
-- Screenshot check at phone and desktop widths is open for the owner.
+- Screenshot check at narrow and desktop widths is open for the owner.
 
 ## Resolution
 

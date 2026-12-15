@@ -22,7 +22,10 @@ pub fn reading_speed(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         "{} words per minute ({source})",
         current_wpm(state)
     ));
-    ui.weak("Rehearsal compares how long you read an answer with this speed to suggest easier or harder ratings.");
+    crate::view::home_hero::prose(
+        ui,
+        "Rehearsal compares how long you read an answer with this speed to suggest easier or harder ratings.",
+    );
     match state.reading_test.phase {
         TestPhase::Idle => idle(state, ui, out),
         TestPhase::Reading(_) => {

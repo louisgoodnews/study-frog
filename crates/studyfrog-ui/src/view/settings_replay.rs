@@ -37,7 +37,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui) {
 /// The sentences of the section, at the reading measure.
 fn body(state: &State, ui: &mut egui::Ui) {
     let Some(b) = &state.reports else {
-        ui.weak("Checking your review history…");
+        crate::view::home_hero::prose(ui, "Checking your review history…");
         return;
     };
     let r = &b.replay;
@@ -45,18 +45,27 @@ fn body(state: &State, ui: &mut egui::Ui) {
     if r.scored == 0 {
         return;
     }
-    ui.weak(format!(
-        "{} review(s) in {} history(ies), one for each item in each stack that reviewed it.",
-        r.scored, r.histories
-    ));
-    ui.weak(format!(
-        "Log loss on the tested part (lower is better): plain {:.3}, with familiarity {:.3}.",
-        r.loss.0, r.loss.1
-    ));
+    crate::view::home_hero::prose(
+        ui,
+        format!(
+            "{} review(s) in {} history(ies), one for each item in each stack that reviewed it.",
+            r.scored, r.histories
+        ),
+    );
+    crate::view::home_hero::prose(
+        ui,
+        format!(
+            "Log loss on the tested part (lower is better): plain {:.3}, with familiarity {:.3}.",
+            r.loss.0, r.loss.1
+        ),
+    );
     let more = r.workload_percent >= 0.0;
-    ui.weak(format!(
-        "With these values you would review about {:.0} % {} than without familiarity.",
-        r.workload_percent.abs(),
-        if more { "more" } else { "less" }
-    ));
+    crate::view::home_hero::prose(
+        ui,
+        format!(
+            "With these values you would review about {:.0} % {} than without familiarity.",
+            r.workload_percent.abs(),
+            if more { "more" } else { "less" }
+        ),
+    );
 }

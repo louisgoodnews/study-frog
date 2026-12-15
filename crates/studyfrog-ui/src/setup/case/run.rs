@@ -4,7 +4,7 @@
 
 use studyfrog_agent::rubric_eval::{EvalReport, fallback_evaluate};
 use studyfrog_core::review::Rating;
-use studyfrog_rehearsal::case_study::choice_is_correct;
+use studyfrog_rehearsal::case_study::{CaseStudyItem, choice_is_correct};
 use studyfrog_rehearsal::session::current_item;
 use studyfrog_service::compare::Scored;
 use studyfrog_slm::score::{Score, verdict_for};
@@ -12,6 +12,11 @@ use studyfrog_slm::score::{Score, verdict_for};
 use crate::effect::Effect;
 use crate::run_state::{AnswerEffect, RunView};
 use crate::state::State;
+
+pub mod exam_choice;
+
+#[cfg(test)]
+mod tests;
 
 /// The engine label of a case check: the rubric check, not a model.
 pub const ENGINE: &str = "case rubric check (word overlap, no model)";
@@ -44,6 +49,37 @@ pub fn pick(state: &mut State, i: usize, on: bool) {
     });
 }
 
+/// The options ticked, by name, in the order of the case's options.
+pub fn picked_options(case: &CaseStudyItem, picks: &[bool]) -> Vec<String> {
+    case.options
+        .iter()
+        .zip(picks)
+        .filter(|(_, on)| **on)
+        .map(|(o, _)| o.clone())
+        .collect()
+}
+
+/// The case's score and its report: the ticked options against the expected choice, and the justification
+/// against the rubric. Answer mode and an exam grade a case this way.
+pub fn score_case(
+    case: &CaseStudyItem,
+    picks: &[bool],
+    justification: &str,
+) -> (Scored, EvalReport) {
+    let valid = choice_is_correct(case, &picked_options(case, picks));
+    let report = fallback_evaluate(justification, valid, &case.rubric_criteria);
+    let scored = Scored {
+        score: Score {
+            value: report.overall_pct / 100.0,
+            verdict: verdict_for(report.overall_pct / 100.0, MIN_SCORE),
+            rubric_hits: report.criteria.iter().map(|c| c.met).collect(),
+        },
+        rating: suggested_rating(&report),
+        engine: ENGINE.to_owned(),
+    };
+    (scored, report)
+}
+
 /// Check the answer against the case's expected choice and rubric, and suggest a rating.
 pub fn check(state: &mut State) -> Vec<Effect> {
     let mut effects = Vec::new();
@@ -54,24 +90,7 @@ pub fn check(state: &mut State) -> Vec<Effect> {
         let Some(case) = run.content.get(&uid).and_then(|c| c.case.clone()) else {
             return run;
         };
-        let names: Vec<String> = case
-            .options
-            .iter()
-            .zip(&run.case_run.picks)
-            .filter(|(_, on)| **on)
-            .map(|(o, _)| o.clone())
-            .collect();
-        let valid = choice_is_correct(&case, &names);
-        let report = fallback_evaluate(&run.answer, valid, &case.rubric_criteria);
-        let scored = Scored {
-            score: Score {
-                value: report.overall_pct / 100.0,
-                verdict: verdict_for(report.overall_pct / 100.0, MIN_SCORE),
-                rubric_hits: report.criteria.iter().map(|c| c.met).collect(),
-            },
-            rating: suggested_rating(&report),
-            engine: ENGINE.to_owned(),
-        };
+        let (scored, report) = score_case(&case, &run.case_run.picks, &run.answer);
         effects.push(Effect::Answer(AnswerEffect::Record {
             run: run.session.run.uid,
             item: uid,
