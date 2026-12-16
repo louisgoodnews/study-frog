@@ -40,12 +40,12 @@ For a complete guide to everything StudyFrog offers today, see **[FEATURES.md](F
   motion, and built-in Help (`F1`) with how-to guides, FAQ, and an interactive tutorial.
 
 ## Status
-- **Released: 0.9.0** (2026-11-16): FrogCanvas 2D spatial concept board, PDF precision area cropping with 1-click split navigation, continuous priority queue and anti-paralysis budget slicing, gamified multi-modal recall match mode with semantic distractor exams, native FSRS parameter optimization engine with inline card capture, and private offline local SLM assistant sidecar. Notes: [docs/RELEASE_NOTES_0.9.0.md](docs/RELEASE_NOTES_0.9.0.md). Earlier releases:
-  [0.8.0](docs/RELEASE_NOTES_0.8.0.md), [0.7.1](docs/RELEASE_NOTES_0.7.1.md), [0.7.0](docs/RELEASE_NOTES_0.7.0.md), [0.6.1](docs/RELEASE_NOTES_0.6.1.md), [0.6.0](docs/RELEASE_NOTES_0.6.0.md), [0.5.0](docs/RELEASE_NOTES_0.5.0.md), [0.4.3](docs/RELEASE_NOTES_0.4.3.md),
+- **Released: 1.4.0** (2026-11-26, tag `v1.4.0`): exam scheduler with an adaptive preparation window, and WIP complexity warnings in the Create dialog. Notes: [docs/RELEASE_NOTES_1.4.0.md](docs/RELEASE_NOTES_1.4.0.md). Earlier releases:
+  [1.3.0](docs/RELEASE_NOTES_1.3.0.md), [1.2.0](docs/RELEASE_NOTES_1.2.0.md), [1.1.1](docs/RELEASE_NOTES_1.1.1.md), [1.1.0](docs/RELEASE_NOTES_1.1.0.md), [1.0.0](docs/RELEASE_NOTES_1.0.0.md), [0.9.0](docs/RELEASE_NOTES_0.9.0.md), [0.8.0](docs/RELEASE_NOTES_0.8.0.md), [0.7.1](docs/RELEASE_NOTES_0.7.1.md), [0.7.0](docs/RELEASE_NOTES_0.7.0.md), [0.6.1](docs/RELEASE_NOTES_0.6.1.md), [0.6.0](docs/RELEASE_NOTES_0.6.0.md), [0.5.0](docs/RELEASE_NOTES_0.5.0.md), [0.4.3](docs/RELEASE_NOTES_0.4.3.md),
   [0.4.2](docs/RELEASE_NOTES_0.4.2.md), [0.4.1](docs/RELEASE_NOTES_0.4.1.md), [0.4.0](docs/RELEASE_NOTES_0.4.0.md),
   [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), and [0.1.0](docs/RELEASE_NOTES_0.1.0.md).
-- **Open points** — see **[PLANNED_FEATURES.md](PLANNED_FEATURES.md)**: All planned epics and stories through Phase M13 are built and verified.
-- **Verification:** all 10 automated repository gates in `scripts/check.sh` (formatting, `repo-lint`, `clippy`, unit/integration/UI tests, doc-tests, 150-line file limit, crate layering, zero inherent `impl` blocks, issue lint, and `BOARD.md` sync) pass. OCR for scanned PDFs, cloud sync, and non-Linux platforms are not planned for now.
+- **Open points** — see **[PLANNED_FEATURES.md](PLANNED_FEATURES.md)** and the generated [BOARD.md](docs/planning/BOARD.md) for open work, and [STATUS.md](STATUS.md) for the active items. Some items are built but not yet checked in an interactive window, and some source files are still over the 150-line limit.
+- **Verification:** `scripts/check.sh` is the full local gate: formatting, `repo-lint`, `clippy`, unit/integration/UI tests, doc-tests, the 150-line file limit, crate layering, the no-inherent-`impl` scan, issue lint, and `BOARD.md` sync. OCR for scanned PDFs, cloud sync, and non-Linux platforms are not planned for now.
 
 Live work: [BOARD.md](docs/planning/BOARD.md) and [PRIORITY-LIST.md](docs/planning/PRIORITY-LIST.md). Feature reference:
 [FEATURES.md](FEATURES.md) and [PLANNED_FEATURES.md](PLANNED_FEATURES.md). Where the project stands: [STATUS.md](STATUS.md). History:
@@ -57,12 +57,12 @@ Linux on x86_64 with OpenGL and X11 or Wayland. Download from the
 
 ```sh
 # AppImage: one file
-sha256sum -c StudyFrog-0.9.0-x86_64.AppImage.sha256
-chmod +x StudyFrog-0.9.0-x86_64.AppImage && ./StudyFrog-0.9.0-x86_64.AppImage
+sha256sum -c StudyFrog-1.4.0-x86_64.AppImage.sha256
+chmod +x StudyFrog-1.4.0-x86_64.AppImage && ./StudyFrog-1.4.0-x86_64.AppImage
 
 # or the tarball
-sha256sum -c StudyFrog-0.9.0-x86_64.tar.gz.sha256
-tar -xzf StudyFrog-0.9.0-x86_64.tar.gz && ./StudyFrog-0.9.0/bin/studyfrog
+sha256sum -c StudyFrog-1.4.0-x86_64.tar.gz.sha256
+tar -xzf StudyFrog-1.4.0-x86_64.tar.gz && ./StudyFrog-1.4.0/bin/studyfrog
 ```
 The release notes have the full steps (menu entry, per-user install, removing it). To build from source:
 ```sh
