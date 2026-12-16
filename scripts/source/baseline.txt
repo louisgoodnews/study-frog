@@ -538,10 +538,6 @@ doc	crates/studyfrog-speech/src/runner.rs	COUNTER
 doc	crates/studyfrog-speech/src/runner.rs	run_and_read
 doc	crates/studyfrog-speech/src/wav.rs	u16_at
 doc	crates/studyfrog-speech/src/wav.rs	u32_at
-doc	crates/studyfrog-srs/src/difficulty.rs	clamp_difficulty
-doc	crates/studyfrog-srs/src/fuzz.rs	delta
-doc	crates/studyfrog-srs/src/sm2.rs	next_ease
-doc	crates/studyfrog-srs/src/sm2.rs	next_interval
 doc	crates/studyfrog-store/src/achievements.rs	uid_of
 doc	crates/studyfrog-store/src/analytics_rows.rs	StateTuple
 doc	crates/studyfrog-store/src/analytics_rows.rs	pairs
@@ -2858,10 +2854,6 @@ page	crates/studyfrog-speech/src/runner.rs	COUNTER
 page	crates/studyfrog-speech/src/runner.rs	run_and_read
 page	crates/studyfrog-speech/src/wav.rs	u16_at
 page	crates/studyfrog-speech/src/wav.rs	u32_at
-page	crates/studyfrog-srs/src/difficulty.rs	clamp_difficulty
-page	crates/studyfrog-srs/src/fuzz.rs	delta
-page	crates/studyfrog-srs/src/sm2.rs	next_ease
-page	crates/studyfrog-srs/src/sm2.rs	next_interval
 page	crates/studyfrog-store/src/achievements.rs	uid_of
 page	crates/studyfrog-store/src/analytics_rows.rs	StateTuple
 page	crates/studyfrog-store/src/analytics_rows.rs	pairs

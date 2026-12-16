@@ -9,6 +9,7 @@ pub const MIN_DIFFICULTY: f32 = 1.0;
 /// Difficulty bounds.
 pub const MAX_DIFFICULTY: f32 = 10.0;
 
+/// Keeps a difficulty inside `[MIN_DIFFICULTY, MAX_DIFFICULTY]`.
 fn clamp_difficulty(d: f32) -> f32 {
     d.clamp(MIN_DIFFICULTY, MAX_DIFFICULTY)
 }

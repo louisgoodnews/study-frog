@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: doc comments and source pages for the undocumented items in `studyfrog-srs` (`GAP-010`).
 - Added: doc comment and source page for `studyfrog_board` `edit::id_in_use`; its baseline entries are removed (`GAP-010`, AGT-121 slice).
 - Added: an integration test (`crates/studyfrog-app/tests/daemon_signal_binary.rs`) checks that `studyfrog app run` exits 0 within 10 seconds of SIGINT or SIGTERM and removes its control file (GAP-008).
 - Added: `scripts/vault/convert_choice_csv.py` turns question CSVs that state their correct letters as text (`**Richtige Antworten:**`) into the choice format: correct options marked `- [x]`, `answer_type` single or multiple; a row naming no option is reported and skipped (`scripts/vault/test_convert_choice_csv.py`).
