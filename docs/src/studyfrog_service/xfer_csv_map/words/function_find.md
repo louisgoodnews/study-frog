@@ -1,14 +1,13 @@
-# `read_csv`
+# `find`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/xfer_csv_map.rs:206`
-- **Visibility:** `pub`
+- **Source:** `src/xfer_csv_map/words.rs:33`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Read a CSV or TSV file with the options; whatever is not chosen is detected. `Err` only when no reading is
-possible at all (an empty file, or fewer than two columns).
+The position of the first header cell that is one of the words.
 
 ## Notes
 
