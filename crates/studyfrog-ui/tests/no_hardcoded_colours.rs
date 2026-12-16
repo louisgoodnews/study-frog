@@ -6,8 +6,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// Files that may name colours, and why.
-const ALLOWED: [(&str, &str); 7] = [
-    ("theme.rs", "the palettes themselves"),
+const ALLOWED: [(&str, &str); 8] = [
+    ("theme/colour.rs", "the palettes, as egui colours"),
     (
         "color_science.rs",
         "colours computed from OKLCH coordinates",
@@ -16,12 +16,13 @@ const ALLOWED: [(&str, &str); 7] = [
         "view/window_frame.rs",
         "the red close button looks the same in every theme",
     ),
-    ("view/pdf_page.rs", "a PDF page is paper: white"),
+    ("view/pdf_page/draw.rs", "a PDF page is paper: white"),
     (
-        "view/pdf_notes.rs",
+        "view/pdf_notes/mod.rs",
         "the colours of the user's highlights are data",
     ),
-    ("view/pdf_paint.rs", "the highlight overlay"),
+    ("view/pdf_paint/words.rs", "the highlight overlay"),
+    ("view/pdf_paint/strokes.rs", "the ink colours are data"),
     (
         "item_look.rs",
         "an item's colour is data, mixed into a theme surface",
