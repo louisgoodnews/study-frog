@@ -2,170 +2,27 @@
 //! Everything else in the file (unknown front-matter keys, ids, timestamps) is carried over by
 //! cloning the original document, so editing can never drop it. Pure.
 
-use crate::view::choice_body::{AnswerType, answer_type_name, body_refusal, stated_type};
-use studyfrog_core::event::{Difficulty, difficulty_from_name, difficulty_name};
-use studyfrog_core::item_color::{COLOR_FIELD, color_front_matter, normalize_color};
-use studyfrog_core::priority::{Priority, priority_from_name, priority_name};
-use studyfrog_core::status::Status;
+use crate::view::choice_body::{AnswerType, answer_type_name, body_refusal};
+use studyfrog_core::event::difficulty_name;
+use studyfrog_core::item_color::{COLOR_FIELD, color_front_matter};
+use studyfrog_core::priority::priority_name;
 use studyfrog_md::doc::Doc;
-use studyfrog_md::extra::{extra_value, with_extra};
-use studyfrog_md::names::{extra_names, with_extra_names};
-use studyfrog_md::refs::{references_of, with_references};
+use studyfrog_md::extra::with_extra;
+use studyfrog_md::names::with_extra_names;
+use studyfrog_md::refs::with_references;
 use studyfrog_md::status::{status_of, with_status};
 
-/// One multi-line text area.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct EditField {
-    /// Label shown above the area (also its accessible name).
-    pub label: &'static str,
-    /// The text.
-    pub text: String,
-    /// Visible rows.
-    pub rows: usize,
-}
+mod checks;
+mod load;
+mod types;
 
-/// Title, tags and the kind-specific text areas.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct EditForm {
-    /// Title.
-    pub title: String,
-    /// Tags, comma separated.
-    pub tags: String,
-    /// Text areas in display order.
-    pub fields: Vec<EditField>,
-    /// The priority the item states itself; `None`: inherit.
-    pub priority: Option<Priority>,
-    /// The difficulty the item states itself; `None`: inherit.
-    pub difficulty: Option<Difficulty>,
-    /// The status the item states itself; `None`: derived from its history.
-    pub status: Option<Status>,
-    /// The answer type of a question, stored as `answer_type` in the front matter (EPIC-072).
-    pub answer_type: AnswerType,
-    /// The subjects a stack names (empty for other kinds and for a stack that names none).
-    pub subjects: Vec<String>,
-    /// The other stacks that reference this item (by stack UID string).
-    pub referenced_by: Vec<String>,
-    /// The item's colour (a palette word or `#RRGGBB`); `None`: no colour.
-    pub color: Option<String>,
-    /// The image occlusion masks of a card (STORY-0109); `None`: not an occlusion card.
-    pub occlusion: Option<studyfrog_md::occlusion::Occlusion>,
-    /// Timestamped comments on the item (STORY-0135).
-    pub comments: Vec<studyfrog_core::comment::ItemComment>,
-}
+pub use load::form_from_doc;
+pub use types::{EditAction, EditField, EditForm};
 
-/// A change in the editor.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum EditAction {
-    /// The title field.
-    Title(String),
-    /// The tags field.
-    Tags(String),
-    /// A text area, by index.
-    Field(usize, String),
-    /// The item's own priority; `None` takes the stack's.
-    Priority(Option<Priority>),
-    /// The item's own difficulty; `None` takes the stack's.
-    Difficulty(Option<Difficulty>),
-    /// The answer type of a question (EPIC-072).
-    AnswerType(AnswerType),
-    /// The item's own status; `None` leaves it to the history.
-    Status(Option<Status>),
-    /// The item's colour (a palette word or `#RRGGBB`); `None` removes it.
-    Color(Option<String>),
-    /// A subject of a stack on or off.
-    Subject(String, bool),
-    /// Add a reference to this stack (by stack UID string).
-    AddReference(String),
-    /// Remove a reference to this stack (by stack UID string).
-    RemoveReference(String),
-    /// Show or hide the confirmation prompt before deleting the open item.
-    AskDelete(bool),
-    /// Confirm deleting the open item.
-    ConfirmDelete,
-    /// The card's image occlusion masks; `None` makes it an ordinary card again.
-    Occlusion(Option<studyfrog_md::occlusion::Occlusion>),
-    /// Add a comment to the item.
-    AddComment(studyfrog_core::comment::ItemComment),
-    /// Delete a comment by its id.
-    DeleteComment(String),
-}
+use checks::{single_line, tags_of};
+use load::color_of;
 
-fn field(label: &'static str, text: &str, rows: usize) -> EditField {
-    EditField {
-        label,
-        text: text.to_owned(),
-        rows,
-    }
-}
-
-/// The form for a document.
-pub fn form_from_doc(doc: &Doc) -> EditForm {
-    let (meta, fields) = match doc {
-        Doc::Note(d) => (&d.meta, vec![field("Body", &d.body, 16)]),
-        Doc::Card(d) => (
-            &d.meta,
-            vec![field("Front", &d.front, 6), field("Back", &d.back, 6)],
-        ),
-        Doc::Question(d) => (
-            &d.meta,
-            vec![
-                field("Prompt", &d.prompt, 6),
-                field("Reference answer", &d.reference, 6),
-            ],
-        ),
-        Doc::Stack(d) => (
-            &d.meta,
-            vec![
-                field("Description", &d.description, 2),
-                field("Body", &d.body, 10),
-            ],
-        ),
-        Doc::Diary(d) => (&d.meta, vec![field("Body", &d.body, 16)]),
-    };
-    EditForm {
-        title: meta.title.clone(),
-        tags: meta.tags.join(", "),
-        fields,
-        priority: extra_value(doc, "priority").and_then(|w| priority_from_name(&w)),
-        difficulty: extra_value(doc, "difficulty").and_then(|w| difficulty_from_name(&w)),
-        answer_type: stated_type(extra_value(doc, "answer_type").as_deref()),
-        status: status_of(doc),
-        subjects: extra_names(doc, "subjects"),
-        referenced_by: references_of(doc),
-        color: color_of(doc),
-        occlusion: studyfrog_md::occlusion::occlusion_of(doc),
-        comments: studyfrog_md::comments::comments_of(doc),
-    }
-}
-
-/// The colour a document states, in its stored form.
-fn color_of(doc: &Doc) -> Option<String> {
-    extra_value(doc, COLOR_FIELD).and_then(|c| normalize_color(&c))
-}
-
-fn single_line(what: &str, text: &str) -> Result<(), String> {
-    if text
-        .chars()
-        .any(|c| c.is_control() || matches!(c, '\u{2028}' | '\u{2029}'))
-    {
-        return Err(format!(
-            "{what} must be a single line without control characters"
-        ));
-    }
-    Ok(())
-}
-
-fn tags_of(text: &str) -> Result<Vec<String>, String> {
-    let tags: Vec<String> = text
-        .split(',')
-        .map(str::trim)
-        .filter(|t| !t.is_empty())
-        .map(str::to_owned)
-        .collect();
-    tags.iter().try_for_each(|t| single_line("a tag", t))?;
-    Ok(tags)
-}
-
+/// The text of the form's `i`-th text area, or the empty string when there is none.
 fn text(form: &EditForm, i: usize) -> String {
     form.fields
         .get(i)
