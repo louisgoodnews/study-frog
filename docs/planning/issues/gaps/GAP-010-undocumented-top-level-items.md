@@ -2,7 +2,7 @@
 id: GAP-010
 type: gap
 title: "2,534 top-level items have no doc comment or source page"
-status: open
+status: planned
 resolution: null
 priority: medium
 area: docs
@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [tooling]
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-15
 ---
 
 # GAP-010: 2,534 top-level items have no doc comment or source page

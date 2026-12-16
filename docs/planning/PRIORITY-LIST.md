@@ -33,7 +33,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 25 | [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) | Inline images in item Markdown | epic | medium | - | backlog | - |
 | 26 | [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) | Image editor inside the application | epic | medium | - | backlog | - |
 | 27 | [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) | 447 source files are over the 150-line limit | gap | medium | - | planned | - |
-| 28 | [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) | 2,534 top-level items have no doc comment or source page | gap | medium | - | open | - |
+| 28 | [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) | 2,534 top-level items have no doc comment or source page | gap | medium | - | planned | - |
 | 29 | [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) | Opt-in cloud handwriting recognition under the provider rules | story | medium | - | backlog | - |
 | 30 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | blocked | - |
 | 31 | [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) | Ask to keep or discard when cancelling a create dialog | story | medium | - | backlog | - |

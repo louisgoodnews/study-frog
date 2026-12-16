@@ -4,6 +4,8 @@ use studyfrog_core::uid::Uid;
 
 use crate::model::{Board, BoardError, Card, Column, MoveMode, find_card, find_column};
 
+/// True when a column or a card on the board already has this id. Columns and cards share one
+/// id space, so adds check both kinds before they insert.
 fn id_in_use(b: &Board, id: Uid) -> bool {
     b.columns
         .iter()
