@@ -18,7 +18,7 @@ commits: [ee77430d, 0c178e13]
 pull_requests: []
 labels: [ui, import, preview]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # BUG-0072: The import preview overflows the window, so it cannot be used
@@ -63,3 +63,11 @@ The Preview pane could not be opened through ctl: the tab and the button are bot
 `ctl ui click` refuses an ambiguous label. Scrolling needs pointer input, which the CLI cannot send, and no
 pointer tool is installed on this Wayland session. Both remain open. Opening the preview from ctl needs the
 tab or the button to get a label that is not the other's.
+
+Fixed on `fix/bug-0072-ctl-preview-label`: the Preview tab keeps its visible text but gets the accessible
+name `Preview pane` (`widget_info`, the same mechanism the codebase uses for other widgets), so the Preview
+button is the only widget labelled `Preview` and `ctl ui click Preview` opens the preview. The visible text
+and the tests' labels are unchanged. The new test `transfer_preview_label_ui.rs` checks the single label and
+that the click asks for the preview; it fails on the code before this change. A window check of
+`ctl ui click Preview` and the Preview pane's scrolling are still open: scrolling needs pointer input, which
+the CLI cannot send, so the item stays `in-progress`.

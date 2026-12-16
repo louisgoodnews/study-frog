@@ -121,7 +121,7 @@ fn the_preview_screen_names_its_counts_choices_and_buttons() {
         h.query_by_label_contains("1 to create, 0 already exist")
             .is_some()
     );
-    for name in ["Preview", "Import", "Cancel"] {
+    for name in ["Preview pane", "Import", "Cancel"] {
         assert!(h.query_all_by_label(name).count() >= 1, "{name}");
     }
     assert_all_named(&h, "import preview");

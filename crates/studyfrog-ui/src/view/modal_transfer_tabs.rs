@@ -39,11 +39,15 @@ pub fn tabs(ui: &mut egui::Ui, has_preview: bool) -> Pane {
                 Pane::Preview => "Review the items found before importing.",
             };
             let button = egui::Button::selectable(pane == p, label);
-            if ui
-                .add_enabled(enabled, button)
-                .on_hover_text(hint)
-                .clicked()
-            {
+            let response = ui.add_enabled(enabled, button).on_hover_text(hint);
+            if p == Pane::Preview {
+                // The visible text stays "Preview"; the tab's accessible name differs so that
+                // `studyfrog ctl ui click Preview` reaches the Preview button alone.
+                response.widget_info(|| {
+                    egui::WidgetInfo::labeled(egui::Role::Button, enabled, "Preview pane")
+                });
+            }
+            if response.clicked() {
                 pane = p;
                 ui.data_mut(|d| d.insert_temp(pane_id(), p));
             }
