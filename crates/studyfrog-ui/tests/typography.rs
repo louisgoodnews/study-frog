@@ -100,7 +100,7 @@ fn the_digits_of_both_fonts_are_tabular() {
 
 /// Glyphs drawn as pictures, not text, keep their own size.
 const GLYPHS: [&str; 4] = [
-    "view/icons.rs",
+    "view/icons/strokes.rs",
     "view/md_editor/resize.rs",
     "view/modal_size.rs",
     "view/navbar.rs",
