@@ -15,7 +15,6 @@ doc	crates/studyfrog-app/src/main.rs	main
 doc	crates/studyfrog-app/src/main.rs	options
 doc	crates/studyfrog-app/src/main.rs	size
 doc	crates/studyfrog-app/src/mcp_http.rs	start
-doc	crates/studyfrog-board/src/edit.rs	id_in_use
 doc	crates/studyfrog-calendar/src/exam_schedule.rs	priority_cmp
 doc	crates/studyfrog-calendar/src/exam_schedule.rs	push_unique
 doc	crates/studyfrog-calendar/src/homework.rs	one_line
@@ -2362,7 +2361,6 @@ page	crates/studyfrog-app/src/main.rs	main
 page	crates/studyfrog-app/src/main.rs	options
 page	crates/studyfrog-app/src/main.rs	size
 page	crates/studyfrog-app/src/mcp_http.rs	start
-page	crates/studyfrog-board/src/edit.rs	id_in_use
 page	crates/studyfrog-calendar/src/exam_schedule.rs	priority_cmp
 page	crates/studyfrog-calendar/src/exam_schedule.rs	push_unique
 page	crates/studyfrog-calendar/src/homework.rs	one_line
