@@ -2,9 +2,9 @@
 
 # Board
 
-864 work items. Closed items stay in the Closed column so their resolution is visible.
+865 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (63)
+## Backlog (64)
 
 - [STORY-0328](issues/stories/STORY-0328-question-prompts-for-each-answer-format-from-prompt-blocks.md) Question prompts for each answer format, built from standard prompt blocks, with an interactive intake · story · high
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
@@ -67,6 +67,7 @@
 - [STORY-0318](issues/stories/STORY-0318-localize-studyfrog-into-icelandic.md) Localize StudyFrog into Icelandic · story · medium
 - [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) Hint field on cards and questions, shown in a collapsible during rehearsal and recorded · story · medium
 - [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand · story · medium
+- [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) Convert a card into a question and a question into a card during a rehearsal, and report on format fit · story · medium
 - [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) Node-based visual prompt editor built from the prompt library · epic · low
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 
