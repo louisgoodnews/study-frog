@@ -43,13 +43,15 @@ fn an_unknown_presentation_is_an_error_at_its_line() {
 }
 
 /// Files that name the presentation choice and must not mention learners. Relative to `crates/`.
-const PRESENTATION_FILES: [&str; 6] = [
+const PRESENTATION_FILES: [&str; 8] = [
     "studyfrog-core/src/presentation.rs",
     "studyfrog-config/src/stack.rs",
     "studyfrog-config/src/values.rs",
     "studyfrog-service/src/stack_presentation.rs",
     "studyfrog-ui/src/stack_view_ui/presentation.rs",
-    "studyfrog-ui/src/view/stack_view/more.rs",
+    "studyfrog-ui/src/view/stack_view/more/mod.rs",
+    "studyfrog-ui/src/view/stack_view/more/move_menu.rs",
+    "studyfrog-ui/src/view/stack_view/more/choices.rs",
 ];
 
 /// The `crates/` folder, read at run time. A test binary built in another checkout keeps that checkout's
