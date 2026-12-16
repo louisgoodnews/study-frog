@@ -29,11 +29,11 @@ pub(super) fn cell_content(
     state: &State,
     item: &LibraryItem,
     c: Column,
-    fill: Option<egui::Color32>,
-    weak: egui::Color32,
+    colours: (Option<egui::Color32>, egui::Color32),
     ui: &mut egui::Ui,
     out: &mut Vec<Msg>,
 ) {
+    let (fill, weak) = colours;
     paint_fill(ui, fill);
     let text = cell(&item.row, c);
     if c == Column::Title {

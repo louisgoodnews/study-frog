@@ -16,6 +16,5 @@ mod rows;
 mod tab;
 
 use self::forecast::forecast;
-pub use self::forecast::{HORIZONS, horizon_of};
 use self::rows::{row, rows_of, sum};
 pub use self::tab::draw;

@@ -25,6 +25,6 @@ use crate::view::{kit, preview::draw_blocks};
 mod body;
 mod controls;
 
-pub(crate) use self::body::{item, item_scroll};
+pub(crate) use self::body::item_scroll;
 pub(crate) use self::controls::{MARKS, RATINGS, paused};
 use self::controls::{act, rating_buttons, score_line};

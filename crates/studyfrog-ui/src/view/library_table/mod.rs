@@ -84,7 +84,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                     row_box(state, item, ui, out);
                 });
                 for c in &lib.columns {
-                    row.col(|ui| cell_content(state, item, *c, fill, weak, ui, out));
+                    row.col(|ui| cell_content(state, item, *c, (fill, weak), ui, out));
                 }
             });
         });

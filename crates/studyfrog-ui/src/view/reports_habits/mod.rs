@@ -18,7 +18,6 @@ mod fatigue;
 mod tab;
 mod text;
 
-pub use self::clock::THRESHOLDS;
 use self::clock::clock;
 use self::fatigue::fatigue;
 pub use self::tab::draw;
