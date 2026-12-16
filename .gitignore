@@ -22,3 +22,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Generated docs pages can sit in a module named target (docs/src/.../target/).
+!docs/src/**/target/
