@@ -145,6 +145,7 @@ pub fn form_from(plan: &ExamPlan) -> ExamSchedForm {
     }
 }
 
+/// The effect that previews the exam plan, or none while the date or the custom weeks do not parse.
 pub(super) fn preview_effect(f: &ExamSchedForm) -> Option<Effect> {
     let exam_date = parse_date(f.exam_date.trim())?;
     let custom_weeks = if f.use_proposed {
@@ -167,6 +168,7 @@ pub(super) fn preview_effect(f: &ExamSchedForm) -> Option<Effect> {
     )))
 }
 
+/// Attach the target when it is absent, or detach it when present.
 pub(super) fn toggle_target(targets: &mut Vec<ExamTarget>, target: ExamTarget) {
     if let Some(pos) = targets.iter().position(|t| *t == target) {
         targets.remove(pos);
@@ -175,6 +177,7 @@ pub(super) fn toggle_target(targets: &mut Vec<ExamTarget>, target: ExamTarget) {
     }
 }
 
+/// Validate the form and build the exam plan it describes, or say what is wrong with it.
 pub(super) fn build_plan_from_form(f: &ExamSchedForm, today: Date) -> Result<ExamPlan, String> {
     if f.title.trim().is_empty() {
         return Err("Enter an exam title.".to_owned());

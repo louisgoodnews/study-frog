@@ -1,0 +1,15 @@
+# `notice`
+
+- **Kind:** function
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/planner_reviews/actions.rs:14`
+- **Visibility:** `pub(super)`
+
+## Purpose
+
+Set the notice the user sees, of the given kind and text.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.
