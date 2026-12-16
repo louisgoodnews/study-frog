@@ -9,6 +9,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Added
 - Added: card to question and question to card conversion with a format-fit report (`STORY-0329`, first slice: data and report, no rehearsal UI yet).
+- Added: doc comments and source pages for the undocumented items in `studyfrog-srs` (`GAP-010`).
 - Added: doc comment and source page for `studyfrog_board` `edit::id_in_use`; its baseline entries are removed (`GAP-010`, AGT-121 slice).
 - Added: an integration test (`crates/studyfrog-app/tests/daemon_signal_binary.rs`) checks that `studyfrog app run` exits 0 within 10 seconds of SIGINT or SIGTERM and removes its control file (GAP-008).
 - Added: `scripts/vault/convert_choice_csv.py` turns question CSVs that state their correct letters as text (`**Richtige Antworten:**`) into the choice format: correct options marked `- [x]`, `answer_type` single or multiple; a row naming no option is reported and skipped (`scripts/vault/test_convert_choice_csv.py`).
@@ -52,6 +53,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- Changed: split `studyfrog-ui` `chrome.rs` and `app_shot.rs` into module directories under the 150-line limit (`GAP-009`).
 - Changed: split `studyfrog-service` `xfer_csv_map.rs` into a module directory under the 150-line limit (`GAP-009`).
 - Changed: split `studyfrog-service` `xfer_import.rs` into a module directory under the 150-line limit (`GAP-009`).
 - Changed: the creation prompts (shared layout, English and German) ask the model to write one `#` line that names it before the CSV header; the CSV import reads past leading `#` lines (`xfer_csv::read_cards`, `tests/xfer_csv_comment.rs`).

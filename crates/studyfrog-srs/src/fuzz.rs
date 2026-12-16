@@ -11,6 +11,8 @@ const BANDS: [(f32, f32, f32); 3] = [
 /// Intervals below this are never fuzzed.
 const MIN_FUZZED: f32 = 2.5;
 
+/// Width in days of the fuzz window for `interval`: a base of 1 day, plus each band's factor times
+/// the part of the interval that falls inside that band.
 fn delta(interval: f32) -> f32 {
     BANDS.iter().fold(1.0, |acc, (start, end, f)| {
         acc + f * (interval.min(*end) - start).max(0.0)

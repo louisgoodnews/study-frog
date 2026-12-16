@@ -1,13 +1,13 @@
-# `ChromeMsg`
+# `MAX_RESULTS`
 
-- **Kind:** enum
+- **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:81`
+- **Source:** `src/chrome/search.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Messages of the chrome.
+Most search results shown.
 
 ## Notes
 

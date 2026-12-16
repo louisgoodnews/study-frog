@@ -1,13 +1,13 @@
-# `unread`
+# `search_edited`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:248`
-- **Visibility:** `pub`
+- **Source:** `src/chrome/search.rs:11`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Notifications the user has not read yet.
+Records the search text. An empty query clears the results; a non-empty one asks for the items and PDFs.
 
 ## Notes
 

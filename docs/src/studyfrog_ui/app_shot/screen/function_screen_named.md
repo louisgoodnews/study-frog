@@ -1,13 +1,13 @@
-# `Shot`
+# `screen_named`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot.rs:30`
-- **Visibility:** `pub`
+- **Source:** `src/app_shot/screen.rs:6`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-What to capture.
+The screen a plain `--screen` name opens, or `None` when the name is not one of the plain screens.
 
 ## Notes
 

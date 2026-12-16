@@ -538,10 +538,6 @@ doc	crates/studyfrog-speech/src/runner.rs	COUNTER
 doc	crates/studyfrog-speech/src/runner.rs	run_and_read
 doc	crates/studyfrog-speech/src/wav.rs	u16_at
 doc	crates/studyfrog-speech/src/wav.rs	u32_at
-doc	crates/studyfrog-srs/src/difficulty.rs	clamp_difficulty
-doc	crates/studyfrog-srs/src/fuzz.rs	delta
-doc	crates/studyfrog-srs/src/sm2.rs	next_ease
-doc	crates/studyfrog-srs/src/sm2.rs	next_interval
 doc	crates/studyfrog-store/src/achievements.rs	uid_of
 doc	crates/studyfrog-store/src/analytics_rows.rs	StateTuple
 doc	crates/studyfrog-store/src/analytics_rows.rs	pairs
@@ -652,9 +648,6 @@ doc	crates/studyfrog-ui/src/agent_ui.rs	need_provider
 doc	crates/studyfrog-ui/src/app_settings_ui.rs	KEYS
 doc	crates/studyfrog-ui/src/app_settings_ui.rs	entry
 doc	crates/studyfrog-ui/src/app_settings_ui.rs	select
-doc	crates/studyfrog-ui/src/app_shot.rs	go
-doc	crates/studyfrog-ui/src/app_shot.rs	save
-doc	crates/studyfrog-ui/src/app_shot.rs	screen_named
 doc	crates/studyfrog-ui/src/app_shot/pdf.rs	zoom_named
 doc	crates/studyfrog-ui/src/app_shot/recall.rs	focus
 doc	crates/studyfrog-ui/src/appearance_ui.rs	changed
@@ -678,10 +671,6 @@ doc	crates/studyfrog-ui/src/canvas/exec.rs	rel
 doc	crates/studyfrog-ui/src/canvas/flow.rs	save_effect
 doc	crates/studyfrog-ui/src/canvas/flow.rs	stack_folders
 doc	crates/studyfrog-ui/src/canvas/ui.rs	MAX_COORD
-doc	crates/studyfrog-ui/src/chrome.rs	pdf_results
-doc	crates/studyfrog-ui/src/chrome.rs	search_edited
-doc	crates/studyfrog-ui/src/chrome.rs	search_results
-doc	crates/studyfrog-ui/src/chrome.rs	toggle_menu
 doc	crates/studyfrog-ui/src/classroom_ui.rs	apply
 doc	crates/studyfrog-ui/src/classroom_ui.rs	start_effect
 doc	crates/studyfrog-ui/src/classroom_ui.rs	turn_effect
@@ -2009,13 +1998,11 @@ lines	crates/studyfrog-ui/src/agent_types.rs	239
 lines	crates/studyfrog-ui/src/app.rs	239
 lines	crates/studyfrog-ui/src/app/frame_times.rs	161
 lines	crates/studyfrog-ui/src/app_settings_ui.rs	188
-lines	crates/studyfrog-ui/src/app_shot.rs	250
 lines	crates/studyfrog-ui/src/app_shot/recall.rs	240
 lines	crates/studyfrog-ui/src/app_shot/recall/mock.rs	212
 lines	crates/studyfrog-ui/src/appearance_ui.rs	171
 lines	crates/studyfrog-ui/src/canvas/types.rs	229
 lines	crates/studyfrog-ui/src/canvas/ui.rs	184
-lines	crates/studyfrog-ui/src/chrome.rs	250
 lines	crates/studyfrog-ui/src/classroom_types.rs	198
 lines	crates/studyfrog-ui/src/classroom_ui.rs	218
 lines	crates/studyfrog-ui/src/cli.rs	226
@@ -2858,10 +2845,6 @@ page	crates/studyfrog-speech/src/runner.rs	COUNTER
 page	crates/studyfrog-speech/src/runner.rs	run_and_read
 page	crates/studyfrog-speech/src/wav.rs	u16_at
 page	crates/studyfrog-speech/src/wav.rs	u32_at
-page	crates/studyfrog-srs/src/difficulty.rs	clamp_difficulty
-page	crates/studyfrog-srs/src/fuzz.rs	delta
-page	crates/studyfrog-srs/src/sm2.rs	next_ease
-page	crates/studyfrog-srs/src/sm2.rs	next_interval
 page	crates/studyfrog-store/src/achievements.rs	uid_of
 page	crates/studyfrog-store/src/analytics_rows.rs	StateTuple
 page	crates/studyfrog-store/src/analytics_rows.rs	pairs
@@ -2972,9 +2955,6 @@ page	crates/studyfrog-ui/src/agent_ui.rs	need_provider
 page	crates/studyfrog-ui/src/app_settings_ui.rs	KEYS
 page	crates/studyfrog-ui/src/app_settings_ui.rs	entry
 page	crates/studyfrog-ui/src/app_settings_ui.rs	select
-page	crates/studyfrog-ui/src/app_shot.rs	go
-page	crates/studyfrog-ui/src/app_shot.rs	save
-page	crates/studyfrog-ui/src/app_shot.rs	screen_named
 page	crates/studyfrog-ui/src/app_shot/pdf.rs	zoom_named
 page	crates/studyfrog-ui/src/app_shot/recall.rs	focus
 page	crates/studyfrog-ui/src/appearance_ui.rs	changed
@@ -2998,10 +2978,6 @@ page	crates/studyfrog-ui/src/canvas/exec.rs	rel
 page	crates/studyfrog-ui/src/canvas/flow.rs	save_effect
 page	crates/studyfrog-ui/src/canvas/flow.rs	stack_folders
 page	crates/studyfrog-ui/src/canvas/ui.rs	MAX_COORD
-page	crates/studyfrog-ui/src/chrome.rs	pdf_results
-page	crates/studyfrog-ui/src/chrome.rs	search_edited
-page	crates/studyfrog-ui/src/chrome.rs	search_results
-page	crates/studyfrog-ui/src/chrome.rs	toggle_menu
 page	crates/studyfrog-ui/src/classroom_ui.rs	apply
 page	crates/studyfrog-ui/src/classroom_ui.rs	start_effect
 page	crates/studyfrog-ui/src/classroom_ui.rs	turn_effect

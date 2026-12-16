@@ -1,13 +1,13 @@
-# `START`
+# `Shot`
 
-- **Kind:** const
+- **Kind:** struct
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot.rs:26`
-- **Visibility:** private
+- **Source:** `src/app_shot/shot.rs:14`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Frames after going to `run` before its run is started (the count of matching items must have arrived).
+What to capture.
 
 ## Notes
 

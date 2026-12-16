@@ -1,13 +1,13 @@
-# `Menu`
+# `START`
 
-- **Kind:** enum
+- **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:35`
-- **Visibility:** `pub`
+- **Source:** `src/app_shot/shot.rs:10`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-The menu opened from the top bar (at most one at a time).
+Frames after going to `run` before its run is started (the count of matching items must have arrived).
 
 ## Notes
 

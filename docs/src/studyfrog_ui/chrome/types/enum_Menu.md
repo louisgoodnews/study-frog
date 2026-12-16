@@ -1,13 +1,13 @@
-# `step`
+# `Menu`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot.rs:208`
+- **Source:** `src/chrome/types.rs:6`
 - **Visibility:** `pub`
 
 ## Purpose
 
-One frame of the capture: go to the screen, ask for the picture, write it when it arrives, then close.
+The menu opened from the top bar (at most one at a time).
 
 ## Notes
 

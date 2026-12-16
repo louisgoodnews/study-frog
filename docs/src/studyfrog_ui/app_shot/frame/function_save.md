@@ -1,13 +1,13 @@
-# `MAX_VAULT_NAME`
+# `save`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:17`
-- **Visibility:** `pub`
+- **Source:** `src/app_shot/frame.rs:11`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-Most characters of the vault name shown in the top bar before it is cut with an ellipsis.
+Writes the captured picture to `path` as a PNG.
 
 ## Notes
 

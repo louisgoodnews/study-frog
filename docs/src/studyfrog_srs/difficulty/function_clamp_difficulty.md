@@ -1,13 +1,13 @@
-# `SETTLE`
+# `clamp_difficulty`
 
-- **Kind:** const
-- **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot.rs:22`
+- **Kind:** function
+- **Crate:** `studyfrog_srs`
+- **Source:** `src/difficulty.rs:13`
 - **Visibility:** private
 
 ## Purpose
 
-Frames to wait for the vault to open and its data to load before going to the screen.
+Keeps a difficulty inside `[MIN_DIFFICULTY, MAX_DIFFICULTY]`.
 
 ## Notes
 

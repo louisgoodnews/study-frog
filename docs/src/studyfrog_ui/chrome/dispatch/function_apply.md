@@ -1,13 +1,13 @@
-# `DRAW`
+# `apply`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot.rs:24`
+- **Source:** `src/chrome/dispatch.rs:24`
 - **Visibility:** private
 
 ## Purpose
 
-Frames to wait on the screen before taking the picture.
+Applies the chrome's own messages to the state and returns their effects.
 
 ## Notes
 
