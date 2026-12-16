@@ -1,13 +1,13 @@
-# `step`
+# `search_edited`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot.rs:208`
-- **Visibility:** `pub`
+- **Source:** `src/chrome/search.rs:11`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-One frame of the capture: go to the screen, ask for the picture, write it when it arrives, then close.
+Records the search text. An empty query clears the results; a non-empty one asks for the items and PDFs.
 
 ## Notes
 

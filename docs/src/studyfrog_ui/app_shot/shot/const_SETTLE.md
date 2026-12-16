@@ -2,8 +2,8 @@
 
 - **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot.rs:22`
-- **Visibility:** private
+- **Source:** `src/app_shot/shot.rs:6`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 

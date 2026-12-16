@@ -1,13 +1,13 @@
-# `MAX_RESULTS`
+# `apply`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:15`
-- **Visibility:** `pub`
+- **Source:** `src/chrome/dispatch.rs:24`
+- **Visibility:** private
 
 ## Purpose
 
-Most search results shown.
+Applies the chrome's own messages to the state and returns their effects.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `update`
+# `ChromeMsg`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:203`
+- **Source:** `src/chrome/types.rs:52`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Handle the chrome's messages.
+Messages of the chrome.
 
 ## Notes
 

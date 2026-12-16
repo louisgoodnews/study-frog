@@ -1,13 +1,13 @@
-# `unread`
+# `toggle_menu`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:248`
-- **Visibility:** `pub`
+- **Source:** `src/chrome/dispatch.rs:9`
+- **Visibility:** private
 
 ## Purpose
 
-Notifications the user has not read yet.
+Opens `menu`, or closes it when it is the one open.
 
 ## Notes
 

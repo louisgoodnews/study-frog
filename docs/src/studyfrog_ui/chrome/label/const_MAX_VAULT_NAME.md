@@ -1,14 +1,13 @@
-# `vault_label`
+# `MAX_VAULT_NAME`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:21`
+- **Source:** `src/chrome/label.rs:4`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The vault's folder name for the top bar, cut to [`MAX_VAULT_NAME`] characters with an ellipsis. The path is
-not part of it (the bar's tooltip carries the full path).
+Most characters of the vault name shown in the top bar before it is cut with an ellipsis.
 
 ## Notes
 
