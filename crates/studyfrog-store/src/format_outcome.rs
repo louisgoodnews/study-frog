@@ -4,6 +4,7 @@ use rusqlite::{Connection, params};
 use studyfrog_core::format_compare::{
     ComparedFormat, compared_format_from_name, compared_format_name,
 };
+use studyfrog_core::format_fit::{FitFormat, fit_format_name};
 use studyfrog_core::uid::Uid;
 
 use crate::error::{StoreError, sql_err};
@@ -45,6 +46,9 @@ pub struct OutcomeRow<'a> {
     pub latency_ms: Option<u32>,
     /// For a first try: when the scheduler made the item due next, in Unix milliseconds.
     pub due_ms: Option<i64>,
+    /// The item's card or question format at the rating, for the format-fit report (STORY-0329). `None` when the
+    /// source does not know it.
+    pub item_format: Option<FitFormat>,
     /// When the outcome was logged.
     pub now_ms: i64,
 }
@@ -52,8 +56,8 @@ pub struct OutcomeRow<'a> {
 /// Log one outcome.
 pub fn insert_outcome_row(conn: &Connection, row: &OutcomeRow<'_>) -> Result<(), StoreError> {
     conn.execute(
-        "INSERT INTO format_outcome (folder, item_uid, format, first_try_correct, recorded_at_ms, kind, run_uid, latency_ms, due_ms)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+        "INSERT INTO format_outcome (folder, item_uid, format, first_try_correct, recorded_at_ms, kind, run_uid, latency_ms, due_ms, item_format)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
         params![
             row.folder,
             row.item.0.to_string(),
@@ -63,7 +67,8 @@ pub fn insert_outcome_row(conn: &Connection, row: &OutcomeRow<'_>) -> Result<(),
             kind_name(row.kind),
             row.run.map(|r| r.0.to_string()),
             row.latency_ms,
-            row.due_ms
+            row.due_ms,
+            row.item_format.map(fit_format_name)
         ],
     )
     .map_err(sql_err)?;
@@ -90,6 +95,7 @@ pub fn insert_outcome(
             run: None,
             latency_ms: None,
             due_ms: None,
+            item_format: None,
             now_ms,
         },
     )

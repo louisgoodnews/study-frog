@@ -85,7 +85,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 77 | [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) | Explain or rename the Achievements filter tabs (All, Global, stack tabs) | story | medium | - | in-progress | - |
 | 78 | [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) | Hint field on cards and questions, shown in a collapsible during rehearsal and recorded | story | medium | - | backlog | - |
 | 79 | [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) | Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand | story | medium | - | backlog | - |
-| 80 | [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) | Convert a card into a question and a question into a card during a rehearsal, and report on format fit | story | medium | - | backlog | - |
+| 80 | [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) | Convert a card into a question and a question into a card during a rehearsal, and report on format fit | story | medium | - | in-progress | - |
 | 81 | [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) | Rehearse: the setup should use the full width | task | medium | - | in-progress | - |
 | 82 | [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) | Homework: the two panels should expand in Y | task | medium | - | in-progress | - |
 | 83 | [TASK-0328](issues/tasks/TASK-0328-reports-tab-views-should-expand-in-x-within-the-tabs.md) | Reports: tab views should expand in X within the tabs | task | medium | - | in-progress | - |

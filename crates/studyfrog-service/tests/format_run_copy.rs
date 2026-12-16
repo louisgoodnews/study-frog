@@ -30,6 +30,7 @@ fn the_delayed_copy_gives_the_interval_and_the_words_for_your_items() {
                     run: None,
                     latency_ms: None,
                     due_ms: None,
+                    item_format: None,
                     now_ms: 1,
                 },
             )

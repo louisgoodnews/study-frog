@@ -11,6 +11,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: the over-limit `.rs` files that blocked the GAP-010 documentation slices are split in the GAP-009 batches, and the baseline entries that no longer match a problem are removed from `scripts/source/baseline.txt`; `planner_exam` moved its form helpers to `planner_exam_form.rs` (GAP-009).
 
 ### Added
+- Added: card to question and question to card conversion with a format-fit report (`STORY-0329`, first slice: data and report, no rehearsal UI yet).
 - Added: doc comments and source pages for the undocumented items in `studyfrog-srs` (`GAP-010`).
 - Added: doc comment and source page for `studyfrog_board` `edit::id_in_use`; its baseline entries are removed (`GAP-010`, AGT-121 slice).
 - Added: an integration test (`crates/studyfrog-app/tests/daemon_signal_binary.rs`) checks that `studyfrog app run` exits 0 within 10 seconds of SIGINT or SIGTERM and removes its control file (GAP-008).
