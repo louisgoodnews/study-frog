@@ -1,5 +1,5 @@
 ## The layout of your answer
-Answer with a CSV file: comma-separated text, one row per item, UTF-8 without a byte order mark, one line break between rows, no blank lines and no comments. The first row is exactly this header:
+Answer with a CSV file: comma-separated text, one row per item, UTF-8 without a byte order mark, one line break between rows, no blank lines. The first line is one comment that names you: `# ` followed by your model name and version, for example `# Claude Opus 5.5`. No other comment is allowed. The next row is exactly this header:
 
 stack,kind,title,front,back,tags
 

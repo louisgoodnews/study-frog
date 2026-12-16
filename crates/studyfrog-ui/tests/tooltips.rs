@@ -80,7 +80,12 @@ fn no_view_chains_duplicate_on_hover_text_calls() {
             }
         }
     }
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/view");
+    let root = std::path::Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap_or_else(|_| {
+        std::env::var("CARGO_MANIFEST_DIR")
+            .unwrap_or_else(|_| env!("CARGO_MANIFEST_DIR").to_owned())
+            .to_owned()
+    }))
+    .join("src/view");
     let mut files = Vec::new();
     walk(&root, &mut files);
     let mut dupes = Vec::new();

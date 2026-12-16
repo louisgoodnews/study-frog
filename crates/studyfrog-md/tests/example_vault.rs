@@ -11,7 +11,12 @@ use studyfrog_md::refs::references_of;
 use studyfrog_md::ulid::format_ulid;
 
 fn vault() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/vaults/world-capitals")
+    Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap_or_else(|_| {
+        std::env::var("CARGO_MANIFEST_DIR")
+            .unwrap_or_else(|_| env!("CARGO_MANIFEST_DIR").to_owned())
+            .to_owned()
+    }))
+    .join("../../examples/vaults/world-capitals")
 }
 
 fn markdown_files(dir: &Path, out: &mut Vec<PathBuf>) {

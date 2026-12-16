@@ -1,5 +1,5 @@
 ## Das Format deiner Antwort
-Antworte mit einer CSV-Datei: kommagetrennter Text, eine Zeile pro Eintrag, UTF-8 ohne BOM, ein Zeilenumbruch zwischen den Zeilen, keine Leerzeilen und keine Kommentare. Die erste Zeile ist exakt dieser Header:
+Antworte mit einer CSV-Datei: kommagetrennter Text, eine Zeile pro Eintrag, UTF-8 ohne BOM, ein Zeilenumbruch zwischen den Zeilen, keine Leerzeilen. Die erste Zeile ist ein Kommentar, der dich benennt: `# ` gefolgt von deinem Modellnamen und deiner Version, zum Beispiel `# Claude Opus 5.5`. Ein anderer Kommentar ist nicht erlaubt. Die nächste Zeile ist exakt dieser Header:
 
 stack,kind,title,front,back,tags
 

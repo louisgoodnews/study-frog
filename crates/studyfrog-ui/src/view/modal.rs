@@ -24,7 +24,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         ui.set_width(match modal {
             Modal::Create(f) => super::modal_size::width(ui.ctx(), f.kind),
             Modal::PdfExport(_) => 620.0,
-            Modal::Transfer | Modal::Import => 720.0,
+            Modal::Transfer | Modal::Import => WIDTH.min(ui.ctx().content_rect().width() - 32.0),
             Modal::LearnEditor(_) => 780.0,
             Modal::ScriptJobs(_) => 780.0,
             Modal::MockExamFormat(_) => 620.0,

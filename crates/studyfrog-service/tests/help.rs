@@ -14,7 +14,7 @@ use studyfrog_service::help_user::{
 use studyfrog_service::session::open_vault;
 
 fn help_dir() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/help")
+    PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap_or_default()).join("../../docs/help")
 }
 
 fn temp(label: &str) -> PathBuf {

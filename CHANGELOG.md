@@ -8,6 +8,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: an integration test (`crates/studyfrog-app/tests/daemon_signal_binary.rs`) checks that `studyfrog app run` exits 0 within 10 seconds of SIGINT or SIGTERM and removes its control file (GAP-008).
+- Added: `scripts/vault/convert_choice_csv.py` turns question CSVs that state their correct letters as text (`**Richtige Antworten:**`) into the choice format: correct options marked `- [x]`, `answer_type` single or multiple; a row naming no option is reported and skipped (`scripts/vault/test_convert_choice_csv.py`).
+- Added: `studyfrog app run` names the headless run loop (the control daemon, `studyfrog --control-stdio --daemon`), and `ctl quit` (or `quit` on the protocol) ends it cleanly; SIGINT and SIGTERM end it the same way, through the `signal-hook` crate (GAP-008, DEC-0068).
 - Added: the screen capture harness (`scripts/ui-capture/capture.sh`, `shots.py`) starts the window at a desktop width (1600x900) and a narrow one (800x900) in a scratch home and vault, drives each named screen through `studyfrog ctl` and saves a PNG per screen (DEC-0061).
 - Added: a world-capitals debugging vault in `examples/vaults/world-capitals/` (`TASK-0383`, DEC-0064): 7 stacks, 194 reversible cards, 13 questions with accepted answers and rubrics, and 7 linked notes, with aliases and `referenced_by`; `scripts/vault/gen_capitals.py` rewrites it from a fixed seed, and `crates/studyfrog-md/tests/example_vault.rs` checks that it parses and its links resolve.
 - Added: an error raises an error toast as well as the red status-bar line or the dialog's message, so it is seen when those are out of view; the toast stays until dismissed (`TASK-0327`, `hooks/errors.rs`).
@@ -47,6 +50,8 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **Documentation for the studyfrog-ui items the source check named (`GAP-010`)**: `///` comments and `docs/src/` pages for the top-level items that lacked them; stale doc and page baseline entries removed.
 
 ### Changed
+- Changed: the creation prompts (shared layout, English and German) ask the model to write one `#` line that names it before the CSV header; the CSV import reads past leading `#` lines (`xfer_csv::read_cards`, `tests/xfer_csv_comment.rs`).
+- The headless daemon (`studyfrog --control-stdio --daemon`) ends cleanly on SIGINT or SIGTERM instead of being killed mid-write (GAP-008, DEC-0068).
 - The Achievements "Global" filter tab is renamed "Vault-wide" (STORY-0319, DEC-0067).
 - The Help tree cards span the row, and both Help scroll areas are inset from the floating scrollbar by the card padding, keeping the prose at the reading measure (TASK-0332, DEC-0069).
 - Changed: the Home "New here? Take the first steps" card spans its row (`TASK-0333`, DEC-0063): its sentence stays at the reading measure, and its text comes from the catalogue (`home-tour-*` keys, `view/home_tour.rs`).
@@ -153,7 +158,11 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - **PDF viewer state changes apply in place (`BUG-0064`, DEC-0027)**: the viewer's page, zoom, search, selection and load results take `&mut State` (`pdf_ui/apply.rs`, `pdf_load.rs`, `pdf_cache.rs`); `pdf_ui::update` drops from about 505 KB to about 257 KB of frame on the debug build.
 - **The four largest update frames apply in place (`TASK-0344`, DEC-0058)**: `planner::exam_sched::update_impl::apply`, `view::wizard::update::apply`, `run_update::apply::apply` and `run_update::choice_apply::apply` take `&mut State` and return the effects; their by-value wrappers stay for the callers not yet converted. The worst planner chain drops by 167,760 bytes of debug frames.
 
+### Changed
+- Changed: `studyfrog ctl ui find` and `ui tree` answers carry each widget's `bounds` in window points (left, top, right, bottom), so a layout can be measured in a running window (`control_reply/ui.rs`, `BUG-0072`).
+
 ### Fixed
+- Fixed: the import dialog is narrower than the window, so its text is no longer clipped at the left edge; it has Source and Preview tabs. The Source pane is one card and fits the window with a path set (checked at 1600x900 in a running window); the Preview pane's scrolling is not yet checked in a window (`BUG-0072`, `view/modal_transfer_import.rs`, `view/modal_found.rs`).
 - Fixed: in a mock exam a case study's options are ticked as checkboxes, its choice is graded as answer mode grades it, and `rehearse choose` ticks them through the control protocol (`BUG-0071`, `STORY-0241`, `setup/case/run/exam_choice.rs`).
 - Fixed: hovering the focus timer shows one hint with its name and explanation, not two (`BUG-0067`, 18c4adc).
 - Fixed: `scripts/agents/forum.py` accepts item IDs with four or more digits (`TASK-0330`), as the planning README allows, so a coordinator can post `DEPLOY` for this project's items (EPIC-085, DEC-0062).

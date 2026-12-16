@@ -87,6 +87,9 @@ pub fn plan(state: &State, cmd: &Command) -> Result<Plan, String> {
         Command::Reports(tab) => reports(*tab),
         Command::Audit | Command::Ollama(_) => vec![vec![ollama_check()]],
         Command::Wizard(c) => wizard_checked(state, c)?,
+        Command::Quit => {
+            return Err("quit is for a headless instance (studyfrog app run), not a window".into());
+        }
         _ => Vec::new(),
     })
 }

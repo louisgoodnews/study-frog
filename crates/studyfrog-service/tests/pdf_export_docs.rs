@@ -20,7 +20,8 @@ impl Drop for TempDir {
 }
 
 fn source_example_path() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../examples/pdf-export/complete-note.md")
+    PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap_or_default())
+        .join("../../examples/pdf-export/complete-note.md")
 }
 
 fn create_temp_vault(label: &str) -> (TempDir, VaultSession) {
@@ -164,10 +165,9 @@ fn test_export_complete_documentation_example_and_verify_all_elements() {
         &output_pdf,
     )
     .unwrap();
-    let target_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target");
-    if target_dir.is_dir() {
-        let _ = fs::copy(&output_pdf, target_dir.join("complete-note-export.pdf"));
-    }
+    let root = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap_or_default());
+    let dest = root.join("../../target/complete-note-export.pdf");
+    let _ = fs::copy(&output_pdf, dest);
 
     assert_eq!(result.item_count, 1);
     assert!(output_pdf.exists());
