@@ -1,13 +1,13 @@
-# `DRAW`
+# `theme_arg`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot.rs:24`
-- **Visibility:** private
+- **Source:** `src/app_shot/shot.rs:36`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Frames to wait on the screen before taking the picture.
+The theme named on the command line: `dark`, `light` or `system`.
 
 ## Notes
 

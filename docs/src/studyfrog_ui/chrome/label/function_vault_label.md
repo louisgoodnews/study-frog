@@ -1,13 +1,14 @@
-# `ChromeMsg`
+# `vault_label`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:81`
+- **Source:** `src/chrome/label.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Messages of the chrome.
+The vault's folder name for the top bar, cut to [`MAX_VAULT_NAME`] characters with an ellipsis. The path is
+not part of it (the bar's tooltip carries the full path).
 
 ## Notes
 

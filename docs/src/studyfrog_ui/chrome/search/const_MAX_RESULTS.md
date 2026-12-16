@@ -1,13 +1,13 @@
-# `Menu`
+# `MAX_RESULTS`
 
-- **Kind:** enum
+- **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:35`
+- **Source:** `src/chrome/search.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The menu opened from the top bar (at most one at a time).
+Most search results shown.
 
 ## Notes
 

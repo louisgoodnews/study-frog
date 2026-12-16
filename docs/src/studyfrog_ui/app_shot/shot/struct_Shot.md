@@ -1,13 +1,13 @@
-# `Chrome`
+# `Shot`
 
 - **Kind:** struct
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:48`
+- **Source:** `src/app_shot/shot.rs:14`
 - **Visibility:** `pub`
 
 ## Purpose
 
-What the chrome shows.
+What to capture.
 
 ## Notes
 

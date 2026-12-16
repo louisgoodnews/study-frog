@@ -1,13 +1,13 @@
-# `apply`
+# `step`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:180`
-- **Visibility:** private
+- **Source:** `src/app_shot/frame.rs:20`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Applies the chrome's own messages to the state and returns their effects.
+One frame of the capture: go to the screen, ask for the picture, write it when it arrives, then close.
 
 ## Notes
 

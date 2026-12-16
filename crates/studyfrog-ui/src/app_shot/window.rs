@@ -2,7 +2,7 @@
 
 use eframe::egui;
 
-use super::{SETTLE, Shot};
+use super::shot::{SETTLE, Shot};
 
 /// The first frames in which the window is put back to the size asked for, before the screen is set up.
 const FIT_FRAMES: std::ops::RangeInclusive<u32> = 2..=SETTLE;

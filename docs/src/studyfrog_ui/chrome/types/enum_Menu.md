@@ -1,13 +1,13 @@
-# `theme_arg`
+# `Menu`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot.rs:52`
+- **Source:** `src/chrome/types.rs:6`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The theme named on the command line: `dark`, `light` or `system`.
+The menu opened from the top bar (at most one at a time).
 
 ## Notes
 
