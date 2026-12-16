@@ -1,13 +1,13 @@
-# `build_plan_from_form`
+# `preview_effect`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/planner_exam.rs:181`
+- **Source:** `src/planner_exam_form.rs:57`
 - **Visibility:** `pub(super)`
 
 ## Purpose
 
-Validate the form and build the exam plan it describes, or say what is wrong with it.
+The effect that previews the exam plan, or none while the date or the custom weeks do not parse.
 
 ## Notes
 
