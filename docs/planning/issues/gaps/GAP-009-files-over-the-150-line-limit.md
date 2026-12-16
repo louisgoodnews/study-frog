@@ -35,6 +35,10 @@ Snapshot (2026-12-05): 699 tracked `.rs` files are longer than 150 lines (the la
 
 Every `.rs` file has at most 150 lines (principle 9) and the `lines` entries are gone. Split a file into a module directory when it has more than one purpose.
 
+## Acceptance
+
+Accepted when every source file in the project is at most 150 lines, with no entry left in `scripts/source/baseline.txt` for a file over the limit. Accepted as the owner's rule on 2026-12-16.
+
 ## Impact
 
 Long files are harder to review and to keep single-purpose. Until each is split, any change to it must not add lines.

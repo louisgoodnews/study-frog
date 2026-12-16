@@ -34,6 +34,8 @@ leaving the run, so that I can try the format that suits the content and see how
 - [ ] The report shows format fit per item: how often each format was used, and first-try accuracy by format, with the sample size stated.
 - [ ] The conversion is reversible and does not lose the item's review history.
 - [ ] The report is available without the conversion feature being used; no benefit is shown below a stated minimum sample.
+- [ ] The creation menu suggests a better-fit format when the content is too long for the chosen one.
+- [ ] The end-of-run summary suggests a format when a converted item outperforms its native form and familiarity does not explain the difference.
 
 ## Notes
 
@@ -48,7 +50,8 @@ The application should later suggest the best-fit item type for a piece of conte
 question), based on the format-fit data gathered by this story. The suggestion is not part of this story and needs
 its own item once the data exists.
 
-### Open questions
+### Decisions (owner, 2026-12-16)
 
-- Whether conversion keeps the card's answer text as the question's reference answer, or asks for one.
-- Where the suggestion from format-fit data is first shown (not decided).
+- A converted card keeps its answer text as the question's reference answer. The conversion does not ask for a new one.
+- The best-fit suggestion first appears in the creation menu when the content is too long for the chosen format.
+- It also appears at the end of a run, when a converted item performs better than its native form and familiarity does not explain the difference.
