@@ -1,13 +1,13 @@
-# `Chrome`
+# `theme_arg`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:48`
+- **Source:** `src/app_shot/shot.rs:36`
 - **Visibility:** `pub`
 
 ## Purpose
 
-What the chrome shows.
+The theme named on the command line: `dark`, `light` or `system`.
 
 ## Notes
 

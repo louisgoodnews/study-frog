@@ -1,13 +1,13 @@
-# `update`
+# `MAX_VAULT_NAME`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:203`
+- **Source:** `src/chrome/label.rs:4`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Handle the chrome's messages.
+Most characters of the vault name shown in the top bar before it is cut with an ellipsis.
 
 ## Notes
 

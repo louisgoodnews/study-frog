@@ -1,13 +1,13 @@
-# `MAX_RESULTS`
+# `SETTLE`
 
 - **Kind:** const
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:15`
-- **Visibility:** `pub`
+- **Source:** `src/app_shot/shot.rs:6`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Most search results shown.
+Frames to wait for the vault to open and its data to load before going to the screen.
 
 ## Notes
 

@@ -1,13 +1,14 @@
-# `theme_arg`
+# `vault_label`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/app_shot.rs:52`
+- **Source:** `src/chrome/label.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The theme named on the command line: `dark`, `light` or `system`.
+The vault's folder name for the top bar, cut to [`MAX_VAULT_NAME`] characters with an ellipsis. The path is
+not part of it (the bar's tooltip carries the full path).
 
 ## Notes
 

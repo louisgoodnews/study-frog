@@ -1,14 +1,13 @@
-# `vault_label`
+# `toggle_menu`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/chrome.rs:21`
-- **Visibility:** `pub`
+- **Source:** `src/chrome/dispatch.rs:9`
+- **Visibility:** private
 
 ## Purpose
 
-The vault's folder name for the top bar, cut to [`MAX_VAULT_NAME`] characters with an ellipsis. The path is
-not part of it (the bar's tooltip carries the full path).
+Opens `menu`, or closes it when it is the one open.
 
 ## Notes
 
