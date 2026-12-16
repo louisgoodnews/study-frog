@@ -1,0 +1,15 @@
+# `read_source`
+
+- **Kind:** function
+- **Crate:** `studyfrog_service`
+- **Source:** `src/pdf_ops/io.rs:14`
+- **Visibility:** `pub(super)`
+
+## Purpose
+
+Reads the bytes of a source PDF, resolving its path first.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.
