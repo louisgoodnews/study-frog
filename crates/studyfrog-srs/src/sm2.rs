@@ -32,11 +32,15 @@ pub fn sm2_grade(rating: Rating) -> u8 {
     }
 }
 
+/// Ease factor after a passing review (grade 3 to 5), floored at `MIN_EASE`. It rises for grade 5,
+/// stays the same for grade 4 and falls for grade 3.
 fn next_ease(ease: f32, grade: u8) -> f32 {
     let miss = f32::from(5 - grade);
     (ease + 0.1 - miss * (0.08 + miss * 0.02)).max(MIN_EASE)
 }
 
+/// Interval in days for the review after `repetitions` passes: 1 day, then 6 days, then the
+/// previous interval times the ease, rounded up.
 fn next_interval(repetitions: u32, previous: u32, ease: f32) -> u32 {
     match repetitions {
         1 => 1,
