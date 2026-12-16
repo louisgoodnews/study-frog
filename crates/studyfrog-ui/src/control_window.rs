@@ -8,12 +8,15 @@ use std::sync::mpsc::{Receiver, Sender};
 
 use eframe::egui;
 
-use crate::control_cmd::{Command, ControlPolicy, Request, allowed};
+use crate::control_cmd::{ControlPolicy, Request};
 use crate::control_conn::Job;
 pub mod tree;
 pub mod ui;
+mod begin;
+mod listen;
+pub use listen::window_control_new;
+use begin::start;
 use crate::control_engine::log_failure;
-use crate::control_plan::plan_for;
 use crate::control_reply::{err_line, ok_line, result_for};
 use crate::effect::Effect;
 use crate::model::{Model, apply};
@@ -57,68 +60,18 @@ pub struct WindowControl {
     pub ui: Option<ui::UiPending>,
 }
 
+/// Applies the messages of one phase to the model, collecting the effects they cause.
 fn apply_phase(model: &mut Model, msgs: Vec<Msg>) -> Vec<Effect> {
     msgs.into_iter().flat_map(|m| apply(model, m)).collect()
 }
 
+/// Logs why a request failed and answers it with an error line.
 fn fail(c: &WindowControl, model: &Model, req: &Request, reply: &Sender<String>, why: &str) {
     log_failure(c.logs.as_ref(), model.state.wall_ms, why);
     let _ = reply.send(err_line(&req.id, why));
 }
 
-/// Ask the window for a picture and answer once it is written.
-fn screenshot(ctx: &egui::Context, req: Request, reply: Sender<String>, path: PathBuf) {
-    let callback = egui::ScreenshotCallback::new(move |image| {
-        let line = match crate::app_shot::save(&path, &image) {
-            Ok(()) => ok_line(&req.id, serde_json::json!({"written": path})),
-            Err(e) => err_line(&req.id, &format!("{}: {e}", path.display())),
-        };
-        let _ = reply.send(line);
-    });
-    ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(callback));
-}
-
-fn start(c: &mut WindowControl, model: &mut Model, ctx: &egui::Context) -> Vec<Effect> {
-    let (req, reply, policy) = match c.jobs.try_recv() {
-        Ok(Job::Run(req, reply)) => (req, reply, c.policy),
-        Ok(Job::RunScoped(req, reply, policy)) => (req, reply, policy),
-        _ => return Vec::new(),
-    };
-    if let Err(why) = allowed(&policy, &req.cmd) {
-        fail(c, model, &req, &reply, &why);
-        return Vec::new();
-    }
-    if let Command::Screenshot(path) = &req.cmd {
-        let path = path.clone();
-        screenshot(ctx, req, reply, path);
-        return Vec::new();
-    }
-    if let (Command::Ui(cmd), Some(tree)) = (&req.cmd, c.tree.clone()) {
-        let cmd = cmd.clone();
-        c.ui = Some(ui::start(&tree, ctx, req, reply, cmd, policy));
-        return Vec::new();
-    }
-    let mut phases: VecDeque<Vec<Msg>> = match plan_for(&model.state, &req.cmd) {
-        Ok(plan) => plan.into(),
-        Err(why) => {
-            fail(c, model, &req, &reply, &why);
-            return Vec::new();
-        }
-    };
-    let before = model.state.notice.clone();
-    let effects = phases
-        .pop_front()
-        .map_or_else(Vec::new, |p| apply_phase(model, p));
-    c.pending = Some(Pending {
-        req,
-        reply,
-        phases,
-        before,
-        frames: 0,
-    });
-    effects
-}
-
+/// Answers a finished command with its result, or with the error the result names.
 fn finish(c: &WindowControl, model: &Model, p: Pending) {
     match result_for(&model.state, &p.req.cmd, &p.before) {
         Ok(v) => {
@@ -163,55 +116,4 @@ pub fn pump(
             Vec::new()
         }
     }
-}
-
-/// Serve the control listener for this window; `None` (with the reason on standard error) when there
-/// is no application home or another instance serves it.
-pub fn window_control_new(
-    ctx: &egui::Context,
-    policy: ControlPolicy,
-    events: crate::control_events::EventBus,
-    log: Option<studyfrog_logging::LogHandle>,
-) -> Option<WindowControl> {
-    use crate::control_conn::ConnCtx;
-    use crate::control_socket::{bind, publish, serve};
-    let p = crate::runtime::paths()?;
-    let now = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| i64::try_from(d.as_millis()).unwrap_or(0));
-    let bound = bind(&p.run)
-        .and_then(|(l, ep)| Ok((l, ep.clone(), publish(&p.run, "window", None, now, &ep)?)));
-    let (listener, endpoint, guard) = match bound {
-        Ok(b) => b,
-        Err(e) => {
-            eprintln!("studyfrog: the control socket is not served: {e}");
-            return None;
-        }
-    };
-    let tree = tree::slot_new();
-    ctx.add_plugin(tree::TreePlugin { slot: tree.clone() });
-    let (inbox, jobs) = std::sync::mpsc::channel();
-    let repaint = ctx.clone();
-    let wake: crate::control_conn::Wake = std::sync::Arc::new(move || repaint.request_repaint());
-    let logs = Some(p.logs.clone());
-    let ctx = ConnCtx {
-        inbox,
-        wake,
-        logs: logs.clone(),
-        wait: crate::cli::pause,
-        events: Some(events),
-        scope: None,
-        log,
-    };
-    serve(listener, ctx.clone(), endpoint.token.clone());
-    Some(WindowControl {
-        jobs,
-        pending: None,
-        policy,
-        logs,
-        ctx: Some(ctx),
-        guard: Some(guard),
-        tree: Some(tree),
-        ui: None,
-    })
 }

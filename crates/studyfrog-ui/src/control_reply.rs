@@ -7,9 +7,10 @@ use crate::control_cmd::calendar::CalendarCmd;
 use crate::control_cmd::ollama::OllamaCmd;
 use crate::control_cmd::{Command, HomeworkCmd, StackCmd};
 use crate::control_help::help_json;
-use crate::control_parts::shown_rows;
-use crate::control_state::{notices_json, state_json, ulid};
+use crate::control_state::{notices_json, state_json};
 use crate::state::{Notice, NoticeKind, State};
+
+use reads::{query_result, stack_settings};
 
 pub mod appearance;
 pub mod board;
@@ -23,6 +24,7 @@ pub mod panels;
 pub mod pdf;
 pub mod report_tabs;
 pub mod reports;
+mod reads;
 pub mod tooltip;
 pub mod ui;
 pub mod wizard;
@@ -43,32 +45,6 @@ pub fn err_line(id: &Value, error: &str) -> String {
 /// A line that is not an answer: a log entry while following the log.
 pub fn event_line(event: &str, data: Value) -> String {
     json!({"event": event, "data": data}).to_string()
-}
-
-fn query_result(state: &State, text: &str) -> Result<Value, String> {
-    if let Some(e) = &state.library.query_error {
-        return Err(format!("query error at column {}: {}", e.column, e.message));
-    }
-    Ok(json!({
-        "query": text,
-        "count": state.library.shown.len(),
-        "rows": shown_rows(state, MAX_QUERY_ROWS),
-    }))
-}
-
-fn stack_settings(state: &State, folder: &str) -> Result<Value, String> {
-    let folder = folder.trim_matches('/');
-    let row = state
-        .vault
-        .as_ref()
-        .and_then(|v| v.overview.stacks.iter().find(|s| s.folder == folder))
-        .ok_or_else(|| format!("no stack in folder {folder}"))?;
-    Ok(json!({
-        "uid": ulid(row.uid), "folder": row.folder, "title": row.title,
-        "scheduler": row.scheduler.map(|s| format!("{s:?}").to_lowercase()),
-        "daily_new_limit": row.daily_new_limit, "daily_review_limit": row.daily_review_limit,
-        "subjects": row.subjects,
-    }))
 }
 
 /// An error the command raised: a new notice that reports a failure.
