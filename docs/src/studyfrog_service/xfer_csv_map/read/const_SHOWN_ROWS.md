@@ -1,13 +1,13 @@
-# `decode`
+# `SHOWN_ROWS`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_service`
-- **Source:** `src/xfer_csv_map.rs:34`
+- **Source:** `src/xfer_csv_map/read.rs:13`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The text of the bytes: UTF-8 (a leading mark removed), or Latin-1 when forced or when the bytes are not UTF-8.
+How many rows the dialog shows.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `SHOWN_ROWS`
+# `FRONT`
 
 - **Kind:** const
 - **Crate:** `studyfrog_service`
-- **Source:** `src/xfer_csv_map.rs:15`
-- **Visibility:** `pub`
+- **Source:** `src/xfer_csv_map/words.rs:4`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-How many rows the dialog shows.
+The words that name the front column.
 
 ## Notes
 
