@@ -17,6 +17,7 @@ use crate::session::{ServiceError, VaultInfo, VaultSession, vault_info};
 
 pub use self::plan::{plan_run_formats, run_formats_of};
 
+pub mod convert;
 mod plan;
 
 /// Whether the comparison is on for the deck at `folder`. Off when the file is missing, unreadable or invalid.

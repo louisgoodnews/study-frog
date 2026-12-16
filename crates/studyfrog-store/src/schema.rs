@@ -11,6 +11,7 @@ use crate::schema_diary::V23;
 use crate::schema_early::{V2, V3};
 use crate::schema_exam::V25;
 use crate::schema_exam_plan::V35;
+use crate::schema_fit::V41;
 use crate::schema_focus::V26;
 use crate::schema_format::V38;
 use crate::schema_homework::V29;
@@ -123,5 +124,10 @@ pub const MIGRATIONS: &[Migration] = &[
         version: 40,
         name: "format comparison: run formats, kinds and delayed recall",
         sql: V40,
+    },
+    Migration {
+        version: 41,
+        name: "card and question conversion: conversion log and item format",
+        sql: V41,
     },
 ];

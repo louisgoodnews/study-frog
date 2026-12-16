@@ -2,7 +2,7 @@
 id: STORY-0329
 type: story
 title: "Convert a card into a question and a question into a card during a rehearsal, and report on format fit"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 epic: EPIC-082
@@ -55,3 +55,28 @@ its own item once the data exists.
 - A converted card keeps its answer text as the question's reference answer. The conversion does not ask for a new one.
 - The best-fit suggestion first appears in the creation menu when the content is too long for the chosen format.
 - It also appears at the end of a run, when a converted item performs better than its native form and familiarity does not explain the difference.
+
+### Progress (slice 1, data and report)
+
+- Done in this slice: `studyfrog_core::convert` converts a card into a question and back, keeping the answer text as
+  the reference answer and the item's identity; `studyfrog_store` migration V41 adds the conversion log
+  (`format_conversion`) and an item format on outcomes (`format_outcome.item_format`); the service logs each conversion
+  with its item, both formats and the run (`format_compare::convert`); `studyfrog_report::format_fit` gives first-try
+  accuracy per format with its sample size, and no comparison below `MIN_ARM_SAMPLE`.
+- Decision: the format-fit report keys on the item's card or question format, stored with the outcome. It does not
+  reuse the STORY-0260 presentation format (flip, type, cloze, match), which is what an item is shown in, not what
+  it is. The outcome logging is the same `insert_outcome_row` path. See DEC-0073.
+
+### Remaining work
+
+- Rehearsal UI: convert a card or question during a run and continue with the converted item (acceptance criterion 1).
+- The run engine must pass the item's current format into `OutcomeRow.item_format` when it rates; this slice only
+  adds the field, so the report is empty until the run logs it.
+- Persist the conversion to the Markdown item file (the `???` card or question body) and keep the item in place in its
+  arena; this slice converts the in-memory item and logs it.
+- Reversibility: a question's `accepted` answers, `rubric` and `min_score` have no place on a card and are dropped when
+  it converts back. Keep them (for example, in the conversion log or a sidecar) so the round trip is lossless.
+- The creation-menu suggestion of a better-fit format when content is too long (decision 2).
+- The end-of-run suggestion when a converted item outperforms its native form and familiarity does not explain it
+  (decision 3).
+- Per-item format-fit view on the item page (the report function exists; no screen yet).
