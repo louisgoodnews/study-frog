@@ -1,6 +1,7 @@
 //! Moves the case-study setup on to its next step, once the current one is answered.
 
-use super::{CaseUi, options_of};
+use super::CaseUi;
+use super::load::options_of;
 
 /// Moves the case-study setup to the next case, wrapping round to the first.
 pub(super) fn next(cs: CaseUi) -> CaseUi {

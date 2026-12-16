@@ -3,6 +3,7 @@
 use studyfrog_core::uid::Uid;
 use studyfrog_md::doc::Doc;
 use studyfrog_service::create_more::NewKind;
+use studyfrog_service::document::LoadedDoc;
 
 /// Data of the rehearsal edit modal dialog.
 #[derive(Debug, Clone, PartialEq)]

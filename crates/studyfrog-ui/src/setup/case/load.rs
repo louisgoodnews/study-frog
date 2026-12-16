@@ -61,7 +61,7 @@ pub(super) fn loaded(cs: CaseUi, result: Result<Vec<(Uid, CaseStudyItem)>, Strin
 }
 
 /// The number of options of the case at `idx`, or zero when there is no such case.
-fn options_of(cases: &[(Uid, CaseStudyItem)], idx: usize) -> usize {
+pub(super) fn options_of(cases: &[(Uid, CaseStudyItem)], idx: usize) -> usize {
     cases.get(idx).map_or(0, |(_, c)| c.options.len())
 }
 
