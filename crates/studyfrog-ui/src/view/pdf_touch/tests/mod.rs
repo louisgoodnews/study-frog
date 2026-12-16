@@ -1,4 +1,7 @@
+use super::gesture::{pinch_percent, shifted_offset};
+use super::touch_layout::min_height;
 use super::*;
+use eframe::egui::Vec2;
 
 #[test]
 fn touch_layout_raises_a_short_control_to_44_points() {
