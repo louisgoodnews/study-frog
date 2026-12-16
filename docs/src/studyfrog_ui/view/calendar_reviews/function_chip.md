@@ -1,0 +1,15 @@
+# `chip`
+
+- **Kind:** function
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/view/calendar_reviews.rs:59`
+- **Visibility:** private
+
+## Purpose
+
+Draws one review chip on a day cell, shaded more while hovered, and returns its response.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

@@ -1,0 +1,15 @@
+# `where_it_is`
+
+- **Kind:** function
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/view/agent_servers.rs:22`
+- **Visibility:** private
+
+## Purpose
+
+Describes how an MCP server is reached: the command it starts, or its network address.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

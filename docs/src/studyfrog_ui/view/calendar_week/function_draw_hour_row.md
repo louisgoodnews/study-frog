@@ -1,0 +1,15 @@
+# `draw_hour_row`
+
+- **Kind:** function
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/view/calendar_week.rs:129`
+- **Visibility:** private
+
+## Purpose
+
+Draws one hour row of the week grid: its time label and the cell for each day.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.
