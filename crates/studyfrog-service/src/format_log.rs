@@ -70,6 +70,7 @@ pub fn log_rating(
                 run: Some(run),
                 latency_ms: timing.map(|t| t.latency_ms),
                 due_ms,
+                item_format: None,
                 now_ms: now.0,
             },
         );
@@ -88,6 +89,7 @@ pub fn log_rating(
                 run: Some(run),
                 latency_ms: timing.map(|t| t.latency_ms),
                 due_ms: None,
+                item_format: None,
                 now_ms: now.0,
             },
         )?;
