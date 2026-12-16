@@ -2,9 +2,9 @@
 
 use crate::import_ui::ImportOutcome;
 
+// The largest payload is a rare save or import outcome; boxing it would change every call site.
 /// Import and picture messages.
 #[derive(Debug, Clone, PartialEq)]
-// The largest payload is a rare save or import outcome; boxing it would change every call site.
 #[allow(clippy::large_enum_variant)]
 pub enum MsgImport {
     /// The path of the file to import changed.

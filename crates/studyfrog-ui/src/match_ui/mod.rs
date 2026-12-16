@@ -1,21 +1,25 @@
 //! Match Mode UI state, effects, and message handling logic (EPIC-075, Increment 1).
 //!
 //! Complies with Invariant P1: zero inherent impl blocks; all domain logic in free functions.
+//!
+//! The state and message types are here; `update` and `round` handle the messages.
 
-use studyfrog_rehearsal::match_debrief::{MatchAttemptLog, MatchDebrief, new_attempt_log};
-use studyfrog_rehearsal::match_mode::{MatchModeSession, match_session_new};
+use studyfrog_rehearsal::match_debrief::{MatchAttemptLog, MatchDebrief};
+use studyfrog_rehearsal::match_mode::MatchModeSession;
 use studyfrog_service::match_entries::MatchPairEntry;
 use studyfrog_service::match_pairs::MatchFilter;
 use studyfrog_service::match_run::MatchRound;
 
-use crate::effect::Effect;
-use crate::state::State;
-
 pub(crate) mod debrief;
 mod fixtures;
 mod load;
+mod round;
+mod update;
 
 pub use fixtures::{default_match_pairs, new_match_ui};
+pub use round::handle_restart;
+pub(crate) use update::empty_match_ui;
+pub use update::{request_load, update};
 
 pub use debrief::handle_select_tile;
 
@@ -112,126 +116,4 @@ pub enum MatchMsg {
     RoundRecorded(Result<(), String>),
     /// Leave match mode screen.
     Leave,
-}
-
-pub(crate) fn empty_match_ui(
-    stack_path: Option<String>,
-    filter: MatchFilter,
-    loading: bool,
-) -> MatchUiState {
-    MatchUiState {
-        session: match_session_new(&[], 0, 0),
-        stack_path,
-        filter,
-        pair_count: DEFAULT_PAIR_COUNT,
-        pool: Vec::new(),
-        pairs_source: Vec::new(),
-        entry_pool: Vec::new(),
-        round_entries: Vec::new(),
-        attempt_log: new_attempt_log(),
-        debrief: None,
-        round_seq: 0,
-        loading,
-        error: None,
-        high_score: 0,
-        recorded: false,
-    }
-}
-
-/// Request loading real vault entries when entering `Screen::Match`.
-pub fn request_load(state: &mut State) -> Vec<Effect> {
-    let (stack_folder, filter) = match state.match_state.as_deref_mut() {
-        Some(ms) => {
-            ms.loading = true;
-            ms.error = None;
-            (ms.stack_path.clone(), ms.filter)
-        }
-        None => {
-            state.match_state = Some(Box::new(empty_match_ui(None, MatchFilter::DueFirst, true)));
-            (None, MatchFilter::DueFirst)
-        }
-    };
-    vec![Effect::Match(MatchEffect::LoadEntries {
-        stack_folder,
-        filter,
-    })]
-}
-
-/// Restarts the match drill using the existing round's pairs with a fresh shuffle.
-pub fn handle_restart(state: &mut MatchUiState, now_ms: u32, seed: u64) {
-    debrief::reset_round_tracking(state);
-    state.round_seq = state.round_seq.wrapping_add(1);
-    let mixed = seed ^ state.round_seq.wrapping_mul(0x9e37_79b9_7f4a_7c15);
-    state.session = match_session_new(&state.pairs_source, now_ms, mixed);
-}
-
-fn apply_round_action(ms: &mut MatchUiState, msg: &MatchMsg, now_ms: u32, seed: u64) {
-    match msg {
-        MatchMsg::NewRound => load::deal_from_pool(ms, now_ms, seed),
-        MatchMsg::SelectTile(idx) => handle_select_tile(ms, *idx, now_ms),
-        MatchMsg::Restart => handle_restart(ms, now_ms, seed),
-        MatchMsg::SetPairCount(c) => {
-            ms.pair_count = if *c <= 4 {
-                4
-            } else if *c <= 6 {
-                6
-            } else {
-                8
-            };
-            load::deal_from_pool(ms, now_ms, seed);
-        }
-        _ => {}
-    }
-}
-
-/// Top-level update handler for `Msg::Match`.
-pub fn update(state: &mut State, msg: MatchMsg) -> Vec<Effect> {
-    let now_ms = (state.now * 1000.0) as u32;
-    let seed = (state.wall_ms as u64) ^ ((now_ms as u64) << 16);
-    let mut fx = Vec::new();
-    match msg {
-        MatchMsg::Leave => state.screen = crate::state::Screen::Home,
-        MatchMsg::DrillMissed => return debrief::drill_missed(state),
-        MatchMsg::Start(pairs) => {
-            state.match_state = Some(Box::new(new_match_ui(pairs, now_ms, seed)));
-            state.screen = crate::state::Screen::Match;
-        }
-        MatchMsg::StartFromVault => {
-            state.screen = crate::state::Screen::Match;
-            fx = request_load(state);
-        }
-        MatchMsg::PairsLoaded(res) => load::apply_pairs_loaded(state, res, now_ms, seed),
-        MatchMsg::EntriesLoaded(res) => load::apply_entries_loaded(state, res, now_ms, seed),
-        MatchMsg::SetScope(stack_folder) => {
-            state
-                .match_state
-                .get_or_insert_with(|| Box::new(empty_match_ui(None, MatchFilter::DueFirst, true)))
-                .stack_path = stack_folder;
-            fx = request_load(state);
-        }
-        MatchMsg::SetFilter(filter) => {
-            state
-                .match_state
-                .get_or_insert_with(|| Box::new(empty_match_ui(None, filter, true)))
-                .filter = filter;
-            fx = request_load(state);
-        }
-        MatchMsg::SetPairCount(_)
-        | MatchMsg::NewRound
-        | MatchMsg::SelectTile(_)
-        | MatchMsg::Restart => {
-            if let Some(ref mut ms) = state.match_state {
-                apply_round_action(ms, &msg, now_ms, seed);
-                if matches!(msg, MatchMsg::SelectTile(_)) {
-                    fx.extend(debrief::record_effect(ms, state.wall_ms).map(Effect::Match));
-                }
-            }
-        }
-        MatchMsg::RoundRecorded(res) => {
-            if let (Err(e), Some(ms)) = (res, state.match_state.as_deref_mut()) {
-                ms.error = Some(format!("The round was not saved: {e}"));
-            }
-        }
-    }
-    fx
 }
