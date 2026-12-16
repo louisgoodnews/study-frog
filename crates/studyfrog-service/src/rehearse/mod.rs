@@ -10,5 +10,5 @@ pub use crate::rating_timing::RatingTiming;
 
 pub use self::context::{StepContext, step_context};
 pub use self::lifecycle::{begin_run, is_over, recover_runs, start_run};
-pub(crate) use self::rating::{rate_item, rate_item_in};
+pub(crate) use self::rating::rate_item;
 pub use self::record::record_step;
