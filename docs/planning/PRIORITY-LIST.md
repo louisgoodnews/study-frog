@@ -94,5 +94,6 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 86 | [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) | Help: panels and content should expand in X, with more padding from the scrollbar | task | medium | - | in-progress | - |
 | 87 | [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) | Home: the 'first steps' panel should expand in X | task | medium | - | in-progress | - |
 | 88 | [TASK-0383](issues/tasks/TASK-0383-world-capitals-debugging-vault.md) | Add a world-capitals debugging vault: cards, questions, notes, aliases and references | task | medium | - | in-progress | - |
-| 89 | [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) | Node-based visual prompt editor built from the prompt library | epic | low | - | backlog | - |
-| 90 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
+| 89 | [TASK-0385](issues/tasks/TASK-0385-graph-layout-step-over-budget-profile-and-fix.md) | Graph layout step over its 8 ms budget on the reference machine: profile, then fix | task | medium | - | ready | - |
+| 90 | [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) | Node-based visual prompt editor built from the prompt library | epic | low | - | backlog | - |
+| 91 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
