@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [tooling]
 created: 2026-12-03
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # GAP-009: 447 source files are over the 150-line limit
@@ -213,3 +213,12 @@ command and fails on Windows (that file is unchanged). `scripts/check.sh` was no
 ## Scope (2026-12-07, updated 2026-12-15)
 
 Not a release blocker. The owner moved the remaining work to after the release. Progress: the rehearsal slice (PR #17) and the report slice (PR #18) are merged. Store slice merged (PR #21, `4df76b66`). Service slice started: two files (`classroom_group`, `classroom_turns`) merged in PR #25. Still open: 406 files over the limit (`studyfrog-ui` 318, `studyfrog-service` 88).
+
+## Progress (2026-12-16, GAP-009 integration merged to main)
+
+The 12 GAP-009 batches are merged into `main` (head `0cb7bf82`, full gate passed). Over-limit tracked `.rs` files are 279,
+matching the 279 `lines` entries in `scripts/source/baseline.txt` (down from 406 on 2026-12-15). The batches split the
+`studyfrog-ui` and `studyfrog-service` files that blocked the GAP-010 slices; the stale `doc`, `page` and `lines` entries
+for the moved files are removed. The `studyfrog-ui` literal ratchet (`scripts/i18n/literal-baseline.txt`) records the
+files the splits created at their current counts; the total stays 1,668. Remaining work: the 279 `lines` entries, mostly
+in `studyfrog-ui` (225) and `studyfrog-service` (54). Status stays `planned` until the acceptance condition holds.

@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [tooling]
 created: 2026-12-03
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # GAP-010: 2,534 top-level items have no doc comment or source page
@@ -51,3 +51,8 @@ Crate done: `studyfrog-achieve` (1 `doc` entry before, 0 after; `stats_of` docum
 had one entry each and are the next candidates. Remaining `doc` entries in the workspace: 2142
 (`page` entries: 2142). Gate: `cargo test`, `cargo clippy -D warnings` and `cargo fmt --check` for the
 crate, and `scripts/source/check_source.py`, pass on Windows; the Linux gate was not run.
+
+## Progress (2026-12-16, GAP-010 after the GAP-009 merge)
+
+`scripts/source/baseline.txt` has 1,345 `doc` entries and 1,345 `page` entries, down from 2,142 on 2026-12-07. The remaining undocumented items are still listed, and their slices were blocked by the 150-line limit until the split
+landed. Re-running the documentation slices on the new layout is the next step. Status stays `planned`.
