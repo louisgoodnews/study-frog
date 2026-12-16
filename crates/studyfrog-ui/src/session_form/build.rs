@@ -1,6 +1,6 @@
 //! Building a session form: a blank form for a new session, or the form of a session that exists.
 
-use studyfrog_calendar::session::{EventKind, Ends, Repeat, Session};
+use studyfrog_calendar::session::{Ends, EventKind, Repeat, Session};
 use studyfrog_core::civil::{Date, format_date, format_minute};
 
 use super::types::{EndsKind, RepeatKind, SessionForm};

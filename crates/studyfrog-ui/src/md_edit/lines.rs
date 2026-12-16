@@ -30,7 +30,12 @@ fn marker_len(chars: &[char], start: usize, prefix: &str, numbered: bool) -> Opt
 }
 
 /// Add the marker to every line the selection touches, or remove it when all of them have it.
-pub(super) fn prefix_lines(chars: &[char], sel: (usize, usize), prefix: &str, numbered: bool) -> Edited {
+pub(super) fn prefix_lines(
+    chars: &[char],
+    sel: (usize, usize),
+    prefix: &str,
+    numbered: bool,
+) -> Edited {
     let (a, b) = clamp(chars, sel);
     let starts = line_starts(chars, (a, b));
     let existing: Vec<Option<usize>> = starts

@@ -2,9 +2,9 @@
 
 use studyfrog_core::uid::Uid;
 
+use super::types::RehearsalEditEffect;
 use crate::effect::Effect;
 use crate::state::State;
-use super::types::RehearsalEditEffect;
 
 /// Add the draft comment to the item and ask the disk to store it; nothing is added when the draft is empty.
 pub(super) fn submit_comment(state: &mut State, uid: Uid) -> Vec<Effect> {

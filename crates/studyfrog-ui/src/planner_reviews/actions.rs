@@ -4,11 +4,11 @@ use studyfrog_core::civil::{date_to_days, parse_date};
 use studyfrog_core::uid::Uid;
 use studyfrog_service::review_plan::Moved;
 
+use super::load::reload;
+use super::move_to::move_to;
 use crate::effect::Effect;
 use crate::msg::MsgBrowse;
 use crate::state::{Notice, NoticeKind, Screen, Selection, State};
-use super::load::reload;
-use super::move_to::move_to;
 
 /// Set the notice the user sees, of the given kind and text.
 pub(super) fn notice(state: &mut State, kind: NoticeKind, text: String) {

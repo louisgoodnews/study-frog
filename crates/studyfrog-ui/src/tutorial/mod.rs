@@ -9,9 +9,9 @@ mod progress;
 /// The tutorial's first steps.
 mod steps;
 
-pub use progress::{current, facts, met, offered, sync};
-pub(crate) use flow::{answered_in_place, apply};
 pub use flow::update;
+pub(crate) use flow::{answered_in_place, apply};
+pub use progress::{current, facts, met, offered, sync};
 pub use steps::FIRST_STEPS;
 
 /// What a step waits for.

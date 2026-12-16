@@ -5,8 +5,8 @@ mod item;
 mod stack;
 mod summary;
 
-use studyfrog_agent::mcp_types::{McpRegistry, McpResourceTemplate, register_resource};
 use crate::mcp_vault::VaultCtx;
+use studyfrog_agent::mcp_types::{McpRegistry, McpResourceTemplate, register_resource};
 
 pub(crate) use item::find_item;
 pub(crate) use stack::find_stack;

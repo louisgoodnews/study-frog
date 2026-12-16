@@ -10,18 +10,18 @@ use eframe::egui;
 
 use crate::control_cmd::{ControlPolicy, Request};
 use crate::control_conn::Job;
-pub mod tree;
-pub mod ui;
 mod begin;
 mod listen;
-pub use listen::window_control_new;
-use begin::start;
+pub mod tree;
+pub mod ui;
 use crate::control_engine::log_failure;
 use crate::control_reply::{err_line, ok_line, result_for};
 use crate::effect::Effect;
 use crate::model::{Model, apply};
 use crate::msg::Msg;
 use crate::state::Notice;
+use begin::start;
+pub use listen::window_control_new;
 
 /// Frames a command may wait for the worker before it is answered with what is there.
 pub const MAX_FRAMES: u32 = 600;

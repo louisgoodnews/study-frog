@@ -4,5 +4,6 @@ mod columns;
 
 pub use cell::cell;
 pub use columns::{
-    COLUMNS, Column, DEFAULT_COLUMNS, column_field, column_label, columns_from_text, columns_to_text,
+    COLUMNS, Column, DEFAULT_COLUMNS, column_field, column_label, columns_from_text,
+    columns_to_text,
 };

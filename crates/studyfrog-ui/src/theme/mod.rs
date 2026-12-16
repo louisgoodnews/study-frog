@@ -15,8 +15,8 @@ use studyfrog_core::appearance::Accent;
 
 pub use colour::{blend, tint};
 pub(crate) use egui_style::visuals;
-pub use lookup::{look_of, palette, palette_of, palette_with};
 pub(crate) use lookup::set_look;
+pub use lookup::{look_of, palette, palette_of, palette_with};
 pub use metrics::{GAP_ITEM, GAP_SECTION, GAP_TIGHT, MIN_TARGET, PAD_CARD};
 
 /// The colours of one theme.

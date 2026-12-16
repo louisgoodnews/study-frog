@@ -63,7 +63,15 @@ pub(super) fn exported(state: &mut State, result: Result<String, String>) {
 /// Show the result of writing a sample file: its path, or why it failed.
 pub(super) fn example_saved(state: &mut State, result: Result<String, String>) {
     match result {
-        Ok(path) => say(state, format!("Saved the example to {path}."), NoticeKind::Info),
-        Err(e) => say(state, format!("Could not save the example: {e}"), NoticeKind::Error),
+        Ok(path) => say(
+            state,
+            format!("Saved the example to {path}."),
+            NoticeKind::Info,
+        ),
+        Err(e) => say(
+            state,
+            format!("Could not save the example: {e}"),
+            NoticeKind::Error,
+        ),
     }
 }

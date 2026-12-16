@@ -7,9 +7,9 @@ mod args;
 mod clock;
 mod engine;
 mod headless;
-mod socket;
 #[cfg(unix)]
 mod runner;
+mod socket;
 
 pub use args::{ControlArgs, parse_control_args};
 pub use clock::system_clock;

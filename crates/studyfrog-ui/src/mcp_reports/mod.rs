@@ -2,7 +2,9 @@
 //! `analytics_get_report` and `forecast_simulate_workload`, all computed by the same service as the
 //! Reports screen. Read-only.
 
-use studyfrog_agent::mcp_types::{McpRegistry, McpResourceTemplate, McpTool, register_resource, register_tool};
+use studyfrog_agent::mcp_types::{
+    McpRegistry, McpResourceTemplate, McpTool, register_resource, register_tool,
+};
 
 use crate::mcp_vault::{VaultCtx, read_only};
 

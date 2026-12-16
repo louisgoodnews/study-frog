@@ -6,8 +6,8 @@ mod lines;
 
 use studyfrog_md::hue::{Hue, span_open};
 
-use inline::wrap;
 pub(crate) use inline::clamp;
+use inline::wrap;
 use lines::prefix_lines;
 
 /// A formatting command.

@@ -9,9 +9,9 @@ mod apply;
 mod moves;
 mod reads;
 
-pub use reads::{sync, sync_data};
 use apply::apply;
 use moves::stack_moved;
+pub use reads::{sync, sync_data};
 
 use crate::effect::{Effect, EffectVault};
 

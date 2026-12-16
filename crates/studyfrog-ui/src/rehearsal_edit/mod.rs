@@ -7,9 +7,9 @@ mod load;
 mod save;
 mod types;
 
-use save::save_edit;
 use comments::submit_comment;
 use load::{doc_loaded, edit_saved, open_edit};
+use save::save_edit;
 
 use crate::effect::Effect;
 use crate::modal::Modal;

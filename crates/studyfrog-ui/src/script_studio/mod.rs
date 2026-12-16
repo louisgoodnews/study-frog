@@ -8,7 +8,10 @@ mod tabs;
 use std::path::PathBuf;
 
 pub use files::{discover_scripts, open_script, resolve_app_scripts, save_active_script};
-pub use tabs::{active_tab, active_tab_mut, close_tab, new_tab, select_tab, set_active_code, studio_new, tab_new};
+pub use tabs::{
+    active_tab, active_tab_mut, close_tab, new_tab, select_tab, set_active_code, studio_new,
+    tab_new,
+};
 
 /// A script open in an editor tab.
 #[derive(Debug, Clone, PartialEq, Eq)]

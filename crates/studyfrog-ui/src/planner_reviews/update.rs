@@ -2,12 +2,12 @@
 
 use studyfrog_core::civil::{date_from_days, format_date};
 
-use crate::effect::{Effect, EffectVault};
-use crate::state::{NoticeKind, State};
 use super::actions::{confirm, moved, notice, open_stack};
 use super::load::reload;
 use super::move_to::move_to;
 use super::types::{MoveForm, ReviewEffect, ReviewMsg};
+use crate::effect::{Effect, EffectVault};
+use crate::state::{NoticeKind, State};
 
 /// Handle a message about the planned reviews. Every change is applied in place by [`apply`].
 pub fn update(state: &mut State, msg: ReviewMsg) -> Vec<Effect> {

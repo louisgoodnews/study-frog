@@ -3,10 +3,10 @@
 use studyfrog_agent::provider::{Message, Role, may_send};
 use studyfrog_service::prompts::{PROMPTS, prompt_with, run_message};
 
+use super::types::Attachment;
 use crate::agent_types::{ChatPurpose, selected_provider};
 use crate::effect::{Effect, EffectAssistant};
 use crate::state::State;
-use super::types::Attachment;
 
 /// The system prompt that every prompt run sends with its messages.
 const SYSTEM: &str = "You are a careful assistant that follows the user's instructions exactly.";

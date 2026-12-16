@@ -6,7 +6,8 @@ use studyfrog_script::log_stream::StreamKind;
 
 use crate::console_ui::{ConsoleMsg, EntryKind};
 use crate::script_studio::{
-    close_tab, discover_scripts, new_tab, open_script, save_active_script, select_tab, set_active_code,
+    close_tab, discover_scripts, new_tab, open_script, save_active_script, select_tab,
+    set_active_code,
 };
 use crate::state::State;
 

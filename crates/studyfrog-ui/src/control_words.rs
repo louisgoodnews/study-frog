@@ -9,19 +9,19 @@ pub mod calendar;
 pub mod diary;
 pub mod help;
 pub mod homework;
+mod logs;
 pub mod ollama;
 pub mod panels;
 pub mod pdf;
+mod rehearsal;
 pub mod reports;
+mod screens;
 pub mod ui;
 pub mod wizard;
-mod logs;
-mod rehearsal;
-mod screens;
+use crate::transfer_types::Format;
 pub use logs::logs_query;
 use rehearsal::rehearse;
 pub use screens::screen_by_name;
-use crate::transfer_types::Format;
 
 /// The export format a word names: json, toml, ron, csv or markdown.
 fn format_named(word: &str) -> Result<Format, String> {

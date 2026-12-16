@@ -5,11 +5,11 @@ use studyfrog_service::prompts::{csv_of_reply, problem_of_reply};
 use studyfrog_service::xfer_adapters::CSV_LAYOUT;
 use studyfrog_service::xfer_csv_map::ai_message;
 
+use super::flow::failed;
 use crate::effect::Effect;
 use crate::prompts_ui::PromptsEffect;
 use crate::state::State;
 use crate::transfer_ui::{Tab, TransferMsg};
-use super::flow::failed;
 
 /// Start the import of the CSV block in the answer, or say why there is none.
 pub(super) fn import_reply(state: &mut State) -> Vec<Effect> {

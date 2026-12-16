@@ -8,9 +8,9 @@ use crate::control_cmd::{EditTarget, ItemCmd, NewItemArgs};
 use crate::library_bulk::BulkMsg;
 use crate::library_ui::LibraryMsg;
 use crate::modal_types::{Field, ModalMsg};
-use crate::msg::{EditAction, Msg};
 use crate::msg::MsgBrowse;
 use crate::msg::MsgEditor;
+use crate::msg::{EditAction, Msg};
 use crate::state::State;
 
 use super::{Plan, resolve_item, resolve_stack};

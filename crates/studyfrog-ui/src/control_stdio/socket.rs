@@ -9,7 +9,10 @@ use super::clock::wall_ms;
 
 /// Bind the control socket under the run folder, publish it for `vault`, and serve it. `None` when it
 /// cannot be bound (the reason is printed to standard error).
-pub(super) fn serve_socket(ctx: &ConnCtx, vault: Option<&str>) -> Option<crate::control_socket::ControlGuard> {
+pub(super) fn serve_socket(
+    ctx: &ConnCtx,
+    vault: Option<&str>,
+) -> Option<crate::control_socket::ControlGuard> {
     use crate::control_socket::{bind, publish, serve};
     let run: PathBuf = paths()?.run;
     let bound = bind(&run).and_then(|(l, ep)| {

@@ -3,10 +3,10 @@
 use studyfrog_core::civil::date_to_days;
 use studyfrog_core::uid::Uid;
 
+use super::types::ReviewEffect;
 use crate::effect::Effect;
 use crate::planner::{Planner, grid_of};
 use crate::state::State;
-use super::types::ReviewEffect;
 
 /// Whether the calendar shows the planned reviews.
 pub fn shown(state: &State) -> bool {

@@ -13,8 +13,8 @@ use crate::theme::{palette_of, tint};
 mod toolbar;
 mod wires;
 
-pub use wires::{distance_to_path, wire_path};
 use toolbar::draw_toolbar;
+pub use wires::{distance_to_path, wire_path};
 use wires::{wire, wire_at};
 
 /// The height of the drawing area, in points.

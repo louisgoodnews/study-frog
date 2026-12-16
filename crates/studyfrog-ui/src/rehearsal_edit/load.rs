@@ -4,11 +4,11 @@ use studyfrog_core::uid::Uid;
 use studyfrog_rehearsal::input::Action;
 use studyfrog_service::document::LoadedDoc;
 
+use super::types::RehearsalEditEffect;
 use crate::effect::{Effect, EffectRehearsal};
 use crate::modal::Modal;
 use crate::rehearsal_edit_doc::from_loaded;
 use crate::state::{Notice, NoticeKind, State};
-use super::types::RehearsalEditEffect;
 
 /// Pause a running rehearsal, then ask for the item's document to edit.
 pub(super) fn open_edit(state: &mut State, uid: Uid) -> Vec<Effect> {
