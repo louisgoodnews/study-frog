@@ -1,4 +1,4 @@
-# DEC-0071: The Preview tab gets an accessible name of its own, not the button
+# DEC-0072: The Preview tab gets an accessible name of its own, not the button
 
 - **Status:** accepted
 - **Date:** 2026-12-16
