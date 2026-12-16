@@ -1,13 +1,13 @@
-# `apply_import`
+# `insert_reviews`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/xfer_import.rs:162`
-- **Visibility:** `pub`
+- **Source:** `src/xfer_import/reviews.rs:15`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 
-Write the bundle: new items are created, duplicates are handled by `policy`, and nothing is written for items with errors.
+Store the reviews of `item` under `uid`, then rebuild its memory state from them.
 
 ## Notes
 

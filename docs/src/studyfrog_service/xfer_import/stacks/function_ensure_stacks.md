@@ -1,13 +1,13 @@
-# `ImportDone`
+# `ensure_stacks`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/xfer_import.rs:128`
-- **Visibility:** `pub`
+- **Source:** `src/xfer_import/stacks.rs:13`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
-What an import wrote.
+Create a stack file for each folder on the way to `folder` that does not have one yet.
 
 ## Notes
 

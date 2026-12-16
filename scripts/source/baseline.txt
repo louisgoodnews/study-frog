@@ -502,10 +502,6 @@ doc	crates/studyfrog-service/src/xfer_export.rs	files_under
 doc	crates/studyfrog-service/src/xfer_export.rs	in_scope
 doc	crates/studyfrog-service/src/xfer_export.rs	item_of
 doc	crates/studyfrog-service/src/xfer_files.rs	copy_files
-doc	crates/studyfrog-service/src/xfer_import.rs	doc_of
-doc	crates/studyfrog-service/src/xfer_import.rs	ensure_stacks
-doc	crates/studyfrog-service/src/xfer_import.rs	fresh_uid
-doc	crates/studyfrog-service/src/xfer_import.rs	insert_reviews
 doc	crates/studyfrog-service/src/xfer_layouts.rs	ANKI_LAYOUT
 doc	crates/studyfrog-service/src/xfer_layouts.rs	CSV_EXAMPLE
 doc	crates/studyfrog-service/src/xfer_layouts.rs	JSON_EXAMPLE
@@ -1968,7 +1964,6 @@ lines	crates/studyfrog-service/src/xfer_anki.rs	193
 lines	crates/studyfrog-service/src/xfer_convert.rs	208
 lines	crates/studyfrog-service/src/xfer_discover.rs	193
 lines	crates/studyfrog-service/src/xfer_export.rs	241
-lines	crates/studyfrog-service/src/xfer_import.rs	248
 lines	crates/studyfrog-service/src/xfer_obsidian.rs	219
 lines	crates/studyfrog-service/src/xfer_plan.rs	234
 lines	crates/studyfrog-service/tests/agent.rs	248
@@ -2827,10 +2822,6 @@ page	crates/studyfrog-service/src/xfer_export.rs	files_under
 page	crates/studyfrog-service/src/xfer_export.rs	in_scope
 page	crates/studyfrog-service/src/xfer_export.rs	item_of
 page	crates/studyfrog-service/src/xfer_files.rs	copy_files
-page	crates/studyfrog-service/src/xfer_import.rs	doc_of
-page	crates/studyfrog-service/src/xfer_import.rs	ensure_stacks
-page	crates/studyfrog-service/src/xfer_import.rs	fresh_uid
-page	crates/studyfrog-service/src/xfer_import.rs	insert_reviews
 page	crates/studyfrog-service/src/xfer_layouts.rs	ANKI_LAYOUT
 page	crates/studyfrog-service/src/xfer_layouts.rs	CSV_EXAMPLE
 page	crates/studyfrog-service/src/xfer_layouts.rs	JSON_EXAMPLE

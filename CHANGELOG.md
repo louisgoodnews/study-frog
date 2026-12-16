@@ -52,6 +52,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Changed
 - Changed: split `studyfrog-service` `xfer_csv_map.rs` into a module directory under the 150-line limit (`GAP-009`).
+- Changed: split `studyfrog-service` `xfer_import.rs` into a module directory under the 150-line limit (`GAP-009`).
 - Changed: the creation prompts (shared layout, English and German) ask the model to write one `#` line that names it before the CSV header; the CSV import reads past leading `#` lines (`xfer_csv::read_cards`, `tests/xfer_csv_comment.rs`).
 - The headless daemon (`studyfrog --control-stdio --daemon`) ends cleanly on SIGINT or SIGTERM instead of being killed mid-write (GAP-008, DEC-0068).
 - The Achievements "Global" filter tab is renamed "Vault-wide" (STORY-0319, DEC-0067).
