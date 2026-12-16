@@ -14,7 +14,7 @@ blocks: []
 relates_to: []
 duplicate_of: null
 references: []
-commits: [ee77430d, 0c178e13]
+commits: [ee77430d, 0c178e13, 3f09cf18]
 pull_requests: []
 labels: [ui, import, preview]
 created: 2026-12-15
@@ -68,6 +68,7 @@ Fixed on `fix/bug-0072-ctl-preview-label`: the Preview tab keeps its visible tex
 name `Preview pane` (`widget_info`, the same mechanism the codebase uses for other widgets), so the Preview
 button is the only widget labelled `Preview` and `ctl ui click Preview` opens the preview. The visible text
 and the tests' labels are unchanged. The new test `transfer_preview_label_ui.rs` checks the single label and
-that the click asks for the preview; it fails on the code before this change. A window check of
-`ctl ui click Preview` and the Preview pane's scrolling are still open: scrolling needs pointer input, which
-the CLI cannot send, so the item stays `in-progress`.
+that the click asks for the preview; it fails on the code before this change. Checked on 2026-12-16 in a running window (1600x900, scratch vault and scratch home): `ctl ui find Preview`
+lists one button, `ctl ui click Preview` opens the preview, and `ui tree` shows the Preview pane with its duplicate
+choices. Still open: the Preview pane's scrolling, which needs pointer input the CLI cannot send, so the item stays
+`in-progress`.
