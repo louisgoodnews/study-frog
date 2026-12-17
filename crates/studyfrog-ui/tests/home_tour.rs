@@ -77,3 +77,28 @@ fn the_sentence_stays_at_the_reading_measure() {
         "the tour sentence is {width} px wide, past the reading measure"
     );
 }
+
+#[test]
+fn the_sentence_starts_at_the_title_not_in_the_middle() {
+    let h = home_at(1600.0);
+    let left_of = |text: &str| {
+        h.query_all_by_role(Role::Label)
+            .find(|n| {
+                n.accesskit_node()
+                    .label()
+                    .or_else(|| n.accesskit_node().value())
+                    == Some(text.to_string())
+            })
+            .unwrap_or_else(|| panic!("{text} is on Home"))
+            .rect()
+            .min
+            .x
+    };
+    let title = left_of("New here? Take the first steps");
+    let intro = left_of(INTRO);
+    assert!(
+        (intro - title).abs() <= 1.0,
+        "the tour sentence starts {} px right of the title",
+        intro - title
+    );
+}
