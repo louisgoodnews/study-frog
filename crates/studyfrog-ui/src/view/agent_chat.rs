@@ -9,6 +9,7 @@ use crate::state::State;
 use crate::theme::{palette_of, tint};
 use crate::view::{home_hero, kit};
 
+/// Pushes an agent message onto the output.
 fn send(out: &mut Vec<Msg>, m: AgentMsg) {
     out.push(Msg::Agent(m));
 }

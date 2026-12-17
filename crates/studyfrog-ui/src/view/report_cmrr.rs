@@ -8,6 +8,7 @@ use crate::explorer_ui::ExplorerMsg;
 use crate::msg::Msg;
 use crate::view::report_rows::{DetailRow, detail_rows};
 
+/// Returns the labels of the report point that match the recommended, least-work and current retention, as a parenthesised suffix.
 fn marks(x: &CmrrPoint, r: &CmrrReport, current: f32) -> String {
     let near = |a: f32, b: f32| (a - b).abs() < 0.005;
     let mut m: Vec<&str> = Vec::new();
@@ -29,6 +30,7 @@ fn marks(x: &CmrrPoint, r: &CmrrReport, current: f32) -> String {
     }
 }
 
+/// Builds the detail rows of the retention report, one per point, with its label, bar fraction, daily time and details.
 fn rows(r: &CmrrReport, current: f32) -> Vec<DetailRow> {
     let most = r
         .points

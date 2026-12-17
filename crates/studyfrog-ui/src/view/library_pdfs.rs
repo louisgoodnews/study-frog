@@ -11,10 +11,12 @@ use crate::pdf_types::PdfMsg;
 use crate::state::State;
 use crate::view::kit;
 
+/// Pushes a PDF library message onto the output.
 fn send(out: &mut Vec<Msg>, m: LibraryMsg) {
     out.push(Msg::Pdf(PdfMsg::Library(m)));
 }
 
+/// Returns the page count of a PDF as words, or says that it cannot be read.
 fn pages_word(row: &PdfRow) -> String {
     match (&row.error, row.pages) {
         (Some(_), _) => "cannot be read".to_owned(),
@@ -22,6 +24,7 @@ fn pages_word(row: &PdfRow) -> String {
     }
 }
 
+/// Draws the rename field under a PDF row while that row is being renamed, with Rename and Cancel buttons.
 fn rename_row(state: &State, row: &PdfRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some((_, name)) = state
         .pdf_library
@@ -56,6 +59,7 @@ fn rename_row(state: &State, row: &PdfRow, ui: &mut egui::Ui, out: &mut Vec<Msg>
     }
 }
 
+/// Draws one PDF row with its name, page count and title, an open link and a rename button.
 fn row(state: &State, row: &PdfRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         kit::pill(ui, "pdf", crate::theme::palette_of(ui).accent);

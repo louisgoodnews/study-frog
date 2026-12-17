@@ -16,6 +16,7 @@ use crate::setup::games::{Phase2Kind, Phase2Msg, Phase2Session};
 use crate::state::State;
 use crate::view::kit;
 
+/// Pushes a phase-two game message onto the output.
 fn send(out: &mut Vec<Msg>, m: Phase2Msg) {
     out.push(Msg::Phase2(m));
 }

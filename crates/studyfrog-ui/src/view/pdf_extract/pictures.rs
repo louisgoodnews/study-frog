@@ -1,6 +1,7 @@
 //! The pictures section of the PDF extract panel: choose the pictures of the PDF to keep.
 use super::*;
 
+/// Draws the Pictures section of the PDF extract panel: buttons to save the page pictures and to take a region snapshot, and one occlusion card button per picture.
 pub(super) fn pictures(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.separator();
     ui.strong("Pictures");

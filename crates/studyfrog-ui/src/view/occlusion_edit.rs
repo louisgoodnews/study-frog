@@ -11,6 +11,7 @@ use crate::editor::Editor;
 use crate::msg::{EditAction, Msg};
 use crate::occlusion_ui::{relabel, remove};
 
+/// Pushes an edit that sets the occlusion of the item, or clears it when none is given.
 fn set(out: &mut Vec<Msg>, o: Option<Occlusion>) {
     out.push(Msg::Editor(MsgEditor::Edit(EditAction::Occlusion(o))));
 }
@@ -18,6 +19,7 @@ fn set(out: &mut Vec<Msg>, o: Option<Occlusion>) {
 mod canvas;
 use canvas::canvas;
 
+/// Converts a point on the picture into fractions of the picture's width and height, measured from its top left corner.
 fn unit(frame: egui::Rect, p: Pos2) -> (f32, f32) {
     (
         (p.x - frame.min.x) / frame.width(),
@@ -75,6 +77,7 @@ pub fn section(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     selected_row(o, id, ui, out);
 }
 
+/// Draws the row for the selected mask: how many masks there are, a label field and a button that deletes the selected mask.
 fn selected_row(o: &Occlusion, id: Id, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.weak(format!(
         "{} mask(s). Click one to label or delete it.",

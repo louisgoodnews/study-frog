@@ -36,6 +36,7 @@ pub(super) fn format_modified(mtime_ns: i64, now_ms: i64) -> String {
     }
 }
 
+/// Returns the folder entries to show: the saved list, or the entries built from the vault while that list is empty.
 fn effective_entries(state: &State) -> Vec<FolderEntry> {
     if state.folders.entries.is_empty()
         && let Some(v) = &state.vault

@@ -24,6 +24,7 @@ pub fn draw(state: &State, e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     linked_from(e, ui, out);
 }
 
+/// Collects the targets of the wiki links in the blocks without duplicates, looking inside quotes, lists and tables.
 fn wiki_targets(blocks: &[Block], into: &mut Vec<String>) {
     let spans = |spans: &[Span], into: &mut Vec<String>| {
         for s in spans {
@@ -48,6 +49,7 @@ fn wiki_targets(blocks: &[Block], into: &mut Vec<String>) {
     }
 }
 
+/// Draws the card listing the items that link to this item.
 fn linked_from(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     kit::section(ui, "Linked from");
     super::item_card(e, ui, |ui| {
@@ -71,6 +73,7 @@ fn linked_from(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Draws the card listing the wiki links written in the item's fields, each opening its target.
 fn links(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let mut targets = Vec::new();
     for f in &e.form.fields {

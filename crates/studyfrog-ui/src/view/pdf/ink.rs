@@ -10,6 +10,7 @@ use crate::pdf_ui::ink_types::{InkMode, InkMsg};
 use crate::pdf_ui::review_types::ReviewMsg;
 use crate::view::pdf::write_touch;
 
+/// Pushes an ink message, wrapped as a PDF message, onto the output.
 fn send(out: &mut Vec<Msg>, m: InkMsg) {
     out.push(Msg::Pdf(PdfMsg::Ink(m)));
 }

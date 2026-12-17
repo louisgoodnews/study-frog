@@ -8,6 +8,7 @@ use crate::msg::Msg;
 use crate::state::State;
 use crate::view::folders::tree_row;
 
+/// Maps the arrow, Enter, F2 and Delete keys to the matching folder key action.
 fn check_keys(ui: &egui::Ui, out: &mut Vec<Msg>) {
     let pressed = |k| ui.input(|i| i.key_pressed(k));
     if pressed(Key::ArrowUp) {
@@ -27,6 +28,7 @@ fn check_keys(ui: &egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Returns the rows of the folder tree that are visible, building the entries from the vault while the folder list is empty.
 fn visible_rows(state: &State) -> Vec<VisibleRow> {
     if state.folders.entries.is_empty()
         && let Some(v) = &state.vault

@@ -8,11 +8,13 @@ use crate::state::{Screen, State};
 use crate::theme::palette_of;
 use crate::view::burger_menu;
 
+/// A group of sidebar entries: an optional caption and the screens it lists, each with its label.
 struct Group {
     caption: Option<&'static str>,
     screens: &'static [(Screen, &'static str)],
 }
 
+/// The sidebar groups in order: Study, Plan and Insight, each listing its screens.
 const GROUPS: &[Group] = &[
     Group {
         caption: Some("Study"),
@@ -62,6 +64,7 @@ const ROW_GAP: f32 = 4.0;
 /// Space kept between the list and the floating menu button (points).
 const GAP_ABOVE_BUTTON: f32 = 4.0;
 
+/// Draws the sidebar with the screen groups when a vault is open and the sidebar is not hidden.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if state.vault.is_none() || state.chrome.sidebar_hidden {
         return;

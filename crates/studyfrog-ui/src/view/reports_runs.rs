@@ -28,6 +28,7 @@ pub(crate) fn exam_text(r: &RunSummary) -> Option<String> {
     })
 }
 
+/// Describes one past run as a line: its date, mode, rated and skipped counts or the exam result, how it ended, and its pacing.
 fn line(r: &RunSummary) -> String {
     let date = format_date(studyfrog_core::civil::date_from_days(
         r.started_ms.div_euclid(86_400_000),

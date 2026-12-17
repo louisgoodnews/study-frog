@@ -16,10 +16,14 @@ use crate::theme::{palette_of, tint};
 mod axis;
 use axis::axis_ticks;
 
+/// The height of one row of the stack roadmap, in points.
 const ROW_H: f32 = 38.0;
+/// The height of the header of the stack roadmap, in points.
 const HEAD_H: f32 = 28.0;
+/// The height of a bar in the stack roadmap, in points.
 const BAR_H: f32 = 18.0;
 
+/// Describes one roadmap row in words: whether it is a stack or an item, its title, its status and its start and end dates.
 fn describe(r: &RoadRow) -> String {
     let kind = if r.folder.is_some() { "Stack" } else { "Item" };
     let (a, b) = (
@@ -29,6 +33,7 @@ fn describe(r: &RoadRow) -> String {
     format!("{kind} {}, {}, {a} to {b}", r.title, status_label(r.status))
 }
 
+/// Draws the zoom buttons of the stack roadmap and sends the chosen zoom.
 fn zoom_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         ui.label("Zoom");

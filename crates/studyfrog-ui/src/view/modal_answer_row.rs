@@ -6,6 +6,7 @@ use crate::modal::{CreateForm, ModalMsg};
 use crate::msg::Msg;
 use crate::view::choice_body::{AnswerType, answer_type_label};
 
+/// The answer types with the hover text that explains each one.
 const CHOICES: [(AnswerType, &str); 3] = [
     (
         AnswerType::Open,

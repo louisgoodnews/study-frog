@@ -7,6 +7,7 @@ use crate::msg::Msg;
 use crate::state::State;
 use crate::tutorial::{FIRST_STEPS, TutorialMsg, current};
 
+/// Pushes a tutorial message, wrapped as a help message, onto the output.
 fn send(out: &mut Vec<Msg>, m: TutorialMsg) {
     out.push(Msg::Help(HelpMsg::Tutorial(m)));
 }
@@ -55,6 +56,7 @@ pub fn panel(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
 }
 
+/// Draws the tutorial buttons: Next or Finish once the step is done, Show me where before that, and End tutorial.
 fn buttons(done: bool, last: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         let next = if last { "Finish" } else { "Next step" };

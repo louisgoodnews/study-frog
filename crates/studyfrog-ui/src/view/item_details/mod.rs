@@ -28,6 +28,7 @@ pub enum DetailsTab {
     Comments,
 }
 
+/// The tabs shown for a stack in the item details.
 const STACK_TABS: &[DetailsTab] = &[
     DetailsTab::Properties,
     DetailsTab::Schedule,
@@ -35,6 +36,7 @@ const STACK_TABS: &[DetailsTab] = &[
     DetailsTab::Comments,
 ];
 
+/// The tabs shown for an item in the item details.
 const ITEM_TABS: &[DetailsTab] = &[
     DetailsTab::Properties,
     DetailsTab::Relations,
@@ -42,6 +44,7 @@ const ITEM_TABS: &[DetailsTab] = &[
     DetailsTab::Comments,
 ];
 
+/// Returns the tabs to show for a document: the stack tabs for a stack, the item tabs otherwise.
 fn tabs_of(doc: &Doc) -> &'static [DetailsTab] {
     if matches!(doc, Doc::Stack(_)) {
         STACK_TABS
@@ -50,6 +53,7 @@ fn tabs_of(doc: &Doc) -> &'static [DetailsTab] {
     }
 }
 
+/// Returns the label text of a details tab.
 fn tab_label(tab: DetailsTab) -> &'static str {
     match tab {
         DetailsTab::Properties => "Properties",
@@ -60,6 +64,7 @@ fn tab_label(tab: DetailsTab) -> &'static str {
     }
 }
 
+/// Draws the details tab bar, remembers the chosen tab and returns it, falling back to the first tab when the stored one is not shown.
 fn tab_bar(e: &Editor, ui: &mut egui::Ui) -> DetailsTab {
     let tabs = tabs_of(&e.doc);
     let id = ui.make_persistent_id("item_details_tab");

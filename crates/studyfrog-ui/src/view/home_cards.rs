@@ -13,6 +13,7 @@ use crate::view::calendar_grid::kind_color;
 use crate::view::home::{ago, column_card};
 use crate::view::kit;
 
+/// Draws the "Coming up" column with today's study sessions and the exams that are near.
 pub(super) fn ahead_column(
     h: &HomeSummary,
     exams: &[studyfrog_calendar::exam_plan::ExamPlan],
@@ -77,6 +78,7 @@ pub(super) fn ahead_column(
     });
 }
 
+/// Draws the "Recent activity" column with the recently edited items and the recent runs.
 pub(super) fn recent_column(h: &HomeSummary, fill: f32, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     kit::section(ui, "Recent activity");
     column_card(ui, fill, |ui| {

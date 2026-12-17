@@ -8,6 +8,7 @@ use studyfrog_script::editor::{Part, highlight, line_range, matching_bracket};
 
 use crate::theme::{Palette, tint};
 
+/// Returns the colour of a code token part from the palette: keywords use the accent, builtins the success colour, and so on.
 pub(super) fn colour(part: Part, p: &Palette) -> Color32 {
     match part {
         Part::Keyword => p.accent,

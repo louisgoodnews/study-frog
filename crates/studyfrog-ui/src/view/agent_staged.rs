@@ -10,6 +10,7 @@ use crate::state::State;
 use crate::theme::palette_of;
 use crate::view::kit;
 
+/// Pushes an MCP message, wrapped as an agent message, onto the output.
 fn send(out: &mut Vec<Msg>, m: McpMsg) {
     out.push(Msg::Agent(AgentMsg::Mcp(m)));
 }

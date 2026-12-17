@@ -23,12 +23,14 @@ fn hue_angle(hue: Hue) -> (f32, f32) {
 /// The lightness and chroma of note text on a dark and a light theme.
 pub const NOTE_TEXT_LC: [(f32, f32); 2] = [(0.80, 0.13), (0.45, 0.14)];
 
+/// Computes the colour of a hue for light or dark mode, from the note text lightness and chroma scaled by the hue's share.
 fn compute(hue: Hue, dark: bool) -> Color32 {
     let (l, c) = NOTE_TEXT_LC[usize::from(!dark)];
     let (h, share) = hue_angle(hue);
     oklch_to_rgb(lch(l, c * share, h))
 }
 
+/// Returns the twelve hue colours computed once and cached: the six hues for dark mode followed by the six for light.
 fn table() -> &'static [Color32; 12] {
     static ALL: std::sync::OnceLock<[Color32; 12]> = std::sync::OnceLock::new();
     ALL.get_or_init(|| std::array::from_fn(|i| compute(HUES[i % 6], i < 6)))

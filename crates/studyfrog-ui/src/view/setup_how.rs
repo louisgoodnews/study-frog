@@ -56,6 +56,7 @@ const SAMPLING: [(u8, &str); 4] = [
 /// What an exam is, as the setup states it.
 const EXAM_RULES: &str = "setup-exam-rules";
 
+/// Pushes a setup edit onto the output as a rehearsal message.
 fn edit(out: &mut Vec<Msg>, e: SetupEdit) {
     out.push(Msg::Rehearsal(MsgRehearsal::Setup(e)));
 }

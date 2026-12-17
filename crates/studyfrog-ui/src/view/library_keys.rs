@@ -10,6 +10,7 @@ use crate::msg::Msg;
 use crate::state::State;
 use crate::view::kit;
 
+/// Pushes a bulk library message onto the output.
 fn send(out: &mut Vec<Msg>, m: BulkMsg) {
     out.push(Msg::Library(LibraryMsg::Bulk(m)));
 }

@@ -14,7 +14,9 @@ mod right;
 use brand::brand_cluster;
 use right::{help_button, right_cluster};
 
+/// The height of the navigation bar, in points.
 const HEIGHT: f32 = 40.0;
+/// The width reserved for the left part of the navigation bar, in points.
 const LEFT_WIDTH: f32 = 440.0;
 /// The room the search keeps clear for the Create and Import buttons after it.
 const TRAILING_W: f32 = 176.0;
@@ -24,6 +26,7 @@ const NARROW_ROOM: f32 = 320.0;
 /// The brand's width in the narrow header: the sidebar toggle and the logo.
 const NARROW_LEFT_W: f32 = 72.0;
 
+/// Pushes a chrome message onto the output.
 fn chrome(out: &mut Vec<Msg>, m: ChromeMsg) {
     out.push(Msg::Chrome(m));
 }

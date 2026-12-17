@@ -88,6 +88,7 @@ pub fn summary_dialog(
     });
 }
 
+/// Draws the Play again button, which shuffles the same cards into a new game.
 fn play_again(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if kit::primary_button(ui, "Play again")
         .on_hover_text("Shuffles the same cards into a new game.")

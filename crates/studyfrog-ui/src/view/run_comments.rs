@@ -56,6 +56,7 @@ pub fn draw(_state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>
     });
 }
 
+/// Draws a card for one comment with its author, date and text.
 fn comment_row(c: &ItemComment, ui: &mut egui::Ui) {
     kit::card(ui, |ui| {
         ui.horizontal(|ui| {
@@ -71,12 +72,14 @@ fn comment_row(c: &ItemComment, ui: &mut egui::Ui) {
     });
 }
 
+/// Formats a millisecond timestamp as its calendar date.
 fn format_time(ts: i64) -> String {
     let secs = (ts / 1000).max(0);
     let date = studyfrog_core::civil::date_from_days(secs / 86400);
     studyfrog_core::civil::format_date(date)
 }
 
+/// Draws the field for a reflection on the item, submitting it on Enter or with the Add button.
 fn new_comment_box(
     run: &RunView,
     uid: studyfrog_core::uid::Uid,

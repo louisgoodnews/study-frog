@@ -24,11 +24,13 @@ fn key() -> egui::Id {
     egui::Id::new("pdf-write-touch")
 }
 
+/// Returns the touch fingers state stored in the context, or an empty state when none is stored.
 fn load(ctx: &egui::Context) -> Fingers {
     ctx.data(|d| d.get_temp::<Fingers>(key()))
         .unwrap_or_default()
 }
 
+/// Stores the touch fingers state in the context.
 fn store(ctx: &egui::Context, f: Fingers) {
     ctx.data_mut(|d| d.insert_temp(key(), f));
 }
@@ -59,6 +61,7 @@ pub fn observe(ctx: &egui::Context) {
     store(ctx, f);
 }
 
+/// Updates the touch fingers state for one touch phase: it adds or removes the finger and notes when a second one is down.
 fn track(f: &mut Fingers, id: TouchId, phase: TouchPhase) {
     match phase {
         TouchPhase::Start => {

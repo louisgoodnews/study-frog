@@ -12,6 +12,7 @@ use crate::typo::{self, Tier};
 #[derive(Debug, Clone, PartialEq)]
 struct LookKey(Appearance);
 
+/// Returns the look key of an appearance: the appearance with its start, folding, window and similar non-look settings blanked, so that only look changes are compared.
 fn key_of(a: &Appearance) -> LookKey {
     LookKey(Appearance {
         start: Default::default(),
@@ -35,6 +36,7 @@ fn spacing_of(d: Density) -> (egui::Vec2, egui::Vec2, f32) {
     }
 }
 
+/// Converts a theme choice into the matching theme preference.
 fn preference(t: ThemeChoice) -> ThemePreference {
     match t {
         ThemeChoice::System => ThemePreference::System,
@@ -107,6 +109,7 @@ pub fn apply(ctx: &egui::Context) {
     apply_look(ctx, &Appearance::default());
 }
 
+/// Returns the null egui id under which the last applied look is remembered in the context.
 fn applied_id() -> egui::Id {
     egui::Id::NULL
 }

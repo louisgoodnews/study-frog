@@ -12,10 +12,12 @@ use crate::state::{Screen, State};
 use crate::theme_space::rhythm_of;
 use crate::view::{home_hero, kit};
 
+/// Pushes a help message onto the output.
 fn send(out: &mut Vec<Msg>, m: HelpMsg) {
     out.push(Msg::Help(m));
 }
 
+/// Draws a selectable button for a help page, highlighted when it is open, and sends the open message when clicked.
 fn entry(ui: &mut egui::Ui, open: bool, title: &str, page: PageRef, out: &mut Vec<Msg>) {
     let width = ui.available_width();
     let button = egui::Button::selectable(open, title).min_size(egui::vec2(width, 24.0));
@@ -56,6 +58,7 @@ pub(super) fn tree(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     crate::view::tutorial::tutorials(state, ui, out);
 }
 
+/// Draws the FrogScript section of the help tree: a link to its reference, or a note that a vault must be open first.
 fn frogscript(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     kit::caption(ui, "FrogScript");
     if state.vault.is_none() {
@@ -70,6 +73,7 @@ fn frogscript(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the list of the vault user pages with buttons to add a page and to ask the assistant about them.
 fn user_pages(state: &State, shown: &PageRef, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     kit::caption(ui, "Your pages");
     for u in &state.help.user {

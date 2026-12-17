@@ -19,6 +19,7 @@ const KINDS: [(ItemKind, &str); 3] = [
     (ItemKind::Question, "setup-kind-questions"),
 ];
 
+/// Pushes a setup edit onto the output as a rehearsal message.
 fn edit(out: &mut Vec<Msg>, e: SetupEdit) {
     out.push(Msg::Rehearsal(MsgRehearsal::Setup(e)));
 }

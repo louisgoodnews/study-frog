@@ -8,6 +8,7 @@ use crate::view::explorer::{day_of, minutes, percent, seconds};
 use crate::view::home_hero;
 use crate::view::kit;
 
+/// Draws the summary tiles of the review performance: reviews, items, share good or easy, median and total time, and last review.
 pub(super) fn tiles(p: &Perf, ui: &mut egui::Ui) {
     home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
@@ -31,6 +32,7 @@ pub(super) fn tiles(p: &Perf, ui: &mut egui::Ui) {
     });
 }
 
+/// Draws the bars showing how the reviews were rated, from Again to Easy.
 pub(super) fn ratings(p: &Perf, ui: &mut egui::Ui) {
     let pal = palette_of(ui);
     let colors = [pal.danger, pal.warning, pal.success, pal.accent];
@@ -64,6 +66,7 @@ pub(super) fn chart(days: &[DayPoint], ui: &mut egui::Ui) {
     });
 }
 
+/// Draws the reviews per day as a small chart with an accessible summary of the total and the active days.
 fn plot(days: &[DayPoint], ui: &mut egui::Ui) {
     let total: u32 = days.iter().map(|d| d.reviews).sum();
     let active = days.iter().filter(|d| d.reviews > 0).count();

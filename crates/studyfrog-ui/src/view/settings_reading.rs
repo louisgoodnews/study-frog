@@ -6,6 +6,7 @@ use crate::msg::Msg;
 use crate::reading_test::{ReadingTestMsg, TEXT, TestPhase, current_wpm};
 use crate::state::State;
 
+/// Pushes a reading test message onto the output.
 fn test_msg(out: &mut Vec<Msg>, m: ReadingTestMsg) {
     out.push(Msg::ReadingTest(m));
 }
@@ -71,6 +72,7 @@ pub fn reading_speed(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the reading speed controls when no test runs: a button to measure the speed and, when one is set, a button to use the default speed.
 fn idle(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         if ui

@@ -14,6 +14,7 @@ use crate::msg::Msg;
 use crate::state::State;
 use crate::view::widgets::text_field;
 
+/// Pushes a bulk library message onto the output.
 fn send(out: &mut Vec<Msg>, m: BulkMsg) {
     out.push(Msg::Library(LibraryMsg::Bulk(m)));
 }
@@ -63,6 +64,7 @@ pub fn filters_menu(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     .on_hover_text("Shows filters for the list.");
 }
 
+/// Sends a bulk edit to apply to the selected library items.
 fn apply(out: &mut Vec<Msg>, edit: BulkEdit) {
     send(out, BulkMsg::Apply(edit));
 }

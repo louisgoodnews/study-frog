@@ -21,6 +21,7 @@ pub fn draw_menu(row: &VisibleRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the context menu of a folder row: new note, new folder, and the convert action for a stack.
 fn draw_folder_menu(row: &VisibleRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let new_note = ui.button("New note").on_hover_text("Starts a new note.");
     new_note

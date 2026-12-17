@@ -15,15 +15,18 @@ use crate::state::State;
 use crate::theme::palette_of;
 use crate::view::kit;
 
+/// Returns the folder that holds a path, or an empty string for a path at the top level.
 fn primary_folder(path: &str) -> &str {
     path.rsplit_once('/').map_or("", |(f, _)| f)
 }
 
+/// Finds the stack whose folder is the primary folder of the path.
 fn find_primary<'a>(stacks: &'a [StackRow], path: &str) -> Option<&'a StackRow> {
     let folder = primary_folder(path);
     stacks.iter().find(|s| s.folder == folder)
 }
 
+/// Formats the schedule, due date and familiarity of a reference, showing dashes when they are unknown.
 fn ref_metrics(view: Option<&RefView>) -> (String, String, String) {
     let Some(r) = view else {
         return ("–".to_owned(), "–".to_owned(), "–".to_owned());
@@ -106,6 +109,7 @@ pub fn card(state: &State, e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Draws the menu that adds the item to another stack, listing the stacks it is not yet in, or nothing when there are none.
 fn add_menu(
     stacks: &[StackRow],
     primary: Option<&StackRow>,

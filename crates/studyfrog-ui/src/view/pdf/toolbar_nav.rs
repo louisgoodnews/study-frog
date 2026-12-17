@@ -3,6 +3,7 @@ use super::*;
 use crate::pdf_types::Zoom;
 use crate::view::pdf_touch;
 
+/// Draws the Previous and Next buttons, the page number field and the page count.
 pub(super) fn navigation(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let pages = view.info.as_ref().map_or(0, |i| i.page_count);
     if pdf_touch::button(ui, "Previous")
@@ -37,6 +38,7 @@ pub(super) fn zoom_name(zoom: Zoom) -> String {
     }
 }
 
+/// Draws the Fit width and Fit page zoom buttons.
 pub(super) fn fit_presets(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let fit = view.zoom == Zoom::FitWidth;
     if ui

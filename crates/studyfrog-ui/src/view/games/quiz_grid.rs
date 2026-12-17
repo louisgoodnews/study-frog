@@ -13,6 +13,7 @@ use crate::view::kit;
 
 use super::modes::{debrief_actions, header_with_close};
 
+/// Pushes a phase-two game message onto the output.
 fn send(out: &mut Vec<Msg>, m: Phase2Msg) {
     out.push(Msg::Phase2(m));
 }

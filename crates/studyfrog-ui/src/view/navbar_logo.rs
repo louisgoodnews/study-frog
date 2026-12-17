@@ -85,6 +85,7 @@ pub fn frog_with_skin(ui: &mut egui::Ui, skin_id: Option<&str>, mood: CompanionM
     draw_accessory(p, c, s, skin_id, &pal);
 }
 
+/// Paints the accessory of the chosen logo skin, such as a scholar cap, a wizard hat or a golden crown, at the logo position.
 fn draw_accessory(
     p: &egui::Painter,
     c: Pos2,

@@ -36,6 +36,7 @@ fn summary_line(runs: i64, finished: i64, items: i64) -> String {
     )
 }
 
+/// Draws a titled list of name and count pairs, or nothing when the list is empty.
 fn list(ui: &mut egui::Ui, title: &str, rows: &[(String, i64)]) {
     if rows.is_empty() {
         return;
