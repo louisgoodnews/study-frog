@@ -19,7 +19,7 @@ import sys
 
 import check_source as source
 
-VISIBILITY = re.compile(r"^(pub(?:\([a-z]+\))?)\s")
+VISIBILITY = re.compile(r"^(pub(?:\([^)]*\))?)\s")
 
 
 def doc_lines(lines: list, index: int) -> list:

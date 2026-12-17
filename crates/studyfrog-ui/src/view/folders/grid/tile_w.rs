@@ -1,0 +1,54 @@
+use super::*;
+
+pub(in super::super) const TILE_W: f32 = 128.0;
+
+pub(in super::super) const TILE_H: f32 = 116.0;
+
+pub(in super::super) const GAP: f32 = 10.0;
+
+pub(in super::super) fn effective_entries(state: &State) -> Vec<FolderEntry> {
+    if state.folders.entries.is_empty()
+        && let Some(v) = &state.vault
+    {
+        return entries_from_vault(v, &state.library.items);
+    }
+    state.folders.entries.clone()
+}
+
+/// Draw the responsive Icon Grid for the active directory.
+pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let all = effective_entries(state);
+    let items = visible_dir_entries(&all, &state.folders);
+
+    if items.is_empty() {
+        ui.vertical_centered(|ui| {
+            ui.add_space(48.0);
+            let msg = if state.folders.show_starred_only {
+                "No starred items yet."
+            } else if !state.folders.filter.trim().is_empty() {
+                "No items match this filter."
+            } else {
+                "This folder is empty. Use + Folder or + Note to add something."
+            };
+            ui.weak(msg);
+        });
+        return;
+    }
+
+    let avail = ui.available_width().max(TILE_W);
+    let cols = ((avail + GAP) / (TILE_W + GAP)).floor().max(1.0) as usize;
+
+    ScrollArea::vertical()
+        .auto_shrink([false, false])
+        .show(ui, |ui| {
+            for chunk in items.chunks(cols) {
+                ui.horizontal(|ui| {
+                    ui.spacing_mut().item_spacing.x = GAP;
+                    for entry in chunk {
+                        draw_tile(state, entry, &all, ui, out);
+                    }
+                });
+                ui.add_space(GAP);
+            }
+        });
+}

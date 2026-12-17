@@ -4,9 +4,9 @@
 # Real plurals (14): the number chooses a grammatical form (item or items, page or pages).
 crates/studyfrog-achieve/src/defaults.rs	Metric::RunsFinished if n == 1 => "Finish a rehearsal run.".to_owned(),
 crates/studyfrog-service/src/xfer_discover.rs	format!("{n} Markdown file{}", if n == 1 { "" } else { "s" })
-crates/studyfrog-ui/src/library_bulk.rs	format!("{n} item{}", if n == 1 { "" } else { "s" })
-crates/studyfrog-ui/src/view/folders/grid.rs	let sub = if n == 1 {
-crates/studyfrog-ui/src/view/folders/list.rs	if n == 1 {
+crates/studyfrog-ui/src/library_bulk/libraryeffect.rs	format!("{n} item{}", if n == 1 { "" } else { "s" })
+crates/studyfrog-ui/src/view/folders/grid/draw_tile.rs	let sub = if n == 1 {
+crates/studyfrog-ui/src/view/folders/list/draw_row.rs	if n == 1 {
 crates/studyfrog-ui/src/view/folders/status.rs	if n == 1 {
 crates/studyfrog-ui/src/view/folders/status.rs	if count == 1 {
 crates/studyfrog-ui/src/view/item_details/tab_schedule/status.rs	n if n > 1 => format!("Due in {n} days"),
