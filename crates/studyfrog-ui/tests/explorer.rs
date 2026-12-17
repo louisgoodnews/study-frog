@@ -94,7 +94,11 @@ fn the_screen_shows_the_numbers_the_chart_and_one_level_down() {
         "By subject",
         "Maths",
     ] {
-        assert!(h.query_all_by_label(text).count() >= 1, "missing {text}");
+        // A figure and its caption are one label of two lines, so a caption is found inside it.
+        assert!(
+            h.query_all_by_label_contains(text).count() >= 1,
+            "missing {text}"
+        );
     }
     assert!(
         h.query_all_by_label_contains("reviews on").count() >= 1,

@@ -102,7 +102,7 @@ fn the_digits_of_both_fonts_are_tabular() {
 const GLYPHS: [&str; 4] = [
     "view/icons/strokes.rs",
     "view/md_editor/resize.rs",
-    "view/modal_size.rs",
+    "view/modal_size/rest.rs",
     "view/navbar.rs",
 ];
 

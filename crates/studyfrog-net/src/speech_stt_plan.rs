@@ -19,8 +19,8 @@ pub fn parakeet_plan() -> SpeechPlan {
                 hf_file(
                     REPO,
                     "encoder.int8.onnx",
-                    652_282_294,
-                    "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479",
+                    653_312_901,
+                    "269c3819b33395c9a85b68afa6378d76cb52ccb2f38cb9e657285c23e0a1ebe8",
                 ),
                 hf_file(
                     REPO,

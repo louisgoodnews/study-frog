@@ -51,8 +51,12 @@ where
     F: FnMut(DownloadProgress),
 {
     let existing_len = fs::metadata(dest).map(|m| m.len()).unwrap_or(0);
+    // No limit on the whole transfer: a model is hundreds of megabytes, and a total limit ends a healthy download
+    // in mid-file. The limits are per phase instead, and a read that stalls for two minutes ends the attempt.
     let agent: ureq::Agent = ureq::Agent::config_builder()
-        .timeout_global(Some(Duration::from_secs(60)))
+        .timeout_connect(Some(Duration::from_secs(30)))
+        .timeout_recv_response(Some(Duration::from_secs(60)))
+        .timeout_per_read(Some(Duration::from_secs(120)))
         .http_status_as_error(false)
         .build()
         .into();

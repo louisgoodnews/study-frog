@@ -197,7 +197,7 @@ pub const COMMANDS: &[Row] = &[
         "read",
     ),
     (
-        "import <file> [--stack F]",
+        "import <file> [--stack F] [--preview]",
         "Transfer: Open(Import), Path, Preview; then Import",
         "write",
     ),

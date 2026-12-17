@@ -31,8 +31,8 @@ pub struct UiPending {
     pub after: u64,
     /// Frames waited so far.
     pub frames: u32,
-    /// The click's answer, once the click was queued.
-    pub clicked: Option<Value>,
+    /// The answer, once the click or scroll was queued (it is sent after the frames that take it).
+    pub acted: Option<Value>,
 }
 
 /// What the next step of a widget command is.
@@ -69,7 +69,7 @@ pub fn start(
         policy,
         after,
         frames: 0,
-        clicked: None,
+        acted: None,
     }
 }
 
@@ -90,7 +90,7 @@ pub fn pump(
     if !ready {
         return Some(p);
     }
-    match steps::advance(tree, &mut p, now) {
+    match steps::advance(tree, ctx, &mut p, now) {
         Next::Wait => Some(p),
         Next::Done(result) => {
             steps::finish(tree, ctx, p, result, logs, wall_ms);

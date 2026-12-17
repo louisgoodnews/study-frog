@@ -2,12 +2,13 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/explorer_charts.rs:12`
+- **Source:** `src/view/explorer_charts.rs:14`
 - **Visibility:** `pub(super)`
 
 ## Purpose
 
-Draws the summary tiles of the review performance: reviews, items, share good or easy, median and total time, and last review.
+The six figures of the performance explorer. The tiles wrap onto a new line when the card is narrow, so a
+figure never overflows the card or squeezes its caption into a column of letters (TASK-0328).
 
 ## Notes
 

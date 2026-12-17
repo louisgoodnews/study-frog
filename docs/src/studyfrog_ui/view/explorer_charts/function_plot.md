@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/explorer_charts.rs:70`
+- **Source:** `src/view/explorer_charts.rs:81`
 - **Visibility:** private
 
 ## Purpose

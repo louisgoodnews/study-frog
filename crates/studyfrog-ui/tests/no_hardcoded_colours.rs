@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 const ALLOWED: [(&str, &str); 8] = [
     ("theme/colour.rs", "the palettes, as egui colours"),
     (
-        "color_science.rs",
+        "color_science/rest.rs",
         "colours computed from OKLCH coordinates",
     ),
     (

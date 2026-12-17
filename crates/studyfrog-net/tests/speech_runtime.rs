@@ -19,26 +19,34 @@ fn runtime_plan_matches_the_release_asset_record() {
     let [file] = offer.plan.files.as_slice() else {
         panic!("one archive expected, got {:?}", offer.plan.files);
     };
-    assert_eq!(
-        file.name,
-        "sherpa-onnx-v2.0.3-win-x64-shared-MD-Release.tar.bz2"
-    );
+    // The pinned asset of each platform, from the release record for tag v2.0.3.
+    let (name, bytes, sha) = if cfg!(windows) {
+        (
+            "sherpa-onnx-v2.0.3-win-x64-shared-MD-Release.tar.bz2",
+            27_162_680,
+            "dd1eea0b1f88733aefebd8397412b7f17d00fa1d44140f4c69d11f060c0156d5",
+        )
+    } else {
+        (
+            "sherpa-onnx-v2.0.3-linux-x64-shared.tar.bz2",
+            29_936_514,
+            "615b1bf0140bf09051c15fde6579e48543696352ebd477217d2e69b49d9aec13",
+        )
+    };
+    assert_eq!(file.name, name);
     assert_eq!(
         file.url,
-        "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.3/sherpa-onnx-v2.0.3-win-x64-shared-MD-Release.tar.bz2"
+        format!("https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.3/{name}")
     );
-    assert_eq!(file.expected_bytes, 27_162_680);
-    assert_eq!(
-        file.sha256,
-        "dd1eea0b1f88733aefebd8397412b7f17d00fa1d44140f4c69d11f060c0156d5"
-    );
+    assert_eq!(file.expected_bytes, bytes);
+    assert_eq!(file.sha256, sha);
     assert_eq!(file.sha256.len(), 64);
 }
 
 #[test]
-fn runtime_is_offered_last_and_only_on_windows() {
+fn runtime_is_offered_last_on_windows_and_linux_only() {
     let offers = speech_offers();
-    if cfg!(windows) {
+    if cfg!(any(windows, target_os = "linux")) {
         assert_eq!(offers.len(), 4);
         assert_eq!(offers[3], sherpa_runtime_plan());
     } else {

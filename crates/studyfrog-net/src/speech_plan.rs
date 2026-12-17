@@ -19,10 +19,10 @@ pub struct SpeechPlan {
 }
 
 /// The speech downloads in the order the wizard lists them: Parakeet, Whisper small, then Kokoro with `voices.bin`.
-/// On Windows the sherpa-onnx runtime follows (DEC-0041); the Windows archive is not offered on other systems.
+/// On Windows and Linux the sherpa-onnx runtime follows (DEC-0041); the runtime archive is not offered on other systems.
 pub fn speech_offers() -> Vec<SpeechPlan> {
     let mut offers = vec![parakeet_plan(), whisper_plan(), kokoro_model_plan()];
-    if cfg!(windows) {
+    if cfg!(any(windows, target_os = "linux")) {
         offers.push(sherpa_runtime_plan());
     }
     offers
