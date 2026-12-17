@@ -44,6 +44,26 @@ pub(super) fn viewport_for(options: &RunOptions) -> egui::ViewportBuilder {
     view
 }
 
+/// The frames (by count from the start) in which a window started with `--size` is put back to that size.
+const FIT_FRAMES: std::ops::RangeInclusive<u64> = 2..=40;
+
+/// Keeps a window started with `--size` at the size asked for. A desktop may maximise a new window whose asked size is
+/// at or above its work area, so the window opens at another size; the screenshot path does the same
+/// (`app_shot/window.rs`), and this is the path of a plain start.
+pub(super) fn fit_start(size: Option<(f32, f32)>, ctx: &egui::Context) {
+    let Some((w, h)) = size else { return };
+    if !FIT_FRAMES.contains(&ctx.cumulative_frame_nr()) {
+        return;
+    }
+    let maximized = ctx.input(|i| i.viewport().maximized).unwrap_or(false);
+    let now = ctx.content_rect().size();
+    if maximized {
+        ctx.send_viewport_cmd(egui::ViewportCommand::Maximized(false));
+    } else if (now.x - w).abs() > 0.5 || (now.y - h).abs() > 0.5 {
+        ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(w, h)));
+    }
+}
+
 /// The window's title: the product name from the English catalogue. It is set before the first frame, so the
 /// language setting is not read yet; the name is the same in every language (TASK-0373).
 fn window_title() -> String {

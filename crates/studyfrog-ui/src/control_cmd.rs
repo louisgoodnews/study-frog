@@ -66,6 +66,8 @@ pub enum Command {
         root: bool,
         /// Into a new stack with this name.
         new_stack: Option<String>,
+        /// Stop after the Preview pane: the dialog stays open and nothing is imported.
+        preview: bool,
     },
     /// Homework: the list, tabs, new items, advancing and ticking.
     Homework(HomeworkCmd),

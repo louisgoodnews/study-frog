@@ -29,6 +29,8 @@ pub struct StudyFrogApp {
     pub console: crate::console_link::ConsoleLink,
     /// Frame-time capture, when `--frame-times` was given; `None` costs nothing per frame.
     pub frame_times: Option<frame_times::Recorder>,
+    /// The size asked for with `--size`, put back for the first frames (see `viewport::fit_start`).
+    pub start_size: Option<(f32, f32)>,
 }
 
 /// How the window is opened.
@@ -95,6 +97,7 @@ pub fn app_new_with(ctx: egui::Context, options: RunOptions, host: Host) -> Stud
         events,
         console,
         frame_times: options.frame_times.map(frame_times::start),
+        start_size: options.size,
     }
 }
 
@@ -124,6 +127,7 @@ pub fn app_ui(app: &mut StudyFrogApp, ui: &mut egui::Ui) {
     }
     let before = app.model.state.notice.clone();
     effects.extend(frame(&mut app.model, ui));
+    viewport::fit_start(app.start_size, ui.ctx());
     effects.extend(log_new(&before, &app.model.state));
     if let Some(shot) = app.shot.as_mut() {
         effects.extend(crate::app_shot::step(shot, &mut app.model, ui));

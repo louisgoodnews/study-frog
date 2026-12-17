@@ -19,6 +19,8 @@ pub struct Slot {
     pub latest: Option<TreeUpdate>,
     /// Clicks to hand to egui on its next frame.
     pub clicks: VecDeque<ActionRequest>,
+    /// Pointer events (a scroll's move and wheel turn) to hand to egui on its next frame.
+    pub events: VecDeque<egui::Event>,
 }
 
 /// The slot, shared by the window's protocol and the plugin.
@@ -68,6 +70,12 @@ fn inject(s: &Shared, events: &mut Vec<egui::Event>) {
     while let Some(req) = g.clicks.pop_front() {
         events.push(egui::Event::AccessKitActionRequest(req));
     }
+    events.extend(g.events.drain(..));
+}
+
+/// Queue pointer events for the next frame, in order.
+pub fn queue_events(s: &Shared, new: Vec<egui::Event>) {
+    lock(s).events.extend(new);
 }
 
 /// The plugin egui calls around each frame: clicks in, the frame's tree out.

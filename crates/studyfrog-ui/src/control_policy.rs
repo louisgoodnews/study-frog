@@ -49,7 +49,7 @@ pub fn class_of(cmd: &Command) -> Class {
     use Command as C;
     match cmd {
         C::Item(ItemCmd::Delete(_)) | C::Stack(StackCmd::Delete(_)) => Class::Destructive,
-        C::Ui(UiCmd::Click(_)) => Class::Write,
+        C::Ui(UiCmd::Click(_) | UiCmd::Scroll { .. } | UiCmd::Resize(..)) => Class::Write,
         C::Screens(ScreenCmd::Assistant(AssistantCmd::Send(_))) => Class::Write,
         C::Screens(ScreenCmd::Settings(SettingsCmd::SlowAnswer(_))) => Class::Write,
         C::Screens(ScreenCmd::Match(MatchCmd::Start)) => Class::Write,
