@@ -73,7 +73,7 @@
 ## Ready (4)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
-- [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 447 source files are over the 150-line limit · gap · medium
+- [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 279 source files are over the 150-line limit · gap · medium
 - [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) 2,534 top-level items have no doc comment or source page · gap · medium
 - [TASK-0385](issues/tasks/TASK-0385-graph-layout-step-over-budget-profile-and-fix.md) Graph layout step over its 8 ms budget on the reference machine: profile, then fix · task · medium
 

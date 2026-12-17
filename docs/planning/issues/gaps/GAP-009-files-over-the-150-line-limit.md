@@ -1,7 +1,7 @@
 ---
 id: GAP-009
 type: gap
-title: "447 source files are over the 150-line limit"
+title: "279 source files are over the 150-line limit"
 status: planned
 resolution: null
 priority: medium
@@ -18,12 +18,18 @@ commits: []
 pull_requests: []
 labels: [tooling]
 created: 2026-12-03
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
-# GAP-009: 447 source files are over the 150-line limit
+# GAP-009: 279 source files are over the 150-line limit
 
 ## Current state
+
+Recount (2026-12-17, at `58db7b3f`, `git ls-files '*.rs'`, C locale): **279** tracked `.rs` files are over
+150 lines. `scripts/source/baseline.txt` has exactly 279 `lines` entries, the same set of files, so none is
+unlisted and none is stale. By crate: `studyfrog-ui` 225, `studyfrog-service` 54. The source check passes
+(3377 files). The 2026-12-15 figures below are superseded; they counted in a way that did not match the
+tracked tree.
 
 Recount (2026-12-15, after PR #17, #18, #21 and #25 merged): 406 tracked `.rs` files are over 150 lines. The remaining files are `studyfrog-ui` 318 and `studyfrog-service` 88; `studyfrog-store` (PR #21), `studyfrog-rehearsal` and `studyfrog-report` are now clean. The older 2026-12-14 recount follows:
 

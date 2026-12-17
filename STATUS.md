@@ -17,10 +17,10 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
 ## Active work (2026-12-15)
 - **Merged today:** GAP-008 `ctl quit`, `app run` and the signal stop (PR #20, PR #24); GAP-009 store split (PR #21) and the first two service files (PR #25); planning (PR #22, PR #23).
 - **GAP-008 (`resolved`, delivered):** the `quit` reply and the SIGINT/SIGTERM stop are verified. DEC-0023 option B was closed by DEC-0071 (keep the current shape).
-- **GAP-009 (`planned`):** 406 files over the 150-line limit (`studyfrog-ui` 318, `studyfrog-service` 88). The store, rehearsal and report crates are clean.
+- **GAP-009 (`planned`):** 279 tracked files over the 150-line limit (`studyfrog-ui` 225, `studyfrog-service` 54), all listed in `scripts/source/baseline.txt` (recounted 2026-12-17 at `58db7b3f`). The store, rehearsal and report crates are clean.
 - **GAP-010 (`open`):** the `studyfrog-board` doc slice is prepared on `gap/gap-010-undocumented-items`, not built or committed; waits for a build wave.
 - **EPIC-067 (`ready`):** TASK-0384 (graph layout over its 8 ms budget) is written on `epic/epic-067-performance-benchmarking`, local only; waits for a build wave.
-- **Import dialog (BUG-0072, in progress, commits `ee77430d`, `0c178e13`, `3f09cf18`):** the dialog is narrower than the window, with Source and Preview tabs. With a path set, the Source pane is one card and fits a 1600x900 window (checked in a running window on 2026-12-15). The Preview tab now has its own accessible name (`3f09cf18`, on branch `fix/bug-0072-ctl-preview-label`, not yet merged to `main`): `ctl ui find Preview` lists one button and `ctl ui click Preview` opens the preview (checked in a running window on 2026-12-16; DEC-0072). Still open: the Preview pane's scrolling, which needs pointer input that `ctl` cannot send. `ctl ui find` and `ui tree` report each widget's bounds, so the layout can be measured.
+- **Import dialog (BUG-0072, in progress, commits `ee77430d`, `0c178e13`, `3f09cf18`):** the dialog is narrower than the window, with Source and Preview tabs. With a path set, the Source pane is one card and fits a 1600x900 window (checked in a running window on 2026-12-15). The Preview tab now has its own accessible name (`3f09cf18`, merged to `main` in `58db7b3f`): `ctl ui find Preview` lists one button and `ctl ui click Preview` opens the preview (checked in a running window on 2026-12-16; DEC-0072). Still open: the Preview pane's scrolling, which needs pointer input that `ctl` cannot send. `ctl ui find` and `ui tree` report each widget's bounds, so the layout can be measured.
 - **TASK-0383 (`in-progress`):** the cargo gate has not finished cleanly; rerun it.
 - **Screenshot checks open:** TASK-0325, TASK-0326, TASK-0328, TASK-0329, TASK-0330 and TASK-0333 at narrow and desktop widths. TASK-0332 and STORY-0319 wait for the owner's check (DEC-0065).
 - **Localization (`EPIC-087`):** TASK-0370, 0371, 0373 and 0374 are in progress, with owner decisions pending.
@@ -119,7 +119,7 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
   unverified from memory. The remote `origin` is github.com/louisgoodnews/study-frog. CI (`.github/workflows/ci.yml`) runs on each push to `main`; the last five runs on `main` succeeded (checked 2026-11-30 with `gh run list`).
 
 ## Next
-- **GAP-009:** split the 406 remaining files (`studyfrog-service` 88, `studyfrog-ui` 318) in agent slices on their own branches.
+- **GAP-009:** split the 279 remaining files (`studyfrog-service` 54, `studyfrog-ui` 225) in agent slices on their own branches.
 - **TASK-0383:** rerun the cargo gate on a clean target.
 - **GAP-010 and EPIC-067:** build the prepared slices when a wave opens; then review TASK-0384 and the `studyfrog-board` doc slice.
 
