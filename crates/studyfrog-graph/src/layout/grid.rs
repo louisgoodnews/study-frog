@@ -35,16 +35,18 @@ pub(super) fn bin_nodes(l: &mut Layout) {
 pub(super) fn repel(l: &mut Layout, p: &Params) {
     let cutoff2 = p.cutoff * p.cutoff;
     let side = l.cells_per_side;
+    // Cells reach this far in each direction to cover every pair within the cutoff.
+    let reach = ((p.cutoff / l.cell_size).ceil() as usize).min(side);
     for i in 0..l.x.len() {
         let (cx, cy) = (l.cell_of[i] as usize % side, l.cell_of[i] as usize / side);
-        for ny in cy.saturating_sub(1)..=(cy + 1).min(side - 1) {
-            for nx in cx.saturating_sub(1)..=(cx + 1).min(side - 1) {
-                let cell = ny * side + nx;
-                for k in l.cell_start[cell]..l.cell_start[cell + 1] {
-                    let j = l.cell_items[k as usize] as usize;
-                    if j > i {
-                        push_pair(l, i, j, cutoff2, p.repulsion);
-                    }
+        let (x0, x1) = (cx.saturating_sub(reach), (cx + reach).min(side - 1));
+        for ny in cy.saturating_sub(reach)..=(cy + reach).min(side - 1) {
+            // The cells of one row, x0 to x1, are adjacent in cell order, so their nodes are one run.
+            let row = ny * side;
+            for k in l.cell_start[row + x0]..l.cell_start[row + x1 + 1] {
+                let j = l.cell_items[k as usize] as usize;
+                if j > i {
+                    push_pair(l, i, j, cutoff2, p.repulsion);
                 }
             }
         }

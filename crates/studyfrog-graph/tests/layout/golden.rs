@@ -52,5 +52,47 @@ fn layout_after_150_steps_is_bit_identical_to_the_recorded_hash() {
     assert_eq!(h, GOLDEN, "layout output changed");
 }
 
-/// Recorded on `main` (commit 4ce3628e) before any change to the layout code.
-const GOLDEN: u64 = 0x9ab2_ad63_7fc2_4b94;
+/// Recorded on `main` (commit 4ce3628e) before any change to the layout code, and re-recorded when the
+/// grid became half the cutoff wide and its rows became runs (DEC-0074 option 1, owner-accepted). The
+/// hash changed with the grid because the pairs are now summed in another order; the old value was
+/// 0x9ab2_ad63_7fc2_4b94.
+const GOLDEN: u64 = 0x7239_d879_a4db_097f;
+
+/// Bounding-box width and height of the positions, and the kinetic energy of the last step.
+fn spread_and_energy() -> (f32, f32, f32) {
+    let p = params_default();
+    let e = bench_edges(5_000, 10_000);
+    let mut l = layout_new(5_000, 1, &p);
+    let mut energy = 0.0;
+    for _ in 0..150 {
+        energy = layout_step(&mut l, &e, &p);
+    }
+    let span = |v: &[f32]| {
+        let lo = v.iter().copied().fold(f32::INFINITY, f32::min);
+        let hi = v.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+        hi - lo
+    };
+    (span(&l.x), span(&l.y), energy)
+}
+
+/// The finer grid (DEC-0074 option 1) changes the summation order, so the output changed bit for bit. The
+/// layout must still look the same: after 150 steps the spread stays within 2 percent of the old grid's,
+/// and the kinetic energy of the last step within 5 percent (energy is still falling, so it moves more).
+#[test]
+fn layout_after_150_steps_keeps_the_old_spread_and_energy() {
+    // Recorded with the cutoff-sized grid (commit b99caf9c): width, height, energy of the last step.
+    const OLD: [f32; 3] = [846.545, 840.124, 442_253.94];
+    const TOLERANCE: [f32; 3] = [0.02, 0.02, 0.05];
+    let (w, h, en) = spread_and_energy();
+    eprintln!("width {w:.3} height {h:.3} energy {en:.2}");
+    for (k, (name, now)) in [("width", w), ("height", h), ("energy", en)]
+        .into_iter()
+        .enumerate()
+    {
+        let old = OLD[k];
+        assert!(
+            (now - old).abs() <= TOLERANCE[k] * old,
+            "{name}: {now} vs {old} with the old grid"
+        );
+    }
+}
