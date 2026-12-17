@@ -10,6 +10,7 @@ use crate::msg::Msg;
 use crate::prompt_run::{Attachment, PromptRunMsg};
 use crate::prompts_ui::{PromptsEffect, PromptsMsg, pick_refs};
 
+/// Writes the chosen prompts into a folder the user picks, and returns a summary of how many were saved, or none when cancelled.
 fn write(w: &Worker, ids: &[&str], picks: &[(String, usize)]) -> Result<Option<String>, String> {
     let Some(folder) = w.folder_picker.and_then(|pick| pick()) else {
         return Ok(None);
@@ -60,6 +61,7 @@ fn write_reply(csv: &str) -> Result<String, String> {
     Ok(target.display().to_string())
 }
 
+/// Wraps a prompt run message as a prompts message.
 fn run_msg(m: PromptRunMsg) -> Msg {
     Msg::Prompts(PromptsMsg::Run(m))
 }

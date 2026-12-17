@@ -7,6 +7,7 @@ use crate::pdf_ui::fail;
 use crate::pdf_ui::review_types::{Review, ReviewJob, ReviewMade, ReviewMsg};
 use crate::state::{Notice, NoticeKind, State};
 
+/// Opens handwriting review for the current page when it has ink, or shows that there is nothing to convert.
 fn open(state: &mut State) -> Vec<Effect> {
     let Some(view) = state.pdf.as_ref() else {
         return Vec::new();
@@ -25,6 +26,7 @@ fn open(state: &mut State) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Stores the text typed into the open handwriting review.
 fn text(state: &mut State, t: String) -> Vec<Effect> {
     if let Some(r) = state.pdf.as_mut().and_then(|v| v.review.as_mut()) {
         r.text = t;
@@ -32,6 +34,7 @@ fn text(state: &mut State, t: String) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Checks the stack and text of the review, then starts saving it as a note from the handwriting.
 fn save(state: &mut State) -> Vec<Effect> {
     let Some(view) = state.pdf.as_ref() else {
         return Vec::new();
@@ -57,6 +60,7 @@ fn save(state: &mut State) -> Vec<Effect> {
     vec![Effect::Pdf(PdfEffect::SaveInkNote(job))]
 }
 
+/// Handles the outcome of saving handwriting: on success it closes the review and asks for sourced items, on failure it keeps the text and shows the error.
 fn saved(state: &mut State, result: ReviewMade) -> Vec<Effect> {
     let Some(path) = state.pdf.as_ref().map(|v| v.path.clone()) else {
         return Vec::new();

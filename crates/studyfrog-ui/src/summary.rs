@@ -18,6 +18,7 @@ pub struct Summary {
     pub total_ms: u32,
 }
 
+/// Returns the zero-based index of a rating, given its one-based value.
 fn rating_index(r: Rating) -> usize {
     usize::from(studyfrog_core::review::rating_value(r)) - 1
 }

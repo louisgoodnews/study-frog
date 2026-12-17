@@ -24,6 +24,7 @@ pub fn run(w: &Worker, effect: WizardEffect) -> Vec<Msg> {
     vec![Msg::Wizard(msg)]
 }
 
+/// Checks which models are installed and reads the speech models present, returning the result to the setup wizard; it also verifies that the MiniLM plan lists the files the loader reads.
 fn probe(w: &Worker) -> WizardMsg {
     let minilm_dir = w.models_dir.as_ref().map(|dir| dir.join(MODEL_NAME));
     let minilm_installed = minilm_dir
@@ -72,6 +73,7 @@ fn installed_in(dir: &Path, files: &[(String, u64)]) -> bool {
     })
 }
 
+/// Downloads the MiniLM model into the models folder and returns the outcome, or the reason it cannot.
 fn fetch(w: &Worker) -> WizardMsg {
     let _timer = studyfrog_debugging::timed("ui.wizard", "minilm download");
     let result = match (w.model_host, w.models_dir.as_ref()) {

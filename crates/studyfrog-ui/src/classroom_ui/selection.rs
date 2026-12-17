@@ -25,6 +25,7 @@ pub fn chosen_provider(state: &State) -> Result<Provider, String> {
         .ok_or_else(|| "Connect a model in Assistant first.".to_owned())
 }
 
+/// Accepts the participant at the index only if it is a simulated student, otherwise explains that only one can ask a question.
 pub(super) fn check_student(session: &ClassroomSession, index: usize) -> Result<(), String> {
     match session.participants.get(index) {
         Some(Participant::SimulatedStudent { .. }) => Ok(()),

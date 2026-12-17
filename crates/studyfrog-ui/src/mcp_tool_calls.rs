@@ -48,6 +48,7 @@ fn continue_with(
     })]
 }
 
+/// Runs a pending tool call on its server after approval, or continues with an error when that server was removed.
 fn run(state: &mut State, p: PendingCall) -> Vec<Effect> {
     let server = state
         .agent

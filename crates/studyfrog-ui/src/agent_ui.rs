@@ -41,6 +41,7 @@ pub(crate) fn notice_in_place(state: &mut State, text: String) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Returns the selected connection if the assistant may run, or the message that says what to set up first.
 pub(crate) fn need_provider(a: &AgentState) -> Result<Provider, String> {
     let p = selected_provider(a).ok_or("Choose a connection first (the Connections tab).")?;
     if a.folders.is_empty() {

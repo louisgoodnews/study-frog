@@ -54,6 +54,7 @@ fn resume(state: &mut State, id: studyfrog_core::uid::Uid) -> Vec<Effect> {
     vec![saved(SavedEffect::Load { id })]
 }
 
+/// Wraps a saved-classroom effect as a classroom effect.
 fn saved(effect: SavedEffect) -> Effect {
     Effect::Classroom(ClassroomEffect::Saved(effect))
 }

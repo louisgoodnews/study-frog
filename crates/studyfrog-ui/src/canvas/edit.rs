@@ -5,7 +5,9 @@ use studyfrog_graph::canvas::{CanvasEdge, CanvasEdgeDir, CanvasNode, CanvasNodeK
 
 use super::types::{CanvasMsg, CanvasState, CanvasStatus};
 
+/// Width of a note box on the canvas.
 const NOTE_WIDTH: f64 = 160.0;
+/// Height of a note box on the canvas.
 const NOTE_HEIGHT: f64 = 80.0;
 
 /// Whether `msg` is one of the edit messages handled by [`apply`].
@@ -34,6 +36,7 @@ pub fn apply(canvas: &mut CanvasState, msg: &CanvasMsg) -> bool {
     }
 }
 
+/// Tells whether the canvas has loaded and can be edited.
 fn is_ready(canvas: &CanvasState) -> bool {
     canvas.status == CanvasStatus::Ready
 }
@@ -92,6 +95,7 @@ fn remove_selected(canvas: &mut CanvasState) -> bool {
     true
 }
 
+/// Starts drawing a link from the selected node, but only while the canvas is ready.
 fn link_start(canvas: &mut CanvasState) {
     if is_ready(canvas) {
         canvas.link_from = canvas.selected_node.clone();

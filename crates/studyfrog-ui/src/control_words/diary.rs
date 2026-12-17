@@ -21,10 +21,12 @@ pub fn parse(rest: &[String]) -> Result<Command, String> {
     Ok(Command::Diary(cmd))
 }
 
+/// Parses a YYYY-MM-DD word as a date, or reports that it is not one.
 fn date(word: &str) -> Result<studyfrog_core::civil::Date, String> {
     parse_date(word).ok_or_else(|| format!("{word} is not a date (YYYY-MM-DD)"))
 }
 
+/// Parses the diary list command: no day lists all, one day sets the start, and two days set the first and last.
 fn list(days: &[&str]) -> Result<DiaryCmd, String> {
     let from = days.first().map(|d| date(d)).transpose()?;
     let to = days.get(1).map(|d| date(d)).transpose()?;
@@ -34,11 +36,13 @@ fn list(days: &[&str]) -> Result<DiaryCmd, String> {
     Ok(DiaryCmd::List { from, to })
 }
 
+/// Parses the ULID of a diary entry from the optional word, reporting a missing or malformed id.
 fn entry_ulid(word: Option<&str>) -> Result<studyfrog_core::uid::Uid, String> {
     let word = word.ok_or("diary open needs the entry's ULID")?;
     studyfrog_md::ulid::parse_ulid(word).ok_or_else(|| format!("{word} is not a ULID"))
 }
 
+/// Builds the diary add command from a date, a title and the minutes, text, tags and stacks flags.
 fn add(flags: &[(&str, &str)], words: &[&str]) -> Result<DiaryCmd, String> {
     let day = date(words.first().ok_or("diary add needs a date (YYYY-MM-DD)")?)?;
     let title = words.get(1..).unwrap_or(&[]).join(" ");

@@ -25,6 +25,7 @@ fn exists(items: &[LibraryItem], folder: &str, b: &InlineBlock) -> bool {
     })
 }
 
+/// Builds the change that creates the card or question for an inline block in the given stack.
 fn change_of(folder: &str, b: &InlineBlock) -> Change {
     match b.kind {
         InlineKind::Card => Change::CreateCard {

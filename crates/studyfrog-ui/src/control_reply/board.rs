@@ -23,6 +23,7 @@ pub fn column_json(c: &Column) -> Value {
     json!({"uid": ulid(c.id), "name": c.name, "wip_limit": c.wip_limit, "cards": cards})
 }
 
+/// Returns the loaded board, or an error saying it must be opened first.
 fn board_of(state: &State) -> Result<&Board, String> {
     state
         .kanban
@@ -31,6 +32,7 @@ fn board_of(state: &State) -> Result<&Board, String> {
         .ok_or_else(|| "the board is not loaded (open a vault first)".to_owned())
 }
 
+/// Finds the column whose name matches the given name, ignoring case and surrounding spaces, or reports that there is none.
 fn find_column<'a>(board: &'a Board, name: &str) -> Result<&'a Column, String> {
     board
         .columns

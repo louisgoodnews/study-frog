@@ -9,8 +9,10 @@ use crate::backup_ui::{BackupMsg, Chosen};
 use crate::exec::Worker;
 use crate::msg::Msg;
 
+/// The application version from the package metadata, recorded in each backup archive.
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
+/// Asks for the backup folder through the folder picker, or returns nothing when no folder is available.
 fn folder(w: &Worker) -> Option<PathBuf> {
     w.folder_picker.and_then(|pick| pick())
 }

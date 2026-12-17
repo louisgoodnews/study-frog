@@ -48,6 +48,7 @@ pub struct ConnCtx {
     pub log: Option<studyfrog_logging::LogHandle>,
 }
 
+/// Answers a logs request by reading the matching JSON log entries, and starts a thread that follows new entries when asked to.
 fn logs(
     ctx: &ConnCtx,
     id: &serde_json::Value,

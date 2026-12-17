@@ -20,6 +20,7 @@ struct Marker {
     width: usize,
 }
 
+/// Reads the list marker at the start of a line, with its indentation, bullet or number, and whether it has a task box.
 fn parse(line: &str) -> Option<Marker> {
     let chars: Vec<char> = line.chars().collect();
     let indent: String = chars
@@ -81,6 +82,7 @@ fn line_at(chars: &[char], at: usize) -> (usize, usize, String) {
     (start, end, chars[start..end].iter().collect())
 }
 
+/// Returns the text with the given character range removed and the cursor placed where the range began.
 fn without_line_content(chars: &[char], (start, end): (usize, usize)) -> Edited {
     let text: String = chars[..start].iter().chain(&chars[end..]).collect();
     (text, (start, start))

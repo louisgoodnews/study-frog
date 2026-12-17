@@ -16,10 +16,12 @@ use crate::state::{Screen, State};
 use crate::view::wizard::speech::SpeechMsg;
 use crate::view::wizard::types::WizardMsg;
 
+/// Returns the single message that navigates to the given screen.
 fn open(screen: Screen) -> Vec<Msg> {
     vec![Msg::Vault(MsgVault::Navigate(screen))]
 }
 
+/// Plans a board command: listing opens the board, and add checks the title and then adds the card to the named or default column.
 fn board(cmd: &BoardCmd) -> Result<Plan, String> {
     let open = open(Screen::Board);
     Ok(match cmd {
@@ -60,6 +62,7 @@ fn diary_add(n: &DiaryNew) -> Vec<Vec<Msg>> {
     ]
 }
 
+/// Plans a diary command: listing opens the diary, opening an entry edits it, and add plans a new entry.
 fn diary(cmd: &DiaryCmd) -> Plan {
     match cmd {
         DiaryCmd::List { .. } => vec![open(Screen::Diary)],
@@ -71,6 +74,7 @@ fn diary(cmd: &DiaryCmd) -> Plan {
     }
 }
 
+/// Opens the reports screen and selects the given tab when one is named.
 fn reports(tab: Option<crate::explorer_ui::ReportTab>) -> Plan {
     let mut phases = vec![open(Screen::Reports)];
     if let Some(tab) = tab {

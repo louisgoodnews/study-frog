@@ -12,6 +12,7 @@ use crate::pdf_arrange_types::{Arrange, ArrangeMsg};
 use crate::pdf_types::{PdfEffect, PdfView};
 use crate::state::State;
 
+/// Returns the document properties the user changed, or nothing when none of the title, author or subject changed.
 fn properties(a: &Arrange, view: &PdfView) -> Option<Properties> {
     let info = view.info.as_ref()?;
     let original =
@@ -42,6 +43,7 @@ fn busy(a: Arrange) -> Arrange {
     }
 }
 
+/// Starts saving a copy of the arranged PDF with its marks and changed properties, and marks the arrangement busy.
 fn save(state: &mut State, a: Arrange) -> Vec<Effect> {
     let Some(view) = state.pdf.as_ref() else {
         return Vec::new();
@@ -61,6 +63,7 @@ fn save(state: &mut State, a: Arrange) -> Vec<Effect> {
     vec![Effect::Pdf(PdfEffect::SaveCopy(req))]
 }
 
+/// Parses the page ranges and starts splitting the PDF, or shows the parse error on the arrangement.
 fn split(state: &mut State, a: Arrange) -> Vec<Effect> {
     let Some(view) = state.pdf.as_ref() else {
         return Vec::new();

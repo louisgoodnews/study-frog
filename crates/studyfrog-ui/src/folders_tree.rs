@@ -20,6 +20,7 @@ pub fn tree_visible_rows(folders: &FoldersState) -> Vec<VisibleRow> {
     out
 }
 
+/// Adds the visible rows under a parent folder in sort order, recursing into expanded folders and dropping the .md suffix from Markdown names.
 fn append_children(folders: &FoldersState, parent: &str, depth: usize, out: &mut Vec<VisibleRow>) {
     let mut children: Vec<&FolderEntry> = folders
         .entries

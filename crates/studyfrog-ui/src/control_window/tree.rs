@@ -29,6 +29,7 @@ pub fn slot_new() -> Shared {
     Arc::new(Mutex::new(Slot::default()))
 }
 
+/// Locks the shared tree slot, recovering the data when an earlier holder panicked.
 fn lock(s: &Shared) -> MutexGuard<'_, Slot> {
     s.lock().unwrap_or_else(|e| e.into_inner())
 }
@@ -55,6 +56,7 @@ pub fn queue_click(s: &Shared, req: ActionRequest) {
     lock(s).clicks.push_back(req);
 }
 
+/// Stores the latest accessibility tree when a capture was requested, and counts it.
 fn capture(s: &Shared, update: Option<&TreeUpdate>) {
     let mut g = lock(s);
     if let (true, Some(u)) = (g.want, update) {
@@ -63,6 +65,7 @@ fn capture(s: &Shared, update: Option<&TreeUpdate>) {
     }
 }
 
+/// Moves the queued clicks into the frame's input events as accessibility action requests.
 fn inject(s: &Shared, events: &mut Vec<egui::Event>) {
     let mut g = lock(s);
     while let Some(req) = g.clicks.pop_front() {

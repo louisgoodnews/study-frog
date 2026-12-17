@@ -7,6 +7,7 @@ use crate::msg::Msg;
 use crate::transfer_types::Tab;
 use crate::transfer_ui::TransferMsg;
 
+/// Wraps a transfer message as a library message.
 fn transfer(m: TransferMsg) -> Msg {
     Msg::Library(LibraryMsg::Transfer(m))
 }

@@ -15,6 +15,7 @@ use crate::classroom_types::{ClassroomMsg, SavedEffect, SavedMsg, SavedSession};
 use crate::exec::Worker;
 use crate::msg::Msg;
 
+/// The message shown when a saved classroom session can no longer be found.
 const NOT_SAVED: &str = "That session is no longer saved.";
 
 /// Runs one saved-session effect with the open vault.
@@ -52,6 +53,7 @@ fn finish(vault: &VaultSession, outcome: Result<Option<String>, String>) -> Msg 
     }
 }
 
+/// Builds the message that delivers the saved classroom sessions with an optional notice and error.
 fn listed(sessions: Vec<SavedSession>, notice: Option<String>, error: Option<String>) -> Msg {
     Msg::Classroom(ClassroomMsg::Saved(SavedMsg::Listed {
         sessions,

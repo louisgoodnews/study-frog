@@ -5,6 +5,7 @@ use studyfrog_core::settings::AppSettings;
 /// Vault, settings, reminders and subject book effects.
 #[derive(Debug, Clone, PartialEq)]
 // The largest payload is a rare save or import outcome; boxing it would change every call site.
+/// Effects that ask the host to open, poll or query the vault, or to load and store the app settings, subjects and reminders.
 #[allow(clippy::large_enum_variant)]
 pub enum EffectVault {
     /// Read the per-user app settings.

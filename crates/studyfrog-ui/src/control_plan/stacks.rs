@@ -1,6 +1,7 @@
 //! Control commands for stacks and for rehearsing: the plans for `stack` and `rehearse`.
 use super::*;
 
+/// Plans a stack command: create adds a stack under its parent, open and settings open a stack after checking it exists, delete and move act on the named stacks.
 pub(super) fn stack(state: &State, cmd: &StackCmd) -> Result<Plan, String> {
     Ok(match cmd {
         StackCmd::Create(title, parent) => {

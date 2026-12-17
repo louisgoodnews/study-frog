@@ -5,6 +5,7 @@ use crate::effect::EffectVault;
 use crate::effect::Effect;
 use crate::state::{Notice, NoticeKind, Screen, State, VaultInfo};
 
+/// Builds a notice of the given kind carrying the text.
 fn notice(kind: NoticeKind, text: impl Into<String>) -> Option<Notice> {
     Some(Notice {
         kind,

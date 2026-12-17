@@ -35,12 +35,14 @@ pub fn send_effect(rt: &Runtime, effect: Effect) {
     }
 }
 
+/// Returns the current Unix time in nanoseconds, or zero when the clock is before the epoch.
 fn now_ns() -> i64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_or(0, |d| i64::try_from(d.as_nanos()).unwrap_or(i64::MAX))
 }
 
+/// Reads an environment variable, returning nothing when it is unset or not valid text.
 fn env(name: &str) -> Option<String> {
     std::env::var(name).ok()
 }
@@ -64,6 +66,7 @@ pub fn paths() -> Option<AppPaths> {
     PATHS.get_or_init(resolve_paths).clone()
 }
 
+/// Returns the application's config folder, or nothing when the paths are unknown.
 pub(crate) fn config_dir() -> Option<PathBuf> {
     paths().map(|p| p.config)
 }

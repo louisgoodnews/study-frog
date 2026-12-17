@@ -11,6 +11,7 @@ use crate::agent_ui::{fail_in_place, with_in_place};
 use crate::effect::Effect;
 use crate::state::State;
 
+/// Replaces the connection list after a load; keeps the selected connection if it still exists, otherwise picks the first one.
 pub(crate) fn loaded(state: &mut State, c: Connections) {
     with_in_place(state, |a| {
         let keep = a
@@ -37,6 +38,7 @@ fn suggested_model(f: &ConnForm, protocol: studyfrog_agent::provider::Protocol) 
     }
 }
 
+/// Applies one field edit to the connection form; changing the protocol resets the base URL and model to that protocol's defaults.
 pub(crate) fn form_edit(a: AgentState, e: FormEdit) -> AgentState {
     let f = a.form.clone();
     let form = match e {
@@ -54,6 +56,7 @@ pub(crate) fn form_edit(a: AgentState, e: FormEdit) -> AgentState {
     AgentState { form, ..a }
 }
 
+/// Checks the connection form and, when valid, returns the effect that saves it with its key; a remote connection without a key is refused.
 pub(crate) fn add_connection(state: &mut State) -> Vec<Effect> {
     let f = state.agent.form.clone();
     let p = Provider {

@@ -18,6 +18,7 @@ use crate::state::State;
 /// The pictures of the cache, least recently used first.
 pub type Pictures = Vec<(PageKey, Arc<Pixels>)>;
 
+/// The number of pictures kept in the cache: the thumbnail limit for thumbnails, otherwise the page limit.
 fn cap(thumb: bool) -> usize {
     if thumb {
         MAX_THUMB_PICTURES

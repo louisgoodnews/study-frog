@@ -6,6 +6,7 @@ use crate::stack_tabs::{StackTab, tab_of};
 use crate::stack_view_ui::open_folder;
 use crate::state::{Notice, NoticeKind, State, VaultInfo};
 
+/// Sets the notice to the given kind and text.
 fn notice(state: &mut State, kind: NoticeKind, text: String) {
     state.notice = Some(Notice { kind, text });
 }
@@ -23,6 +24,7 @@ pub struct Goals {
     pub saving: bool,
 }
 
+/// Marks the open stack's goals as saving and returns the effect that saves the draft, or nothing when no stack or goals are open.
 pub(crate) fn save_goals(state: &mut State) -> Vec<Effect> {
     let uid = open_folder(state).and_then(|f| {
         let stacks = &state.vault.as_ref()?.overview.stacks;
@@ -38,6 +40,7 @@ pub(crate) fn save_goals(state: &mut State) -> Vec<Effect> {
     ))]
 }
 
+/// Stores the saved goals and the vault info on success, or shows the error when saving failed.
 pub(crate) fn goals_saved(
     state: &mut State,
     result: Result<Box<VaultInfo>, String>,

@@ -53,6 +53,7 @@ fn speech_value(state: &State) -> Vec<Value> {
         .collect()
 }
 
+/// Returns the wire name of a wizard step status: current, done, skipped or pending.
 fn status_word(status: Status) -> &'static str {
     match status {
         Status::Current => "current",

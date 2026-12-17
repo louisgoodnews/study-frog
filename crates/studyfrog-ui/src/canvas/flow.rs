@@ -44,6 +44,7 @@ fn last_stack(state: &State) -> Option<String> {
     })
 }
 
+/// Lists the folder of every stack in the vault overview, or nothing when no vault is open.
 fn stack_folders(state: &State) -> Vec<String> {
     state
         .vault
@@ -52,6 +53,7 @@ fn stack_folders(state: &State) -> Vec<String> {
         .unwrap_or_default()
 }
 
+/// Builds the effect that saves the canvas document of its stack.
 fn save_effect(canvas: &CanvasState) -> Effect {
     Effect::Canvas(CanvasEffect::Save {
         stack: canvas.stack_path.clone(),

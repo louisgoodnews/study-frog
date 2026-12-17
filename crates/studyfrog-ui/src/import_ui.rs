@@ -19,6 +19,7 @@ pub struct ImportOutcome {
     pub report: ImportReport,
 }
 
+/// Builds a notice of the given kind carrying the text.
 fn notice(kind: NoticeKind, text: impl Into<String>) -> Option<Notice> {
     Some(Notice {
         kind,
@@ -32,6 +33,7 @@ fn failed(state: &mut State, text: &str) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Returns the folder of the selected stack, or nothing when the selection is not a stack.
 fn stack_of(state: &State) -> Option<String> {
     match &state.browser.selection {
         Selection::Stack(folder) => Some(folder.clone()),
@@ -58,6 +60,7 @@ pub fn add_from_type(state: &mut State) -> Vec<Effect> {
     })]
 }
 
+/// Checks that a stack is open and a file is chosen, then returns the effect that imports the file into the stack.
 fn import_clicked(state: &mut State) -> Vec<Effect> {
     let Some(folder) = stack_of(state) else {
         return failed(state, "Open a stack first.");
@@ -70,6 +73,7 @@ fn import_clicked(state: &mut State) -> Vec<Effect> {
     vec![Effect::Import(EffectImport::ImportFile { folder, path })]
 }
 
+/// Handles an import result: it reports the cards created and skipped, clears the import fields, reloads and closes the import dialog once cards were created.
 fn imported(state: &mut State, result: Result<ImportOutcome, String>) -> Vec<Effect> {
     match result {
         Ok(ImportOutcome { info, report }) => {

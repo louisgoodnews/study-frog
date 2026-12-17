@@ -58,6 +58,7 @@ pub fn tab_of(app: &AppSettings, folder: &str) -> StackTab {
         .map_or(StackTab::Summary, |(t, _, _)| *t)
 }
 
+/// Returns the app settings with the tab chosen for a folder recorded, replacing its earlier entry and keeping only the latest stack tabs.
 pub(crate) fn remembered(app: &AppSettings, folder: &str, tab: StackTab) -> AppSettings {
     let key = TABS
         .iter()

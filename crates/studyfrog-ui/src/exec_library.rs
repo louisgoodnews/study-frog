@@ -10,6 +10,7 @@ use crate::library_ui::LibraryMsg;
 use crate::msg::Msg;
 use crate::stack_view_ui::StackViewMsg;
 
+/// Wraps a bulk library message as a library message.
 fn msg(m: BulkMsg) -> Msg {
     Msg::Library(LibraryMsg::Bulk(m))
 }

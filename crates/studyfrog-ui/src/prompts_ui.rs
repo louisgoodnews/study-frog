@@ -70,6 +70,7 @@ pub enum PromptsEffect {
     WriteReply(String),
 }
 
+/// Shows a notice of the given kind with the text.
 fn say(state: &mut State, kind: NoticeKind, text: String) {
     state.notice = Some(Notice { kind, text });
 }

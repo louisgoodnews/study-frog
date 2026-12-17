@@ -11,6 +11,7 @@ pub mod ink_types;
 pub mod review;
 pub mod review_types;
 
+/// Returns the file name of a path without its folders and its extension.
 fn stem(path: &str) -> String {
     let name = path.rsplit('/').next().unwrap_or(path);
     name.rsplit_once('.').map_or(name, |(s, _)| s).to_owned()
@@ -49,6 +50,7 @@ pub fn open(state: &mut State, path: String, page: usize) -> Vec<Effect> {
     effects
 }
 
+/// Returns the number of pages of the open PDF, or zero when its details are not loaded.
 fn page_count(view: &PdfView) -> usize {
     view.info.as_ref().map_or(0, |i| i.page_count)
 }
@@ -79,6 +81,7 @@ pub(crate) fn go_to(state: &mut State, page: usize) -> Vec<Effect> {
     vec![ask]
 }
 
+/// Returns the next zoom percentage up or down from the current zoom, treating the fit modes as 100 percent.
 pub(crate) fn zoom_step(view: &PdfView, up: bool) -> Zoom {
     let now = match view.zoom {
         Zoom::Percent(p) => p,
