@@ -8,7 +8,7 @@ use crate::theme::palette_of;
 use crate::view::{kit, kit_card};
 
 /// The first-run tour offer: it stays until the user starts it or says not now. The card spans the row; its
-/// sentence stays at the reading measure.
+/// sentence stays at the reading measure and starts at the card's left edge, like the title.
 pub(super) fn tour_card(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let frame = egui::Frame::new()
         .fill(palette_of(ui).surface)
@@ -20,7 +20,8 @@ pub(super) fn tour_card(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             let title = label(&state.lang, "home-tour-title").into_owned();
             ui.label(RichText::new(title).strong());
             let intro = label(&state.lang, "home-tour-intro").into_owned();
-            kit::reading(ui, |ui| {
+            ui.scope(|ui| {
+                ui.set_max_width(crate::typo::measure(ui));
                 ui.label(intro);
             });
             ui.horizontal(|ui| {
