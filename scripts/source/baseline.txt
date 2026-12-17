@@ -998,7 +998,6 @@ doc	crates/studyfrog-ui/src/view/explorer.rs	send
 doc	crates/studyfrog-ui/src/view/explorer.rs	subjects
 doc	crates/studyfrog-ui/src/view/explorer_charts.rs	plot
 doc	crates/studyfrog-ui/src/view/explorer_charts.rs	ratings
-doc	crates/studyfrog-ui/src/view/explorer_charts.rs	tiles
 doc	crates/studyfrog-ui/src/view/extract_panel.rs	change_word
 doc	crates/studyfrog-ui/src/view/extract_panel.rs	entry_row
 doc	crates/studyfrog-ui/src/view/extract_panel.rs	msg
@@ -2622,7 +2621,6 @@ page	crates/studyfrog-ui/src/view/explorer.rs	send
 page	crates/studyfrog-ui/src/view/explorer.rs	subjects
 page	crates/studyfrog-ui/src/view/explorer_charts.rs	plot
 page	crates/studyfrog-ui/src/view/explorer_charts.rs	ratings
-page	crates/studyfrog-ui/src/view/explorer_charts.rs	tiles
 page	crates/studyfrog-ui/src/view/extract_panel.rs	change_word
 page	crates/studyfrog-ui/src/view/extract_panel.rs	entry_row
 page	crates/studyfrog-ui/src/view/extract_panel.rs	msg

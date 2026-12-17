@@ -1,6 +1,7 @@
 //! The tiles, rating bars and activity chart of the performance explorer.
 
-use eframe::egui::{self, Rect, RichText, Role, Sense, WidgetInfo, vec2};
+use eframe::egui::text::{LayoutJob, TextFormat};
+use eframe::egui::{self, FontId, Rect, RichText, Role, Sense, WidgetInfo, vec2};
 use studyfrog_report::explore::{DayPoint, Perf};
 
 use crate::theme::{palette_of, tint};
@@ -8,27 +9,38 @@ use crate::view::explorer::{day_of, minutes, percent, seconds};
 use crate::view::home_hero;
 use crate::view::kit;
 
+/// The six figures of the performance explorer. The tiles wrap onto a new line when the card is narrow, so a
+/// figure never overflows the card or squeezes its caption into a column of letters (TASK-0328).
 pub(super) fn tiles(p: &Perf, ui: &mut egui::Ui) {
     home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.horizontal(|ui| {
-            kit::stat(ui, &p.reviews.to_string(), "Reviews");
-            ui.add_space(18.0);
-            kit::stat(ui, &p.items.to_string(), "Items reviewed");
-            ui.add_space(18.0);
-            kit::stat(ui, &percent(p), "Good or easy");
-            ui.add_space(18.0);
-            kit::stat(
+        ui.horizontal_wrapped(|ui| {
+            tile(ui, &p.reviews.to_string(), "Reviews");
+            tile(ui, &p.items.to_string(), "Items reviewed");
+            tile(ui, &percent(p), "Good or easy");
+            tile(
                 ui,
                 &p.median_ms.map_or("-".to_owned(), seconds),
                 "Median time to answer",
             );
-            ui.add_space(18.0);
-            kit::stat(ui, &minutes(p.total_ms), "Time answering");
-            ui.add_space(18.0);
-            kit::stat(ui, &day_of(p.last_ms), "Last review");
+            tile(ui, &minutes(p.total_ms), "Time answering");
+            tile(ui, &day_of(p.last_ms), "Last review");
         });
     });
+}
+
+/// One figure and its caption as a single label of two lines. A label is a widget whose width is known before it is
+/// placed, so `horizontal_wrapped` moves it to a new line when the row is full. A `ui.vertical` child would not wrap.
+fn tile(ui: &mut egui::Ui, value: &str, caption: &str) {
+    let pal = palette_of(ui);
+    let big = FontId::proportional(crate::typo::size(ui, crate::typo::Tier::Heading));
+    let body = FontId::proportional(crate::typo::size(ui, crate::typo::Tier::Body));
+    let mut job = LayoutJob::default();
+    job.append(value, 0.0, TextFormat::simple(big, pal.text));
+    job.append("\n", 0.0, TextFormat::simple(body.clone(), pal.text_weak));
+    job.append(caption, 0.0, TextFormat::simple(body, pal.text_weak));
+    ui.add(egui::Label::new(job).wrap_mode(egui::TextWrapMode::Extend));
+    ui.add_space(18.0);
 }
 
 pub(super) fn ratings(p: &Perf, ui: &mut egui::Ui) {
