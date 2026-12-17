@@ -14,11 +14,11 @@ blocks: []
 relates_to: []
 duplicate_of: null
 references: []
-commits: [ee77430d, 0c178e13, 3f09cf18]
+commits: [ee77430d, 0c178e13, 3f09cf18, ec05ec94, f5174bb9, 58db7b3f]
 pull_requests: []
 labels: [ui, import, preview]
 created: 2026-12-15
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # BUG-0072: The import preview overflows the window, so it cannot be used
@@ -55,7 +55,7 @@ Not yet diagnosed. Candidate locations, to verify before changing them:
 
 ## Resolution
 
-In progress. The dialog is narrower than the window and has Source and Preview tabs (`ee77430d`). With a path set, the Source pane is one card and fits a 1600x900 window (`0c178e13`, checked in a running window). Still open: the Preview pane's scrolling has not been checked in a running window.
+In progress. The dialog is narrower than the window and has Source and Preview tabs (`ee77430d`). With a path set, the Source pane is one card and fits a 1600x900 window (`0c178e13`, checked in a running window). The Preview tab has its own accessible name (`3f09cf18`, DEC-0072), merged to `main` in `58db7b3f` on 2026-12-17. Still open: the Preview pane's scrolling has not been checked in a running window, because `ctl` cannot send the pointer input it needs.
 
 Checked on 2026-12-15 in a running window (1600x900, scratch vault and scratch home, `studyfrog ctl`):
 the Source pane fits the window with its text whole, and the dialog's Import and Cancel buttons are inside it.
