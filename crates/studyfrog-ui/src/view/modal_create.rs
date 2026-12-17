@@ -1,6 +1,8 @@
 //! The Create dialog, after Jira's: the stack and the type in the top left corner, a large title, the description
 //! and the other text as Markdown editors, then the fields. The dialog can be widened by dragging its grip or with
 //! the Enlarge button, and every editor can be made taller by dragging its lower edge.
+mod rest;
+pub use rest::*;
 
 use eframe::egui::{self, Align, ComboBox, Layout, RichText, Role, TextEdit, WidgetInfo};
 use studyfrog_core::event::Difficulty;
@@ -16,6 +18,7 @@ use crate::view::md_editor::{Mode, md_editor};
 use crate::view::widgets::text_field;
 use crate::view::{gradient_panel, kit, modal_answer_row, modal_fields};
 
+/// The item kinds offered in the type drop-down, with their labels.
 const KINDS: [(NewKind, &str); 4] = [
     (NewKind::Card, "Card"),
     (NewKind::Note, "Note"),
@@ -23,10 +26,12 @@ const KINDS: [(NewKind, &str); 4] = [
     (NewKind::Stack, "Stack"),
 ];
 
+/// Pushes a modal message onto the output.
 fn send(out: &mut Vec<Msg>, m: ModalMsg) {
     out.push(Msg::Modal(m));
 }
 
+/// Returns the label of an item kind for the type drop-down, defaulting to Card.
 fn kind_label(kind: NewKind) -> &'static str {
     KINDS
         .iter()
@@ -34,6 +39,7 @@ fn kind_label(kind: NewKind) -> &'static str {
         .map_or("Card", |(_, l)| l)
 }
 
+/// Draws the item type drop-down, which resets the modal size when a new kind is chosen.
 fn type_combo(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let r = ComboBox::from_id_salt("item-type")
         .selected_text(kind_label(f.kind))
@@ -50,6 +56,7 @@ fn type_combo(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Type of item"));
 }
 
+/// Draws the dialog header: the band, the title, the window buttons and the parent, also-in and type pickers.
 fn header(state: &State, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     gradient_panel::band(ui);
     ui.add_space(4.0);
@@ -86,6 +93,7 @@ fn labels(kind: NewKind) -> ((&'static str, &'static str), Option<&'static str>)
     }
 }
 
+/// Draws the title field, with a hint that depends on the kind, and sends the edit when it changes.
 fn title_field(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let label = ui.label(
         RichText::new("Title")
@@ -105,140 +113,4 @@ fn title_field(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if text != f.title {
         send(out, ModalMsg::Edit(Field::Title, text));
     }
-}
-
-fn editors(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    if f.kind == NewKind::Stack && !f.is_stack {
-        return;
-    }
-    let ((text_label, text_hint), answer_label) = labels(f.kind);
-    // A choice question keeps its answers as options in the prompt, so it has no reference answer.
-    let answer_label = answer_label.filter(|_| f.answer_type == AnswerType::Open);
-    let rows = if f.kind == NewKind::Note { 16 } else { 5 };
-    if f.kind == NewKind::Question {
-        modal_answer_row::row(f, ui, out);
-    }
-    ui.weak(text_hint);
-    if let Some(t) = card_editor(
-        ui,
-        text_label,
-        &f.text,
-        (rows, Mode::Write),
-        ImageTarget::Create(Field::Text),
-        out,
-    ) {
-        send(out, ModalMsg::Edit(Field::Text, t));
-    }
-    let Some(label) = answer_label else { return };
-    ui.add_space(6.0);
-    if let Some(t) = card_editor(
-        ui,
-        label,
-        &f.answer,
-        (4, Mode::Write),
-        ImageTarget::Create(Field::Answer),
-        out,
-    ) {
-        send(out, ModalMsg::Edit(Field::Answer, t));
-    }
-}
-
-fn card_editor(
-    ui: &mut egui::Ui,
-    label: &str,
-    value: &str,
-    cfg: (usize, Mode),
-    target: ImageTarget,
-    out: &mut Vec<Msg>,
-) -> Option<String> {
-    super::modal_size::modal_card(ui, |ui| md_editor(ui, label, value, cfg, Some(target), out))
-}
-
-fn fields(state: &State, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    if f.kind == NewKind::Card {
-        let has_extra = !f.tags.is_empty()
-            || f.priority != Priority::Medium
-            || f.difficulty != Difficulty::Difficult
-            || !f.due.is_empty();
-        ui.add_space(4.0);
-        egui::CollapsingHeader::new("More fields")
-            .default_open(has_extra)
-            .show(ui, |ui| modal_fields::metadata_fields(state, f, ui, out));
-        return;
-    }
-    if f.kind != NewKind::Stack {
-        modal_fields::metadata_fields(state, f, ui, out);
-    }
-    if f.kind == NewKind::Stack {
-        ui.horizontal_wrapped(|ui| {
-            modal_fields::priority_choice(f, ui, out);
-            let mut is_stack = f.is_stack;
-            if ui.checkbox(&mut is_stack, "Mark as stack folder").changed() {
-                send(out, ModalMsg::SetIsStack(is_stack));
-            }
-        });
-        if let Some(t) = text_field(ui, "Tags", &f.tags, "comma separated", 1) {
-            send(out, ModalMsg::Edit(Field::Tags, t));
-        }
-        if f.is_stack {
-            modal_fields::due_fields(state, f, ui, out);
-        }
-    }
-}
-
-fn footer(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.separator();
-    ui.horizontal(|ui| {
-        super::modal_size::grip(f.kind, ui);
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            let label = if f.busy { "Creating…" } else { "Create" };
-            if ui
-                .add_enabled_ui(!f.busy, |ui| {
-                    kit::primary_button(ui, label)
-                        .on_hover_text("Creates the item with what you entered.")
-                })
-                .inner
-                .clicked()
-            {
-                send(out, ModalMsg::Submit);
-            }
-            if ui
-                .button("Cancel")
-                .on_hover_text("Closes this without making the change.")
-                .clicked()
-            {
-                send(out, ModalMsg::Close);
-            }
-            let mut another = f.another;
-            if ui.checkbox(&mut another, "Create another").changed() {
-                send(out, ModalMsg::SetAnother(another));
-            }
-        });
-    });
-}
-
-/// The dialog's content.
-pub fn create(state: &State, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    header(state, f, ui, out);
-    if f.confirm_discard {
-        super::modal_size::discard_question(ui, out);
-    }
-    if let Some(warn) = &f.complexity_warning {
-        super::modal_size::complexity_banner(warn, ui, out);
-    }
-    ui.add_space(6.0);
-    let room = (ui.ctx().content_rect().height() - 210.0).max(160.0);
-    ui.style_mut().animation_time = 0.0;
-    egui::ScrollArea::vertical()
-        .max_height(room)
-        .auto_shrink([false, true])
-        .show(ui, |ui| {
-            title_field(f, ui, out);
-            editors(f, ui, out);
-            fields(state, f, ui, out);
-        });
-    if let Some(e) = &f.error {
-        ui.colored_label(ui.visuals().error_fg_color, e);
-    }
-    footer(f, ui, out);
 }

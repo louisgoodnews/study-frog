@@ -1,5 +1,7 @@
 //! The saved-sessions browser under the session form (TASK-0295): one row per session with its
 //! title, topic, date and counts, and the resume, export and confirmed delete actions.
+mod rest;
+use rest::*;
 
 use eframe::egui::{self, Button, RichText};
 use studyfrog_core::civil::{date_from_days, format_date};
@@ -12,8 +14,10 @@ use crate::state::State;
 use crate::theme::palette_of;
 use crate::view::home_hero;
 
+/// The length of a day in milliseconds.
 const DAY_MS: i64 = 86_400_000;
 
+/// Pushes a saved classroom message onto the output.
 fn send(out: &mut Vec<Msg>, m: SavedMsg) {
     out.push(Msg::Classroom(ClassroomMsg::Saved(m)));
 }
@@ -38,6 +42,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Draws one saved classroom session as a row with its resume and delete controls.
 fn row(state: &State, s: &SavedSession, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let c = &state.classroom;
     ui.label(RichText::new(&s.title).strong());
@@ -75,75 +80,4 @@ fn row(state: &State, s: &SavedSession, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             }
         }
     });
-}
-
-/// The question and the two answers, shown in place of the delete button until one is given.
-fn confirm(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.label(RichText::new("Delete this session for good?").color(palette_of(ui).warning));
-    let yes = ui
-        .add(Button::new("Confirm delete"))
-        .on_hover_text("Deletes the session and its transcript. This cannot be undone.");
-    yes.widget_info(|| access("Confirm delete"));
-    if yes.clicked() {
-        send(out, SavedMsg::ConfirmDelete);
-    }
-    let keep = ui
-        .add(Button::new("Keep it"))
-        .on_hover_text("Keeps the session; nothing is deleted.");
-    keep.widget_info(|| access("Keep it"));
-    if keep.clicked() {
-        send(out, SavedMsg::CancelDelete);
-    }
-}
-
-fn resume_label(title: &str) -> String {
-    format!("Resume {title}")
-}
-
-fn access(label: &str) -> egui::WidgetInfo {
-    egui::WidgetInfo::labeled(egui::Role::Button, true, label)
-}
-
-/// The date, the turn count and the task count on one line.
-fn meta_line(s: &SavedSession) -> String {
-    let day = s.created_at.0.div_euclid(DAY_MS);
-    format!(
-        "{} · {} turns · {} tasks",
-        format_date(date_from_days(day)),
-        s.turns,
-        s.tasks
-    )
-}
-
-/// The names of the stacks and PDFs the session was grounded in, joined.
-fn topic_of(state: &State, sources: &[SourceRef]) -> String {
-    if sources.is_empty() {
-        return "none".to_owned();
-    }
-    let names: Vec<String> = sources.iter().map(|s| source_name(state, s)).collect();
-    names.join(", ")
-}
-
-fn source_name(state: &State, source: &SourceRef) -> String {
-    match source.kind {
-        SourceKind::Stack => state
-            .vault
-            .iter()
-            .flat_map(|v| v.overview.stacks.iter())
-            .find(|st| st.uid == source.uid)
-            .map_or_else(
-                || "a stack no longer in the vault".to_owned(),
-                |st| st.title.clone(),
-            ),
-        SourceKind::Pdf => state
-            .pdf_library
-            .rows
-            .iter()
-            .find(|r| pdf_source_uid(&r.path) == source.uid)
-            .map_or_else(
-                || "a PDF no longer in the library".to_owned(),
-                |r| r.path.clone(),
-            ),
-        SourceKind::Note => "a note".to_owned(),
-    }
 }

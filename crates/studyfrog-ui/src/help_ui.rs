@@ -49,6 +49,7 @@ pub(crate) fn show(help: HelpState, page: PageRef, remember: bool) -> HelpState 
     }
 }
 
+/// Returns the effect that loads the help pages.
 fn load() -> Vec<Effect> {
     vec![Effect::Help(HelpEffect::Load)]
 }
@@ -76,6 +77,7 @@ pub(crate) fn open_at_in_place(state: &mut State, page: PageRef) -> Vec<Effect> 
     }
 }
 
+/// Follows a help link to its target page, or reports the link as unknown.
 fn link(state: &mut State, target: String) -> Vec<Effect> {
     match resolve(&target, &state.help.user) {
         Some(page) => open_at_in_place(state, page),
@@ -89,6 +91,7 @@ fn link(state: &mut State, target: String) -> Vec<Effect> {
     }
 }
 
+/// Goes back to the previous help page in the history.
 fn back(state: &mut State) -> Vec<Effect> {
     let mut help = state.help.clone();
     if let Some(page) = help.back.pop() {
@@ -97,6 +100,7 @@ fn back(state: &mut State) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Leaves the help screen and returns to the screen it was opened from, or to the welcome screen.
 fn leave(state: &mut State) -> Vec<Effect> {
     let to = state.help.came_from.unwrap_or(Screen::Welcome);
     let to = if state.vault.is_none() {
@@ -107,12 +111,14 @@ fn leave(state: &mut State) -> Vec<Effect> {
     crate::nav::navigate_in_place(state, to)
 }
 
+/// Stores the help search text and runs the search over the pages.
 fn searched(state: &mut State, text: String) {
     let hits = search(&text, &state.help.user);
     state.help.search = text;
     state.help.hits = hits;
 }
 
+/// Stores the loaded user pages, or reports the load error.
 fn loaded(state: &mut State, result: Result<Vec<studyfrog_service::help::UserPage>, String>) {
     match result {
         Ok(user) => {

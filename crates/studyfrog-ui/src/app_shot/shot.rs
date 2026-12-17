@@ -3,11 +3,11 @@
 use std::path::PathBuf;
 
 /// Frames to wait for the vault to open and its data to load before going to the screen.
-pub(super) const SETTLE: u32 = 40;
+pub(in crate::app_shot) const SETTLE: u32 = 40;
 /// Frames to wait on the screen before taking the picture.
-pub(super) const DRAW: u32 = 40;
+pub(in crate::app_shot) const DRAW: u32 = 40;
 /// Frames after going to `run` before its run is started (the count of matching items must have arrived).
-pub(super) const START: u32 = 10;
+pub(in crate::app_shot) const START: u32 = 10;
 
 /// What to capture.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]

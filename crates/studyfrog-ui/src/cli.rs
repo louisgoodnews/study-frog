@@ -99,6 +99,7 @@ fn follow(path: &Path, mut seen: u64, wait: fn()) -> io::Result<()> {
     }
 }
 
+/// Prints the console log lines of the app, as JSON when requested.
 fn show_logs(p: &AppPaths, args: LogsArgs) -> io::Result<()> {
     let name = if args.json {
         LOG_JSON_FILE
@@ -115,6 +116,7 @@ fn show_logs(p: &AppPaths, args: LogsArgs) -> io::Result<()> {
     Ok(())
 }
 
+/// Runs the logs command and returns its exit code.
 fn logs(args: &[String]) -> u8 {
     let result = parse_logs_args(args)
         .map_err(|e| e.to_string())
@@ -131,6 +133,7 @@ fn logs(args: &[String]) -> u8 {
     }
 }
 
+/// Prints the app's storage paths and returns its exit code.
 fn print_paths() -> u8 {
     match paths() {
         Some(p) => {

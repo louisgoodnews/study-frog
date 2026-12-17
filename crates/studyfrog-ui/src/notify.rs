@@ -35,6 +35,7 @@ pub fn visible(list: &[Notification], filter: NotifyFilter) -> Vec<&Notification
     shown
 }
 
+/// Returns the local calendar date of a millisecond timestamp at the given UTC offset.
 fn local_date(at_ms: i64, offset_minutes: i32) -> Date {
     utc_to_local(UnixMs(at_ms), offset_minutes).date
 }
@@ -67,6 +68,7 @@ pub fn by_day<'a>(
         .collect()
 }
 
+/// Tells whether notifications are saved to the vault, which needs an open vault and loaded notifications.
 fn persisting(state: &State) -> bool {
     state.chrome.notify_vault.is_some() && state.chrome.notify_loaded
 }
@@ -177,6 +179,7 @@ pub fn loaded(state: &mut State, result: Result<Vec<Notification>, String>) -> V
     effects
 }
 
+/// Returns the effect that stores a notification change when notifications are saved, or no effects otherwise.
 fn stored(state: &State, op: NotifyEffect) -> Vec<Effect> {
     if persisting(state) {
         vec![Effect::Notifications(op)]

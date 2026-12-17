@@ -3,7 +3,7 @@
 use super::*;
 
 /// The status pill and sentence that say whether Ollama is missing, not running, has no models, or is ready.
-pub(super) fn status_line(status: &OllamaStatus, ui: &mut egui::Ui) {
+pub(in crate::view::agent) fn status_line(status: &OllamaStatus, ui: &mut egui::Ui) {
     let pal = palette_of(ui);
     let (pill, color, text) = match status.state {
         OllamaState::Missing => (

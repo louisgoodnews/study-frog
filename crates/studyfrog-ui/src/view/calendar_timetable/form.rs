@@ -2,7 +2,7 @@
 use super::*;
 
 /// Draws the form for a timetable entry, a new lecture or an edit of an existing one, with its fields and any error.
-pub(super) fn draw_form(
+pub(in crate::view::calendar_timetable) fn draw_form(
     state: &State,
     form: &TimetableForm,
     ui: &mut egui::Ui,

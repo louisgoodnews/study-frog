@@ -50,6 +50,7 @@ pub struct GraphState {
     pub hovered: Option<usize>,
 }
 
+/// Builds the graph view state from a link graph, seeding its layout and keeping the section and view of the previous state.
 fn graph_state(graph: LinkGraph, seed: u64, previous: Option<&GraphState>) -> GraphState {
     let params = params_default();
     let n = graph.nodes.len();
@@ -134,12 +135,14 @@ pub fn apply(state: &mut State, msg: MsgGraph) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Runs a change on the loaded graph when there is one, and does nothing otherwise.
 fn with_graph(state: &mut State, f: impl FnOnce(&mut GraphState)) {
     if let Some(g) = state.graph.as_mut() {
         f(g);
     }
 }
 
+/// Fits the view on the first frame with a size, advances the layout while it is unsettled, and projects the node positions to the screen.
 fn frame(state: &mut State, width: f32, height: f32) {
     with_graph(state, |g| {
         if !g.fitted && width > 0.0 && height > 0.0 {
@@ -153,6 +156,7 @@ fn frame(state: &mut State, width: f32, height: f32) {
     });
 }
 
+/// Runs a batch of layout steps and marks the layout settled once the energy per node is low enough or the step limit is reached.
 fn advance(g: &mut GraphState) {
     let mut energy = f32::MAX;
     for _ in 0..STEPS_PER_FRAME {
@@ -163,15 +167,18 @@ fn advance(g: &mut GraphState) {
     g.settled = per_node < REST_ENERGY || g.steps >= MAX_STEPS;
 }
 
+/// Moves the view centre by a screen distance, scaled by the zoom.
 fn pan(g: &mut GraphState, dx: f32, dy: f32) {
     g.view.center_x -= dx / g.view.zoom;
     g.view.center_y -= dy / g.view.zoom;
 }
 
+/// Multiplies the zoom by a factor and keeps it within the zoom range.
 fn zoom(g: &mut GraphState, factor: f32) {
     g.view.zoom = (g.view.zoom * factor).clamp(ZOOM_RANGE.0, ZOOM_RANGE.1);
 }
 
+/// Rebuilds the layout of the same graph with a new seed and keeps the current view.
 fn restart(g: &mut GraphState) {
     let fresh = graph_state(g.graph.clone(), g.seed.wrapping_add(1), None);
     let view = g.view;
@@ -182,6 +189,7 @@ fn restart(g: &mut GraphState) {
     };
 }
 
+/// Handles a click on the node at an index and returns the effects it causes.
 fn click(state: &mut State, index: usize) -> Vec<Effect> {
     let uid = state
         .graph

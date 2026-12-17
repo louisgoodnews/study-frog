@@ -11,6 +11,7 @@ use crate::canvas_types::{
 use crate::effect::Effect;
 use crate::state::State;
 
+/// The largest absolute canvas coordinate, in canvas units.
 const MAX_COORD: f64 = 100_000.0;
 
 /// Clamps coordinate values to finite bounds, mapping NaN / inf to 0.0.

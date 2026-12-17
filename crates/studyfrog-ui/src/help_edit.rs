@@ -38,6 +38,7 @@ pub(crate) fn apply(state: &mut State, msg: HelpMsg) -> Vec<Effect> {
     }
 }
 
+/// Starts editing a help page, or reports that a vault must be open first.
 fn start(state: &mut State, edit: PageEdit) {
     if state.vault.is_none() {
         state.notice = Some(Notice {
@@ -50,6 +51,7 @@ fn start(state: &mut State, edit: PageEdit) {
     state.help.ask_delete = false;
 }
 
+/// Creates a new user help page with a free name and starts editing it.
 fn new_page(state: &mut State) -> Vec<Effect> {
     let name = free_name("My page", &state.help.user);
     let text = format!(
@@ -66,6 +68,7 @@ fn new_page(state: &mut State) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Copies the text of the current help page into a new user page.
 fn copy_page(state: &mut State) -> Vec<Effect> {
     let page = current(&state.help);
     let Some(text) = text_of(&state.help, &page).map(str::to_owned) else {
@@ -82,6 +85,7 @@ fn copy_page(state: &mut State) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Starts editing the current help page when it is a user page; supplied pages are read-only.
 fn edit_page(state: &mut State) -> Vec<Effect> {
     let PageRef::User(file) = current(&state.help) else {
         return Vec::new(); // supplied pages are read-only
@@ -99,6 +103,7 @@ fn edit_page(state: &mut State) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Applies a change to the open help page edit and clears its last problem.
 fn change(state: &mut State, f: impl FnOnce(&mut PageEdit)) {
     if let Some(edit) = state.help.edit.as_mut() {
         edit.problem = None;
@@ -106,6 +111,7 @@ fn change(state: &mut State, f: impl FnOnce(&mut PageEdit)) {
     }
 }
 
+/// Saves the open help page edit unless a save is already running.
 fn save(state: &mut State) -> Vec<Effect> {
     let Some(edit) = state.help.edit.clone().filter(|e| !e.saving) else {
         return Vec::new();
@@ -126,6 +132,7 @@ fn save(state: &mut State) -> Vec<Effect> {
     vec![effect]
 }
 
+/// Stores the user pages after a save, or records the problem the save reported.
 fn saved(state: &mut State, result: Result<Vec<UserPage>, String>) -> Vec<Effect> {
     let Some(edit) = state.help.edit.clone() else {
         return Vec::new();
@@ -149,6 +156,7 @@ fn saved(state: &mut State, result: Result<Vec<UserPage>, String>) -> Vec<Effect
     Vec::new()
 }
 
+/// Asks to delete the current help page when it is a user page.
 fn delete(state: &mut State) -> Vec<Effect> {
     match current(&state.help) {
         PageRef::User(file) => vec![Effect::Help(HelpEffect::Delete(file))],
@@ -156,6 +164,7 @@ fn delete(state: &mut State) -> Vec<Effect> {
     }
 }
 
+/// Stores the user pages after a delete and moves to the first help page.
 fn deleted(state: &mut State, result: Result<Vec<UserPage>, String>) -> Vec<Effect> {
     match result {
         Ok(user) => {

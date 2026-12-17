@@ -3,7 +3,7 @@
 use super::*;
 
 /// Queues one Ollama panel message.
-pub(super) fn send(out: &mut Vec<Msg>, m: OllamaMsg) {
+pub(in crate::view::agent) fn send(out: &mut Vec<Msg>, m: OllamaMsg) {
     out.push(Msg::Agent(AgentMsg::Ollama(m)));
 }
 

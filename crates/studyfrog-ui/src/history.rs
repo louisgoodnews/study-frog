@@ -123,6 +123,7 @@ pub fn can_forward(h: &History) -> bool {
     h.at + 1 < h.entries.len()
 }
 
+/// Remembers the title of the open item in the place history, keeping only the most recent titles.
 fn note_title(state: &mut State, place: &Place) {
     let (Place::Item(uid), Some(e)) = (place, state.editor.as_ref()) else {
         return;

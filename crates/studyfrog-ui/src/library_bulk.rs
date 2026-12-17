@@ -85,18 +85,22 @@ pub enum BulkMsg {
     FiltersSaved(Result<Vec<SavedFilter>, String>),
 }
 
+/// Sets the notice shown to the user to the given kind and text.
 fn notice(state: &mut State, kind: NoticeKind, text: String) {
     state.notice = Some(Notice { kind, text });
 }
 
+/// Returns the ids of the selected library items.
 fn selected(state: &State) -> Vec<Uid> {
     state.library.selected.iter().copied().collect()
 }
 
+/// Formats a count of items with the correct singular or plural noun.
 fn plural(n: usize) -> String {
     format!("{n} item{}", if n == 1 { "" } else { "s" })
 }
 
+/// Stores the result of a bulk library action and reports what it changed.
 fn done(state: &mut State, result: Result<Box<BulkDone>, String>) -> Vec<Effect> {
     let lib = &mut state.library;
     (lib.confirm_delete, lib.confirm_keys) = (false, false);
@@ -129,6 +133,7 @@ fn done(state: &mut State, result: Result<Box<BulkDone>, String>) -> Vec<Effect>
     }
 }
 
+/// Loads the saved library filter with the given name into the search fields.
 fn open_filter(state: &mut State, name: &str) {
     let found = state
         .library
@@ -142,6 +147,7 @@ fn open_filter(state: &mut State, name: &str) {
     }
 }
 
+/// Saves the current library search as a named filter, or reports that the name is empty.
 fn save_current(state: &mut State) -> Vec<Effect> {
     let name = state.library.filter_name.trim().to_owned();
     let query = match state.library.search.mode {

@@ -127,6 +127,7 @@ pub fn effective(state: &State) -> Result<Query, QueryError> {
     }
 }
 
+/// Switches the library search to query mode, printing the current fields as a query.
 fn to_query_mode(state: &mut State) {
     let q = standard_query(
         &state.browser.search,
@@ -137,6 +138,7 @@ fn to_query_mode(state: &mut State) {
     state.library.search.mode = SearchMode::Query;
 }
 
+/// Switches the library search back to standard mode, reading the fields from the query and keeping the old values when it cannot be shown.
 fn to_standard_mode(state: &mut State) {
     let parsed = parse_query(&state.library.search.query)
         .ok()

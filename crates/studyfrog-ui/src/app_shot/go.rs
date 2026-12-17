@@ -7,7 +7,7 @@ use crate::state::Screen;
 use super::screen::screen_named;
 
 /// Goes to the screen `name` and sets up what it shows; returns the effects that load it.
-pub(super) fn go(model: &mut Model, name: &str) -> Vec<crate::effect::Effect> {
+pub(in crate::app_shot) fn go(model: &mut Model, name: &str) -> Vec<crate::effect::Effect> {
     if name == "run-long" {
         return super::recall::mock::long_run(model);
     }

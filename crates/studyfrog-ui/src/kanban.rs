@@ -24,6 +24,7 @@ pub struct Kanban {
     pub edit: Option<CardEdit>,
 }
 
+/// Returns the move mode of the board: forced when the force option is set, strict otherwise.
 fn mode(k: &Kanban) -> MoveMode {
     if k.force {
         MoveMode::Force
@@ -32,6 +33,7 @@ fn mode(k: &Kanban) -> MoveMode {
     }
 }
 
+/// Wraps a board operation in the effect that runs it in the planner.
 fn command(op: BoardOp) -> Vec<Effect> {
     vec![Effect::Planner(EffectPlanner::BoardCommand(op))]
 }
@@ -45,6 +47,7 @@ fn fail(state: &mut State, text: String) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Stores the loaded board, dropping the open card edit when its card is gone, or reports the load error.
 fn loaded(state: &mut State, result: Result<Board, String>) -> Vec<Effect> {
     match result {
         Ok(board) => {
@@ -60,6 +63,7 @@ fn loaded(state: &mut State, result: Result<Board, String>) -> Vec<Effect> {
     }
 }
 
+/// Adds a card to the first column of the board.
 fn add(state: &mut State) -> Vec<Effect> {
     let first = state
         .kanban
@@ -96,6 +100,7 @@ fn add_in(state: &mut State, column: Uid) -> Vec<Effect> {
     command(BoardOp::AddCard { column, title })
 }
 
+/// Opens the edit form of the card with the given id, copying its fields.
 fn open(state: &mut State, id: Uid) -> Vec<Effect> {
     state.kanban.edit = state
         .kanban
@@ -112,6 +117,7 @@ fn open(state: &mut State, id: Uid) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Saves the open card edit as a board update, or reports that the estimate is not a whole number.
 fn save_card(state: &mut State) -> Vec<Effect> {
     let Some(e) = state.kanban.edit.clone() else {
         return Vec::new();
@@ -133,6 +139,7 @@ fn save_card(state: &mut State) -> Vec<Effect> {
     })
 }
 
+/// Applies a change to the open card edit, when there is one.
 fn edit_field(state: &mut State, f: impl FnOnce(CardEdit) -> CardEdit) -> Vec<Effect> {
     state.kanban.edit = state.kanban.edit.take().map(f);
     Vec::new()

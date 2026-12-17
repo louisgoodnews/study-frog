@@ -131,7 +131,8 @@ pub fn update(state: &mut State, m: JobsMsg) -> Vec<Effect> {
         .collect()
 }
 
-fn apply(e: &mut JobsEditor, m: JobsMsg) -> Vec<JobsEffect> {
+/// Applies one jobs message to the editor and returns the effects it needs, such as loading a job history.
+pub(in crate::console_ui) fn apply(e: &mut JobsEditor, m: JobsMsg) -> Vec<JobsEffect> {
     match m {
         JobsMsg::Open => {}
         JobsMsg::Loaded(Ok(l)) => {

@@ -66,6 +66,7 @@ const SCREENS: [(Screen, &str); 17] = [
     (Screen::Classroom, "classroom"),
 ];
 
+/// Returns the stored key of a screen, or none for a screen that is not stored.
 fn screen_key(s: Screen) -> Option<&'static str> {
     SCREENS.iter().find(|(x, _)| *x == s).map(|(_, k)| *k)
 }
@@ -116,6 +117,7 @@ pub fn wants_window(a: &Appearance, now: WindowState) -> bool {
     a.remember_window && Some(window_after(a.window, now)) != a.window
 }
 
+/// Returns the window state to store after a change, keeping the size and place from before when the window is maximised.
 fn window_after(old: Option<WindowState>, new: WindowState) -> WindowState {
     // A maximised window's size is the screen's: keep the size and place the window had before.
     match (new.maximized, old) {
@@ -127,6 +129,7 @@ fn window_after(old: Option<WindowState>, new: WindowState) -> WindowState {
     }
 }
 
+/// Applies an appearance change to the appearance settings.
 fn changed(a: &mut Appearance, msg: AppearanceMsg) {
     match msg {
         AppearanceMsg::Theme(t) => a.theme = t,
