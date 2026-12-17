@@ -78,7 +78,7 @@
 - [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) 2,534 top-level items have no doc comment or source page · gap · medium
 - [TASK-0385](issues/tasks/TASK-0385-graph-layout-step-over-budget-profile-and-fix.md) Graph layout step over its 8 ms budget on the reference machine: profile, then fix · task · medium
 
-## In Progress (24)
+## In Progress (22)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -98,18 +98,16 @@
 - [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) Convert a card into a question and a question into a card during a rehearsal, and report on format fit · story · medium
 - [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) Rehearse: the setup should use the full width · task · medium
 - [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) Homework: the two panels should expand in Y · task · medium
-- [TASK-0328](issues/tasks/TASK-0328-reports-tab-views-should-expand-in-x-within-the-tabs.md) Reports: tab views should expand in X within the tabs · task · medium
 - [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) Achievements: tab views should expand in X within the tabs · task · medium
 - [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) Prompts: the panels should expand in X · task · medium
 - [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) Settings: the panels in each tab should expand in X · task · medium
 - [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) Help: panels and content should expand in X, with more padding from the scrollbar · task · medium
-- [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) Home: the 'first steps' panel should expand in X · task · medium
 
 ## Blocked (1)
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (774)
+## Closed (776)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -872,6 +870,8 @@
 - [TASK-0317](issues/tasks/TASK-0317-reconcile-status-records-and-fix-the-line-count-gate.md) Reconcile the status records with the issue files and stop the line-count gate scanning linked worktrees · task · medium
 - [TASK-0318](issues/tasks/TASK-0318-epics-do-not-count-against-the-wip-limit.md) Epics do not count against the WIP limit · task · medium
 - [TASK-0327](issues/tasks/TASK-0327-errors-should-show-an-error-toast-notification.md) Errors should show an error toast notification · task · medium
+- [TASK-0328](issues/tasks/TASK-0328-reports-tab-views-should-expand-in-x-within-the-tabs.md) Reports: tab views should expand in X within the tabs · task · medium
+- [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) Home: the 'first steps' panel should expand in X · task · medium
 - [TASK-0336](issues/tasks/TASK-0336-record-the-sherpa-onnx-windows-size-in-attributions.md) Record the sherpa-onnx Windows size and the extracted-size gap in ATTRIBUTIONS.md · task · medium
 - [TASK-0339](issues/tasks/TASK-0339-split-the-wizard-update-module-under-150-lines.md) Split the wizard update module under 150 lines, with no behaviour change · task · medium
 - [TASK-0341](issues/tasks/TASK-0341-rename-the-standard-crate-directories-with-the-studyfrog-prefix.md) Rename the standard crate directories to studyfrog-cli, studyfrog-debugging and studyfrog-logging · task · medium
