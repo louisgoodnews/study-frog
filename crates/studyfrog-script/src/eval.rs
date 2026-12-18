@@ -90,6 +90,7 @@ pub fn eval_stmt(
     }
 }
 
+/// Evaluates a list of statements in order, stopping at the first one that fails or returns.
 fn eval_stmt_list(
     stmts: &[Stmt],
     ctx: &mut EvalContext<'_>,

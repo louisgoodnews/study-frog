@@ -99,6 +99,7 @@ pub fn tokenize(source: &str) -> Result<Vec<SpannedToken>, LexError> {
     Ok(tokens)
 }
 
+/// Scans an identifier that starts at an index, returning its text, the end index and the new column.
 fn scan_ident(bytes: &[u8], mut i: usize, len: usize, mut col: usize) -> (String, usize, usize) {
     let start = i;
     while i < len && ((bytes[i] as char).is_ascii_alphanumeric() || bytes[i] == b'_') {
@@ -109,6 +110,7 @@ fn scan_ident(bytes: &[u8], mut i: usize, len: usize, mut col: usize) -> (String
     (ident, i, col)
 }
 
+/// Builds a spanned token from a token, its byte range and its source position.
 fn make_token(token: Token, start: usize, end: usize, pos: SourcePos) -> SpannedToken {
     SpannedToken {
         token,

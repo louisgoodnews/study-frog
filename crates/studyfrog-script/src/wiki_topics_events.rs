@@ -4,6 +4,7 @@
 
 use crate::wiki::{Category, Topic, topic_entry as t};
 
+/// The wiki category of lifecycle events, used as a short name in the topic table.
 const E: Category = Category::LifecycleEvents;
 
 /// One entry per event kind, in the order the bus lists them.

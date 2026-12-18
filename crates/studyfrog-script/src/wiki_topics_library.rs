@@ -3,7 +3,9 @@
 
 use crate::wiki::{Category, Topic, topic_entry as t};
 
+/// The wiki category of built-in functions, used as a short name in the topic table.
 const B: Category = Category::BuiltinFunctions;
+/// The wiki category of vault objects, used as a short name in the topic table.
 const V: Category = Category::VaultObjects;
 
 /// The built-in function and vault object entries.
