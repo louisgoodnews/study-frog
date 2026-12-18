@@ -1,6 +1,7 @@
 //! The key registry: every key, its English text and the area it belongs to. Tests check it against the English
 //! catalogue. The table is joined at compile time from one part per file, so each part stays under the line limit.
 
+mod achievements;
 mod home;
 mod setup;
 mod setup_2;
@@ -55,7 +56,8 @@ const TOTAL: usize = COMMON.len()
     + shell::SHELL.len()
     + wizard::WIZARD.len()
     + wizard_2::WIZARD_2.len()
-    + wizard_3::WIZARD_3.len();
+    + wizard_3::WIZARD_3.len()
+    + achievements::ACHIEVEMENTS.len();
 
 /// Every key of the English catalogue.
 pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
@@ -71,6 +73,7 @@ pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
     wizard::WIZARD,
     wizard_2::WIZARD_2,
     wizard_3::WIZARD_3,
+    achievements::ACHIEVEMENTS,
 ]);
 
 /// The parts one after another, in a table of `N` entries. Runs at compile time.
