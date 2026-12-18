@@ -22,6 +22,7 @@ enum Piece<'a> {
     },
 }
 
+/// Parses the inside of one cloze gap into a piece, failing when the gap is malformed.
 fn parse_gap(inner: &str) -> Result<Piece<'_>, String> {
     let rest = inner
         .strip_prefix('c')
@@ -45,6 +46,7 @@ fn parse_gap(inner: &str) -> Result<Piece<'_>, String> {
     Ok(Piece::Gap { n, answer, hint })
 }
 
+/// Splits a cloze source text into plain text and gap pieces, failing when a gap is malformed.
 fn pieces(source: &str) -> Result<Vec<Piece<'_>>, String> {
     let (mut out, mut rest) = (Vec::new(), source);
     while let Some(start) = rest.find("{{") {
@@ -60,6 +62,7 @@ fn pieces(source: &str) -> Result<Vec<Piece<'_>>, String> {
     Ok(out)
 }
 
+/// Renders cloze pieces as text, showing the active gap and revealing the answers when asked.
 fn render(pieces: &[Piece<'_>], active: u32, reveal: bool) -> String {
     let mut s = String::new();
     for p in pieces {

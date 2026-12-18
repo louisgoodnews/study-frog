@@ -1,14 +1,5 @@
 # Shrinking baseline for scripts/source/check_source.py (DEC-0022). Never add entries.
 # Remove an entry when its problem is fixed; the check fails while it is stale.
-doc	crates/studyfrog-app/src/main.rs	main
-doc	crates/studyfrog-app/src/main.rs	options
-doc	crates/studyfrog-app/src/main.rs	size
-doc	crates/studyfrog-app/src/mcp_http.rs	start
-doc	crates/studyfrog-candle/src/minilm.rs	failed
-doc	crates/studyfrog-candle/src/minilm.rs	pooled
-doc	crates/studyfrog-candle/src/minilm.rs	tensor
-doc	crates/studyfrog-candle/src/minilm.rs	unavailable
-doc	crates/studyfrog-ext/src/registry.rs	id_problem
 doc	crates/studyfrog-ui/src/achievements.rs	CATEGORY_ORDER
 doc	crates/studyfrog-ui/src/agent_chat.rs	SYSTEM_PROMPT
 doc	crates/studyfrog-ui/src/agent_conn.rs	add_connection
@@ -837,9 +828,6 @@ doc	crates/studyfrog-ui/src/view/tutorial.rs	send
 doc	crates/studyfrog-ui/src/view/vault_menu.rs	segments
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	local
 doc	crates/studyfrog-ui/src/view/wizard/steps.rs	remote
-doc	examples/studyfrog-ext-example/src/cloze.rs	parse_gap
-doc	examples/studyfrog-ext-example/src/cloze.rs	pieces
-doc	examples/studyfrog-ext-example/src/cloze.rs	render
 lines	crates/studyfrog-service/src/classroom_context.rs	177
 lines	crates/studyfrog-service/src/cognitive_report.rs	184
 lines	crates/studyfrog-service/src/folder_ops_links.rs	202
@@ -1108,15 +1096,6 @@ lines	crates/studyfrog-ui/tests/view_time.rs	213
 lines	crates/studyfrog-ui/tests/views.rs	218
 lines	crates/studyfrog-ui/tests/visual_rhythm.rs	165
 lines	crates/studyfrog-ui/tests/window_fit_layout.rs	161
-page	crates/studyfrog-app/src/main.rs	main
-page	crates/studyfrog-app/src/main.rs	options
-page	crates/studyfrog-app/src/main.rs	size
-page	crates/studyfrog-app/src/mcp_http.rs	start
-page	crates/studyfrog-candle/src/minilm.rs	failed
-page	crates/studyfrog-candle/src/minilm.rs	pooled
-page	crates/studyfrog-candle/src/minilm.rs	tensor
-page	crates/studyfrog-candle/src/minilm.rs	unavailable
-page	crates/studyfrog-ext/src/registry.rs	id_problem
 page	crates/studyfrog-ui/src/achievements.rs	CATEGORY_ORDER
 page	crates/studyfrog-ui/src/agent_chat.rs	SYSTEM_PROMPT
 page	crates/studyfrog-ui/src/agent_conn.rs	add_connection
@@ -1945,6 +1924,3 @@ page	crates/studyfrog-ui/src/view/tutorial.rs	send
 page	crates/studyfrog-ui/src/view/vault_menu.rs	segments
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	local
 page	crates/studyfrog-ui/src/view/wizard/steps.rs	remote
-page	examples/studyfrog-ext-example/src/cloze.rs	parse_gap
-page	examples/studyfrog-ext-example/src/cloze.rs	pieces
-page	examples/studyfrog-ext-example/src/cloze.rs	render
