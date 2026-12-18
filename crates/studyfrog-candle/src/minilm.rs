@@ -29,10 +29,12 @@ pub struct Minilm {
     device: Device,
 }
 
+/// Builds a model failure error that names the step that failed and the cause.
 fn failed(what: &str, e: impl std::fmt::Display) -> SlmError {
     SlmError::Failed(format!("{what}: {e}"))
 }
 
+/// Builds an error that says the model file at a path is not available, with the cause.
 fn unavailable(path: &Path, e: impl std::fmt::Display) -> SlmError {
     SlmError::Unavailable(format!("{}: {e}", path.display()))
 }
@@ -64,6 +66,7 @@ pub fn minilm_load(dir: &Path) -> Result<Minilm, SlmError> {
     })
 }
 
+/// Builds a tensor from rows of token ids on the device, padding short rows to the same length.
 fn tensor(rows: Vec<Vec<u32>>, device: &Device) -> candle_core::Result<Tensor> {
     let (n, len) = (rows.len(), rows.first().map_or(0, Vec::len));
     Tensor::from_vec(rows.concat(), (n, len), device)
@@ -86,6 +89,7 @@ pub fn minilm_embed(m: &Minilm, texts: &[&str]) -> Result<Vec<Vec<f32>>, SlmErro
     pooled(m, ids, mask).map_err(|e| failed("running the model", e))
 }
 
+/// Pools the token vectors of an encoded batch into one vector per input, as the model's output.
 fn pooled(
     m: &Minilm,
     ids: Vec<Vec<u32>>,
