@@ -3,6 +3,7 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
+/// Folder names that the file walk never enters, such as the build target and version-control folders.
 const SKIPPED_DIRS: [&str; 4] = ["target", ".git", "node_modules", ".claude"];
 
 /// All files under `root` with the given extension, skipping build and VCS directories.
@@ -13,6 +14,7 @@ pub fn find_files(root: &Path, extension: &str) -> Vec<PathBuf> {
     found
 }
 
+/// Walks a folder recursively and records every file with the given extension.
 fn walk(dir: &Path, extension: &str, found: &mut Vec<PathBuf>) {
     let Ok(entries) = fs::read_dir(dir) else {
         return;
@@ -22,6 +24,7 @@ fn walk(dir: &Path, extension: &str, found: &mut Vec<PathBuf>) {
     }
 }
 
+/// Visits one path of the walk: recurses into folders and records files with the extension.
 fn visit_path(path: &Path, extension: &str, found: &mut Vec<PathBuf>) {
     if path.is_dir() {
         if !is_skipped(path) {
@@ -32,6 +35,7 @@ fn visit_path(path: &Path, extension: &str, found: &mut Vec<PathBuf>) {
     }
 }
 
+/// True when a folder is one that the file walk skips.
 fn is_skipped(dir: &Path) -> bool {
     dir.file_name()
         .and_then(|n| n.to_str())

@@ -9,6 +9,7 @@ mod impls;
 use std::path::Path;
 use std::process::ExitCode;
 
+/// The repo-lint entry point: runs the impls or bench-compare command named in the arguments.
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.first().map(String::as_str) == Some("bench-compare") {
@@ -26,6 +27,7 @@ fn main() -> ExitCode {
     report(&lines)
 }
 
+/// Runs the impl check over every Rust file under a root and returns the report lines.
 fn run_impls(root: &Path) -> Vec<String> {
     files::find_files(root, "rs")
         .iter()
@@ -37,6 +39,7 @@ fn run_impls(root: &Path) -> Vec<String> {
         .collect()
 }
 
+/// Prints each line of a report and returns the exit code for it.
 fn report(lines: &[String]) -> ExitCode {
     lines.iter().for_each(|l| println!("{l}"));
     if lines.is_empty() {
@@ -67,6 +70,7 @@ fn run_bench_compare(args: &[String]) -> ExitCode {
     }
 }
 
+/// Prints the usage message and returns a failure exit code.
 fn usage() -> ExitCode {
     eprintln!("usage: repo-lint impls <root> | bench-compare <base.ns> <new.ns>");
     ExitCode::from(2)

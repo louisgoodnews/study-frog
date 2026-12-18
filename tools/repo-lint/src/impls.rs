@@ -16,6 +16,7 @@ pub struct Finding {
     pub message: &'static str,
 }
 
+/// The collector that walks a syntax tree and records findings, with the source lines for context.
 struct Collector<'a> {
     lines: Vec<&'a str>,
     found: Vec<Finding>,
@@ -44,6 +45,7 @@ pub fn check_file(path: &Path) -> Vec<Finding> {
     }
 }
 
+/// Walks a parsed source file and returns the findings for its impl blocks and macros.
 fn collect(source: &str, ast: &syn::File) -> Vec<Finding> {
     let mut collector = Collector {
         lines: source.lines().collect(),
@@ -53,6 +55,7 @@ fn collect(source: &str, ast: &syn::File) -> Vec<Finding> {
     collector.found
 }
 
+/// Records a finding for an impl block at its line.
 fn record_impl(c: &mut Collector, node: &ItemImpl) {
     let line = node.impl_token.span.start().line;
     if node.trait_.is_none() && !is_allowed(&c.lines, line) {
@@ -63,6 +66,7 @@ fn record_impl(c: &mut Collector, node: &ItemImpl) {
     }
 }
 
+/// Records a finding for a macro call at its line.
 fn record_macro(c: &mut Collector, node: &Macro) {
     let line = node
         .path
@@ -77,6 +81,7 @@ fn record_macro(c: &mut Collector, node: &Macro) {
     }
 }
 
+/// A finding at a line, with its message.
 fn finding(line: usize, message: &'static str) -> Finding {
     Finding { line, message }
 }
@@ -97,6 +102,7 @@ fn macro_has_inherent_impl(tokens: TokenStream) -> bool {
     nested || (has_ident(&flat, "impl") && !has_ident(&flat, "for"))
 }
 
+/// True when a token list contains an identifier with the given name, searching nested groups too.
 fn has_ident(tokens: &[TokenTree], name: &str) -> bool {
     tokens
         .iter()
