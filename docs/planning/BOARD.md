@@ -71,11 +71,9 @@
 - [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) Node-based visual prompt editor built from the prompt library · epic · low
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 
-## Ready (3)
+## Ready (1)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
-- [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 279 source files are over the 150-line limit · gap · medium
-- [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) 2,534 top-level items have no doc comment or source page · gap · medium
 
 ## In Progress (22)
 
@@ -106,7 +104,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (777)
+## Closed (779)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -288,6 +286,8 @@
 - [GAP-004](issues/gaps/GAP-004-spans-and-context.md) Spans and context are not re-exported by the logging crate · gap · medium
 - [GAP-006](issues/gaps/GAP-006-crash-report-content.md) Crash reports omit the redacted configuration and recent log lines · gap · medium
 - [GAP-007](issues/gaps/GAP-007-redaction-by-name.md) Redaction works by type only, not by field name · gap · medium
+- [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 279 source files are over the 150-line limit · gap · medium
+- [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) 2,534 top-level items have no doc comment or source page · gap · medium
 - [GAP-012](issues/gaps/GAP-012-workspace-does-not-build-on-windows.md) The workspace does not build on Windows, so the gate cannot run there · gap · medium
 - [STORY-0001](issues/stories/STORY-0001-workspace-skeleton.md) Workspace skeleton · story · medium
 - [STORY-0002](issues/stories/STORY-0002-guardrail-scripts.md) Guardrail scripts · story · medium

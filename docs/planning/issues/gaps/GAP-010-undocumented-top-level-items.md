@@ -2,8 +2,8 @@
 id: GAP-010
 type: gap
 title: "2,534 top-level items have no doc comment or source page"
-status: planned
-resolution: null
+status: resolved
+resolution: delivered
 priority: medium
 area: docs
 epic: EPIC-085
@@ -63,3 +63,6 @@ landed. Re-running the documentation slices on the new layout is the next step. 
 - Doc entries in `scripts/source/baseline.txt`: 456 across 19 crates, led by studyfrog-service (130) and
   studyfrog-store (92). Documentation of the remaining crates is in progress (worktree branch of the GAP-010 agent).
 
+## Progress (2026-12-18, resolved)
+
+Resolved 2026-12-18: the baseline has no `doc` or `page` rows. Every top-level item in the workspace has a `///` comment and a docs/src page. Merged to main (commits 9951057e, 14e14a37, f2c6f3e6 and the per-crate commits from the GAP-010 branch).

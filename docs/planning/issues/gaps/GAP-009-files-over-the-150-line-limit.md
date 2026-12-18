@@ -2,8 +2,8 @@
 id: GAP-009
 type: gap
 title: "279 source files are over the 150-line limit"
-status: planned
-resolution: null
+status: resolved
+resolution: delivered
 priority: medium
 area: code
 epic: EPIC-085
@@ -237,3 +237,6 @@ in `studyfrog-ui` (225) and `studyfrog-service` (54). Status stays `planned` unt
   (466f7a8a, ec8a7444, merged in 2771cecf). The literal ratchet and plural allowlist follow the split files.
 - Open: `lib.rs` (studyfrog-service). The gap stays `planned` until that baseline entry is removed.
 
+## Progress (2026-12-18, resolved)
+
+Resolved 2026-12-18: the baseline has no `lines` rows. The last file, studyfrog-service `lib.rs`, is split (the `pub mod` lines live in two index modules, re-exported), and studyfrog-ui's files were split earlier. Merged to main (commits c045efb3, 9af44890, 2771cecf, 562df98d).
