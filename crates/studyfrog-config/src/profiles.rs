@@ -37,6 +37,7 @@ pub fn profiles_default() -> Profiles {
     }
 }
 
+/// The profiles file as it is read from TOML, naming the current profile and holding the list.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawFile {
@@ -45,6 +46,7 @@ struct RawFile {
     profile: Vec<RawProfile>,
 }
 
+/// One profile as it is read from TOML, before it is checked.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawProfile {

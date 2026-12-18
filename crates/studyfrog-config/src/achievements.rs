@@ -10,6 +10,7 @@ use crate::error::{ConfigError, config_error, from_toml, line_of_key};
 /// File name in the vault root.
 pub const ACHIEVEMENTS_FILE: &str = "achievements.toml";
 
+/// The achievement rules file as it is read from TOML, holding its rule list.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawFile {
@@ -17,6 +18,7 @@ struct RawFile {
     achievement: Vec<RawRule>,
 }
 
+/// One achievement rule as it is read from TOML, before it is checked.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawRule {
@@ -29,6 +31,7 @@ struct RawRule {
     threshold: u32,
 }
 
+/// Turns one raw achievement rule into a checked rule, reporting the line of any bad key.
 fn rule_of(text: &str, raw: RawRule) -> Result<Rule, ConfigError> {
     let at = |key: &str| line_of_key(text, key);
     let scope = scope_from_name(&raw.scope).ok_or_else(|| {

@@ -3,12 +3,14 @@
 
 use crate::values::float_text;
 
+/// True when a line of a TOML file sets the given key.
 fn is_key_line(key: &str, line: &str) -> bool {
     line.trim_start()
         .strip_prefix(key)
         .is_some_and(|rest| rest.trim_start().starts_with('='))
 }
 
+/// True when a line of a TOML file opens a table.
 fn is_table(line: &str) -> bool {
     line.trim_start().starts_with('[')
 }

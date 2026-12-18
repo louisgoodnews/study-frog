@@ -11,6 +11,7 @@ use crate::values::{float_text, presentation_value, retention_value, scheduler_v
 /// File name of a stack's settings, next to its `_stack.md`.
 pub const STACK_CONFIG_FILE: &str = "_stack.toml";
 
+/// The stack settings file as it is read from TOML, before it is checked.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawStack {
@@ -46,6 +47,7 @@ pub fn parse_stack_settings(text: &str) -> Result<StackSettings, ConfigError> {
     })
 }
 
+/// The comment written at the top of a stack settings file, explaining that every key is optional.
 const HEADER: &str = "# Settings for this stack. Every key is optional; omitted keys use the vault\n\
 # defaults from studyfrog.toml.\n";
 

@@ -36,6 +36,7 @@ pub(crate) struct RawAppearance {
     window_maximized: Option<bool>,
 }
 
+/// Reads a word from the appearance settings and returns the matching value, failing for an unknown word.
 fn word<T>(
     text: &str,
     key: &str,
@@ -54,6 +55,7 @@ fn word<T>(
     }
 }
 
+/// Reads a number from the appearance settings that must lie within the given range.
 fn range(
     text: &str,
     key: &str,
@@ -73,6 +75,7 @@ fn range(
     }
 }
 
+/// The saved window state from the appearance settings, or None when the width or height is missing.
 fn window_of(raw: &RawAppearance) -> Option<WindowState> {
     let (width, height) = (raw.window_width?, raw.window_height?);
     Some(WindowState {

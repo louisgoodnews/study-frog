@@ -17,6 +17,7 @@ pub use render::render_app_settings;
 /// File name inside the user's StudyFrog config directory.
 pub const APP_CONFIG_FILE: &str = "app.toml";
 
+/// The saved best-memory record as it is read from TOML, naming its vault.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawMemoryBest {
@@ -25,6 +26,7 @@ struct RawMemoryBest {
     best_ms: u64,
 }
 
+/// The app settings file as it is read from TOML, before it is checked.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawApp {

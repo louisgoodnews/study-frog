@@ -31,6 +31,7 @@ pub struct Manifest {
     pub has_keys: bool,
 }
 
+/// The backup manifest as it is read from TOML, with its format version.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Raw {

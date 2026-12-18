@@ -23,6 +23,7 @@ pub struct SavedFilter {
     pub query: String,
 }
 
+/// The saved filters file as it is read from TOML, holding its filter list.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawFile {
@@ -30,6 +31,7 @@ struct RawFile {
     filter: Vec<RawFilter>,
 }
 
+/// One saved filter as it is read from TOML, before it is checked.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawFilter {
@@ -46,6 +48,7 @@ pub fn name_problem(name: &str) -> Option<String> {
         .then(|| format!("a filter's name may have at most {MAX_NAME_CHARS} characters"))
 }
 
+/// Describes the first problem in a list of saved filters, such as a duplicate name, or None when there is none.
 fn problem(list: &[SavedFilter]) -> Option<String> {
     let mut seen = HashSet::new();
     for f in list {

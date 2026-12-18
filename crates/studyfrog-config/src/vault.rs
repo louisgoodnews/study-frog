@@ -10,6 +10,7 @@ use crate::values::{float_text, retention_value, scheduler_value};
 /// File name of the vault settings, at the vault root.
 pub const VAULT_CONFIG_FILE: &str = "studyfrog.toml";
 
+/// The scheduler section of a vault settings file as it is read from TOML.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawSrs {
@@ -22,12 +23,14 @@ struct RawSrs {
     calibrated_start: Option<bool>,
 }
 
+/// The vault settings file as it is read from TOML, before it is checked.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawVault {
     srs: Option<RawSrs>,
 }
 
+/// Reads the 21 scheduler weights from the vault settings, failing when the count or a value is wrong.
 fn weights_value(text: &str, w: &[f64]) -> Result<[f32; 21], ConfigError> {
     let bad = |m: &str| config_error(line_of_key(text, "weights"), m.to_owned());
     if w.len() != 21 {
