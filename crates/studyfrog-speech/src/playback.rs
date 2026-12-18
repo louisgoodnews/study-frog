@@ -13,6 +13,7 @@ use crate::wav::Clip;
 
 /// The Kokoro output: mono, 24 000 Hz. The clip is played as it is, without resampling.
 const OUTPUT_CHANNELS: rodio::ChannelCount = rodio::nz!(1);
+/// The sample rate the speech output is played at, in hertz.
 const OUTPUT_SAMPLE_RATE: rodio::SampleRate = rodio::nz!(24_000);
 
 /// The mixer of one audio output, and the player that plays the current clip.

@@ -36,10 +36,12 @@ impl fmt::Display for WavError {
     }
 }
 
+/// Reads a little-endian u16 at the given byte offset, or None when the bytes are not there.
 fn u16_at(bytes: &[u8], at: usize) -> Option<u16> {
     Some(u16::from_le_bytes(bytes.get(at..at + 2)?.try_into().ok()?))
 }
 
+/// Reads a little-endian u32 at the given byte offset, or None when the bytes are not there.
 fn u32_at(bytes: &[u8], at: usize) -> Option<u32> {
     Some(u32::from_le_bytes(bytes.get(at..at + 4)?.try_into().ok()?))
 }

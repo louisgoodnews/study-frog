@@ -47,6 +47,7 @@ impl From<io::Error> for SpeechError {
     }
 }
 
+/// A counter that gives each speech run a unique number.
 static COUNTER: AtomicU64 = AtomicU64::new(0);
 
 /// A name for one run's WAV file in the work directory. Unique within the process and across runs.
@@ -94,6 +95,7 @@ pub fn synthesise(paths: &SpeechPaths, text: &str) -> Result<Clip, SpeechError> 
     result
 }
 
+/// Runs the speech command to a WAV file and reads the clip it produced.
 fn run_and_read(paths: &SpeechPaths, text: &str, wav_path: &Path) -> Result<Clip, SpeechError> {
     let windows = cfg!(windows);
     check_binary(&paths.binary).map_err(|e| SpeechError::Runtime(start_reason(&e, windows)))?;
