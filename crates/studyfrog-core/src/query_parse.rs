@@ -10,6 +10,7 @@ mod order;
 
 use order::order_by;
 
+/// Enters one level of bracket nesting, failing when the query nests too deeply.
 fn nest(c: &mut Cursor, at: &Token) -> Parsed<()> {
     c.depth += 1;
     if c.depth > MAX_DEPTH {
@@ -24,6 +25,7 @@ fn nest(c: &mut Cursor, at: &Token) -> Parsed<()> {
     Ok(())
 }
 
+/// Parses a primary condition: a bracketed group or a single comparison.
 fn primary(c: &mut Cursor) -> Parsed<Cond> {
     if let Some(open) = peek(c).filter(|t| is_sym(Some(t), "(")) {
         c.pos += 1;
@@ -41,6 +43,7 @@ fn primary(c: &mut Cursor) -> Parsed<Cond> {
     comparison(c)
 }
 
+/// Parses an optional NOT in front of a primary condition.
 fn not(c: &mut Cursor) -> Parsed<Cond> {
     let Some(word) = peek(c).filter(|t| is_word(Some(t), "NOT")) else {
         return primary(c);
@@ -61,6 +64,7 @@ fn not(c: &mut Cursor) -> Parsed<Cond> {
 /// The parser of one level: the next-tighter level.
 type Level = fn(&mut Cursor) -> Parsed<Cond>;
 
+/// Parses conditions joined by a keyword, building the combined condition with the given constructor.
 fn joined(
     c: &mut Cursor,
     (word, next): (&str, Level),
@@ -84,10 +88,12 @@ fn joined(
     })
 }
 
+/// Parses a chain of conditions joined by AND.
 fn and(c: &mut Cursor) -> Parsed<Cond> {
     joined(c, ("AND", not), Cond::And)
 }
 
+/// Parses a chain of conditions joined by OR.
 fn or(c: &mut Cursor) -> Parsed<Cond> {
     joined(c, ("OR", and), Cond::Or)
 }

@@ -12,6 +12,7 @@ mod membership;
 
 use membership::{in_list, is_empty};
 
+/// Reads the value that must follow a field in a condition, checking that it fits the field.
 pub(crate) fn expect_value(c: &mut Cursor, field: Field, after: &Token) -> Parsed<Val> {
     match take(c) {
         Some(t) if !matches!(t.tok, Tok::Sym(_)) => value_of(field, t),
@@ -34,6 +35,7 @@ pub(crate) fn expect_value(c: &mut Cursor, field: Field, after: &Token) -> Parse
     }
 }
 
+/// Reads the field name at the cursor and returns the field with its token.
 pub(crate) fn field_of(c: &mut Cursor, after: Option<&Token>) -> Parsed<(Field, Token)> {
     let Some(t) = take(c) else {
         let (col, what) = after.map_or((1, String::new()), |a| {
@@ -60,6 +62,7 @@ pub(crate) fn field_of(c: &mut Cursor, after: Option<&Token>) -> Parsed<(Field, 
     }
 }
 
+/// The comparison operator for a symbol such as `=` or `<`, or None for other text.
 pub(crate) fn comparison_op(sym: &str) -> Option<Op> {
     Some(match sym {
         "=" => Op::Eq,
@@ -74,6 +77,7 @@ pub(crate) fn comparison_op(sym: &str) -> Option<Op> {
     })
 }
 
+/// Parses one comparison condition, such as a field compared with a value.
 pub(crate) fn comparison(c: &mut Cursor) -> Parsed<Cond> {
     let (field, ft) = field_of(c, None)?;
     let Some(op_tok) = take(c) else {

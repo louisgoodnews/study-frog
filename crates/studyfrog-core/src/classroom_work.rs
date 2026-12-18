@@ -96,6 +96,7 @@ pub fn check_owner(assignment: &Assignment, owner: Owner) -> Result<(), Classroo
     }
 }
 
+/// The assignment with the given id in a classroom session, or an error when there is none.
 fn find_assignment(session: &ClassroomSession, id: Uid) -> Result<&Assignment, ClassroomError> {
     session
         .assignments
@@ -104,6 +105,7 @@ fn find_assignment(session: &ClassroomSession, id: Uid) -> Result<&Assignment, C
         .ok_or(ClassroomError::UnknownAssignment(id))
 }
 
+/// The index of the submission an owner made for an assignment, or None when there is none.
 fn find_submission(session: &ClassroomSession, assignment: Uid, owner: Owner) -> Option<usize> {
     session
         .submissions

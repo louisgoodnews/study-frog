@@ -12,7 +12,9 @@ pub use days::{civil_from_days, days_from_civil, days_in_month};
 pub use grid::{add_months, month_grid};
 pub use text::{format_date, format_minute, parse_date, parse_minute};
 
+/// Milliseconds in one minute, for working with UTC offsets given in minutes.
 const MS_PER_MINUTE: i64 = 60_000;
+/// Milliseconds in one day, for converting between timestamps and civil dates.
 const MS_PER_DAY: i64 = 86_400_000;
 
 /// A calendar date.

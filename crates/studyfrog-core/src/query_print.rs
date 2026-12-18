@@ -9,16 +9,19 @@ use crate::query::{Cond, DateUnit, DateVal, Order, Query, Val};
 use crate::query_fields::{field_name, op_symbol};
 use crate::status::status_name;
 
+/// True when a text can be written as a bare word without quotes.
 fn word_like(s: &str) -> bool {
     !s.is_empty()
         && s.chars()
             .all(|c| c.is_alphanumeric() || matches!(c, '-' | '_' | '.' | '/' | '%'))
 }
 
+/// Quotes a string for a query, escaping backslashes and double quotes.
 fn quoted(s: &str) -> String {
     format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\""))
 }
 
+/// The text of a date value in a query.
 fn date(d: DateVal) -> String {
     match d {
         DateVal::Day(day) => format_date(date_from_days(day)),
@@ -35,6 +38,7 @@ fn date(d: DateVal) -> String {
     }
 }
 
+/// The text of one query value.
 fn value(v: &Val) -> String {
     match v {
         Val::Text(s) if word_like(s) && s.parse::<f64>().is_err() => s.clone(),
@@ -49,6 +53,7 @@ fn value(v: &Val) -> String {
     }
 }
 
+/// Prints conditions joined by a keyword, optionally wrapping them in brackets.
 fn joined(parts: &[Cond], word: &str, wrap: bool) -> String {
     let texts: Vec<String> = parts.iter().map(|p| cond(p, true)).collect();
     let all = texts.join(&format!(" {word} "));
@@ -82,6 +87,7 @@ fn cond(c: &Cond, inner: bool) -> String {
     }
 }
 
+/// The text of a query order clause.
 fn order(o: &Order) -> String {
     format!(
         "{}{}",

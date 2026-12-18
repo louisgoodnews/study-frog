@@ -24,14 +24,17 @@ pub struct Token {
     pub end: usize,
 }
 
+/// Builds a query error at a column with the given message.
 fn error(column: usize, message: String) -> QueryError {
     QueryError { column, message }
 }
 
+/// True when a character can be part of a bare word in a query.
 fn is_word_char(c: char) -> bool {
     c.is_alphanumeric() || matches!(c, '-' | '_' | '.' | '/' | '%')
 }
 
+/// Reads a quoted string that starts at the given index, returning it and the index after it.
 fn string(chars: &[char], start: usize) -> Result<(String, usize), QueryError> {
     let (mut out, mut i) = (String::new(), start + 1);
     while i < chars.len() {
@@ -56,6 +59,7 @@ fn string(chars: &[char], start: usize) -> Result<(String, usize), QueryError> {
     ))
 }
 
+/// The operator symbol at an index and its length, or None when no symbol starts there.
 fn symbol(chars: &[char], i: usize) -> Option<(&'static str, usize)> {
     let next = chars.get(i + 1).copied();
     Some(match (chars[i], next) {

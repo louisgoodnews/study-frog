@@ -2,6 +2,7 @@
 
 use crate::plan::{ItemKind, Order, ScheduleEffect, StateFilter};
 
+/// The names of the plan orders, each with the order it stands for.
 const ORDERS: [(Order, &str); 7] = [
     (Order::Due, "due"),
     (Order::Sequential, "sequential"),
@@ -63,6 +64,7 @@ pub fn item_kind_from_name(name: &str) -> Option<ItemKind> {
         .find(|k| item_kind_name(*k) == name)
 }
 
+/// The names of the plan state filters, each with the filter it stands for.
 const STATES: [(StateFilter, &str); 5] = [
     (StateFilter::Any, "any"),
     (StateFilter::New, "new"),

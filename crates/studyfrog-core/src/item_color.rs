@@ -25,6 +25,7 @@ const ALIASES: [(&str, &str); 5] = [
     ("gray", "slate"),
 ];
 
+/// The palette colour name for a colour word, or None when the word is not a palette name.
 fn palette_word(word: &str) -> Option<&'static str> {
     let lower = word.to_ascii_lowercase();
     let alias = ALIASES.iter().find(|(a, _)| *a == lower).map(|(_, w)| *w);
@@ -35,6 +36,7 @@ fn palette_word(word: &str) -> Option<&'static str> {
         .map(|(w, _, _)| *w)
 }
 
+/// Parses a `#rrggbb` colour into its red, green and blue bytes, or None when it is not one.
 fn hex_rgb(text: &str) -> Option<[u8; 3]> {
     let digits = text.strip_prefix('#')?;
     if digits.len() != 6 || !digits.bytes().all(|b| b.is_ascii_hexdigit()) {

@@ -56,6 +56,7 @@ pub struct Row {
     pub key: Option<String>,
 }
 
+/// True when a row satisfies a condition on the given day.
 fn holds(c: &Cond, row: &Row, today: i64) -> bool {
     match c {
         Cond::Cmp(f, op, v) => cmp(row, today, (*f, *op, v)),
