@@ -17,6 +17,7 @@ use crate::fam_stacks::stack_percents;
 use crate::familiarity::pick_exam;
 use crate::stack_summary::status_of;
 
+/// Milliseconds in one day, for turning deadlines into day numbers.
 const DAY_MS: i64 = 86_400_000;
 
 /// A stack inside the one shown.
@@ -40,6 +41,7 @@ pub struct SubStack {
     pub due_day: Option<i64>,
 }
 
+/// The deadlines of each stack's own sessions, grouped by stack id.
 fn own_deadlines(conn: &rusqlite::Connection) -> Result<HashMap<Uid, Vec<i64>>, StoreError> {
     let mut by: HashMap<Uid, Vec<i64>> = HashMap::new();
     for s in load_sessions(conn)? {

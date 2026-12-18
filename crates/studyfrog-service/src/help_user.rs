@@ -12,10 +12,12 @@ use crate::session::ServiceError;
 /// Longest file name of a page, in characters.
 pub const MAX_NAME: usize = 80;
 
+/// Turns an I/O error on a path into a service error that names the path.
 fn io(path: &Path, e: &std::io::Error) -> ServiceError {
     ServiceError::Io(format!("{}: {e}", path.display()))
 }
 
+/// The folder that holds the user's help pages under the given root.
 fn dir(root: &Path) -> PathBuf {
     root.join(WIKI_DIR)
 }
@@ -39,6 +41,7 @@ pub fn name_problem(name: &str) -> Option<&'static str> {
     }
 }
 
+/// The file path of a help page name under the root, rejecting names that are not allowed.
 fn path_of(root: &Path, name: &str) -> Result<PathBuf, ServiceError> {
     match name_problem(name) {
         Some(why) => Err(ServiceError::Invalid(why.to_owned())),
@@ -46,6 +49,7 @@ fn path_of(root: &Path, name: &str) -> Result<PathBuf, ServiceError> {
     }
 }
 
+/// Reads one help page file, or None when the path is not a help page.
 fn read_page(path: &Path) -> Option<Result<UserPage, ServiceError>> {
     let is_md = path
         .extension()
@@ -76,6 +80,7 @@ pub fn list_user_pages(root: &Path) -> Result<Vec<UserPage>, ServiceError> {
     Ok(pages)
 }
 
+/// Writes a help page file, creating its parent folder first.
 fn write(path: &Path, text: &str) -> Result<(), ServiceError> {
     let parent = path.parent().unwrap_or(path);
     fs::create_dir_all(parent).map_err(|e| io(parent, &e))?;

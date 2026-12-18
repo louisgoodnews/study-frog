@@ -20,6 +20,7 @@ pub use self::walk::walk_rel_files;
 
 mod walk;
 
+/// Turns an I/O error on a path into a service error that names the path.
 fn io_err(path: &str, err: &std::io::Error) -> ServiceError {
     ServiceError::Io(format!("{path}: {err}"))
 }

@@ -8,6 +8,7 @@ use studyfrog_md::goals::{goals_of, goals_problem, with_goals};
 use crate::document::{load_document, save_document};
 use crate::session::{ServiceError, VaultInfo, VaultSession};
 
+/// The body text of a stack document, or an error when the document is not a stack.
 fn stack_body(doc: &Doc) -> Result<&str, ServiceError> {
     match doc {
         Doc::Stack(d) => Ok(&d.body),

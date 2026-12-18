@@ -2,6 +2,7 @@
 
 use std::collections::HashMap;
 
+/// Replaces the HTML entities in Anki field text with their plain characters.
 fn entities(s: &str) -> String {
     [
         ("&nbsp;", " "),
@@ -81,6 +82,7 @@ pub fn cloze(text: &str, hide: Option<u32>) -> String {
     out + rest
 }
 
+/// The cloze numbers used in Anki field text, in order of appearance.
 pub(crate) fn numbers(text: &str) -> Vec<u32> {
     let mut found: Vec<u32> = text
         .split("{{c")

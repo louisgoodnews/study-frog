@@ -29,6 +29,7 @@ pub struct PdfExportPlan {
     pub warnings: Vec<String>,
 }
 
+/// Maps the given item ids to their titles, for the title page of a PDF export.
 fn build_title_lookup(
     session: &VaultSession,
     uids: &[Uid],
@@ -49,6 +50,7 @@ fn build_title_lookup(
     Ok(map)
 }
 
+/// The blocks of the title page of a PDF export, built from its title and description.
 fn title_page_blocks(
     title: &str,
     description: Option<&str>,

@@ -15,6 +15,7 @@ pub(crate) type Rows = (
     Vec<(i64, i64, i64)>,
 );
 
+/// Reads the note rows of an Anki collection database, reporting damage as text.
 pub(crate) fn rows(conn: &Connection) -> Result<Rows, String> {
     let bad = |e: rusqlite::Error| format!("the Anki collection is damaged: {e}");
     let notes = conn

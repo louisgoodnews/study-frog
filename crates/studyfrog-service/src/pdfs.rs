@@ -21,6 +21,7 @@ use crate::session::{SETTLE_NS, ServiceError, VaultSession};
 /// How many files one pass reads and extracts before it hands control back.
 pub const FILES_PER_PASS: usize = 6;
 
+/// Wraps a store error as a service error.
 fn store(e: StoreError) -> ServiceError {
     ServiceError::Store(e)
 }
@@ -30,6 +31,7 @@ fn changed(file: &VaultFile, row: Option<&PdfRow>) -> bool {
     row.is_none_or(|r| r.size != file.size || r.mtime_ns != file.mtime_ns)
 }
 
+/// The file name of a vault path without its folder and extension.
 fn stem(rel: &str) -> String {
     let name = rel.rsplit('/').next().unwrap_or(rel);
     name.rsplit_once('.').map_or(name, |(s, _)| s).to_owned()

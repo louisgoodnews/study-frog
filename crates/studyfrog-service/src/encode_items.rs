@@ -83,6 +83,7 @@ fn build_encode_item(item: &LibraryItem, doc: &Doc) -> Option<EncodeItem> {
     }
 }
 
+/// True when a library item of the right kind sits in the given stack folder.
 fn in_stack(item: &LibraryItem, stack_folder: Option<&str>) -> bool {
     if !matches!(
         item.row.kind,

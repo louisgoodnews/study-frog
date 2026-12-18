@@ -18,6 +18,7 @@ const FRONT_MAX: usize = 200;
 /// Longest back, in characters.
 const BACK_MAX: usize = 2000;
 
+/// The first max characters of a text.
 fn clip(s: &str, max: usize) -> String {
     s.chars().take(max).collect()
 }

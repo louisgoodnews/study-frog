@@ -34,6 +34,7 @@ pub struct Saved {
     pub hash: u64,
 }
 
+/// Turns an I/O error on a path into a service error that names the path.
 fn io(path: &str, e: &std::io::Error) -> ServiceError {
     ServiceError::Io(format!("{path}: {e}"))
 }
@@ -84,6 +85,7 @@ pub fn save_document(
     })
 }
 
+/// A copy of a document with its update time set to the given time, other fields unchanged.
 fn with_updated(doc: &Doc, now: UnixMs) -> Doc {
     let mut doc = doc.clone();
     match &mut doc {

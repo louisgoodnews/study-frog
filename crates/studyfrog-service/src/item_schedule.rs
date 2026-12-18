@@ -42,12 +42,15 @@ pub struct ItemSchedule {
     pub state: ScheduleState,
 }
 
+/// Turns a rusqlite error into a store error.
 fn sql_err(e: rusqlite::Error) -> StoreError {
     StoreError::Sql(e.to_string())
 }
 
+/// One schedule row as read from the database: the stack, folder and scheduler numbers.
 type RawRow = (String, Option<String>, f64, f64, i64, i64, i64);
 
+/// Runs a schedule query for one item and returns its raw rows.
 fn read_rows(conn: &Connection, sql: &str, uid: &str) -> Result<Vec<RawRow>, StoreError> {
     let mut stmt = conn.prepare(sql).map_err(sql_err)?;
     let rows = stmt
@@ -66,13 +69,16 @@ fn read_rows(conn: &Connection, sql: &str, uid: &str) -> Result<Vec<RawRow>, Sto
     rows.collect::<Result<Vec<_>, _>>().map_err(sql_err)
 }
 
+/// The SQL query that reads the FSRS schedule state of an item.
 const FSRS_SQL: &str = "SELECT m.stack_uid, s.folder, m.stability, m.difficulty, 0, m.due_ms, \
      m.last_review_ms FROM mem_state m LEFT JOIN stack_identity s ON s.uid = m.stack_uid \
      WHERE m.item_uid = ?1 ORDER BY m.stack_uid";
+/// The SQL query that reads the SM-2 schedule state of an item.
 const SM2_SQL: &str = "SELECT m.stack_uid, s.folder, m.ease, m.repetitions, m.interval_days, \
      m.due_ms, m.last_review_ms FROM sm2_state m LEFT JOIN stack_identity s ON s.uid = m.stack_uid \
      WHERE m.item_uid = ?1 ORDER BY m.stack_uid";
 
+/// Converts a float to a u32, clamping negative and out-of-range values.
 fn to_u32(v: f64) -> u32 {
     if v <= 0.0 {
         return 0;
@@ -83,6 +89,7 @@ fn to_u32(v: f64) -> u32 {
     n
 }
 
+/// Turns a raw schedule row into an item schedule, using the FSRS or SM-2 numbers.
 fn schedule_of(row: RawRow, fsrs: bool) -> Option<ItemSchedule> {
     let (stack, folder, a, b, c, due_ms, last_review_ms) = row;
     #[allow(clippy::cast_possible_truncation)]

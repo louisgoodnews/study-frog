@@ -40,6 +40,7 @@ pub struct UnmarkPlan {
     pub target_title: String,
 }
 
+/// The number of goals in a stack body.
 fn count_goals(body: &str) -> usize {
     goals_of(body)
         .lines()

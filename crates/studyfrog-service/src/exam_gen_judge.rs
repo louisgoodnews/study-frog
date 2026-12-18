@@ -44,6 +44,7 @@ pub fn judge(
     }
 }
 
+/// Builds a generated gap-fill question from a raw question, turning its cloze spans into gaps.
 fn build_gap_question(raw: RawQuestion, topic: &str) -> GeneratedQuestion {
     let spans = cloze_spans(&raw.prompt);
     let (prompt, gap_answers, gap_hints) = if !spans.is_empty() {
@@ -89,6 +90,7 @@ fn build_gap_question(raw: RawQuestion, topic: &str) -> GeneratedQuestion {
     }
 }
 
+/// Builds a generated choice question of the given format from a raw question.
 fn build_select_question(
     format: ExamItemFormat,
     raw: RawQuestion,

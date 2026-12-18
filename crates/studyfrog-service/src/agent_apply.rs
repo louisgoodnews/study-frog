@@ -22,6 +22,7 @@ pub struct Applied {
     pub failed: Vec<String>,
 }
 
+/// The id source for the n-th change of a batch, derived from the base source by mixing in n.
 fn nth(ids: IdSource, n: usize) -> IdSource {
     let [hi, lo] = u16::try_from(n).unwrap_or(u16::MAX).to_be_bytes();
     let mut random = ids.random;
@@ -30,6 +31,7 @@ fn nth(ids: IdSource, n: usize) -> IdSource {
     IdSource { random, ..ids }
 }
 
+/// Applies a create change to a vault session by adding the note or item it describes.
 fn create(session: &mut VaultSession, change: &Change, ids: IdSource) -> Result<(), ServiceError> {
     let (kind, stack, title, text, answer, from) = match change {
         Change::CreateNote { stack, title, body } => (

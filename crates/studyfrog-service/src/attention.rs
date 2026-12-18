@@ -11,6 +11,7 @@ use studyfrog_store::overview::{IndexedItem, load_overview};
 use crate::fam_refs::{RefScore, reference_scores};
 use crate::library_rows::exams;
 
+/// Milliseconds in one day, for turning a timestamp into a day number.
 const DAY_MS: i64 = 86_400_000;
 /// Below this familiarity an item is listed.
 const LOW: f32 = 0.5;

@@ -14,8 +14,10 @@ use studyfrog_store::reports::HistoryRow;
 
 use crate::fam_refs::reference_scores;
 
+/// Milliseconds in one day, for turning a timestamp into a day number.
 const MS_PER_DAY: i64 = 86_400_000;
 
+/// The day number of a timestamp in milliseconds at a UTC offset in minutes.
 fn day_of(ms: i64, offset_minutes: i32) -> i64 {
     (ms + i64::from(offset_minutes) * 60_000).div_euclid(MS_PER_DAY)
 }

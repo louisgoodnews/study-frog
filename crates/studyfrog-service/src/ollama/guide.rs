@@ -58,6 +58,7 @@ pub fn steps(os: Os, status: &OllamaStatus, model: &str) -> Vec<Step> {
     out
 }
 
+/// One step of the setup guide: its title, the commands to run, a note, and whether it is done.
 fn step(title: &str, commands: Vec<String>, note: &str, done: bool) -> Step {
     Step {
         title: title.to_owned(),

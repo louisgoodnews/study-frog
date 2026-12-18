@@ -1,5 +1,6 @@
 //! Obsidian front matter, tags and the syntax StudyFrog does not render.
 
+/// The front matter keys that StudyFrog reads itself and does not copy as extra fields.
 const RESERVED: [&str; 8] = [
     "id", "kind", "title", "tags", "aliases", "created", "updated", "status",
 ];
@@ -25,6 +26,7 @@ pub(crate) fn split_front(text: &str) -> (Vec<String>, &str) {
     (Vec::new(), text)
 }
 
+/// Reads a front matter value written as a list, such as `[a, b]`, into its items.
 fn list_of(value: &str) -> Vec<String> {
     value
         .trim()
@@ -41,6 +43,7 @@ fn list_of(value: &str) -> Vec<String> {
         .collect()
 }
 
+/// The front matter of an Obsidian note: its title and tags.
 #[derive(Default)]
 pub(crate) struct Front {
     pub(crate) title: Option<String>,
@@ -49,6 +52,7 @@ pub(crate) struct Front {
     pub(crate) dropped: Vec<String>,
 }
 
+/// Reads the front matter lines of a note into a Front value.
 pub(crate) fn read_front(lines: &[String]) -> Front {
     let mut f = Front::default();
     let mut key: Option<String> = None;
@@ -89,6 +93,7 @@ pub(crate) fn read_front(lines: &[String]) -> Front {
     f
 }
 
+/// The `#tags` written in the body of a note, outside code fences.
 pub(crate) fn inline_tags(body: &str) -> Vec<String> {
     let (mut tags, mut fenced) = (Vec::new(), false);
     for line in body.lines() {

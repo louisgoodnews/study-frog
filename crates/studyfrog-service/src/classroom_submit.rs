@@ -86,6 +86,7 @@ fn peers_of(session: &ClassroomSession, assignment: Uid) -> Result<Vec<Peer>, Se
         .collect())
 }
 
+/// True when the participant at the index is the signed-in user, not another participant.
 fn is_user(session: &ClassroomSession, index: usize) -> bool {
     is_kind(session, index, |p| matches!(p, Participant::User { .. }))
 }

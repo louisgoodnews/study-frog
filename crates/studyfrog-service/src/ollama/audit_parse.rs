@@ -3,6 +3,7 @@
 
 use super::audit_types::{CpuInfo, GpuInfo};
 
+/// Bytes in one mebibyte, for converting memory sizes read from the system.
 const MIB: u64 = 1024 * 1024;
 
 /// The processor from `/proc/cpuinfo`. The model and the instruction sets come from the first
@@ -75,6 +76,7 @@ pub fn parse_nvidia_smi(text: &str) -> Vec<GpuInfo> {
         .collect()
 }
 
+/// Reads a size in mebibytes from text and returns it in bytes, or None when it is not a number.
 fn mib(text: &str) -> Option<u64> {
     text.parse::<u64>().ok().map(|m| m * MIB)
 }

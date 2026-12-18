@@ -95,6 +95,7 @@ pub fn toggle_homework_step(
     list_homework(session)
 }
 
+/// Loads a homework item by id from the vault, returning a service error when the lookup fails.
 fn load_item_or_err(session: &VaultSession, id: Uid) -> Result<HomeworkItem, ServiceError> {
     load_homework_item(&session.conn, id)
         .map_err(ServiceError::Store)?

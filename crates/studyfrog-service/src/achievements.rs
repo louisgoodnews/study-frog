@@ -22,6 +22,7 @@ use self::entry::entry;
 
 mod entry;
 
+/// Milliseconds in one day, for turning a timestamp into a day number.
 const MS_PER_DAY: i64 = 86_400_000;
 
 /// Everything the achievements screen needs.
@@ -53,6 +54,7 @@ fn load_rules(session: &VaultSession) -> (Vec<Rule>, Option<String>) {
     }
 }
 
+/// The day number of a timestamp at a UTC offset in minutes, counted from the Unix epoch.
 fn day_of(at_ms: i64, offset_minutes: i32) -> i64 {
     (at_ms + i64::from(offset_minutes) * 60_000).div_euclid(MS_PER_DAY)
 }

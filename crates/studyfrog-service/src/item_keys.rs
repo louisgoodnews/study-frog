@@ -35,6 +35,7 @@ pub fn keyless_items(session: &VaultSession) -> Result<Vec<KeyHit>, ServiceError
     items_without_key(&session.conn).map_err(ServiceError::Store)
 }
 
+/// A copy of a document stamped with the given time as its update time.
 fn stamped(doc: Doc, now: UnixMs) -> Doc {
     let mut doc = doc;
     match &mut doc {

@@ -23,6 +23,7 @@ mod error;
 pub const SETTLE_NS: i64 = 200_000_000;
 /// Where the index lives inside a vault (hidden, so it is never scanned as content).
 const INDEX_DIR: &str = ".studyfrog";
+/// The file name of the search index inside a vault's index folder.
 const INDEX_FILE: &str = "index.sqlite";
 
 /// An open vault and its index connection.
@@ -52,6 +53,7 @@ pub struct VaultInfo {
     pub settings_error: Option<String>,
 }
 
+/// Wraps a store error as a service error.
 fn store(e: StoreError) -> ServiceError {
     ServiceError::Store(e)
 }

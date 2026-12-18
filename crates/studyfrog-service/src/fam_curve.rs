@@ -15,6 +15,7 @@ use crate::fam_refs::{RefView, reference_scores, views_by_item};
 use crate::fam_report::{drivers, percent};
 use crate::library_rows::{events_of, exams};
 
+/// Milliseconds in one day, for placing familiarity events on day numbers.
 const DAY_MS: i64 = 86_400_000;
 
 /// A point of an item's curve.
@@ -37,6 +38,7 @@ pub struct ItemCurve {
     pub references: Vec<RefView>,
 }
 
+/// The time of a familiarity event, whether it is a rating, a view or an edit.
 fn at(e: &FamEvent) -> UnixMs {
     match e {
         FamEvent::Rating { at, .. } | FamEvent::View { at, .. } | FamEvent::Edit { at } => *at,

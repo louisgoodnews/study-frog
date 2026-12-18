@@ -23,6 +23,7 @@ pub struct CatalogModel {
     pub memory_bytes: Option<u64>,
 }
 
+/// The raw model catalogue as the server returns it, holding the list of models.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawCatalog {
@@ -30,6 +31,7 @@ struct RawCatalog {
     model: Vec<RawModel>,
 }
 
+/// One raw model entry from the catalogue, with its name and parameter count.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawModel {

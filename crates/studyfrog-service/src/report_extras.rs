@@ -10,6 +10,7 @@ use studyfrog_store::report_stacks::{StackReportRow, count_learned, load_stack_r
 
 use crate::session::{ServiceError, VaultSession};
 
+/// Milliseconds in one day, for turning timestamps into day counts in the report.
 const MS_PER_DAY: i64 = 86_400_000;
 
 /// The vault's totals.

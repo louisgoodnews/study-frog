@@ -4,15 +4,18 @@ use std::path::{Path, PathBuf};
 
 use crate::session::ServiceError;
 
+/// Builds an invalid-input service error with the given message.
 pub(crate) fn invalid(msg: impl Into<String>) -> ServiceError {
     ServiceError::Invalid(msg.into())
 }
 
+/// Device names that Windows reserves, which folder names may not use.
 const RESERVED_NAMES: &[&str] = &[
     "con", "prn", "aux", "nul", "com1", "com2", "com3", "com4", "com5", "com6", "com7", "com8",
     "com9", "lpt1", "lpt2", "lpt3", "lpt4", "lpt5", "lpt6", "lpt7", "lpt8", "lpt9",
 ];
 
+/// Characters that a folder name may not contain on any platform.
 const FORBIDDEN_CHARS: &[char] = &['<', '>', ':', '"', '|', '?', '*'];
 
 /// Returns true if a path segment is hostile, empty, navigation (`.`/`..`), or reserved.

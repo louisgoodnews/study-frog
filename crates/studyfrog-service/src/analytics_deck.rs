@@ -12,8 +12,10 @@ use studyfrog_report::sim_engine::{Pace, RatingMix, SimCard, SimMemory, pace_def
 use studyfrog_store::analytics_rows::{ItemFact, StateRow};
 use studyfrog_store::reports::HistoryRow;
 
+/// Milliseconds in one day, for turning a timestamp into a day number.
 const DAY_MS: i64 = 86_400_000;
 
+/// The day number of a timestamp at a UTC offset in minutes.
 fn day(ms: i64, offset: i32) -> i64 {
     (ms + i64::from(offset) * 60_000).div_euclid(DAY_MS)
 }
@@ -76,6 +78,7 @@ pub fn new_per_day(rows: &[HistoryRow], today: i64, offset: i32) -> f32 {
     started as f32 / 14.0
 }
 
+/// The median of durations given in milliseconds, returned in seconds, or None when there are none.
 fn median_s(v: &mut [u32]) -> Option<f32> {
     v.sort_unstable();
     percentile(v, 50).map(|ms| ms as f32 / 1000.0)
@@ -131,61 +134,5 @@ pub fn paces(
     (list, index)
 }
 
-/// A card from its stored state; the later of FSRS and SM-2 when both exist.
-pub fn card_of(row: &StateRow, offset: i32, relearning: bool, pace: u16) -> SimCard {
-    let memory = match (row.fsrs, row.sm2) {
-        (Some((stability, difficulty)), _) => SimMemory::Fsrs(MemState {
-            stability,
-            difficulty,
-        }),
-        (None, Some((ease, repetitions, interval_days))) => SimMemory::Sm2(Sm2State {
-            ease,
-            repetitions,
-            interval_days,
-        }),
-        (None, None) => SimMemory::Fsrs(MemState {
-            stability: 1.0,
-            difficulty: 5.0,
-        }),
-    };
-    SimCard {
-        memory: Some(memory),
-        last_day: day(row.last_ms, offset),
-        due_day: day(row.due_ms, offset),
-        relearning,
-        sm2: row.sm2.is_some(),
-        pace,
-    }
-}
-
-/// A card never reviewed.
-pub fn new_card(sm2: bool, pace: u16) -> SimCard {
-    SimCard {
-        memory: None,
-        last_day: 0,
-        due_day: 0,
-        relearning: false,
-        sm2,
-        pace,
-    }
-}
-
-/// One state per item: the most recently reviewed of its rows.
-pub fn latest_per_item(rows: &[StateRow]) -> HashMap<Uid, StateRow> {
-    let mut out: HashMap<Uid, StateRow> = HashMap::new();
-    for r in rows {
-        let keep = out.get(&r.item).is_some_and(|o| o.last_ms >= r.last_ms);
-        if !keep {
-            out.insert(r.item, *r);
-        }
-    }
-    out
-}
-
-/// The folder of every card's stack.
-pub fn folders(facts: &[ItemFact]) -> HashMap<Uid, String> {
-    facts
-        .iter()
-        .map(|f| (f.uid, f.stack_path.clone().unwrap_or_default()))
-        .collect()
-}
+mod cards;
+pub use cards::*;

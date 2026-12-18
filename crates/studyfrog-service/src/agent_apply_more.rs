@@ -15,6 +15,7 @@ use crate::create::{IdSource, meta, refresh, render_error, write_new};
 use crate::planning::{new_session_id, save_session_checked};
 use crate::session::{ServiceError, VaultSession};
 
+/// Builds an invalid-input service error that carries the given description.
 fn bad(what: &str) -> ServiceError {
     ServiceError::Invalid(what.to_owned())
 }

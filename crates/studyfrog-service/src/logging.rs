@@ -48,6 +48,7 @@ pub fn level_name(level: LogLevel) -> &'static str {
     }
 }
 
+/// The RFC 3339 timestamp of a log line, from its time in milliseconds.
 fn stamp(at_ms: i64) -> String {
     format_rfc3339(UnixMs(at_ms)).unwrap_or_else(|| at_ms.to_string())
 }
@@ -89,6 +90,7 @@ pub fn rotation_plan(path: &Path, kept: usize) -> Vec<(PathBuf, PathBuf)> {
         .collect()
 }
 
+/// Rotates a log file that has reached the size limit, so the next line starts a fresh file.
 fn rotate_if_full(path: &Path, max_bytes: u64) -> io::Result<()> {
     let full = fs::metadata(path).is_ok_and(|m| m.len() >= max_bytes);
     if !full {
@@ -103,6 +105,7 @@ fn rotate_if_full(path: &Path, max_bytes: u64) -> io::Result<()> {
     Ok(())
 }
 
+/// Appends one line to a log file, rotating the file first when it is full.
 fn append_line(path: &Path, line: &str, max_bytes: u64) -> io::Result<()> {
     rotate_if_full(path, max_bytes)?;
     let mut file = OpenOptions::new().create(true).append(true).open(path)?;

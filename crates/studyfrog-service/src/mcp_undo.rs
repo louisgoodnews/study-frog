@@ -33,6 +33,7 @@ pub fn undo_dir(root: &Path) -> PathBuf {
     root.join(".studyfrog").join("mcp-undo")
 }
 
+/// The JSON form of one undo action, for storing an undo entry.
 fn action_json(a: &UndoAction) -> Value {
     match a {
         UndoAction::DeleteDir(p) => json!({"do": "delete_dir", "path": p}),
@@ -53,6 +54,7 @@ fn action_json(a: &UndoAction) -> Value {
     }
 }
 
+/// Reads one undo action back from its JSON form, or None when it is not valid.
 fn action_of(v: &Value) -> Option<UndoAction> {
     let s = |k: &str| v.get(k).and_then(Value::as_str).map(str::to_owned);
     Some(match v.get("do")?.as_str()? {
@@ -86,6 +88,7 @@ pub fn record_undo(root: &Path, entry: &UndoEntry) -> Result<(), ServiceError> {
     fs::write(dir.join(format!("{}.json", entry.id)), v.to_string()).map_err(io)
 }
 
+/// Reads a stored undo entry from its JSON text, or None when the text is not valid.
 fn entry_of(text: &str) -> Option<UndoEntry> {
     let v: Value = serde_json::from_str(text).ok()?;
     let actions: Option<Vec<UndoAction>> = v

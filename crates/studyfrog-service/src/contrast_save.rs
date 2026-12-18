@@ -33,10 +33,12 @@ pub struct ContrastSaved {
     pub undo: Snapshot,
 }
 
+/// Turns an I/O error on a path into a service error that names the path.
 fn io(path: &str, e: &std::io::Error) -> ServiceError {
     ServiceError::Io(format!("{path}: {e}"))
 }
 
+/// Loads the documents at the given ids and works out the hints touched by the given text.
 fn hints(s: &VaultSession, uids: &[Uid], text: &str) -> Result<Touched, ServiceError> {
     let loaded = uids
         .iter()

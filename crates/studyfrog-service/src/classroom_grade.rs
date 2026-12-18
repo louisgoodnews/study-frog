@@ -89,6 +89,7 @@ fn marks_of(grade: &Grade) -> Vec<CriterionMark> {
         .collect()
 }
 
+/// The name of the teacher in a classroom session, or a fallback label when there is none.
 fn teacher_name(session: &ClassroomSession) -> &str {
     teacher_index(session)
         .and_then(|i| session.participants.get(i))

@@ -15,6 +15,7 @@ use studyfrog_store::error::StoreError;
 use studyfrog_store::first_timing::first_review_timings_before;
 use studyfrog_store::schedule::{StoredMem, StoredSm2};
 
+/// Milliseconds in one day, for turning day counts into timestamps.
 const MS_PER_DAY: i64 = 86_400_000;
 
 /// Whole days between two instants, never negative.
@@ -22,6 +23,7 @@ fn whole_days(from: UnixMs, to: UnixMs) -> f32 {
     ((to.0 - from.0).max(0) / MS_PER_DAY) as f32
 }
 
+/// The time that is the given number of days after now.
 fn due_in(now: UnixMs, days: u32) -> UnixMs {
     UnixMs(now.0 + i64::from(days) * MS_PER_DAY)
 }

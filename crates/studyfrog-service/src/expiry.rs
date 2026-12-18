@@ -13,7 +13,9 @@ use studyfrog_store::sessions::load_sessions;
 
 use crate::day::DayWindow;
 
+/// Milliseconds in half a day, used to find the middle of a day window.
 const HALF_DAY_MS: i64 = 43_200_000;
+/// Milliseconds in one day, for working out the day windows of an expiry check.
 const DAY_MS: i64 = 86_400_000;
 
 /// The local date of a day window: the date at its middle, which is right for every offset within

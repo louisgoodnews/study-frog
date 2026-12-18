@@ -15,15 +15,22 @@ use crate::tar::{tar_bytes, tar_finish, tar_header, tar_padding};
 mod private;
 pub use private::set_private;
 
+/// The archive path prefix under which vault files are stored in a backup.
 const VAULT_PREFIX: &str = "vault/";
+/// The archive path of the database file inside a backup.
 const DATABASE_ENTRY: &str = "database/index.sqlite";
+/// The archive path of the app settings file inside a backup.
 const SETTINGS_ENTRY: &str = "config/app.toml";
+/// The archive path of the secrets file inside a backup.
 const KEYS_ENTRY: &str = "config/secrets.toml";
+/// The archive path of the providers config file inside a backup.
 const PROVIDERS_ENTRY: &str = "config/providers.toml";
 /// The file of the API keys in the config folder.
 pub const SECRETS_FILE: &str = "secrets.toml";
+/// The name of the hidden index folder that holds a vault's database.
 const INDEX_DIR: &str = ".studyfrog";
 
+/// Turns an I/O error on a path into a service error that names the path.
 pub(crate) fn io_err(path: &Path, e: std::io::Error) -> ServiceError {
     ServiceError::Io(format!("{}: {e}", path.display()))
 }
@@ -74,6 +81,7 @@ fn vault_files(root: &Path) -> Result<Vec<String>, ServiceError> {
     Ok(out)
 }
 
+/// The archive file name for a vault, stamped with the given time in UTC.
 fn archive_name(vault: &str, now_ms: i64) -> String {
     let day = chrono::DateTime::from_timestamp_millis(now_ms)
         .map_or_else(String::new, |t| t.format("%Y%m%d-%H%M%S").to_string());
@@ -90,6 +98,7 @@ fn archive_name(vault: &str, now_ms: i64) -> String {
     format!("studyfrog-{safe}-{day}.tar")
 }
 
+/// Adds one file to the tar archive under an entry name and returns its size in bytes.
 fn add_file(w: &mut impl Write, entry: &str, path: &Path, mtime: u64) -> Result<u64, ServiceError> {
     let size = fs::metadata(path).map_err(|e| io_err(path, e))?.len();
     tar_header(w, entry, size, mtime).map_err(|e| io_err(path, e))?;
@@ -133,76 +142,5 @@ pub fn create_backup(
     result
 }
 
-fn config_file(opts: &BackupOptions<'_>, file: &str) -> Option<PathBuf> {
-    opts.config_dir
-        .map(|d| d.join(file))
-        .filter(|p| p.is_file())
-}
-
-fn write_archive(
-    session: &VaultSession,
-    vault: &str,
-    (target, snapshot): (&Path, &Path),
-    opts: BackupOptions<'_>,
-) -> Result<BackupReport, ServiceError> {
-    session
-        .conn
-        .execute("VACUUM INTO ?1", [snapshot.to_string_lossy().as_ref()])
-        .map_err(|e| ServiceError::Io(format!("could not copy the database: {e}")))?;
-    let files = vault_files(&session.root)?;
-    let settings = config_file(&opts, APP_CONFIG_FILE);
-    let keys = config_file(&opts, SECRETS_FILE).filter(|_| opts.include_keys);
-    let mtime = u64::try_from(opts.now_ms / 1000).unwrap_or(0);
-    let mut total = 0_u64;
-    for f in &files {
-        total += fs::metadata(session.root.join(f))
-            .map_err(|e| io_err(&session.root, e))?
-            .len();
-    }
-    let manifest = Manifest {
-        format: BACKUP_FORMAT,
-        created_ms: opts.now_ms,
-        app_version: opts.app_version.to_owned(),
-        vault_name: vault.to_owned(),
-        files: u32::try_from(files.len()).unwrap_or(u32::MAX),
-        bytes: total,
-        has_settings: settings.is_some(),
-        has_keys: keys.is_some(),
-    };
-    let out = File::create(target).map_err(|e| io_err(target, e))?;
-    let mut w = BufWriter::new(out);
-    tar_bytes(
-        &mut w,
-        MANIFEST_FILE,
-        render_manifest(&manifest).as_bytes(),
-        mtime,
-    )
-    .map_err(|e| io_err(target, e))?;
-    add_file(&mut w, DATABASE_ENTRY, snapshot, mtime)?;
-    for f in &files {
-        add_file(
-            &mut w,
-            &format!("{VAULT_PREFIX}{f}"),
-            &session.root.join(f),
-            mtime,
-        )?;
-    }
-    let providers = config_file(&opts, "providers.toml");
-    for (entry, path) in [
-        (SETTINGS_ENTRY, &settings),
-        (KEYS_ENTRY, &keys),
-        (PROVIDERS_ENTRY, &providers),
-    ] {
-        if let Some(p) = path {
-            add_file(&mut w, entry, p, mtime)?;
-        }
-    }
-    tar_finish(&mut w).map_err(|e| io_err(target, e))?;
-    w.flush().map_err(|e| io_err(target, e))?;
-    let archive_bytes = fs::metadata(target).map_err(|e| io_err(target, e))?.len();
-    Ok(BackupReport {
-        path: target.to_owned(),
-        manifest,
-        archive_bytes,
-    })
-}
+mod archive;
+use archive::*;

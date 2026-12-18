@@ -17,6 +17,7 @@ use crate::session::{ServiceError, VaultInfo, VaultSession};
 
 pub use crate::stack_mark_plan::{UnmarkPlan, plan_unmark};
 
+/// Turns an I/O error on a path into a service error that names the path.
 fn io(path: &str, err: &std::io::Error) -> ServiceError {
     ServiceError::Io(format!("{path}: {err}"))
 }

@@ -21,6 +21,7 @@ use self::feed::feed;
 
 mod feed;
 
+/// Milliseconds in one day, for working out the review days in a stack summary.
 const DAY_MS: i64 = 86_400_000;
 /// Days the cards look back and ahead.
 pub const WINDOW_DAYS: i64 = 7;
@@ -50,6 +51,7 @@ pub struct StackSummary {
     pub tree: Vec<SubStack>,
 }
 
+/// The status of an item from its metadata, using the stored name or the default.
 pub(crate) fn status_of(m: &ItemMeta) -> Status {
     effective_status(
         m.status.as_deref().and_then(status_from_name),

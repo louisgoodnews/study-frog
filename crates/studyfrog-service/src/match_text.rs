@@ -4,6 +4,7 @@
 
 use crate::content::unescape_newlines;
 
+/// Replaces wikilinks in the text with their visible label.
 fn replace_wikilinks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let mut rest = input;
@@ -24,6 +25,7 @@ fn replace_wikilinks(input: &str) -> String {
     out
 }
 
+/// Parses a Markdown link opening at the given offset, returning its label and end offset.
 fn try_md_link(input: &str, open: usize) -> Option<(&str, usize)> {
     let bytes = input.as_bytes();
     if bytes.get(open) != Some(&b'[') {
@@ -36,6 +38,7 @@ fn try_md_link(input: &str, open: usize) -> Option<(&str, usize)> {
     Some((&input[open + 1..label_end], url_start + paren_rel + 1))
 }
 
+/// Replaces Markdown links in the text with their visible label.
 fn replace_md_links(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
@@ -55,6 +58,7 @@ fn replace_md_links(input: &str) -> String {
     out
 }
 
+/// Adds one line to the cleaned text, skipping code fence lines.
 fn push_clean_line(cleaned: &mut String, raw_line: &str) {
     let mut line = raw_line.trim();
     if line.starts_with("```") {

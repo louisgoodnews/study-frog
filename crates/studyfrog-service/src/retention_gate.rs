@@ -12,7 +12,9 @@ use studyfrog_report::retention_gate::{
 
 use crate::session::{ServiceError, VaultSession};
 
+/// Milliseconds in one day, for the delayed-recall spacing checks.
 const DAY_MS: i64 = 86_400_000;
+/// The default time an item is shown before its delayed recall is tested, in milliseconds.
 const DEFAULT_EXPOSURE_MS: u64 = 4_000;
 
 /// Evaluate delayed-recall readiness for `mode_id` from local SQLite telemetry (`BUILTIN_RUNS` isolated).
@@ -32,6 +34,7 @@ pub fn evaluate_mode_readiness(
     ))
 }
 
+/// Loads the delayed-recall samples of one game mode from the vault's review history.
 fn load_game_samples(
     session: &VaultSession,
     mode_id: &str,
@@ -81,6 +84,7 @@ fn load_game_samples(
     Ok(out)
 }
 
+/// Loads the delayed-recall samples of the control group from the vault's review history.
 fn load_control_samples(session: &VaultSession) -> Result<Vec<DelayedRecallSample>, ServiceError> {
     let sql = "
         SELECT r1.item_uid, r1.at_ms, r2.at_ms, r2.rating

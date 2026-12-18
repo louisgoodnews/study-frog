@@ -60,6 +60,7 @@ pub fn assign_task(
     Ok(id)
 }
 
+/// The task mode, solo or group, that matches an assignee set.
 fn mode_of(assignees: Assignees) -> TaskMode {
     match assignees {
         Assignees::Solo(_) => TaskMode::Solo,
@@ -78,6 +79,7 @@ fn kind_of(
     }
 }
 
+/// The solo assignment kind for the participant at an index, failing when that participant cannot take solo work.
 fn solo_kind(session: &ClassroomSession, index: usize) -> Result<AssignmentKind, ServiceError> {
     check_participant(session, index).map_err(classroom_error)?;
     if is_student(&session.participants[index]) {

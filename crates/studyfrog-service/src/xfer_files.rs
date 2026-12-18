@@ -6,6 +6,7 @@ use std::path::Path;
 use crate::session::VaultSession;
 use crate::xfer_model::{Bundle, safe_folder};
 
+/// Copies the bundle's media files into the vault, skipping any path that is not a safe file.
 pub(crate) fn copy_files(session: &VaultSession, b: &Bundle) {
     for (path, bytes) in &b.files {
         let ok = safe_folder(path) && Path::new(path).extension().is_some();

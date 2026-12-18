@@ -45,6 +45,7 @@ pub struct Cmrr {
     pub stacks: Vec<StackCmrr>,
 }
 
+/// A copy of the base simulation setup with the given number of trajectories and the CMRR day count.
 fn setup(base: &SimSetup, trajectories: u32) -> SimSetup {
     SimSetup {
         days: CMRR_DAYS,

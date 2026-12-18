@@ -38,8 +38,11 @@ pub const PROMPTS: &[PromptSource] = &[
     prompt!("concept_map"),
 ];
 
+/// The layout prompt text, loaded from the assets folder at build time.
 const LAYOUT: &str = include_str!("../../../assets/prompts/_layout.md");
+/// The file-handling prompt text, loaded from the assets folder at build time.
 const FILES: &str = include_str!("../../../assets/prompts/_files.md");
+/// The answer-writing prompt text, loaded from the assets folder at build time.
 const ANSWER: &str = include_str!("../../../assets/prompts/_answer.md");
 
 /// A prompt ready to copy.

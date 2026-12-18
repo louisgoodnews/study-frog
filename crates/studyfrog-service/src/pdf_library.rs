@@ -14,10 +14,12 @@ use self::rewrite::rewrite_references;
 
 mod rewrite;
 
+/// Builds an invalid-input service error with the given text.
 fn invalid(text: impl Into<String>) -> ServiceError {
     ServiceError::Invalid(text.into())
 }
 
+/// Turns an I/O error on a path into a service error that names the path.
 fn io(path: &Path, e: &std::io::Error) -> ServiceError {
     ServiceError::Io(format!("{}: {e}", path.display()))
 }
@@ -42,6 +44,7 @@ fn clean_name(name: &str) -> String {
         .to_owned()
 }
 
+/// True when the file starts with a PDF header, reading only its first kilobyte.
 fn is_pdf_header(path: &Path) -> Result<bool, ServiceError> {
     let mut head = [0_u8; 1024];
     let n = fs::File::open(path)

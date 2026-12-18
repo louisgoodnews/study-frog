@@ -6,8 +6,10 @@ use studyfrog_core::plan::ItemKind;
 use crate::xfer_csv_types::{CsvOptions, CsvRead};
 use crate::xfer_model::Bundle;
 
+/// The column names of the CSV export, in order.
 const HEADER: [&str; 6] = ["stack", "kind", "title", "front", "back", "tags"];
 
+/// Quotes a CSV field when it contains a comma, quote or line break, doubling any quotes in it.
 fn quote(s: &str) -> String {
     if s.contains([',', '"', '\n', '\r']) {
         format!("\"{}\"", s.replace('"', "\"\""))

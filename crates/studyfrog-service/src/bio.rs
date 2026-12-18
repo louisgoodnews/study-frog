@@ -79,6 +79,7 @@ pub fn load_bio_snapshot(session: &VaultSession, now: UnixMs) -> Result<BioSnaps
     })
 }
 
+/// Loads the most recent review points of the vault, newest first, for the bio report.
 fn load_recent_reviews(session: &VaultSession) -> Result<Vec<BioReviewPoint>, ServiceError> {
     let mut stmt = session
         .conn

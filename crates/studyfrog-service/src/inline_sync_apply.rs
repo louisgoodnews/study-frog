@@ -31,6 +31,7 @@ pub struct SyncOutcome {
     pub undo: crate::bulk::Snapshot,
 }
 
+/// Builds a new document for one inline block of a sync plan, with fresh metadata.
 fn new_doc(plan: &SyncPlan, entry: &SyncEntry, ids: IdSource) -> Doc {
     let b = &entry.block;
     let m = meta(&default_card_title(&b.front), &plan.tags, ids);
@@ -56,6 +57,7 @@ fn new_doc(plan: &SyncPlan, entry: &SyncEntry, ids: IdSource) -> Doc {
     with_new_defaults(with_extra(&doc, KEY_FIELD, Some(&extract_key(b))))
 }
 
+/// Creates the note or card for one inline block of a sync plan in the vault.
 fn create_one(
     session: &VaultSession,
     plan: &SyncPlan,
@@ -71,6 +73,7 @@ fn create_one(
     Ok(format!("{}/{name}", plan.folder))
 }
 
+/// Updates the existing document for one inline block of a sync plan.
 fn update_one(
     session: &VaultSession,
     path: &str,

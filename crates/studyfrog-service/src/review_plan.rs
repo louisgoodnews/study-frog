@@ -35,6 +35,7 @@ fn stack_skips(statuses: &HashMap<String, Option<String>>, folder: &str) -> bool
     })
 }
 
+/// The id of the stack whose folder matches the given folder, or None when there is none.
 fn uid_of(stacks: &[StackRow], folder: Option<&String>) -> Option<Uid> {
     let folder = folder?;
     stacks.iter().find(|s| s.folder == *folder).map(|s| s.uid)

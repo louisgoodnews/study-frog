@@ -27,6 +27,7 @@ pub struct Staged {
     pub rejected: Vec<String>,
 }
 
+/// Turns an I/O error on a path into a service error that names the path.
 fn io(path: &Path, e: &std::io::Error) -> ServiceError {
     ServiceError::Io(format!("{}: {e}", path.display()))
 }

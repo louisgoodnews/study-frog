@@ -1,0 +1,15 @@
+# `load_game_samples`
+
+- **Kind:** function
+- **Crate:** `studyfrog_service`
+- **Source:** `src/retention_gate.rs:38`
+- **Visibility:** private
+
+## Purpose
+
+Loads the delayed-recall samples of one game mode from the vault's review history.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

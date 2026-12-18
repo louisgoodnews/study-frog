@@ -13,6 +13,7 @@ use crate::session::{ServiceError, VaultSession};
 /// How sharp a snapshot is drawn: pixels per point.
 pub const SNAPSHOT_SCALE: f32 = 2.0;
 
+/// The bytes of a PDF in the vault, refusing paths that leave the vault or are not PDFs.
 fn bytes_of(session: &VaultSession, rel: &str) -> Result<Arc<Vec<u8>>, ServiceError> {
     let clean = !rel.starts_with('/') && !rel.split('/').any(|p| p == ".." || p.is_empty());
     if !clean || !rel.to_lowercase().ends_with(".pdf") {
@@ -25,11 +26,13 @@ fn bytes_of(session: &VaultSession, rel: &str) -> Result<Arc<Vec<u8>>, ServiceEr
     Ok(Arc::new(data))
 }
 
+/// The file name of a vault path without its folder and extension.
 fn stem(rel: &str) -> String {
     let name = rel.rsplit('/').next().unwrap_or(rel);
     name.rsplit_once('.').map_or(name, |(s, _)| s).to_owned()
 }
 
+/// Turns a PDF error into an invalid-input service error with a readable description.
 fn invalid(e: &studyfrog_pdf::error::PdfError) -> ServiceError {
     ServiceError::Invalid(describe_pdf_error(e))
 }

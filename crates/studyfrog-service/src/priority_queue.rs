@@ -14,6 +14,7 @@ use studyfrog_srs::priority_slice::{
     PriorityWeights, calculate_effective_priority, default_priority_weights, slice_by_budget,
 };
 
+/// Milliseconds in one day as a float, for converting intervals to days.
 const MS_PER_DAY: f64 = 86_400_000.0;
 
 /// Maps a categorical user priority to a normalized `f64` in `[0.0, 1.0]`.

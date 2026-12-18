@@ -52,6 +52,7 @@ pub fn fit_of(need: Option<u64>, vram_free: Option<u64>, ram_free: Option<u64>) 
     }
 }
 
+/// The part of a byte count given by a per-mille share, rounded down.
 fn share(bytes: u64, per_mille: u64) -> u64 {
     bytes / 1000 * per_mille
 }
@@ -130,6 +131,7 @@ pub fn rank(catalog: &[CatalogModel], audit: &Audit, installed: &[Installed]) ->
         .collect()
 }
 
+/// The sentence that explains a fit verdict, noting whether the model is already installed.
 fn reason_of(fit: Fit, installed: bool) -> String {
     let have = if installed {
         " It is already installed."

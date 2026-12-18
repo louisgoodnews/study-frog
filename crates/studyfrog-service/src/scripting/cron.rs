@@ -23,11 +23,14 @@ pub struct Cron {
     pub any_weekday: bool,
 }
 
+/// The short names of the months in a cron expression, starting with January.
 const MONTHS: [&str; 12] = [
     "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
 ];
+/// The short names of the weekdays in a cron expression, starting on Sunday.
 const DAYS: [&str; 7] = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 
+/// The cron expression behind a shorthand such as `@hourly`, or None for other text.
 fn shorthand(text: &str) -> Option<&'static str> {
     Some(match text {
         "@hourly" => "0 * * * *",
@@ -39,6 +42,7 @@ fn shorthand(text: &str) -> Option<&'static str> {
     })
 }
 
+/// Parses one cron value, a number or a name from the given list, into its number.
 fn value(word: &str, names: &[&str], base: u32) -> Result<u32, String> {
     let lower = word.to_ascii_lowercase();
     if let Some(i) = names.iter().position(|n| *n == lower) {
@@ -75,6 +79,7 @@ fn part(text: &str, (lo, hi): (u32, u32), names: &[&str]) -> Result<u64, String>
         .fold(0, |m, v| m | (1u64 << v)))
 }
 
+/// Parses one cron field, a comma-separated list of parts, into a bit mask of its values.
 fn field(text: &str, bounds: (u32, u32), names: &[&str]) -> Result<u64, String> {
     text.split(',')
         .try_fold(0, |m, p| Ok(m | part(p, bounds, names)?))
@@ -104,6 +109,7 @@ pub fn parse_cron(text: &str) -> Result<Cron, String> {
     })
 }
 
+/// True when the bit for a value is set in a field mask.
 fn bit(mask: u64, v: u32) -> bool {
     mask & (1u64 << v) != 0
 }

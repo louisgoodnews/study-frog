@@ -23,6 +23,7 @@ pub(crate) fn checked(rel: &str) -> Result<(), ServiceError> {
     ))
 }
 
+/// The size and modification time of a file, or (-1, 0) when it cannot be read.
 fn stat_of(path: &Path) -> (i64, i64) {
     let Ok(meta) = fs::metadata(path) else {
         return (-1, 0);
@@ -35,6 +36,7 @@ fn stat_of(path: &Path) -> (i64, i64) {
     (i64::try_from(meta.len()).unwrap_or(i64::MAX), mtime)
 }
 
+/// Converts PDF marks to the text form used when matching them.
 fn texts(marks: &[PdfMark]) -> Vec<MarkText> {
     marks
         .iter()

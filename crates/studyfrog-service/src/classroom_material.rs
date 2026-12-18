@@ -11,8 +11,11 @@ use crate::content::load_item_content;
 use crate::exam_save::{notes_chunks, slide_chunks};
 use crate::session::{ServiceError, VaultSession};
 
+/// The FNV-1a offset basis used to fingerprint PDF paths.
 const FNV_OFFSET: u64 = 0xcbf2_9ce4_8422_2325;
+/// The FNV-1a prime multiplied into the hash for each byte.
 const FNV_PRIME: u64 = 0x0000_0100_0000_01b3;
+/// The second seed that makes the PDF fingerprint 128 bits wide.
 const SECOND_SEED: u64 = 0x9e37_79b9_7f4a_7c15;
 
 /// The id a lecture PDF is listed under in a session. A PDF has no id of its own in the vault, so the
@@ -25,6 +28,7 @@ pub fn pdf_source_uid(path: &str) -> Uid {
     Uid((u128::from(hi) << 64) | u128::from(lo))
 }
 
+/// The 64-bit FNV-1a hash of some bytes, starting from the given seed.
 fn fnv1a(bytes: &[u8], seed: u64) -> u64 {
     bytes
         .iter()
@@ -55,6 +59,7 @@ pub fn source_material(
     }
 }
 
+/// The material lines for a stack, read from its folder overview.
 fn stack_material(vault: &VaultSession, uid: Uid) -> Result<Vec<String>, ServiceError> {
     let overview = load_overview(&vault.conn).map_err(ServiceError::Store)?;
     let folder = overview
@@ -66,6 +71,7 @@ fn stack_material(vault: &VaultSession, uid: Uid) -> Result<Vec<String>, Service
     Ok(chunk_texts(notes_chunks(vault, Some(&folder))?))
 }
 
+/// The material lines for a note item, built from its prompt and answer.
 fn note_material(vault: &VaultSession, uid: Uid) -> Result<Vec<String>, ServiceError> {
     let c = load_item_content(vault, uid)?;
     let body = if c.answer.trim().is_empty() {
@@ -79,6 +85,7 @@ fn note_material(vault: &VaultSession, uid: Uid) -> Result<Vec<String>, ServiceE
     Ok(vec![format!("{}\n{}", c.title, body)])
 }
 
+/// The material lines for a PDF in the vault, found by its path.
 fn pdf_material(vault: &VaultSession, uid: Uid) -> Result<Vec<String>, ServiceError> {
     let rows = list_pdf_rows(&vault.conn).map_err(ServiceError::Store)?;
     let path = rows
