@@ -30,11 +30,13 @@ fn value<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
     args.get(at + 1).map(String::as_str)
 }
 
+/// Reads the window size from a `--size WxH` argument, or None when it is missing or not a size.
 fn size(args: &[String]) -> Option<(f32, f32)> {
     let (w, h) = value(args, "--size")?.split_once('x')?;
     Some((w.parse().ok()?, h.parse().ok()?))
 }
 
+/// Builds the run options from the command line arguments and the log handle.
 fn options(args: &[String], log: Option<studyfrog_logging::LogHandle>) -> RunOptions {
     RunOptions {
         log,
@@ -76,6 +78,7 @@ fn start_logging() -> Option<studyfrog_logging::Guard> {
         .ok()
 }
 
+/// The app entry point: starts logging and runs the command named in the arguments.
 fn main() -> ExitCode {
     let logging = start_logging();
     let log = logging.as_ref().map(|g| g.handle.clone());

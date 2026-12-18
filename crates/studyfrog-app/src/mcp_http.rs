@@ -22,6 +22,7 @@ pub fn saved_token(config: &Path) -> Option<String> {
         .filter(|t| !t.trim().is_empty())
 }
 
+/// Starts the MCP HTTP server from the command line arguments and returns its exit code.
 fn start(args: &[String]) -> Result<u8, String> {
     let (a, mut ctx) = prepare(args)?;
     let text = a
