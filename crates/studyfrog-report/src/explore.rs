@@ -74,6 +74,7 @@ pub struct DayPoint {
     pub good: u32,
 }
 
+/// Milliseconds in one day, for turning intervals into day counts in the explore report.
 const MS_PER_DAY: i64 = 86_400_000;
 
 /// The last `days` days ending at `today` (inclusive), oldest first, with zeros for quiet days.

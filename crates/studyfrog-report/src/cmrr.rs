@@ -41,6 +41,7 @@ pub struct CmrrReport {
     pub recommended: Option<f32>,
 }
 
+/// The CMRR point of a simulation at a retention level, with the parameters set to that retention.
 fn point(cards: &[SimCard], s: &SimSetup, p: &Params, retention: f32) -> CmrrPoint {
     let p = params_new(p.weights, retention, p.maximum_interval_days);
     let n = s.trajectories.max(1);

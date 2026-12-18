@@ -30,6 +30,7 @@ pub fn next_random(state: &mut u64) -> f32 {
     ((z ^ (z >> 31)) >> 40) as f32 / (1_u64 << 24) as f32
 }
 
+/// The rating a simulated review gets, from whether it was recalled and a random roll.
 fn rating_of(recalled: bool, roll: f32) -> Rating {
     match (recalled, roll) {
         (false, _) => Rating::Again,
@@ -39,6 +40,7 @@ fn rating_of(recalled: bool, roll: f32) -> Rating {
     }
 }
 
+/// The state of one simulated study run, identified by its id.
 struct Sim {
     id: u64,
     state: MemState,

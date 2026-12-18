@@ -37,6 +37,7 @@ pub fn model_default() -> Model {
     }
 }
 
+/// Adds an item's weight to the forecast on its due day and, scaled by the lapse factor, the day after.
 fn add(load: &mut [f32], today: i64, day: i64, weight: f32, lapse: f32) {
     for (d, w) in [(day, weight), (day + 1, weight * lapse)] {
         if let Some(slot) = usize::try_from(d - today)

@@ -23,6 +23,7 @@ pub struct Observation {
     pub semantic: Option<f64>,
 }
 
+/// Maps a number into the range from 0 to 1, for difficulty scores.
 fn unit(x: f64) -> f64 {
     if x.is_finite() {
         x.clamp(0.0, 1.0)

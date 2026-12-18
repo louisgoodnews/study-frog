@@ -36,11 +36,13 @@ pub fn load_total(d: &DayLoad) -> f32 {
     d.new + d.learning + d.young + d.mature
 }
 
+/// The value at the given percentile of a list of counts, as a float.
 fn pct(values: &mut [u32], p: u32) -> f32 {
     values.sort_unstable();
     percentile(values, p).unwrap_or(0) as f32
 }
 
+/// The load of one simulated day, averaged over the simulated runs.
 fn day_load(runs: &[Vec<DayCount>], d: usize) -> DayLoad {
     let n = runs.len().max(1) as f32;
     let mean = |f: fn(&DayCount) -> f32| runs.iter().map(|r| f(&r[d])).sum::<f32>() / n;

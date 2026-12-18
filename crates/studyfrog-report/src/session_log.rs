@@ -35,6 +35,7 @@ struct Open {
     latency: Option<u32>,
 }
 
+/// The clock that tracks the open run and the item being rated while a session log is read.
 #[derive(Default)]
 struct RunClock {
     run: Option<Uid>,
@@ -44,11 +45,13 @@ struct RunClock {
     open: Option<Open>,
 }
 
+/// The active time in a run since the item was opened, measured at the event time t.
 fn active(clock: &RunClock, t: u32, since: &Open) -> u32 {
     t.saturating_sub(since.t)
         .saturating_sub(clock.paused_total - since.paused)
 }
 
+/// Applies one run event to the clock, emitting a session sample when an item is closed.
 fn on_event(c: &mut RunClock, e: &RunEvent, out: &mut Vec<SessionSample>) {
     match &e.kind {
         EventKind::RunPaused => c.paused_at = Some(e.t_ms),
@@ -75,6 +78,7 @@ fn on_event(c: &mut RunClock, e: &RunEvent, out: &mut Vec<SessionSample>) {
     }
 }
 
+/// Records a rating for the open item of the clock, emitting a session sample for it.
 fn rated(c: &mut RunClock, e: &RunEvent, rating: Rating, out: &mut Vec<SessionSample>) {
     let Some(o) = c.open.filter(|o| Some(o.item) == e.item) else {
         return;

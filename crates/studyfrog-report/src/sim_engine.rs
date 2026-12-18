@@ -32,6 +32,7 @@ pub fn recall_on(card: &SimCard, day: i64, p: &Params) -> Option<f32> {
     Some(retrievability(&s, (day - card.last_day) as f32, p))
 }
 
+/// Places an item in the simulation's bucket for its due day, relative to today.
 fn schedule(buckets: &mut [Vec<u32>], today: i64, due: i64, idx: u32) {
     let at = usize::try_from(due - today).unwrap_or(0);
     if let Some(b) = buckets.get_mut(at) {

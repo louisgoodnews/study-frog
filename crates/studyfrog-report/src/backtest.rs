@@ -35,6 +35,7 @@ fn replay(reviews: &[DatedReview], cut: i64, p: &Params) -> HashMap<u64, (MemSta
     items
 }
 
+/// The median of a list of numbers, or None when the list is empty.
 fn median(mut v: Vec<f32>) -> Option<f32> {
     v.sort_by(f32::total_cmp);
     v.get(v.len().checked_sub(1)? / 2).copied()
