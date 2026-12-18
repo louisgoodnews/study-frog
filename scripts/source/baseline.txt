@@ -1,4 +1,2 @@
 # Shrinking baseline for scripts/source/check_source.py (DEC-0022). Never add entries.
 # Remove an entry when its problem is fixed; the check fails while it is stale.
-doc	crates/studyfrog-ui/src/console_ui/jobs/apply.rs	apply
-page	crates/studyfrog-ui/src/console_ui/jobs/apply.rs	apply

@@ -1,5 +1,6 @@
 use super::*;
 
+/// Applies one message to the jobs editor's state and returns the effects the executor must run next.
 pub(in super::super) fn apply(e: &mut JobsEditor, m: JobsMsg) -> Vec<JobsEffect> {
     match m {
         JobsMsg::Open => {}
