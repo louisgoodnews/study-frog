@@ -79,18 +79,22 @@ its own item once the data exists.
 - Checked: `rehearse-convert` screen in `scripts/ui-capture/shots.py` at 960x540 (scale 1.25) shows the button on a
   card and the typed presentation after the conversion; the scratch vault's index holds the logged row.
 
+### Progress (slice 3, format-fit screen and round trip)
+
+- Done: the item page's Learning tab has a "Format fit" section (criteria 3 and 5). It reads
+  `studyfrog_service::format_fit_item::item_fit_lines` through the item's extras load, so it shows without any conversion.
+  Captured at 960x540 (scale 1.25) with the `item-fit` shot: the heading and the hint render; the rows are below the fold
+  and were not read in the picture.
+- Done: `studyfrog_core::convert` keeps a question's `accepted`, `rubric` and `min_score` beside the card
+  (`QuestionFields`), so the round trip is lossless (criterion 4). Tests: `studyfrog-core/tests/convert.rs`. DEC-0077.
+- Open, owner decision: the creation-menu threshold for "too long" (criterion 6, DEC-0078).
+- Open, owner decision: the end-of-run rule for "outperforms" and "familiarity" (criterion 7, DEC-0079).
+- Open, owner check: the 1600x900 check (DEC-0065).
+
 ### Remaining work
 
-- Still open: acceptance criteria 3 (the format-fit report is not shown anywhere yet), 4 (the conversion is not
-  persisted, and a question's `accepted`, `rubric` and `min_score` are not kept), 6 (creation-menu suggestion) and 7
-  (end-of-run suggestion). Criterion 5 holds for the report function, not for a screen.
-- Outcomes are logged only for items that the STORY-0260 comparison assigns; the report is empty for the rest until
-  every rated item logs its outcome.
-- Persist the conversion to the Markdown item file (the `???` card or question body) and keep the item in place in its
-  arena; this slice converts the in-memory item and logs it.
-- Reversibility: a question's `accepted` answers, `rubric` and `min_score` have no place on a card and are dropped when
-  it converts back. Keep them (for example, in the conversion log or a sidecar) so the round trip is lossless.
-- The creation-menu suggestion of a better-fit format when content is too long (decision 2).
-- The end-of-run suggestion when a converted item outperforms its native form and familiarity does not explain it
-  (decision 3).
-- Per-item format-fit view on the item page (the report function exists; no screen yet).
+- Criterion 6: the creation-menu suggestion for content that is too long (DEC-0078, owner decision).
+- Criterion 7: the end-of-run suggestion (DEC-0079, owner decision).
+- Persisting the conversion to the item file is not in the criteria text; DEC-0076 keeps it out for now (DEC-0077).
+- Outcomes are logged only for items that the STORY-0260 comparison assigns; the format-fit rows are empty for the rest.
+- The 1600x900 check (DEC-0065) is the owner's.

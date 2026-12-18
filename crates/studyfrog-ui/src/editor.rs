@@ -51,6 +51,8 @@ pub struct Editor {
     pub backlinks: Vec<studyfrog_store::overview::ItemRow>,
     /// The familiarity over time, once read.
     pub curve: Option<Box<studyfrog_service::fam_curve::ItemCurve>>,
+    /// The format-fit rows of the item, once read (STORY-0329): (format name, copy).
+    pub fit_lines: Vec<(String, String)>,
     /// Whether the inline delete confirmation bar is shown.
     pub confirm_delete: bool,
 }
@@ -87,6 +89,10 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Editor(MsgEditor::DocumentLoaded(uid, result)) => loaded(state, uid, result),
         Msg::Browse(MsgBrowse::FamCurveLoaded(uid, Ok(curve))) => {
             crate::editor_edit::curve(state, uid, curve);
+            Vec::new()
+        }
+        Msg::Browse(MsgBrowse::FormatFitLoaded(uid, result)) => {
+            crate::editor_edit::format_fit(state, uid, result);
             Vec::new()
         }
         Msg::Browse(MsgBrowse::BacklinksLoaded(uid, result)) => {

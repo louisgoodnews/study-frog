@@ -62,6 +62,7 @@ pub mod folder_ops;
 pub mod folder_ops_plan;
 pub mod folder_ops_types;
 pub mod format_compare;
+pub mod format_fit_item;
 pub mod fsrs_optimize;
 pub mod game_pool;
 pub mod goals;

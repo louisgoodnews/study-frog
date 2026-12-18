@@ -117,7 +117,7 @@ pub fn details(state: &State, e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>)
         DetailsTab::Properties => tab_properties::draw(state, e, ui, out),
         DetailsTab::Schedule => tab_schedule::draw(state, e, ui, out),
         DetailsTab::Relations => tab_relations::draw(state, e, ui, out),
-        DetailsTab::Learning => tab_learning::draw(e, ui),
+        DetailsTab::Learning => tab_learning::draw(state, e, ui),
         DetailsTab::Comments => tab_comments::draw(state, e, ui, out),
     }
 }

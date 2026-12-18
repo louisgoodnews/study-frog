@@ -16,4 +16,15 @@ pub const CONVERT: &[KeyEntry] = &[
         "Presents this question as a card: you flip to see the answer. The item keeps its history.",
         "convert",
     ),
+    entry("fit-heading", "Format fit", "convert"),
+    entry(
+        "fit-hint",
+        "First tries by format for this item, so far. Accuracy is shown once a format has enough scored first tries.",
+        "convert",
+    ),
+    entry(
+        "fit-none",
+        "No scored first tries for this item yet.",
+        "convert",
+    ),
 ];

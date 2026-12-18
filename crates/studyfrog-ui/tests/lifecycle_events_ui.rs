@@ -45,6 +45,7 @@ fn mock_editor(uid: Uid, title: &str, path: &str) -> Editor {
         after: None,
         backlinks: Vec::new(),
         curve: None,
+        fit_lines: Vec::new(),
         confirm_delete: false,
     }
 }

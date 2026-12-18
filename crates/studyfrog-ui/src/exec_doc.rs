@@ -80,9 +80,15 @@ pub fn item_extras(w: &Worker, uid: Uid, title: &str, now_ns: i64) -> Vec<Msg> {
             .map_err(|e| e.to_string()),
         None => Err("no vault is open".to_owned()),
     };
+    let fit = match &w.session {
+        Some(s) => studyfrog_service::format_fit_item::item_fit_lines(&s.conn, uid)
+            .map_err(|e| e.to_string()),
+        None => Err("no vault is open".to_owned()),
+    };
     vec![
         backlinks(w, uid, title),
         Msg::Browse(MsgBrowse::FamCurveLoaded(uid, curve)),
+        Msg::Browse(MsgBrowse::FormatFitLoaded(uid, fit)),
     ]
 }
 

@@ -52,6 +52,13 @@ def screens():
             ["rehearse", "start"],
             ["rehearse", "convert", "question"],
         ]),
+        ("item-fit", [
+            ["nav", "items"],
+            ["item", "create", "card", "Format fit demo", "--text", "What is a fit?", "--answer", "Accuracy by format", "--stack", "stack000"],
+            ["nav", "library"],
+            ["item", "open", "FLASHCARD_1"],
+            ["ui", "click", "Learning"],
+        ]),
     ]
     shots += [
         (f"reports-{tab}", [["nav", "reports"], ["reports", tab]]) for tab in REPORT_TABS

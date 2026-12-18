@@ -21,6 +21,22 @@ pub(crate) fn curve(
     }
 }
 
+/// Keep the format-fit rows of the open item (STORY-0329), or say why they could not be read.
+pub(crate) fn format_fit(state: &mut State, uid: Uid, result: Result<Vec<(String, String)>, String>) {
+    match result {
+        Ok(rows) => {
+            if let Some(e) = state.editor.as_mut().filter(|e| e.uid == uid) {
+                e.fit_lines = rows;
+            }
+        }
+        Err(why) => notice(
+            state,
+            NoticeKind::Error,
+            format!("Could not read the format fit: {why}"),
+        ),
+    }
+}
+
 /// Keep the links to the open item, or say why they could not be found.
 pub(crate) fn backlinks(
     state: &mut State,

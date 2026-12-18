@@ -42,6 +42,7 @@ pub(super) fn editor_new(loaded: LoadedDoc, uid: Uid) -> Editor {
         keep_mine: false,
         backlinks: Vec::new(),
         curve: None,
+        fit_lines: Vec::new(),
         confirm_delete: false,
     }
 }

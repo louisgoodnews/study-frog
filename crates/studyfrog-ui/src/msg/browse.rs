@@ -17,6 +17,11 @@ pub enum MsgBrowse {
         studyfrog_core::uid::Uid,
         Result<Box<studyfrog_service::fam_curve::ItemCurve>, String>,
     ),
+    /// The format-fit rows of an open item (STORY-0329): (format name, copy).
+    FormatFitLoaded(
+        studyfrog_core::uid::Uid,
+        Result<Vec<(String, String)>, String>,
+    ),
     /// A stack (or the inbox) was chosen in the browser.
     Select(Selection),
     /// The title filter changed.

@@ -19,7 +19,8 @@ pub(super) fn browse_group(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Browse(
             m @ (MsgBrowse::OpenItem(_)
             | MsgBrowse::BacklinksLoaded(..)
-            | MsgBrowse::FamCurveLoaded(..)),
+            | MsgBrowse::FamCurveLoaded(..)
+            | MsgBrowse::FormatFitLoaded(..)),
         ) => crate::editor::update(state, Msg::Browse(m)),
         _ => unreachable!("the router sends only this group's messages here"),
     }
