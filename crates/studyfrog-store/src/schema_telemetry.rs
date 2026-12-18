@@ -1,5 +1,6 @@
 //! Schema step 30: cognitive interaction telemetry per answer (STORY-0176).
 
+/// The SQL that creates the review telemetry table in schema version 30.
 pub(crate) const V30: &str = "
 CREATE TABLE review_telemetry (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,

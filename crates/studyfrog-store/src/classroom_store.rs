@@ -39,6 +39,7 @@ pub fn delete_session(conn: &Connection, id: Uid) -> Result<bool, StoreError> {
     Ok(deleted)
 }
 
+/// Deletes the stored rows of one classroom session and returns how many were removed.
 fn delete_rows(conn: &Connection, id: Uid) -> Result<usize, StoreError> {
     conn.execute(
         "DELETE FROM classroom_session WHERE uid = ?1",

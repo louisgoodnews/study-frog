@@ -1,5 +1,6 @@
 //! Schema step 26: focus blocks of the focus timer (STORY-0112, `docs/specs/focus-timer.md`). History, not
 //! derived: one row per finished work block, with the calendar session that was on when it ended.
+/// The SQL that creates the focus block table in schema version 26.
 pub(crate) const V26: &str = "
 CREATE TABLE focus_block (
     id           INTEGER PRIMARY KEY,

@@ -80,6 +80,7 @@ pub fn stack_folders(conn: &Connection) -> Result<Vec<(Uid, String)>, StoreError
     .collect()
 }
 
+/// The files in the database that have an error recorded, with the path and the error.
 fn problems(conn: &Connection) -> Result<Vec<Problem>, StoreError> {
     let sql = "SELECT path, error FROM file WHERE error IS NOT NULL
                UNION ALL SELECT folder, error FROM stack_config WHERE error IS NOT NULL ORDER BY 1";

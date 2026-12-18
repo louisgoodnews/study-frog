@@ -6,6 +6,7 @@ use rusqlite::Connection;
 
 use crate::error::{StoreError, sql_err};
 
+/// The SQL settings applied to each database connection when it is opened.
 const PRAGMAS: &str = "PRAGMA foreign_keys = ON; PRAGMA synchronous = NORMAL;";
 
 /// Open (or create) the database file: WAL journal, foreign keys on.

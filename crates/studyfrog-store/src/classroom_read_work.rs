@@ -32,6 +32,7 @@ type RawSubmission = (
     Option<i64>,
 );
 
+/// Reads the submissions of a classroom session from the database.
 pub(crate) fn read_submissions(
     conn: &Connection,
     key: &str,
@@ -69,6 +70,7 @@ pub(crate) fn read_submissions(
     Ok(submissions)
 }
 
+/// Turns one raw submission row into a submission, failing when a stored value is corrupt.
 fn submission_of(row: RawSubmission) -> Result<Submission, StoreError> {
     let (assignment, _seq, kind, idx, text, at, points, max, feedback, graded_at) = row;
     Ok(Submission {
@@ -125,6 +127,7 @@ fn attach_marks(
     Ok(())
 }
 
+/// Builds the grade of a submission from its points, maximum and feedback, or None when it is not graded.
 fn grade_of(
     points: Option<u32>,
     max: Option<u32>,

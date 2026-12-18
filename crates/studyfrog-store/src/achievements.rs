@@ -21,6 +21,7 @@ pub struct ReviewRow {
     pub at_ms: i64,
 }
 
+/// Parses a stored ULID text into an id, failing with a corruption error when it is not one.
 fn uid_of(text: &str) -> Result<Uid, StoreError> {
     parse_ulid(text).ok_or_else(|| StoreError::Corrupt(format!("ulid: {text:?}")))
 }

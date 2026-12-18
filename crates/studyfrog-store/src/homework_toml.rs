@@ -10,12 +10,14 @@ use studyfrog_md::ulid::{format_ulid, parse_ulid};
 use crate::error::StoreError;
 use crate::homework::{priority_code, priority_from_code, status_code, status_from_code};
 
+/// The homework file as it is written in TOML, holding its entries.
 #[derive(Serialize, Deserialize)]
 struct Doc {
     #[serde(default)]
     homework: Vec<Entry>,
 }
 
+/// One homework item as it is written in the TOML file.
 #[derive(Serialize, Deserialize)]
 struct Entry {
     id: String,
@@ -32,12 +34,14 @@ struct Entry {
     checklist: Vec<Step>,
 }
 
+/// One step of a homework item as it is written in the TOML file.
 #[derive(Serialize, Deserialize)]
 struct Step {
     text: String,
     done: bool,
 }
 
+/// Builds a corruption error that names what was bad and the value that was read.
 fn corrupt(what: &str, v: &str) -> StoreError {
     StoreError::Corrupt(format!("{what}: {v:?}"))
 }
@@ -52,6 +56,7 @@ pub fn homework_to_toml(items: &[HomeworkItem]) -> String {
     toml::to_string(&doc).unwrap_or_default()
 }
 
+/// Converts a homework item to its file entry form.
 fn entry_of(item: &HomeworkItem) -> Entry {
     Entry {
         id: format_ulid(item.id),
@@ -81,6 +86,7 @@ pub fn homework_from_toml(text: &str) -> Result<Vec<HomeworkItem>, StoreError> {
     doc.homework.into_iter().map(item_of).collect()
 }
 
+/// Converts a file entry back to a homework item, failing when its id or values are corrupt.
 fn item_of(e: Entry) -> Result<HomeworkItem, StoreError> {
     let id: Uid = parse_ulid(&e.id).ok_or_else(|| corrupt("ulid", &e.id))?;
     let course = e

@@ -20,6 +20,7 @@ pub struct PdfHit {
     pub annotation: bool,
 }
 
+/// Builds a SQL LIKE pattern that matches the needle, with its wildcard characters escaped.
 fn like(needle: &str) -> String {
     let escaped = needle
         .replace('\\', "\\\\")

@@ -1,5 +1,6 @@
 //! Schema step 29: homework items and their checklist steps (STORY-0165).
 
+/// The SQL that creates the homework item table in schema version 29.
 pub(crate) const V29: &str = "
 CREATE TABLE homework_item (
     id           TEXT PRIMARY KEY,

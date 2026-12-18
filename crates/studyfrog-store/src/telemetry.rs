@@ -95,8 +95,10 @@ pub fn load_telemetry_range(
     rows.into_iter().map(decode).collect()
 }
 
+/// One telemetry row as read from the database, before it is decoded.
 type Raw = (String, i64, u32, u32, Option<f64>, u32);
 
+/// Reads one telemetry row from a query row.
 fn row(r: &rusqlite::Row) -> rusqlite::Result<Raw> {
     Ok((
         r.get(0)?,
@@ -108,6 +110,7 @@ fn row(r: &rusqlite::Row) -> rusqlite::Result<Raw> {
     ))
 }
 
+/// Turns one raw telemetry row into a telemetry point, failing when a value is corrupt.
 fn decode(raw: Raw) -> Result<TelemetryPoint, StoreError> {
     let (item, reviewed_at_ms, latency_ms, dwell_ms, semantic, text_complexity) = raw;
     let item = parse_ulid(&item)

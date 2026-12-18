@@ -4,6 +4,7 @@ use rusqlite::Connection;
 
 use crate::error::{StoreError, sql_err};
 
+/// The tags of each item in the database, grouped by item id.
 pub(crate) fn tags_by_item(
     conn: &Connection,
 ) -> Result<std::collections::HashMap<String, Vec<String>>, StoreError> {

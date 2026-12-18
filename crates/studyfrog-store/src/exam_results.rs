@@ -28,8 +28,10 @@ pub fn save_exam_result(conn: &Connection, r: &ExamResult) -> Result<(), StoreEr
     .map_err(sql_err)
 }
 
+/// One exam result row as read from the database, before it is converted.
 type Raw = (String, u32, u32, f64, String, bool, String, i64);
 
+/// Reads one exam result row from a query row, in the order of the exam result columns.
 fn raw(r: &Row<'_>) -> rusqlite::Result<Raw> {
     Ok((
         r.get(0)?,
@@ -43,6 +45,7 @@ fn raw(r: &Row<'_>) -> rusqlite::Result<Raw> {
     ))
 }
 
+/// Turns one raw exam result row into an exam result.
 fn result_of(
     (run, items, answered, percent, grade, passed, engine, at): Raw,
 ) -> Result<ExamResult, StoreError> {
@@ -58,6 +61,7 @@ fn result_of(
     })
 }
 
+/// The column list of the exam result queries.
 const COLUMNS: &str = "run_uid, items, answered, percent, grade, passed, engine, graded_at_ms";
 
 /// The result of an exam run, if it was graded.

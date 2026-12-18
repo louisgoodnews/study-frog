@@ -21,6 +21,7 @@ pub struct KeyHit {
     pub path: String,
 }
 
+/// Parses a stored ULID text into an id, failing with a corruption error when it is not one.
 fn uid_of(id: &str) -> Result<Uid, StoreError> {
     parse_ulid(id).ok_or_else(|| StoreError::Corrupt(format!("ulid: {id:?}")))
 }

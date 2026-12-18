@@ -8,6 +8,7 @@ use studyfrog_md::ulid::{format_ulid, parse_ulid};
 use crate::error::{StoreError, sql_err};
 use crate::settings::{ItemHome, home_of_row};
 
+/// Runs a query for the ids linked to a key and returns them.
 fn uids(conn: &Connection, sql: &str, key: Uid) -> Result<Vec<Uid>, StoreError> {
     let mut stmt = conn.prepare_cached(sql).map_err(sql_err)?;
     let rows = stmt

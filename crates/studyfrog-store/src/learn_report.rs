@@ -24,6 +24,7 @@ pub struct ModeReport {
     pub branches: Vec<(String, i64)>,
 }
 
+/// Runs a query for one learning mode and returns each row as a text and a count.
 fn pairs(conn: &Connection, sql: &str, mode: &str) -> Result<Vec<(String, i64)>, StoreError> {
     let mut stmt = conn.prepare(sql).map_err(sql_err)?;
     let rows = stmt

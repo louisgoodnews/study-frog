@@ -9,6 +9,7 @@ use crate::items::ItemRow;
 /// The columns every item list selects, in the order `raw_item` reads them.
 pub(crate) const ITEM_COLS: &str = "i.uid, i.title, i.kind, i.path, COALESCE(m.due_ms, s.due_ms) AS due, i.status,\n    EXISTS(SELECT 1 FROM review_once r WHERE r.item_uid = i.uid)";
 
+/// One item row as read from the database, before it is converted to an item.
 pub(crate) type RawItem = (
     String,
     String,
@@ -19,6 +20,7 @@ pub(crate) type RawItem = (
     bool,
 );
 
+/// Reads one item row from a query row, in the column order of the item query.
 pub(crate) fn raw_item(r: &rusqlite::Row<'_>) -> rusqlite::Result<RawItem> {
     Ok((
         r.get(0)?,
@@ -31,6 +33,7 @@ pub(crate) fn raw_item(r: &rusqlite::Row<'_>) -> rusqlite::Result<RawItem> {
     ))
 }
 
+/// Converts a raw item row into the item row used by the library.
 pub(crate) fn item_row(
     (id, title, kind, path, due, status, reviewed): RawItem,
 ) -> Result<ItemRow, StoreError> {

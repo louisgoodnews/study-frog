@@ -46,6 +46,7 @@ pub fn fingerprint(files: &[VaultFile]) -> Fingerprint {
     Fingerprint(h)
 }
 
+/// The newest modification time in nanoseconds among some vault files, or 0 when there are none.
 fn newest_mtime(files: &[VaultFile]) -> i64 {
     files.iter().map(|f| f.mtime_ns).max().unwrap_or(0)
 }

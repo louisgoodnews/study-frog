@@ -7,6 +7,7 @@ use studyfrog_md::ulid::{format_ulid, parse_ulid};
 
 use crate::error::{StoreError, sql_err};
 
+/// Builds a corruption error that names what was bad and the value that was read.
 fn corrupt(what: &str, v: &str) -> StoreError {
     StoreError::Corrupt(format!("{what}: {v:?}"))
 }
@@ -45,6 +46,7 @@ pub fn delete_timetable_entry(conn: &Connection, id: Uid) -> Result<bool, StoreE
     .map_err(sql_err)
 }
 
+/// One timetable row as read from the database, before it is converted.
 type RawRow = (
     String,
     String,
@@ -56,6 +58,7 @@ type RawRow = (
     Option<String>,
 );
 
+/// Reads one timetable row from a query row, in the column order of the timetable query.
 fn row_to_entry(r: &Row) -> rusqlite::Result<RawRow> {
     Ok((
         r.get(0)?,

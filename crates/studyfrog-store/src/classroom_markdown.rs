@@ -8,7 +8,9 @@ use studyfrog_core::time::UnixMs;
 
 use crate::classroom_markdown_grades::push_submissions;
 
+/// Milliseconds in one day, for formatting dates in classroom transcripts.
 const DAY_MS: i64 = 86_400_000;
+/// Milliseconds in one minute, for formatting times in classroom transcripts.
 const MINUTE_MS: i64 = 60_000;
 
 /// The whole session as a Markdown document, ending with a newline.
@@ -47,6 +49,7 @@ pub(crate) fn speaker_name(s: &ClassroomSession, index: usize) -> &str {
         .map_or("unknown", participant_name)
 }
 
+/// The role name of a classroom participant, for the Markdown export.
 fn role_of(p: &Participant) -> &'static str {
     match p {
         Participant::Teacher { .. } => "Teacher",
@@ -55,6 +58,7 @@ fn role_of(p: &Participant) -> &'static str {
     }
 }
 
+/// Adds the participants section to the Markdown lines of a classroom session.
 fn push_roster(lines: &mut Vec<String>, s: &ClassroomSession) {
     lines.push("## Participants".to_owned());
     lines.push(String::new());
@@ -64,6 +68,7 @@ fn push_roster(lines: &mut Vec<String>, s: &ClassroomSession) {
     lines.push(String::new());
 }
 
+/// Adds the transcript section to the Markdown lines of a classroom session.
 fn push_transcript(lines: &mut Vec<String>, s: &ClassroomSession) {
     lines.push("## Transcript".to_owned());
     lines.push(String::new());
@@ -78,6 +83,7 @@ fn push_transcript(lines: &mut Vec<String>, s: &ClassroomSession) {
     }
 }
 
+/// Adds the assignments section to the Markdown lines of a classroom session.
 fn push_assignments(lines: &mut Vec<String>, s: &ClassroomSession) {
     lines.push("## Assignments".to_owned());
     lines.push(String::new());

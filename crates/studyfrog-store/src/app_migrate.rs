@@ -20,6 +20,7 @@ pub fn migrate_legacy_config(legacy: &Path, config: &Path) -> Result<Vec<PathBuf
     Ok(copied)
 }
 
+/// Copies the files of an old folder that the new folder does not have yet, recording what was copied.
 fn copy_missing(from: &Path, to: &Path, copied: &mut Vec<PathBuf>) -> Result<(), StoreError> {
     let entries = match fs::read_dir(from) {
         Ok(entries) => entries,
@@ -33,6 +34,7 @@ fn copy_missing(from: &Path, to: &Path, copied: &mut Vec<PathBuf>) -> Result<(),
     Ok(())
 }
 
+/// Copies one directory entry of the old app folder to the new one, recursing into folders.
 fn copy_entry(
     entry: &fs::DirEntry,
     to: &Path,

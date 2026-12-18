@@ -36,6 +36,7 @@ struct RunRow {
     cloze: bool,
 }
 
+/// Reads the row of one exam or practice run by id, or None when there is no such run.
 fn read_run_row(conn: &Connection, uid: Uid) -> Result<Option<RunRow>, StoreError> {
     let sql =
         "SELECT mode, state, started_at_ms, order_name, effect, seed, run_limit, requeue_again,

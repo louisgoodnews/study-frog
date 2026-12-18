@@ -15,6 +15,7 @@ use crate::error::{StoreError, sql_err};
 use crate::stackmap::parent_folder;
 use crate::vault::VaultFile;
 
+/// Reads the file statistics of one vault file for the config scan, or None when it cannot be read.
 fn stat(root: &Path, rel: String) -> Option<VaultFile> {
     let abs = root.join(&rel);
     let meta = fs::metadata(&abs).ok().filter(|m| m.is_file())?;
@@ -54,8 +55,10 @@ pub fn read_stack_settings(file: &VaultFile) -> Result<StackSettings, String> {
     parse_stack_settings(&text).map_err(|e| e.to_string())
 }
 
+/// The stored file statistics of the stack config files, keyed by path, as modified time and size.
 type Stored = HashMap<String, (i64, i64)>;
 
+/// Reads the stored file statistics of the stack config files from the database.
 fn stored_stats(conn: &Connection) -> Result<Stored, StoreError> {
     let mut stmt = conn
         .prepare("SELECT folder, size, mtime_ns FROM stack_config")
@@ -66,6 +69,7 @@ fn stored_stats(conn: &Connection) -> Result<Stored, StoreError> {
     rows.collect::<Result<_, _>>().map_err(sql_err)
 }
 
+/// Writes the settings of one stack config file to the database and reports whether they changed.
 fn write_config(conn: &Connection, file: &VaultFile) -> Result<bool, StoreError> {
     let (s, error) = match read_stack_settings(file) {
         Ok(s) => (s, None),

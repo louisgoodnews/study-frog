@@ -17,6 +17,7 @@ use crate::scan::Scan;
 /// Title of the implicit stack for items outside every stack.
 pub const INBOX_TITLE: &str = "Inbox";
 
+/// The stack used for documents that have no stack of their own.
 fn inbox() -> Stack {
     Stack {
         meta: Meta {
@@ -41,8 +42,10 @@ fn stack_from(doc: &StackDoc, settings: Option<&StackSettings>) -> Stack {
     }
 }
 
+/// Maps a stack folder to its place in the library.
 type StackIndex = HashMap<String, Idx<Stack>>;
 
+/// Adds every stack in the scan to the library and returns the index from folder to stack.
 fn push_stacks(scan: &Scan, lib: &mut Library) -> StackIndex {
     let mut index = StackIndex::new();
     for f in &scan.files {
@@ -58,6 +61,7 @@ fn push_stacks(scan: &Scan, lib: &mut Library) -> StackIndex {
     index
 }
 
+/// The library stack for a document's folder, or None when the document has no folder or the stack is unknown.
 fn stack_of(folder: &Option<String>, index: &StackIndex, lib: &mut Library) -> Option<Idx<Stack>> {
     let found = folder.as_ref().and_then(|f| index.get(f)).copied();
     found.or_else(|| inbox_idx(lib))
@@ -72,6 +76,7 @@ fn inbox_idx(lib: &mut Library) -> Option<Idx<Stack>> {
     }
 }
 
+/// Adds a note document to the library under its stack.
 fn push_note(lib: &mut Library, d: &NoteDoc, stack: Idx<Stack>) {
     let note = Note {
         meta: d.meta.clone(),
@@ -82,6 +87,7 @@ fn push_note(lib: &mut Library, d: &NoteDoc, stack: Idx<Stack>) {
     let _ = arena_push(&mut lib.notes, note);
 }
 
+/// Adds a card document to the library under its stack.
 fn push_card(lib: &mut Library, d: &CardDoc, stack: Idx<Stack>) {
     let card = Card {
         meta: d.meta.clone(),
@@ -93,6 +99,7 @@ fn push_card(lib: &mut Library, d: &CardDoc, stack: Idx<Stack>) {
     let _ = arena_push(&mut lib.cards, card);
 }
 
+/// Adds a question document to the library under its stack.
 fn push_question(lib: &mut Library, d: &QuestionDoc, stack: Idx<Stack>) {
     let question = Question {
         meta: d.meta.clone(),

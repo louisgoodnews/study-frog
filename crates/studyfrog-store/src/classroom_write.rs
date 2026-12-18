@@ -34,6 +34,7 @@ fn participant_parts(p: &Participant) -> (&'static str, &str) {
     }
 }
 
+/// Writes the participants of a classroom session to the database.
 fn write_participants(
     conn: &Connection,
     uid: &str,
@@ -50,6 +51,7 @@ fn write_participants(
     Ok(())
 }
 
+/// Writes the chat turns of a classroom session to the database.
 fn write_turns(conn: &Connection, uid: &str, turns: &[ChatTurn]) -> Result<(), StoreError> {
     for t in turns {
         conn.execute(
@@ -61,6 +63,7 @@ fn write_turns(conn: &Connection, uid: &str, turns: &[ChatTurn]) -> Result<(), S
     Ok(())
 }
 
+/// Writes the assignments of a classroom session to the database.
 fn write_assignments(
     conn: &Connection,
     uid: &str,
@@ -86,6 +89,7 @@ fn write_assignments(
     Ok(())
 }
 
+/// Writes the grading rubric of a classroom session to the database.
 fn write_rubric(
     conn: &Connection,
     uid: &str,
@@ -102,6 +106,7 @@ fn write_rubric(
     Ok(())
 }
 
+/// Writes the groups of a classroom session to the database.
 fn write_groups(
     conn: &Connection,
     uid: &str,

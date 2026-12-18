@@ -1,8 +1,10 @@
 //! Content hash for change detection. In-house (P10): 8 bytes per step, strong final mix.
 //! Not cryptographic; it only decides whether a file with a changed mtime really changed.
 
+/// The multiplier used by the hash mixing step.
 const K: u64 = 0x517c_c1b7_2722_0a95;
 
+/// Mixes one 64-bit word into a running hash.
 fn mix(h: u64, word: u64) -> u64 {
     (h.rotate_left(5) ^ word).wrapping_mul(K)
 }

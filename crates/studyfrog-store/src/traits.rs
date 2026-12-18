@@ -11,6 +11,7 @@ use crate::error::{StoreError, sql_err};
 /// What a stack (or an item) says about itself; `None`: nothing, ask the stack above.
 pub(crate) type Own = (Option<Priority>, Option<Difficulty>);
 
+/// Builds the own settings of an item from its stored priority and difficulty.
 pub(crate) fn own_of(priority: Option<String>, difficulty: Option<String>) -> Own {
     (
         priority.as_deref().and_then(priority_from_name),

@@ -62,6 +62,7 @@ pub fn load_link_graph(conn: &Connection) -> Result<LinkGraph, StoreError> {
     })
 }
 
+/// The titles of all items in the database, keyed by item id.
 fn item_titles(conn: &Connection) -> Result<std::collections::HashMap<Uid, String>, StoreError> {
     let mut stmt = conn
         .prepare("SELECT uid, title FROM item WHERE kind != 'stack'")

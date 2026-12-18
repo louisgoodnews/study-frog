@@ -30,6 +30,7 @@ pub struct StackReportRow {
     pub recalled: u32,
 }
 
+/// The SQL query that lists each stack with its title for the stack report.
 const SQL: &str = "
 SELECT s.folder, COALESCE(t.title, s.folder),
  (SELECT COUNT(*) FROM item i WHERE i.stack_path = s.folder AND i.kind != 'stack'),
@@ -51,6 +52,7 @@ SELECT s.folder, COALESCE(t.title, s.folder),
 FROM stack_identity s LEFT JOIN item t ON t.uid = s.uid
 ORDER BY s.folder";
 
+/// Converts a database count to u32, saturating at the maximum.
 fn count(v: i64) -> u32 {
     u32::try_from(v).unwrap_or(u32::MAX)
 }

@@ -11,6 +11,7 @@ use studyfrog_md::ulid::parse_ulid;
 use crate::error::{StoreError, sql_err};
 use crate::reviews::TimedReview;
 
+/// Parses a stored ULID text into an id, failing with a corruption error when it is not one.
 fn uid_of(text: &str) -> Result<Uid, StoreError> {
     parse_ulid(text).ok_or_else(|| StoreError::Corrupt(format!("ulid: {text:?}")))
 }
@@ -18,6 +19,7 @@ fn uid_of(text: &str) -> Result<Uid, StoreError> {
 /// The reviews of each (item, stack).
 pub type ByStack = HashMap<(Uid, Uid), Vec<TimedReview>>;
 
+/// One review row as read from the database, before it is converted.
 type Raw = (String, String, u8, (i64, f32), Option<(u32, u32)>);
 
 /// The reviews of every (item, stack), oldest first, each with its timing when it was recorded.

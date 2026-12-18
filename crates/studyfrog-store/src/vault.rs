@@ -33,6 +33,7 @@ pub fn list_pdfs(root: &Path) -> Result<Vec<VaultFile>, StoreError> {
     list_files(root, "pdf")
 }
 
+/// Lists the vault files with the given extension under a root.
 fn list_files(root: &Path, ext: &str) -> Result<Vec<VaultFile>, StoreError> {
     let mut found = Vec::new();
     walk(root, root, ext, &mut found)?;
@@ -40,6 +41,7 @@ fn list_files(root: &Path, ext: &str) -> Result<Vec<VaultFile>, StoreError> {
     Ok(found)
 }
 
+/// Walks a vault folder recursively and collects the files with the given extension.
 fn walk(root: &Path, dir: &Path, ext: &str, found: &mut Vec<VaultFile>) -> Result<(), StoreError> {
     for entry in fs::read_dir(dir).map_err(|e| io_err(dir, &e))? {
         let entry = entry.map_err(|e| io_err(dir, &e))?;
@@ -48,6 +50,7 @@ fn walk(root: &Path, dir: &Path, ext: &str, found: &mut Vec<VaultFile>) -> Resul
     Ok(())
 }
 
+/// Visits one directory entry of the vault walk, adding the files that match the extension.
 fn visit(
     root: &Path,
     entry: &DirEntry,
@@ -72,6 +75,7 @@ fn visit(
     Ok(())
 }
 
+/// Describes one vault file: its path relative to the root, its size and its modification time.
 fn describe(root: &Path, path: &Path, entry: &DirEntry) -> Result<VaultFile, StoreError> {
     let meta = entry.metadata().map_err(|e| io_err(path, &e))?;
     let mtime_ns = meta

@@ -15,12 +15,15 @@ use crate::schedule::Scheduled;
 /// What FSRS and SM-2 each know about one (item, stack).
 type Both = (Option<Scheduled>, Option<Scheduled>);
 
+/// One stack schedule row as read from the database.
 type Row = (String, String, f32, f32, i64, i64);
 
+/// Parses a stored ULID text into an id, failing with a corruption error when it is not one.
 fn uid_of(text: &str) -> Result<Uid, StoreError> {
     parse_ulid(text).ok_or_else(|| StoreError::Corrupt(format!("ulid: {text:?}")))
 }
 
+/// Runs a query and returns its schedule rows.
 fn read(conn: &Connection, sql: &str) -> Result<Vec<Row>, StoreError> {
     let mut stmt = conn.prepare(sql).map_err(sql_err)?;
     let rows = stmt

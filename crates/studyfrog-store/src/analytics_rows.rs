@@ -19,6 +19,7 @@ pub struct ItemFact {
     pub stack_path: Option<String>,
 }
 
+/// Runs a query and returns each row as an id and text pair.
 fn pairs(conn: &Connection, sql: &str) -> Result<Vec<(Uid, String)>, StoreError> {
     let mut stmt = conn.prepare(sql).map_err(sql_err)?;
     let rows = stmt
@@ -87,8 +88,10 @@ pub struct StateRow {
     pub last_ms: i64,
 }
 
+/// One row of stored review state as read from the database, before it becomes a state row.
 type StateTuple = (String, String, f32, f32, u32, i64, i64);
 
+/// Runs a query for review states and returns the rows, reading the FSRS or SM-2 columns as asked.
 fn states(conn: &Connection, sql: &str, fsrs: bool) -> Result<Vec<StateRow>, StoreError> {
     let mut stmt = conn.prepare(sql).map_err(sql_err)?;
     let rows = stmt

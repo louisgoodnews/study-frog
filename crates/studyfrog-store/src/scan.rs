@@ -103,8 +103,10 @@ pub fn scan_vault(root: &std::path::Path) -> Result<Scan, StoreError> {
     })
 }
 
+/// The stack settings found in the vault, with the folders and the paths of the config files.
 type StackConfigs = (HashMap<String, StackSettings>, Vec<(String, String)>);
 
+/// Reads the stack config files under a vault root for the given folders.
 fn read_stack_configs(root: &std::path::Path, folders: &HashSet<String>) -> StackConfigs {
     let mut settings = HashMap::new();
     let mut errors = Vec::new();

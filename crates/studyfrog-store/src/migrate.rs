@@ -21,6 +21,7 @@ pub fn schema_version(conn: &Connection) -> Result<u32, StoreError> {
         .map_err(sql_err)
 }
 
+/// Runs one schema migration inside a transaction, so that it is applied in full or not at all.
 fn apply(conn: &mut Connection, step: &Migration) -> Result<(), StoreError> {
     let tx = conn.transaction().map_err(sql_err)?;
     tx.execute_batch(step.sql).map_err(sql_err)?;

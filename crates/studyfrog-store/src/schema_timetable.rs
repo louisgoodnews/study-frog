@@ -1,5 +1,6 @@
 //! Schema step 28: timetable entries for lectures and lessons (STORY-0141).
 
+/// The SQL that creates the timetable entry table in schema version 28.
 pub(crate) const V28: &str = "
 CREATE TABLE timetable_entry (
     id           TEXT PRIMARY KEY,

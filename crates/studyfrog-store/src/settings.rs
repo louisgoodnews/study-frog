@@ -33,10 +33,12 @@ pub struct StackLimits {
     pub reviews: Option<u32>,
 }
 
+/// Parses a stored ULID text into an id, failing with a corruption error when it is not one.
 pub(crate) fn uid_of(text: &str) -> Result<Uid, StoreError> {
     parse_ulid(text).ok_or_else(|| StoreError::Corrupt(format!("ulid: {text:?}")))
 }
 
+/// The scheduler named in a stored setting, or None when no scheduler is set.
 fn scheduler_of(name: Option<String>) -> Result<Option<Scheduler>, StoreError> {
     name.map(|n| {
         scheduler_from_name(&n).ok_or_else(|| StoreError::Corrupt(format!("scheduler: {n:?}")))
@@ -101,6 +103,7 @@ pub fn stack_limits(conn: &Connection) -> Result<HashMap<Uid, StackLimits>, Stor
 /// A row of `stack_setting`: the stack, its scheduler name, retention override and familiarity switch.
 pub(crate) type ItemHomeRow = (String, Option<String>, Option<f32>, Option<bool>);
 
+/// Converts an item's raw home row into its home: stack, scheduler, retention and familiarity.
 pub(crate) fn home_of_row(
     (stack, scheduler, request_retention, familiarity): ItemHomeRow,
 ) -> Result<ItemHome, StoreError> {

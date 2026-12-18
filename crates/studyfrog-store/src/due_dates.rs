@@ -18,6 +18,7 @@ pub struct Dues {
     pub sm2: Option<i64>,
 }
 
+/// Reads the due date of one item from the database, or None when it has none.
 fn one(
     conn: &Connection,
     table: &str,

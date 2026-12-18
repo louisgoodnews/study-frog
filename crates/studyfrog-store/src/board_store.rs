@@ -6,6 +6,7 @@ use studyfrog_md::ulid::{format_ulid, parse_ulid};
 
 use crate::error::{StoreError, sql_err};
 
+/// Parses a stored ULID text into an id, failing with a corruption error when it is not one.
 fn uid(text: &str) -> Result<studyfrog_core::uid::Uid, StoreError> {
     parse_ulid(text).ok_or_else(|| StoreError::Corrupt(format!("ulid: {text:?}")))
 }
@@ -32,6 +33,7 @@ pub fn save_board(conn: &mut Connection, b: &Board) -> Result<(), StoreError> {
     tx.commit().map_err(sql_err)
 }
 
+/// The cards of one board column, in their stored order.
 fn cards_of(conn: &Connection, column: &str) -> Result<Vec<Card>, StoreError> {
     let sql = "SELECT id, title, notes, stack_uid, points FROM board_card WHERE column_id = ?1 ORDER BY pos";
     let mut stmt = conn.prepare(sql).map_err(sql_err)?;

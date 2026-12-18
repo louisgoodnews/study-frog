@@ -27,6 +27,7 @@ fn word_of(doc: &Doc, key: &str, known: fn(&str) -> bool) -> Option<String> {
     extra_value(doc, key).filter(|w| known(w))
 }
 
+/// Writes one item with its tags and links to the index, inside a transaction.
 pub(crate) fn write_item(
     tx: &Transaction,
     rel: &str,
@@ -79,6 +80,7 @@ pub(crate) fn write_item(
     write_links(tx, &uid, doc)
 }
 
+/// Writes the tags of an item to the index, inside a transaction.
 fn write_tags(tx: &Transaction, uid: &str, tags: &[String]) -> Result<(), StoreError> {
     let mut stmt = tx
         .prepare_cached("INSERT OR IGNORE INTO tag (uid, tag) VALUES (?1, ?2)")
@@ -88,6 +90,7 @@ fn write_tags(tx: &Transaction, uid: &str, tags: &[String]) -> Result<(), StoreE
         .map_err(sql_err)
 }
 
+/// Writes the wiki links of a document to the index, inside a transaction.
 fn write_links(tx: &Transaction, uid: &str, doc: &Doc) -> Result<(), StoreError> {
     let mut stmt = tx
         .prepare_cached(
