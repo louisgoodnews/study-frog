@@ -17,6 +17,7 @@ use studyfrog_ui::msg::Msg;
 fn content(previous: Option<Rating>) -> ItemContent {
     ItemContent {
         language: None,
+        fit: None,
         case: None,
         title: "Membrane".into(),
         prompt: "Why is the membrane selectively permeable?".into(),

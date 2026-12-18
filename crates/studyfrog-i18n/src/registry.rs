@@ -2,6 +2,7 @@
 //! catalogue. The table is joined at compile time from one part per file, so each part stays under the line limit.
 
 mod achievements;
+mod convert;
 mod home;
 mod setup;
 mod setup_2;
@@ -57,7 +58,8 @@ const TOTAL: usize = COMMON.len()
     + wizard::WIZARD.len()
     + wizard_2::WIZARD_2.len()
     + wizard_3::WIZARD_3.len()
-    + achievements::ACHIEVEMENTS.len();
+    + achievements::ACHIEVEMENTS.len()
+    + convert::CONVERT.len();
 
 /// Every key of the English catalogue.
 pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
@@ -74,6 +76,7 @@ pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
     wizard_2::WIZARD_2,
     wizard_3::WIZARD_3,
     achievements::ACHIEVEMENTS,
+    convert::CONVERT,
 ]);
 
 /// The parts one after another, in a table of `N` entries. Runs at compile time.

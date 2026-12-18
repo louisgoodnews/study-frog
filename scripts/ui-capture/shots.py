@@ -41,6 +41,17 @@ def screens():
             ["nav", "rehearse"],
             ["rehearse", "setup", "--preset", "spaced", "--mode", "flip", "--limit", "50"],
         ]),
+        ("rehearse-run", [
+            ["nav", "rehearse"],
+            ["rehearse", "setup", "--preset", "spaced", "--mode", "flip", "--limit", "50"],
+            ["rehearse", "start"],
+        ]),
+        ("rehearse-convert", [
+            ["nav", "rehearse"],
+            ["rehearse", "setup", "--preset", "spaced", "--mode", "flip", "--limit", "50"],
+            ["rehearse", "start"],
+            ["rehearse", "convert", "question"],
+        ]),
     ]
     shots += [
         (f"reports-{tab}", [["nav", "reports"], ["reports", tab]]) for tab in REPORT_TABS

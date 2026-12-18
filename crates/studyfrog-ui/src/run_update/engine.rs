@@ -18,6 +18,9 @@ use crate::state::State;
 /// Feed one action to the engine, in place. Actions the engine refuses (a rating before the answer is
 /// revealed, a second flip, ...) are ignored: they are stray key presses, not errors.
 pub(crate) fn act_in_place(state: &mut State, action: Action) -> Vec<Effect> {
+    if let Action::Convert(to) = action {
+        return super::convert::convert_in_place(state, to);
+    }
     let Some(mut run) = state.rehearse.run.take() else {
         return Vec::new();
     };

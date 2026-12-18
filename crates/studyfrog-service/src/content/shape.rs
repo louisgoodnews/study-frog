@@ -1,5 +1,6 @@
 //! Shaping a document into the rehearsal view: the prompt and answer each kind of item shows.
 
+use studyfrog_core::format_fit::FitFormat;
 use studyfrog_md::doc::{Doc, doc_meta};
 
 use super::text::unescape_newlines;
@@ -16,6 +17,7 @@ pub(super) fn content_of(doc: &Doc) -> ItemContent {
             prompt: shown(&c.front),
             answer: shown(&c.back),
             comments,
+            fit: Some(FitFormat::Card),
             ..Default::default()
         },
         Doc::Question(q) => ItemContent {
@@ -23,6 +25,7 @@ pub(super) fn content_of(doc: &Doc) -> ItemContent {
             prompt: shown(&q.prompt),
             answer: shown(&q.reference),
             comments,
+            fit: Some(FitFormat::Question),
             ..Default::default()
         },
         Doc::Note(n) => ItemContent {

@@ -21,6 +21,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Added: `studyfrog ctl ui scroll LABEL down|up [POINTS]` scrolls a widget with the pointer wheel, and `ctl ui resize WxH` sets the window size at runtime (`STORY-0330`, `BUG-0072`).
 - Added: `studyfrog ctl import <file> --preview` opens the import preview without importing (`STORY-0330`, `BUG-0072`).
 - Added: card to question and question to card conversion with a format-fit report (`STORY-0329`, first slice: data and report, no rehearsal UI yet).
+- Added: during a rehearsal run a card or question can be made into the other format before its answer is shown; the run goes on with the same item, the conversion is logged with the run, and the item file is not rewritten yet (`STORY-0329`, slice 2, DEC-0076).
 - Added: doc comments and source pages for the undocumented items in `studyfrog-srs` (`GAP-010`).
 - Added: doc comment and source page for `studyfrog_board` `edit::id_in_use`; its baseline entries are removed (`GAP-010`, AGT-121 slice).
 - Added: an integration test (`crates/studyfrog-app/tests/daemon_signal_binary.rs`) checks that `studyfrog app run` exits 0 within 10 seconds of SIGINT or SIGTERM and removes its control file (GAP-008).

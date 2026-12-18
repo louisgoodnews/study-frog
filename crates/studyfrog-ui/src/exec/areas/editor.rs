@@ -21,6 +21,12 @@ pub fn rehearsal(w: &mut Worker, e: EffectRehearsal, now_ns: i64) -> Vec<Msg> {
         EffectRehearsal::StartRun { plan, mode } => exec_run::start(w, plan, mode, now_ns),
         EffectRehearsal::Rerate { item, expected, to } => exec_run::rerate(w, item, expected, to),
         EffectRehearsal::LoadItem(uid) => exec_run::load_item(w, uid),
+        EffectRehearsal::LogConversion {
+            item,
+            run,
+            from,
+            to,
+        } => exec_run::log_conversion(w, item, run, from, to, now_ns),
         EffectRehearsal::RecordStep { ctx, out } => exec_run::record(w, &ctx, &out, now_ns),
     };
     vec![msg]

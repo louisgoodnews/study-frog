@@ -31,4 +31,6 @@ pub struct ItemContent {
     pub answer_type: Option<String>,
     /// The front-matter `language` (such as `en` or `de`), if it has one. Read aloud is English only (DEC-0045).
     pub language: Option<String>,
+    /// The item's own format when it is a card or a question (STORY-0329); `None` for a note, stack or diary entry.
+    pub fit: Option<studyfrog_core::format_fit::FitFormat>,
 }

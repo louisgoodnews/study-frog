@@ -9,6 +9,7 @@ pub const SOURCES: &[(&str, &str)] = &[(
     "en",
     concat!(
         include_str!("../locales/en/common.ftl"),
+        include_str!("../locales/en/convert.ftl"),
         include_str!("../locales/en/achievements.ftl"),
         include_str!("../locales/en/home.ftl"),
         include_str!("../locales/en/setup.ftl"),

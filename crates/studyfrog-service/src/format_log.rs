@@ -15,6 +15,7 @@ use studyfrog_core::time::UnixMs;
 use studyfrog_core::uid::Uid;
 use studyfrog_store::error::StoreError;
 use studyfrog_store::format_compare::{OutcomeKind, OutcomeRow, insert_outcome_row};
+use studyfrog_store::format_fit_presented::presented_fit;
 use studyfrog_store::format_run::{first_try_of, has_delayed, run_format_of};
 use studyfrog_store::schedule::{load_mem_state_in, load_sm2_state_in};
 use studyfrog_store::stack_scope::stack_home;
@@ -53,6 +54,7 @@ pub fn log_rating(
         return Ok(());
     };
     let correct = rating != Rating::Again;
+    let item_format = presented_fit(conn, run, item)?;
     let Some(first) = first_try_of(conn, &folder, item)? else {
         let due_ms = if scheduled {
             due_in(conn, item, stack, vault)?.map(|d| d.0)
@@ -70,7 +72,7 @@ pub fn log_rating(
                 run: Some(run),
                 latency_ms: timing.map(|t| t.latency_ms),
                 due_ms,
-                item_format: None,
+                item_format,
                 now_ms: now.0,
             },
         );
@@ -89,7 +91,7 @@ pub fn log_rating(
                 run: Some(run),
                 latency_ms: timing.map(|t| t.latency_ms),
                 due_ms: None,
-                item_format: None,
+                item_format,
                 now_ms: now.0,
             },
         )?;

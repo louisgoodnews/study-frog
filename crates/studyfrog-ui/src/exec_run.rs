@@ -94,6 +94,31 @@ pub fn load_item(w: &Worker, uid: Uid) -> Msg {
     }
 }
 
+/// Log a conversion made on an item during a run (STORY-0329). Reports through the step result, as a step does.
+pub fn log_conversion(
+    w: &mut Worker,
+    item: Uid,
+    run: Uid,
+    from: studyfrog_core::format_fit::FitFormat,
+    to: studyfrog_core::format_fit::FitFormat,
+    now_ns: i64,
+) -> Msg {
+    let result = match &mut w.session {
+        Some(session) => studyfrog_service::format_compare::convert::log_presented(
+            &session.conn,
+            item,
+            Some(run),
+            from,
+            to,
+            millis(now_ns),
+        )
+        .map(|_| ())
+        .map_err(|e| e.to_string()),
+        None => Err("no vault is open".to_owned()),
+    };
+    Msg::Rehearsal(MsgRehearsal::StepRecorded(result))
+}
+
 /// Save one engine step.
 pub fn record(w: &mut Worker, ctx: &StepContext, out: &StepOutput, now_ns: i64) -> Msg {
     let Some(session) = &mut w.session else {

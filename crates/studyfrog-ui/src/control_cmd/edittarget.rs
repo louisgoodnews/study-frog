@@ -43,6 +43,8 @@ pub enum RehearseCmd {
     Mark(Difficulty),
     /// Pass on the item.
     Skip,
+    /// Present the item on screen as the other format (STORY-0329).
+    Convert(studyfrog_core::format_fit::FitFormat),
     /// Pause the timer.
     Pause,
     /// Resume after a pause.

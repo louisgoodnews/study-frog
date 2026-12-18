@@ -37,7 +37,13 @@ fn rating_row_height(ui: &egui::Ui) -> f32 {
 
 /// The item's text, in an area of its own that scrolls, so a long item never pushes the rating buttons off
 /// the screen; the buttons follow the area.
-pub(crate) fn item_scroll(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(crate) fn item_scroll(
+    run: &RunView,
+    lang: &crate::model::ui_language::LangState,
+    ready: bool,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let fixed = ITEM_CHROME + rating_row_height(ui);
     let height = (ui.ctx().content_rect().height() - fixed).max(ITEM_MIN);
     let rating = egui::ScrollArea::vertical()
@@ -50,7 +56,7 @@ pub(crate) fn item_scroll(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &m
         rating_buttons(run, ui, out);
     } else if awaiting_reveal(run) && !crate::exam_ui::is_exam(run) {
         ui.add_space(8.0);
-        ui.vertical_centered(|ui| parts::reveal_buttons(run, ui, out));
+        ui.vertical_centered(|ui| parts::reveal_buttons(run, lang, ui, out));
     }
 }
 

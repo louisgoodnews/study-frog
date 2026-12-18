@@ -12,6 +12,7 @@ use crate::state::State;
 mod apply;
 pub(crate) mod choice;
 mod choice_apply;
+pub(crate) mod convert;
 mod engine;
 mod status;
 mod timing;

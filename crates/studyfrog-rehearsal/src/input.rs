@@ -3,6 +3,7 @@
 use std::fmt;
 
 use studyfrog_core::event::{Difficulty, Latency, RunEvent};
+use studyfrog_core::format_fit::FitFormat;
 use studyfrog_core::review::Rating;
 
 /// What the user (or shell) did.
@@ -28,6 +29,9 @@ pub enum Action {
     Abort,
     /// Time has passed and nothing else happened; a countdown may run out.
     Tick,
+    /// Present the item on screen as the other format (STORY-0329): a card becomes a question (typed answer),
+    /// a question becomes a card (flip). Only before the answer is revealed.
+    Convert(FitFormat),
 }
 
 /// An action with the monotonic time (milliseconds since run start) at which it happened.

@@ -53,6 +53,12 @@ fn rating(word: &str) -> Result<Rating, String> {
     })
 }
 
+/// The format a word names: card or question (STORY-0329).
+fn fit_format(word: &str) -> Result<studyfrog_core::format_fit::FitFormat, String> {
+    studyfrog_core::format_fit::fit_format_from_name(word)
+        .ok_or_else(|| format!("unknown format {word} (card, question)"))
+}
+
 /// The difficulty mark a word names: easy, medium or difficult.
 fn mark(word: &str) -> Result<Difficulty, String> {
     Ok(match word {
@@ -79,6 +85,7 @@ pub(super) fn rehearse(words: &[String]) -> Result<RehearseCmd, String> {
         "rate" => RehearseCmd::Rate(rating(arg("rating")?)?),
         "mark" => RehearseCmd::Mark(mark(arg("mark")?)?),
         "skip" => RehearseCmd::Skip,
+        "convert" => RehearseCmd::Convert(fit_format(arg("format")?)?),
         "pause" => RehearseCmd::Pause,
         "resume" => RehearseCmd::Resume,
         "stop" | "abort" => RehearseCmd::Stop,

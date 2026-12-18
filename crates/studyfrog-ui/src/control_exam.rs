@@ -41,7 +41,11 @@ pub fn check(state: &State, cmd: &RehearseCmd) -> Result<(), String> {
     let blank = |t: &str| t.trim().is_empty();
     let on_case = case_len(run).is_some();
     match cmd {
-        RehearseCmd::Flip | RehearseCmd::Skip | RehearseCmd::Rate(_) | RehearseCmd::Mark(_) => {
+        RehearseCmd::Flip
+        | RehearseCmd::Skip
+        | RehearseCmd::Rate(_)
+        | RehearseCmd::Mark(_)
+        | RehearseCmd::Convert(_) => {
             Err("an exam takes only written answers: no flip, skip, rating or mark".to_owned())
         }
         RehearseCmd::Answer(t) if blank(t) => {

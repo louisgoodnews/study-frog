@@ -17,7 +17,7 @@ pull_requests: []
 labels: [report, formats]
 estimate: null
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 # STORY-0329: Convert a card into a question and a question into a card during a rehearsal, and report on format fit
@@ -67,11 +67,25 @@ its own item once the data exists.
   reuse the STORY-0260 presentation format (flip, type, cloze, match), which is what an item is shown in, not what
   it is. The outcome logging is the same `insert_outcome_row` path. See DEC-0073.
 
+### Progress (slice 2, rehearsal conversion)
+
+- Done: the run screen has a "Make a question" / "Make a card" button in the reveal row of a card or question, before
+  the answer is shown (not in an exam, a case study or a choice item). The engine action `Action::Convert(FitFormat)`
+  presents the item as the other format (a question is typed, a card is flipped) and keeps its position, prompt and
+  answer. Each conversion is logged with the item, both formats and the run (`format_conversion`). The `rehearse
+  convert card|question` control command does the same. Decision DEC-0076.
+- Done: the outcome log stores the format the item was presented in (`format_outcome.item_format`, from
+  `presented_fit`), so the format-fit report has its per-format data for compared items.
+- Checked: `rehearse-convert` screen in `scripts/ui-capture/shots.py` at 960x540 (scale 1.25) shows the button on a
+  card and the typed presentation after the conversion; the scratch vault's index holds the logged row.
+
 ### Remaining work
 
-- Rehearsal UI: convert a card or question during a run and continue with the converted item (acceptance criterion 1).
-- The run engine must pass the item's current format into `OutcomeRow.item_format` when it rates; this slice only
-  adds the field, so the report is empty until the run logs it.
+- Still open: acceptance criteria 3 (the format-fit report is not shown anywhere yet), 4 (the conversion is not
+  persisted, and a question's `accepted`, `rubric` and `min_score` are not kept), 6 (creation-menu suggestion) and 7
+  (end-of-run suggestion). Criterion 5 holds for the report function, not for a screen.
+- Outcomes are logged only for items that the STORY-0260 comparison assigns; the report is empty for the rest until
+  every rated item logs its outcome.
 - Persist the conversion to the Markdown item file (the `???` card or question body) and keep the item in place in its
   arena; this slice converts the in-memory item and logs it.
 - Reversibility: a question's `accepted` answers, `rubric` and `min_score` have no place on a card and are dropped when

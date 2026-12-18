@@ -8,6 +8,7 @@ use studyfrog_core::items::{Card, Question};
 use studyfrog_core::uid::Uid;
 use studyfrog_store::error::StoreError;
 use studyfrog_store::format_fit::{Conversion, insert_conversion};
+use studyfrog_store::format_fit_presented::item_folder;
 
 /// Convert a card into a question and log the conversion with its deck, item, formats, run and time.
 pub fn convert_card_logged(
@@ -55,4 +56,31 @@ pub fn convert_question_logged(
         },
     )?;
     Ok(card)
+}
+
+/// Log a conversion made on the item during `run` (STORY-0329), from the run screen. The deck is read from the
+/// index. Returns `false` and logs nothing when the index does not hold the item.
+pub fn log_presented(
+    conn: &Connection,
+    item: Uid,
+    run: Option<Uid>,
+    from: FitFormat,
+    to: FitFormat,
+    now_ms: i64,
+) -> Result<bool, StoreError> {
+    let Some(folder) = item_folder(conn, item)? else {
+        return Ok(false);
+    };
+    insert_conversion(
+        conn,
+        &Conversion {
+            folder: &folder,
+            item,
+            from,
+            to,
+            run,
+            now_ms,
+        },
+    )?;
+    Ok(true)
 }

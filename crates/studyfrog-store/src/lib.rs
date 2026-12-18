@@ -26,6 +26,7 @@ pub mod first_timing;
 pub mod focus;
 pub mod format_compare;
 pub mod format_fit;
+pub mod format_fit_presented;
 mod format_outcome;
 pub mod format_run;
 pub mod hash;

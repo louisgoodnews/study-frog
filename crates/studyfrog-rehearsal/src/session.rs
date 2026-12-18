@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use studyfrog_core::format_compare::{ComparedFormat, is_typed_format};
+use studyfrog_core::format_fit::FitFormat;
 use studyfrog_core::run::Run;
 use studyfrog_core::uid::Uid;
 
@@ -51,6 +52,8 @@ pub struct Session {
     /// The format each item is presented in, for the items of an opt-in format comparison (STORY-0260). Items
     /// not listed follow the run's mode.
     pub formats: HashMap<Uid, ComparedFormat>,
+    /// The format each item was converted to during this run (STORY-0329). Items not listed keep their own format.
+    pub fit: HashMap<Uid, FitFormat>,
 }
 
 /// Whether `item` is answered by typing: its presented format when the comparison gives it one, else the run's mode.
@@ -79,6 +82,7 @@ pub fn session_new(run: Run) -> Session {
         requeues: HashMap::new(),
         learn: None,
         formats: HashMap::new(),
+        fit: HashMap::new(),
     }
 }
 

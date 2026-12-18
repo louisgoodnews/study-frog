@@ -2,6 +2,7 @@
 //! `step` validates first and mutates second, so a refused input leaves the session unchanged.
 
 mod control;
+mod convert;
 mod countdown;
 mod rate;
 mod record;
@@ -50,6 +51,7 @@ fn validate(s: &Session, action: &Action) -> Result<(), StepError> {
         (_, Action::Rate(_)) => require_phase(s, ItemPhase::Revealed, StepError::NotRevealed),
         (_, Action::Mark(_)) if s.phase == ItemPhase::NoItem => Err(StepError::NoItemShown),
         (_, Action::Mark(_)) => Ok(()),
+        (_, Action::Convert(_)) => require_phase(s, ItemPhase::Shown, StepError::NotAwaitingReveal),
     }
 }
 

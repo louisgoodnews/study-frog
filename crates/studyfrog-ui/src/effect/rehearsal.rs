@@ -34,6 +34,17 @@ pub enum EffectRehearsal {
         /// What the step produced.
         out: StepOutput,
     },
+    /// Log that an item was presented in the other format during a run (STORY-0329).
+    LogConversion {
+        /// The item converted.
+        item: Uid,
+        /// The run it was converted in.
+        run: Uid,
+        /// The format it was presented in before.
+        from: studyfrog_core::format_fit::FitFormat,
+        /// The format it is presented in now.
+        to: studyfrog_core::format_fit::FitFormat,
+    },
     /// Replace the rating of an item's latest review and rebuild its schedule.
     Rerate {
         /// The item.

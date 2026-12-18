@@ -46,6 +46,7 @@ pub(super) fn apply(s: &mut Session, input: Input) -> StepOutput {
         Action::Rate(rating) => rate(s, t, item, rating, &mut out),
         Action::Mark(d) => out.events.push(event(s, t, item, EventKind::ItemMarked(d))),
         Action::Tick => {}
+        Action::Convert(to) => super::convert::convert(s, to),
         Action::Pause => pause(s, t, &mut out),
         Action::Resume => resume(s, t, &mut out),
         Action::Abort => abort(s, t, &mut out),

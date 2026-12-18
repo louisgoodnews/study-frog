@@ -3,6 +3,7 @@ use super::*;
 
 mod answer;
 mod case;
+mod convert;
 
 use case::is_case_item;
 pub(super) use case::{case_controls, case_result};
@@ -53,7 +54,12 @@ pub(super) fn reveal_controls(run: &RunView, ready: bool, ui: &mut egui::Ui, out
 
 /// The reveal buttons: Show answer and Skip, centred on the card's width. The row's width is measured on one frame
 /// and used to centre it on the next.
-pub(super) fn reveal_buttons(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(super) fn reveal_buttons(
+    run: &RunView,
+    lang: &crate::model::ui_language::LangState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let answering = is_item_typed(run) && !is_case_item(run);
     let id = ui.scope_id().with("reveal-row-width");
     let measured: f32 = ui.data(|d| d.get_temp(id)).unwrap_or(0.0);
@@ -82,6 +88,7 @@ pub(super) fn reveal_buttons(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg
             {
                 act(out, Action::Skip);
             }
+            convert::button(run, lang, ui, out);
         });
         ui.data_mut(|d| d.insert_temp(id, row.response.rect.width()));
     });
