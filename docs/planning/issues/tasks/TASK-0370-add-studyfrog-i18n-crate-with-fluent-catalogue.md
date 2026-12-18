@@ -12,11 +12,11 @@ blocks: []
 relates_to: [EPIC-087]
 duplicate_of: null
 references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0052-translation-catalogue-format.md]
-commits: []
+commits: [da34b295]
 pull_requests: []
 labels: [localization]
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-18
 ---
 
 # TASK-0370: Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback
@@ -78,5 +78,10 @@ When closed: what was delivered and the measured lookup cost. When dropped: why.
   `lodego_mobil` (the reference runs record `homebox-ref`), the kernel is 7.3.7 (the reference runs 7.3.5) and the
   governor is `powersave`. These numbers are development-machine numbers. The Definition-of-done bench box stays open
   until the reference-machine run is recorded. The research section 8.3 cache design waits for that figure.
-- Open at this point: the reference-machine bench run. Everything else in the Definition of done is met.
+- Re-run 2026-12-18 on the same development machine (`cargo bench -p studyfrog-i18n`, criterion, 100 samples): 1 lookup
+  26.9 ns; 100 lookups 2.61 us; 450 lookups 12.5 us per frame (intervals 26.1 to 27.8 ns, 2.59 to 2.63 us, 12.4 to 12.6 us).
+  The figures agree with the first run above. `cargo test -p studyfrog-i18n` passes (all binaries), clippy with
+  `-D warnings` and `cargo fmt --check` are clean.
+- Open at this point: the reference-machine bench run. Everything else in the Definition of done is met. This item stays
+  `in-progress` until that run is recorded on `homebox-ref` (the owner runs it; no code change is needed for it).
 

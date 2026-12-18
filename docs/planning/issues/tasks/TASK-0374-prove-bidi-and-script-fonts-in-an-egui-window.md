@@ -12,11 +12,11 @@ blocks: []
 relates_to: [EPIC-087]
 duplicate_of: null
 references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0052-translation-catalogue-format.md]
-commits: []
+commits: [6e91c40d]
 pull_requests: []
 labels: [localization, spike]
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-18
 ---
 
 # TASK-0374: Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story
@@ -52,7 +52,19 @@ words are in the right order, and the binary and memory cost of each font.
 
 ## Resolution
 
-When closed: the screenshots, the sizes, and the recommendation. When dropped: why.
+Not closed: the binary-size and start-up-memory box is the owner's, on the reference machine. Done and recorded:
+
+- Screenshots of the five scripts, the mixed-direction extras and the no-script-fonts window: `docs/research/assets/task-0374/`.
+- Word order, font sizes and licences, binary and memory cost, and the recommendation: Results below and
+  `docs/research/bidi-and-script-fonts-spike.md`.
+- Window check, 2026-12-18 (capture harness in a scratch home, `scripts/ui-capture/capture.sh`, `UI_CAPTURE_SCALE=1.25`):
+  the app window is 960x540 logical (1200x675 physical) and 640x360 (800x450 physical) captured for all 25 named screens.
+  800x450 gives 1000x563 physical, one pixel off the harness's rounded 450 x 1.25 = 562.5, so the harness reports
+  "wrong size" for it; the pictures are fine. At scale 1 the desktop gave 1200x675 for 960x540, so the harness needs the
+  scale. The harness only renders the app's own screens: the app has no RTL or script-font catalogue, and this task
+  changes no product code, so the harness cannot show the RTL result. The RTL evidence stays the spike window above.
+- Remaining, owner: the reference-machine binary size and start-up memory (with and without fonts). The item stays
+  `in-progress` until that is recorded.
 
 ## Notes
 

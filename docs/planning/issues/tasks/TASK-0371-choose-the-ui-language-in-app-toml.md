@@ -2,8 +2,8 @@
 id: TASK-0371
 type: task
 title: "Choose the UI language in app.toml, with an OS-locale default and a Settings picker"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 story: null
 milestone: null
@@ -12,11 +12,11 @@ blocks: []
 relates_to: [EPIC-087]
 duplicate_of: null
 references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0052-translation-catalogue-format.md]
-commits: []
+commits: [f28c2017, d01054c3]
 pull_requests: []
 labels: [localization]
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-18
 ---
 
 # TASK-0371: Choose the UI language in app.toml, with an OS-locale default and a Settings picker
@@ -50,7 +50,19 @@ candidates are `sys-locale` and a small existing crate already in `Cargo.lock`),
 
 ## Resolution
 
-When closed: the key name, the locale crate chosen, and the Settings behaviour. When dropped: why.
+Completed on 2026-12-18.
+
+- Key: `language` in `app.toml`, default `auto` (absent in the file when it follows the OS). Accepted values: `auto`,
+  `en`, and any language tag whose form is valid (`de-AT`); an unknown form (`klingon`) is a config error naming `language`.
+- Locale crate: `sys-locale` 0.3.2 (MIT OR Apache-2.0), recorded in DEC-0054 (owner acceptance still open there). Negotiation
+  is our `studyfrog-i18n` `negotiate::choose`, not `fluent-langneg`.
+- Settings: a Language picker on the Appearance tab. It lists "Follow the system language" and the catalogue languages
+  (English only today). Changing it takes effect on the next frame; `model::ui_language::sync` rebuilds the catalogue only when
+  the setting or the OS locale changes.
+- Verified 2026-12-18 on the development machine: `cargo test -p studyfrog-config` (all pass, including the `language` form
+  tests), `cargo test -p studyfrog-ui --test language_picker` (4 passed, incl. the live switch and `de-AT` to German with a
+  test catalogue), `cargo clippy -p studyfrog-config --all-targets -- -D warnings` and `cargo fmt --check` clean.
+- Open, not blocking this item: the owner's acceptance of DEC-0054 and ADR 0019 (see Notes).
 
 ## Notes
 
@@ -83,5 +95,5 @@ When closed: the key name, the locale crate chosen, and the Settings behaviour. 
   `state/types.rs`. One existing config test literal needed `language: None`.
 - **Dependency on TASK-0370.** TASK-0370 is still in progress (its reference-machine bench is open); this task builds on
   the crate as committed in `da34b295`.
-- **Status.** The planning statuses have no review state, so the task stays `in-progress`. Only the owner's acceptance of
-  DEC-0054 and ADR 0019 remains open.
+- **Status.** Closed on 2026-12-18: every check in the Definition of done is met. The owner's acceptance of DEC-0054 and
+  ADR 0019 is a separate owner step and is still open in those documents.

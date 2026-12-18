@@ -12,11 +12,11 @@ blocks: []
 relates_to: [EPIC-087]
 duplicate_of: null
 references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0052-translation-catalogue-format.md]
-commits: []
+commits: [18c4adc4, 519963a7]
 pull_requests: []
 labels: [localization, wizard]
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-18
 ---
 
 # TASK-0373: Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical
@@ -58,6 +58,12 @@ Not closed: the frame-time box is the owner's (see Notes). Done so far:
 - Splits: `setup.rs`, `setup_how.rs`, `setup_review.rs`, `navbar.rs`, `window_frame.rs`, `wizard/steps.rs`, `wizard.rs` and `registry.rs` now have submodules (see Notes); every touched file is within 150 lines.
 - Gate: `scripts/check.sh` ends with `check: all gates passed` (log in the scratchpad, `gate-0373.log`, run with the commit's working tree).
 - Frame time: not measured. Before `788a3486`, after this commit; the owner runs the measurement (see Notes).
+- Re-checked 2026-12-18: `check_literals.py` passes (1662 literals in 316 files, equal to the baseline; the 1,217 figure above
+  is from the migration commit, before `519963a7` made the counter count the call forms it had missed). `check_catalogue.py`
+  passes; `cargo test -p studyfrog-ui --test accessibility` and `--test language_picker` pass on Linux. The migration code is
+  unchanged since `18c4adc4`.
+- Left open, owner only: the frame-time box (before and after on `homebox-ref`, the commands in Notes). Status stays
+  `in-progress`.
 
 ## Notes
 
