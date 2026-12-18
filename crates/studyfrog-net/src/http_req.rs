@@ -37,6 +37,7 @@ pub struct Refusal {
     pub reason: String,
 }
 
+/// Builds a refusal with an HTTP status code and a reason.
 fn refuse(status: u16, reason: &str) -> Refusal {
     Refusal {
         status,
@@ -52,6 +53,7 @@ pub fn header<'a>(req: &'a HttpReq, name: &str) -> Option<&'a str> {
         .map(|(_, v)| v.as_str())
 }
 
+/// Reads one line of an HTTP request, without its line ending.
 fn line(input: &mut impl BufRead) -> Result<String, Refusal> {
     let mut buf = Vec::new();
     let read = input
@@ -65,6 +67,7 @@ fn line(input: &mut impl BufRead) -> Result<String, Refusal> {
     Ok(text.trim_end_matches(['\r', '\n']).to_owned())
 }
 
+/// Reads the HTTP headers that follow a request line, up to the blank line.
 fn headers(input: &mut impl BufRead) -> Result<Vec<(String, String)>, Refusal> {
     let mut out = Vec::new();
     loop {

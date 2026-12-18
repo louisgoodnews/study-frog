@@ -54,6 +54,7 @@ fn host_port(text: &str) -> (&str, Option<&str>) {
         .map_or((text, None), |(h, p)| (h, Some(p)))
 }
 
+/// True when a host name is a local name such as localhost, not a remote address.
 fn is_local_name(host: &str) -> bool {
     matches!(
         host.to_ascii_lowercase().as_str(),

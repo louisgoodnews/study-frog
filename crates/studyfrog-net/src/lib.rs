@@ -19,6 +19,7 @@ use std::time::Duration;
 
 use studyfrog_agent::provider::{HttpRequest, HttpResponse};
 
+/// Describes a ureq transport error for a URL in a readable message.
 fn describe(e: &ureq::Error, url: &str) -> String {
     match e {
         ureq::Error::Timeout(_) => format!("{url} did not answer in time"),
