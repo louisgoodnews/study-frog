@@ -2,6 +2,7 @@
 
 use studyfrog_core::uid::Uid;
 
+/// Advances a SplitMix64 random state and returns the next 64-bit number.
 fn splitmix64(state: &mut u64) -> u64 {
     *state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
     let mut z = *state;

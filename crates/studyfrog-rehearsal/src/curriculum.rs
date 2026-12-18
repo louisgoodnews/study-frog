@@ -72,6 +72,7 @@ fn pieces(text: &str) -> Vec<String> {
     out
 }
 
+/// A chunk of curriculum text for a topic, with the definitions and formulas found in the text.
 fn with_terms(topic: &str, text: String) -> Chunk {
     let (definitions, formulas) = terms(&text);
     Chunk {
@@ -97,6 +98,7 @@ pub fn terms(text: &str) -> (Vec<String>, Vec<String>) {
     (defs, formulas)
 }
 
+/// True when a line is long enough, and short enough, to be a definition.
 fn is_definition(line: &str) -> bool {
     if line.chars().count() < 25 || line.chars().count() > 300 {
         return false;

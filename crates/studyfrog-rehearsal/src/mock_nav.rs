@@ -73,6 +73,7 @@ pub fn review_overview(progress: &ExamProgress) -> ReviewOverview {
     }
 }
 
+/// The indices of the flags that equal the wanted value.
 fn indices_where(flags: &[bool], want: bool) -> Vec<usize> {
     flags
         .iter()

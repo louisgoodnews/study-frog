@@ -11,8 +11,10 @@ use studyfrog_srs::params::Params;
 
 use crate::queue::candidate::Candidate;
 
+/// Milliseconds in one day as a float, for converting intervals to days.
 const MS_PER_DAY: f32 = 86_400_000.0;
 
+/// The base ordering of two candidates by their position, then by their id.
 fn base(a: &Candidate, b: &Candidate) -> Ordering {
     a.position.cmp(&b.position).then(a.uid.cmp(&b.uid))
 }

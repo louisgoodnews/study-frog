@@ -33,6 +33,7 @@ pub fn system_clock() -> SystemClock {
     }
 }
 
+/// The milliseconds elapsed since a start instant, saturating at the maximum u32.
 fn elapsed_ms(started: &Instant) -> u32 {
     u32::try_from(started.elapsed().as_millis()).unwrap_or(u32::MAX)
 }

@@ -104,6 +104,7 @@ pub fn validate_mock_exam(exam: &MockExam) -> Result<(), String> {
     Ok(())
 }
 
+/// Checks that a mock exam question has the fields its format needs, returning the problem when it does not.
 fn validate_question_format(q: &ExamQuestion) -> Result<(), String> {
     match q.format {
         ExamItemFormat::SingleSelect | ExamItemFormat::MultipleSelect => {

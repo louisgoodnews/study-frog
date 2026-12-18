@@ -12,6 +12,7 @@ use studyfrog_core::priority::Priority;
 
 use crate::queue::candidate::{Budget, Budgets, Candidate, is_due, is_reviewed};
 
+/// Milliseconds in one hour, for spacing candidates by the hour.
 const HOUR_MS: i64 = 3_600_000;
 
 /// How early (positive) or late (negative) an item of this priority is suggested: a high-priority item
@@ -30,6 +31,7 @@ fn milli(f: Option<f32>) -> i32 {
     (f.unwrap_or(0.0).clamp(0.0, 1.0) * 1000.0).round() as i32
 }
 
+/// Keeps at most the given limit of items, or all of them when there is no limit.
 fn cap<T>(mut items: Vec<T>, limit: Option<u32>) -> Vec<T> {
     if let Some(n) = limit {
         items.truncate(n as usize);

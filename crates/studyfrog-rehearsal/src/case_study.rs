@@ -27,10 +27,12 @@ pub struct CaseStudyItem {
     pub rubric_criteria: Vec<String>,
 }
 
+/// A name normalised for comparison: trimmed and lower-cased.
 fn norm(text: &str) -> String {
     text.trim().to_lowercase()
 }
 
+/// True when a list of names has two entries that are the same once normalised.
 fn has_duplicates(items: &[String]) -> bool {
     let mut seen: Vec<String> = items.iter().map(|s| norm(s)).collect();
     seen.sort();

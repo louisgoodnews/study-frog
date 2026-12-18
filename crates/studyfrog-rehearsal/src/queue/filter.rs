@@ -12,6 +12,7 @@ fn same_tag(a: &str, b: &str) -> bool {
         .eq(b.chars().flat_map(char::to_lowercase))
 }
 
+/// True when a candidate matches the state filter at the given time.
 fn state_ok(state: StateFilter, c: &Candidate, now: UnixMs) -> bool {
     match state {
         StateFilter::Any => true,
@@ -22,10 +23,12 @@ fn state_ok(state: StateFilter, c: &Candidate, now: UnixMs) -> bool {
     }
 }
 
+/// True when a candidate has one of the wanted tags, or when no tags are wanted.
 fn tags_ok(wanted: &[String], c: &Candidate) -> bool {
     wanted.is_empty() || c.tags.iter().any(|t| wanted.iter().any(|w| same_tag(t, w)))
 }
 
+/// True when a candidate's difficulty lies in the filter's range, or when no range is set.
 fn difficulty_ok(filter: &ItemFilter, c: &Candidate) -> bool {
     filter.difficulty.is_none_or(|r| {
         c.memory

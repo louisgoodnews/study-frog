@@ -16,6 +16,7 @@ pub struct FormulaExercise {
     pub raw: f64,
 }
 
+/// Rounds a number to the given count of decimal places.
 fn round_to(x: f64, places: i32) -> f64 {
     let f = 10f64.powi(places);
     (x * f).round() / f
