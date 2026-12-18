@@ -11,14 +11,18 @@ use crate::vector::normalize;
 pub const LEXICAL_PIVOT: f32 = 0.44;
 /// Output dimensions: enough to keep collisions rare for short answers.
 pub const DIMS: usize = 512;
+/// The weight given to single words in the lexical embedding.
 const WORD_WEIGHT: f32 = 1.0;
+/// The weight given to word pairs in the lexical embedding.
 const PAIR_WEIGHT: f32 = 0.7;
+/// The weight given to letter trigrams in the lexical embedding.
 const TRIGRAM_WEIGHT: f32 = 0.4;
 
 /// The lexical runtime. It has no state; the type exists to implement [`SlmRuntime`].
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Lexical;
 
+/// A seeded 64-bit FNV-1a hash of some bytes.
 fn fnv1a(bytes: &[u8], seed: u64) -> u64 {
     bytes.iter().fold(0xcbf2_9ce4_8422_2325 ^ seed, |h, b| {
         (h ^ u64::from(*b)).wrapping_mul(0x0100_0000_01b3)
@@ -36,6 +40,7 @@ fn add(v: &mut [f32], feature: &str, weight: f32) {
     v[(h % DIMS as u64) as usize] += sign * weight;
 }
 
+/// The words of a text, split at every character that is not a letter or digit.
 fn words(text: &str) -> Vec<String> {
     text.split(|c: char| !c.is_alphanumeric())
         .filter(|w| !w.is_empty())
@@ -43,6 +48,7 @@ fn words(text: &str) -> Vec<String> {
         .collect()
 }
 
+/// Adds the letter trigrams of a word to an embedding vector, each with the trigram weight.
 fn add_trigrams(v: &mut [f32], word: &str) {
     let padded: Vec<char> = std::iter::once('^')
         .chain(word.chars())
