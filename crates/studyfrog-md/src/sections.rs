@@ -2,6 +2,7 @@
 
 use crate::codeblock::advance_fence;
 
+/// The line that separates the front of a card from its back.
 const SEPARATOR: &str = "???";
 
 /// Split at the first line that is exactly `???` outside a code fence. The newline before the

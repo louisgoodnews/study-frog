@@ -1,13 +1,13 @@
-# `Piece`
+# `prompt_line`
 
-- **Kind:** enum
+- **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/links.rs:96`
-- **Visibility:** `pub`
+- **Source:** `src/inline_extract.rs:55`
+- **Visibility:** private
 
 ## Purpose
 
-A piece of inline text: plain, or a wikilink to show as a link.
+The kind and text of a prompt line such as `??:`, or None when the line is not a prompt.
 
 ## Notes
 

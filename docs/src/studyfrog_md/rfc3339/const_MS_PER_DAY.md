@@ -1,13 +1,13 @@
-# `code_span_end`
+# `MS_PER_DAY`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_md`
-- **Source:** `src/links.rs:34`
+- **Source:** `src/rfc3339.rs:8`
 - **Visibility:** private
 
 ## Purpose
 
-End of the code span starting at `i` (a backtick), or `None` when it never closes.
+Milliseconds in one day, for converting between timestamps and day counts.
 
 ## Notes
 

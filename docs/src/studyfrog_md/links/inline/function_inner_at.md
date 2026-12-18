@@ -1,13 +1,13 @@
-# `extract_wikilinks`
+# `inner_at`
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/links.rs:20`
-- **Visibility:** `pub`
+- **Source:** `src/links/inline.rs:52`
+- **Visibility:** private
 
 ## Purpose
 
-All wikilinks in `body`, in order of appearance.
+The link opening at `start`: (target, shown text, end offset), if well formed.
 
 ## Notes
 

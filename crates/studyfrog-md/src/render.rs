@@ -22,6 +22,7 @@ fn card_body(front: &str, back: &str) -> Result<String, RenderError> {
 /// Front-matter, unknown keys and body of one document.
 type Parts<'a> = (RawFront, &'a [RawEntry], Cow<'a, str>);
 
+/// Splits a document into the front matter and body parts that are written out.
 fn parts(doc: &Doc) -> Result<Parts<'_>, RenderError> {
     match doc {
         Doc::Stack(d) => {

@@ -1,14 +1,13 @@
-# `split_wikilinks`
+# `heading_of`
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/links.rs:110`
-- **Visibility:** `pub`
+- **Source:** `src/inline_extract.rs:29`
+- **Visibility:** private
 
 ## Purpose
 
-Split inline text (a single run, no code) into plain text and wikilinks, in order. Escaped
-`\[[` and malformed links stay plain text.
+The text of a Markdown heading line, or None when the line is not a heading.
 
 ## Notes
 

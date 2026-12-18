@@ -17,6 +17,7 @@ pub(crate) struct TableAcc {
     row: Row,
 }
 
+/// Maps a parsed table column alignment to the alignment written to the output.
 fn align(a: Alignment) -> Align {
     match a {
         Alignment::None => Align::None,
@@ -94,6 +95,7 @@ enum Format {
     Colour(Option<Hue>),
 }
 
+/// Reads an inline `<u>` or `</u>` tag as an underline change, closing only an open underline.
 fn format_of(b: &Builder, tag: &str) -> Option<Format> {
     match tag.trim() {
         "<u>" => Some(Format::Underline(true)),

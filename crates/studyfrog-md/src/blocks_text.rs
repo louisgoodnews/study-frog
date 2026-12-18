@@ -4,6 +4,7 @@ use crate::blocks::{Link, Span, Style};
 use crate::blocks_build::Builder;
 use crate::links::{Piece, split_wikilinks};
 
+/// The inline style in effect for the builder, from its open bold and italic counts.
 pub(crate) fn style(b: &Builder) -> Style {
     Style {
         bold: b.bold > 0,

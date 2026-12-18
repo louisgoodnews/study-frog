@@ -15,11 +15,13 @@ use crate::doc::{Doc, RawEntry};
 /// The front-matter key for comments.
 pub const COMMENTS_FIELD: &str = "comments";
 
+/// Holds the raw comment list of a document's comments block when it is read as a whole.
 #[derive(serde::Serialize, serde::Deserialize)]
 struct RawCommentsWrapper {
     comments: Vec<RawComment>,
 }
 
+/// One comment as stored in a document's extra block: its id, author and creation time.
 #[derive(serde::Serialize, serde::Deserialize)]
 struct RawComment {
     id: String,
@@ -28,6 +30,7 @@ struct RawComment {
     text: String,
 }
 
+/// The extra-block entries of a document, whichever kind of document it is.
 fn entries(doc: &Doc) -> &[RawEntry] {
     match doc {
         Doc::Stack(d) => &d.extra,
@@ -38,6 +41,7 @@ fn entries(doc: &Doc) -> &[RawEntry] {
     }
 }
 
+/// Mutable access to the extra-block entries of a document, for editing its comments.
 fn entries_mut(doc: &mut Doc) -> &mut Vec<RawEntry> {
     match doc {
         Doc::Stack(d) => &mut d.extra,

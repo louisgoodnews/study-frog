@@ -36,11 +36,13 @@ pub fn key_line(blocks: &[Block], key: &str) -> Option<usize> {
         .map(|b| b.line + YAML_FIRST_LINE - 1)
 }
 
+/// Front matter read for its `kind` key alone, to choose which document type to parse.
 #[derive(Deserialize)]
 struct KindOnly {
     kind: String,
 }
 
+/// Reads the document kind from its `kind` block, failing when the block is missing.
 fn read_kind(blocks: &[Block]) -> Result<Kind, ParseError> {
     let block = blocks
         .iter()
@@ -56,6 +58,7 @@ fn read_kind(blocks: &[Block]) -> Result<Kind, ParseError> {
     kind_from_name(&parsed.kind).ok_or_else(|| fail(line, ParseErrorKind::UnknownKind(parsed.kind)))
 }
 
+/// Splits blocks into those with a known key and the rest, which are kept as extra entries.
 fn partition<'a>(blocks: &[Block<'a>], known: &[&str]) -> (Vec<Block<'a>>, Vec<RawEntry>) {
     let (mine, rest): (Vec<Block<'a>>, Vec<Block<'a>>) =
         blocks.iter().copied().partition(|b| known.contains(&b.key));

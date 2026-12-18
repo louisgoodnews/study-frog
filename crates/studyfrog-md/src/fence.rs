@@ -20,6 +20,7 @@ pub struct Block<'a> {
     pub line: usize,
 }
 
+/// True when a line is the `---` fence that opens or closes a front matter block.
 fn is_fence(line: &str) -> bool {
     line.trim_end_matches(['\n', '\r']).trim_end() == "---"
 }
@@ -48,6 +49,7 @@ pub fn split_front_matter(text: &str) -> Option<Split<'_>> {
     None
 }
 
+/// The key of a top-level `key: value` front matter line, or None for lines that are not keys.
 fn key_of(line: &str) -> Option<&str> {
     let first = line.chars().next()?;
     if first.is_whitespace() || matches!(first, '#' | '-' | '?' | '[' | '{') {

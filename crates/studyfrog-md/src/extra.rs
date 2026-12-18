@@ -3,6 +3,7 @@
 
 use crate::doc::{Doc, RawEntry};
 
+/// The extra-block entries of a document, whichever kind of document it is.
 fn entries(doc: &Doc) -> &[RawEntry] {
     match doc {
         Doc::Stack(d) => &d.extra,
@@ -13,6 +14,7 @@ fn entries(doc: &Doc) -> &[RawEntry] {
     }
 }
 
+/// Mutable access to the extra-block entries of a document, to keep unknown blocks on write.
 fn entries_mut(doc: &mut Doc) -> &mut Vec<RawEntry> {
     match doc {
         Doc::Stack(d) => &mut d.extra,

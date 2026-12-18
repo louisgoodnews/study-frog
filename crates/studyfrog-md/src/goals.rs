@@ -1,8 +1,10 @@
 //! The goals of a stack: a bullet list the user writes under a `## Goals` heading in the stack's own Markdown file.
 //! Pure text functions; the rest of the body is never touched.
 
+/// The heading text that starts the goals section of a note.
 const HEADING: &str = "## Goals";
 
+/// True when a line is a Markdown heading, that is a run of `#` followed by a space.
 fn is_heading(line: &str) -> bool {
     let t = line.trim_start();
     t.starts_with('#') && t.trim_start_matches('#').starts_with(' ')

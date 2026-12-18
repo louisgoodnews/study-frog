@@ -1,13 +1,13 @@
-# `link_at`
+# `scan_line`
 
 - **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/links.rs:61`
+- **Source:** `src/links/mod.rs:48`
 - **Visibility:** private
 
 ## Purpose
 
-Parse a link opening at `start`; returns where scanning resumes.
+Collects the wiki links found on one line of a document into `out`.
 
 ## Notes
 

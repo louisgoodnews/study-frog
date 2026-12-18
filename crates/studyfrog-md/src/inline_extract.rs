@@ -25,6 +25,7 @@ pub struct InlineBlock {
     pub heading: Option<String>,
 }
 
+/// The text of a Markdown heading line, or None when the line is not a heading.
 fn heading_of(line: &str) -> Option<String> {
     let rest = line.trim_start().strip_prefix('#')?;
     let text = rest.trim_start_matches('#');
@@ -33,6 +34,7 @@ fn heading_of(line: &str) -> Option<String> {
         .filter(|t| !t.is_empty())
 }
 
+/// The line without its leading list bullet (`-`, `*` or `+`), trimmed.
 fn without_bullet(line: &str) -> &str {
     let t = line.trim();
     ["- ", "* ", "+ "]
@@ -42,12 +44,14 @@ fn without_bullet(line: &str) -> &str {
         .trim()
 }
 
+/// The term and definition of a `term :: definition` line, or None when either part is empty.
 fn term_line(line: &str) -> Option<(String, String)> {
     let (term, def) = without_bullet(line).split_once(" :: ")?;
     let (term, def) = (term.trim(), def.trim());
     (!term.is_empty() && !def.is_empty()).then(|| (term.to_owned(), def.to_owned()))
 }
 
+/// The kind and text of a prompt line such as `??:`, or None when the line is not a prompt.
 fn prompt_line(line: &str) -> Option<(InlineKind, String)> {
     let t = without_bullet(line);
     let (kind, rest) = if let Some(r) = t.strip_prefix("??:") {
@@ -59,6 +63,7 @@ fn prompt_line(line: &str) -> Option<(InlineKind, String)> {
     (!rest.is_empty()).then(|| (kind, rest.to_owned()))
 }
 
+/// The answer text of an `A:` line, or None when the line is not an answer or the answer is empty.
 fn answer_line(line: &str) -> Option<String> {
     let rest = without_bullet(line).strip_prefix("A:")?.trim();
     (!rest.is_empty()).then(|| rest.to_owned())

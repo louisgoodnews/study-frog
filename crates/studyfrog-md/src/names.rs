@@ -8,10 +8,12 @@
 use crate::doc::Doc;
 use crate::extra::{extra_raw, with_extra};
 
+/// True when a name must be quoted to survive being written as a list value.
 fn needs_quotes(name: &str) -> bool {
     name.contains([',', '"', '\\', '[', ']']) || name != name.trim()
 }
 
+/// Wraps a name in double quotes, escaping any backslashes and quotes inside it.
 fn quote(name: &str) -> String {
     let escaped = name.replace('\\', "\\\\").replace('"', "\\\"");
     format!("\"{escaped}\"")
@@ -26,6 +28,7 @@ pub fn encode_names(names: &[String]) -> String {
     names.join(", ")
 }
 
+/// Reads an unquoted, comma-separated list of names from a value.
 fn plain_names(value: &str) -> Vec<String> {
     value
         .trim_matches(|c| c == '"' || c == '\'')
@@ -35,6 +38,7 @@ fn plain_names(value: &str) -> Vec<String> {
         .collect()
 }
 
+/// Pushes the finished name in `current` onto `out`, trimming it unless it was quoted.
 fn push_name(out: &mut Vec<String>, current: &mut String, was_quoted: &mut bool) {
     let name = if *was_quoted {
         current.clone()
@@ -48,6 +52,7 @@ fn push_name(out: &mut Vec<String>, current: &mut String, was_quoted: &mut bool)
     *was_quoted = false;
 }
 
+/// Reads a list of names from the inside of a bracketed value, honouring quoted names.
 fn quoted_names(inner: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut current = String::new();

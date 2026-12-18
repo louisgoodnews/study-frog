@@ -1,13 +1,13 @@
-# `WikiLink`
+# `without_bullet`
 
-- **Kind:** struct
+- **Kind:** function
 - **Crate:** `studyfrog_md`
-- **Source:** `src/links.rs:8`
-- **Visibility:** `pub`
+- **Source:** `src/inline_extract.rs:38`
+- **Visibility:** private
 
 ## Purpose
 
-One link, borrowing from the scanned text.
+The line without its leading list bullet (`-`, `*` or `+`), trimmed.
 
 ## Notes
 

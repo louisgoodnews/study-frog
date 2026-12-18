@@ -3,9 +3,12 @@
 
 use studyfrog_core::uid::Uid;
 
+/// The Crockford base-32 alphabet that ULID strings are written with.
 const ALPHABET: &[u8; 32] = b"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+/// The number of characters in a ULID string.
 const LEN: usize = 26;
 
+/// The value of one ULID character, ignoring case, or None when it is not in the alphabet.
 fn digit(byte: u8) -> Option<u128> {
     let upper = byte.to_ascii_uppercase();
     ALPHABET.iter().position(|&c| c == upper).map(|p| p as u128)

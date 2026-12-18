@@ -4,6 +4,7 @@
 use studyfrog_core::civil::{civil_from_days, days_from_civil, days_in_month};
 use studyfrog_core::time::UnixMs;
 
+/// Milliseconds in one day, for converting between timestamps and day counts.
 const MS_PER_DAY: i64 = 86_400_000;
 
 /// Read `len` ASCII digits at `*pos`, advancing it.
@@ -15,6 +16,7 @@ fn number(bytes: &[u8], pos: &mut usize, len: usize) -> Option<i64> {
     })
 }
 
+/// Consumes the byte at the cursor if it is one of `allowed` and returns it, or None otherwise.
 fn expect(bytes: &[u8], pos: &mut usize, allowed: &[u8]) -> Option<u8> {
     let b = *bytes.get(*pos)?;
     allowed.contains(&b).then(|| *pos += 1)?;

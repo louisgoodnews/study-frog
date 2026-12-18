@@ -28,6 +28,7 @@ pub const HUES: [Hue; 6] = [
     Hue::Grey,
 ];
 
+/// The six named hues, each with its display name and colour code.
 const TABLE: [(Hue, &str, &str); 6] = [
     (Hue::Red, "red", "#c0392b"),
     (Hue::Orange, "orange", "#d35400"),
@@ -37,6 +38,7 @@ const TABLE: [(Hue, &str, &str); 6] = [
     (Hue::Grey, "grey", "#707b7c"),
 ];
 
+/// The table row for a hue, falling back to the first row when the hue is not in the table.
 fn row(h: Hue) -> (Hue, &'static str, &'static str) {
     TABLE[HUES.iter().position(|x| *x == h).unwrap_or(0)]
 }

@@ -35,6 +35,7 @@ pub enum Flavour {
     Sections,
 }
 
+/// Lexical rules with no keywords or comment syntax, used for code with no known language.
 const PLAIN: Lang = Lang {
     names: &[],
     keywords: &[],
@@ -46,6 +47,7 @@ const PLAIN: Lang = Lang {
     flavour: Flavour::Code,
 };
 
+/// Lexical rules shared by the C family of languages, used for syntax highlighting.
 const C_LIKE: Lang = Lang {
     line_comments: &["//"],
     block_comment: Some(("/*", "*/")),

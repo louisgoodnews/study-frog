@@ -1,13 +1,13 @@
-# `inner_at`
+# `Piece`
 
-- **Kind:** function
+- **Kind:** enum
 - **Crate:** `studyfrog_md`
-- **Source:** `src/links.rs:140`
-- **Visibility:** private
+- **Source:** `src/links/inline.rs:8`
+- **Visibility:** `pub`
 
 ## Purpose
 
-The link opening at `start`: (target, shown text, end offset), if well formed.
+A piece of inline text: plain, or a wikilink to show as a link.
 
 ## Notes
 
