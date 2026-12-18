@@ -42,10 +42,12 @@ pub struct MarkedCopy {
     pub skipped: usize,
 }
 
+/// Turns any error into a PDF invalid-input error that carries its message.
 fn bad(e: impl std::fmt::Display) -> PdfError {
     PdfError::Invalid(e.to_string())
 }
 
+/// Reads a PDF array of four numbers, such as a rectangle, or None when it is not one.
 fn numbers(o: &Object) -> Option<[f32; 4]> {
     let a = o.as_array().ok()?;
     let n: Vec<f32> = a
@@ -74,6 +76,7 @@ fn inherited(doc: &lopdf::Document, mut id: ObjectId, key: &[u8]) -> Option<Obje
     None
 }
 
+/// Attaches an annotation object to a page's annotation list, creating the list when the page has none.
 fn attach(doc: &mut lopdf::Document, page: ObjectId, annot: ObjectId) -> Result<(), PdfError> {
     let existing = doc
         .get_dictionary(page)

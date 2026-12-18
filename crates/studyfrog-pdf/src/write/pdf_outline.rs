@@ -5,6 +5,7 @@ use lopdf::{Document, Object, ObjectId, StringFormat, dictionary};
 use super::primitives::HeadingOutline;
 use super::to_unicode::encode_text_winansi;
 
+/// One node of the PDF outline: its object id and the nodes below it.
 struct OutlineNode {
     id: ObjectId,
     title: String,
@@ -13,6 +14,7 @@ struct OutlineNode {
     children: Vec<OutlineNode>,
 }
 
+/// Builds the outline nodes for a list of headings, nesting each heading under the one above it.
 fn build_outline_forest(
     headings: &[HeadingOutline],
     page_refs: &[ObjectId],
@@ -64,6 +66,7 @@ fn build_outline_forest(
     roots
 }
 
+/// Writes outline nodes into the PDF document as objects, linking siblings and children.
 fn emit_nodes(
     nodes: &[OutlineNode],
     parent_id: ObjectId,

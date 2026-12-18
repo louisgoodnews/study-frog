@@ -8,6 +8,7 @@ use super::primitives::{
     HeadingOutline, LayoutItem, LayoutPage, LayoutQuoteBar, LayoutTaskCheckbox, StyledRun, TextLine,
 };
 
+/// The callback type that lays out the blocks of a nested list.
 type SubLayoutFn<'a> = &'a mut dyn FnMut(
     &[Block],
     &mut LayoutPage,

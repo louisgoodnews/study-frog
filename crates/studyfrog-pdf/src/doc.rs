@@ -43,6 +43,7 @@ pub struct PdfInfo {
     pub outline: Vec<OutlineEntry>,
 }
 
+/// Flattens a tree of outline items into a list of entries, each with its level.
 fn flatten(items: &[pdf_oxide::outline::OutlineItem], level: u8, out: &mut Vec<OutlineEntry>) {
     for item in items {
         let page = match &item.dest {
@@ -60,6 +61,7 @@ fn flatten(items: &[pdf_oxide::outline::OutlineItem], level: u8, out: &mut Vec<O
     }
 }
 
+/// The text of one field of the PDF's info dictionary, or None when it is missing.
 fn info_field(doc: &lopdf::Document, key: &[u8]) -> Option<String> {
     let info = doc.trailer.get(b"Info").ok()?;
     let dict = match info {

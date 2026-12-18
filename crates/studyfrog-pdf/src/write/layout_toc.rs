@@ -7,7 +7,9 @@ use super::metrics::measure_str;
 use super::palette::{COLOR_LINK, COLOR_MUTED, COLOR_TEXT_BODY};
 use super::primitives::{HeadingOutline, LayoutItem, LayoutPage, StyledRun, TextLine};
 
+/// The line height of the table of contents entries, in points.
 const TOC_LINE_HEIGHT: f32 = 16.0;
+/// The font size of the table of contents entries, in points.
 const TOC_FONT_SIZE: f32 = 9.5;
 
 /// Layout table of contents entries from document headings.
