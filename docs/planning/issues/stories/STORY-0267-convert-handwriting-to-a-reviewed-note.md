@@ -17,7 +17,7 @@ pull_requests: []
 labels: [m14, pdf, md, slm, ui, in-review]
 estimate: 8
 created: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-18
 ---
 
 # STORY-0267: Convert handwriting to a reviewed Markdown note
@@ -66,6 +66,12 @@ story reuses that key and the item page and viewer code that read it.
 ### Review status (2026-12-02)
 
 Step 1 (review screen, manual text entry, Save and Cancel) is committed and gated (688ce1f2, merged). Criteria 2, 6 and 8 are verified. Criteria 1, 3, 4, 5 and 7 are open: they need the recognition step (DEC-0012 step 2, owner samples) and the error threshold that the research note does not contain. The story is in review, so it holds no WIP slot until those decisions exist.
+
+### Step 2 review (2026-12-18)
+
+Step 2 (recognition) is blocked: no handwriting model is cached or in the repository, no German or English sample set exists, and
+the research note has no error threshold. The owner decides these (DEC-0049, DEC-0080); no recogniser code or dependency was added.
+Criteria 1 (selection) and 3 (item-page check) are buildable without a model and remain open. Status stays in-progress.
 
 ### Design Notes
 

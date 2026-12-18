@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- Changed: STORY-0267 step 2 (handwriting recognition) is recorded as blocked on a recogniser, German and English samples and an error threshold; the review slice is unchanged (`STORY-0267`, DEC-0080).
 - Changed: the Achievements filter tabs have a line above them that says what All, Vault-wide and each stack tab show; the tab labels and that line come from the catalogue (`STORY-0319`, DEC-0075).
 - Changed: the graph layout step uses a grid of cells half the cutoff wide, a 5 by 5 search block (owner decision DEC-0074 option 1); the output changes, and the golden hash is re-recorded. Measured here: 6.6 ms before, 5.3 ms after (`TASK-0385`).
 - Changed: the window starts at the size given by `--size` and fits its content after the desktop shell places it (`STORY-0330`).
