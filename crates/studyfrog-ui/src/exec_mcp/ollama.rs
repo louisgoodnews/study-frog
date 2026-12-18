@@ -67,6 +67,7 @@ pub fn refresh(w: &Worker) -> Msg {
     })))
 }
 
+/// Builds the local Ollama connection for the given model, at the default address and allowed to receive text.
 fn local_provider(model: &str) -> Provider {
     Provider {
         name: LOCAL_NAME.to_owned(),

@@ -18,6 +18,7 @@ use crate::mcp_vault::{
 use crate::mcp_vault_read::{find_item, find_stack};
 use crate::mcp_write::stacks;
 
+/// Builds the annotations of a tool that changes or removes data: not read-only and destructive.
 const fn destructive(title: &'static str) -> McpToolAnnotations {
     McpToolAnnotations {
         title,
@@ -28,6 +29,7 @@ const fn destructive(title: &'static str) -> McpToolAnnotations {
     }
 }
 
+/// Records an undo entry for a change with a fresh id and returns that id so the user can reverse it.
 fn keep_undo(ctx: &VaultCtx, label: String, snapshot: FolderSnapshot) -> Result<String, McpError> {
     let now = now_of(ctx);
     let ids = fresh_id_source(u64::try_from(now.0).unwrap_or(0)).map_err(internal)?;
@@ -42,6 +44,7 @@ fn keep_undo(ctx: &VaultCtx, label: String, snapshot: FolderSnapshot) -> Result<
     Ok(id)
 }
 
+/// Moves a stack into the named parent, or to the top level, and returns the moved and target folders with an undo id.
 fn move_stack(ctx: &mut VaultCtx, args: &Value) -> Result<McpContent, McpError> {
     let wanted = arg_str(args, "stack").ok_or_else(|| invalid("name the stack to move"))?;
     let all = stacks(ctx)?;
@@ -69,6 +72,7 @@ fn move_stack(ctx: &mut VaultCtx, args: &Value) -> Result<McpContent, McpError> 
     })))
 }
 
+/// Deletes the named item's file, keeping it in an undo entry, and returns the deleted path with the undo id.
 fn delete_item(ctx: &mut VaultCtx, args: &Value) -> Result<McpContent, McpError> {
     let wanted = arg_str(args, "item").ok_or_else(|| invalid("name the item to delete"))?;
     let items = rows_of(ctx)?;

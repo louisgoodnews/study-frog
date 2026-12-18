@@ -51,6 +51,7 @@ pub(in super::super) fn headline(stopped: bool, ui: &mut egui::Ui, out: &mut Vec
     });
 }
 
+/// Draws the result card of a finished exam run, or of one that was stopped early.
 pub(in super::super) fn banner(run: &RunView, stopped: bool, ui: &mut egui::Ui) {
     home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
@@ -73,6 +74,7 @@ pub(in super::super) fn banner(run: &RunView, stopped: bool, ui: &mut egui::Ui) 
     });
 }
 
+/// Draws the banner that states the exam result, its score and its pass or fail verdict.
 pub(in super::super) fn result_banner(r: &ExamResult, ui: &mut egui::Ui) {
     let p = palette_of(ui);
     ui.horizontal(|ui| {
@@ -115,6 +117,7 @@ pub(in super::super) fn short_engine(engine: &str) -> &str {
     }
 }
 
+/// Draws the review card of one exam item with its score pill.
 pub(in super::super) fn item_card(run: &RunView, item: Uid, ui: &mut egui::Ui) {
     let p = palette_of(ui);
     let content = run.content.get(&item);

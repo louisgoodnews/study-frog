@@ -8,7 +8,8 @@ use studyfrog_script::editor::{Part, highlight, line_range, matching_bracket};
 
 use crate::theme::{Palette, tint};
 
-pub(super) fn colour(part: Part, p: &Palette) -> Color32 {
+/// Returns the colour of a code token part from the palette: keywords use the accent, builtins the success colour, and so on.
+pub(in crate::view::console) fn colour(part: Part, p: &Palette) -> Color32 {
     match part {
         Part::Keyword => p.accent,
         Part::Builtin => p.success,
@@ -21,7 +22,7 @@ pub(super) fn colour(part: Part, p: &Palette) -> Color32 {
 /// The coloured text: each piece in its colour, the error's line underlined, the bracket at the cursor and its match
 /// tinted.
 #[allow(clippy::too_many_arguments)]
-pub(super) fn layout(
+pub(in crate::view::console) fn layout(
     ui: &egui::Ui,
     text: &str,
     cursor: Option<usize>,

@@ -3,8 +3,10 @@ use super::*;
 /// Standard width of the create dialog.
 pub const NORMAL: f32 = 620.0;
 
+/// The smallest width of the create dialog, in points.
 pub(in super::super) const MIN_WIDTH: f32 = 480.0;
 
+/// Returns the id under which the create dialog remembers its width for the given kind of item.
 pub(in super::super) fn width_id(kind: NewKind) -> Id {
     Id::unique("create-dialog-width").with(if kind == NewKind::Note {
         "note"
@@ -43,6 +45,7 @@ pub fn set_width(ctx: &Context, kind: NewKind, w: f32) {
     ctx.data_mut(|d| d.insert_temp(width_id(kind), w));
 }
 
+/// Draws the Cancel and Create buttons of the create dialog and sends the choice.
 pub(in super::super) fn window_buttons(ctx: &Context, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
         if icon_button(ui, Glyph::Close, "Close", false).clicked() {

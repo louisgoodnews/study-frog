@@ -7,6 +7,7 @@ pub struct Dropped {
     pub(super) at: Pos2,
 }
 
+/// Pushes a review message, wrapped as a plan message, onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: ReviewMsg) {
     out.push(Msg::Plan(PlanMsg::Reviews(m)));
 }
@@ -20,6 +21,7 @@ pub fn title_of(state: &State, stack: Option<Uid>) -> String {
     found.unwrap_or_else(|| "Inbox".to_owned())
 }
 
+/// Returns the planned review entries falling on the day, limited to the scope stack when one is given.
 pub(in super::super) fn on_day(state: &State, day: Date, scope: Option<Uid>) -> Vec<&PlanEntry> {
     let n = date_to_days(day);
     state
@@ -30,6 +32,7 @@ pub(in super::super) fn on_day(state: &State, day: Date, scope: Option<Uid>) -> 
         .collect()
 }
 
+/// Describes a planned review in one line: the stack's title and how many of its items are due out of the stack's size.
 pub(in super::super) fn line(state: &State, e: &PlanEntry) -> String {
     format!(
         "{}: {} of {} due",
@@ -39,6 +42,7 @@ pub(in super::super) fn line(state: &State, e: &PlanEntry) -> String {
     )
 }
 
+/// Draws the clickable chip of a planned review in its cell, named by its description, and returns its response.
 pub(in super::super) fn chip(state: &State, e: &PlanEntry, rect: Rect, ui: &mut egui::Ui) -> egui::Response {
     let pal = palette_of(ui);
     let id = ui.scope_id().with(("review-chip", e.stack, e.day));

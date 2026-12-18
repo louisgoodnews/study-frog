@@ -24,6 +24,7 @@ pub fn stack_source(state: &State) -> StackSource {
     })
 }
 
+/// Returns the stack of the first ticked stack in the rehearse form, or nothing when none is ticked.
 fn ticked_stack(state: &State) -> Option<StackSource> {
     let vault = state.vault.as_ref()?;
     vault

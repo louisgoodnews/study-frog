@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws one Markdown editor inside a modal card and returns its edited text when it changed.
 pub(in super::super) fn card_editor(
     ui: &mut egui::Ui,
     label: &str,
@@ -11,6 +12,7 @@ pub(in super::super) fn card_editor(
     super::super::modal_size::modal_card(ui, |ui| md_editor(ui, label, value, cfg, Some(target), out))
 }
 
+/// Draws the metadata fields for the item kind: a collapsible More fields section for cards, and for stacks the priority, the stack-folder mark, the tags and the due fields.
 pub(in super::super) fn fields(state: &State, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if f.kind == NewKind::Card {
         let has_extra = !f.tags.is_empty()
@@ -43,6 +45,7 @@ pub(in super::super) fn fields(state: &State, f: &CreateForm, ui: &mut egui::Ui,
     }
 }
 
+/// Draws the dialog footer: the size grip, the Create button, Cancel and the Create another checkbox.
 pub(in super::super) fn footer(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.separator();
     ui.horizontal(|ui| {

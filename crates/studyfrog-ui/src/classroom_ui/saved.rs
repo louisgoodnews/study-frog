@@ -44,7 +44,10 @@ pub fn apply(state: &mut State, msg: SavedMsg) -> Vec<Effect> {
 
 /// Loads the saved session onto the screen. Like a turn, the load holds the controls until the
 /// worker answers, but reading the session back needs no model.
-fn resume(state: &mut State, id: studyfrog_core::uid::Uid) -> Vec<Effect> {
+pub(in crate::classroom_ui) fn resume(
+    state: &mut State,
+    id: studyfrog_core::uid::Uid,
+) -> Vec<Effect> {
     if state.classroom.busy {
         return Vec::new();
     }
@@ -54,6 +57,7 @@ fn resume(state: &mut State, id: studyfrog_core::uid::Uid) -> Vec<Effect> {
     vec![saved(SavedEffect::Load { id })]
 }
 
+/// Wraps a saved-classroom effect as a classroom effect.
 fn saved(effect: SavedEffect) -> Effect {
     Effect::Classroom(ClassroomEffect::Saved(effect))
 }

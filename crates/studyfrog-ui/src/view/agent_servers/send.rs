@@ -1,9 +1,11 @@
 use super::*;
 
+/// Pushes an MCP server message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: McpMsg) {
     out.push(Msg::Agent(AgentMsg::Mcp(m)));
 }
 
+/// Returns where an MCP server runs: the command it starts or the address it connects to.
 pub(in super::super) fn where_it_is(s: &McpServer) -> String {
     match &s.transport {
         McpTransport::Stdio { command, args } => format!("runs {command} {}", args.join(" ")),
@@ -11,6 +13,7 @@ pub(in super::super) fn where_it_is(s: &McpServer) -> String {
     }
 }
 
+/// Draws the servers that discovery found and offers to add them.
 pub(in super::super) fn offered(d: &Discovered, ui: &mut egui::Ui) {
     let weak = palette_of(ui).text_weak;
     ui.label(
@@ -43,6 +46,7 @@ pub(in super::super) fn offered(d: &Discovered, ui: &mut egui::Ui) {
     }
 }
 
+/// Draws the card of one configured MCP server with its location and its controls.
 pub(in super::super) fn server_card(state: &State, s: &McpServer, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let weak = palette_of(ui).text_weak;
     crate::view::home_hero::card(ui, |ui| {

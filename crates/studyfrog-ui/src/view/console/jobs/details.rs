@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the details of one job: its script, its schedule, the events that start it, and its timeout and access.
 pub(in super::super) fn details(e: &JobsEditor, i: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let r = &e.rows[i];
     ui.separator();
@@ -40,6 +41,7 @@ pub(in super::super) fn details(e: &JobsEditor, i: usize, ui: &mut egui::Ui, out
     }
 }
 
+/// Draws the form that runs a script once by hand with the given arguments.
 pub(in super::super) fn adhoc(e: &JobsEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.label(RichText::new("Run a script by hand").strong());
     if e.scripts.is_empty() {
@@ -80,6 +82,7 @@ pub(in super::super) fn adhoc(e: &JobsEditor, ui: &mut egui::Ui, out: &mut Vec<M
     }
 }
 
+/// Draws the form that adds a job for a chosen script under a name, or says that a script is needed first.
 pub(in super::super) fn new_job(e: &JobsEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.label(RichText::new("New job").strong());
     if e.scripts.is_empty() {

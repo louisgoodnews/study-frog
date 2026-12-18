@@ -1,9 +1,11 @@
 use super::*;
 
+/// Pushes a transfer message, wrapped as a library message, onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: TransferMsg) {
     out.push(Msg::Library(LibraryMsg::Transfer(m)));
 }
 
+/// Draws the drop-down that picks what an export covers or where an import goes: the whole library or a stack, labelled by the given label.
 pub(in super::super) fn scope_menu(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>, label: &str) {
     let stacks: Vec<_> = state
         .vault
@@ -41,6 +43,7 @@ pub(in super::super) fn scope_menu(state: &State, ui: &mut egui::Ui, out: &mut V
         });
 }
 
+/// Draws the export mode choice, default without scheduling or advanced with it, with the export and cancel buttons.
 pub(in super::super) fn mode_question(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let t = &state.transfer;
     ui.add_space(8.0);

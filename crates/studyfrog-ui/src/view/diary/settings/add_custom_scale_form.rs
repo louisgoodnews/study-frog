@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the form that adds a custom scale.
 pub(in super::super) fn add_custom_scale_form(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.label(egui::RichText::new("Add custom scale").strong());
     let mut draft = state

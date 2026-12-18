@@ -1,5 +1,6 @@
 use super::*;
 
+/// Switches the library search back to standard mode, reading the fields from the query and keeping the old values when it cannot be shown.
 pub(in super::super) fn to_standard_mode(state: &mut State) {
     let parsed = parse_query(&state.library.search.query)
         .ok()

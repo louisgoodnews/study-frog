@@ -1,5 +1,6 @@
 use super::*;
 
+/// Pushes an assistant message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: AgentMsg) {
     out.push(Msg::Agent(m));
 }
@@ -29,6 +30,7 @@ pub(in super::super) fn scope(state: &State, ui: &mut egui::Ui, out: &mut Vec<Ms
     }
 }
 
+/// Draws a spinner with a waiting note while the assistant is busy.
 pub(in super::super) fn busy(a: &AgentState, ui: &mut egui::Ui) {
     if a.busy {
         ui.horizontal(|ui| {
@@ -75,6 +77,7 @@ pub fn wiki(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the consent card before any text leaves the computer: how many items and characters go to which host, the text itself, and the Send button.
 pub(in super::super) fn pending(state: &State, p: &Pending, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let (items, chars, left_out) = (p.items.len(), p.chars, p.left_out);
     let host = selected_provider(&state.agent).map_or_else(String::new, |p| {

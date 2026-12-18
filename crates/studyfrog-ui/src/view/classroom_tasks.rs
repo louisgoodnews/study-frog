@@ -17,6 +17,7 @@ mod badges;
 use badges::kind_badge;
 pub use badges::status_badge;
 
+/// Pushes a classroom message onto the output.
 fn send(out: &mut Vec<Msg>, m: ClassroomMsg) {
     out.push(Msg::Classroom(m));
 }
@@ -51,6 +52,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws a titled group of assignment rows, or nothing when the group is empty.
 fn section(
     session: &ClassroomSession,
     user: Option<usize>,
@@ -114,6 +116,7 @@ fn roster(session: &ClassroomSession, task: &Assignment) -> String {
     }
 }
 
+/// Returns the names of the given participants, joined with commas.
 fn names(session: &ClassroomSession, members: &[usize]) -> String {
     members
         .iter()

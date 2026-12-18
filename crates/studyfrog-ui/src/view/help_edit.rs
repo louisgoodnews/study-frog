@@ -8,6 +8,7 @@ use crate::view::md_editor::{Mode, md_editor};
 use crate::view::screen_title;
 use crate::view::widgets::text_field;
 
+/// Pushes a help message onto the output.
 fn send(out: &mut Vec<Msg>, m: HelpMsg) {
     out.push(Msg::Help(m));
 }

@@ -14,6 +14,7 @@ use crate::state::State;
 use crate::theme::palette_of;
 use crate::view::kit;
 
+/// Pushes a wiki message, wrapped as a console message, onto the output.
 fn send(out: &mut Vec<Msg>, m: WikiMsg) {
     out.push(Msg::Console(ConsoleMsg::Wiki(m)));
 }
@@ -23,6 +24,7 @@ pub fn key_of(t: &Topic) -> String {
     format!("{}:{}", label(t.category), t.name)
 }
 
+/// Returns the reference topic whose key matches the given key, if there is one.
 fn picked(key: Option<&str>) -> Option<&'static Topic> {
     let key = key?;
     topics().into_iter().find(|t| key_of(t) == key)
@@ -88,6 +90,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
 }
 
+/// Draws the reference topics that match the query, grouped by category, with the picked topic selected.
 fn list(query: &str, picked_key: Option<&str>, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let found = search(query);
     for category in CATEGORIES {
@@ -113,6 +116,7 @@ fn list(query: &str, picked_key: Option<&str>, ui: &mut egui::Ui, out: &mut Vec<
     }
 }
 
+/// Draws the details of a reference topic: its name, signature, return value, summary and example, with a button that adds the example to the script.
 fn details(state: &State, t: &Topic, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
     ui.label(

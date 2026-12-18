@@ -1,5 +1,6 @@
 use super::*;
 
+/// Pushes a format modal message, wrapped as a mock exam message, onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: FormatModalMsg) {
     out.push(Msg::MockExam(MockExamMsg::FormatModal(m)));
 }
@@ -37,6 +38,7 @@ pub fn draw(modal: &MockExamFormatModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
     footer_buttons(modal, ui, out);
 }
 
+/// Draws the row that chooses between proportions and exact counts and, for proportions, the total number of questions.
 pub(in super::super) fn mode_and_total_row(modal: &MockExamFormatModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal_wrapped(|ui| {
         ui.label("Mix by:");

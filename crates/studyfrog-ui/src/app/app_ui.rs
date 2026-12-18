@@ -26,6 +26,7 @@ pub fn app_ui(app: &mut StudyFrogApp, ui: &mut egui::Ui) {
     }
     let before = app.model.state.notice.clone();
     effects.extend(frame(&mut app.model, ui));
+    viewport::fit_start(app.start_size, ui.ctx());
     effects.extend(log_new(&before, &app.model.state));
     if let Some(shot) = app.shot.as_mut() {
         effects.extend(crate::app_shot::step(shot, &mut app.model, ui));

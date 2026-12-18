@@ -5,6 +5,7 @@ use crate::control_cmd::screens::{
     AchFilter, AchievementsCmd, AssistantCmd, FoldersCmd, MatchCmd, ScreenCmd, SettingsCmd,
 };
 
+/// Parses the achievements command: list, or filter with all, global or a stack folder.
 fn achievements(rest: &[String]) -> Result<AchievementsCmd, String> {
     match rest.first().map(String::as_str) {
         None | Some("list") => Ok(AchievementsCmd::List),
@@ -20,12 +21,14 @@ fn achievements(rest: &[String]) -> Result<AchievementsCmd, String> {
     }
 }
 
+/// Returns the stack folder argument at the given position, or reports that it is missing.
 fn stack_folder(rest: &[String], at: usize) -> Result<String, String> {
     rest.get(at)
         .cloned()
         .ok_or_else(|| "missing stack folder".to_owned())
 }
 
+/// Parses the assistant command: state, or send followed by the prompt text.
 fn assistant(rest: &[String]) -> Result<AssistantCmd, String> {
     match rest.first().map(String::as_str) {
         None | Some("state") => Ok(AssistantCmd::State),
@@ -40,6 +43,7 @@ fn assistant(rest: &[String]) -> Result<AssistantCmd, String> {
     }
 }
 
+/// Parses the settings command: reading, or setting the slow-answer option on or off.
 fn settings(rest: &[String]) -> Result<SettingsCmd, String> {
     match (
         rest.first().map(String::as_str),
@@ -52,6 +56,7 @@ fn settings(rest: &[String]) -> Result<SettingsCmd, String> {
     }
 }
 
+/// Parses the matching command: state or start.
 fn matching(rest: &[String]) -> Result<MatchCmd, String> {
     match rest.first().map(String::as_str) {
         None | Some("state") => Ok(MatchCmd::State),
@@ -60,6 +65,7 @@ fn matching(rest: &[String]) -> Result<MatchCmd, String> {
     }
 }
 
+/// Parses the folders command: list, or open followed by a path.
 fn folders(rest: &[String]) -> Result<FoldersCmd, String> {
     match rest.first().map(String::as_str) {
         None | Some("list") => Ok(FoldersCmd::List),

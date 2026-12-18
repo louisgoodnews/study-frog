@@ -14,7 +14,12 @@ use crate::view::{home_hero, kit};
 
 /// Draw the exam before it starts: the summary, the buttons that start, save or show the answers, then the
 /// questions. The buttons sit above the questions so Start stays in view on a short window.
-pub fn draw(ui: &mut egui::Ui, g: &Generated, m: &MockExamUi, out: &mut Vec<Msg>) {
+pub(in crate::view::mock_exam_view) fn draw(
+    ui: &mut egui::Ui,
+    g: &Generated,
+    m: &MockExamUi,
+    out: &mut Vec<Msg>,
+) {
     summary(ui, g, m);
     ui.add_space(8.0);
     buttons(ui, m, out);
@@ -84,6 +89,7 @@ fn question(ui: &mut egui::Ui, n: usize, q: &ExamQuestion) {
     options(ui, q);
 }
 
+/// Lists the options of a choice question, marked as single or multiple select; other formats list none.
 fn options(ui: &mut egui::Ui, q: &ExamQuestion) {
     let mark = match q.format {
         ExamItemFormat::SingleSelect => "( )",
@@ -95,6 +101,7 @@ fn options(ui: &mut egui::Ui, q: &ExamQuestion) {
     }
 }
 
+/// Draws the reference answers of the mock exam with the points each one should make.
 fn reference_answers(ui: &mut egui::Ui, g: &Generated) {
     let questions = all_questions(&g.exam);
     ui.label(RichText::new("Reference answers").strong());
@@ -105,7 +112,12 @@ fn reference_answers(ui: &mut egui::Ui, g: &Generated) {
     }
 }
 
-fn buttons(ui: &mut egui::Ui, m: &MockExamUi, out: &mut Vec<Msg>) {
+/// Draws the buttons that start the exam, save it as a note and show or hide the reference answers.
+pub(in crate::view::mock_exam_view) fn buttons(
+    ui: &mut egui::Ui,
+    m: &MockExamUi,
+    out: &mut Vec<Msg>,
+) {
     ui.horizontal(|ui| {
         if kit::primary_button(ui, "Start the exam")
             .on_hover_text(

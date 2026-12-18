@@ -13,6 +13,7 @@ use crate::control_reply::MAX_QUERY_ROWS;
 use crate::control_state::ulid;
 use crate::state::State;
 
+/// Converts one rating value to JSON: an integer stays a number and text stays a string.
 fn rating_json(v: &RatingValue) -> Value {
     match v {
         RatingValue::Int(n) => json!(n),
@@ -20,6 +21,7 @@ fn rating_json(v: &RatingValue) -> Value {
     }
 }
 
+/// Converts a map of ratings to a JSON object keyed by rating name.
 fn ratings_json(ratings: &BTreeMap<String, RatingValue>) -> Value {
     let map: Map<String, Value> = ratings
         .iter()
@@ -38,6 +40,7 @@ pub fn entry_json(e: &StoredDiaryEntry) -> Value {
     })
 }
 
+/// Returns a date as a year, month and day tuple, for ordering and comparing days.
 fn day_key(d: Date) -> (i32, u8, u8) {
     (d.year, d.month, d.day)
 }

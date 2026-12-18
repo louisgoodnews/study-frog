@@ -122,6 +122,7 @@ pub fn update(state: &mut State, msg: LibraryMsg) -> Vec<Effect> {
     }
 }
 
+/// Tells whether a library row belongs to the selection: a stack by its folder or its also-in title, the inbox when it has no stacks, and every row when nothing is selected.
 pub(in super::super) fn in_scope(row: &Row, selection: &Selection, stack_title: Option<&str>) -> bool {
     match selection {
         Selection::Stack(folder) => {

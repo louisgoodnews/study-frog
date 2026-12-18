@@ -1,5 +1,6 @@
 use super::*;
 
+/// Pushes a jobs message, wrapped as a console message, onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: JobsMsg) {
     out.push(Msg::Console(ConsoleMsg::Jobs(m)));
 }
@@ -21,6 +22,7 @@ pub fn draw(e: &JobsEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .show(ui, |ui| body(e, ui, out));
 }
 
+/// Draws the scheduled jobs editor: its heading with a Close button, the notes, the errors and one row for each job.
 pub(in super::super) fn body(e: &JobsEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
     ui.horizontal(|ui| {

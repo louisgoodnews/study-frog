@@ -1,5 +1,6 @@
 use super::*;
 
+/// Handles the pointer and wheel input on the canvas: zooms on scroll and finds the node under the pointer.
 pub(in super::super) fn handle_input(
     canvas: &CanvasState,
     resp: &egui::Response,
@@ -97,6 +98,7 @@ pub(in super::super) fn draw_status(canvas: &CanvasState, ui: &mut egui::Ui, out
     }
 }
 
+/// Returns the title shown for a canvas stack, or This stack when the stack has no folder.
 pub(in super::super) fn status_title(stack: &str) -> String {
     if stack.is_empty() {
         "This stack".to_owned()

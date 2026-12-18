@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the match tiles in rows of columns sized to the width, centred when there is room, with the gaps between them.
 pub(in super::super) fn draw_tile_grid(
     session: &MatchModeSession,
     ui: &mut egui::Ui,

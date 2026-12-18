@@ -51,6 +51,7 @@ pub fn play(model: &mut Model, name: &str) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Starts a focus session on the first stack of the test model, optionally in its finished state, and returns the effects it produced.
 pub(in super::super) fn focus(model: &mut Model, finished: bool) -> Vec<Effect> {
     use crate::focus_ui::{FocusMsg, msg};
     let first = model

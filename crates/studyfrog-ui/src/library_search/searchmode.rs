@@ -116,6 +116,7 @@ pub fn effective(state: &State) -> Result<Query, QueryError> {
     }
 }
 
+/// Switches the library search to query mode, printing the current fields as a query.
 pub(in super::super) fn to_query_mode(state: &mut State) {
     let q = standard_query(
         &state.browser.search,

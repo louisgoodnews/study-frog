@@ -37,6 +37,7 @@ pub(crate) fn turn(
     finish_request(state, outcome)
 }
 
+/// Builds the effect for a turn of the running classroom session with the chosen model, or fails when no session has started.
 pub(crate) fn turn_effect(
     state: &State,
     build: impl FnOnce(&ClassroomSession, Provider) -> Result<ClassroomEffect, String>,

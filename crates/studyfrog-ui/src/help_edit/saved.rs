@@ -1,5 +1,6 @@
 use super::*;
 
+/// Stores the user pages after a save, or records the problem the save reported.
 pub(in super::super) fn saved(state: &mut State, result: Result<Vec<UserPage>, String>) -> Vec<Effect> {
     let Some(edit) = state.help.edit.clone() else {
         return Vec::new();
@@ -23,6 +24,7 @@ pub(in super::super) fn saved(state: &mut State, result: Result<Vec<UserPage>, S
     Vec::new()
 }
 
+/// Asks to delete the current help page when it is a user page.
 pub(in super::super) fn delete(state: &mut State) -> Vec<Effect> {
     match current(&state.help) {
         PageRef::User(file) => vec![Effect::Help(HelpEffect::Delete(file))],
@@ -30,6 +32,7 @@ pub(in super::super) fn delete(state: &mut State) -> Vec<Effect> {
     }
 }
 
+/// Stores the user pages after a delete and moves to the first help page.
 pub(in super::super) fn deleted(state: &mut State, result: Result<Vec<UserPage>, String>) -> Vec<Effect> {
     match result {
         Ok(user) => {

@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the pane for one day: its heading, a button to write an entry for the day, and the entries recorded on it.
 pub(in super::super) fn day_entries_pane(state: &State, date: Date, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
     let day_entries = entries_for_date(&state.diary.entries, date);

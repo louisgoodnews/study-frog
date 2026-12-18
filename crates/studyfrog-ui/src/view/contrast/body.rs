@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the body of the contrast drill: the error, if any, and then the drill itself.
 pub(in super::super) fn body(c: &Contrast, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if let Some(e) = &c.error {
         ui.colored_label(ui.visuals().error_fg_color, e);

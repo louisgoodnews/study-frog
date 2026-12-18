@@ -44,6 +44,7 @@ pub fn draw_row(state: &State, row: &VisibleRow, ui: &mut egui::Ui, out: &mut Ve
     }
 }
 
+/// Draws a vertical guide line for each level of depth before a row's label.
 fn draw_indents(depth: usize, ui: &mut egui::Ui) {
     for _ in 0..depth {
         let (rect, _) = ui.allocate_exact_size(egui::vec2(16.0, 20.0), egui::Sense::hover());
@@ -53,6 +54,7 @@ fn draw_indents(depth: usize, ui: &mut egui::Ui) {
     }
 }
 
+/// Draws the button that opens or closes a folder row and sends the toggle.
 fn draw_chevron(row: &VisibleRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let icon = if row.expanded { "v" } else { ">" };
     let btn = ui
@@ -66,6 +68,7 @@ fn draw_chevron(row: &VisibleRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the small badge of a row: S or F for stacks and folders, and PDF, IMG or the extension for files.
 fn draw_badge(row: &VisibleRow, ui: &mut egui::Ui) {
     let palette = palette_of(ui);
     if row.is_folder {
@@ -90,6 +93,7 @@ fn draw_badge(row: &VisibleRow, ui: &mut egui::Ui) {
     }
 }
 
+/// Draws the text field that renames a row, sending edits, committing on Enter and cancelling on Escape.
 fn draw_rename_field(state: &State, row: &VisibleRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let mut text = state
         .folders
@@ -115,6 +119,7 @@ fn draw_rename_field(state: &State, row: &VisibleRow, ui: &mut egui::Ui, out: &m
     }
 }
 
+/// Draws the selectable label of a row: a click selects it, a double click opens it, and it has a context menu.
 fn draw_label(row: &VisibleRow, selected: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let resp = ui.selectable_label(selected, &row.display_name);
     resp.clone()

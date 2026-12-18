@@ -18,6 +18,7 @@ use crate::view::gradient_panel;
 /// The height of the headline panel, in points.
 const HEADER_HEIGHT: f32 = 64.0;
 
+/// Pushes a diary message onto the output.
 fn diary_msg(out: &mut Vec<Msg>, m: DiaryMsg) {
     out.push(Msg::Diary(m));
 }
@@ -54,6 +55,7 @@ fn headline(ui: &mut egui::Ui) {
     });
 }
 
+/// Draws the diary toolbar: the list and month-calendar view switch and the new-entry button.
 fn header_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         let list_sel = state.diary.view_mode == DiaryViewMode::List;

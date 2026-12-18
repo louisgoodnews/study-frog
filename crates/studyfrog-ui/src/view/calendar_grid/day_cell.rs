@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws one day cell of the month grid with its sessions and planned reviews for the scope, and returns its rectangle and any reviews dropped onto it.
 pub(in super::super) fn day_cell(
     state: &State,
     (day, scope): (Date, Option<Uid>),

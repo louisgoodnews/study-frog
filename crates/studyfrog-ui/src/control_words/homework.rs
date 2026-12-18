@@ -10,10 +10,12 @@ use studyfrog_md::ulid::parse_ulid;
 use crate::control_cmd::{HomeworkCmd, HomeworkNew};
 use crate::control_words_items::{flag, need, split_flags};
 
+/// Parses the ULID of a homework item, or reports that the text is not one.
 fn item_id(text: &str) -> Result<Uid, String> {
     parse_ulid(text).ok_or_else(|| format!("{text} is not an item id (a ULID)"))
 }
 
+/// Parses a homework tab word (all, active, due-today, overdue or completed), or reports the valid choices.
 fn tab_named(word: &str) -> Result<HomeworkTab, String> {
     Ok(match word {
         "all" => HomeworkTab::All,
@@ -29,6 +31,7 @@ fn tab_named(word: &str) -> Result<HomeworkTab, String> {
     })
 }
 
+/// Parses a homework priority word: low, medium or high.
 fn priority_named(word: &str) -> Result<HomeworkPriority, String> {
     Ok(match word {
         "low" => HomeworkPriority::Low,
@@ -38,6 +41,7 @@ fn priority_named(word: &str) -> Result<HomeworkPriority, String> {
     })
 }
 
+/// Parses a checklist step number, counted from 1.
 fn step(text: &str) -> Result<usize, String> {
     text.parse::<usize>()
         .ok()

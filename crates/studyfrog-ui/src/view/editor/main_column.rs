@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the main column of the editor: the headline, the title field, and one Markdown editor card for each field.
 pub(in super::super) fn main_column(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     headline(e, ui);
     let title = ui.label(RichText::new("Title").color(palette_of(ui).text_weak));

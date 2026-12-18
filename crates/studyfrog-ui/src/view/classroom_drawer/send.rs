@@ -1,5 +1,6 @@
 use super::*;
 
+/// Pushes a classroom message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: ClassroomMsg) {
     out.push(Msg::Classroom(m));
 }

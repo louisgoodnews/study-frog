@@ -1,5 +1,6 @@
 use super::*;
 
+/// Returns the focus timer label: Focus, Paused or Break, with the time remaining.
 pub(in super::super) fn label(state: &State) -> String {
     let f = &state.recall.focus;
     if ft::is_idle(f) {
@@ -22,6 +23,7 @@ pub(in super::super) fn tip(state: &State) -> String {
     }
 }
 
+/// Returns the title of the stack with the given folder, or nothing when there is no vault or stack.
 pub(in super::super) fn stack_title<'a>(state: &'a State, folder: &str) -> Option<&'a str> {
     let v = state.vault.as_ref()?;
     v.overview
@@ -55,6 +57,7 @@ pub fn pill(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     r.on_hover_text(tip(state));
 }
 
+/// Draws the focus timer controls: start, pause or resume, skip the break and reset the timer.
 pub(in super::super) fn controls(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let f = &state.recall.focus;
     ui.horizontal(|ui| {
@@ -90,6 +93,7 @@ pub(in super::super) fn controls(state: &State, ui: &mut egui::Ui, out: &mut Vec
     });
 }
 
+/// Draws the focus presets and the custom work and break durations, sending the chosen preset.
 pub(in super::super) fn presets(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = state.recall.focus.preset;
     ui.horizontal(|ui| {

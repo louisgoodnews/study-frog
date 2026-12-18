@@ -1,5 +1,6 @@
 use super::*;
 
+/// Saves the current library search as a named filter, or reports that the name is empty.
 pub(in super::super) fn save_current(state: &mut State) -> Vec<Effect> {
     let name = state.library.filter_name.trim().to_owned();
     let query = match state.library.search.mode {

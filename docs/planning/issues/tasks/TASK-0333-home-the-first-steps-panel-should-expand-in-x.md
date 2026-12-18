@@ -2,8 +2,8 @@
 id: TASK-0333
 type: task
 title: "Home: the 'first steps' panel should expand in X"
-status: in-progress
-resolution: null
+status: dropped
+resolution: wont-do
 priority: medium
 story: null
 milestone: null
@@ -12,11 +12,11 @@ blocks: []
 relates_to: []
 duplicate_of: null
 references: []
-commits: []
+commits: [47682c2f]
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-10
+updated: 2026-12-17
 ---
 
 # TASK-0333: Home: the 'first steps' panel should expand in X
@@ -40,4 +40,4 @@ Area: `crates/studyfrog-ui/src/view/home*`. Use the same full-width layout as TA
 
 ## Resolution
 
-When closed: what was delivered, with links to commits or PRs. When dropped: why.
+Closed as won't do by the owner (2026-12-17). The indent fix is merged (commit 47682c2f, merge a47b759b): the tour sentence starts under the title. The screenshots were taken at the wrong window sizes, so the 1600 px check is not on record. No further work is planned under this item.

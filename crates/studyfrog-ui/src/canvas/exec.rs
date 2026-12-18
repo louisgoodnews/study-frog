@@ -36,6 +36,7 @@ pub fn load_canvas(root: &Path, stack: &str) -> Result<Option<CanvasDoc>, Servic
     }
 }
 
+/// Parses the canvas file text, turning a parse failure into an error that says the file was left unchanged.
 fn parse(path: &Path, text: &str) -> Result<CanvasDoc, ServiceError> {
     parse_canvas_toml(text).map_err(|e| {
         ServiceError::Invalid(format!(
@@ -76,6 +77,7 @@ fn read_prior(path: &Path) -> Result<Option<String>, ServiceError> {
     }
 }
 
+/// Returns the path of a stack's canvas file, relative to the vault root.
 fn rel(stack: &str) -> String {
     Path::new(stack)
         .join(CANVAS_FILE)
@@ -83,6 +85,7 @@ fn rel(stack: &str) -> String {
         .into_owned()
 }
 
+/// Records an undo entry holding the folder snapshot, with a fresh id and the current time.
 fn keep_undo(
     root: &Path,
     label: &str,
@@ -115,6 +118,7 @@ pub fn run(w: &mut Worker, effect: CanvasEffect, now_ns: i64) -> Vec<Msg> {
     }
 }
 
+/// Returns the undo label for a canvas change, naming the stack when there is one.
 fn label(stack: &str) -> String {
     if stack.is_empty() {
         "Changed the canvas".to_owned()
@@ -123,6 +127,7 @@ fn label(stack: &str) -> String {
     }
 }
 
+/// Chooses the stack to show and loads its canvas, returning the loaded message.
 fn open(root: &Path, preferred: Option<String>, stacks: &[String]) -> Vec<Msg> {
     let Some(stack) = choose(root, preferred, stacks) else {
         return Vec::new();

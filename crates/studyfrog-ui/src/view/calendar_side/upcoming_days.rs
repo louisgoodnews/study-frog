@@ -1,11 +1,14 @@
 use super::*;
 
+/// How many days ahead the calendar sidebar lists upcoming occurrences.
 pub(in super::super) const UPCOMING_DAYS: i64 = 14;
 
+/// Pushes a planner message onto the output.
 pub(in super::super) fn plan(out: &mut Vec<Msg>, m: PlanMsg) {
     out.push(Msg::Plan(m));
 }
 
+/// Returns the title of the stack with the given id, when the vault has it.
 pub(in super::super) fn stack_title(state: &State, uid: Option<Uid>) -> Option<String> {
     let uid = uid?;
     let v = state.vault.as_ref()?;
@@ -63,6 +66,7 @@ pub(in super::super) fn side(state: &State, scope: Option<Uid>, ui: &mut egui::U
     upcoming(state, scope, ui);
 }
 
+/// Draws the list of upcoming occurrences within the next days, for the given scope.
 pub(in super::super) fn upcoming(state: &State, scope: Option<Uid>, ui: &mut egui::Ui) {
     let p = &state.planner;
     let pal = palette_of(ui);

@@ -12,6 +12,7 @@ pub fn effect(e: RecallEffect) -> Effect {
     Effect::Library(LibraryEffect::Recall(e))
 }
 
+/// Shows a notice of the given kind with the text.
 pub(crate) fn notice(state: &mut State, kind: NoticeKind, text: String) {
     state.notice = Some(Notice { kind, text });
 }
@@ -34,6 +35,7 @@ pub fn update(state: &mut State, msg: RecallMsg) -> Vec<Effect> {
     }
 }
 
+/// Clears the extract panel, marks it busy for the note, and starts planning the extraction of the body.
 fn preview(state: &mut State, note: studyfrog_core::uid::Uid, body: String) -> Vec<Effect> {
     let panel = &mut state.recall.extract;
     *panel = Default::default();
@@ -42,6 +44,7 @@ fn preview(state: &mut State, note: studyfrog_core::uid::Uid, body: String) -> V
     vec![effect(RecallEffect::PlanExtract(note, body))]
 }
 
+/// Stores the sync plan for the current note, or the error when planning failed, and clears the busy flag.
 fn planned(
     state: &mut State,
     r: Result<Box<studyfrog_service::inline_sync::SyncPlan>, String>,
@@ -56,6 +59,7 @@ fn planned(
     Vec::new()
 }
 
+/// Starts applying the stored sync plan when the panel is not busy.
 fn sync(state: &mut State) -> Vec<Effect> {
     let panel = &mut state.recall.extract;
     match (&panel.plan, panel.busy) {
@@ -67,6 +71,7 @@ fn sync(state: &mut State) -> Vec<Effect> {
     }
 }
 
+/// Handles the outcome of a sync: on success it records the created and updated counts and reloads, on failure it shows the error.
 fn synced(
     state: &mut State,
     r: Result<Box<studyfrog_service::inline_sync::SyncOutcome>, String>,
@@ -95,6 +100,7 @@ fn synced(
     }
 }
 
+/// Starts creating an image-occlusion card in the folder for the image, or shows an error when no stack is chosen.
 fn occlusion_card(state: &mut State, folder: String, image: String) -> Vec<Effect> {
     if folder.is_empty() {
         let text = "Choose the stack for it first (Stack, above).".to_owned();
@@ -104,6 +110,7 @@ fn occlusion_card(state: &mut State, folder: String, image: String) -> Vec<Effec
     vec![effect(RecallEffect::CreateOcclusion(folder, image))]
 }
 
+/// The result of making an item: the updated vault info with the created item, or an error message.
 type Made = Result<
     Box<(
         crate::state::VaultInfo,
@@ -112,6 +119,7 @@ type Made = Result<
     String,
 >;
 
+/// Handles the outcome of making an occlusion card: it stores the vault and reports success, then opens the new item when it has an id.
 fn occlusion_made(state: &mut State, r: Made) -> Vec<Effect> {
     match r {
         Ok(made) => {

@@ -41,6 +41,7 @@ pub struct GraphState {
     pub hovered: Option<usize>,
 }
 
+/// Builds the graph view state from a link graph, seeding its layout and keeping the section and view of the previous state.
 pub(in super::super) fn graph_state(graph: LinkGraph, seed: u64, previous: Option<&GraphState>) -> GraphState {
     let params = params_default();
     let n = graph.nodes.len();
@@ -125,6 +126,7 @@ pub fn apply(state: &mut State, msg: MsgGraph) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Runs a change on the loaded graph when there is one, and does nothing otherwise.
 pub(in super::super) fn with_graph(state: &mut State, f: impl FnOnce(&mut GraphState)) {
     if let Some(g) = state.graph.as_mut() {
         f(g);

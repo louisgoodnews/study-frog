@@ -1,5 +1,6 @@
 use super::*;
 
+/// Pushes a diary message onto the output.
 pub(in super::super) fn diary_msg(out: &mut Vec<Msg>, m: DiaryMsg) {
     out.push(Msg::Diary(m));
 }
@@ -13,6 +14,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     custom_scales_section(state, ui, out);
 }
 
+/// Draws the Home screen reminder section of the diary settings.
 pub(in super::super) fn home_hint_section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     crate::view::kit::section(ui, "Home screen reminder");
     crate::view::kit::card(ui, |ui| {
@@ -31,6 +33,7 @@ pub(in super::super) fn home_hint_section(state: &State, ui: &mut egui::Ui, out:
     });
 }
 
+/// Draws the section that lists the standard rating scales.
 pub(in super::super) fn standard_scales_section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     crate::view::kit::section(ui, "Standard rating scales");
     ui.weak("Select which of the 13 standard self-assessment scales appear in the entry form.");
@@ -73,6 +76,7 @@ pub(in super::super) fn standard_scales_section(state: &State, ui: &mut egui::Ui
     });
 }
 
+/// Draws the section that lists the user-defined custom scales.
 pub(in super::super) fn custom_scales_section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     crate::view::kit::section(ui, "User-defined custom scales");
     ui.weak("Track personal factors like caffeine, environment, or physical posture.");

@@ -7,6 +7,7 @@ use crate::effect::Effect;
 use crate::msg::{DraftField, Msg};
 use crate::state::{Browser, CardDraft, ItemRow, Notice, NoticeKind, Selection, State};
 
+/// Builds an error notice carrying the given text.
 fn error(text: impl Into<String>) -> Option<Notice> {
     Some(Notice {
         kind: NoticeKind::Error,
@@ -83,6 +84,7 @@ pub(crate) fn apply(state: &mut State, msg: Msg) -> Vec<Effect> {
     }
 }
 
+/// Writes new text into the title, front or back field of the card draft.
 fn edit_draft(b: &mut Browser, field: DraftField, text: String) {
     match field {
         DraftField::Title => b.draft.title = text,
@@ -91,6 +93,7 @@ fn edit_draft(b: &mut Browser, field: DraftField, text: String) {
     }
 }
 
+/// Switches the browser to the given selection, clearing the item list and search, and reloads the items.
 fn select(state: &mut State, sel: Selection) -> Vec<Effect> {
     state.browser.selection = sel.clone();
     state.browser.items = Vec::new();
@@ -98,6 +101,7 @@ fn select(state: &mut State, sel: Selection) -> Vec<Effect> {
     reload(&sel)
 }
 
+/// Stores the listed items, or sets an error notice when listing failed.
 fn items_loaded(state: &mut State, result: Result<Vec<ItemRow>, String>) {
     match result {
         Ok(items) => state.browser.items = items,
@@ -105,6 +109,7 @@ fn items_loaded(state: &mut State, result: Result<Vec<ItemRow>, String>) {
     }
 }
 
+/// Validates the card draft against the open stack and returns the effect that creates the card.
 fn add_card(state: &mut State) -> Vec<Effect> {
     let Selection::Stack(folder) = &state.browser.selection else {
         state.notice = error("Open a stack first.");
@@ -125,6 +130,7 @@ fn add_card(state: &mut State) -> Vec<Effect> {
     vec![effect]
 }
 
+/// Handles the outcome of creating a card: on success it clears the draft and reloads, on failure it shows the error.
 fn created(state: &mut State, result: Result<crate::state::VaultInfo, String>) -> Vec<Effect> {
     match result {
         Ok(info) => {

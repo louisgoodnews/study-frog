@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the submit button before the answer is revealed, and the feedback and next actions after it.
 pub(in super::super) fn render_actions(
     ui: &mut egui::Ui,
     state: &mut McqState,
@@ -48,6 +49,7 @@ pub(in super::super) fn render_actions(
     }
 }
 
+/// Draws the exam report with the score, whether it passed, and a button to restart the exam.
 pub(in super::super) fn render_report(ui: &mut egui::Ui, state: &mut McqState, p: &Palette) {
     kit::card(ui, |ui| {
         ui.set_width(ui.available_width());

@@ -17,8 +17,10 @@ use crate::homework_msg::HomeworkMsg;
 use crate::homework_msg::{HomeworkEffect, HomeworkResult};
 use crate::msg::Msg;
 
+/// The error text used when a homework action runs while no vault is open.
 const NO_VAULT: &str = "no vault is open";
 
+/// Converts a nanosecond timestamp into the local civil time.
 fn clock(now_ns: i64) -> LocalTime {
     let now = UnixMs(now_ns / 1_000_000);
     utc_to_local(now, local_offset_minutes(now))
@@ -38,6 +40,7 @@ fn run(
     }
 }
 
+/// Saves a homework item in the open vault, keeping an existing id or giving a new item a fresh one.
 fn save(
     w: &mut Worker,
     existing: Option<studyfrog_core::uid::Uid>,

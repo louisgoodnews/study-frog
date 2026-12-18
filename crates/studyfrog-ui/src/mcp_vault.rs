@@ -22,6 +22,7 @@ pub struct VaultCtx {
     pub policy: McpPolicy,
 }
 
+/// The number of milliseconds in one day.
 pub(crate) const MS_PER_DAY: i64 = 86_400_000;
 
 /// The annotations of a tool that only reads.

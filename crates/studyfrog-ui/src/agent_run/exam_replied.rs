@@ -1,5 +1,6 @@
 use super::*;
 
+/// Stores the exam reply, or the error the provider reported.
 pub(crate) fn exam_replied(state: &mut State, result: Result<String, String>) -> Vec<Effect> {
     let text = match result {
         Ok(t) => t,

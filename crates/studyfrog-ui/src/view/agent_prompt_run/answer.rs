@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the assistant's answer to the prompt run as selectable text.
 pub(in super::super) fn answer(text: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.label(RichText::new("The assistant's answer").strong());
     egui::ScrollArea::vertical()
@@ -41,6 +42,7 @@ pub fn run(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Draws the prompt run section of the agent view.
 pub(in super::super) fn section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let run = &state.prompt_run;
     ui.label(

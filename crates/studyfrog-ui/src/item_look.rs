@@ -31,6 +31,7 @@ pub fn tint_share(dark: bool) -> f32 {
 /// The contrast (WCAG 2) a tint must leave text: the 4.5 normal text needs.
 pub const MIN_CONTRAST: f32 = 4.5;
 
+/// Converts one 8-bit sRGB channel to linear light.
 fn linear(c: u8) -> f32 {
     let v = f32::from(c) / 255.0;
     if v <= 0.040_45 {
@@ -51,6 +52,7 @@ pub fn contrast(a: Color32, b: Color32) -> f32 {
     (x.max(y) + 0.05) / (x.min(y) + 0.05)
 }
 
+/// Blends a colour into the surface colour by the given share, mixing in the OKLab colour space.
 fn mix(surface: Color32, [r, g, b]: [u8; 3], share: f32) -> Color32 {
     crate::color_science::mix_oklab(surface, Color32::from_rgb(r, g, b), share)
 }

@@ -50,6 +50,7 @@ pub fn loaded(state: &mut State, result: Result<Vec<Notification>, String>) -> V
     effects
 }
 
+/// Returns the effect that stores a notification change when notifications are saved, or no effects otherwise.
 pub(in super::super) fn stored(state: &State, op: NotifyEffect) -> Vec<Effect> {
     if persisting(state) {
         vec![Effect::Notifications(op)]

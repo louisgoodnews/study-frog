@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws one folder tile with its icon and name, highlighted when selected, with the rename box while it is being renamed.
 pub(in super::super) fn draw_tile(
     state: &State,
     entry: &FolderEntry,
@@ -100,6 +101,7 @@ pub(in super::super) fn draw_tile(
     }
 }
 
+/// Draws the rename field under a tile, sending edits, committing on Enter and cancelling on Escape.
 pub(in super::super) fn draw_rename_box(state: &State, label: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let mut text = state
         .folders
@@ -120,6 +122,7 @@ pub(in super::super) fn draw_rename_box(state: &State, label: &str, ui: &mut egu
     }
 }
 
+/// Builds the visible tree row for a folder entry under the given label, shown collapsed.
 pub(in super::super) fn visible_row_for(entry: &FolderEntry, label: &str) -> VisibleRow {
     VisibleRow {
         rel_path: entry.rel_path.clone(),

@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the review of an assistant proposal: its summary, the rejected notes, and each change with a checkbox to accept it.
 pub(in super::super) fn review(r: &crate::agent_types::Reviewing, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let weak = palette_of(ui).text_weak;
     kit::section(ui, "Proposal");

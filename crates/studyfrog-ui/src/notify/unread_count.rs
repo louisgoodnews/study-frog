@@ -19,6 +19,7 @@ pub fn visible(list: &[Notification], filter: NotifyFilter) -> Vec<&Notification
     shown
 }
 
+/// Returns the local calendar date of a millisecond timestamp at the given UTC offset.
 pub(in super::super) fn local_date(at_ms: i64, offset_minutes: i32) -> Date {
     utc_to_local(UnixMs(at_ms), offset_minutes).date
 }
@@ -51,6 +52,7 @@ pub fn by_day<'a>(
         .collect()
 }
 
+/// Tells whether notifications are saved to the vault, which needs an open vault and loaded notifications.
 pub(in super::super) fn persisting(state: &State) -> bool {
     state.chrome.notify_vault.is_some() && state.chrome.notify_loaded
 }

@@ -113,12 +113,14 @@ pub enum ConsoleMsg {
     Exported(Result<String, String>),
 }
 
+/// Appends an entry to the console output, dropping the oldest entries beyond the maximum.
 pub(in super::super) fn push(c: &mut ConsoleState, e: Entry) {
     c.entries.push(e);
     let over = c.entries.len().saturating_sub(MAX_ENTRIES);
     c.entries.drain(..over);
 }
 
+/// Moves through the command history, older or newer, and fills the input with the entry reached, clearing it past the newest.
 pub(in super::super) fn step_history(c: &mut ConsoleState, older: bool) {
     let n = c.history.len();
     let at = match (c.history_at, older) {

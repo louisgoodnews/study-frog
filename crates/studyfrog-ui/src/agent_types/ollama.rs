@@ -84,6 +84,7 @@ pub fn apply(state: &mut State, msg: OllamaMsg) -> Vec<Effect> {
     effects.into_iter().map(Effect::Agent).collect()
 }
 
+/// Starts testing the named local model, unless a test is already running or the name is blank.
 fn choose(state: &mut State, name: String) -> Vec<AgentEffect> {
     let p = &mut state.agent.ollama;
     if p.testing.is_some() || name.trim().is_empty() {
@@ -95,6 +96,7 @@ fn choose(state: &mut State, name: String) -> Vec<AgentEffect> {
     vec![AgentEffect::TestLocalModel(name)]
 }
 
+/// Stores the outcome of a local model test; on success it asks for the model to be saved as the local one.
 fn tested(state: &mut State, name: String, result: Result<String, String>) -> Vec<AgentEffect> {
     let ok = result.is_ok();
     let p = &mut state.agent.ollama;
@@ -107,6 +109,7 @@ fn tested(state: &mut State, name: String, result: Result<String, String>) -> Ve
     }
 }
 
+/// Applies the result of saving the local model: on success it selects the local connection, otherwise it records the error.
 fn local_set(state: &mut State, result: Result<Connections, String>) {
     match result {
         Ok(c) => {

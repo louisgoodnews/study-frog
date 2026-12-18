@@ -8,6 +8,7 @@ pub fn update(state: &mut State, msg: ClassroomMsg) -> Vec<Effect> {
     apply(state, msg)
 }
 
+/// Applies one classroom message to the state and returns the effects it needs.
 pub(in super::super) fn apply(state: &mut State, msg: ClassroomMsg) -> Vec<Effect> {
     match msg {
         ClassroomMsg::Section(section) => {
@@ -98,6 +99,7 @@ pub(in super::super) fn start(state: &mut State) -> Vec<Effect> {
     finish_request(state, outcome)
 }
 
+/// Builds the effect that starts a classroom session from the chosen sources, participants and model, titled Classroom when no title was given; it fails when no source is chosen.
 pub(in super::super) fn start_effect(state: &State) -> Result<ClassroomEffect, String> {
     if state.classroom.sources.is_empty() {
         return Err("Choose at least one stack or PDF to teach from.".to_owned());

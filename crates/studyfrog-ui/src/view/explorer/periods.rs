@@ -1,19 +1,23 @@
 use super::*;
 
+/// The time periods the explorer offers, with their labels.
 pub(in super::super) const PERIODS: [(Period, &str); 3] = [
     (Period::All, "All time"),
     (Period::Days(30), "Last 30 days"),
     (Period::Days(7), "Last 7 days"),
 ];
 
+/// Pushes an explorer message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: ExplorerMsg) {
     out.push(Msg::Explorer(m));
 }
 
+/// Formats a duration in milliseconds as seconds with one decimal place.
 pub(in super::super) fn seconds(ms: u32) -> String {
     format!("{:.1} s", f64::from(ms) / 1000.0)
 }
 
+/// Formats a duration in milliseconds as seconds below 90 seconds, and as whole minutes above that.
 pub(in super::super) fn minutes(ms: u64) -> String {
     match ms / 1000 {
         s if s < 90 => format!("{s} s"),
@@ -21,11 +25,13 @@ pub(in super::super) fn minutes(ms: u64) -> String {
     }
 }
 
+/// Formats an optional timestamp as its calendar date, or a dash when it is absent.
 pub(in super::super) fn day_of(ms: Option<i64>) -> String {
     ms.and_then(|t| format_rfc3339(studyfrog_core::time::UnixMs(t)))
         .map_or("-".to_owned(), |t| t[..10].to_owned())
 }
 
+/// Formats the share of good or easy answers as a percentage, or a dash when it is unknown.
 pub(in super::super) fn percent(p: &Perf) -> String {
     success_percent(p).map_or("-".to_owned(), |v| format!("{v} %"))
 }
@@ -57,6 +63,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
 }
 
+/// Draws the breadcrumb trail of the explorer, with a link to every part except the last.
 pub(in super::super) fn crumbs(e: &Explorer, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal_wrapped(|ui| {
         let last = e.crumbs.len().saturating_sub(1);
@@ -81,6 +88,7 @@ pub(in super::super) fn crumbs(e: &Explorer, ui: &mut egui::Ui, out: &mut Vec<Ms
     });
 }
 
+/// Draws the period buttons of the explorer and sends the chosen period.
 pub(in super::super) fn periods(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         for (p, label) in PERIODS {
@@ -93,6 +101,7 @@ pub(in super::super) fn periods(state: &State, ui: &mut egui::Ui, out: &mut Vec<
     });
 }
 
+/// Draws the buttons and the history for the item the explorer shows.
 pub(in super::super) fn item_history(e: &Explorer, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Scope::Item(uid) = &e.scope else { return };
     ui.add_space(8.0);

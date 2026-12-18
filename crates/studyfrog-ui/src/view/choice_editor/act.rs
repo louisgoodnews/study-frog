@@ -8,6 +8,7 @@ pub(in super::super) enum Act {
     Add,
 }
 
+/// Pushes an editor edit onto the output.
 pub(in super::super) fn edit(out: &mut Vec<Msg>, action: EditAction) {
     out.push(Msg::Editor(MsgEditor::Edit(action)));
 }

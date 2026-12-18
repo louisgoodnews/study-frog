@@ -1,22 +1,28 @@
 use super::*;
 
+/// The first hour shown in the week grid.
 pub(in super::super) const START_HOUR: u16 = 6;
 
+/// The hour at which the week grid ends.
 pub(in super::super) const END_HOUR: u16 = 22;
 
+/// The height of one hour row of the week grid, in points.
 pub(in super::super) const ROW_HEIGHT: f32 = 42.0;
 
+/// The width of the time column at the left of the week grid, in points.
 pub(in super::super) const TIME_COL_WIDTH: f32 = 50.0;
 
 /// The room the vertical scroll bar takes at the right edge of the hourly grid.
 pub(in super::super) const SCROLL_BAR_ROOM: f32 = 16.0;
 
+/// Returns the seven days, starting from Monday, of the week that contains the selected day.
 pub(in super::super) fn week_days(selected: Date) -> [Date; 7] {
     let offset = i64::from(weekday_index(weekday(selected)));
     let monday = add_days(selected, -offset);
     std::array::from_fn(|i| add_days(monday, i as i64))
 }
 
+/// Returns the three-letter name of a weekday index, where Monday is zero.
 pub(in super::super) fn weekday_name(idx: usize) -> &'static str {
     match idx {
         0 => "Mon",
@@ -34,6 +40,7 @@ pub fn draw(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<
     home_hero::card(ui, |ui| grid(state, scope, ui, out));
 }
 
+/// Draws the week grid: the header row with the day names, then the hour rows with their events.
 pub(in super::super) fn grid(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = &state.planner;
     let pal = palette_of(ui);
@@ -98,6 +105,7 @@ pub(in super::super) fn grid(state: &State, scope: Option<Uid>, ui: &mut egui::U
         });
 }
 
+/// The shared inputs for drawing an hour row of the week grid: the state and scope, the days, the column width and the occurrences.
 pub(in super::super) struct WeekRowParams<'a> {
     pub(super) state: &'a State,
     pub(super) scope: Option<Uid>,

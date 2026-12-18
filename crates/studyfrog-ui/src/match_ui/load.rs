@@ -9,6 +9,7 @@ use studyfrog_service::match_pairs::{MatchFilter, sample_match_round};
 use crate::match_ui::{MatchUiState, debrief, empty_match_ui};
 use crate::state::State;
 
+/// Deals a new round from the pool of pairs or entries, seeded so that each round differs, and starts a fresh session for it.
 pub(crate) fn deal_from_pool(ms: &mut MatchUiState, now_ms: u32, seed: u64) {
     debrief::reset_round_tracking(ms);
     ms.round_seq = ms.round_seq.wrapping_add(1);
@@ -37,6 +38,7 @@ pub(crate) fn deal_from_pool(ms: &mut MatchUiState, now_ms: u32, seed: u64) {
     ms.pairs_source = round;
 }
 
+/// Applies a loaded pair pool: on success it stores the pool and deals a round, on failure it clears the round and records the error.
 pub(crate) fn apply_pairs_loaded(
     state: &mut State,
     res: Result<Vec<(String, String)>, String>,
@@ -65,6 +67,7 @@ pub(crate) fn apply_pairs_loaded(
     }
 }
 
+/// Applies loaded match entries: on success it stores them and deals a round, on failure it clears the round and records the error.
 pub(crate) fn apply_entries_loaded(
     state: &mut State,
     res: Result<Vec<MatchPairEntry>, String>,

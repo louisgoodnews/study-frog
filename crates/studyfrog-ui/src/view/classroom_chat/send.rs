@@ -1,5 +1,6 @@
 use super::*;
 
+/// Pushes a classroom message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: ClassroomMsg) {
     out.push(Msg::Classroom(m));
 }
@@ -29,6 +30,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     composer(&state.classroom.input, busy, ui, out);
 }
 
+/// Draws the scrolling transcript of the lecture with its turns, or a waiting note while the model answers.
 pub(in super::super) fn transcript(state: &State, session: &ClassroomSession, ui: &mut egui::Ui) {
     let pal = palette_of(ui);
     let height = (ui.available_height() - 170.0).max(160.0);
@@ -82,6 +84,7 @@ pub(in super::super) struct RoleStyle {
     pub(super) fill: Color32,
 }
 
+/// Returns the label, accessibility name and colours of a participant's role in the transcript.
 pub(in super::super) fn role_style(who: Option<&Participant>, pal: &Palette) -> RoleStyle {
     let (text, access, color, fill) = match who {
         Some(Participant::Teacher { .. }) => ("Teacher", "Teacher role", pal.accent, pal.surface),

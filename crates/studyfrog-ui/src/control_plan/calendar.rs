@@ -39,6 +39,7 @@ fn session_add(s: &SessionAdd, open: Vec<Msg>) -> Plan {
     phases
 }
 
+/// Wraps a form edit as a plan message for the calendar form.
 fn form(edit: FormEdit) -> Msg {
     Msg::Plan(PlanMsg::Form(edit))
 }

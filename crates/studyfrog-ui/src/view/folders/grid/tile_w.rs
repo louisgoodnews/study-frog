@@ -1,11 +1,15 @@
 use super::*;
 
+/// The width of a folder tile in the grid, in points.
 pub(in super::super) const TILE_W: f32 = 128.0;
 
+/// The height of a folder tile in the grid, in points.
 pub(in super::super) const TILE_H: f32 = 116.0;
 
+/// The space between folder tiles in the grid, in points.
 pub(in super::super) const GAP: f32 = 10.0;
 
+/// Returns the folder entries to show: the saved list, or the entries built from the vault while that list is empty.
 pub(in super::super) fn effective_entries(state: &State) -> Vec<FolderEntry> {
     if state.folders.entries.is_empty()
         && let Some(v) = &state.vault

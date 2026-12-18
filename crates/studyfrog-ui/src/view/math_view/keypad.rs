@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the keypad that types into the active working row.
 pub(in super::super) fn keypad(ui: &mut egui::Ui, d: &MathDrill, out: &mut Vec<Msg>) {
     ui.add_space(6.0);
     ui.label(format!("Keypad types into: {}", STEP_LABELS[d.active]));
@@ -17,6 +18,7 @@ pub(in super::super) fn keypad(ui: &mut egui::Ui, d: &MathDrill, out: &mut Vec<M
     }
 }
 
+/// Draws the feedback card for an answer: whether it is correct, which row to check, and the diagnosis.
 pub(in super::super) fn feedback(ui: &mut egui::Ui, d: &MathDrill, pal: &crate::theme::Palette) {
     let Some(f) = &d.feedback else {
         return;
@@ -49,6 +51,7 @@ pub(in super::super) fn feedback(ui: &mut egui::Ui, d: &MathDrill, pal: &crate::
         });
 }
 
+/// Draws the full worked solution: the value of each step and the score.
 pub(in super::super) fn solution(ui: &mut egui::Ui, d: &MathDrill, trace: &[TraceStep]) {
     ui.add_space(8.0);
     ui.label(egui::RichText::new("Full solution").strong());
@@ -79,6 +82,7 @@ pub(in super::super) fn score(ui: &mut egui::Ui, d: &MathDrill, trace: &[TraceSt
     ));
 }
 
+/// Formats a value to three decimal places.
 pub(in super::super) fn fmt(x: f64) -> String {
     format!("{x:.3}")
 }

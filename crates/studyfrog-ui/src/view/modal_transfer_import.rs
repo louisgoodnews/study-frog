@@ -12,6 +12,7 @@ use crate::view::widgets::text_field;
 mod transfer_tabs;
 use transfer_tabs::Pane;
 
+/// Pushes a transfer message, wrapped as a library message, onto the output.
 fn send(out: &mut Vec<Msg>, m: TransferMsg) {
     out.push(Msg::Library(crate::library_ui::LibraryMsg::Transfer(m)));
 }

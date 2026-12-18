@@ -16,10 +16,13 @@ use crate::state::State;
 use crate::theme::palette_of;
 use crate::view::{home_hero, kit};
 
+/// The placeholder text of the console command line, listing example commands.
 const HINT: &str = "Type a control command (e.g., `query type = card`, `state`, `logs`, `help`)";
 
+/// The one-line description of the console for its header.
 const DESCRIPTION: &str = "Execute control commands or develop automated FrogScript pipelines with reactive triggers and dedicated stdout/stderr streams.";
 
+/// Draws the console command line, emits edits and submits on Enter, and moves through the history with the arrow keys.
 fn singleline_input(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let c = &state.console;
     let mut text = c.input.clone();
@@ -47,6 +50,7 @@ fn singleline_input(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the FrogScript editor tab bar with its tabs, close and new-tab buttons, and the run and save buttons.
 fn studio_tab_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let studio = &state.console.studio;
     ui.horizontal_wrapped(|ui| {

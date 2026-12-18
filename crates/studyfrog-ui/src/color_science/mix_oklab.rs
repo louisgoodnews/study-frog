@@ -18,6 +18,7 @@ pub fn apca_y(c: Color32) -> f64 {
     0.212_672_9 * ch(c.r()) + 0.715_152_2 * ch(c.g()) + 0.072_175 * ch(c.b())
 }
 
+/// Lifts a luminance below the black threshold so that dark colours keep a smooth curve.
 pub(in super::super) fn soft_clamp(y: f64) -> f64 {
     const BLACK_THRESHOLD: f64 = 0.022;
     if y < BLACK_THRESHOLD {

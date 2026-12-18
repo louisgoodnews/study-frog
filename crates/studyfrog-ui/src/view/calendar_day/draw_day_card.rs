@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the card of one event in the day view with its kind, title, time span, duration and stack.
 pub(in super::super) fn draw_day_card(
     state: &State,
     s: &Session,

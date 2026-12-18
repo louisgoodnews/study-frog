@@ -1,5 +1,6 @@
 use super::*;
 
+/// The English month names, from January to December.
 pub(in super::super) const MONTHS: [&str; 12] = [
     "January",
     "February",
@@ -15,10 +16,13 @@ pub(in super::super) const MONTHS: [&str; 12] = [
     "December",
 ];
 
+/// The weekday abbreviations, starting with Monday.
 pub(in super::super) const DAY_NAMES: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
+/// The number of event chips shown in one day cell before the rest are left out.
 pub(in super::super) const CHIPS: usize = 3;
 
+/// Pushes a plan message onto the output.
 pub(in super::super) fn plan(out: &mut Vec<Msg>, m: PlanMsg) {
     out.push(Msg::Plan(m));
 }
@@ -40,6 +44,7 @@ pub(in super::super) fn month_label(state: &State) -> String {
     format!("{} {}", MONTHS[usize::from(m.1) - 1], m.0)
 }
 
+/// Draws the month grid of the calendar with its navigation and day cells, for the whole calendar or for one stack.
 pub fn month(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = &state.planner;
     ui.horizontal_wrapped(|ui| {

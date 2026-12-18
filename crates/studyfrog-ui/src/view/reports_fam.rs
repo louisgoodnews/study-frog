@@ -7,6 +7,7 @@ use studyfrog_service::fam_report::{FamGroup, FamReport};
 use crate::msg::Msg;
 use crate::state::State;
 
+/// Draws the familiarity spread as bars for each ten-percent band, with a note about items that have no history.
 fn spread(r: &FamReport, ui: &mut egui::Ui) {
     let top = r.spread.iter().copied().max().unwrap_or(0).max(1) as f32;
     crate::view::kit::section(ui, "How well you know your items");
@@ -30,6 +31,7 @@ fn spread(r: &FamReport, ui: &mut egui::Ui) {
     }
 }
 
+/// Draws a titled section with a card for each non-empty group, listing its familiarity and its least familiar items.
 fn groups(title: &str, list: &[FamGroup], ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(8.0);
     crate::view::kit::section(ui, title);

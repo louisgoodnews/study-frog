@@ -8,10 +8,12 @@ use studyfrog_report::retention_survival::{
 
 use crate::view::kit::{self, BarRow};
 
+/// Formats an optional ratio as a whole percentage, or says there are no reviews.
 fn percent(x: Option<f32>) -> String {
     x.map_or("no reviews".to_owned(), |v| format!("{:.0} %", v * 100.0))
 }
 
+/// Writes one line comparing a group's measured recall with the FSRS expected recall, or says there are no reviews yet.
 fn kpi_line(name: &str, c: &RateCount) -> String {
     match (rate_of(c), predicted_of(c)) {
         (Some(r), Some(p)) => format!(
@@ -24,6 +26,7 @@ fn kpi_line(name: &str, c: &RateCount) -> String {
     }
 }
 
+/// Returns the label of a time-to-stability ratio band, open-ended when its upper bound is infinite.
 fn ratio_label(from: f32, to: f32) -> String {
     if to.is_infinite() {
         format!("t/S {from}+")
@@ -32,6 +35,7 @@ fn ratio_label(from: f32, to: f32) -> String {
     }
 }
 
+/// Returns the label of a stability tier in days, open-ended when its upper bound is infinite.
 fn tier_label(t: &TierCurve) -> String {
     if t.to_days.is_infinite() {
         format!("Stability {}+ days", t.from_days)
@@ -40,6 +44,7 @@ fn tier_label(t: &TierCurve) -> String {
     }
 }
 
+/// Draws one stability tier with its number of reviews, its fit error and a bar for each ratio band with reviews.
 fn tier(t: &TierCurve, i: usize, ui: &mut egui::Ui) {
     let error = t.rmse.map_or(String::new(), |e| {
         format!(", off by {:.0} points (RMSE)", e * 100.0)

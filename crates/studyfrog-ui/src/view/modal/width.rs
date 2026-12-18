@@ -1,7 +1,9 @@
 use super::*;
 
+/// The width of the modal dialogs, in points.
 pub(in super::super) const WIDTH: f32 = 560.0;
 
+/// Pushes a modal message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: ModalMsg) {
     out.push(Msg::Modal(m));
 }
@@ -47,6 +49,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the header row of a modal dialog: the given content on the left and the close button on the right.
 pub(in super::super) fn header(ui: &mut egui::Ui, out: &mut Vec<Msg>, add: impl FnOnce(&mut egui::Ui, &mut Vec<Msg>)) {
     ui.horizontal(|ui| {
         add(ui, out);
@@ -58,6 +61,7 @@ pub(in super::super) fn header(ui: &mut egui::Ui, out: &mut Vec<Msg>, add: impl 
     });
 }
 
+/// Draws the modal that opens or creates a vault.
 pub(in super::super) fn vault(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
     header(ui, out, |ui, _| {

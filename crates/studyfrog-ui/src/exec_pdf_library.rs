@@ -10,10 +10,12 @@ use crate::msg::Msg;
 use crate::pdf_library_types::{LibraryJob, LibraryMsg};
 use crate::pdf_types::PdfMsg;
 
+/// Wraps a PDF library message as a PDF message.
 fn reply(m: LibraryMsg) -> Msg {
     Msg::Pdf(PdfMsg::Library(m))
 }
 
+/// Asks for a PDF file, adds it to the folder and re-indexes the vault PDFs, reporting the added path or none when the dialog is cancelled.
 fn add(w: &mut Worker, folder: &str, now_ns: i64) -> LibraryMsg {
     let (Some(pick), Some(session)) = (w.file_picker, w.session.as_mut()) else {
         return LibraryMsg::Added(Err("this build has no file dialog".to_owned()));

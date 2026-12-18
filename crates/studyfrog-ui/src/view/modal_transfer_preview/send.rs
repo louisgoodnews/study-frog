@@ -1,9 +1,11 @@
 use super::*;
 
+/// Pushes a transfer message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: TransferMsg) {
     out.push(Msg::Library(crate::library_ui::LibraryMsg::Transfer(m)));
 }
 
+/// Returns the text that describes the verdict of an import line.
 pub(in super::super) fn verdict_text(v: &Verdict) -> String {
     match v {
         Verdict::Create => "new".to_owned(),
@@ -12,6 +14,7 @@ pub(in super::super) fn verdict_text(v: &Verdict) -> String {
     }
 }
 
+/// Draws the coloured badge of an import line's verdict.
 pub(in super::super) fn verdict_badge(ui: &mut egui::Ui, v: &Verdict) {
     let p = palette_of(ui);
     let (text, color) = match v {
@@ -22,6 +25,7 @@ pub(in super::super) fn verdict_badge(ui: &mut egui::Ui, v: &Verdict) {
     kit::pill(ui, text, color);
 }
 
+/// Draws one import line with its title, its folder and its verdict.
 pub(in super::super) fn line_item(ui: &mut egui::Ui, title: &str, folder: &str, v: &Verdict) {
     ui.horizontal(|ui| {
         verdict_badge(ui, v);
@@ -31,6 +35,7 @@ pub(in super::super) fn line_item(ui: &mut egui::Ui, title: &str, folder: &str, 
     });
 }
 
+/// Draws the choice of how to handle duplicate items during the transfer.
 pub(in super::super) fn duplicate_policy(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let t = &state.transfer;
     ui.add_space(4.0);

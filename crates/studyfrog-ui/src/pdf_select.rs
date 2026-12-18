@@ -3,6 +3,7 @@
 use studyfrog_pdf::render::PageRect;
 use studyfrog_pdf::text::WordBox;
 
+/// Tells whether a word box and a page rectangle share any area.
 fn overlaps(w: &WordBox, r: &PageRect) -> bool {
     w.x < r.x + r.width && w.x + w.width > r.x && w.y < r.y + r.height && w.y + w.height > r.y
 }

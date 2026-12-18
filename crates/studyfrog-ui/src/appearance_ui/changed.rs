@@ -1,5 +1,6 @@
 use super::*;
 
+/// Applies an appearance change to the appearance settings.
 pub(in super::super) fn changed(a: &mut Appearance, msg: AppearanceMsg) {
     match msg {
         AppearanceMsg::Theme(t) => a.theme = t,

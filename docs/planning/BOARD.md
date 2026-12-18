@@ -2,9 +2,9 @@
 
 # Board
 
-865 work items. Closed items stay in the Closed column so their resolution is visible.
+867 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (63)
+## Backlog (64)
 
 - [STORY-0328](issues/stories/STORY-0328-question-prompts-for-each-answer-format-from-prompt-blocks.md) Question prompts for each answer format, built from standard prompt blocks, with an interactive intake · story · high
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
@@ -67,17 +67,17 @@
 - [STORY-0318](issues/stories/STORY-0318-localize-studyfrog-into-icelandic.md) Localize StudyFrog into Icelandic · story · medium
 - [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) Hint field on cards and questions, shown in a collapsible during rehearsal and recorded · story · medium
 - [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand · story · medium
+- [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) Redesign the StudyFrog icon and favicon as a kawaii desert rain frog · story · medium
 - [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) Node-based visual prompt editor built from the prompt library · epic · low
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 
-## Ready (4)
+## Ready (3)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 - [GAP-009](issues/gaps/GAP-009-files-over-the-150-line-limit.md) 279 source files are over the 150-line limit · gap · medium
 - [GAP-010](issues/gaps/GAP-010-undocumented-top-level-items.md) 2,534 top-level items have no doc comment or source page · gap · medium
-- [TASK-0385](issues/tasks/TASK-0385-graph-layout-step-over-budget-profile-and-fix.md) Graph layout step over its 8 ms budget on the reference machine: profile, then fix · task · medium
 
-## In Progress (23)
+## In Progress (22)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -87,6 +87,7 @@
 - [STORY-0323](issues/stories/STORY-0323-push-to-talk-microphone-recording.md) Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter · story · high
 - [STORY-0324](issues/stories/STORY-0324-push-to-talk-button-and-transcript.md) Push-to-talk button: record while held, transcribe with the chosen model, show the transcript · story · high
 - [STORY-0325](issues/stories/STORY-0325-sherpa-onnx-runtime-download-and-windows-loading.md) Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows · story · high
+- [STORY-0330](issues/stories/STORY-0330-pointer-scroll-and-window-resize-in-ctl.md) ctl can scroll a widget with the pointer and resize the window while it runs · story · high
 - [TASK-0370](issues/tasks/TASK-0370-add-studyfrog-i18n-crate-with-fluent-catalogue.md) Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback · task · high
 - [TASK-0371](issues/tasks/TASK-0371-choose-the-ui-language-in-app-toml.md) Choose the UI language in app.toml, with an OS-locale default and a Settings picker · task · high · blocked by TASK-0370
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
@@ -96,18 +97,16 @@
 - [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) Convert a card into a question and a question into a card during a rehearsal, and report on format fit · story · medium
 - [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) Rehearse: the setup should use the full width · task · medium
 - [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) Homework: the two panels should expand in Y · task · medium
-- [TASK-0328](issues/tasks/TASK-0328-reports-tab-views-should-expand-in-x-within-the-tabs.md) Reports: tab views should expand in X within the tabs · task · medium
 - [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) Achievements: tab views should expand in X within the tabs · task · medium
 - [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) Prompts: the panels should expand in X · task · medium
 - [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) Settings: the panels in each tab should expand in X · task · medium
 - [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) Help: panels and content should expand in X, with more padding from the scrollbar · task · medium
-- [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) Home: the 'first steps' panel should expand in X · task · medium
 
 ## Blocked (1)
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (774)
+## Closed (777)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -870,6 +869,8 @@
 - [TASK-0317](issues/tasks/TASK-0317-reconcile-status-records-and-fix-the-line-count-gate.md) Reconcile the status records with the issue files and stop the line-count gate scanning linked worktrees · task · medium
 - [TASK-0318](issues/tasks/TASK-0318-epics-do-not-count-against-the-wip-limit.md) Epics do not count against the WIP limit · task · medium
 - [TASK-0327](issues/tasks/TASK-0327-errors-should-show-an-error-toast-notification.md) Errors should show an error toast notification · task · medium
+- [TASK-0328](issues/tasks/TASK-0328-reports-tab-views-should-expand-in-x-within-the-tabs.md) Reports: tab views should expand in X within the tabs · task · medium
+- [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) Home: the 'first steps' panel should expand in X · task · medium
 - [TASK-0336](issues/tasks/TASK-0336-record-the-sherpa-onnx-windows-size-in-attributions.md) Record the sherpa-onnx Windows size and the extracted-size gap in ATTRIBUTIONS.md · task · medium
 - [TASK-0339](issues/tasks/TASK-0339-split-the-wizard-update-module-under-150-lines.md) Split the wizard update module under 150 lines, with no behaviour change · task · medium
 - [TASK-0341](issues/tasks/TASK-0341-rename-the-standard-crate-directories-with-the-studyfrog-prefix.md) Rename the standard crate directories to studyfrog-cli, studyfrog-debugging and studyfrog-logging · task · medium
@@ -877,6 +878,7 @@
 - [TASK-0377](issues/tasks/TASK-0377-widen-the-ui-literal-counter.md) Widen the UI literal counter to the call forms it misses (weak, checkbox, collapsing, colored_label, kit helpers) · task · medium
 - [TASK-0383](issues/tasks/TASK-0383-world-capitals-debugging-vault.md) Add a world-capitals debugging vault: cards, questions, notes, aliases and references · task · medium
 - [TASK-0384](issues/tasks/TASK-0384-convert-text-marked-choice-csv-to-import-format.md) Convert text-marked choice question CSVs to the import format · task · medium
+- [TASK-0385](issues/tasks/TASK-0385-graph-layout-step-over-budget-profile-and-fix.md) Graph layout step over its 8 ms budget on the reference machine: profile, then fix · task · medium
 - [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) Hovering the focus timer shows two hints · bug · low
 - [GAP-005](issues/gaps/GAP-005-timing-as-span.md) Timing emits an event, not a span · gap · low
 - [GAP-008](issues/gaps/GAP-008-app-run-loop.md) The app group only greets; there is no run loop to drive · gap · low

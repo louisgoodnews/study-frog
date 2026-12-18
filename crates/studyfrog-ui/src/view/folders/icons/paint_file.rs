@@ -1,5 +1,6 @@
 use super::*;
 
+/// Paints the file icon of an entry into the given rectangle, in the colour of its kind.
 pub(in super::super) fn paint_file(painter: &egui::Painter, rect: Rect, kind: &EntryKind, pal: &Palette) {
     let w = rect.width();
     let h = rect.height();

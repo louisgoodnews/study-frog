@@ -42,6 +42,7 @@ fn counts(state: &State) -> (usize, usize) {
     tally(&state.folders.entries)
 }
 
+/// Counts the folders and the other entries in a list, returning both counts.
 fn tally(entries: &[FolderEntry]) -> (usize, usize) {
     let folders = entries.iter().filter(|e| e.is_folder).count();
     (folders, entries.len() - folders)

@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the Delete item dialog for the named item, with its confirm and cancel buttons.
 pub(in super::super) fn delete_item_dialog(title: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         ui.strong("Delete item");

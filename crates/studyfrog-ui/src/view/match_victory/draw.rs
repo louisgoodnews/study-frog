@@ -38,6 +38,7 @@ pub(in super::super) fn draw(
         });
 }
 
+/// Draws the card of a finished match: first-try accuracy, time, mismatches, best streak and the due or weak pairs.
 pub(in super::super) fn result_card(ms: &MatchUiState, debrief: &MatchDebrief, p: &Palette, ui: &mut egui::Ui) {
     let score = compute_match_score(&ms.session);
     home_hero::card(ui, |ui| {
@@ -81,6 +82,7 @@ pub(in super::super) fn result_card(ms: &MatchUiState, debrief: &MatchDebrief, p
     });
 }
 
+/// Draws the mastery hint with a button to switch to due items first, when a hint applies.
 pub(in super::super) fn nudge_banner(
     ms: &MatchUiState,
     debrief: &MatchDebrief,
@@ -106,6 +108,7 @@ pub(in super::super) fn nudge_banner(
     });
 }
 
+/// Returns the prompt and answer of a pair, taken from the round or else from the pair source.
 pub(in super::super) fn pair_labels(ms: &MatchUiState, pair_id: usize) -> Option<(&str, &str)> {
     if let Some(entry) = ms.round_entries.get(pair_id) {
         return Some((entry.prompt.as_str(), entry.answer.as_str()));

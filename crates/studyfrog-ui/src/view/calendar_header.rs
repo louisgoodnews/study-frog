@@ -10,8 +10,10 @@ use crate::planner::PlanMsg;
 use crate::state::State;
 use crate::view::{calendar_grid, gradient_panel};
 
+/// The height of the calendar headline, in points.
 const HEADLINE_HEIGHT: f32 = 64.0;
 
+/// Pushes a plan message onto the output.
 fn plan(out: &mut Vec<Msg>, m: PlanMsg) {
     out.push(Msg::Plan(m));
 }

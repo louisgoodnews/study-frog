@@ -11,6 +11,7 @@ use crate::run_update::choice::{ChoiceMsg, check_choose, is_pending};
 use crate::setup::case::CaseMsg;
 use crate::state::{Screen, State};
 
+/// Checks a rehearsal command against the exam rules, then turns it into the messages that drive the rehearsal screen.
 pub fn plan(state: &State, cmd: &RehearseCmd) -> Result<Plan, String> {
     crate::control_exam::check(state, cmd)?;
     let act = |a| vec![vec![Msg::Rehearsal(MsgRehearsal::RunAction(a))]];

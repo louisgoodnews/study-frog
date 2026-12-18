@@ -11,10 +11,12 @@ use crate::view::home_hero;
 use crate::view::kit;
 use crate::view::widgets::text_field;
 
+/// Pushes a profile message onto the output.
 fn send(out: &mut Vec<Msg>, m: ProfileMsg) {
     out.push(Msg::Profile(m));
 }
 
+/// Draws a small rounded badge with the first letter of the profile name.
 fn avatar_badge(ui: &mut egui::Ui, name: &str, bg: Color32, fg: Color32) {
     let initial = name
         .chars()

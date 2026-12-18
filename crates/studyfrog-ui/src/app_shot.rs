@@ -12,5 +12,5 @@ pub mod stack_menu;
 mod window;
 
 pub(crate) use frame::save;
-pub use frame::step;
+pub(crate) use frame::step;
 pub use shot::{Shot, theme_arg};

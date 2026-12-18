@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the priority choice of the create form.
 pub(in super::super) fn priority_choice(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     use studyfrog_core::priority::{PRIORITIES, Priority, priority_name};
     let priorities: Vec<(Priority, &str)> =
@@ -9,6 +10,7 @@ pub(in super::super) fn priority_choice(f: &CreateForm, ui: &mut egui::Ui, out: 
     }
 }
 
+/// Draws the metadata fields of the create form: the difficulty, priority and related fields.
 pub(in super::super) fn metadata_fields(
     state: &State,
     f: &CreateForm,

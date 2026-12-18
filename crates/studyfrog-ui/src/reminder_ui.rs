@@ -87,6 +87,7 @@ pub fn arrived(state: &mut State, result: Result<DueAll, String>) -> Vec<Effect>
     }
 }
 
+/// Shows a toast and a notification for each due calendar reminder, both leading to the calendar.
 fn show_sessions(state: &mut State, list: &[DueReminder]) -> Vec<Effect> {
     for r in list {
         state.toasts.push(Toast {
@@ -109,6 +110,7 @@ fn show_sessions(state: &mut State, list: &[DueReminder]) -> Vec<Effect> {
     effects
 }
 
+/// Shows a toast and a notification for each due homework reminder, both leading to the calendar.
 fn show_homework(state: &mut State, list: &[DueHomeworkReminder]) -> Vec<Effect> {
     for r in list {
         state.toasts.push(Toast {

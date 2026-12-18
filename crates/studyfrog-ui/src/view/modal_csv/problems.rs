@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the list of CSV problems, with a Fix button when the problems can be fixed.
 pub(in super::super) fn problems(info: &CsvInfo, can_fix: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let n = info.problems.len();
     ui.colored_label(

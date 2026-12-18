@@ -10,7 +10,7 @@ const FIT_FRAMES: std::ops::RangeInclusive<u32> = 2..=SETTLE;
 /// Restore the window to the requested size (`--size`, in points). A desktop may maximise a new window whose
 /// asked size is near the screen's work area, so the picture would show another layout; un-maximising and
 /// setting the size again keeps the picture at the size asked for.
-pub(super) fn fit_window(shot: &Shot, ctx: &egui::Context) {
+pub(in crate::app_shot) fn fit_window(shot: &Shot, ctx: &egui::Context) {
     let Some((w, h)) = shot.size else { return };
     if !FIT_FRAMES.contains(&shot.frames) {
         return;

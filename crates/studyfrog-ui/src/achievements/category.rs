@@ -11,6 +11,7 @@ pub fn category(metric: Metric) -> &'static str {
     }
 }
 
+/// The order in which the achievement categories are listed.
 pub(in super::super) const CATEGORY_ORDER: [&str; 5] = ["Streaks", "Runs", "Ratings", "Cards", "Mastery"];
 
 /// The entries under their headings: the vault's categories first, then one group per stack. The

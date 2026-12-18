@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws one hour row of the week grid: its time label and a clickable slot for each day.
 pub(in super::super) fn draw_hour_row(params: &WeekRowParams<'_>, hour: u16, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let pal = palette_of(ui);
     let row_min = hour * 60;
@@ -62,6 +63,7 @@ pub(in super::super) fn draw_hour_row(params: &WeekRowParams<'_>, hour: u16, ui:
     });
 }
 
+/// Draws the chip of one event in its cell at the given stacking index, coloured by its kind and labelled with its time and title.
 pub(in super::super) fn draw_event_chip(
     cell: egui::Rect,
     idx: usize,

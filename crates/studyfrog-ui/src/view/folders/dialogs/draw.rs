@@ -8,6 +8,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     draw_move_picker(state, ui, out);
 }
 
+/// Draws the New Folder window while it is open, with its name field, the stack mark and the create button.
 pub(in super::super) fn draw_new_folder(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some(form) = &state.folders.new_folder else {
         return;
@@ -54,6 +55,7 @@ pub(in super::super) fn draw_new_folder(state: &State, ui: &mut egui::Ui, out: &
         });
 }
 
+/// Draws the window that asks the user to confirm a move that changes primary stacks, with confirm and cancel buttons.
 pub(in super::super) fn draw_confirm_move(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some(plan) = &state.folders.confirm_move else {
         return;
@@ -92,6 +94,7 @@ pub(in super::super) fn draw_confirm_move(state: &State, ui: &mut egui::Ui, out:
         });
 }
 
+/// Draws the window that asks the user to confirm deleting a folder and the files in it.
 pub(in super::super) fn draw_confirm_delete(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some(plan) = &state.folders.confirm_delete else {
         return;

@@ -1,5 +1,6 @@
 use super::*;
 
+/// The largest absolute canvas coordinate, in canvas units.
 pub(in super::super) const MAX_COORD: f64 = 100_000.0;
 
 /// Clamps coordinate values to finite bounds, mapping NaN / inf to 0.0.

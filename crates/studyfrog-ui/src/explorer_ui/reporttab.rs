@@ -103,6 +103,7 @@ pub fn refresh(state: &State) -> Effect {
     })
 }
 
+/// Sets the explorer scope and period and returns the effect that loads its history.
 pub(in super::super) fn ask(state: &mut State, scope: Scope, period: Period) -> Vec<Effect> {
     state.explorer.scope = scope.clone();
     state.explorer.period = period;

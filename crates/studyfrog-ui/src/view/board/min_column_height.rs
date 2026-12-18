@@ -1,9 +1,12 @@
 use super::*;
 
+/// The smallest height of a board column, in points.
 pub(in super::super) const MIN_COLUMN_HEIGHT: f32 = 320.0;
 
+/// The height of the board headline, in points.
 pub(in super::super) const HEADER_HEIGHT: f32 = 64.0;
 
+/// Pushes a board message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: BoardMsg) {
     out.push(Msg::Board(m));
 }
@@ -82,6 +85,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
 }
 
+/// Returns the column name with its card count, and its work-in-progress limit when one is set.
 pub(in super::super) fn count_text(col: &Column) -> String {
     let n = col.cards.len();
     match col.wip_limit {

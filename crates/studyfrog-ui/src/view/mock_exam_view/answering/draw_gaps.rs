@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the prompt of a gap question with an input in place of each numbered gap.
 pub(in super::super) fn draw_gaps(
     ui: &mut egui::Ui,
     q_idx: usize,
@@ -37,6 +38,7 @@ pub(in super::super) fn draw_gaps(
     }
 }
 
+/// Draws the input for one gap of a question, using the gap's hint as placeholder, and sends each change.
 pub(in super::super) fn gap_input(
     ui: &mut egui::Ui,
     q_idx: usize,
@@ -59,6 +61,7 @@ pub(in super::super) fn gap_input(
     }
 }
 
+/// Draws the options of a single-choice question as radio buttons.
 pub(in super::super) fn draw_single(
     ui: &mut egui::Ui,
     q_idx: usize,
@@ -82,6 +85,7 @@ pub(in super::super) fn draw_single(
     }
 }
 
+/// Draws the options of a multiple-choice question as checkboxes, with a note to select all that apply.
 pub(in super::super) fn draw_multiple(
     ui: &mut egui::Ui,
     q_idx: usize,

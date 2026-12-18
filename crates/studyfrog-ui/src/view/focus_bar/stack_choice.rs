@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the drop-down that links the focus block to a stack, or to none.
 pub(in super::super) fn stack_choice(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some(v) = &state.vault else { return };
     let chosen = state.recall.focus.stack.as_deref();
@@ -23,6 +24,7 @@ pub(in super::super) fn stack_choice(state: &State, ui: &mut egui::Ui, out: &mut
         });
 }
 
+/// Draws the focus menu: the work blocks done, the timer controls, the presets, the stack choice and the last recording.
 pub(in super::super) fn menu(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let f = &state.recall.focus;
     ui.set_min_width(300.0);

@@ -8,6 +8,7 @@ use crate::setup_pacing::{PRESET_MINUTES, PacingEdit, PacingKind};
 use crate::state::State;
 use crate::view::widgets::text_field;
 
+/// Pushes a pacing edit onto the output, wrapped as a setup edit.
 fn edit(out: &mut Vec<Msg>, e: PacingEdit) {
     out.push(Msg::Rehearsal(MsgRehearsal::Setup(SetupEdit::Pacing(e))));
 }

@@ -1,5 +1,6 @@
 use super::*;
 
+/// Returns the sort arrow for a column header: an up arrow when sorted ascending, a down arrow when descending, and nothing when the column is not the sort key.
 pub(in super::super) fn col_arrow(sort: SortOrder, col: SortColumn) -> &'static str {
     match (col, sort) {
         (SortColumn::Name, SortOrder::NameAsc)
@@ -45,6 +46,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
 }
 
+/// Draws the list header with the Name, Type, Size and Modified sort buttons, each showing its sort arrow.
 pub(in super::super) fn draw_header(sort: SortOrder, widths: [f32; 4], ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let pal = palette_of(ui);
     ui.horizontal(|ui| {

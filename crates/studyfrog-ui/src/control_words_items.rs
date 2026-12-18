@@ -44,6 +44,7 @@ pub fn need<'a>(rest: &[&'a str], at: usize, what: &str) -> Result<&'a str, Stri
         .ok_or_else(|| format!("missing {what}"))
 }
 
+/// Parses an item kind word: stack, note, card (or flashcard) or question.
 fn kind_named(word: &str) -> Result<NewKind, String> {
     Ok(match word {
         "stack" => NewKind::Stack,
@@ -58,6 +59,7 @@ fn kind_named(word: &str) -> Result<NewKind, String> {
     })
 }
 
+/// Parses the field an edit changes: title, tags, a body-like word for field 0, a back-like word for field 1, or fieldN.
 fn target_named(word: &str) -> Result<EditTarget, String> {
     Ok(match word {
         "title" => EditTarget::Title,

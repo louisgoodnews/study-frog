@@ -80,6 +80,7 @@ pub fn draw(ui: &mut egui::Ui, d: &MathDrill, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws one working row of the maths drill: its step label, its editable value, and a highlight when it deviates from the trace.
 pub(in super::super) fn row(
     ui: &mut egui::Ui,
     d: &MathDrill,
@@ -121,6 +122,7 @@ pub(in super::super) fn row(
     ui.add_space(4.0);
 }
 
+/// Draws the field for the final answer and sends the change.
 pub(in super::super) fn answer_row(ui: &mut egui::Ui, d: &MathDrill, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         ui.label("s_e");

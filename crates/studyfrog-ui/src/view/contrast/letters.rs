@@ -1,7 +1,9 @@
 use super::*;
 
+/// The answer letters shown in the contrast drill, in order.
 pub(in super::super) const LETTERS: [&str; 4] = ["A", "B", "C", "D"];
 
+/// Draws the prompt of one contrast item with the choice of its matching distinction.
 pub(in super::super) fn match_column(c: &Contrast, i: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let item = &c.items[i];
     ui.label(
@@ -32,6 +34,7 @@ pub(in super::super) fn match_column(c: &Contrast, i: usize, ui: &mut egui::Ui, 
     }
 }
 
+/// Draws the answers of the contrast drill in their shuffled order, each with its letter.
 pub(in super::super) fn answers(c: &Contrast, ui: &mut egui::Ui) {
     for (k, item) in c.order.iter().enumerate() {
         ui.horizontal_wrapped(|ui| {
@@ -41,6 +44,7 @@ pub(in super::super) fn answers(c: &Contrast, ui: &mut egui::Ui) {
     }
 }
 
+/// Draws the reveal of one contrast item with the other items it is contrasted with.
 pub(in super::super) fn reveal_column(c: &Contrast, i: usize, ui: &mut egui::Ui) {
     let item = &c.items[i];
     let others: Vec<&str> = c
@@ -61,6 +65,7 @@ pub(in super::super) fn reveal_column(c: &Contrast, i: usize, ui: &mut egui::Ui)
     }
 }
 
+/// Draws the distinction text box and the button that keeps the distinction.
 pub(in super::super) fn keep(c: &Contrast, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let prompt = ui.label("What is the key difference that distinguishes them?");
     let mut text = c.distinction.clone();

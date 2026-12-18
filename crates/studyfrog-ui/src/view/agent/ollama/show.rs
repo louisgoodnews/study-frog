@@ -3,7 +3,12 @@
 use super::*;
 
 /// The details of a checked computer: its status, setup steps, audit and model suggestions.
-pub(super) fn show(state: &State, snap: &Snapshot, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in crate::view::agent) fn show(
+    state: &State,
+    snap: &Snapshot,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     ui.add_space(6.0);
     status_line(&snap.status, ui);
     if let Some(note) = &snap.status.note {

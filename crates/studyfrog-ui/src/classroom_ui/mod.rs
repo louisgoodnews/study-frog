@@ -12,7 +12,7 @@ use crate::classroom_types::{ClassroomEffect, ClassroomMsg};
 use crate::effect::Effect;
 use crate::state::State;
 use selection::check_student;
-pub use selection::{chosen_provider, is_chosen, user_index};
+pub(crate) use selection::{chosen_provider, is_chosen, user_index};
 
 mod max_students;
 mod say;

@@ -1,5 +1,6 @@
 use super::*;
 
+/// The width of the side column of the editor, in points.
 pub(in super::super) const SIDE_WIDTH: f32 = 300.0;
 
 /// The height of the title's gradient panel, in points (EPIC-073, STORY-0234).
@@ -70,6 +71,7 @@ pub(in super::super) fn key_pill(e: &Editor, ui: &mut egui::Ui) {
     }
 }
 
+/// Draws the key of the editor's item as a pill with a Copy key button, when the item has a key.
 pub(crate) fn key_badge(e: &Editor, ui: &mut egui::Ui) {
     let Some(key) = key_of(e) else {
         return;

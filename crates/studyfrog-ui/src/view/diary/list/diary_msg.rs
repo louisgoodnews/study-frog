@@ -1,5 +1,6 @@
 use super::*;
 
+/// Pushes a diary message onto the output.
 pub(in super::super) fn diary_msg(out: &mut Vec<Msg>, m: DiaryMsg) {
     out.push(Msg::Diary(m));
 }

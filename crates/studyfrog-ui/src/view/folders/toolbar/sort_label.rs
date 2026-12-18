@@ -1,5 +1,6 @@
 use super::*;
 
+/// Returns the display name of a folder sort order.
 pub(in super::super) fn sort_label(sort: SortOrder) -> &'static str {
     match sort {
         SortOrder::NameAsc => "Name (A to Z)",

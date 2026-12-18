@@ -14,6 +14,7 @@ pub fn paint_entry_icon(ui: &mut egui::Ui, entry: &FolderEntry, size: Vec2) -> R
     rect
 }
 
+/// Paints the folder or stack icon into the given rectangle, in its palette colours.
 pub(in super::super) fn paint_folder(painter: &egui::Painter, rect: Rect, is_stack: bool, pal: &Palette) {
     let fill = if is_stack {
         pal.accent

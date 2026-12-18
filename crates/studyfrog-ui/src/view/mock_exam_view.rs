@@ -67,6 +67,7 @@ fn headline(ui: &mut egui::Ui, title: &str) {
     });
 }
 
+/// Lists the readable lecture PDFs to make a mock exam from, or says that none is in the vault.
 fn choose_slides(ui: &mut egui::Ui, slides: &[SlideChoice], out: &mut Vec<Msg>) {
     if slides.is_empty() {
         ui.weak(

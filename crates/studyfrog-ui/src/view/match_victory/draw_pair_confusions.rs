@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws a line for each confusion involving the pair, naming the other prompt and how often the two were mixed up.
 pub(in super::super) fn draw_pair_confusions(
     ms: &MatchUiState,
     debrief: &MatchDebrief,
@@ -24,6 +25,7 @@ pub(in super::super) fn draw_pair_confusions(
     }
 }
 
+/// Draws the round review: the pairs missed on the first try with their confusions, or a note that all pairs matched.
 pub(in super::super) fn debrief_breakdown(ms: &MatchUiState, debrief: &MatchDebrief, p: &Palette, ui: &mut egui::Ui) {
     kit::group(ui, "Round review", |ui| {
         if debrief.missed_pair_ids.is_empty() {
@@ -40,6 +42,7 @@ pub(in super::super) fn debrief_breakdown(ms: &MatchUiState, debrief: &MatchDebr
     });
 }
 
+/// Draws the buttons under a finished match: drill the missed items when there are any, a new round, and play again.
 pub(in super::super) fn actions(ms: &MatchUiState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let missed_uids = missed_drill_uids(ms);
     ui.horizontal_wrapped(|ui| {

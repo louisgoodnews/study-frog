@@ -42,6 +42,7 @@ pub fn update(state: &mut State, m: ContrastMsg) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Starts a contrastive drill on the chosen items when their count is in the allowed range, and loads them, or reports an error.
 pub(in super::super) fn open(state: &mut State, uids: Vec<Uid>) -> Vec<Effect> {
     let (lo, hi) = CONTRAST_SIZE;
     if !(lo..=hi).contains(&uids.len()) {
@@ -57,6 +58,7 @@ pub(in super::super) fn open(state: &mut State, uids: Vec<Uid>) -> Vec<Effect> {
     vec![effect(RecallEffect::LoadContrast(uids))]
 }
 
+/// Records the kept distinction, refreshes the vault and library, and reloads the browser selection.
 pub(in super::super) fn saved(state: &mut State, done: ContrastSaved) -> Vec<Effect> {
     let text = format!("Kept the distinction in {}.", done.written.join(", "));
     if let Some(c) = state.recall.contrast.as_mut() {

@@ -1,5 +1,6 @@
 use super::*;
 
+/// The item kinds offered in the type drop-down, with their labels.
 pub(in super::super) const KINDS: [(NewKind, &str); 4] = [
     (NewKind::Card, "Card"),
     (NewKind::Note, "Note"),
@@ -7,10 +8,12 @@ pub(in super::super) const KINDS: [(NewKind, &str); 4] = [
     (NewKind::Stack, "Stack"),
 ];
 
+/// Pushes a modal message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: ModalMsg) {
     out.push(Msg::Modal(m));
 }
 
+/// Returns the label of an item kind for the type drop-down, defaulting to Card.
 pub(in super::super) fn kind_label(kind: NewKind) -> &'static str {
     KINDS
         .iter()
@@ -18,6 +21,7 @@ pub(in super::super) fn kind_label(kind: NewKind) -> &'static str {
         .map_or("Card", |(_, l)| l)
 }
 
+/// Draws the item type drop-down, which resets the modal size when a new kind is chosen.
 pub(in super::super) fn type_combo(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let r = ComboBox::from_id_salt("item-type")
         .selected_text(kind_label(f.kind))
@@ -34,6 +38,7 @@ pub(in super::super) fn type_combo(f: &CreateForm, ui: &mut egui::Ui, out: &mut 
         .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Type of item"));
 }
 
+/// Draws the dialog header: the band, the title, the window buttons and the parent, also-in and type pickers.
 pub(in super::super) fn header(state: &State, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     gradient_panel::band(ui);
     ui.add_space(4.0);
@@ -70,6 +75,7 @@ pub(in super::super) fn labels(kind: NewKind) -> ((&'static str, &'static str), 
     }
 }
 
+/// Draws the title field, with a hint that depends on the kind, and sends the edit when it changes.
 pub(in super::super) fn title_field(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let label = ui.label(
         RichText::new("Title")
@@ -91,6 +97,7 @@ pub(in super::super) fn title_field(f: &CreateForm, ui: &mut egui::Ui, out: &mut
     }
 }
 
+/// Draws the text editors for the item kind: the answer-type row for questions, the main text and, for kinds that have one, the reference answer.
 pub(in super::super) fn editors(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if f.kind == NewKind::Stack && !f.is_stack {
         return;

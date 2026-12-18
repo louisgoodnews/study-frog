@@ -20,7 +20,8 @@ fn import_destinations_are_one_of_root_stack_or_new_stack() {
             path: "a.csv".into(),
             stack: None,
             root: false,
-            new_stack: None
+            new_stack: None,
+            preview: false
         }
     );
     assert_eq!(
@@ -29,7 +30,8 @@ fn import_destinations_are_one_of_root_stack_or_new_stack() {
             path: "a.csv".into(),
             stack: None,
             root: true,
-            new_stack: None
+            new_stack: None,
+            preview: false
         }
     );
     assert_eq!(
@@ -38,7 +40,18 @@ fn import_destinations_are_one_of_root_stack_or_new_stack() {
             path: "a.csv".into(),
             stack: None,
             root: false,
-            new_stack: Some("Biology".into())
+            new_stack: Some("Biology".into()),
+            preview: false
+        }
+    );
+    assert_eq!(
+        cmd("import a.csv --preview"),
+        Command::Import {
+            path: "a.csv".into(),
+            stack: None,
+            root: false,
+            new_stack: None,
+            preview: true
         }
     );
     assert!(err("import a.csv --root --stack french").contains("destination"));

@@ -14,6 +14,7 @@ use crate::view::widgets::text_field;
 mod entry;
 use entry::entry;
 
+/// Pushes a prompts message onto the output.
 fn send(out: &mut Vec<Msg>, m: PromptsMsg) {
     out.push(Msg::Prompts(m));
 }
@@ -41,6 +42,7 @@ fn category_pills(view: &PromptsView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Returns the prompt as it is shown, with the options picked in the view applied.
 fn shown(source: &PromptSource, view: &PromptsView) -> Prompt {
     prompt_with(source, &pick_refs(&view.picks))
 }

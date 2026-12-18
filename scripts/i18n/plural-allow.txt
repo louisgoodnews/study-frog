@@ -2,8 +2,9 @@
 # Each row is path<TAB>trimmed line. Real plurals are not rewritten here (DEC-0022 style): their
 # migration to one Fluent message with a selector is the owning module's task (DEC-0052 6.3).
 # Real plurals (14): the number chooses a grammatical form (item or items, page or pages).
+# False positives (5): the choice is a state or a fixed label, not a grammatical number.
 crates/studyfrog-achieve/src/defaults.rs	Metric::RunsFinished if n == 1 => "Finish a rehearsal run.".to_owned(),
-crates/studyfrog-service/src/xfer_discover.rs	format!("{n} Markdown file{}", if n == 1 { "" } else { "s" })
+crates/studyfrog-service/src/xfer_discover/foundkind.rs	format!("{n} Markdown file{}", if n == 1 { "" } else { "s" })
 crates/studyfrog-ui/src/library_bulk/libraryeffect.rs	format!("{n} item{}", if n == 1 { "" } else { "s" })
 crates/studyfrog-ui/src/view/folders/grid/draw_tile.rs	let sub = if n == 1 {
 crates/studyfrog-ui/src/view/folders/list/draw_row.rs	if n == 1 {
@@ -16,8 +17,7 @@ crates/studyfrog-ui/src/view/modal_pdf_preview.rs	if prev.item_count == 1 { "" }
 crates/studyfrog-ui/src/view/pdf/mod.rs	if n == 1 { "page" } else { "pages" },
 crates/studyfrog-ui/src/view/pdf/mod.rs	if n == 1 { "holds" } else { "hold" },
 crates/studyfrog-ui/src/view/pdf/mod.rs	if n == 1 { "It" } else { "They" },
-# False positives (5): the choice is a state or a fixed label, not a grammatical number.
-crates/studyfrog-service/src/xfer_obsidian.rs	if len == 0 || name.starts_with("http") {
+crates/studyfrog-service/src/xfer_obsidian/media_dir.rs	if len == 0 || name.starts_with("http") {
 crates/studyfrog-ui/src/control_words/calendar.rs	Some("view") if words.len() == 1 => CalendarCmd::Show,
 crates/studyfrog-ui/src/control_words/calendar.rs	Some("period") if words.len() == 1 => CalendarCmd::Show,
 crates/studyfrog-ui/src/view/library_table/mod.rs	let text = if lib.scope_total == 0 {

@@ -16,7 +16,11 @@ fn edit(out: &mut Vec<Msg>, e: SetupEdit) {
 }
 
 /// The limit chips, the field for another number, and the warning when the field is not a whole number.
-pub(super) fn limit_controls(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in crate::view::setup_how) fn limit_controls(
+    state: &State,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let form = &state.rehearse.form;
     let lang = &state.lang;
     ui.horizontal_wrapped(|ui| {
@@ -57,7 +61,7 @@ pub(super) fn limit_controls(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg
 }
 
 /// Whether the ratings update the review schedule, or the run is practice only.
-pub(super) fn schedule(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in crate::view::setup_how) fn schedule(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let form = &state.rehearse.form;
     let lang = &state.lang;
     if form.mode == RunMode::Exam {

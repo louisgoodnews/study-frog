@@ -120,6 +120,7 @@ pub fn memory_deck(w: &Worker, folder: Option<String>) -> Msg {
     Msg::Memory(MemoryMsg::Loaded(result))
 }
 
+/// Reads the prompt and answer of the card items in a folder, or in every folder, up to the candidate limit.
 fn read_cards(
     s: &studyfrog_service::session::VaultSession,
     folder: Option<&str>,

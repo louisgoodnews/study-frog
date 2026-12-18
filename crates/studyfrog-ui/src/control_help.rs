@@ -53,7 +53,7 @@ pub const COMMANDS: &[Row] = &[
     ("help tooltip <name>", "The explanation and shortcut of a control (view::tips); the names are listed on an error", "read"),
     ("export <json|toml|ron|csv|markdown> <folder> [--stack F] [--scheduling]", "Transfer: Open(Export), Format, Destination, Mode, Export", "write"),
     ("pdf find <text> [--file F]", "PDF: Open(file) when given, then Query(text) in the viewer's find field; the answer lists the pages found", "read"),
-    ("import <file> [--stack F]", "Transfer: Open(Import), Path, Preview; then Import", "write"),
+    ("import <file> [--stack F] [--preview]", "Transfer: Open(Import), Path, Preview; then Import", "write"),
     ("screenshot <file.png>", "ViewportCommand::Screenshot of the window (attached window only)", "write"),
     ("logs [--tail N] [--follow] [--level info|warn|error]", "the console.jsonl entries; --follow streams new ones as {\"event\":\"log\"} lines", "read"),
     ("subscribe [vault_opened|vault_closed|item_created|item_saved|rehearsal_finished|script_finished]...", "streams lifecycle events (all kinds when none named) as {\"event\":\"lifecycle\"} lines", "read"),

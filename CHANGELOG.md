@@ -8,9 +8,16 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- Changed: the window starts at the size given by `--size` and fits its content after the desktop shell places it (`STORY-0330`).
+- Changed: Linux runs the sherpa-onnx speech runtime, and the Parakeet encoder pin matches the Hugging Face record (653,312,901 bytes) (`STORY-0322` to `STORY-0325`).
 - Changed: the over-limit `.rs` files that blocked the GAP-010 documentation slices are split in the GAP-009 batches, and the baseline entries that no longer match a problem are removed from `scripts/source/baseline.txt`; `planner_exam` moved its form helpers to `planner_exam_form.rs` (GAP-009).
 
+### Fixed
+- Fixed: a model download no longer fails after 60 seconds on a slow link; the connect, response and read phases each have their own timeout (30 s, 60 s and 120 s) instead of one limit for the whole transfer (`STORY-0324`).
+
 ### Added
+- Added: `studyfrog ctl ui scroll LABEL down|up [POINTS]` scrolls a widget with the pointer wheel, and `ctl ui resize WxH` sets the window size at runtime (`STORY-0330`, `BUG-0072`).
+- Added: `studyfrog ctl import <file> --preview` opens the import preview without importing (`STORY-0330`, `BUG-0072`).
 - Added: card to question and question to card conversion with a format-fit report (`STORY-0329`, first slice: data and report, no rehearsal UI yet).
 - Added: doc comments and source pages for the undocumented items in `studyfrog-srs` (`GAP-010`).
 - Added: doc comment and source page for `studyfrog_board` `edit::id_in_use`; its baseline entries are removed (`GAP-010`, AGT-121 slice).

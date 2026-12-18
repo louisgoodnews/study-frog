@@ -10,6 +10,7 @@ use crate::pdf_mark_types::MarkMsg;
 use crate::pdf_select::words_in_rect;
 use crate::pdf_types::{PdfMsg, PdfView};
 
+/// Converts a drag between two screen points into a page rectangle in logical page units.
 pub(super) fn page_rect_of(rect: Rect, a: Pos2, b: Pos2, logical: f32) -> PageRect {
     let (lo, hi) = (a.min(b), a.max(b));
     PageRect {
@@ -20,6 +21,7 @@ pub(super) fn page_rect_of(rect: Rect, a: Pos2, b: Pos2, logical: f32) -> PageRe
     }
 }
 
+/// Places a note at the clicked point when note placement is on, and reports whether it did.
 pub(super) fn place(
     view: &PdfView,
     response: &egui::Response,
@@ -69,6 +71,7 @@ pub(super) fn snapshot(
     true
 }
 
+/// Updates the selected words from a drag across the page, clearing the selection on a plain click.
 pub(super) fn select(
     view: &PdfView,
     response: &egui::Response,

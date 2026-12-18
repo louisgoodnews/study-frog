@@ -7,6 +7,7 @@ use studyfrog_report::forecast_sim::load_total;
 use studyfrog_report::retention_survival::{RateCount, SurvivalReport, predicted_of, rate_of};
 use studyfrog_service::analytics::Analytics;
 
+/// Builds the JSON for a review count: the number of reviews, the recalled ones, the retention rate and the predicted rate.
 fn count(c: &RateCount) -> Value {
     json!({"reviews": c.reviews, "recalled": c.recalled, "retention": rate_of(c), "predicted": predicted_of(c)})
 }

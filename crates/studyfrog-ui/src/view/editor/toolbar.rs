@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the editor toolbar: Back, the key, the path, the save status, the source jump, the extract button and the More actions menu.
 pub(in super::super) fn toolbar(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let dirty = is_dirty(e);
     ui.horizontal(|ui| {

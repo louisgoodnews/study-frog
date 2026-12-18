@@ -1,5 +1,6 @@
 use super::*;
 
+/// Pushes a modal message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: ModalMsg) {
     out.push(Msg::Modal(m));
 }
@@ -25,6 +26,7 @@ pub(in super::super) fn due_fields(state: &State, f: &CreateForm, ui: &mut egui:
     });
 }
 
+/// Draws the picker that chooses the parent stack of a new item.
 pub(in super::super) fn parent_picker(state: &State, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let stacks = state
         .vault
@@ -72,6 +74,7 @@ pub(in super::super) fn parent_picker(state: &State, f: &CreateForm, ui: &mut eg
         .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, label));
 }
 
+/// Draws the picker for the extra stacks a new item also belongs to, shown for items but not for stacks.
 pub(in super::super) fn also_in_picker(state: &State, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if f.kind == NewKind::Stack {
         return;
@@ -109,12 +112,14 @@ pub(in super::super) fn also_in_picker(state: &State, f: &CreateForm, ui: &mut e
         .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Also in (optional)"));
 }
 
+/// The difficulty levels offered when creating an item, from easy to difficult.
 pub(in super::super) const DIFFICULTIES: [studyfrog_core::event::Difficulty; 3] = [
     studyfrog_core::event::Difficulty::Easy,
     studyfrog_core::event::Difficulty::Medium,
     studyfrog_core::event::Difficulty::Difficult,
 ];
 
+/// Draws a labelled row of radio choices and returns the option the user picked, if any.
 pub(in super::super) fn choice<T: Copy + PartialEq>(
     ui: &mut egui::Ui,
     label: &str,

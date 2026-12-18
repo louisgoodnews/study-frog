@@ -133,7 +133,7 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 - [EPIC-044](issues/epics/EPIC-044-timetable-schedule-planner-and-daily-weekly-calendar-views.md) Timetable schedule planner and daily/weekly calendar views · done · 2/2 stories closed
 - [EPIC-045](issues/epics/EPIC-045-macro-library-expansion-and-escaping-syntax.md) Macro library expansion and escaping syntax · done · 2/2 stories closed
 - [EPIC-046](issues/epics/EPIC-046-markdown-viewer-list-syntax-enhancements.md) Markdown viewer list syntax enhancements · done · 1/1 stories closed
-- [EPIC-047](issues/epics/EPIC-047-brand-mascot-icon-and-consolidated-navigation-ux.md) Brand mascot icon and consolidated navigation UX · done · 2/2 stories closed
+- [EPIC-047](issues/epics/EPIC-047-brand-mascot-icon-and-consolidated-navigation-ux.md) Brand mascot icon and consolidated navigation UX · done · 2/3 stories closed
 - [EPIC-048](issues/epics/EPIC-048-scriptrunner-environment-and-internal-automation-api.md) Scriptrunner environment and internal application automation API · done · 1/1 stories closed
 
 ## [MS-014](milestones/MS-014-scriptstudio-and-frogscript-dsl.md) ScriptStudio and FrogScript DSL
@@ -168,7 +168,7 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 - [EPIC-061](issues/epics/EPIC-061-case-study-and-diagnostic-decision-matrix.md) Scenario-Based Case Studies, Diagnostic Decision Matrices, and Semantic Verification · done · 5/5 stories closed
 - [EPIC-062](issues/epics/EPIC-062-psychometric-formula-and-interactive-math-drills.md) Psychometric Formula Engine, Step-by-Step Calculation Drills, and Math Gamification · done · 3/3 stories closed
 - [EPIC-063](issues/epics/EPIC-063-altklausur-and-mock-exam-simulation-lab.md) Altklausur Lab: Simulated Mock Exams, Slide Extraction, and University Grade Scale · done · 4/4 stories closed
-- [EPIC-064](issues/epics/EPIC-064-control-protocol-coverage-for-the-new-features.md) CLI control protocol coverage for the new features · done · 5/5 stories closed
+- [EPIC-064](issues/epics/EPIC-064-control-protocol-coverage-for-the-new-features.md) CLI control protocol coverage for the new features · done · 5/6 stories closed
 - [EPIC-065](issues/epics/EPIC-065-rehearsal-view-layout-ratings-and-item-colour.md) Rehearsal view: item size, previous ratings and item colour · done · 3/3 stories closed
 - [EPIC-066](issues/epics/EPIC-066-learn-mode-research-platform.md) Learn-mode research platform: visual node-based technique editor · done · 1/1 stories closed
 - [EPIC-068](issues/epics/EPIC-068-classroom-simulation-with-ai-teacher-and-students.md) Classroom simulation: AI-driven lectures, simulated students, group tasks, and graded submissions · done · 4/4 stories closed

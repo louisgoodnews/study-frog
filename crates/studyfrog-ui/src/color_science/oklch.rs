@@ -27,6 +27,7 @@ pub fn to_linear(v: u8) -> f64 {
     }
 }
 
+/// Converts a linear light channel to an sRGB byte, clamping it to the range from zero to one.
 pub(in super::super) fn from_linear(v: f64) -> u8 {
     let v = v.clamp(0.0, 1.0);
     let s = if v <= 0.003_130_8 {
@@ -78,11 +79,13 @@ pub fn rgb_to_oklch(c: Color32) -> Oklch {
     lch(l as f32, chroma as f32, hue as f32)
 }
 
+/// Converts an OKLCH colour with the given chroma to its Lab components.
 pub(in super::super) fn lab_of(o: Oklch, c: f64) -> [f64; 3] {
     let h = f64::from(o.h).to_radians();
     [f64::from(o.l), c * h.cos(), c * h.sin()]
 }
 
+/// Returns whether every RGB channel lies within the displayable range.
 pub(in super::super) fn fits(rgb: [f64; 3]) -> bool {
     rgb.iter().all(|v| (-1e-4..=1.0 + 1e-4).contains(v))
 }

@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the card for a new assistant connection: the protocol choice and the name, address, model and key fields.
 pub(in super::super) fn new_connection(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let f = &state.agent.form;
     ui.add_space(8.0);

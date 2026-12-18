@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the time left for the exam, with a warning line when two or ten minutes are left.
 pub(in super::super) fn timer_line(ui: &mut egui::Ui, limit_sec: u32, elapsed_sec: u32) {
     let pal = palette_of(ui);
     let left = limit_sec.saturating_sub(elapsed_sec);
@@ -43,6 +44,7 @@ pub fn draw(
     });
 }
 
+/// Draws the Finish and grade button, which sends the finish message.
 pub(in super::super) fn finish_button(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if kit::primary_button(ui, "Finish and grade")
         .on_hover_text(
@@ -77,6 +79,7 @@ pub(in super::super) fn question(
     }
 }
 
+/// Draws the free-text answer field of a question, sending each change.
 pub(in super::super) fn draw_text(
     ui: &mut egui::Ui,
     q_idx: usize,

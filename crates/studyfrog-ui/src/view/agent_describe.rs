@@ -55,6 +55,7 @@ pub fn describe(c: &Change) -> (String, String) {
     }
 }
 
+/// Builds the text describing a diary change: the minutes studied, the ratings and the body.
 fn diary_text(d: &DiaryChange) -> String {
     let ratings: Vec<String> = d.ratings.iter().map(|(k, n)| format!("{k}: {n}")).collect();
     let minutes = d

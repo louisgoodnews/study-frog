@@ -10,6 +10,7 @@ use studyfrog_service::ollama::fit::{Fit, Suggestion, fits};
 use crate::agent_types::ollama::Snapshot;
 use crate::state::State;
 
+/// Returns the hardware check result, or an error saying the check did not finish.
 fn snapshot(state: &State) -> Result<&Snapshot, String> {
     state
         .agent
@@ -19,6 +20,7 @@ fn snapshot(state: &State) -> Result<&Snapshot, String> {
         .ok_or_else(|| "the check did not finish".to_owned())
 }
 
+/// Returns the wire name of an operating system: linux, macos, windows or other.
 fn os_name(os: Os) -> &'static str {
     match os {
         Os::Linux => "linux",
@@ -28,6 +30,7 @@ fn os_name(os: Os) -> &'static str {
     }
 }
 
+/// Builds the JSON reply for a hardware audit: operating system, CPU, memory, GPUs, disk space and notes.
 fn audit_value(a: &Audit) -> Value {
     json!({
         "os": os_name(a.os),
@@ -46,6 +49,7 @@ fn audit_value(a: &Audit) -> Value {
     })
 }
 
+/// Returns the wire name of a local Ollama state: missing, not_running, no_models or ready.
 fn state_word(s: OllamaState) -> &'static str {
     match s {
         OllamaState::Missing => "missing",
@@ -55,6 +59,7 @@ fn state_word(s: OllamaState) -> &'static str {
     }
 }
 
+/// Returns the wire name of how a model fits the machine: video_memory, memory, too_large or unknown.
 fn fit_word(f: Fit) -> &'static str {
     match f {
         Fit::Video => "video_memory",
@@ -64,6 +69,7 @@ fn fit_word(f: Fit) -> &'static str {
     }
 }
 
+/// Builds the JSON reply for the local Ollama status: state, address, version, installed models and note.
 fn status_value(s: &OllamaStatus) -> Value {
     json!({
         "state": state_word(s.state),
@@ -77,6 +83,7 @@ fn status_value(s: &OllamaStatus) -> Value {
     })
 }
 
+/// Builds the JSON reply for one suggested model: its rank, size, fit, whether it is installed and why it was suggested.
 fn suggestion_value(s: &Suggestion) -> Value {
     json!({
         "rank": s.rank, "name": s.name, "parameters": s.parameters,

@@ -1,9 +1,11 @@
 use super::*;
 
+/// Pushes a prompt run message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: PromptRunMsg) {
     out.push(Msg::Prompts(PromptsMsg::Run(m)));
 }
 
+/// Returns the name of the prompt chosen for the run.
 pub(in super::super) fn chosen(run: &PromptRun) -> String {
     PROMPTS
         .iter()
@@ -11,6 +13,7 @@ pub(in super::super) fn chosen(run: &PromptRun) -> String {
         .map_or_else(|| "Choose a prompt".to_owned(), |p| prompt_of(p).title)
 }
 
+/// Draws the prompt and model pickers of the prompt run.
 pub(in super::super) fn pickers(run: &PromptRun, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ComboBox::from_label("Prompt")
         .selected_text(chosen(run))
@@ -47,6 +50,7 @@ pub(in super::super) fn pickers(run: &PromptRun, ui: &mut egui::Ui, out: &mut Ve
     });
 }
 
+/// Draws the review of the prompt run: the input, the chosen prompt and the answer.
 pub(in super::super) fn review(
     state: &State,
     messages: &[studyfrog_agent::provider::Message],

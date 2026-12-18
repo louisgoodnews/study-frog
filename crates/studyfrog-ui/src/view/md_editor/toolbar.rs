@@ -9,6 +9,7 @@ use crate::md_edit::{Cmd, apply_cmd};
 use crate::msg::Msg;
 use studyfrog_md::hue::{HUES, hue_name};
 
+/// The formatting buttons of the Markdown toolbar, each with its label and hover text.
 const TOOLS: [(Cmd, &str, &str); 14] = [
     (Cmd::Bold, "B", "Bold"),
     (Cmd::Italic, "I", "Italic"),
@@ -30,6 +31,7 @@ const TOOLS: [(Cmd, &str, &str); 14] = [
     ),
 ];
 
+/// Draws the Markdown toolbar with the Write and Preview switch and the formatting buttons, and returns the edited text and its new selection when a button changed it.
 pub(super) fn toolbar(
     ui: &mut egui::Ui,
     (name, text_id): (&str, Id),
@@ -133,6 +135,7 @@ fn selection(ui: &egui::Ui, text_id: Id, text: &str) -> (usize, usize) {
         })
 }
 
+/// Selects the given character range in the text field and gives it focus.
 pub(super) fn set_selection(ui: &egui::Ui, text_id: Id, (a, b): (usize, usize)) {
     if let Some(mut state) = TextEdit::load_state(ui.ctx(), text_id) {
         state

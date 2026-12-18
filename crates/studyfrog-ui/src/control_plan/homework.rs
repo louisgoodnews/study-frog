@@ -9,6 +9,7 @@ use crate::msg::Msg;
 use crate::state::State;
 use studyfrog_core::uid::Uid;
 
+/// Wraps a homework edit as a homework message.
 fn edit(e: HomeworkEdit) -> Msg {
     Msg::Homework(HomeworkMsg::Edit(e))
 }

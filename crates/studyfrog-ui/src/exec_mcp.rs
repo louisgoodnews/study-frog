@@ -13,6 +13,7 @@ use crate::agent_types::AgentMsg;
 use crate::exec::Worker;
 use crate::msg::Msg;
 
+/// Wraps an MCP message as an agent message.
 fn mcp(m: McpMsg) -> Msg {
     Msg::Agent(AgentMsg::Mcp(m))
 }
@@ -30,6 +31,7 @@ fn load(w: &Worker) -> Msg {
     mcp(McpMsg::Loaded(staged.map(|st| (st, undo))))
 }
 
+/// Saves the MCP server list when one is given, then loads and returns the list, or reports that there is no config folder.
 fn servers(w: &Worker, save: Option<&[studyfrog_agent::mcp_client::McpServer]>) -> Msg {
     let Some(dir) = w.config_dir.clone() else {
         return mcp(McpMsg::Servers(Err("there is no config folder".to_owned())));

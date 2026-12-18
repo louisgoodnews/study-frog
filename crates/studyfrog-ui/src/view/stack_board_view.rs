@@ -13,6 +13,7 @@ use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
 
+/// Queues a move of one item to the given status.
 fn move_to(out: &mut Vec<Msg>, uid: Uid, status: Status) {
     out.push(Msg::Library(LibraryMsg::Bulk(BulkMsg::MoveOne(
         uid,
@@ -20,6 +21,7 @@ fn move_to(out: &mut Vec<Msg>, uid: Uid, status: Status) {
     ))));
 }
 
+/// Draws a board card for an item with its drag handle, its primary stack when it comes from elsewhere, an open link and a move menu.
 fn card(
     uid: Uid,
     title: &str,
@@ -60,6 +62,7 @@ fn card(
     ui.separator();
 }
 
+/// Draws one board column for a status with its member items and a drop zone that moves dropped items to that status.
 fn column(state: &State, folder: &str, status: Status, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let pal = palette_of(ui);
     let members: Vec<_> = state

@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the By subject card with each subject, its review count and its share of good or easy answers.
 pub(in super::super) fn subjects(e: &Explorer, ui: &mut egui::Ui) {
     if e.subjects.is_empty() {
         return;
@@ -21,6 +22,7 @@ pub(in super::super) fn subjects(e: &Explorer, ui: &mut egui::Ui) {
     });
 }
 
+/// Draws the stack or inside rows of the explorer as a card, under a Stacks or Inside heading.
 pub(in super::super) fn rows(e: &Explorer, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if e.rows.is_empty() {
         return;
@@ -42,6 +44,7 @@ pub(in super::super) fn rows(e: &Explorer, ui: &mut egui::Ui, out: &mut Vec<Msg>
     });
 }
 
+/// Draws one explorer row as a kind pill and a link that opens the stack or item it names.
 pub(in super::super) fn row(r: &Row, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let pal = palette_of(ui);
     ui.horizontal(|ui| {

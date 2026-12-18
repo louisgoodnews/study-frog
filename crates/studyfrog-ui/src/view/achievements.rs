@@ -14,6 +14,7 @@ use crate::view::{gradient_panel, home_hero, kit, kit_card, redesign_parts};
 /// The height of the headline panel, in points.
 const HEADER_HEIGHT: f32 = 64.0;
 
+/// Pushes an achievements filter message onto the output.
 fn send(out: &mut Vec<Msg>, filter: Filter) {
     out.push(Msg::Achievements(AchievementsMsg::Filter(filter)));
 }
@@ -50,6 +51,7 @@ fn filter_pills(state: &State, entries: &[Entry], ui: &mut egui::Ui, out: &mut V
     });
 }
 
+/// Draws the row of an unlocked achievement with its title, unlock date and description.
 fn unlocked_row(e: &Entry, ui: &mut egui::Ui) {
     let when = e
         .unlocked
@@ -59,6 +61,7 @@ fn unlocked_row(e: &Entry, ui: &mut egui::Ui) {
     ui.weak(&e.description);
 }
 
+/// Draws the row of a locked achievement with its title, description and a progress bar toward its threshold.
 fn open_row(e: &Entry, ui: &mut egui::Ui) {
     ui.label(RichText::new(&e.title).strong());
     ui.weak(&e.description);
@@ -67,6 +70,7 @@ fn open_row(e: &Entry, ui: &mut egui::Ui) {
     redesign_parts::progress(ui, fraction, &format!("{} / {}", e.value, e.threshold));
 }
 
+/// Draws a card for a group of achievements with a caption counting the unlocked ones, and a row for each.
 fn group_card(label: &str, list: &[&Entry], ui: &mut egui::Ui) {
     let done = list.iter().filter(|e| e.unlocked.is_some()).count();
     kit::caption(ui, &format!("{label} ({done} / {} unlocked)", list.len()));

@@ -17,6 +17,7 @@ pub fn resolve(dropped: &[Dropped], cells: &[(Date, Rect)], out: &mut Vec<Msg>) 
     }
 }
 
+/// Draws the card for a planned review with buttons to rehearse it, open it or move its reviews to another day.
 pub(in super::super) fn entry_card(state: &State, e: &PlanEntry, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let title = title_of(state, e.stack);
     home_hero::card(ui, |ui| {

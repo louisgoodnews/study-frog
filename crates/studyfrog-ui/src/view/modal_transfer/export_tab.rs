@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the export tab: the mode question while the mode is being chosen, otherwise the scope, the format and the export options.
 pub(in super::super) fn export_tab(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let t = &state.transfer;
     if t.choosing_mode {

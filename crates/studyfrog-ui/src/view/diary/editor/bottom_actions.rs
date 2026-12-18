@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the Save entry and Cancel buttons under the diary editor.
 pub(in super::super) fn bottom_actions(
     draft: &DiaryEditDraft,
     pending: Option<Uid>,

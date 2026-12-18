@@ -28,6 +28,7 @@ fn look_at(ui: &egui::Ui, depth: usize, (fill, border): (Color32, Color32)) -> (
     )
 }
 
+/// Returns the card frame with the given fill and stroke, the card corner radius and the card padding.
 fn frame(ui: &egui::Ui, fill: Color32, stroke: Stroke) -> Frame {
     let pad = rhythm_of(ui).card;
     Frame::new()

@@ -1,5 +1,6 @@
 use super::*;
 
+/// Returns the English name of a weekday index, where zero is Monday and any value above six is Sunday.
 pub(in super::super) fn weekday_name(idx: u8) -> &'static str {
     match idx {
         0 => "Monday",
@@ -12,6 +13,7 @@ pub(in super::super) fn weekday_name(idx: u8) -> &'static str {
     }
 }
 
+/// Returns the title of the stack with the given id, when the vault has it.
 pub(in super::super) fn stack_title(state: &State, uid: Option<Uid>) -> Option<String> {
     let uid = uid?;
     let v = state.vault.as_ref()?;
@@ -68,6 +70,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
 }
 
+/// Draws the heading of one weekday and its lecture cards, or a note when the day has none.
 pub(in super::super) fn draw_day_group(
     state: &State,
     day: u8,

@@ -18,6 +18,7 @@ use crate::msg::Msg;
 use crate::pdf_export_types::{PdfExportJob, PdfExportMsg, PdfExportPreview, PreviewPage};
 use crate::pdf_types::PdfMsg;
 
+/// Collects the headings of a laid-out page and up to three of its non-empty text lines as a snippet.
 fn extract_page_info(paged: &PagedDocument, idx: usize) -> (Vec<String>, String) {
     let Some(page) = paged.pages.get(idx) else {
         return (Vec::new(), String::new());
@@ -39,6 +40,7 @@ fn extract_page_info(paged: &PagedDocument, idx: usize) -> (Vec<String>, String)
     (headings, lines.join(" "))
 }
 
+/// Builds preview pages for the first three pages of the PDF, each with its headings, snippet and a small rendered image.
 fn generate_preview_pages(
     paged: &PagedDocument,
     pdf_bytes: &[u8],
@@ -59,6 +61,7 @@ fn generate_preview_pages(
     pages
 }
 
+/// Builds the PDF layout options from the export options, the title, the vault folder name and the StudyFrog author.
 fn build_layout_options(
     session: &VaultSession,
     title: &str,

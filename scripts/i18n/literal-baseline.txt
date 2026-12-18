@@ -56,7 +56,8 @@ crates/studyfrog-ui/src/view/classroom_chat/send.rs	3
 crates/studyfrog-ui/src/view/classroom_drawer/composer.rs	7
 crates/studyfrog-ui/src/view/classroom_drawer/send.rs	3
 crates/studyfrog-ui/src/view/classroom_grade.rs	2
-crates/studyfrog-ui/src/view/classroom_saved.rs	8
+crates/studyfrog-ui/src/view/classroom_saved.rs	5
+crates/studyfrog-ui/src/view/classroom_saved/rest.rs	3
 crates/studyfrog-ui/src/view/classroom_setup.rs	8
 crates/studyfrog-ui/src/view/classroom_setup/sources.rs	1
 crates/studyfrog-ui/src/view/classroom_tasks.rs	4
@@ -92,7 +93,7 @@ crates/studyfrog-ui/src/view/exam_scheduler/draw_form.rs	14
 crates/studyfrog-ui/src/view/exam_scheduler/side_section.rs	7
 crates/studyfrog-ui/src/view/explorer/periods.rs	8
 crates/studyfrog-ui/src/view/explorer/subjects.rs	2
-crates/studyfrog-ui/src/view/explorer_charts.rs	8
+crates/studyfrog-ui/src/view/explorer_charts.rs	2
 crates/studyfrog-ui/src/view/extract_panel.rs	8
 crates/studyfrog-ui/src/view/focus_bar/label.rs	7
 crates/studyfrog-ui/src/view/focus_bar/stack_choice.rs	6
@@ -110,7 +111,8 @@ crates/studyfrog-ui/src/view/games/bio/draw_bio_report.rs	6
 crates/studyfrog-ui/src/view/games/bio/send.rs	3
 crates/studyfrog-ui/src/view/games/companion.rs	4
 crates/studyfrog-ui/src/view/games/companion/card.rs	2
-crates/studyfrog-ui/src/view/games/encode_gate.rs	16
+crates/studyfrog-ui/src/view/games/encode_gate.rs	13
+crates/studyfrog-ui/src/view/games/encode_gate/rest.rs	3
 crates/studyfrog-ui/src/view/games/mod.rs	2
 crates/studyfrog-ui/src/view/games/modes/draw_sequence.rs	6
 crates/studyfrog-ui/src/view/games/modes/send.rs	11

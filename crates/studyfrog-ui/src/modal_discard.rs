@@ -18,6 +18,7 @@ pub fn is_dirty(f: &CreateForm) -> bool {
         || f.reminders != [1440]
 }
 
+/// Sets or clears the discard confirmation on the open create form, leaving the form otherwise unchanged.
 fn ask(state: &mut State, on: bool) -> Vec<Effect> {
     if let Some(Modal::Create(f)) = &state.modal {
         let next = CreateForm {

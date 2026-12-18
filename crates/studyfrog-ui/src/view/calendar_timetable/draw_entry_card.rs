@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the card of one timetable entry with its class pill, time span and stack.
 pub(in super::super) fn draw_entry_card(state: &State, entry: &TimetableEntry, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let pal = palette_of(ui);
     let end_min = entry.start_minute + entry.duration_min;

@@ -23,6 +23,7 @@ pub(crate) fn save(state: &State) -> Vec<Effect> {
     })
 }
 
+/// Stores the marks and their current-page positions for the open PDF, or shows the error when they could not be loaded.
 fn loaded(state: &mut State, path: String, result: Result<Box<MarkSet>, String>) -> Vec<Effect> {
     let Some(view) = state.pdf.as_mut().filter(|v| v.path == path) else {
         return Vec::new();
@@ -38,6 +39,7 @@ fn loaded(state: &mut State, path: String, result: Result<Box<MarkSet>, String>)
     }
 }
 
+/// Changes the note of the mark with the given id and saves the marks, doing nothing when the note is unchanged.
 fn edit(state: &mut State, id: u32, note: String) -> Vec<Effect> {
     let Some(view) = state.pdf.as_mut() else {
         return Vec::new();
@@ -57,6 +59,7 @@ fn set_pending(state: &mut State, id: Option<u32>) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Removes the mark with the given id together with its current-page entry, then saves the marks.
 fn delete(state: &mut State, id: u32) -> Vec<Effect> {
     let Some(view) = state.pdf.as_mut() else {
         return Vec::new();
@@ -72,6 +75,7 @@ fn delete(state: &mut State, id: u32) -> Vec<Effect> {
     save(state)
 }
 
+/// Moves the view to the page of the mark with the given id.
 fn jump(state: &mut State, id: u32) -> Vec<Effect> {
     let Some(view) = state.pdf.as_ref() else {
         return Vec::new();
@@ -90,6 +94,7 @@ fn jump(state: &mut State, id: u32) -> Vec<Effect> {
     }
 }
 
+/// Sets the colour used for new marks to the named colour, when that colour exists.
 fn recolor(state: &mut State, name: String) -> Vec<Effect> {
     if let (true, Some(v)) = (
         MARK_COLORS.iter().any(|(n, _)| *n == name),
@@ -100,6 +105,7 @@ fn recolor(state: &mut State, name: String) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Switches between placing notes and not placing them, clearing any pending mark deletion.
 fn toggle_note_mode(state: &mut State) -> Vec<Effect> {
     if let Some(v) = state.pdf.as_mut() {
         v.mark_to_delete = None;

@@ -1,9 +1,12 @@
 use super::*;
 
+/// The first hour shown in the day view.
 pub(in super::super) const START_HOUR: u16 = 6;
 
+/// The hour at which the day view ends.
 pub(in super::super) const END_HOUR: u16 = 22;
 
+/// Returns the title of the stack with the given id, when the vault has that stack.
 pub(in super::super) fn stack_title(state: &State, uid: Option<Uid>) -> Option<String> {
     let uid = uid?;
     let v = state.vault.as_ref()?;
@@ -82,6 +85,7 @@ pub fn draw(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<
         });
 }
 
+/// Draws one hour of the day view with its time label and the events that start in that hour.
 pub(in super::super) fn draw_day_hour_slot(
     state: &State,
     hour: u16,

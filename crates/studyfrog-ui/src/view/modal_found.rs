@@ -9,6 +9,7 @@ use crate::theme::palette_of;
 use crate::transfer_ui::TransferMsg;
 use crate::view::kit;
 
+/// Returns the display name of a found source kind: an Obsidian vault, an Anki package or an Anki profile.
 fn kind_name(kind: FoundKind) -> &'static str {
     match kind {
         FoundKind::ObsidianVault => "Obsidian vault",
@@ -17,6 +18,7 @@ fn kind_name(kind: FoundKind) -> &'static str {
     }
 }
 
+/// Draws one found source with its kind and details, and a Use button that picks it, except for an Anki profile, which is only named.
 fn one(f: &Found, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         let what = kind_name(f.kind);

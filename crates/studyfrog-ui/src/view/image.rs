@@ -4,6 +4,7 @@ use eframe::egui::{self, Id, SizeHint, TextureOptions, load::TexturePoll};
 
 use crate::images::image_uri;
 
+/// Returns the id under which the vault root is remembered in the UI memory.
 fn root_key() -> Id {
     Id::NULL.with("studyfrog-vault-root")
 }

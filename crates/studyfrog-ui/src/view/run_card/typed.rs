@@ -7,6 +7,7 @@ use studyfrog_rehearsal::session::current_item;
 
 use crate::run_state::RunView;
 
+/// Tells whether the current item is answered by typing: never for notes, by the format assigned in a comparison, or by the typed sample in answer mode.
 pub(super) fn is_item_typed(run: &RunView) -> bool {
     let Some((uid, content)) =
         current_item(&run.session).and_then(|uid| run.content.get(&uid).map(|c| (uid, c)))

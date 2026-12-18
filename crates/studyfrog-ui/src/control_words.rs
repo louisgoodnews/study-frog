@@ -70,7 +70,7 @@ fn two_words(words: &[String]) -> Result<Command, String> {
             })
         }
         "import" => {
-            let (flags, pos) = split_flags(rest, &["root"])?;
+            let (flags, pos) = split_flags(rest, &["root", "preview"])?;
             let path = need(&pos, 0, "file to import")?.to_owned();
             let stack = flag(&flags, "stack").map(str::to_owned);
             let new_stack = flag(&flags, "new-stack").map(str::to_owned);
@@ -85,11 +85,13 @@ fn two_words(words: &[String]) -> Result<Command, String> {
                     "choose one destination: --root, --new-stack NAME or --stack F".to_owned(),
                 );
             }
+            let preview = flags.iter().any(|(n, _)| *n == "preview");
             Command::Import {
                 path,
                 stack,
                 root,
                 new_stack,
+                preview,
             }
         }
         other => return Err(format!("unknown command {other} (try help)")),

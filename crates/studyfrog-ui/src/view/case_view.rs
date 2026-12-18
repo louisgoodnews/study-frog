@@ -81,6 +81,7 @@ pub fn draw(ui: &mut egui::Ui, cs: &CaseUi, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the button that closes the case studies and returns to the setup.
 fn close(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if kit::quiet_button(ui, "Close case studies")
         .on_hover_text("Closes the case studies and returns to the setup.")
@@ -90,6 +91,7 @@ fn close(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws a case vignette as text inside a bordered panel.
 fn vignette(ui: &mut egui::Ui, text: &str) {
     let pal = palette_of(ui);
     Frame::new()

@@ -8,6 +8,7 @@ use crate::msg::Msg;
 use crate::state::State;
 use crate::view::icons::{Glyph, icon_button};
 
+/// Asks the chrome to open or close the given history menu.
 fn toggle(out: &mut Vec<Msg>, menu: Menu) {
     out.push(Msg::Chrome(ChromeMsg::ToggleMenu(menu)));
 }

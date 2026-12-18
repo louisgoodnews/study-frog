@@ -1,9 +1,11 @@
 use super::*;
 
+/// Pushes a phase two message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: Phase2Msg) {
     out.push(Msg::Phase2(m));
 }
 
+/// Draws a game header with its title and a close button on the right.
 pub(in super::super) fn header_with_close(title: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         ui.label(text(ui, title, Tier::Heading).strong());
@@ -19,6 +21,7 @@ pub(in super::super) fn header_with_close(title: &str, ui: &mut egui::Ui, out: &
     ui.add_space(6.0);
 }
 
+/// Draws the actions at the end of a game: the missed items to review and the way on.
 pub(in super::super) fn debrief_actions(missed: &[Uid], ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(8.0);
     ui.horizontal(|ui| {

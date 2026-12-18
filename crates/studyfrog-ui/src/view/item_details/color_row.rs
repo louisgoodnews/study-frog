@@ -10,6 +10,7 @@ use crate::item_look::swatch;
 use crate::msg::{EditAction, Msg};
 use crate::theme::palette_of;
 
+/// Pushes an edit that sets the item colour, or clears it when no colour is given.
 fn set(out: &mut Vec<Msg>, color: Option<String>) {
     out.push(Msg::Editor(MsgEditor::Edit(EditAction::Color(color))));
 }

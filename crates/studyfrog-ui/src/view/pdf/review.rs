@@ -9,10 +9,12 @@ use crate::pdf_extract_types::ExtractMsg;
 use crate::pdf_types::{PdfMsg, PdfView};
 use crate::pdf_ui::review_types::ReviewMsg;
 
+/// Pushes a review message, wrapped as a PDF message, onto the output.
 fn send(out: &mut Vec<Msg>, m: ReviewMsg) {
     out.push(Msg::Pdf(PdfMsg::Review(m)));
 }
 
+/// Draws the drop-down that picks the stack the note from the PDF goes into.
 fn stack_choice(view: &PdfView, stacks: &[StackRow], ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let chosen = stacks.iter().find(|s| s.folder == view.extract.folder);
     let label = chosen.map_or("Choose a stack", |s| s.title.as_str());

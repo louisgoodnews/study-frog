@@ -1,7 +1,9 @@
 use super::*;
 
+/// The height of the assistant headline, in points.
 pub(in super::super) const HEADLINE_HEIGHT: f32 = 64.0;
 
+/// Pushes an assistant message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: AgentMsg) {
     out.push(Msg::Agent(m));
 }

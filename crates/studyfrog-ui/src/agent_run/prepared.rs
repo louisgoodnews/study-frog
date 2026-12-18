@@ -1,5 +1,6 @@
 use super::*;
 
+/// Stores the prepared agent request and starts the run it asks for.
 pub(crate) fn prepared(
     state: &mut State,
     ctx: Result<Box<studyfrog_service::agent_vault::WikiContext>, String>,
@@ -26,6 +27,7 @@ pub(crate) fn prepared(
     if local { send_wiki(state) } else { Vec::new() }
 }
 
+/// Sends the pending wiki question to the selected provider and returns the effects.
 pub(crate) fn send_wiki(state: &mut State) -> Vec<Effect> {
     let (Some(p), Some(pending)) = (selected_provider(&state.agent), state.agent.pending.clone())
     else {
@@ -53,6 +55,7 @@ pub(crate) fn send_wiki(state: &mut State) -> Vec<Effect> {
     })]
 }
 
+/// Stores the wiki reply for the pending question and records any error it reported.
 pub(crate) fn wiki_replied(
     state: &mut State,
     result: Result<Box<studyfrog_agent::wiki::Proposal>, String>,
@@ -75,6 +78,7 @@ pub(crate) fn wiki_replied(
     }
 }
 
+/// Starts an agent exam on the chosen number of questions, or reports that none are chosen.
 pub(crate) fn start_exam(state: &mut State) -> Vec<Effect> {
     let count = state
         .agent
@@ -107,6 +111,7 @@ pub(crate) fn start_exam(state: &mut State) -> Vec<Effect> {
     }
 }
 
+/// Sends the chat messages to the selected provider and returns the effects.
 pub(crate) fn chat(state: &mut State, messages: Vec<Message>) -> Vec<Effect> {
     let Some(p) = selected_provider(&state.agent) else {
         return Vec::new();

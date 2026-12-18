@@ -1,5 +1,6 @@
 use super::*;
 
+/// Pushes a diary message onto the output.
 pub(in super::super) fn diary_msg(out: &mut Vec<Msg>, m: DiaryMsg) {
     out.push(Msg::Diary(m));
 }
@@ -53,6 +54,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
 }
 
+/// Draws the card of the entry's metadata: its title, study minutes and the other fields.
 pub(in super::super) fn metadata_section(draft: &DiaryEditDraft, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     crate::view::kit::card(ui, |ui| {
         ui.set_width(ui.available_width());
@@ -117,6 +119,7 @@ pub(in super::super) fn metadata_section(draft: &DiaryEditDraft, ui: &mut egui::
     });
 }
 
+/// Draws the Markdown reflection field of the entry and sends each change to its body.
 pub(in super::super) fn body_section(draft: &DiaryEditDraft, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     crate::view::kit::section(ui, "Reflections & takeaways (Markdown)");
     let mut body = draft.content.clone();

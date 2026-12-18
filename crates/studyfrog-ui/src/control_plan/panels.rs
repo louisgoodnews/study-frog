@@ -18,6 +18,7 @@ use crate::msg::Msg;
 use crate::pdf_types::PdfMsg;
 use crate::state::{Screen, State};
 
+/// Returns the single message that navigates to the given screen.
 fn open(screen: Screen) -> Vec<Msg> {
     vec![Msg::Vault(MsgVault::Navigate(screen))]
 }
@@ -31,6 +32,7 @@ fn filter_of(state: &State, f: &AchFilter) -> Result<Filter, String> {
     })
 }
 
+/// Plans an achievements command: the list opens the screen with the wanted filter, a filter command applies the given filter.
 fn achievements(state: &State, cmd: &AchievementsCmd) -> Result<Plan, String> {
     let a = |m| Msg::Achievements(m);
     Ok(match cmd {
@@ -42,6 +44,7 @@ fn achievements(state: &State, cmd: &AchievementsCmd) -> Result<Plan, String> {
     })
 }
 
+/// Plans an assistant command: state opens the assistant screen, and send refuses when no model is connected, otherwise it sends the text.
 fn assistant(state: &State, cmd: &AssistantCmd) -> Result<Plan, String> {
     Ok(match cmd {
         AssistantCmd::State => vec![open(Screen::Agent)],
@@ -61,6 +64,7 @@ fn assistant(state: &State, cmd: &AssistantCmd) -> Result<Plan, String> {
     })
 }
 
+/// Plans a settings command: reading opens the settings screen, and the slow-answer command also shows its notice.
 fn settings(cmd: &SettingsCmd) -> Plan {
     match cmd {
         SettingsCmd::Read => vec![open(Screen::Settings)],
@@ -71,6 +75,7 @@ fn settings(cmd: &SettingsCmd) -> Plan {
     }
 }
 
+/// Plans a matching command: state does nothing, and start opens the library and begins matching from the vault.
 fn matching(cmd: &MatchCmd) -> Plan {
     match cmd {
         MatchCmd::State => Vec::new(),
@@ -81,6 +86,7 @@ fn matching(cmd: &MatchCmd) -> Plan {
     }
 }
 
+/// Plans a folders command: listing opens the folders screen, and opening a path selects it and expands it if it was collapsed.
 fn folders(state: &State, cmd: &FoldersCmd) -> Plan {
     match cmd {
         FoldersCmd::List => vec![open(Screen::Folders)],

@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the diary filter controls: the search field and the stack filter drop-down.
 pub(in super::super) fn filter_controls(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal_wrapped(|ui| {
         let mut search = state.diary.search_query.clone();

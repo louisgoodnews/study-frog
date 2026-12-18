@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the Move window for the folder being moved, listing the root and every folder outside it as a destination.
 pub(in super::super) fn draw_move_picker(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some((src, current_dst)) = &state.folders.move_target else {
         return;

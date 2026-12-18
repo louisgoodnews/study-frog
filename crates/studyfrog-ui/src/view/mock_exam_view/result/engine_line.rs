@@ -32,6 +32,7 @@ pub fn engine_line(graded: &[Graded]) -> String {
     format!("Graded: {}.", parts.join("; "))
 }
 
+/// Draws the pass mark field as a percentage and sends the change.
 pub(in super::super) fn pass_mark_line(ui: &mut egui::Ui, pass_mark: f32, out: &mut Vec<Msg>) {
     let mut pct = pass_mark;
     ui.horizontal(|ui| {
@@ -51,6 +52,7 @@ pub(in super::super) fn pass_mark_line(ui: &mut egui::Ui, pass_mark: f32, out: &
     });
 }
 
+/// Returns the label of the grading engine that graded an answer: Objective, Local model or Word overlap.
 pub(in super::super) fn engine_badge(engine: GradingEngine) -> &'static str {
     match engine {
         GradingEngine::Objective => "Objective",
@@ -106,6 +108,7 @@ pub fn draw(ui: &mut egui::Ui, graded: &[Graded], pass_mark: f32, out: &mut Vec<
     }
 }
 
+/// Draws the score breakdowns of the exam by format and by topic.
 pub(in super::super) fn draw_breakdowns(ui: &mut egui::Ui, graded: &[Graded], pass_mark: f32) {
     ui.add_space(8.0);
     let by_format: Vec<(String, u32, u32)> = breakdown_by_format(graded)

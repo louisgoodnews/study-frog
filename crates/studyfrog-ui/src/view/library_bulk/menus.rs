@@ -1,6 +1,7 @@
 //! The bulk-edit menus of the library: set fields, tags and delete.
 use super::*;
 
+/// Draws the menus that set the status, priority and difficulty of the selected items.
 pub(super) fn menus(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.menu_button("Set status", |ui| {
         for s in STATUSES {
@@ -80,6 +81,7 @@ pub(super) fn menus(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     .on_hover_text("Adds this to a stack.");
 }
 
+/// Draws the tag field with buttons that add or remove the tag from the selected items.
 pub(super) fn tags(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let tag = state.library.tag_input.trim().to_owned();
     if let Some(text) = text_field(ui, "Tag", &state.library.tag_input, "", 1) {
@@ -102,6 +104,7 @@ pub(super) fn tags(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the delete button, and after a confirmation the question and the buttons to delete or keep the selected items.
 pub(super) fn delete(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let n = state.library.selected.len();
     if !state.library.confirm_delete {

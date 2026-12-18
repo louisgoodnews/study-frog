@@ -53,6 +53,7 @@ pub(in super::super) fn column(state: &State, col: &Column, ui: &mut egui::Ui, o
     });
 }
 
+/// Returns the title of the stack with the given id, when the vault has it.
 pub(in super::super) fn stack_name(state: &State, uid: Option<Uid>) -> Option<String> {
     let v = state.vault.as_ref()?;
     let uid = uid?;
@@ -63,6 +64,7 @@ pub(in super::super) fn stack_name(state: &State, uid: Option<Uid>) -> Option<St
         .map(|s| s.title.clone())
 }
 
+/// Draws one board card with its title, stack and points and its buttons, shows a grab cursor over it, and returns its response.
 pub(in super::super) fn card_view(state: &State, card: &Card, ui: &mut egui::Ui, out: &mut Vec<Msg>) -> egui::Response {
     let pal = palette_of(ui);
     Frame::new()

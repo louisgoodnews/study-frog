@@ -1,5 +1,6 @@
 use super::*;
 
+/// Pushes a bio message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: BioMsg) {
     out.push(Msg::Bio(m));
 }
@@ -68,6 +69,7 @@ pub fn draw_bio_checkin(state: &State, is_mid_run: bool, ui: &mut egui::Ui, out:
     ui.add_space(6.0);
 }
 
+/// Draws a row of quick-log buttons for one kind of entry, each logging it as happening just now, 30 minutes, an hour or two hours ago.
 pub(in super::super) fn quick_row(
     prefix: &str,
     kind: BioKind,

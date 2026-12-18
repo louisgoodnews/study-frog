@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws one planned occurrence as a row with its time and its stack.
 pub(in super::super) fn occurrence_row(
     state: &State,
     (s, o): (&Session, &Occurrence),

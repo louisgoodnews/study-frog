@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws one row of the folder list with its columns, its selection and its rename field, and accepts drops onto folders.
 pub(in super::super) fn draw_row(
     state: &State,
     entry: &FolderEntry,
@@ -121,6 +122,7 @@ pub(in super::super) fn draw_row(
     }
 }
 
+/// Opens a folder by browsing into it, or opens a file.
 pub(in super::super) fn open_or_enter(entry: &FolderEntry, out: &mut Vec<Msg>) {
     if entry.is_folder {
         out.push(Msg::Folders(FoldersMsg::Browse(BrowseMsg::OpenDir(

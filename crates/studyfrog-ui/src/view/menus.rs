@@ -75,6 +75,7 @@ fn history(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the profile section of the menu: the version, the appearance choice and the profiles, with an Import button when the header is too narrow.
 fn profile(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>, narrow: bool) {
     let p = crate::theme::palette_of(ui);
     ui.horizontal(|ui| {

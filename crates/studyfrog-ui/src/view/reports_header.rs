@@ -27,6 +27,7 @@ pub fn headline(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Draws the Export as CSV buttons, which write the reports into the vault exports folder or into a folder the user picks.
 fn export_buttons(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let button = egui::Button::new("Export as CSV");
     let tip = "Write the reports as a CSV file into the exports folder of the vault.";
@@ -58,6 +59,7 @@ fn log_export(to: &str) {
     studyfrog_logging::info!("CSV export requested {to}");
 }
 
+/// The tabs of the reports screen, each with its label and a hint describing its contents.
 const TAB_ITEMS: &[crate::view::rail::Item<ReportTab>] = &[
     (
         ReportTab::Performance,

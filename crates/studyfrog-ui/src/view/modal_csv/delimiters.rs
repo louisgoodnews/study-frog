@@ -1,5 +1,6 @@
 use super::*;
 
+/// The field delimiters offered in the CSV import dialog, with their labels.
 pub(in super::super) const DELIMITERS: [(char, &str); 4] = [
     (',', "Comma"),
     (';', "Semicolon"),
@@ -7,12 +8,15 @@ pub(in super::super) const DELIMITERS: [(char, &str); 4] = [
     ('|', "Bar"),
 ];
 
+/// The most CSV import problems the dialog lists before it only counts the rest.
 pub(in super::super) const SHOWN_PROBLEMS: usize = 50;
 
+/// Pushes a CSV import change onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, c: CsvChange) {
     out.push(Msg::Library(LibraryMsg::Transfer(TransferMsg::Csv(c))));
 }
 
+/// Returns the label of a delimiter character, or the character itself when it has no label.
 pub(in super::super) fn delimiter_name(d: char) -> &'static str {
     DELIMITERS
         .iter()
@@ -20,6 +24,7 @@ pub(in super::super) fn delimiter_name(d: char) -> &'static str {
         .map_or("Other", |(_, n)| n)
 }
 
+/// Draws the combo box that picks which CSV column fills a field, and sends the choice.
 pub(in super::super) fn column_menu(info: &CsvInfo, ui: &mut egui::Ui, (role, label): (Role, &str), out: &mut Vec<Msg>) {
     let m = &info.sheet.map;
     let current = match role {
@@ -72,6 +77,7 @@ pub(in super::super) fn choices(info: &CsvInfo, ui: &mut egui::Ui, out: &mut Vec
     ui.add_space(6.0);
 }
 
+/// Draws the delimiter, encoding and header choices of the CSV import.
 pub(in super::super) fn format_choices(info: &CsvInfo, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let s = &info.sheet;
     ComboBox::from_label("Delimiter")
@@ -104,6 +110,7 @@ pub(in super::super) fn format_choices(info: &CsvInfo, ui: &mut egui::Ui, out: &
     }
 }
 
+/// Draws the first sample rows of the CSV file as a grid.
 pub(in super::super) fn rows(info: &CsvInfo, ui: &mut egui::Ui) {
     ui.add_space(6.0);
     ui.label(RichText::new("Sample Rows:").strong());

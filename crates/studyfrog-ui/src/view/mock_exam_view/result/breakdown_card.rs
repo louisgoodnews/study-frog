@@ -23,6 +23,7 @@ pub(in super::super) fn breakdown_card(ui: &mut egui::Ui, title: &str, rows: &[(
     });
 }
 
+/// Draws the review card of one graded question.
 pub(in super::super) fn draw_question_review(ui: &mut egui::Ui, i: usize, g: &Graded) {
     ui.add_space(6.0);
     home_hero::card(ui, |ui| {
@@ -31,6 +32,7 @@ pub(in super::super) fn draw_question_review(ui: &mut egui::Ui, i: usize, g: &Gr
     });
 }
 
+/// Draws the review of one graded question: its score, the answer given, the expected answer and the points made.
 pub(in super::super) fn question_review(ui: &mut egui::Ui, i: usize, g: &Graded) {
     let pal = palette_of(ui);
     let score = if g.counted {

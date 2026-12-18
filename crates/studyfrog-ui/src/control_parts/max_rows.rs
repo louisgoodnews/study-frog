@@ -49,6 +49,7 @@ pub fn modal_json(m: &Modal) -> Value {
     }
 }
 
+/// Returns the wire name of an item phase.
 pub(in super::super) fn phase_name(p: ItemPhase) -> &'static str {
     match p {
         ItemPhase::NoItem => "no_item",
@@ -57,6 +58,7 @@ pub(in super::super) fn phase_name(p: ItemPhase) -> &'static str {
     }
 }
 
+/// Converts a run view to its JSON form for the control interface.
 pub(in super::super) fn run_json(r: &RunView) -> Value {
     let s = &r.session;
     let current = current_item(s);
@@ -77,6 +79,7 @@ pub(in super::super) fn run_json(r: &RunView) -> Value {
     })
 }
 
+/// Converts a preview to its JSON form for the control interface.
 pub(in super::super) fn preview_json(p: &Preview) -> Value {
     match p {
         Preview::Unknown => json!({"status": "unknown"}),

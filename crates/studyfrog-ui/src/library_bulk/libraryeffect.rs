@@ -74,18 +74,22 @@ pub enum BulkMsg {
     FiltersSaved(Result<Vec<SavedFilter>, String>),
 }
 
+/// Sets the notice shown to the user to the given kind and text.
 pub(in super::super) fn notice(state: &mut State, kind: NoticeKind, text: String) {
     state.notice = Some(Notice { kind, text });
 }
 
+/// Returns the ids of the selected library items.
 pub(in super::super) fn selected(state: &State) -> Vec<Uid> {
     state.library.selected.iter().copied().collect()
 }
 
+/// Formats a count of items with the correct singular or plural noun.
 pub(in super::super) fn plural(n: usize) -> String {
     format!("{n} item{}", if n == 1 { "" } else { "s" })
 }
 
+/// Stores the result of a bulk library action and reports what it changed.
 pub(in super::super) fn done(state: &mut State, result: Result<Box<BulkDone>, String>) -> Vec<Effect> {
     let lib = &mut state.library;
     (lib.confirm_delete, lib.confirm_keys) = (false, false);
@@ -118,6 +122,7 @@ pub(in super::super) fn done(state: &mut State, result: Result<Box<BulkDone>, St
     }
 }
 
+/// Loads the saved library filter with the given name into the search fields.
 pub(in super::super) fn open_filter(state: &mut State, name: &str) {
     let found = state
         .library

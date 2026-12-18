@@ -10,6 +10,7 @@ use crate::pdf_export_types::{
 };
 use crate::state::State;
 
+/// Marks the form as previewing and starts a preview export with its target and options.
 fn request_preview(form: &mut PdfExportState) -> Vec<Effect> {
     form.previewing = true;
     vec![Effect::Pdf(PdfEffect::Export(PdfExportJob::Preview {
@@ -18,6 +19,7 @@ fn request_preview(form: &mut PdfExportState) -> Vec<Effect> {
     }))]
 }
 
+/// Checks the destination name, resolves it against the vault, and starts the export, or reports that no name was given.
 fn handle_submit(
     vault: Option<&crate::state::VaultInfo>,
     form: &mut PdfExportState,

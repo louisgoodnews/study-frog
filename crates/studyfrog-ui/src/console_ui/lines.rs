@@ -5,6 +5,7 @@ use serde_json::Value;
 
 use crate::console_ui::{ConsoleState, Entry, EntryKind, MAX_TEXT};
 
+/// Shortens text to the maximum length in characters and marks the cut when it is too long.
 fn cut(text: String) -> String {
     if text.chars().count() <= MAX_TEXT {
         return text;

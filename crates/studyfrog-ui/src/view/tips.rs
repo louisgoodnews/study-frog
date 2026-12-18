@@ -113,6 +113,7 @@ const RATING_EXPLAIN: [&str; 4] = [
     "Recalled well. It comes back after the usual interval.",
     "Recalled at once. It comes back much later.",
 ];
+/// The key labels of the four ratings, from 1 for the lowest to 4 for the highest.
 const RATING_KEY: [&str; 4] = ["1", "2", "3", "4"];
 
 /// The tooltip of rating button `index` (0 to 3).

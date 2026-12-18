@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the bottom row of the PDF export dialog: Cancel, and the Export PDF button, which is enabled once a destination is set and runs on Enter.
 pub(in super::super) fn bottom_actions(form: &PdfExportState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         let cancel = ui

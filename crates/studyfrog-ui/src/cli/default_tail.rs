@@ -87,6 +87,7 @@ pub(in super::super) fn follow(path: &Path, mut seen: u64, wait: fn()) -> io::Re
     }
 }
 
+/// Prints the console log lines of the app, as JSON when requested.
 pub(in super::super) fn show_logs(p: &AppPaths, args: LogsArgs) -> io::Result<()> {
     let name = if args.json {
         LOG_JSON_FILE
@@ -103,6 +104,7 @@ pub(in super::super) fn show_logs(p: &AppPaths, args: LogsArgs) -> io::Result<()
     Ok(())
 }
 
+/// Runs the logs command and returns its exit code.
 pub(in super::super) fn logs(args: &[String]) -> u8 {
     let result = parse_logs_args(args)
         .map_err(|e| e.to_string())
@@ -119,6 +121,7 @@ pub(in super::super) fn logs(args: &[String]) -> u8 {
     }
 }
 
+/// Prints the app's storage paths and returns its exit code.
 pub(in super::super) fn print_paths() -> u8 {
     match paths() {
         Some(p) => {

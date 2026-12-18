@@ -25,7 +25,11 @@ pub fn chosen_provider(state: &State) -> Result<Provider, String> {
         .ok_or_else(|| "Connect a model in Assistant first.".to_owned())
 }
 
-pub(super) fn check_student(session: &ClassroomSession, index: usize) -> Result<(), String> {
+/// Accepts the participant at the index only if it is a simulated student, otherwise explains that only one can ask a question.
+pub(in crate::classroom_ui) fn check_student(
+    session: &ClassroomSession,
+    index: usize,
+) -> Result<(), String> {
     match session.participants.get(index) {
         Some(Participant::SimulatedStudent { .. }) => Ok(()),
         _ => Err("Only a simulated student can ask a question.".to_owned()),
@@ -41,6 +45,6 @@ pub fn user_index(session: &ClassroomSession) -> Option<usize> {
 }
 
 /// Whether a source of this kind is in the list, for the form's checkboxes.
-pub fn is_chosen(sources: &[SourceRef], kind: SourceKind, uid: Uid) -> bool {
+pub(crate) fn is_chosen(sources: &[SourceRef], kind: SourceKind, uid: Uid) -> bool {
     sources.iter().any(|s| s.kind == kind && s.uid == uid)
 }

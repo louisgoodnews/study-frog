@@ -34,6 +34,7 @@ pub const SHOWN: [SettingsTab; 7] = [
     SettingsTab::Subjects,
 ];
 
+/// The settings tabs, each with its tab, its stored key and its label.
 pub(in super::super) const KEYS: [(SettingsTab, &str, &str); 9] = [
     (SettingsTab::General, "general", "General"),
     (SettingsTab::Appearance, "appearance", "Appearance"),
@@ -46,6 +47,7 @@ pub(in super::super) const KEYS: [(SettingsTab, &str, &str); 9] = [
     (SettingsTab::Subjects, "subjects", "Subjects and teachers"),
 ];
 
+/// Returns the stored key and the label of a settings tab, or empty strings when the tab is unknown.
 pub(in super::super) fn entry(tab: SettingsTab) -> (&'static str, &'static str) {
     KEYS.iter()
         .find(|(t, _, _)| *t == tab)
@@ -95,6 +97,7 @@ pub(in super::super) fn change(state: &mut State, edit: impl FnOnce(&mut AppSett
     ))]
 }
 
+/// Selects a settings tab and stores it as the open tab, unless it is already selected.
 pub(in super::super) fn select(state: &mut State, tab: SettingsTab) -> Vec<Effect> {
     if current_tab(&state.app) == tab {
         return Vec::new();

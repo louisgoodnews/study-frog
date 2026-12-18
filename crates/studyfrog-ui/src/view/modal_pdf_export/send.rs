@@ -1,9 +1,11 @@
 use super::*;
 
+/// Pushes a PDF export message, wrapped as a PDF message, onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: PdfExportMsg) {
     out.push(Msg::Pdf(PdfMsg::Export(m)));
 }
 
+/// Returns the label of what is exported: the item title, the stack, the whole library, or the number of selected items.
 pub(in super::super) fn target_label(state: &State, target: &ExportTarget) -> String {
     match target {
         ExportTarget::SingleItem(uid) => {
@@ -29,12 +31,14 @@ pub(in super::super) fn target_label(state: &State, target: &ExportTarget) -> St
     }
 }
 
+/// Draws a selectable chip with its accessible name and returns whether it was clicked.
 pub(in super::super) fn chip(ui: &mut egui::Ui, selected: bool, label: &str, acc_name: &str) -> bool {
     let r = ui.selectable_label(selected, label);
     r.widget_info(|| WidgetInfo::labeled(Role::Button, true, acc_name));
     r.clicked()
 }
 
+/// Draws the row of export options as chips: page size and margins.
 pub(in super::super) fn options_row(form: &PdfExportState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal_wrapped(|ui| {
         ui.label("Page size:");
@@ -80,6 +84,7 @@ pub(in super::super) fn options_row(form: &PdfExportState, ui: &mut egui::Ui, ou
     });
 }
 
+/// Draws the checkboxes for the title page, the table of contents and the page numbers.
 pub(in super::super) fn checkboxes_row(form: &PdfExportState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal_wrapped(|ui| {
         let mut tp = form.options.title_page;
@@ -114,6 +119,7 @@ pub(in super::super) fn checkboxes_row(form: &PdfExportState, ui: &mut egui::Ui,
     });
 }
 
+/// Draws the destination field for the PDF with its Browse button, sending edits and the browse request.
 pub(in super::super) fn destination_row(form: &PdfExportState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         let text = form.destination.clone();

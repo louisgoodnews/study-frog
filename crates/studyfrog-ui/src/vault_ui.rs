@@ -8,6 +8,7 @@ use crate::effect::Effect;
 use crate::state::{Notice, NoticeKind, Screen, State, VaultInfo};
 use crate::view::wizard::types::WizardEffect;
 
+/// Builds a notice of the given kind carrying the text.
 pub(crate) fn notice(kind: NoticeKind, text: impl Into<String>) -> Option<Notice> {
     Some(Notice {
         kind,

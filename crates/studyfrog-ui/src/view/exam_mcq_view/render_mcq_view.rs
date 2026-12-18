@@ -15,6 +15,7 @@ pub fn render_mcq_view_with_palette(ui: &mut egui::Ui, state: &mut McqState, p: 
     }
 }
 
+/// Returns the letter that labels an answer choice, from A to Z, and # after that.
 pub(in super::super) fn choice_tag(idx: usize) -> char {
     if idx < 26 {
         (b'A' + idx as u8) as char
@@ -23,6 +24,7 @@ pub(in super::super) fn choice_tag(idx: usize) -> char {
     }
 }
 
+/// Draws the card of one question of the exam: its score, its prompt and its choices, then its actions.
 pub(in super::super) fn render_question(
     ui: &mut egui::Ui,
     state: &mut McqState,
@@ -59,6 +61,7 @@ pub(in super::super) fn render_question(
     });
 }
 
+/// Draws the answer choices, coloured to show the correct and the chosen answer once the answer is revealed.
 pub(in super::super) fn render_choices(
     ui: &mut egui::Ui,
     state: &mut McqState,

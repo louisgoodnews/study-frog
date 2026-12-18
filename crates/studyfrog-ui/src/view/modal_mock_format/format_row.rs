@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the row of one item format: its include checkbox, its resolved question count and its count or weight controls.
 pub(in super::super) fn format_row(
     modal: &MockExamFormatModal,
     fmt: ExamItemFormat,
@@ -67,6 +68,7 @@ pub(in super::super) fn format_row(
     });
 }
 
+/// Draws the summary of the planned mix and any error in the format choice.
 pub(in super::super) fn summary_and_error(modal: &MockExamFormatModal, plan: Option<&FormatPlan>, ui: &mut egui::Ui) {
     let pal = palette_of(ui);
     if let Some(p) = plan {
@@ -85,6 +87,7 @@ pub(in super::super) fn summary_and_error(modal: &MockExamFormatModal, plan: Opt
     }
 }
 
+/// Draws the footer: Reset defaults, Cancel, and Generate exam, which is enabled only while there is no error.
 pub(in super::super) fn footer_buttons(modal: &MockExamFormatModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         if kit::quiet_button(ui, "Reset defaults")

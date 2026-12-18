@@ -13,6 +13,7 @@ use studyfrog_core::civil::{format_date, format_minute};
 use crate::control_state::ulid;
 use crate::state::State;
 
+/// Returns the wire name of a homework status, such as not_started.
 fn name_of_status(s: HomeworkStatus) -> &'static str {
     match s {
         HomeworkStatus::NotStarted => "not_started",
@@ -21,6 +22,7 @@ fn name_of_status(s: HomeworkStatus) -> &'static str {
     }
 }
 
+/// Returns the wire name of a homework priority: low, medium or high.
 fn name_of_priority(p: HomeworkPriority) -> &'static str {
     match p {
         HomeworkPriority::Low => "low",
@@ -29,6 +31,7 @@ fn name_of_priority(p: HomeworkPriority) -> &'static str {
     }
 }
 
+/// Returns the wire name of a homework urgency, such as due_soon for an upcoming item.
 fn name_of_urgency(u: Urgency) -> &'static str {
     match u {
         Urgency::Overdue => "overdue",
@@ -39,6 +42,7 @@ fn name_of_urgency(u: Urgency) -> &'static str {
     }
 }
 
+/// Builds the JSON object that describes one homework item for a reply, including its urgency, countdown and step progress.
 fn row(item: &HomeworkItem, now: studyfrog_core::civil::LocalTime) -> Value {
     let (done, total) = checklist_progress(item);
     json!({
@@ -74,6 +78,7 @@ pub fn refusal(state: &State) -> Option<String> {
     state.planner.homework_ui.error.clone()
 }
 
+/// Returns the wire name of a homework tab, such as due-today or overdue.
 fn tab_name(tab: studyfrog_calendar::homework_query::HomeworkTab) -> &'static str {
     use studyfrog_calendar::homework_query::HomeworkTab;
     match tab {

@@ -17,7 +17,11 @@ pub(crate) fn save(path: &std::path::Path, image: &egui::ColorImage) -> Result<(
 }
 
 /// One frame of the capture: go to the screen, ask for the picture, write it when it arrives, then close.
-pub fn step(shot: &mut Shot, model: &mut Model, ui: &egui::Ui) -> Vec<crate::effect::Effect> {
+pub(crate) fn step(
+    shot: &mut Shot,
+    model: &mut Model,
+    ui: &egui::Ui,
+) -> Vec<crate::effect::Effect> {
     shot.frames += 1;
     if let Some(t) = shot.theme {
         model.state.app.appearance.theme = t;

@@ -2,6 +2,7 @@
 
 use crate::md_edit::{Edited, clamp};
 
+/// The Markdown text inserted for a new table: a header row of two columns and one empty row.
 const TABLE: &str = "| Column 1 | Column 2 |\n|---|---|\n| | |\n";
 
 /// Insert the table; the first header cell is selected so typing replaces it.

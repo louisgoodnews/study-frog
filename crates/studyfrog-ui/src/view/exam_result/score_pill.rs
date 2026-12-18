@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the score pill of one exam item, coloured by how many points it earned.
 pub(in super::super) fn score_pill(run: &RunView, item: Uid, ui: &mut egui::Ui) {
     let p = palette_of(ui);
     if let Some(s) = run.scores.get(&item) {

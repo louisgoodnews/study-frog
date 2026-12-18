@@ -1,5 +1,6 @@
 use super::*;
 
+/// The English month names, from January to December.
 pub(in super::super) const MONTH_NAMES: [&str; 12] = [
     "January",
     "February",
@@ -15,8 +16,10 @@ pub(in super::super) const MONTH_NAMES: [&str; 12] = [
     "December",
 ];
 
+/// The weekday abbreviations, starting with Monday.
 pub(in super::super) const WEEKDAY_NAMES: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
+/// Pushes a diary message onto the output.
 pub(in super::super) fn diary_msg(out: &mut Vec<Msg>, m: DiaryMsg) {
     out.push(Msg::Diary(m));
 }

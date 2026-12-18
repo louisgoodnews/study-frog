@@ -1,5 +1,6 @@
 use super::*;
 
+/// Draws the back, forward and up buttons of the folder navigation, each enabled only when it has somewhere to go.
 pub(in super::super) fn draw_nav_buttons(f: &crate::folders_types::FoldersState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let back = ui
         .add_enabled(!f.nav_back.is_empty(), egui::Button::new("<"))
@@ -30,6 +31,7 @@ pub(in super::super) fn draw_nav_buttons(f: &crate::folders_types::FoldersState,
     }
 }
 
+/// Draws the breadcrumb buttons of the current folder path, each opening its folder.
 pub(in super::super) fn draw_breadcrumbs(current_dir: &str, weak: egui::Color32, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let crumbs = breadcrumbs(current_dir);
     for (idx, (label, path)) in crumbs.iter().enumerate() {
@@ -54,6 +56,7 @@ pub(in super::super) fn draw_breadcrumbs(current_dir: &str, weak: egui::Color32,
     }
 }
 
+/// Draws the buttons that switch the folder view between grid, list and tree.
 pub(in super::super) fn draw_view_switcher(mode: FoldersViewMode, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     for (m, label, name) in [
         (FoldersViewMode::Grid, "Grid", "Grid view"),
@@ -71,6 +74,7 @@ pub(in super::super) fn draw_view_switcher(mode: FoldersViewMode, ui: &mut egui:
     }
 }
 
+/// Draws the drop-down that picks the folder sort order.
 pub(in super::super) fn draw_sort_combo(sort: SortOrder, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let combo = ComboBox::from_id_salt("folders-sort")
         .selected_text(sort_label(sort))

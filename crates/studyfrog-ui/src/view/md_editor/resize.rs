@@ -2,8 +2,11 @@
 
 use eframe::egui::{self, Id, Role, WidgetInfo};
 
+/// The line height of the Markdown editor, in points.
 pub(super) const LINE: f32 = 16.0;
+/// The smallest height of the Markdown editor, in points.
 pub(super) const MIN_HEIGHT: f32 = 48.0;
+/// The largest height of the Markdown editor, in points, beyond which it scrolls.
 pub(super) const MAX_HEIGHT: f32 = 1200.0;
 
 /// A bar under the editor that makes it taller when dragged, or with the arrow keys when it has focus.
