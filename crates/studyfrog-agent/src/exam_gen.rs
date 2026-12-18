@@ -53,6 +53,7 @@ pub struct RawQuestion {
     pub gaps: Vec<String>,
 }
 
+/// The reply of the question generator as it is read from the model: a list of raw questions.
 #[derive(Deserialize)]
 struct Reply {
     questions: Vec<RawQuestion>,

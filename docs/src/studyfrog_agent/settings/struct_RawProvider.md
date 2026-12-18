@@ -1,0 +1,15 @@
+# `RawProvider`
+
+- **Kind:** struct
+- **Crate:** `studyfrog_agent`
+- **Source:** `src/settings.rs:26`
+- **Visibility:** private
+
+## Purpose
+
+One provider as it is read from the settings file, before it is checked.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

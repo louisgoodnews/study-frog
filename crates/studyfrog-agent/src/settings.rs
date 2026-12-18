@@ -12,6 +12,7 @@ pub const PROVIDERS_FILE: &str = "providers.toml";
 /// File name of the keys.
 pub const SECRETS_FILE: &str = "secrets.toml";
 
+/// The provider list as it is read from the settings file.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawProviders {
@@ -19,6 +20,7 @@ struct RawProviders {
     provider: Vec<RawProvider>,
 }
 
+/// One provider as it is read from the settings file, before it is checked.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawProvider {
@@ -75,6 +77,7 @@ pub fn parse_providers(text: &str) -> Result<Vec<Provider>, String> {
     Ok(out)
 }
 
+/// Quotes a string for a TOML file, escaping backslashes and quotes.
 fn quoted(s: &str) -> String {
     let mut out = String::from("\"");
     for c in s.chars() {
@@ -107,6 +110,7 @@ pub fn render_providers(list: &[Provider]) -> String {
     out
 }
 
+/// The secrets file as it is read from TOML, holding the stored API keys.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawSecrets {

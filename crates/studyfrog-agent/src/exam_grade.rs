@@ -97,11 +97,13 @@ pub fn grade_system(question: &str, sample: &str, rubric: &[String]) -> String {
     out
 }
 
+/// The grading reply as the model writes it on the wire, holding the criterion results.
 #[derive(Deserialize)]
 struct WireReply {
     criteria_results: Vec<WireCriterion>,
 }
 
+/// One criterion result as the grading model writes it on the wire, with its text.
 #[derive(Deserialize)]
 struct WireCriterion {
     criterion_text: String,

@@ -72,6 +72,7 @@ fn take_prefix(text: &str, max: usize) -> (&str, usize) {
     (&text[..cut], max)
 }
 
+/// Packs chat turns from the newest backwards until the cap is full, returning them and the room left.
 fn pack_turns_newest_first<'a>(turns: &[Line<'a>], cap: usize) -> (Vec<Line<'a>>, usize) {
     let mut left = cap;
     let mut kept: Vec<Line<'a>> = Vec::new();
@@ -87,6 +88,7 @@ fn pack_turns_newest_first<'a>(turns: &[Line<'a>], cap: usize) -> (Vec<Line<'a>>
     (kept, cap - left)
 }
 
+/// Packs as many lecture excerpts as fit in the given room, returning them and the room left.
 fn pack_excerpts<'a>(excerpts: &[&'a str], room: usize) -> (Vec<&'a str>, usize) {
     let mut left = room;
     let mut kept: Vec<&'a str> = Vec::new();

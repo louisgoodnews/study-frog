@@ -60,6 +60,7 @@ pub fn exam_opening() -> String {
     "I am ready. Please start the exam.".to_owned()
 }
 
+/// The verdict that a grading word names, or None when the word is not a verdict.
 fn verdict_of(word: &str) -> Option<Verdict> {
     match word.trim().to_lowercase().as_str() {
         "correct" => Some(Verdict::Correct),

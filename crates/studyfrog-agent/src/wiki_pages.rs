@@ -21,6 +21,7 @@ pub fn page_id(file: &str) -> String {
     format!("{HELP_PREFIX}{file}")
 }
 
+/// The name of a wiki page read from a JSON value under the given key, or None when it is missing.
 fn name_of(v: &Value, key: &str) -> Option<String> {
     line_of(v, key)
         .map(|n| n.strip_prefix(HELP_PREFIX).unwrap_or(&n).trim().to_owned())
