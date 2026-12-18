@@ -2,13 +2,17 @@
 //! its default `htk=False, norm="slaney"`, which is what Whisper's own `mel_filters` were built with.
 //! Returned row-major: `n_mels` rows of `n_fft / 2 + 1` weights each.
 
+/// The linear slope of the mel scale below the break frequency, in Hz per mel.
 const F_SP: f64 = 200.0 / 3.0;
+/// The frequency in Hz where the mel scale changes from linear to logarithmic.
 const MIN_LOG_HZ: f64 = 1000.0;
 
+/// The step of the logarithmic part of the mel scale per mel.
 fn logstep() -> f64 {
     (6.4f64).ln() / 27.0
 }
 
+/// Converts a frequency in Hz to the mel scale.
 fn hz_to_mel(hz: f64) -> f64 {
     let min_log_mel = MIN_LOG_HZ / F_SP;
     if hz >= MIN_LOG_HZ {
@@ -18,6 +22,7 @@ fn hz_to_mel(hz: f64) -> f64 {
     }
 }
 
+/// Converts a mel value back to a frequency in Hz.
 fn mel_to_hz(mel: f64) -> f64 {
     let min_log_mel = MIN_LOG_HZ / F_SP;
     if mel >= min_log_mel {
@@ -27,6 +32,7 @@ fn mel_to_hz(mel: f64) -> f64 {
     }
 }
 
+/// Builds the mel filter bank as a flat array of weights, one row per mel band.
 pub fn mel_filters(n_mels: usize, n_fft: usize, sample_rate: f64) -> Vec<f32> {
     let bins = n_fft / 2 + 1;
     let (lo, hi) = (hz_to_mel(0.0), hz_to_mel(sample_rate / 2.0));

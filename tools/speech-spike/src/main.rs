@@ -16,8 +16,10 @@ use std::error::Error;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
+/// The result type of the spike's commands, with a boxed error.
 type Res<T> = Result<T, Box<dyn Error + Send + Sync>>;
 
+/// Runs the speech spike from the command line arguments and reports its timing.
 fn main() -> Res<()> {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 4 {
@@ -67,6 +69,7 @@ fn main() -> Res<()> {
     Ok(())
 }
 
+/// The last part of a slash-separated path.
 fn basename(p: &str) -> &str {
     p.rsplit('/').next().unwrap_or(p)
 }
@@ -91,6 +94,7 @@ fn read_wav_mono_16k(path: &Path) -> Res<Vec<f32>> {
     Ok(samples)
 }
 
+/// The peak resident memory of this process in KiB, read from the process status file.
 fn peak_rss_kib() -> u64 {
     std::fs::read_to_string("/proc/self/status")
         .ok()

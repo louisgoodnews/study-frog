@@ -5,8 +5,10 @@ use candle_core::{Device, Tensor};
 use candle_transformers::models::whisper::{model::Whisper, EOT_TOKEN, NO_TIMESTAMPS_TOKEN, SOT_TOKEN, TRANSCRIBE_TOKEN};
 use std::error::Error;
 
+/// The most tokens the decoder will produce for one segment.
 const MAX_TOKENS: usize = 224;
 
+/// The id of a named token in the tokenizer, or an error when the tokenizer does not know it.
 fn token_id(tok: &tokenizers::Tokenizer, name: &str) -> Result<u32, Box<dyn Error + Send + Sync>> {
     tok.token_to_id(name)
         .ok_or_else(|| format!("tokenizer has no token {name}").into())
@@ -23,6 +25,7 @@ fn argmax_allowed(logits: &[f32], suppress: &[u32]) -> u32 {
     best.0 as u32
 }
 
+/// Transcribes an audio clip with the Whisper model and returns the decoded text.
 pub fn transcribe(
     model: &mut Whisper,
     tok: &tokenizers::Tokenizer,
