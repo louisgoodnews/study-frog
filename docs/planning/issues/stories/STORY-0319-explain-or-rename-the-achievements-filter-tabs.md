@@ -12,7 +12,7 @@ blocks: []
 relates_to: [TASK-0329]
 duplicate_of: null
 references: [crates/studyfrog-ui/src/view/achievements.rs, crates/studyfrog-ui/src/achievements.rs]
-commits: []
+commits: [0dc06aae]
 pull_requests: []
 labels: [ui, achievements]
 created: 2026-12-04
