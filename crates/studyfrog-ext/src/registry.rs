@@ -7,6 +7,7 @@ pub fn registry_new() -> Registry {
     Registry::default()
 }
 
+/// The problem with an extension id, or None when the id is valid.
 fn id_problem(id: &str) -> Option<&'static str> {
     let ok = !id.is_empty()
         && !id.starts_with('-')
