@@ -28,6 +28,7 @@ pub struct DueHomeworkReminder {
 /// What has been shown already: (item, lead time in minutes).
 pub type FiredHomework = (Uid, u32);
 
+/// The minute count from a fixed origin for a local time, used to compare reminder times.
 fn absolute_minute(t: LocalTime) -> i64 {
     studyfrog_core::civil::date_to_days(t.date) * 1440 + i64::from(t.minute)
 }

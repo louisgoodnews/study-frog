@@ -67,6 +67,7 @@ pub const MAX_ESTIMATE_MIN: u32 = 6_000;
 /// Most checklist steps per item.
 pub const MAX_CHECKLIST: usize = 50;
 
+/// True when a text has no control characters, so it can be written on one line.
 fn one_line(text: &str) -> bool {
     !text.chars().any(|c| c.is_control())
 }

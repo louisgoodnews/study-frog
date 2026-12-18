@@ -36,6 +36,7 @@ pub struct ExamScheduleOutput {
     pub warnings: Vec<String>,
 }
 
+/// Orders two exam schedule items, putting unstudied and least familiar items first so they get spaced passes.
 fn priority_cmp(a: &ExamSchedItem, b: &ExamSchedItem) -> Ordering {
     // Unstudied and lowest-familiarity items go earliest so they get multiple spaced passes.
     b.is_new
@@ -45,6 +46,7 @@ fn priority_cmp(a: &ExamSchedItem, b: &ExamSchedItem) -> Ordering {
         .then_with(|| a.uid.cmp(&b.uid))
 }
 
+/// Adds an item id to a day's list unless it is already there.
 fn push_unique(day_items: &mut Vec<Uid>, uid: Uid) {
     if !day_items.contains(&uid) {
         day_items.push(uid);

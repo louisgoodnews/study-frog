@@ -11,6 +11,7 @@ pub const MAX_AFTER: u32 = 10_000;
 /// Hard bound on the periods examined in one call.
 const MAX_PERIODS: i64 = 40_000;
 
+/// The repeat interval as a positive number of days, treating zero as one.
 fn every(n: u16) -> i64 {
     i64::from(n.max(1))
 }
@@ -67,6 +68,7 @@ fn first_period(s: &Session, from: Date) -> i64 {
     (gap - 1).max(0)
 }
 
+/// The last date a session repeats until, or None when it has no end date.
 fn limit(s: &Session) -> Option<Date> {
     match s.ends {
         Ends::On(d) => Some(d),

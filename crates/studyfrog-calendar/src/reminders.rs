@@ -26,6 +26,7 @@ pub struct DueReminder {
 /// What has been shown already: (entry, occurrence date, lead time).
 pub type Fired = (Uid, Date, u32);
 
+/// The minute count from a fixed origin for a date and minute of the day, used to compare reminder times.
 fn absolute_minute(d: Date, minute: u16) -> i64 {
     date_to_days(d) * 1440 + i64::from(minute)
 }
