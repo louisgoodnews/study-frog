@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [tooling]
 created: 2026-12-03
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 # GAP-010: 2,534 top-level items have no doc comment or source page
@@ -56,3 +56,10 @@ crate, and `scripts/source/check_source.py`, pass on Windows; the Linux gate was
 
 `scripts/source/baseline.txt` has 1,345 `doc` entries and 1,345 `page` entries, down from 2,142 on 2026-12-07. The remaining undocumented items are still listed, and their slices were blocked by the 150-line limit until the split
 landed. Re-running the documentation slices on the new layout is the next step. Status stays `planned`.
+
+## Progress (2026-12-18, GAP-010 studyfrog-ui done, other crates open)
+
+- studyfrog-ui: every top-level item documented, with its docs/src page (merged to main, 2771cecf).
+- Doc entries in `scripts/source/baseline.txt`: 456 across 19 crates, led by studyfrog-service (130) and
+  studyfrog-store (92). Documentation of the remaining crates is in progress (worktree branch of the GAP-010 agent).
+
