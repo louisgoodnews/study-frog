@@ -20,6 +20,7 @@ pub struct Backlog {
     pub not_planned: Vec<usize>,
 }
 
+/// Tells whether an item lists the folder among its stacks or has a reference into that folder.
 fn in_stack(item: &studyfrog_service::library_rows::LibraryItem, folder: &str) -> bool {
     item.row.stacks.iter().step_by(2).any(|s| s == folder)
         || item

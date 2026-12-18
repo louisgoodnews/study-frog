@@ -53,6 +53,7 @@ pub fn draw_preview(form: &PdfExportState, ui: &mut egui::Ui) {
     });
 }
 
+/// Draws a framed box for one export preview page with its number and its rendered thumbnail, or a placeholder when none was rendered.
 fn draw_page_box(ui: &mut egui::Ui, page: &crate::pdf_export_types::PreviewPage) {
     let p = palette_of(ui);
     Frame::canvas(ui.style())

@@ -34,6 +34,7 @@ fn language_option(
     }
 }
 
+/// The sample block of the appearance settings: a few widgets in the current palette and text size.
 pub(in crate::view) fn sample_section(_: &State, ui: &mut egui::Ui, _: &mut Vec<Msg>) {
     group(ui, "Sample", |ui| {
         let p = palette_of(ui);
@@ -59,6 +60,7 @@ pub(in crate::view) fn sample_section(_: &State, ui: &mut egui::Ui, _: &mut Vec<
     });
 }
 
+/// The restore button of the appearance settings: puts the colours, density and text size back to the defaults.
 pub(in crate::view) fn defaults_section(_: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(6.0);
     if ui

@@ -10,10 +10,12 @@ pub fn load() -> Effect {
     Effect::Pdf(PdfEffect::Library(LibraryJob::Load))
 }
 
+/// Shows a notice of the given kind with the text.
 fn say(state: &mut State, kind: NoticeKind, text: String) {
     state.notice = Some(Notice { kind, text });
 }
 
+/// Returns the pending rename as an id and new name, or nothing when the new name is blank.
 fn rename_to(state: &State) -> Option<(String, String)> {
     state
         .pdf_library

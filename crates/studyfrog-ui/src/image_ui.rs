@@ -24,10 +24,12 @@ pub fn pick(target: ImageTarget) -> Vec<Effect> {
     vec![Effect::Import(EffectImport::AddImage(target))]
 }
 
+/// Appends the image markdown for the relative path to the given text.
 fn insert_into(text: &str, rel: &str) -> String {
     append_line(text, &image_markdown(rel))
 }
 
+/// Inserts an image into the answer or text field of the create form, leaving the other fields unchanged.
 fn into_create(form: CreateForm, field: Field, rel: &str) -> CreateForm {
     match field {
         Field::Text => CreateForm {

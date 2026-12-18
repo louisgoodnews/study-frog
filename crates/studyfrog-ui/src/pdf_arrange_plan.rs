@@ -5,6 +5,7 @@ use studyfrog_pdf::edit::PageSpec;
 use crate::pdf_arrange_types::Arrange;
 use crate::pdf_types::PdfView;
 
+/// Returns the default output name for a PDF: its file name with an -edited suffix.
 pub(crate) fn default_name(path: &str) -> String {
     let stem = path
         .strip_suffix(".pdf")
@@ -13,6 +14,7 @@ pub(crate) fn default_name(path: &str) -> String {
     format!("{stem}-edited.pdf")
 }
 
+/// Starts arranging a PDF: one page spec per page in order, with the document properties and the current page selected.
 pub(crate) fn start(view: &PdfView) -> Arrange {
     let count = view.info.as_ref().map_or(0, |i| i.page_count);
     let info = view.info.as_ref();
@@ -39,6 +41,7 @@ pub(crate) fn start(view: &PdfView) -> Arrange {
     }
 }
 
+/// Applies a new page plan and selection to the arrangement, pushing the previous plan onto the undo stack.
 pub(crate) fn change(a: &Arrange, plan: Vec<PageSpec>, selected: Option<usize>) -> Arrange {
     let mut undo = a.undo.clone();
     undo.push(a.plan.clone());
@@ -51,6 +54,7 @@ pub(crate) fn change(a: &Arrange, plan: Vec<PageSpec>, selected: Option<usize>) 
     }
 }
 
+/// Turns the selected page by the given degrees, keeping the angle within a full turn, or returns nothing when no page is selected.
 pub(crate) fn rotate(a: &Arrange, by: i32) -> Option<Arrange> {
     let i = a.selected?;
     let mut plan = a.plan.clone();
@@ -59,6 +63,7 @@ pub(crate) fn rotate(a: &Arrange, by: i32) -> Option<Arrange> {
     Some(change(a, plan, Some(i)))
 }
 
+/// Removes the selected page when the plan has more than one, keeping a valid selection, or returns nothing otherwise.
 pub(crate) fn delete(a: &Arrange) -> Option<Arrange> {
     let i = a.selected?;
     if a.plan.len() <= 1 || i >= a.plan.len() {
@@ -73,10 +78,12 @@ pub(crate) fn delete(a: &Arrange) -> Option<Arrange> {
     })
 }
 
+/// Returns the index of the last page in the plan, or zero for an empty plan.
 pub(crate) fn plan_last(plan: &[PageSpec]) -> usize {
     plan.len().saturating_sub(1)
 }
 
+/// Moves the selected page by the given offset, swapping it with its neighbour, or returns nothing when that would leave the plan.
 pub(crate) fn shift(a: &Arrange, by: i32) -> Option<Arrange> {
     let i = a.selected?;
     let j = i
@@ -87,6 +94,7 @@ pub(crate) fn shift(a: &Arrange, by: i32) -> Option<Arrange> {
     Some(change(a, plan, Some(j)))
 }
 
+/// Appends the pages of another PDF to the plan and records it as a new source.
 pub(crate) fn added(a: &Arrange, path: String, pages: usize) -> Arrange {
     let source = a.sources.len();
     let mut plan = a.plan.clone();
@@ -103,6 +111,7 @@ pub(crate) fn added(a: &Arrange, path: String, pages: usize) -> Arrange {
     }
 }
 
+/// Starts arranging again from the view's pages while keeping the undo history.
 pub(crate) fn start_keeping(a: &Arrange, view: &PdfView) -> Arrange {
     let fresh = start(view);
     change(a, fresh.plan, fresh.selected)

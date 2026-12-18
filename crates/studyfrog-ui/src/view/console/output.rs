@@ -10,6 +10,7 @@ use crate::state::State;
 use crate::theme::palette_of;
 use crate::view::kit;
 
+/// Tells whether a console entry passes the output filter: all entries, standard output, standard error or events.
 fn is_visible(e: &Entry, filter: ConsoleFilter) -> bool {
     match filter {
         ConsoleFilter::All => true,

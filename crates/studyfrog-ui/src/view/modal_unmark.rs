@@ -9,6 +9,7 @@ use crate::theme::palette_of;
 use crate::view::icons::{Glyph, icon_button};
 use crate::view::kit;
 
+/// Pushes a modal message onto the output.
 fn send(out: &mut Vec<Msg>, m: ModalMsg) {
     out.push(Msg::Modal(m));
 }

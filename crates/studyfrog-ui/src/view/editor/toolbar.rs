@@ -1,0 +1,110 @@
+use super::*;
+
+/// Draws the editor toolbar: Back, the key, the path, the save status, the source jump, the extract button and the More actions menu.
+pub(in super::super) fn toolbar(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let dirty = is_dirty(e);
+    ui.horizontal(|ui| {
+        if ui
+            .button("Back")
+            .on_hover_text("Closes the editor and goes back to the list.")
+            .clicked()
+        {
+            out.push(Msg::Editor(MsgEditor::CloseEditor));
+        }
+        key_pill(e, ui);
+        let path_w = (ui.available_width() - 220.0).max(80.0);
+        ui.allocate_ui_with_layout(
+            egui::vec2(path_w, 22.0),
+            egui::Layout::left_to_right(egui::Align::Center),
+            |ui| {
+                crate::view::kit::hscroll(ui, ("editor-path", e.uid), |ui| {
+                    ui.label(RichText::new(&e.path).color(palette_of(ui).text_weak));
+                });
+            },
+        );
+        status(e, dirty, ui);
+        if let Some(source) = studyfrog_md::extra::extra_value(&e.doc, "source") {
+            crate::view::pdf_split::jump_button(&source, ui, out);
+        }
+        crate::view::extract_panel::button(e, ui, out);
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.menu_button("More actions", |ui| {
+                if let Some(key) = key_of(e)
+                    && ui
+                        .button("Copy key")
+                        .on_hover_text("Copies the item's key to the clipboard.")
+                        .clicked()
+                {
+                    ui.ctx().copy_text(key);
+                    ui.close();
+                }
+                if ui
+                    .add_enabled(dirty, egui::Button::new("Revert"))
+                    .on_hover_text("Discards the unsaved changes and returns to the saved text.")
+                    .clicked()
+                {
+                    out.push(Msg::Editor(MsgEditor::RevertClicked));
+                    ui.close();
+                }
+                if ui
+                    .button("Reload from disk")
+                    .on_hover_text("Replaces the text with the file as it is on disk.")
+                    .clicked()
+                {
+                    out.push(Msg::Editor(MsgEditor::ReloadClicked));
+                    ui.close();
+                }
+                if ui
+                    .button("Export to PDF…")
+                    .on_hover_text("Writes this as a PDF file you choose.")
+                    .clicked()
+                {
+                    out.push(Msg::Pdf(crate::pdf_types::PdfMsg::Export(
+                        crate::pdf_export_types::PdfExportMsg::Open(
+                            studyfrog_service::pdf_export::ExportTarget::SingleItem(e.uid),
+                        ),
+                    )));
+                    ui.close();
+                }
+                if !matches!(e.doc, studyfrog_md::doc::Doc::Stack(_))
+                    && ui
+                        .button("Delete item…")
+                        .on_hover_text("Deletes this item after you confirm.")
+                        .clicked()
+                {
+                    out.push(Msg::Editor(MsgEditor::Edit(EditAction::AskDelete(true))));
+                    ui.close();
+                }
+            })
+            .response
+            .on_hover_text("Shows the less common actions.");
+            if e.conflict
+                && ui
+                    .button("Keep mine")
+                    .on_hover_text("Keeps your version and drops the one on disk.")
+                    .clicked()
+            {
+                out.push(Msg::Editor(MsgEditor::KeepMineClicked));
+            }
+        });
+    });
+}
+
+/// The item's title on the gradient panel (EPIC-073, STORY-0234; full column width per BUG-0059).
+pub(in super::super) fn headline(e: &Editor, ui: &mut egui::Ui) {
+    gradient_panel::panel(ui, HEADER_HEIGHT, |ui, s| {
+        let shown = if e.form.title.trim().is_empty() {
+            "Untitled item"
+        } else {
+            e.form.title.as_str()
+        };
+        let size = crate::typo::size(ui, crate::typo::Tier::Heading);
+        ui.label(
+            RichText::new(shown)
+                .size(size)
+                .strong()
+                .color(s.gradient_text),
+        );
+    });
+    ui.add_space(8.0);
+}

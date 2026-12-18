@@ -8,6 +8,7 @@ use crate::stack_view_ui::StackViewMsg;
 use crate::state::State;
 use crate::view::md_editor::{Mode, md_editor};
 
+/// Pushes a stack message, wrapped as a library message, onto the output.
 fn send(out: &mut Vec<Msg>, m: StackViewMsg) {
     out.push(Msg::Library(LibraryMsg::Stack(m)));
 }

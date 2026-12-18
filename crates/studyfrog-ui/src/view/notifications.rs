@@ -11,6 +11,7 @@ use crate::notify::{Notification, NotifyFilter, NotifyMsg, by_day, unread_count,
 use crate::state::{NoticeKind, State};
 use crate::theme::palette_of;
 
+/// Pushes a notification message, wrapped as a chrome message, onto the output.
 fn send(out: &mut Vec<Msg>, m: NotifyMsg) {
     out.push(Msg::Chrome(ChromeMsg::Notify(m)));
 }
@@ -24,6 +25,7 @@ fn action(ui: &mut egui::Ui, (label, text): (&str, &str)) -> bool {
     r.clicked()
 }
 
+/// Draws the filter buttons for notifications, with the Mark all read and Clear all buttons.
 fn filter_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         for (filter, label) in [
@@ -56,6 +58,7 @@ fn filter_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Draws one notification with its text, its time and its read toggle, and opens its target when the text is clicked.
 fn row(n: &Notification, offset: i32, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let weak = palette_of(ui).text_weak;
     ui.horizontal_wrapped(|ui| {
@@ -93,6 +96,7 @@ fn row(n: &Notification, offset: i32, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Returns the text shown when no notification matches the filter.
 fn empty_text(filter: NotifyFilter) -> &'static str {
     match filter {
         NotifyFilter::All => "Nothing yet.",

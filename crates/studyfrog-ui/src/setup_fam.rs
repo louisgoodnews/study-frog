@@ -4,12 +4,14 @@ use studyfrog_core::plan::DifficultyRange;
 
 use crate::setup_form::SetupForm;
 
+/// Parses the trimmed text as a number, or reports that the named value must be a number.
 pub(crate) fn number<T: std::str::FromStr>(text: &str, what: &str) -> Result<T, String> {
     text.trim()
         .parse()
         .map_err(|_| format!("{what} must be a number"))
 }
 
+/// Reads the optional limit from the form: nothing when blank, an error when it is zero or not a number, otherwise the number.
 pub(crate) fn limit(f: &SetupForm) -> Result<Option<u32>, String> {
     if f.limit.trim().is_empty() {
         return Ok(None);

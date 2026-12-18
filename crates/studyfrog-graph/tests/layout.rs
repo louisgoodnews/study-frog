@@ -1,6 +1,8 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! Correctness of the layout: the grid against a brute-force oracle, convergence, bounds.
 
+#[path = "layout/golden.rs"]
+mod golden;
 #[path = "layout/projection.rs"]
 mod projection;
 #[path = "layout/properties.rs"]

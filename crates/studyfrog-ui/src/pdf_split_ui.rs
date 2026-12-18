@@ -6,6 +6,7 @@ use crate::effect::Effect;
 use crate::pdf_types::{PdfEffect, PdfView, SplitPdfView};
 use crate::state::State;
 
+/// Returns the file name of a path without its folders and its extension.
 fn stem(path: &str) -> String {
     let name = path.rsplit('/').next().unwrap_or(path);
     name.rsplit_once('.').map_or(name, |(s, _)| s).to_owned()

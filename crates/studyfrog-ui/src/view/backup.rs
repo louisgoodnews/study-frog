@@ -9,6 +9,7 @@ use crate::state::State;
 use crate::theme::palette_of;
 use crate::view::kit;
 
+/// Pushes a backup message onto the output.
 fn send(out: &mut Vec<Msg>, m: BackupMsg) {
     out.push(Msg::Backup(m));
 }
@@ -63,6 +64,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the card for the chosen backup: its name, date, size, whether settings and keys are inside, and the option to replace the settings.
 pub(super) fn chosen(state: &State, c: &Chosen, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let m = &c.manifest;
     let when = format_rfc3339(studyfrog_core::time::UnixMs(m.created_ms))

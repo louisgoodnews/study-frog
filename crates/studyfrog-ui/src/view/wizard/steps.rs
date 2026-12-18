@@ -32,6 +32,7 @@ pub fn body(
     }
 }
 
+/// Draws the local-model section of the assistant wizard: its heading and note, the suggested models and the Ollama panel.
 fn local(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let lang = &state.lang;
     kit::section(ui, &label(lang, "wizard-local-heading"));
@@ -42,6 +43,7 @@ fn local(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     crate::view::agent::ollama::panel(state, ui, out);
 }
 
+/// Draws the remote-model section of the assistant wizard with its warning, and a button that finishes the wizard and opens the assistant.
 fn remote(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let lang = &state.lang;
     kit::section(ui, &label(lang, "wizard-remote-heading"));

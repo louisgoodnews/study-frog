@@ -5,6 +5,7 @@ use studyfrog_report::replay::{MIN_REVIEWS, ReplayReport, Verdict};
 
 use crate::state::State;
 
+/// Returns the plain explanation of the familiarity replay verdict, with the fitted values when they help.
 fn verdict_text(r: &ReplayReport) -> String {
     let fitted = format!(
         "strength {}, half-stability {} days",

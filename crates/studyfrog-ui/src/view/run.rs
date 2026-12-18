@@ -16,6 +16,7 @@ use crate::view::kit;
 use crate::view::run_card::{item_scroll, paused};
 use shortcuts::shortcuts;
 
+/// Pushes a rehearsal run action onto the output.
 pub(super) fn act(out: &mut Vec<Msg>, action: Action) {
     out.push(Msg::Rehearsal(MsgRehearsal::RunAction(action)));
 }
@@ -78,4 +79,5 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         });
 }
 
+/// The keyboard shortcuts shown during a rehearsal run.
 const HINTS: &str = "Space shows the answer  ·  1 2 3 4 rate  ·  E M D mark  ·  C comments  ·  Ctrl+E edit  ·  S skip  ·  P pause  ·  Esc stop";

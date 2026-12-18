@@ -14,6 +14,7 @@ mod sources;
 use sources::sources;
 use studyfrog_agent::provider::is_local;
 
+/// Pushes a classroom message onto the output.
 fn send(out: &mut Vec<Msg>, m: ClassroomMsg) {
     out.push(Msg::Classroom(m));
 }
@@ -49,6 +50,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Draws the row with the session title field and sends any change to it.
 fn title_row(ui: &mut egui::Ui, title: &str, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         ui.label("Title");
@@ -67,6 +69,7 @@ fn title_row(ui: &mut egui::Ui, title: &str, out: &mut Vec<Msg>) {
     });
 }
 
+/// Draws the model drop-down for the session, or a hint to connect a model when none is connected.
 fn model_row(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let providers = &state.agent.connections.providers;
     if providers.is_empty() {
@@ -101,6 +104,7 @@ fn model_row(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Draws the slider for the number of simulated students and sends any change to it.
 fn students_row(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let mut n = state.classroom.students.min(MAX_STUDENTS);
     let slider = ui.add(Slider::new(&mut n, 0..=MAX_STUDENTS).text("Simulated students"));

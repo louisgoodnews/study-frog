@@ -31,6 +31,7 @@ pub(super) fn draw_empty(ui: &mut egui::Ui) {
     });
 }
 
+/// Draws the canvas headline: the FrogCanvas title with the counts of its nodes, edges and frames.
 fn headline(counts: &str, ui: &mut egui::Ui, s: Style) {
     ui.horizontal(|ui| {
         ui.label(
@@ -43,6 +44,7 @@ fn headline(counts: &str, ui: &mut egui::Ui, s: Style) {
     });
 }
 
+/// Returns the text counting the nodes, edges and frames of the canvas.
 fn counts_text(canvas: &CanvasState) -> String {
     let n = canvas.doc.nodes.len();
     let e = canvas.doc.edges.len();
@@ -59,6 +61,7 @@ fn zoom_row(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Draws the canvas edit buttons, the reset-view button, the zoom out and in buttons, and the current zoom percentage.
 fn zoom_buttons(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
         edit_buttons(canvas, ui, out);

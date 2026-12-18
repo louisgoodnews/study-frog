@@ -20,6 +20,7 @@ const MODES: [(RunMode, &str); 4] = [
     (RunMode::Match, "setup-mode-match"),
 ];
 
+/// Pushes a setup edit onto the output as a rehearsal message.
 fn edit(out: &mut Vec<Msg>, e: SetupEdit) {
     out.push(Msg::Rehearsal(MsgRehearsal::Setup(e)));
 }

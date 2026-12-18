@@ -12,6 +12,7 @@ use crate::view::agent_wiki::{busy, scope, send};
 use crate::view::widgets::text_field;
 use crate::view::{home_hero, kit};
 
+/// Returns the plain-words label of an exam verdict: correct, partly right or not right.
 fn verdict_word(v: Verdict) -> &'static str {
     match v {
         Verdict::Correct => "correct",

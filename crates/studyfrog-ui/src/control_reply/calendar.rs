@@ -70,6 +70,7 @@ pub fn reminders_json(state: &State) -> Value {
     }
 }
 
+/// Returns the wire name of a calendar view mode: month, week, day or timetable.
 fn view_name(mode: crate::calendar_mode::CalendarViewMode) -> &'static str {
     use crate::calendar_mode::CalendarViewMode;
     match mode {

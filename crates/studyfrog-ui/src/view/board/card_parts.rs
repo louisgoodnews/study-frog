@@ -1,7 +1,8 @@
 //! The parts of a board card: its buttons, its editor and the stack picker.
 use super::*;
 
-pub(super) fn card_buttons(card: &Card, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+/// Draws the buttons of a board card that move it between columns or up and down, and open it for editing.
+pub(in crate::view::board) fn card_buttons(card: &Card, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let t = &card.title;
     let id = card.id;
     let buttons = [
@@ -43,7 +44,13 @@ pub(super) fn card_buttons(card: &Card, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
-pub(super) fn card_editor(state: &State, e: &CardEdit, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+/// Draws the editing group for a board card with its title, notes, estimate, linked stack and save and close buttons.
+pub(in crate::view::board) fn card_editor(
+    state: &State,
+    e: &CardEdit,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     kit::group(ui, "Edit card", |ui| {
         if let Some(t) = text_field(ui, "Card title", &e.title, "", 1) {
             send(out, BoardMsg::EditTitle(t));
@@ -73,7 +80,8 @@ pub(super) fn card_editor(state: &State, e: &CardEdit, ui: &mut egui::Ui, out: &
     });
 }
 
-pub(super) fn stack_picker(
+/// Draws the drop-down that links a board card to a stack, or to none.
+pub(in crate::view::board) fn stack_picker(
     state: &State,
     current: Option<Uid>,
     ui: &mut egui::Ui,

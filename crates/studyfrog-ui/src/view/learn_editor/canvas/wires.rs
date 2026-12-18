@@ -24,6 +24,7 @@ pub fn distance_to_path(path: &[Pos2], at: Pos2) -> Option<f32> {
         .min_by(f32::total_cmp)
 }
 
+/// Returns the shortest distance from a point to a line segment.
 fn distance_to_segment(p: Pos2, a: Pos2, b: Pos2) -> f32 {
     let ab = b - a;
     let len2 = ab.length_sq();
@@ -56,6 +57,7 @@ fn edge_point(center: Pos2, toward: Pos2, half: Vec2) -> Pos2 {
 
 /// How far a loop from a step back to itself rises above the step, and how far it reaches to each side of its middle.
 const LOOP_RISE: f32 = 28.0;
+/// The distance, in points, used when drawing a wire that loops from a node back to itself.
 const LOOP_REACH: f32 = 30.0;
 
 /// The points a wire is drawn through, from its start to its arrow's tip. A wire that goes back to a step on the left

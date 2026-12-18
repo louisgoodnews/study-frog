@@ -50,7 +50,12 @@ fn unit(state: &mut u64) -> f32 {
 /// equal layouts and no two nodes start on top of each other.
 pub fn layout_new(n: usize, seed: u64, p: &Params) -> Layout {
     let extent = (p.rest_length * (n.max(1) as f32).sqrt() * 2.0).max(p.cutoff * 2.0);
-    let cells_per_side = ((2.0 * extent / p.cutoff).ceil() as usize).clamp(1, MAX_CELLS_PER_SIDE);
+    // Cells at least half the cutoff wide (DEC-0074 option 1): a pair in range is found in a 5x5 block of
+    // cells instead of a 3x3 block of cutoff-sized ones, so about 30 percent fewer pairs are tested.
+    // Rounding down keeps each cell at least that wide, so the reach stays 2 cells. Half measured fastest
+    // of half, a third and a quarter: smaller cells cost more cell visits than they save in pair tests.
+    let cells_per_side =
+        ((2.0 * extent / (p.cutoff / 2.0)).floor() as usize).clamp(1, MAX_CELLS_PER_SIDE);
     let mut rng = seed;
     let (mut x, mut y) = (Vec::with_capacity(n), Vec::with_capacity(n));
     for i in 0..n {

@@ -11,10 +11,12 @@ use crate::view::icons::{Glyph, icon_button};
 use crate::view::kit;
 use crate::view::widgets::text_field;
 
+/// Pushes a rehearsal edit message onto the output.
 fn send(out: &mut Vec<Msg>, m: RehearsalEditMsg) {
     out.push(Msg::RehearsalEdit(m));
 }
 
+/// Draws the edit dialog for a card, question, note or stack, and saves on Ctrl+Enter when the title is filled in.
 pub fn draw(_state: &State, f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let save_pressed =
         ui.input(|i| (i.modifiers.command || i.modifiers.ctrl) && i.key_pressed(egui::Key::Enter));
@@ -65,6 +67,7 @@ pub fn draw(_state: &State, f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<
     footer(f, ui, out);
 }
 
+/// Draws the dialog heading for the item kind, with a close button and a button that opens the item in the full editor.
 fn header(f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let heading = match f.kind {
         NewKind::Card => "Edit Card",
@@ -95,6 +98,7 @@ fn header(f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Draws the hint for the keys, and the Save changes and Cancel buttons.
 fn footer(f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         ui.weak("Ctrl+Enter to save · Esc to cancel");

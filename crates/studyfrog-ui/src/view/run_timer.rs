@@ -7,6 +7,7 @@ use crate::run_clock::{Clock, Warning, warning_text};
 use crate::theme::palette_of;
 use crate::view::kit;
 
+/// Draws a timer warning in danger colour and marks it as an assertive live region so screen readers announce it.
 fn announce(ui: &mut egui::Ui, w: Warning) {
     let color = palette_of(ui).danger;
     let label = ui.label(RichText::new(warning_text(w)).strong().color(color));

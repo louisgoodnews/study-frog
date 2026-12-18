@@ -7,6 +7,7 @@ use crate::pdf_types::{PdfEffect, PdfView, Side};
 use crate::pdf_ui::fail;
 use crate::state::{Notice, NoticeKind, State};
 
+/// Returns the note, covered text and page for a draft: from the mark with the given id, or from the selected words on the current page.
 fn passage(view: &PdfView, mark: Option<u32>) -> Option<(String, String, usize)> {
     match mark {
         Some(id) => {
@@ -24,6 +25,7 @@ fn passage(view: &PdfView, mark: Option<u32>) -> Option<(String, String, usize)>
     }
 }
 
+/// Opens a draft of the given kind from the selected passage or mark and shows the extract side, or reports that no passage is chosen.
 fn start(state: &mut State, kind: DraftKind, mark: Option<u32>) -> Vec<Effect> {
     let Some(view) = state.pdf.as_ref() else {
         return Vec::new();
@@ -47,6 +49,7 @@ fn start(state: &mut State, kind: DraftKind, mark: Option<u32>) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Applies a change to the open draft and clears any pending mark deletion.
 fn edit(state: &mut State, f: impl FnOnce(Draft) -> Draft) -> Vec<Effect> {
     if let Some(v) = state.pdf.as_mut() {
         v.mark_to_delete = None;
@@ -55,6 +58,7 @@ fn edit(state: &mut State, f: impl FnOnce(Draft) -> Draft) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Starts making an item from the draft in the chosen stack, or reports that no stack is chosen.
 fn create(state: &mut State) -> Vec<Effect> {
     let Some(view) = state.pdf.as_ref() else {
         return Vec::new();
@@ -82,6 +86,7 @@ fn create(state: &mut State) -> Vec<Effect> {
     vec![Effect::Pdf(PdfEffect::MakeItem(job))]
 }
 
+/// Handles the outcome of making an item: on success it clears the draft and asks for sourced items, on failure it stops the busy state and shows the error.
 fn made(state: &mut State, result: ItemMade) -> Vec<Effect> {
     let Some(path) = state.pdf.as_ref().map(|v| v.path.clone()) else {
         return Vec::new();

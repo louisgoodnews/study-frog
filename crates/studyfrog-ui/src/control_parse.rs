@@ -67,6 +67,7 @@ pub fn parse_words(line: &str) -> Result<Command, String> {
     }
 }
 
+/// Returns a string argument as it is, and any other JSON value as its JSON text.
 fn arg_text(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),

@@ -22,6 +22,7 @@ pub fn deadline_of(sessions: &[Session], stack: Uid) -> Option<&Session> {
         .find(|s| s.kind == EventKind::Deadline && s.stack == Some(stack))
 }
 
+/// Builds the default deadline form for a stack: titled after it, a 15-minute deadline with a one-day reminder, due a set number of days from today.
 fn blank(state: &State, stack: Uid, today: Date) -> SessionForm {
     let title = state
         .vault

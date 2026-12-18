@@ -8,6 +8,7 @@ use crate::agent_ui::{fail_in_place, with_in_place};
 use crate::effect::Effect;
 use crate::state::State;
 
+/// The system message that frames every conversation with the study assistant.
 const SYSTEM_PROMPT: &str = "You are StudyFrog's study assistant. Help the user learn, explore concepts, write summaries and flashcards, and clarify difficult topics. Respond clearly and concisely.";
 
 /// Send the current chat input as a new user message.

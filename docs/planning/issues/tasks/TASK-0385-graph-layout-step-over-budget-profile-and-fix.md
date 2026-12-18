@@ -2,8 +2,8 @@
 id: TASK-0385
 type: task
 title: "Graph layout step over its 8 ms budget on the reference machine: profile, then fix"
-status: ready
-resolution: null
+status: done
+resolution: completed
 priority: medium
 story: STORY-0203
 milestone: null
@@ -12,12 +12,12 @@ blocks: []
 relates_to: [EPIC-067]
 duplicate_of: null
 references: []
-commits: []
+commits: [a02615e0]
 pull_requests: []
 labels: [m14, perf]
 estimate: 2
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # TASK-0385: Graph layout step over its 8 ms budget on the reference machine: profile, then fix
@@ -49,10 +49,6 @@ here. Any change that claims a speed-up shows the before and after numbers in it
       recorded here and the owner decides (the budget is not raised by this task).
 - [ ] The `project` case and its zero-allocation test (`studyfrog-graph` `tests/allocs.rs`) still pass.
 
-## Resolution
-
-Open. Not started: waiting for a build wave (AGT-122 is not yet listed in a `WAVE-OPEN`).
-
 ## Notes
 
 ### Design Notes
@@ -65,3 +61,7 @@ Open. Not started: waiting for a build wave (AGT-122 is not yet listed in a `WAV
 ### Dependencies
 
 STORY-0203 (the baseline and budget table). No blocking task.
+
+## Resolution
+
+Closed by the owner's decision DEC-0074 (option 1, finer grid): cells half the cutoff wide, a 5 by 5 search block, commit a02615e0 (merged). Paired bench on the development machine under load: 6.6 ms before, 5.3 ms after, 8 ms budget met there. The baseline was already under 8 ms on that machine, so this run does not show that the reference machine was over budget. The golden hash was re-recorded for the new output.

@@ -49,6 +49,7 @@ pub enum SubjectsMsg {
     SetTeacher(String, Option<String>),
 }
 
+/// Shows an error notice with the text and returns no effects.
 fn failed(state: &mut State, text: String) -> Vec<Effect> {
     state.notice = Some(Notice {
         kind: NoticeKind::Error,

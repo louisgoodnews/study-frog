@@ -9,12 +9,12 @@ use crate::state::State;
 use crate::view::widgets::text_field;
 
 /// Queue one setup edit as a message.
-fn edit(out: &mut Vec<Msg>, e: SetupEdit) {
+pub(in crate::view::setup_how) fn edit(out: &mut Vec<Msg>, e: SetupEdit) {
     out.push(Msg::Rehearsal(MsgRehearsal::Setup(e)));
 }
 
 /// The filters under "More options".
-pub(super) fn more(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in crate::view::setup_how) fn more(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let form = &state.rehearse.form;
     let lang = &state.lang;
     let mut requeue = form.requeue_again;

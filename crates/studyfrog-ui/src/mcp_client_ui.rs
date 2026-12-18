@@ -11,6 +11,7 @@ use crate::agent_ui::fail_in_place;
 use crate::effect::Effect;
 use crate::state::State;
 
+/// Builds the effect that saves the given list of MCP servers.
 fn save(servers: Vec<McpServer>) -> Vec<Effect> {
     vec![Effect::Agent(AgentEffect::SaveServers(servers))]
 }
@@ -22,6 +23,7 @@ fn changed(state: &mut State, name: &str, f: impl Fn(&mut McpServer)) -> Vec<Eff
     save(list)
 }
 
+/// Reads a line as an HTTP address when it starts with http, otherwise as a command with its arguments.
 fn transport_of(line: &str) -> Option<McpTransport> {
     if line.starts_with("http://") || line.starts_with("https://") {
         return Some(McpTransport::Http {
@@ -31,6 +33,7 @@ fn transport_of(line: &str) -> Option<McpTransport> {
     split_command(line).map(|(command, args)| McpTransport::Stdio { command, args })
 }
 
+/// Builds a new server from the form, checks it against the list, and returns the effect that saves the extended list.
 fn add_server(state: &mut State) -> Vec<Effect> {
     let form = std::mem::take(&mut state.agent.mcp.form);
     let Some(transport) = transport_of(form.line.trim()) else {
@@ -68,6 +71,7 @@ pub fn handles(msg: &McpMsg) -> bool {
     )
 }
 
+/// Starts discovering the tools of the named server and marks the assistant busy, or does nothing when no server has that name.
 fn discover(state: &mut State, name: &str) -> Vec<Effect> {
     let Some(s) = state
         .agent
@@ -84,6 +88,7 @@ fn discover(state: &mut State, name: &str) -> Vec<Effect> {
     vec![Effect::Agent(AgentEffect::Discover(s))]
 }
 
+/// Stores the discovery result for its server, replacing any earlier result, and clears the busy flag.
 fn discovered(state: &mut State, d: studyfrog_agent::mcp_client::Discovered) {
     state.agent.busy = false;
     let found = &mut state.agent.mcp.found;

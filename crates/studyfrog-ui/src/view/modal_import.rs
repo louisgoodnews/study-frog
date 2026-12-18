@@ -12,6 +12,7 @@ use crate::view::icons::{Glyph, icon_button};
 use crate::view::kit;
 use crate::view::widgets::text_field;
 
+/// Returns the title of the stack the import goes into, or its folder when it has no title, or an empty string when no stack is selected.
 fn target(state: &State) -> String {
     let Selection::Stack(folder) = &state.browser.selection else {
         return String::new();
@@ -23,6 +24,7 @@ fn target(state: &State) -> String {
         .map_or_else(|| folder.clone(), |s| s.title.clone())
 }
 
+/// Draws the card type choice and, once a type is chosen, its hint, the source text field and the Add cards button.
 fn card_types(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let chosen = &state.browser.card_type;
     ui.horizontal_wrapped(|ui| {
@@ -57,6 +59,7 @@ fn card_types(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the import-from-file controls: the formats it reads, the file path field, and the Browse and Import cards buttons.
 fn from_file(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let kinds: Vec<String> = state
         .extensions

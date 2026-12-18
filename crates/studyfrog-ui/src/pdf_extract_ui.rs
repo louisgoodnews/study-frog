@@ -16,6 +16,7 @@ pub fn ask_sourced(path: &str) -> Effect {
     Effect::Pdf(PdfEffect::LoadSourced(path.to_owned()))
 }
 
+/// Applies a change to the extract form and clears any pending mark deletion.
 fn edit(state: &mut State, f: impl FnOnce(ExtractForm) -> ExtractForm) -> Vec<Effect> {
     if let Some(v) = state.pdf.as_mut() {
         v.mark_to_delete = None;
@@ -24,6 +25,7 @@ fn edit(state: &mut State, f: impl FnOnce(ExtractForm) -> ExtractForm) -> Vec<Ef
     Vec::new()
 }
 
+/// Starts making a note from the pages and optional selection in the chosen stack, or reports that a stack or selection is missing.
 fn make(state: &mut State) -> Vec<Effect> {
     let Some(view) = state.pdf.as_ref() else {
         return Vec::new();
@@ -59,6 +61,7 @@ fn make(state: &mut State) -> Vec<Effect> {
     vec![ask]
 }
 
+/// Handles the outcome of making a note: on success it stores the vault, shows a notice and asks for sourced items, on failure it shows the error.
 fn made(state: &mut State, result: Made) -> Vec<Effect> {
     let Some(path) = state.pdf.as_ref().map(|v| v.path.clone()) else {
         return Vec::new();
@@ -84,6 +87,7 @@ fn made(state: &mut State, result: Made) -> Vec<Effect> {
     }
 }
 
+/// Stores the items sourced from the open PDF, or shows the error when sourcing failed.
 fn sourced(
     state: &mut State,
     path: String,

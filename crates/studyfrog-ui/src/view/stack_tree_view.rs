@@ -9,10 +9,12 @@ use studyfrog_service::stack_summary::SubStack;
 use crate::msg::Msg;
 use crate::state::{Selection, State};
 
+/// Returns the id under which the open state of a sub-stack's children is kept.
 fn fold_id(folder: &str) -> Id {
     Id::unique(("stack-fold", folder))
 }
 
+/// Summarises a sub-stack in one line: its status, how many items are done, its due date and its familiarity.
 fn line(sub: &SubStack) -> String {
     let due = sub.due_day.map_or("no due date".to_owned(), |d| {
         format!("due {}", format_date(date_from_days(d)))
@@ -28,6 +30,7 @@ fn line(sub: &SubStack) -> String {
     )
 }
 
+/// Draws one row of the stack tree with a fold button when it has children, a link to the sub-stack and its summary.
 fn row(tree: &[SubStack], i: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let sub = &tree[i];
     let has_children = tree.get(i + 1).is_some_and(|n| n.depth > sub.depth);

@@ -21,7 +21,11 @@ const EDITOR_MIN: f32 = 300.0;
 /// The editor, and the FrogScript reference beside it when it is open. The pair takes a share of the
 /// height so the output pane below stays in the window. The reference is a resizable right panel and
 /// the editor fills the rest of the width.
-pub(super) fn studio_editor(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in crate::view::console) fn studio_editor(
+    state: &State,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     if !state.console.studio.wiki.open {
         editor_column(state, ui, out);
         return;
@@ -39,7 +43,11 @@ pub(super) fn studio_editor(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>
 }
 
 /// The tab bar and the code editor of the active tab.
-fn editor_column(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in crate::view::console) fn editor_column(
+    state: &State,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let studio = &state.console.studio;
     studio_tab_bar(state, ui, out);
     ui.add_space(4.0);

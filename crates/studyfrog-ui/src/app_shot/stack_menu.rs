@@ -9,7 +9,8 @@ use crate::msg::{Msg, MsgBrowse, MsgVault};
 use crate::state::{Screen, Selection};
 
 /// The folder whose More actions menu the picture wants open (set once, by `go`).
-static WANTED: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+pub(in crate::app_shot) static WANTED: std::sync::Mutex<Option<String>> =
+    std::sync::Mutex::new(None);
 
 /// Goes to the library and selects the stack named by `stack:<folder>` or `stack-menu:<folder>`.
 pub fn go(model: &mut Model, name: &str) -> Option<Vec<Effect>> {
@@ -29,7 +30,7 @@ pub fn go(model: &mut Model, name: &str) -> Option<Vec<Effect>> {
 }
 
 /// Opens the More actions menu of `folder` when the picture asked for it. `button` is that menu's button.
-pub fn open_if_asked(ctx: &egui::Context, folder: &str, button: &egui::Response) {
+pub(crate) fn open_if_asked(ctx: &egui::Context, folder: &str, button: &egui::Response) {
     let wanted = WANTED.lock().unwrap_or_else(|e| e.into_inner()).clone();
     let popup = egui::Popup::default_response_id(button);
     if wanted.as_deref() == Some(folder) && !egui::Popup::is_id_open(ctx, popup) {

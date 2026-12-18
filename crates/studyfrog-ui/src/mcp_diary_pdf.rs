@@ -23,6 +23,7 @@ pub const MAX_PAGES: usize = 20;
 /// Most characters of one page's text.
 const PAGE_CHARS: usize = 12_000;
 
+/// Converts one rating value to JSON, as a number or as text.
 fn rating(v: &RatingValue) -> Value {
     match v {
         RatingValue::Int(n) => json!(n),
@@ -30,6 +31,7 @@ fn rating(v: &RatingValue) -> Value {
     }
 }
 
+/// Reads the diary entries of the date given in the URI parts as JSON, with their ratings, stacks, runs and items.
 fn read_diary(
     ctx: &mut VaultCtx,
     uri: &str,
@@ -60,6 +62,7 @@ fn read_diary(
     Ok(json_content(uri, &value))
 }
 
+/// Reads the text and annotations of the requested pages of a PDF in the vault index, up to the page limit.
 fn read_pages(ctx: &mut VaultCtx, args: &Value) -> Result<McpContent, McpError> {
     let path = arg_str(args, "path").ok_or_else(|| invalid("give the PDF's path in the vault"))?;
     let conn = &ctx.session.conn;

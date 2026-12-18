@@ -46,6 +46,7 @@ pub fn capture_screen(state: &State) -> &'static str {
     screen_name(state.screen)
 }
 
+/// Returns the wire name of a notice kind: info or error.
 fn kind_name(kind: NoticeKind) -> &'static str {
     match kind {
         NoticeKind::Info => "info",
@@ -58,6 +59,7 @@ pub fn ulid(uid: studyfrog_core::uid::Uid) -> String {
     studyfrog_md::ulid::format_ulid(uid)
 }
 
+/// Builds the JSON summary of the open vault (root, name, stacks, inbox count and problem count), or null when no vault is open.
 fn vault_json(state: &State) -> Value {
     let Some(v) = &state.vault else {
         return Value::Null;
@@ -77,6 +79,7 @@ fn vault_json(state: &State) -> Value {
     })
 }
 
+/// Builds the JSON for the browser selection: null for none, inbox, or the stack folder.
 fn selection_json(s: &Selection) -> Value {
     match s {
         Selection::Nothing => Value::Null,
@@ -96,6 +99,7 @@ pub fn notices_json(state: &State) -> Value {
     Value::Array(recent)
 }
 
+/// Builds the JSON for the current search with its results and PDF hit count, or null when the search is empty.
 fn search_json(state: &State) -> Value {
     let c = &state.chrome;
     if c.search.trim().is_empty() {

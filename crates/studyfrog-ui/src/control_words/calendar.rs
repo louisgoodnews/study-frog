@@ -39,6 +39,7 @@ pub fn reminders(rest: &[String]) -> Result<Command, String> {
     }
 }
 
+/// Parses a calendar view word (month, week, day or timetable), or reports the valid choices.
 fn view_named(word: &str) -> Result<CalendarViewMode, String> {
     match word {
         "month" => Ok(CalendarViewMode::Month),
@@ -86,6 +87,7 @@ fn start_of(text: &str) -> Result<LocalTime, String> {
     })
 }
 
+/// Parses a YYYY-MM-DD word as a date, or reports that it is not one.
 fn date(word: &str) -> Result<Date, String> {
     parse_date(word).ok_or_else(|| format!("{word} is not a date (YYYY-MM-DD)"))
 }

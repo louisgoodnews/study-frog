@@ -9,6 +9,7 @@ use crate::theme::palette_of;
 use crate::view::kit;
 use crate::view::widgets::text_field;
 
+/// Pushes a subjects message onto the output.
 fn send(out: &mut Vec<Msg>, m: SubjectsMsg) {
     out.push(Msg::Subjects(m));
 }

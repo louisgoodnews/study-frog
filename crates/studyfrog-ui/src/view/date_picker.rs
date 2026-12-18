@@ -8,6 +8,7 @@ use crate::state::State;
 use crate::theme::{palette_of, tint};
 use crate::view::widgets::text_field;
 
+/// The English month names, from January to December.
 const MONTHS: [&str; 12] = [
     "January",
     "February",
@@ -22,8 +23,10 @@ const MONTHS: [&str; 12] = [
     "November",
     "December",
 ];
+/// The weekday abbreviations, starting with Monday.
 const DAY_NAMES: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
+/// Moves a year and month by the given number of months, carrying over into neighbouring years.
 fn shifted((year, month): (i32, u8), by: i32) -> (i32, u8) {
     let index = year * 12 + i32::from(month) - 1 + by;
     (index.div_euclid(12), (index.rem_euclid(12) + 1) as u8)
@@ -77,6 +80,7 @@ pub fn date_field(ui: &mut egui::Ui, label: &str, value: &str, today: Date) -> O
     changed
 }
 
+/// Draws one month of the date picker with its navigation and day cells, and returns the day the user picked.
 fn month_grid(
     ui: &mut egui::Ui,
     month: (i32, u8),

@@ -27,6 +27,7 @@ pub fn draw(_state: &State, e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     new_comment_input(ui, out);
 }
 
+/// Draws a card for one comment with its author, date, text and a button that deletes it.
 fn comment_card(c: &ItemComment, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     kit::card(ui, |ui| {
         ui.horizontal(|ui| {
@@ -53,12 +54,14 @@ fn comment_card(c: &ItemComment, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
 }
 
+/// Formats a millisecond timestamp as its calendar date.
 fn format_time(ts: i64) -> String {
     let secs = (ts / 1000).max(0);
     let date = studyfrog_core::civil::date_from_days(secs / 86400);
     studyfrog_core::civil::format_date(date)
 }
 
+/// Draws the field for a new comment with an Add button that stamps the comment with the current time.
 fn new_comment_input(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let id = ui.make_persistent_id("new_comment_draft");
     let mut draft: String = ui.data(|d| d.get_temp(id).unwrap_or_default());

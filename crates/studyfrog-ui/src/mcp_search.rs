@@ -25,6 +25,7 @@ use crate::mcp_vault_read::find_stack;
 /// Most items a search or a queue returns.
 const MAX_HITS: usize = 100;
 
+/// Builds the JSON for one library item found by a search or queue: id, key, title, kind, path, tags, familiarity and due day.
 fn hit(item: &LibraryItem) -> Value {
     json!({
         "id": format_ulid(item.uid), "key": item.row.key, "title": item.row.title,
@@ -43,6 +44,7 @@ fn as_text_search(text: &str) -> Option<studyfrog_core::query::Query> {
     parse_query(&format!("text ~ \"{}\"", words.trim())).ok()
 }
 
+/// Runs a search query over the vault library and returns up to the limit of hits as JSON, or a tool error when the query cannot be read.
 fn search(ctx: &mut VaultCtx, args: &Value) -> Result<McpContent, McpError> {
     let text = arg_str(args, "query").ok_or_else(|| invalid("the search needs a query"))?;
     let limit = arg_count(args, "limit", 20, (1, MAX_HITS));
@@ -77,6 +79,7 @@ fn stacks_of(ctx: &VaultCtx, args: &Value) -> Result<Result<Vec<Uid>, String>, M
         .ok_or_else(|| format!("there is no stack {wanted}")))
 }
 
+/// Lists the items a spaced run would rehearse now, in order and within each stack's daily limits, without starting or changing anything.
 fn due_queue(ctx: &mut VaultCtx, args: &Value) -> Result<McpContent, McpError> {
     let stacks = match stacks_of(ctx, args)? {
         Ok(s) => s,

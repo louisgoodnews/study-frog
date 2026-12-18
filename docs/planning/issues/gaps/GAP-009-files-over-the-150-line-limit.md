@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [tooling]
 created: 2026-12-03
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # GAP-009: 279 source files are over the 150-line limit
@@ -228,3 +228,12 @@ matching the 279 `lines` entries in `scripts/source/baseline.txt` (down from 406
 for the moved files are removed. The `studyfrog-ui` literal ratchet (`scripts/i18n/literal-baseline.txt`) records the
 files the splits created at their current counts; the total stays 1,668. Remaining work: the 279 `lines` entries, mostly
 in `studyfrog-ui` (225) and `studyfrog-service` (54). Status stays `planned` until the acceptance condition holds.
+
+## Progress (2026-12-18, GAP-009 nearly closed)
+
+- Over-limit `.rs` files in `scripts/source/baseline.txt`: 279 at the start; 1 now
+  (`crates/studyfrog-service/src/lib.rs`, 180 lines, its private `mod` lines need a design decision).
+- Merged to main: the studyfrog-service splits (c045efb3, 9af44890) and the studyfrog-ui splits
+  (466f7a8a, ec8a7444, merged in 2771cecf). The literal ratchet and plural allowlist follow the split files.
+- Open: `lib.rs` (studyfrog-service). The gap stays `planned` until that baseline entry is removed.
+

@@ -47,6 +47,7 @@ pub fn card(run: &RunView, row: &ReviewRow, updates: bool, ui: &mut egui::Ui, ou
     });
 }
 
+/// Draws a suggested rating change for a review: why it was suggested, the reading time, and a button to apply the change unless it was applied already.
 fn suggestion(
     run: &RunView,
     row: &ReviewRow,

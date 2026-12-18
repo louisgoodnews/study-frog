@@ -19,6 +19,7 @@ use crate::view::{gradient_panel, kit};
 use ring::ring_card;
 pub(super) use width::{measured, prose};
 
+/// The height of the home headline panel, in points.
 const HEADLINE_HEIGHT: f32 = 220.0;
 
 /// A card in the redesign style: the surface fill, the outline and the card radius.
@@ -69,6 +70,7 @@ pub(super) fn draw(h: &HomeSummary, items: usize, ui: &mut egui::Ui, out: &mut V
     });
 }
 
+/// Draws the home headline panel with the next due item, how many items are ready today, and its action.
 fn headline(h: &HomeSummary, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     gradient_panel::panel(ui, HEADLINE_HEIGHT, |ui, s| {
         ui.label(RichText::new("Up next").small().color(s.gradient_text));

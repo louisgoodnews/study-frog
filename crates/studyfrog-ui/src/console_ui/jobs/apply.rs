@@ -1,0 +1,86 @@
+use super::*;
+
+pub(in super::super) fn apply(e: &mut JobsEditor, m: JobsMsg) -> Vec<JobsEffect> {
+    match m {
+        JobsMsg::Open => {}
+        JobsMsg::Loaded(Ok(l)) => {
+            e.rows = l.rows;
+            e.errors = l.errors;
+            e.python = l.python;
+            e.scripts = l.scripts;
+            e.adhoc_script = e.scripts.first().cloned().unwrap_or_default();
+            e.dirty = false;
+            e.notice = None;
+            if let Some(i) = e.selected.filter(|i| *i < e.rows.len()) {
+                return vec![JobsEffect::History(e.rows[i].name.clone())];
+            }
+        }
+        JobsMsg::Loaded(Err(why)) => e.notice = Some(format!("Could not read the jobs: {why}")),
+        JobsMsg::Select(i) => {
+            if i < e.rows.len() {
+                e.selected = Some(i);
+                return vec![JobsEffect::History(e.rows[i].name.clone())];
+            }
+        }
+        JobsMsg::Enabled(i, on) => {
+            if let Some(r) = e.rows.get_mut(i) {
+                r.enabled = on;
+                e.dirty = true;
+            }
+        }
+        JobsMsg::Schedule(i, text) => {
+            if let Some(r) = e.rows.get_mut(i) {
+                r.schedule = text;
+                e.dirty = true;
+            }
+        }
+        JobsMsg::EventOn(i, event, on) => {
+            if let Some(r) = e.rows.get_mut(i) {
+                r.on.retain(|x| x != &event);
+                if on {
+                    r.on.push(event);
+                }
+                e.dirty = true;
+            }
+        }
+        JobsMsg::Save => {
+            return vec![JobsEffect::Save(e.rows.clone(), e.python.clone())];
+        }
+        JobsMsg::Saved(Ok(())) => {
+            e.dirty = false;
+            e.notice = Some("Saved. The new settings apply from the next run.".into());
+            return vec![JobsEffect::Load];
+        }
+        JobsMsg::Saved(Err(why)) => e.notice = Some(format!("Not saved: {why}")),
+        JobsMsg::HistoryLoaded(lines) => e.history = lines,
+        JobsMsg::AdhocScript(s) => e.adhoc_script = s,
+        JobsMsg::AdhocArgs(a) => e.adhoc_args = a,
+        JobsMsg::NewName(n) => e.new_name = n,
+        JobsMsg::NewScript(s) => e.new_script = s,
+        JobsMsg::AddJob => {
+            let name = e.new_name.trim().to_owned();
+            if name.is_empty() || e.new_script.is_empty() {
+                e.notice = Some("A new job needs a name and a script.".into());
+            } else if e.rows.iter().any(|r| r.name == name) {
+                e.notice = Some(format!("A job called {name} already exists."));
+            } else {
+                e.rows.push(JobRow {
+                    name,
+                    script: e.new_script.clone(),
+                    args: Vec::new(),
+                    schedule: String::new(),
+                    on: Vec::new(),
+                    timeout_secs: 60,
+                    access: Access::Read,
+                    enabled: true,
+                    next_run: None,
+                });
+                e.selected = Some(e.rows.len() - 1);
+                e.new_name.clear();
+                e.dirty = true;
+                e.notice = Some("Added. Set its schedule or events, then save.".into());
+            }
+        }
+    }
+    Vec::new()
+}

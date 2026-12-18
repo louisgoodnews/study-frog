@@ -29,6 +29,7 @@ pub type SharedOut = Arc<Mutex<Box<dyn Write + Send>>>;
 /// Lines read from the end of the log before filtering by level.
 const SCAN_LINES: usize = 10_000;
 
+/// Orders log levels by severity: error is highest, then warn, and every other level is lowest.
 fn rank(level: &str) -> u8 {
     match level {
         "error" => 2,

@@ -27,6 +27,7 @@ pub fn parse(rest: &[String]) -> Result<Command, String> {
     Ok(Command::Wizard(cmd))
 }
 
+/// Parses a wizard step command: next, previous or back, skip, or goto with a step name.
 fn step_op(words: &[String]) -> Result<StepOp, String> {
     Ok(match words.first().map(String::as_str) {
         Some("next") => StepOp::Next,

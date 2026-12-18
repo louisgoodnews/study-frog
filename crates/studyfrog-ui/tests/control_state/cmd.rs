@@ -1,0 +1,131 @@
+use super::*;
+
+pub(super) fn cmd(line: &str) -> Command {
+    parse_request(line).unwrap().cmd
+}
+
+#[test]
+pub(super) fn an_empty_state_is_the_vault_chooser_with_nothing_open() {
+    let v = state_json(&State::default());
+    assert_eq!(v["screen"], "welcome");
+    for key in [
+        "vault", "editor", "modal", "rehearse", "library", "search", "notice",
+    ] {
+        assert_eq!(v[key], Value::Null, "{key}");
+    }
+    assert_eq!(v["notices"], json!([]));
+    assert_eq!(v["history"], json!({"back": false, "forward": false}));
+}
+
+#[test]
+pub(super) fn every_screen_name_reads_back_as_the_same_screen() {
+    use Screen::*;
+    for s in [
+        Welcome,
+        Home,
+        Folders,
+        Agent,
+        Prompts,
+        Library,
+        Rehearse,
+        Settings,
+        Graph,
+        Calendar,
+        Board,
+        Achievements,
+        Reports,
+        Diary,
+        Help,
+    ] {
+        assert_eq!(screen_by_name(screen_name(s)), Some(s), "{s:?}");
+    }
+}
+
+#[test]
+pub(super) fn an_open_vault_is_described_with_its_stacks_and_the_screen_parts() {
+    let (_dir, mut m, mut w) = common::flow::opened("ctl-state");
+    let v = state_json(&m.state);
+    assert_eq!(v["screen"], "home");
+    assert_eq!(v["vault"]["stacks"][0]["folder"], "french");
+    assert_eq!(v["vault"]["stacks"][0]["cards"], 2);
+    assert_eq!(v["vault"]["inbox_items"], 1);
+    common::flow::send(
+        &mut m,
+        &mut w,
+        Msg::Vault(MsgVault::Navigate(Screen::Library)),
+    );
+    let v = state_json(&m.state);
+    assert_eq!(v["library"]["total"], 4);
+    assert_eq!(v["library"]["rows"].as_array().unwrap().len(), 4);
+    common::flow::send(
+        &mut m,
+        &mut w,
+        Msg::Browse(MsgBrowse::OpenItem(studyfrog_core::uid::Uid(10))),
+    );
+    let v = state_json(&m.state);
+    assert_eq!(v["screen"], "editor");
+    assert_eq!(v["editor"]["title"], "A");
+    assert_eq!(
+        v["editor"]["fields"][1]["text"].as_str().unwrap().trim(),
+        "a"
+    );
+    assert_eq!(v["editor"]["dirty"], false);
+}
+
+#[test]
+pub(super) fn items_are_found_by_ulid_or_key_and_stacks_by_folder() {
+    let (_dir, mut m, mut w) = common::flow::opened("ctl-resolve");
+    assert_eq!(
+        resolve_item(&m.state, "0000000000000000000000000A")
+            .unwrap()
+            .0,
+        10
+    );
+    assert!(
+        resolve_item(&m.state, "FLASHCARD_1")
+            .unwrap_err()
+            .contains("no item FLASHCARD_1")
+    );
+    common::flow::send(
+        &mut m,
+        &mut w,
+        Msg::Vault(MsgVault::Navigate(Screen::Library)),
+    );
+    m.state.library.items[0].row.key = Some("FLASHCARD_7".into());
+    let uid = m.state.library.items[0].uid;
+    assert_eq!(resolve_item(&m.state, "flashcard_7").unwrap(), uid);
+    assert_eq!(resolve_stack(&m.state, "french/").unwrap().0, 1);
+    assert!(
+        resolve_stack(&m.state, "german")
+            .unwrap_err()
+            .contains("no stack")
+    );
+}
+
+#[test]
+pub(super) fn commands_become_the_messages_the_screens_send() {
+    let (_dir, m, _w) = common::flow::opened("ctl-plan");
+    let s = &m.state;
+    assert_eq!(
+        plan_for(s, &cmd("nav board")).unwrap(),
+        vec![vec![Msg::Vault(MsgVault::Navigate(Screen::Board))]]
+    );
+    let delete = plan_for(s, &cmd("item delete 0000000000000000000000000A")).unwrap();
+    assert_eq!(delete.len(), 2, "the item is loaded before it is deleted");
+    assert_eq!(
+        delete[1][1],
+        Msg::Editor(MsgEditor::Edit(EditAction::ConfirmDelete))
+    );
+    let edit = plan_for(s, &cmd("item edit 0000000000000000000000000A title New")).unwrap();
+    assert_eq!(
+        edit[1],
+        vec![
+            Msg::Editor(MsgEditor::Edit(EditAction::Title("New".into()))),
+            Msg::Editor(MsgEditor::SaveClicked)
+        ]
+    );
+    assert!(plan_for(s, &cmd("item move 0000000000000000000000000A german")).is_err());
+    assert!(plan_for(s, &cmd("rehearse setup --stack german")).is_err());
+    assert_eq!(plan_for(s, &cmd("state")).unwrap(), Vec::<Vec<Msg>>::new());
+    assert_eq!(plan_for(s, &cmd("item create note N")).unwrap()[0].len(), 8);
+}

@@ -18,6 +18,7 @@ pub struct PdfShot {
     pub side: Option<Side>,
 }
 
+/// Parses a zoom word such as fit-width, fit-page or a percentage into a zoom level, clamping percentages to 10 to 800.
 fn zoom_named(word: &str) -> Option<Zoom> {
     match word {
         "fit-width" | "width" => Some(Zoom::FitWidth),

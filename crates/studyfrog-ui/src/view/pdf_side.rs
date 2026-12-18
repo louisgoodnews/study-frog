@@ -9,8 +9,10 @@ use crate::pdf_types::{PageKey, PdfMsg, PdfView, Side, THUMB_SCALE_MILLI};
 use crate::view::pdf_page::{mark_used, picture_for, texture};
 use crate::view::{home_hero, pdf_extract, pdf_notes};
 
+/// The width of a page thumbnail in the pages panel, in points.
 const THUMB_WIDTH: f32 = 120.0;
 
+/// Draws the document outline, indenting each entry by its level, and goes to the page of the entry that is clicked.
 fn outline(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some(info) = &view.info else { return };
     if info.outline.is_empty() {
@@ -34,6 +36,7 @@ fn outline(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the thumbnail of one page, requesting its picture when it is missing, and outlines the current page.
 fn thumbnail(view: &PdfView, page: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let size = view
         .info

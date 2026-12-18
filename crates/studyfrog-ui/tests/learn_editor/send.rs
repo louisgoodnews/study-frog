@@ -1,0 +1,132 @@
+use super::*;
+
+pub(super) fn send(mut state: State, m: LearnMsg) -> (State, Vec<Effect>) {
+    let fx = update(&mut state, m);
+    (state, fx)
+}
+
+pub(super) fn editor(state: &State) -> &studyfrog_ui::learn_editor::LearnEditor {
+    match state.modal.as_ref().unwrap() {
+        Modal::LearnEditor(e) => e,
+        other => panic!("not the editor: {other:?}"),
+    }
+}
+
+#[test]
+pub(super) fn opening_the_editor_lists_the_stored_modes() {
+    let (state, fx) = send(State::default(), LearnMsg::Open);
+    assert!(matches!(state.modal, Some(Modal::LearnEditor(_))));
+    assert_eq!(fx, vec![Effect::Learn(LearnEffect::List)]);
+    assert!(
+        !editor(&state).reasons.is_empty(),
+        "a new mode is not ready yet"
+    );
+}
+
+#[test]
+pub(super) fn a_linear_mode_built_from_messages_is_saved_and_a_broken_one_is_not() {
+    let (mut state, _) = send(State::default(), LearnMsg::Open);
+    let steps = [
+        LearnMsg::Name("Interleave".into()),
+        LearnMsg::Kind(NodeKind::Start),
+        LearnMsg::AddNode,
+        LearnMsg::Kind(NodeKind::Present),
+        LearnMsg::Label("show".into()),
+        LearnMsg::AddNode,
+        LearnMsg::Kind(NodeKind::Stop),
+        LearnMsg::AddNode,
+    ];
+    for m in steps {
+        state = send(state, m).0;
+    }
+    // Only the nodes exist so far: nothing is wired, so the mode cannot run.
+    let (broken, fx) = send(state.clone(), LearnMsg::Save);
+    assert!(fx.is_empty(), "a mode with reasons is not saved");
+    assert!(
+        editor(&broken)
+            .notice
+            .as_deref()
+            .unwrap()
+            .contains("Not saved")
+    );
+
+    for (from, to) in [("n1", "n2"), ("n2", "n3")] {
+        state = send(state, LearnMsg::From(from.into())).0;
+        state = send(state, LearnMsg::To(to.into())).0;
+        state = send(state, LearnMsg::AddWire).0;
+    }
+    assert!(
+        editor(&state).reasons.is_empty(),
+        "{:?}",
+        editor(&state).reasons
+    );
+    let (_, fx) = send(state, LearnMsg::Save);
+    match &fx[..] {
+        [Effect::Learn(LearnEffect::Save(g, _))] => {
+            assert_eq!(g.name, "Interleave");
+            assert_eq!(g.nodes.len(), 3);
+            assert_eq!(g.edges.len(), 2);
+        }
+        other => panic!("expected a save, got {other:?}"),
+    }
+}
+
+#[test]
+pub(super) fn removing_a_node_takes_its_wires_and_a_branch_needs_a_default() {
+    let (mut state, _) = send(State::default(), LearnMsg::Open);
+    for m in [
+        LearnMsg::Kind(NodeKind::Start),
+        LearnMsg::AddNode,
+        LearnMsg::Kind(NodeKind::Branch),
+        LearnMsg::AddNode,
+        LearnMsg::Kind(NodeKind::Stop),
+        LearnMsg::AddNode,
+        LearnMsg::From("n1".into()),
+        LearnMsg::To("n2".into()),
+        LearnMsg::AddWire,
+        LearnMsg::From("n2".into()),
+        LearnMsg::To("n3".into()),
+        LearnMsg::When("again".into()),
+        LearnMsg::AddWire,
+    ] {
+        state = send(state, m).0;
+    }
+    assert!(
+        editor(&state)
+            .reasons
+            .iter()
+            .any(|r| r.contains("no default way on"))
+    );
+    state = send(state, LearnMsg::RemoveNode("n2".into())).0;
+    let e = editor(&state);
+    assert!(e.graph.edges.is_empty(), "the wires of n2 went with it");
+    assert_eq!(e.graph.nodes.len(), 2);
+}
+
+#[test]
+pub(super) fn start_needs_a_saved_mode_with_no_reasons_and_then_closes_the_dialog() {
+    let (state, _) = send(State::default(), LearnMsg::Open);
+    let (held, fx) = send(state.clone(), LearnMsg::Start);
+    assert!(fx.is_empty(), "an unsaved mode does not start");
+    assert!(
+        editor(&held)
+            .notice
+            .as_deref()
+            .unwrap()
+            .contains("Save the mode")
+    );
+
+    // A saved mode: the editor has a file name and no reasons.
+    let mut saved = state;
+    if let Some(Modal::LearnEditor(e)) = saved.modal.as_mut() {
+        e.file = Some("quick-check.toml".into());
+        e.reasons.clear();
+    }
+    let (after, fx) = send(saved, LearnMsg::Start);
+    assert!(after.modal.is_none(), "the dialog closes");
+    assert!(after.rehearse.starting);
+    assert_eq!(
+        fx,
+        vec![Effect::Learn(LearnEffect::Start("quick-check.toml".into()))]
+    );
+}

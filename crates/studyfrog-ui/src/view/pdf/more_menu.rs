@@ -5,6 +5,7 @@ use super::*;
 use crate::pdf_arrange_types::ArrangeMsg;
 use crate::pdf_select::selected_text;
 
+/// Draws the More menu of the PDF view with the back, zoom, search hit, copy, arrange and panel items.
 pub(super) fn more(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.menu_button("More…", |ui| {
         pdf_touch::scope(ui, |ui| {
@@ -30,6 +31,7 @@ pub(super) fn more(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     );
 }
 
+/// Draws the Back to library button, which closes the PDF.
 fn back_button(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if ui
         .button("Back to library")
@@ -41,6 +43,7 @@ fn back_button(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the current zoom, the zoom in and out buttons, and the fit presets.
 fn zoom_items(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.weak(format!("Zoom: {}", zoom_name(view.zoom)));
     if ui
@@ -60,6 +63,7 @@ fn zoom_items(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     fit_presets(view, ui, out);
 }
 
+/// Draws the previous and next search hit buttons, enabled only while a search is active.
 fn hit_items(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let searching = !view.query.trim().is_empty();
     if ui
@@ -78,6 +82,7 @@ fn hit_items(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the Arrange pages button, which starts the page arranger.
 fn arrange_button(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if ui
         .button("Arrange pages ...")
@@ -89,6 +94,7 @@ fn arrange_button(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the buttons that show the outline, pages, notes or extract panel, or hide the side panel.
 fn side_buttons(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     for (side, name) in [
         (Side::Outline, "Outline"),
@@ -108,6 +114,7 @@ fn side_buttons(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Draws the Copy selection button, enabled only when some text is selected.
 fn copy_button(view: &PdfView, ui: &mut egui::Ui) {
     let words = view
         .text

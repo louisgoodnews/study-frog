@@ -10,6 +10,7 @@ use crate::state::State;
 use crate::theme::PAD_CARD;
 use crate::view::{calendar_grid, calendar_header, calendar_side, home_hero, session_form};
 
+/// The width of the side panel beside the month grid, in points.
 const SIDE_WIDTH: f32 = 380.0;
 
 /// The month on the left, the day and the form on the right.
@@ -44,6 +45,7 @@ pub fn draw_scoped(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &m
     }
 }
 
+/// Lays out the month grid beside the side panel, which shows the exam form, the session form or the day's details.
 fn draw_month_layout(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = &state.planner;
     let (total, height) = (ui.available_width(), ui.available_height());

@@ -11,6 +11,7 @@ use crate::view::gradient_panel;
 
 /// The width from which the chat and the assignments panel sit side by side.
 const WIDE: f32 = 720.0;
+/// The height of the classroom headline, in points.
 const HEADLINE_HEIGHT: f32 = 64.0;
 
 /// Draw the form or the chat, whichever the state calls for, under the gradient headline.

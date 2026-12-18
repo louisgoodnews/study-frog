@@ -38,6 +38,7 @@ pub struct Engine {
     pub events: Option<crate::control_events::EventBus>,
 }
 
+/// Reads the engine clock and stores the current time and wall-clock milliseconds in the model state.
 fn set_time(e: &mut Engine) {
     let (now, wall) = (e.clock)();
     e.model.state.now = now;
@@ -91,6 +92,7 @@ pub fn log_failure(logs: Option<&PathBuf>, wall_ms: i64, text: &str) {
     let _ = log_append(dir, &entry, MAX_LOG_BYTES);
 }
 
+/// Refreshes the clock, logs the failure with its reason, and returns an error reply for the request.
 fn refuse(e: &mut Engine, req: &Request, why: &str) -> String {
     set_time(e);
     log_failure(e.logs.as_ref(), e.model.state.wall_ms, why);

@@ -58,11 +58,13 @@ pub fn current_wpm(state: &State) -> u32 {
     state.app.reading_wpm.unwrap_or(DEFAULT_WPM)
 }
 
+/// Moves the reading test to the given phase.
 fn phase(state: &mut State, phase: TestPhase) -> Vec<Effect> {
     state.reading_test = ReadingTest { phase };
     Vec::new()
 }
 
+/// Saves the measured reading speed in the app settings, shows the result as a notice and resets the reading test.
 fn store(state: &mut State, wpm: Option<u32>, text: String) -> Vec<Effect> {
     let app = AppSettings {
         reading_wpm: wpm,

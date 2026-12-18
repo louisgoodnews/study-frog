@@ -10,6 +10,7 @@ use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
 
+/// Pushes a diary message onto the output.
 fn diary_msg(out: &mut Vec<Msg>, m: DiaryMsg) {
     out.push(Msg::Diary(m));
 }
@@ -46,6 +47,7 @@ pub fn ratings_section(
     });
 }
 
+/// Draws the row of levels 1 to 5 for a standard rating scale, where choosing the selected level again clears the rating.
 fn standard_scale_row(
     info: &crate::diary_scales::StandardScaleInfo,
     draft: &DiaryEditDraft,
@@ -98,6 +100,7 @@ fn standard_scale_row(
     });
 }
 
+/// Draws the row of buttons for a custom rating scale, one per value with its label.
 fn custom_scale_row(
     scale: &crate::diary_types::CustomScaleDef,
     draft: &DiaryEditDraft,

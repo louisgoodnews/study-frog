@@ -48,6 +48,7 @@ pub fn startup(w: &mut Worker) -> Vec<Msg> {
     ]
 }
 
+/// Wraps the result of a profile change, with the profiles and settings, as a profile message.
 fn changed(result: Result<(Profiles, AppSettings), String>) -> Msg {
     Msg::Profile(ProfileMsg::Changed(result.map(Box::new)))
 }

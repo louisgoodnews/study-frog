@@ -9,10 +9,12 @@ use crate::msg::Msg;
 use crate::recall_types::{RecallEffect, RecallMsg};
 use studyfrog_service::contrast::{load_contrast, save_contrast};
 
+/// Wraps a contrast-view message as a recall message.
 fn contrast(m: ContrastMsg) -> RecallMsg {
     RecallMsg::Contrast(m)
 }
 
+/// Describes a service error as the text shown to the user.
 fn text(e: &studyfrog_service::session::ServiceError) -> String {
     describe_service_error(e)
 }

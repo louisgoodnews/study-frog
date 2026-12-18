@@ -20,17 +20,21 @@ use crate::mcp_write::stacks;
 mod gets;
 use gets::GETS;
 
+/// The optional argument naming a vault file whose text is attached to a prompt.
 const FILE: McpPromptArgument = McpPromptArgument {
     name: "file_path",
     description: "A file in the vault (such as notes/cells.md) whose text is attached",
     required: false,
 };
+/// The optional argument naming the stack that the produced items go into.
 const STACK: McpPromptArgument = McpPromptArgument {
     name: "target_stack",
     description: "The stack (folder or title) the produced items go into",
     required: false,
 };
+/// The arguments every prompt accepts: the attached file and the target stack.
 const COMMON: &[McpPromptArgument] = &[FILE, STACK];
+/// The arguments of the explain prompt: the common ones plus the depth of the explanation.
 const EXPLAIN: &[McpPromptArgument] = &[
     FILE,
     STACK,
@@ -40,6 +44,7 @@ const EXPLAIN: &[McpPromptArgument] = &[
         required: false,
     },
 ];
+/// The arguments of the exam prompt: the common ones plus the number of questions.
 const EXAM: &[McpPromptArgument] = &[
     FILE,
     STACK,
@@ -73,6 +78,7 @@ fn attached(ctx: &VaultCtx, rel: &str) -> Result<String, McpError> {
     fs::read_to_string(&full).map_err(internal)
 }
 
+/// Builds the prompt messages for a request: applies the depth and count choices, names the target stack, and attaches the file text with a note when it was cut.
 fn messages_of(
     ctx: &mut VaultCtx,
     source: &PromptSource,

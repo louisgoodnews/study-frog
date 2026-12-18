@@ -12,6 +12,7 @@ use crate::agent_ui::{fail_in_place, notice_in_place, with_in_place};
 use crate::effect::Effect;
 use crate::state::State;
 
+/// Stores the vault info after an undo, shows that the change was undone, and reloads the tool servers.
 fn undone(state: &mut State, info: VaultInfo) -> Vec<Effect> {
     state.vault = Some(info);
     let _ = notice_in_place(state, "The change was undone.".to_owned());

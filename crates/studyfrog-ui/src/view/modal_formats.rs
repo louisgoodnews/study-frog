@@ -12,6 +12,7 @@ use crate::state::Screen;
 use crate::theme::palette_of;
 use crate::transfer_ui::TransferMsg;
 
+/// Draws one import format: its name, the files it reads, its layout, and an example with a button that saves the example and, for CSV, the prompt buttons.
 fn format_entry(ui: &mut egui::Ui, i: usize, out: &mut Vec<Msg>) {
     let a = &ADAPTERS[i];
     ui.strong(a.name);

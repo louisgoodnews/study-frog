@@ -6,10 +6,14 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// Files that may name colours, and why.
-const ALLOWED: [(&str, &str); 8] = [
+const ALLOWED: [(&str, &str); 9] = [
     ("theme/colour.rs", "the palettes, as egui colours"),
     (
-        "color_science.rs",
+        "color_science/oklch.rs",
+        "colours computed from OKLCH coordinates",
+    ),
+    (
+        "color_science/mix_oklab.rs",
         "colours computed from OKLCH coordinates",
     ),
     (

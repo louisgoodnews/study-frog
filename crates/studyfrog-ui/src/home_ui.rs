@@ -35,6 +35,7 @@ fn loaded(state: &mut State, result: Result<Box<HomeSummary>, String>) -> Vec<Ef
     Vec::new()
 }
 
+/// Sets the rehearsal form to the spaced preset, opens the rehearse screen and starts the run.
 fn start_today(state: &mut State) -> Vec<Effect> {
     let form = form_for_preset(Preset::Spaced, state.rehearse.form.mode);
     *state.rehearse = Rehearse {
@@ -46,6 +47,7 @@ fn start_today(state: &mut State) -> Vec<Effect> {
     run_update::update(state, Msg::Rehearsal(MsgRehearsal::StartRunClicked))
 }
 
+/// Sets up a rehearsal of the stack at the folder and of its subfolders, opens the rehearse screen and refreshes its preview.
 fn rehearse_stack(state: &mut State, folder: &str) -> Vec<Effect> {
     let uids: Vec<_> = state
         .vault

@@ -12,6 +12,7 @@ use crate::state::State;
 use crate::theme::palette_of;
 use crate::view::kit;
 
+/// Wraps a recall message as a message of the main view.
 fn msg(m: RecallMsg) -> Msg {
     Msg::Recall(m)
 }
@@ -35,6 +36,7 @@ pub fn button(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 }
 
+/// Returns the word for a sync change: new, updated or unchanged.
 fn change_word(c: SyncChange) -> &'static str {
     match c {
         SyncChange::New => "new",
@@ -43,6 +45,7 @@ fn change_word(c: SyncChange) -> &'static str {
     }
 }
 
+/// Draws one planned card or question with its change label, kind, front, back and the heading it sits under.
 fn entry_row(entry: &SyncEntry, ui: &mut egui::Ui) {
     let p = palette_of(ui);
     ui.horizontal_wrapped(|ui| {
@@ -61,6 +64,7 @@ fn entry_row(entry: &SyncEntry, ui: &mut egui::Ui) {
     });
 }
 
+/// Draws the summary of planned changes for the note and the Sync cards button, which is enabled only when something would change.
 fn summary(panel: &ExtractPanel, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some(plan) = &panel.plan else { return };
     let (new, upd) = (

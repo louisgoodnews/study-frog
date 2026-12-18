@@ -70,6 +70,7 @@ pub fn serve_lines<C, R: BufRead, W: Write>(
     Ok(())
 }
 
+/// Returns the current Unix time in milliseconds, or zero when the clock is before the epoch.
 fn now_ms() -> i64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)

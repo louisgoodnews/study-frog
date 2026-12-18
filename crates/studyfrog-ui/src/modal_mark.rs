@@ -7,6 +7,7 @@ use crate::modal_types::{Modal, ModalMsg, Toast, ToastAction};
 use crate::stack_mark_ui::StackMarkEffect;
 use crate::state::{Notice, NoticeKind, Selection, State};
 
+/// Builds a toast that offers to undo a mark, staying until the user clicks it.
 fn toast_undo(title: String, snap: Snapshot) -> Toast {
     Toast {
         title,
@@ -16,6 +17,7 @@ fn toast_undo(title: String, snap: Snapshot) -> Toast {
     }
 }
 
+/// Builds an informational toast that carries no action and stays until dismissed.
 fn toast_info(title: String) -> Toast {
     Toast {
         title,

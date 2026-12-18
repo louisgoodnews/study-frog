@@ -9,6 +9,7 @@ use crate::theme::palette_of;
 use crate::view::popup::close;
 use crate::view::{gradient_panel, home_hero, kit};
 
+/// Splits a path into its non-empty parts, on either slash or backslash.
 pub(crate) fn segments(path: &str) -> Vec<&str> {
     path.split(['/', '\\']).filter(|s| !s.is_empty()).collect()
 }

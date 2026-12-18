@@ -36,6 +36,7 @@ pub fn run_socket_path(run: &Path) -> PathBuf {
     run.join(format!("script-{}-{n}.sock", std::process::id()))
 }
 
+/// Starts a thread that passes each incoming connection to the handler until the stop flag is set.
 fn accept_until_stopped(
     listener: Listener,
     stop: Arc<AtomicBool>,

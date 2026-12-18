@@ -16,10 +16,12 @@ use crate::msg::Msg;
 use crate::planner::PlanMsg;
 use crate::planner::exam_sched::{ExamSchedEffect, ExamSchedMsg};
 
+/// Wraps an exam scheduling message as a plan message.
 fn wrap(m: ExamSchedMsg) -> Msg {
     Msg::Plan(PlanMsg::ExamSched(m))
 }
 
+/// The number of study sessions the exam scheduler may place on one day.
 fn daily_capacity(_w: &Worker) -> usize {
     20
 }

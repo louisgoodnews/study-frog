@@ -37,10 +37,12 @@ pub fn top_bar_id() -> egui::Id {
     egui::Id::unique("top_bar_search_field")
 }
 
+/// Returns the unique id of the per-frame search focus state.
 fn frame_id() -> egui::Id {
     egui::Id::unique("search_focus_frame")
 }
 
+/// Returns the unique id of the flag that records whether the top bar asked for the search field.
 fn top_bar_wanted_id() -> egui::Id {
     egui::Id::unique("search_focus_top_bar_wanted")
 }

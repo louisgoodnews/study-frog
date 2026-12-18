@@ -10,14 +10,14 @@ fn is_hex_digest(s: &str) -> bool {
 }
 
 #[test]
-fn the_wizard_offers_the_three_verified_speech_models_and_the_windows_runtime() {
+fn the_wizard_offers_the_three_verified_speech_models_and_the_runtime_on_windows_and_linux() {
     let folders: Vec<&str> = speech_offers().iter().map(|o| o.folder).collect();
     let mut expected = vec![
         "speech/parakeet-tdt-0.6b-v3-int8",
         "speech/whisper-small-int8",
         "speech/kokoro-en",
     ];
-    if cfg!(windows) {
+    if cfg!(any(windows, target_os = "linux")) {
         expected.push("speech/sherpa-onnx");
     }
     assert_eq!(folders, expected);

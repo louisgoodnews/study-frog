@@ -1,0 +1,126 @@
+use super::*;
+
+#[test]
+pub(super) fn split_view_state_initialization_and_active_toggle() {
+    let state = State {
+        now: 42.0,
+        ..Default::default()
+    };
+
+    let anchor = PdfCropAnchor {
+        path: "textbooks/histology.pdf".into(),
+        page: 15,
+        x: 100.0,
+        y: 200.0,
+        w: 300.0,
+        h: 250.0,
+    };
+
+    // Open crop initializes split view
+    let mut s2 = state;
+    let effects = open_crop(&mut s2, anchor.clone());
+    assert!(s2.split_pdf.active);
+    assert_eq!(s2.split_pdf.anchor, Some(anchor));
+    assert_eq!(s2.split_pdf.split_ratio, 0.5);
+    assert_eq!(s2.split_pdf.flash_start_now, 42.0);
+    assert_eq!(
+        effects,
+        vec![Effect::Pdf(PdfEffect::Open(
+            "textbooks/histology.pdf".into()
+        ))]
+    );
+    assert_eq!(s2.pdf.as_ref().unwrap().page, 14); // 0-based page
+
+    // Close split dismisses pane
+    let mut s3 = s2.clone();
+    let effects_close = close_split(&mut s3);
+    assert!(!s3.split_pdf.active);
+    assert!(effects_close.is_empty());
+
+    // Adjusting split ratio clamps between 0.2 and 0.8
+    let mut s_ratio1 = s2.clone();
+    set_split_ratio(&mut s_ratio1, 0.65);
+    assert_eq!(s_ratio1.split_pdf.split_ratio, 0.65);
+
+    let mut s_ratio_high = s2.clone();
+    set_split_ratio(&mut s_ratio_high, 0.95);
+    assert_eq!(s_ratio_high.split_pdf.split_ratio, 0.8);
+
+    let mut s_ratio_low = s2;
+    set_split_ratio(&mut s_ratio_low, 0.05);
+    assert_eq!(s_ratio_low.split_pdf.split_ratio, 0.2);
+}
+
+#[test]
+pub(super) fn page_scroll_index_clamping() {
+    let total = 10;
+    assert_eq!(clamp_page_index(0, total), 0);
+    assert_eq!(clamp_page_index(5, total), 5);
+    assert_eq!(clamp_page_index(9, total), 9);
+    assert_eq!(clamp_page_index(10, total), 9);
+    assert_eq!(clamp_page_index(100, total), 9);
+
+    // Empty document clamping
+    assert_eq!(clamp_page_index(0, 0), 0);
+    assert_eq!(clamp_page_index(5, 0), 0);
+}
+
+#[test]
+pub(super) fn pulsing_highlight_alpha_calculation_over_time() {
+    let start = 100.0;
+
+    // At t = 0 (elapsed = 0.0), sin(0) = 0 -> alpha = 0.3
+    let a0 = highlight_alpha(start, 100.0);
+    assert!((a0 - 0.3).abs() < 1e-4);
+
+    // Quarter cycle of 6.0 rad/s: 6.0 * t = PI/2 => t = PI / 12 ~ 0.2618s
+    let peak_t = start + (PI / 12.0) as f64;
+    let a_peak = highlight_alpha(start, peak_t);
+    assert!((a_peak - 0.9).abs() < 1e-3);
+
+    // During first 3.0 seconds, alpha is strictly bounded [0.3, 0.9]
+    for step in 0..30 {
+        let now = start + (step as f64) * 0.1;
+        let a = highlight_alpha(start, now);
+        assert!(
+            (0.3..=0.90001).contains(&a),
+            "alpha {a} at step {step} out of bounds"
+        );
+    }
+
+    // After 3.0 seconds, settles into steady 0.4
+    assert_eq!(highlight_alpha(start, 103.0), 0.4);
+    assert_eq!(highlight_alpha(start, 110.0), 0.4);
+
+    // Negative elapsed time clamp
+    assert!((highlight_alpha(start, 90.0) - 0.3).abs() < 1e-4);
+}
+
+#[test]
+pub(super) fn anchor_point_conversion_handles_normalized_and_points() {
+    let page_bounds = (600.0, 800.0);
+
+    // Point coordinates (> 1.0)
+    let pt_anchor = PdfCropAnchor {
+        path: "doc.pdf".into(),
+        page: 1,
+        x: 100.0,
+        y: 150.0,
+        w: 200.0,
+        h: 250.0,
+    };
+    let pts = anchor_to_points(&pt_anchor, page_bounds);
+    assert_eq!(pts, (100.0, 150.0, 200.0, 250.0));
+
+    // Normalized coordinates (<= 1.0)
+    let norm_anchor = PdfCropAnchor {
+        path: "doc.pdf".into(),
+        page: 1,
+        x: 0.1,
+        y: 0.2,
+        w: 0.5,
+        h: 0.4,
+    };
+    let converted = anchor_to_points(&norm_anchor, page_bounds);
+    assert_eq!(converted, (60.0, 160.0, 300.0, 320.0));
+}

@@ -26,6 +26,7 @@ pub fn difficulty_list(ui: &mut egui::Ui, items: &[ItemDifficulty]) {
     });
 }
 
+/// Draws one item of the difficulty report: its title, folder, number of answers and a bar showing its difficulty.
 fn difficulty_row(ui: &mut egui::Ui, it: &ItemDifficulty) {
     let title = if it.title.is_empty() {
         "(item no longer indexed)"

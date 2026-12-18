@@ -39,6 +39,7 @@ pub fn msg(m: FocusMsg) -> crate::msg::Msg {
     crate::msg::Msg::Recall(RecallMsg::Focus(m))
 }
 
+/// Builds the effect that logs a finished focus block with its start, end, minutes and stack.
 fn record(log: FocusLog) -> Effect {
     effect(RecallEffect::LogFocus(FocusDone {
         started_ms: log.started_ms,
@@ -84,6 +85,7 @@ pub fn update(state: &mut State, m: FocusMsg) -> Vec<Effect> {
     Vec::new()
 }
 
+/// Shows an info notice with the recorded minutes and the day total on success, or an error notice when recording failed.
 fn recorded(state: &mut State, r: Result<FocusRecorded, String>) {
     match r {
         Ok(rec) => {

@@ -39,6 +39,7 @@ pub enum CsvChange {
     Column(Role, Option<usize>),
 }
 
+/// Records the column index for a mapping role; front and back take a column only when one is given, the other roles accept none.
 fn set(map: &mut Mapping, role: Role, at: Option<usize>) {
     match (role, at) {
         (Role::Front, Some(i)) => map.front = i,

@@ -13,6 +13,7 @@ use crate::stack_backlog::{backlog, counts, status_for};
 use crate::state::State;
 use crate::theme::palette_of;
 
+/// Summarises the status counts of a backlog column, such as "3 next, 2 done", or says it is empty.
 fn counts_line(n: [usize; 5]) -> String {
     let parts: Vec<String> = STATUSES
         .iter()
@@ -27,12 +28,14 @@ fn counts_line(n: [usize; 5]) -> String {
     }
 }
 
+/// Queues a move of one item to the up-next or backlog status.
 fn move_to(out: &mut Vec<Msg>, uid: Uid, up_next: bool) {
     out.push(Msg::Library(LibraryMsg::Bulk(
         crate::library_bulk::BulkMsg::MoveOne(uid, BulkEdit::Status(status_for(up_next))),
     )));
 }
 
+/// Draws one backlog column with its title, count, the items in it, and a drop zone that moves dropped items.
 fn column(
     state: &State,
     (folder, title): (&str, &str),

@@ -3,7 +3,7 @@
 use crate::state::Screen;
 
 /// The screen a plain `--screen` name opens, or `None` when the name is not one of the plain screens.
-pub(super) fn screen_named(name: &str) -> Option<Screen> {
+pub(in crate::app_shot) fn screen_named(name: &str) -> Option<Screen> {
     Some(match name {
         "home" => Screen::Home,
         "library" => Screen::Library,

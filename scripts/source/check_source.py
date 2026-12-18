@@ -32,7 +32,7 @@ MAX_LINES = 150
 SKIPPED_DIRS = {"target", ".git", "worktrees"}
 
 ITEM = re.compile(
-    r"^(?:pub(?:\([a-z]+\))?\s+)?(?:(?:const|async|unsafe)\s+)*"
+    r"^(?:pub(?:\([^)]*\))?\s+)?(?:(?:const|async|unsafe)\s+)*"
     r"(fn|struct|enum|trait|type|const|static)\s+([A-Za-z_]\w*)"
 )
 KIND_WORDS = {
