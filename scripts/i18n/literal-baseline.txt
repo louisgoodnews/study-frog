@@ -2,7 +2,7 @@
 # scripts/i18n/check_literals.py --write. Never raise an entry; a file may only go down.
 crates/studyfrog-ui/src/speech_choice/read_view.rs	1
 crates/studyfrog-ui/src/speech_chooser.rs	2
-crates/studyfrog-ui/src/view/achievements.rs	5
+crates/studyfrog-ui/src/view/achievements.rs	1
 crates/studyfrog-ui/src/view/agent/connections.rs	6
 crates/studyfrog-ui/src/view/agent/headline_height.rs	2
 crates/studyfrog-ui/src/view/agent/new_connection.rs	5

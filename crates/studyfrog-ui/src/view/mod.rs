@@ -5,7 +5,7 @@ macro_rules! modules {
     ($($vis:vis mod $name:ident;)*) => { $($vis mod $name;)* };
 }
 modules! {
-    mod achievements; mod agent; mod agent_chat; pub mod agent_chat_stream; mod agent_conn_test; mod agent_describe;
+    mod achievements; mod achievements_filter; mod agent; mod agent_chat; pub mod agent_chat_stream; mod agent_conn_test; mod agent_describe;
 }
 modules! {
     mod agent_exam; mod agent_mcp; pub mod agent_progress; mod agent_prompt_run; mod agent_prompts; mod agent_servers;

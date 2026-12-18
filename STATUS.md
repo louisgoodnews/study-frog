@@ -22,7 +22,7 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
 - **EPIC-067 (`ready`):** TASK-0384 (graph layout over its 8 ms budget) is written on `epic/epic-067-performance-benchmarking`, local only; waits for a build wave.
 - **Import dialog (BUG-0072, in progress, commits `ee77430d`, `0c178e13`, `3f09cf18`):** the dialog is narrower than the window, with Source and Preview tabs. With a path set, the Source pane is one card and fits a 1600x900 window (checked in a running window on 2026-12-15). The Preview tab now has its own accessible name (`3f09cf18`, merged to `main` in `58db7b3f`): `ctl ui find Preview` lists one button and `ctl ui click Preview` opens the preview (checked in a running window on 2026-12-16; DEC-0072). Still open: the Preview pane's scrolling, which needs pointer input that `ctl` cannot send. `ctl ui find` and `ui tree` report each widget's bounds, so the layout can be measured.
 - **TASK-0383 (`in-progress`):** the cargo gate has not finished cleanly; rerun it.
-- **Screenshot checks open:** TASK-0325, TASK-0326, TASK-0328, TASK-0329, TASK-0330 and TASK-0333 at narrow and desktop widths. TASK-0332 and STORY-0319 wait for the owner's check (DEC-0065).
+- **Screenshot checks open:** TASK-0325, TASK-0326, TASK-0328, TASK-0329, TASK-0330 and TASK-0333 at narrow and desktop widths. TASK-0332 waits for the owner's check (DEC-0065). STORY-0319 is done (DEC-0067, DEC-0075).
 - **Localization (`EPIC-087`):** TASK-0370, 0371, 0373 and 0374 are in progress, with owner decisions pending.
 - **Windows-only items deferred:** TASK-0343, EPIC-086's Windows run, EPIC-089 to EPIC-092.
 

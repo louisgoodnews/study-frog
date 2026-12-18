@@ -2,8 +2,8 @@
 id: STORY-0319
 type: story
 title: "Explain or rename the Achievements filter tabs (All, Global, stack tabs)"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: null
 milestone: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui, achievements]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-18
 ---
 
 # STORY-0319: Explain or rename the Achievements filter tabs (All, Global, stack tabs)
@@ -46,3 +46,13 @@ The names do not say this, and the only explanation is a hover tooltip on each t
 - [ ] A user can tell what each tab shows without hovering
 - [ ] The tab labels and the info text are translatable (see EPIC-087)
 - [ ] The filter behaviour in `achievements.rs` (`visible`) is unchanged unless the decision says otherwise
+
+## Resolution
+
+Option 3 (DEC-0067 rename plus DEC-0075 caption). The "Global" tab is labelled "Vault-wide" (DEC-0067, 2026-12-15).
+A line above the tabs now says what All, Vault-wide and a stack tab show (DEC-0075), so the tabs are explained without
+hovering. The tab labels, hover texts, the caption and the empty-list text come from `achievements.ftl` (EPIC-087).
+The `Filter` logic in `achievements.rs` is unchanged. Checked with a 960x540 capture at scale 1.25 in a scratch home:
+the caption reads in full above the tabs. The tabs still take most of the height with 100 stacks; that layout is
+not part of this story.
+

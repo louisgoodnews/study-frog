@@ -24,7 +24,10 @@ use studyfrog_ui::state::{Screen, Selection};
 
 mod entry;
 mod the_report_is_asked_for_once_when_a_stack_page_needs_it;
+mod the_tabs_explain_what_they_show;
 #[allow(unused_imports)]
 use entry::*;
 #[allow(unused_imports)]
 use the_report_is_asked_for_once_when_a_stack_page_needs_it::*;
+#[allow(unused_imports)]
+use the_tabs_explain_what_they_show::*;
