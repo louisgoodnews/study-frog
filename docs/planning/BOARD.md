@@ -2,9 +2,9 @@
 
 # Board
 
-867 work items. Closed items stay in the Closed column so their resolution is visible.
+868 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (64)
+## Backlog (65)
 
 - [STORY-0328](issues/stories/STORY-0328-question-prompts-for-each-answer-format-from-prompt-blocks.md) Question prompts for each answer format, built from standard prompt blocks, with an interactive intake · story · high
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
@@ -68,6 +68,7 @@
 - [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) Hint field on cards and questions, shown in a collapsible during rehearsal and recorded · story · medium
 - [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand · story · medium
 - [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) Redesign the StudyFrog icon and favicon as a kawaii desert rain frog · story · medium
+- [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) Measure the binary size and start-up memory with and without the script fonts on the reference machine · task · medium
 - [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) Node-based visual prompt editor built from the prompt library · epic · low
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 
@@ -75,7 +76,7 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (20)
+## In Progress (19)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -88,7 +89,6 @@
 - [STORY-0330](issues/stories/STORY-0330-pointer-scroll-and-window-resize-in-ctl.md) ctl can scroll a widget with the pointer and resize the window while it runs · story · high
 - [TASK-0370](issues/tasks/TASK-0370-add-studyfrog-i18n-crate-with-fluent-catalogue.md) Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback · task · high
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
-- [TASK-0374](issues/tasks/TASK-0374-prove-bidi-and-script-fonts-in-an-egui-window.md) Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story · task · high · blocked by TASK-0370
 - [BUG-0072](issues/bugs/BUG-0072-import-preview-is-unusable-in-a-window.md) The import preview overflows the window, so it cannot be used · bug · medium
 - [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) Convert a card into a question and a question into a card during a rehearsal, and report on format fit · story · medium
 - [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) Rehearse: the setup should use the full width · task · medium
@@ -102,7 +102,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (781)
+## Closed (782)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -128,6 +128,7 @@
 - [TASK-0345](issues/tasks/TASK-0345-convert-the-dispatch-spine-to-mut-state.md) Convert the dispatch spine (hooks::around, update::step, Group) to &mut State · task · high
 - [TASK-0371](issues/tasks/TASK-0371-choose-the-ui-language-in-app-toml.md) Choose the UI language in app.toml, with an OS-locale default and a Settings picker · task · high · blocked by TASK-0370
 - [TASK-0372](issues/tasks/TASK-0372-check-catalogue-keys-plurals-and-literals.md) Check the catalogue: key coverage, Fluent parse and resolver errors, plurals and a hard-coded string ratchet · task · high · blocked by TASK-0370
+- [TASK-0374](issues/tasks/TASK-0374-prove-bidi-and-script-fonts-in-an-egui-window.md) Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story · task · high · blocked by TASK-0370
 - [TASK-0375](issues/tasks/TASK-0375-split-the-gate-per-os.md) Split the gate per OS: Windows pins Git Bash, Linux gate dispatched from a script · task · high
 - [TASK-0376](issues/tasks/TASK-0376-scripted-wizard-step-for-the-frame-time-run.md) Add a first-run wizard step to the scripted frame-time visit, and correct the script's person-at-the-window note · task · high
 - [TASK-0378](issues/tasks/TASK-0378-convert-the-remaining-by-value-functions-over-90-kb.md) Convert the remaining by-value functions over 90 KB and the bridge callees to in-place updates · task · high

@@ -2,8 +2,8 @@
 id: TASK-0374
 type: task
 title: "Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 story: null
 milestone: null
@@ -16,7 +16,7 @@ commits: [6e91c40d]
 pull_requests: []
 labels: [localization, spike]
 created: 2026-12-07
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # TASK-0374: Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story
@@ -45,14 +45,15 @@ words are in the right order, and the binary and memory cost of each font.
       pass
 - [x] Each font file's size, its licence file (OFL) and its download source are recorded; a Windows system font is not
       bundled, and the note says why
-- [ ] The binary size and start-up memory with and without the fonts are measured on the reference machine
+- [ ] The binary size and start-up memory with and without the fonts are measured on the reference machine (moved to TASK-0386)
 - [x] A recommendation goes to the owner: which scripts ship in the first release, and whether the reorder pass is our
       code or a crate (P10 comparison in Notes)
 - [x] CHANGELOG.md is not required (spike); the Notes section names the result
 
 ## Resolution
 
-Not closed: the binary-size and start-up-memory box is the owner's, on the reference machine. Done and recorded:
+Closed 2026-12-19 (DEC-0081). The binary-size and start-up-memory measurement on the reference machine is split out to
+TASK-0386, which the owner runs. Done and recorded:
 
 - Screenshots of the five scripts, the mixed-direction extras and the no-script-fonts window: `docs/research/assets/task-0374/`.
 - Word order, font sizes and licences, binary and memory cost, and the recommendation: Results below and
@@ -63,8 +64,7 @@ Not closed: the binary-size and start-up-memory box is the owner's, on the refer
   "wrong size" for it; the pictures are fine. At scale 1 the desktop gave 1200x675 for 960x540, so the harness needs the
   scale. The harness only renders the app's own screens: the app has no RTL or script-font catalogue, and this task
   changes no product code, so the harness cannot show the RTL result. The RTL evidence stays the spike window above.
-- Remaining, owner: the reference-machine binary size and start-up memory (with and without fonts). The item stays
-  `in-progress` until that is recorded.
+- Remaining, owner: the reference-machine binary size and start-up memory (with and without fonts), now TASK-0386.
 
 ## Notes
 
