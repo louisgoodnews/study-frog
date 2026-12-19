@@ -8,13 +8,14 @@ mod steps;
 
 use std::path::PathBuf;
 use std::sync::mpsc::Sender;
+use std::time::Instant;
 
 use eframe::egui;
 use serde_json::Value;
 
 use crate::control_cmd::ui::UiCmd;
 use crate::control_cmd::{ControlPolicy, Request};
-use crate::control_window::MAX_FRAMES;
+use crate::control_window::PHASE_WAIT;
 use crate::control_window::tree::{self, Shared};
 
 /// A widget command waiting for its frame.
@@ -29,8 +30,8 @@ pub struct UiPending {
     pub policy: ControlPolicy,
     /// Answer only from a tree copied after this count.
     pub after: u64,
-    /// Frames waited so far.
-    pub frames: u32,
+    /// When the command started waiting for its frame.
+    pub since: Instant,
     /// The answer, once the click or scroll was queued (it is sent after the frames that take it).
     pub acted: Option<Value>,
 }
@@ -68,7 +69,7 @@ pub fn start(
         cmd,
         policy,
         after,
-        frames: 0,
+        since: Instant::now(),
         acted: None,
     }
 }
@@ -83,10 +84,9 @@ pub fn pump(
     logs: Option<&PathBuf>,
     wall_ms: i64,
 ) -> Option<UiPending> {
-    p.frames += 1;
     ctx.request_repaint();
     let now = tree::captures(tree);
-    let ready = (now > p.after && idle) || p.frames >= MAX_FRAMES;
+    let ready = (now > p.after && idle) || p.since.elapsed() >= PHASE_WAIT;
     if !ready {
         return Some(p);
     }

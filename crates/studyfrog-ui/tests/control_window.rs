@@ -20,6 +20,7 @@ fn control(policy: ControlPolicy) -> (WindowControl, Inbox) {
         guard: None,
         tree: None,
         ui: None,
+        shots: Vec::new(),
     };
     (c, inbox)
 }

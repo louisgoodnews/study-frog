@@ -54,5 +54,6 @@ pub fn window_control_new(
         guard: Some(guard),
         tree: Some(tree),
         ui: None,
+        shots: Vec::new(),
     })
 }

@@ -5,6 +5,7 @@
 use std::collections::VecDeque;
 use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, Sender};
+use std::time::{Duration, Instant};
 
 use eframe::egui;
 
@@ -12,6 +13,7 @@ use crate::control_cmd::{ControlPolicy, Request};
 use crate::control_conn::Job;
 mod begin;
 mod listen;
+pub mod shots;
 pub mod tree;
 pub mod ui;
 use crate::control_engine::log_failure;
@@ -23,8 +25,11 @@ use crate::state::Notice;
 use begin::start;
 pub use listen::window_control_new;
 
-/// Frames a command may wait for the worker before it is answered with what is there.
-pub const MAX_FRAMES: u32 = 600;
+/// How long a phase may wait for the worker to finish before the next phase is applied anyway. Time, not
+/// frames: a slow frame rate must not stretch one command into minutes.
+pub const PHASE_WAIT: Duration = Duration::from_secs(10);
+/// An answer that takes longer than this is logged with its frame count.
+const SLOW_ANSWER_MS: u128 = 1000;
 
 /// A command being carried out.
 pub struct Pending {
@@ -38,6 +43,10 @@ pub struct Pending {
     pub before: Option<Notice>,
     /// Frames waited so far.
     pub frames: u32,
+    /// When the request started (for the slow-answer log).
+    pub started: Instant,
+    /// When the current phase started waiting.
+    pub phase: Instant,
 }
 
 /// The window's side of the protocol.
@@ -58,6 +67,8 @@ pub struct WindowControl {
     pub tree: Option<tree::Shared>,
     /// A widget command being carried out.
     pub ui: Option<ui::UiPending>,
+    /// Screenshots asked for and not yet answered.
+    pub shots: Vec<shots::Shot>,
 }
 
 /// Applies the messages of one phase to the model, collecting the effects they cause.
@@ -73,6 +84,11 @@ fn fail(c: &WindowControl, model: &Model, req: &Request, reply: &Sender<String>,
 
 /// Answers a finished command with its result, or with the error the result names.
 fn finish(c: &WindowControl, model: &Model, p: Pending) {
+    let ms = p.started.elapsed().as_millis();
+    if ms >= SLOW_ANSWER_MS {
+        let why = format!("control: request {} answered after {ms} ms and {} frames", p.req.id, p.frames);
+        log_failure(c.logs.as_ref(), model.state.wall_ms, &why);
+    }
     match result_for(&model.state, &p.req.cmd, &p.before) {
         Ok(v) => {
             let _ = p.reply.send(ok_line(&p.req.id, v));
@@ -89,6 +105,7 @@ pub fn pump(
     ctx: &egui::Context,
     idle: bool,
 ) -> Vec<Effect> {
+    shots::expire(&mut c.shots, c.logs.as_ref(), model.state.wall_ms);
     if let Some(u) = c.ui.take() {
         if let Some(tree) = c.tree.clone() {
             c.ui = ui::pump(&tree, ctx, idle, u, c.logs.as_ref(), model.state.wall_ms);
@@ -100,13 +117,14 @@ pub fn pump(
     };
     p.frames += 1;
     ctx.request_repaint();
-    if !idle && p.frames < MAX_FRAMES {
+    if !idle && p.phase.elapsed() < PHASE_WAIT {
         c.pending = Some(p);
         return Vec::new();
     }
     match p.phases.pop_front() {
         Some(phase) => {
             p.frames = 0;
+            p.phase = Instant::now();
             let effects = apply_phase(model, phase);
             c.pending = Some(p);
             effects
