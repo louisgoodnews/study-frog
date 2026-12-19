@@ -55,6 +55,8 @@ pub enum Command {
     Homework(HomeworkCmd),
     /// Appearance: one setting (theme, density, text size, accent), saved.
     Appearance(crate::appearance_ui::AppearanceMsg),
+    /// The interface language: a catalogue tag, or `None` to follow the operating system (checked against the catalogue when planned).
+    Language(Option<String>),
     /// Set the PDF viewer's find field: the vault-relative file to open first (if any), and the text.
     PdfFind(Option<String>, String),
     /// Calendar: the view, the period, a day's homework, and the reminders due.

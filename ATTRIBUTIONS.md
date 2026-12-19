@@ -34,3 +34,9 @@ the component.
 - OpenAI statement on the Whisper weights licence.
 - Piper voice per-file licence: unknown from primary sources (DEC-0033). Only the upstream maintainer can settle it.
 - Licences for candle and MiniLM.
+
+## Fonts
+
+| Component | Used for | Licence | Attribution or notice duty | Source |
+|---|---|---|---|---|
+| Noto Sans Regular, unhinted (NotoSans-v2.015, `assets/fonts/NotoSans-Regular.ttf`, 431,364 bytes) | fallback font for the letters egui's own fonts lack, such as Vietnamese (DEC-0082) | SIL Open Font License 1.1 (Copyright 2022 The Noto Project Authors; licence text in `assets/fonts/OFL-NotoSans.txt`) | Keep the copyright and licence notice with the font | https://github.com/notofonts/latin-greek-cyrillic/releases/tag/NotoSans-v2.015 |

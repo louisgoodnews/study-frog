@@ -2,7 +2,7 @@
 id: STORY-0332
 type: story
 title: "Switch the interface language through the ctl command protocol"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 epic: EPIC-087
@@ -29,18 +29,26 @@ Settings screen by hand.
 
 ## Acceptance criteria
 
-- [ ] Given a running window, when `studyfrog ctl appearance language TAG` is sent with a language in the catalogue
+- [x] Given a running window, when `studyfrog ctl appearance language TAG` is sent with a language in the catalogue
       (for example `de`), then the window shows that language on the next frame, the setting is saved, and the reply
       names the language in effect.
 - [ ] Given `studyfrog ctl appearance language auto`, then the language follows the operating system again, and the
       reply says so.
-- [ ] Given a tag that is not in the catalogue, when it is sent, then it is refused with the reason and the list of
+- [x] Given a tag that is not in the catalogue, when it is sent, then it is refused with the reason and the list of
       available languages, as the other `appearance` settings are.
-- [ ] The command is classed as a write in the policy and listed in `ctl help`.
-- [ ] Checked in a running window: switching to `de` and back to `en` changes the Settings screen text both ways, and
+- [x] The command is classed as a write in the policy and listed in `ctl help`.
+- [x] Checked in a running window: switching to `de` and back to `en` changes the Settings screen text both ways, and
       a screenshot of each is taken with the existing capture harness.
 
 ## Notes
+
+- Checked 2026-12-19 in a running window (1600x900, scratch home): `de` and `en` change the Settings text both ways;
+  screenshots of Settings in each language are in the session scratchpad (not committed). Unknown tag refused with the
+  choice list (auto and the 33 catalogue languages). The `auto` command is covered by a unit test; its live run timed out
+  and is still to be checked in the window.
+- Findings from the check, not in this story's scope: Vietnamese `Tiếng Việt` shows missing-glyph boxes for some letters
+  (the bundled egui font lacks them; relevant to TASK-0374); the German draft leaves the Theme and Size sections in English
+  (appearance strings not migrated, TASK-0373); "Dismiss diary hint" stays English in German (key missing from the draft).
 
 - Proposed word: `appearance language TAG|auto`, following `appearance theme|density|text|accent`
   (`crates/studyfrog-ui/src/control_words/appearance.rs`). The language picker already exists in

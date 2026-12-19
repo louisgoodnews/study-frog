@@ -1,5 +1,6 @@
 //! The model the app owns: state plus the frame bookkeeping, and the frame function that ties the
 //! views to `update`. No threads here, so tests can drive it frame by frame.
+pub mod native_names;
 pub mod ui_language;
 
 use crate::msg::MsgVault;
@@ -39,6 +40,7 @@ pub fn apply(model: &mut Model, msg: Msg) -> Vec<Effect> {
 /// apply everything. Returns the effects to execute.
 pub fn frame(model: &mut Model, ui: &mut egui::Ui) -> Vec<Effect> {
     let now = ui.input(|i| i.time);
+    crate::fonts::ensure(ui.ctx());
     crate::theme_apply::sync(ui.ctx(), &model.state.app.appearance);
     ui_language::sync(&mut model.state.lang, model.state.app.language.as_deref());
     model.state.now = now;

@@ -29,7 +29,7 @@ pub const COMMANDS: &[Row] = &[
     ("homework list | homework tab all|active|due-today|overdue|completed | homework subject <stack folder>|all", "The homework items as the app last read them (JSON); the tab shown in the homework screen", "read"),
     ("homework new <title> [--due YYYY-MM-DD] [--time HH:MM] [--estimate MIN] [--priority low|medium|high] [--stack F] [--checklist \"a;b\"]", "Homework: the dialog filled in and saved (a refusal is an error)", "write"),
     ("homework advance <ULID> | homework tick <ULID> <step>", "Homework: advance an item's status (not started, in progress, completed); tick checklist step n (from 1)", "write"),
-    ("appearance theme system|dark|light | density compact|comfortable|spacious | text <percent> | accent blue|green|purple|orange|pink|teal", "Appearance: one setting changed and saved; the answer is the appearance now, with the spacing factor of its density", "write"),
+    ("appearance theme system|dark|light | density compact|comfortable|spacious | text <percent> | accent blue|green|purple|orange|pink|teal | language TAG|auto", "Appearance: one setting changed and saved; the answer is the appearance now, with the spacing factor of its density", "write"),
     ("stack create <title> [--parent F]", "Modal: OpenCreate, SetKind(Stack), SetParent, Edit(Title), Submit", "write"),
     ("stack open <folder> | stack settings <folder>", "Navigate(Library), Select(Stack(folder)); settings also lists scheduler and limits", "read"),
     ("stack move <folder> [<into folder>]", "Library Stack MoveStack(src, dst)", "write"),

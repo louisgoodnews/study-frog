@@ -55,7 +55,8 @@ fn the_picker_lists_the_catalogue_languages_and_follows_the_system_by_default() 
     h.run_steps(2);
     h.get_by_label("Language: Follow the system language");
     h.get_by_label("Language: English");
-    assert!(h.query_by_label("Language: Deutsch").is_none());
+    // The picker lists every catalogue language by its own name (STORY-0332), not only English.
+    h.get_by_label("Language: Deutsch");
 }
 
 #[test]
@@ -64,7 +65,7 @@ fn clicking_a_language_in_the_picker_switches_the_labels() {
     use_sources(&mut m.state.lang, SOURCES);
     let mut h = harness(m);
     h.run_steps(2);
-    h.get_by_label("Language: de").click();
+    h.get_by_label("Language: Deutsch").click();
     h.run_steps(2);
     h.get_by_label("Sprache");
     assert_eq!(h.state().0.state.app.language.as_deref(), Some("de"));
@@ -78,5 +79,5 @@ fn the_system_locale_selects_a_regional_german_catalogue_when_set_to_auto() {
     let mut h = harness(m);
     h.run_steps(2);
     h.get_by_label("Sprache");
-    h.get_by_label("Language: de");
+    h.get_by_label("Language: Deutsch");
 }

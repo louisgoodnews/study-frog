@@ -17,9 +17,11 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: the over-limit `.rs` files that blocked the GAP-010 documentation slices are split in the GAP-009 batches, and the baseline entries that no longer match a problem are removed from `scripts/source/baseline.txt`; `planner_exam` moved its form helpers to `planner_exam_form.rs` (GAP-009).
 
 ### Fixed
+- Fixed: letters that egui's own fonts lack, such as Vietnamese `ế` and `ệ`, are drawn with a bundled Noto Sans fallback (OFL 1.1, `ATTRIBUTIONS.md`), so the language picker no longer shows tofu for `Tiếng Việt` (`STORY-0332`, DEC-0082).
 - Fixed: a model download no longer fails after 60 seconds on a slow link; the connect, response and read phases each have their own timeout (30 s, 60 s and 120 s) instead of one limit for the whole transfer (`STORY-0324`).
 
 ### Added
+- Added: `studyfrog ctl appearance language TAG|auto` sets the interface language of the running window and saves it; the picker names the 33 catalogue languages in their own names (`STORY-0332`).
 - Added: `studyfrog ctl ui scroll LABEL down|up [POINTS]` scrolls a widget with the pointer wheel, and `ctl ui resize WxH` sets the window size at runtime (`STORY-0330`, `BUG-0072`).
 - Added: `studyfrog ctl import <file> --preview` opens the import preview without importing (`STORY-0330`, `BUG-0072`).
 - Added: card to question and question to card conversion with a format-fit report (`STORY-0329`, first slice: data and report, no rehearsal UI yet).

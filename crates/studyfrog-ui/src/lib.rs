@@ -67,6 +67,7 @@ modules! {
     pub mod modal_apply; mod modal_discard; pub mod modal_form; pub mod modal_mark; pub mod modal_submit; pub mod modal_types;
 }
 modules! {
+    pub mod fonts;
     pub mod model; pub mod msg; pub mod nav; pub mod notify; pub mod notify_types; pub mod occlusion_ui; pub mod pdf_arrange_edit;
 }
 modules! {

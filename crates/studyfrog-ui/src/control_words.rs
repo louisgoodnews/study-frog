@@ -53,6 +53,9 @@ fn two_words(words: &[String]) -> Result<Command, String> {
         "item" => Command::Item(item(rest)?),
         "stack" => Command::Stack(stack(rest)?),
         "homework" => Command::Homework(homework::parse(rest)?),
+        "appearance" if rest.first().map(String::as_str) == Some("language") => {
+            Command::Language(appearance::language(&rest[1..])?)
+        }
         "appearance" => Command::Appearance(appearance::parse(rest)?),
         "pdf" => pdf::parse(rest)?,
         "rehearse" => Command::Rehearse(rehearse(rest)?),

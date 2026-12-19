@@ -54,6 +54,7 @@ pub fn app_new(ctx: egui::Context, smoke_frames: Option<u32>, host: Host) -> Stu
 /// Create the app with all the options.
 pub fn app_new_with(ctx: egui::Context, options: RunOptions, host: Host) -> StudyFrogApp {
     // The saved look is installed before the first frame, so there is no flash of the default one.
+    crate::fonts::ensure(&ctx);
     let saved = crate::window_watch::saved_appearance();
     crate::theme_apply::install(&ctx, &saved);
     egui_extras::install_image_loaders(&ctx);

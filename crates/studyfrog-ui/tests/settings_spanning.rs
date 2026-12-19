@@ -28,6 +28,8 @@ fn heading_left(tab: SettingsTab, heading: &str, width: f32) -> f32 {
         .with_size(vec2(width, 720.0))
         .build_ui_state(
             |ui, state: &mut State| {
+                // The app installs its fonts before the first frame (DEC-0082); this test draws without the app.
+                studyfrog_ui::fonts::ensure(ui.ctx());
                 let mut out: Vec<Msg> = Vec::new();
                 settings::draw(state, ui, &mut out);
             },

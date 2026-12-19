@@ -83,7 +83,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 75 | [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) | Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand | story | medium | - | backlog | - |
 | 76 | [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) | Convert a card into a question and a question into a card during a rehearsal, and report on format fit | story | medium | - | in-progress | - |
 | 77 | [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) | Redesign the StudyFrog icon and favicon as a kawaii desert rain frog | story | medium | - | backlog | - |
-| 78 | [STORY-0332](issues/stories/STORY-0332-switch-the-interface-language-through-ctl.md) | Switch the interface language through the ctl command protocol | story | medium | - | backlog | - |
+| 78 | [STORY-0332](issues/stories/STORY-0332-switch-the-interface-language-through-ctl.md) | Switch the interface language through the ctl command protocol | story | medium | - | in-progress | - |
 | 79 | [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) | Rehearse: the setup should use the full width | task | medium | - | in-progress | - |
 | 80 | [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) | Homework: the two panels should expand in Y | task | medium | - | in-progress | - |
 | 81 | [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) | Achievements: tab views should expand in X within the tabs | task | medium | - | in-progress | - |

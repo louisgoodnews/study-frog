@@ -91,6 +91,7 @@ pub fn result_for(state: &State, cmd: &Command, before: &Option<Notice>) -> Resu
     match cmd {
         Command::Homework(HomeworkCmd::List) => Ok(homework::list_json(state)),
         Command::Appearance(_) => Ok(appearance::appearance_json(state)),
+        Command::Language(_) => Ok(appearance::language_json(state)),
         Command::Import { .. } => Ok(with_part(
             state_json(state),
             "import",

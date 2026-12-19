@@ -1,6 +1,7 @@
 //! What each control command does, as the messages a user's clicks would send. Pure: a command and
 //! the state give phases; the driver applies one, lets the background work finish, then the next.
 use crate::msg::MsgBrowse;
+use crate::model::ui_language::LanguageMsg;
 use crate::msg::MsgVault;
 
 use studyfrog_service::create_more::NewKind;
@@ -47,6 +48,18 @@ fn transfer(m: TransferMsg) -> Msg {
     Msg::Library(LibraryMsg::Transfer(m))
 }
 
+/// The plan that chooses the interface language; a tag not in the catalogue is refused with the choices.
+fn language(state: &State, tag: &Option<String>) -> Result<Plan, String> {
+    let unknown = tag
+        .as_ref()
+        .filter(|wanted| !state.lang.sources.iter().any(|(known, _)| known == *wanted));
+    if let Some(wanted) = unknown {
+        let known: Vec<&str> = state.lang.sources.iter().map(|(t, _)| *t).collect();
+        return Err(format!("unknown language {wanted} (auto, {})", known.join(", ")));
+    }
+    Ok(vec![vec![Msg::Language(LanguageMsg::Choose(tag.clone()))]])
+}
+
 /// The plan for `cmd`; commands that only read (`state`, `logs`, ...) have an empty plan.
 pub fn plan_for(state: &State, cmd: &Command) -> Result<Plan, String> {
     let one = |m: Msg| Ok(vec![vec![m]]);
@@ -60,6 +73,7 @@ pub fn plan_for(state: &State, cmd: &Command) -> Result<Plan, String> {
         Command::Stack(c) => stack(state, c),
         Command::Homework(c) => homework::plan(state, c),
         Command::Appearance(m) => one(Msg::Appearance(*m)),
+        Command::Language(tag) => language(state, tag),
         Command::Rehearse(c) => rehearse::plan(state, c),
         Command::Query(text) => Ok(vec![vec![
             Msg::Vault(MsgVault::Navigate(Screen::Library)),

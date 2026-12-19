@@ -63,7 +63,7 @@ pub fn class_of(cmd: &Command) -> Class {
         C::Calendar(CalendarCmd::SessionAdd(_)) => Class::Write,
         C::Board(BoardCmd::Add { .. }) | C::Diary(DiaryCmd::Add(_)) => Class::Write,
         C::Board(_) | C::Diary(_) => Class::Read,
-        C::Appearance(_) => Class::Write,
+        C::Appearance(_) | C::Language(_) => Class::Write,
         C::Wizard(WizardCmd::Status) => Class::Read,
         C::Wizard(_) => Class::Write,
         C::PdfFind(Some(_), _) => Class::Write,

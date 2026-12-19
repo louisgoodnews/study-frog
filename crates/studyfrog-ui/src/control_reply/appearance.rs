@@ -7,6 +7,15 @@ use crate::state::State;
 use crate::theme_space::density_scale;
 
 /// The appearance settings, and the spacing factor the density gives.
+/// The interface language: the tag chosen, or null when it follows the operating system.
+pub fn language_json(state: &State) -> Value {
+    json!({
+        "language": state.app.language,
+        "follows_system": state.app.language.is_none(),
+    })
+}
+
+/// The appearance settings as the control reply names them.
 pub fn appearance_json(state: &State) -> Value {
     let a = &state.app.appearance;
     json!({

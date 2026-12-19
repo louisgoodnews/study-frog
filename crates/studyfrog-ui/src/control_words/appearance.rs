@@ -7,6 +7,19 @@ use studyfrog_core::appearance::{
 
 use crate::appearance_ui::AppearanceMsg;
 
+/// The tag of `appearance language TAG|auto`: `None` for `auto` (follow the operating system). The tag is checked
+/// against the catalogue when the command is planned, because the parser has no state.
+pub fn language(rest: &[String]) -> Result<Option<String>, String> {
+    let value = rest
+        .first()
+        .ok_or("appearance language needs a language tag or auto")?;
+    Ok(if value == "auto" {
+        None
+    } else {
+        Some(value.clone())
+    })
+}
+
 /// The message for an `appearance <setting> <value>` line; an unknown setting or value is an error that
 /// names the choices.
 pub fn parse(rest: &[String]) -> Result<AppearanceMsg, String> {

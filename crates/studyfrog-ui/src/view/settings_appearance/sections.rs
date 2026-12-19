@@ -1,7 +1,8 @@
 //! The language, sample and defaults sections of the appearance settings.
 use super::*;
 
-use crate::model::ui_language::{LanguageMsg, label, native_name};
+use crate::model::native_names::native_name;
+use crate::model::ui_language::{LanguageMsg, label};
 
 /// The interface language: a caption and a card with the languages of the catalogue table, and one to follow the
 /// operating system (TASK-0371). A choice is saved at once and the labels change on the next frame.

@@ -79,14 +79,6 @@ pub fn label_args(lang: &LangState, key: &str, pairs: &[(&str, &str)]) -> String
     }
 }
 
-/// The name of a language for the picker, as its speakers write it; a tag without a name is shown as it is.
-pub fn native_name(tag: &str) -> &str {
-    match tag {
-        "en" => "English",
-        other => other,
-    }
-}
-
 /// Bring the catalogue up to date with the setting and the OS locale. It builds only when one of them changed.
 pub fn sync(lang: &mut LangState, setting: Option<&str>) {
     if is_built_for(lang, setting) {
