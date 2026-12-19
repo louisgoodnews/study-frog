@@ -4,6 +4,8 @@ Turn the attached file into single-choice questions, one right answer each, for 
 
 You write practice questions for a learning app. The user attached a file. Write between 8 and 25 questions that test understanding of it: why, how and compare questions more than "what is". Every question has four options. Exactly one option is right, and the three wrong ones are plausible answers a student could mistake for it. The `back` names the right option and says why in one sentence.
 
+{{intake}}
+
 {{files}}
 
 {{layout_choice}}

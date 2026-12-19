@@ -2,7 +2,7 @@
 id: STORY-0333
 type: story
 title: "Interactive intake for question prompts: the agent asks which answer format, how many questions, topic and source first"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 epic: null
@@ -31,12 +31,21 @@ request myself.
 
 - [ ] Given the interactive intake is on and the user starts a question prompt, when the agent runs, then it first
       asks an orientation set of questions (answer format, number of questions, topic, source), and it may ask further
-      questions of its own when it judges them useful, before it writes any question.
-- [ ] The orientation set is a text block of its own, so it can be changed without touching the format blocks.
-- [ ] A test fixes the orientation text, so a silent change fails the build.
+      questions of its own when it judges them useful, before it writes any question. Open: the prompt says so and the
+      Ask first option sends it, but the prompt run is one-shot (`crates/studyfrog-ui/src/prompt_run/reply.rs`): an
+      answer without a CSV block fails with "The answer holds no CSV block to import.", so the conversation does not
+      continue yet.
+- [x] The orientation set is a text block of its own, so it can be changed without touching the format blocks
+      (`assets/prompts/_intake.md`, selected by the `intake` parameter; default Write now).
+- [x] A test fixes the orientation text, so a silent change fails the build (`tests/prompts/intake.rs`).
 - [ ] `CHANGELOG.md` names `STORY-0333` when the story is delivered.
 
 ## Notes
+
+- 2026-12-19: the intake is a prompt parameter `intake` (`prompts_meta/params.rs`), like the language parameter.
+  Write now is the default, so the one-shot run keeps working. Ask first needs the prompt run to continue the
+  conversation: show the assistant's questions, send the user's answers back, and import only the final CSV. That run
+  flow is not built yet and needs a design decision (where the answers are typed, and whether the run keeps its state).
 
 - Split out of STORY-0328 on 2026-12-19. STORY-0328 delivered the single-choice and multiple-select prompts, their
   format blocks and the importer round trip.

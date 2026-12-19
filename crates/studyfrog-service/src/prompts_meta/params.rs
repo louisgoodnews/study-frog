@@ -74,6 +74,25 @@ const EXPLAIN: &[PromptParam] = &[
     LANGUAGE_PARAM,
 ];
 
+/// The intake of a question prompt: the text put in when the user asks for it (`_intake.md`), or the write-now text.
+pub const INTAKE_PARAM: PromptParam = PromptParam {
+    key: "intake",
+    label: "Intake",
+    options: &[
+        (
+            "Write now",
+            "Write the file straight away. Do not ask the user anything first.",
+        ),
+        (
+            "Ask first",
+            include_str!("../../../../assets/prompts/_intake.md"),
+        ),
+    ],
+};
+
+/// The choices of the question prompts: the intake, then the language.
+const QUESTIONS: &[PromptParam] = &[INTAKE_PARAM, LANGUAGE_PARAM];
+
 /// The choices of the exam prompt: the number of questions, then the language.
 const EXAM: &[PromptParam] = &[
     PromptParam {
@@ -89,6 +108,7 @@ pub fn params_of(id: &str) -> &'static [PromptParam] {
     match id {
         "explain" => EXPLAIN,
         "exam" => EXAM,
+        "questions" | "questions_single" | "questions_multiple" => QUESTIONS,
         _ => DEFAULT_PARAMS,
     }
 }

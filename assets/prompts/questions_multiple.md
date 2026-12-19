@@ -4,6 +4,8 @@ Turn the attached file into multiple-select questions, one or more right answers
 
 You write practice questions for a learning app. The user attached a file. Write between 8 and 25 questions that test understanding of it: why, how and compare questions more than "what is". Every question has four options. One or more options are right, and the rest are plausible wrong answers a student could mistake for a right one. The `back` names every right option and says why in one sentence.
 
+{{intake}}
+
 {{files}}
 
 {{layout_choice}}
