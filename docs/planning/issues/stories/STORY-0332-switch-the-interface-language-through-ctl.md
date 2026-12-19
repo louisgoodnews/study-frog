@@ -12,7 +12,7 @@ blocks: []
 relates_to: [STORY-0330, TASK-0370, TASK-0373]
 duplicate_of: null
 references: [crates/studyfrog-ui/src/control_words/appearance.rs, crates/studyfrog-ui/src/model/ui_language.rs, docs/decisions/DEC-0081-close-the-script-font-spike-and-drop-the-native-review-gate.md]
-commits: []
+commits: [f2e4b479, 3b36a0c6]
 pull_requests: []
 labels: [localization, tooling, control]
 created: 2026-12-19
