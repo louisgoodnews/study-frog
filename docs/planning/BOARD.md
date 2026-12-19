@@ -76,7 +76,7 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (19)
+## In Progress (18)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -89,7 +89,6 @@
 - [STORY-0330](issues/stories/STORY-0330-pointer-scroll-and-window-resize-in-ctl.md) ctl can scroll a widget with the pointer and resize the window while it runs · story · high
 - [TASK-0370](issues/tasks/TASK-0370-add-studyfrog-i18n-crate-with-fluent-catalogue.md) Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback · task · high
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
-- [BUG-0072](issues/bugs/BUG-0072-import-preview-is-unusable-in-a-window.md) The import preview overflows the window, so it cannot be used · bug · medium
 - [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) Convert a card into a question and a question into a card during a rehearsal, and report on format fit · story · medium
 - [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) Rehearse: the setup should use the full width · task · medium
 - [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) Homework: the two panels should expand in Y · task · medium
@@ -102,7 +101,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (784)
+## Closed (785)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -200,6 +199,7 @@
 - [BUG-0062](issues/bugs/BUG-0062-desktop-note-swatches-below-the-24-pt-floor.md) Desktop note colour swatches in the PDF viewer are 22 pt, below the 24 pt floor of DEC-0008 · bug · medium
 - [BUG-0063](issues/bugs/BUG-0063-touch-detection-is-provisional.md) Touch layout is chosen by the first touch event, which is a provisional rule · bug · medium
 - [BUG-0071](issues/bugs/BUG-0071-exam-case-options-cannot-be-ticked.md) In an exam, a case's options are plain text, so an exam can only be answered by typing · bug · medium
+- [BUG-0072](issues/bugs/BUG-0072-import-preview-is-unusable-in-a-window.md) The import preview overflows the window, so it cannot be used · bug · medium
 - [EPIC-001](issues/epics/EPIC-001-workspace-and-guardrails.md) Workspace and guardrails · epic · medium
 - [EPIC-002](issues/epics/EPIC-002-documentation-library.md) Documentation library · epic · medium
 - [EPIC-003](issues/epics/EPIC-003-core-domain-types.md) Core domain types · epic · medium
