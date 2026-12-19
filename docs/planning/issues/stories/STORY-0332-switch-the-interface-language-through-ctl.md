@@ -54,3 +54,8 @@ Settings screen by hand.
   (`crates/studyfrog-ui/src/control_words/appearance.rs`). The language picker already exists in
   `crates/studyfrog-ui/src/model/ui_language.rs`; this story only adds the command.
 - The draft translations (commit `9ec380b9`) are what the check shows; their unreviewed status does not block the check.
+- Owner feedback 2026-12-19: (1) the picker must stretch across the card. Fixed: the cells are equal-width columns
+  across the card, not wrapped at the reading measure; a layout test checks the widths. (2) The language should change
+  the whole application. Not yet: only the catalogue keys change (259 keys), and about 1,241 UI strings are still
+  literal text in the views. Migrating them is TASK-0373 and the rest of EPIC-087; this story covers the command and
+  the picker.

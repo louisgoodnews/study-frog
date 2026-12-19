@@ -81,3 +81,33 @@ fn the_system_locale_selects_a_regional_german_catalogue_when_set_to_auto() {
     h.get_by_label("Sprache");
     h.get_by_label("Language: Deutsch");
 }
+
+#[test]
+fn the_language_cells_share_the_card_width_and_reach_across_it() {
+    let mut m = settings_model();
+    use_sources(&mut m.state.lang, SOURCES);
+    let mut h = harness(m);
+    h.run_steps(3);
+    let cells: Vec<_> = h
+        .query_all_by_label_contains("Language: ")
+        .map(|n| n.rect())
+        .collect();
+    assert!(
+        cells.len() >= 3,
+        "the picker has its cells: {}",
+        cells.len()
+    );
+    let widths: Vec<f32> = cells.iter().map(|r| r.width()).collect();
+    let first = widths[0];
+    assert!(
+        widths.iter().all(|w| (w - first).abs() < 1.0),
+        "equal cell widths: {widths:?}"
+    );
+    let right = cells.iter().map(|r| r.max.x).fold(f32::MIN, f32::max);
+    let left = cells.iter().map(|r| r.min.x).fold(f32::MAX, f32::min);
+    // Past the reading measure (about 450 points at this width): the cells are not capped at it.
+    assert!(
+        right > 600.0,
+        "the cells reach across the card: {left}..{right}"
+    );
+}
