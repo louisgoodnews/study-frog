@@ -3,22 +3,64 @@
 use crate::catalogue::{Catalogue, load_catalogue};
 use crate::error::I18nError;
 
-/// Every embedded source as `(language tag, Fluent text)`. A language with several files joins them with `concat!`,
-/// each file at most 300 lines; adding a language adds one line here.
-pub const SOURCES: &[(&str, &str)] = &[(
-    "en",
-    concat!(
-        include_str!("../locales/en/common.ftl"),
-        include_str!("../locales/en/convert.ftl"),
-        include_str!("../locales/en/achievements.ftl"),
-        include_str!("../locales/en/home.ftl"),
-        include_str!("../locales/en/setup.ftl"),
-        include_str!("../locales/en/setup-review.ftl"),
-        include_str!("../locales/en/shell.ftl"),
-        include_str!("../locales/en/wizard.ftl"),
-        include_str!("../locales/en/wizard-pull.ftl"),
-    ),
-)];
+/// One language's source as `(tag, Fluent text)`: the nine `.ftl` files under `locales/<tag>/`, joined in order.
+/// Every language has the same file names, so a new language is one `language!` line in [`SOURCES`].
+macro_rules! language {
+    ($tag:literal) => {
+        (
+            $tag,
+            concat!(
+                include_str!(concat!("../locales/", $tag, "/common.ftl")),
+                include_str!(concat!("../locales/", $tag, "/convert.ftl")),
+                include_str!(concat!("../locales/", $tag, "/achievements.ftl")),
+                include_str!(concat!("../locales/", $tag, "/home.ftl")),
+                include_str!(concat!("../locales/", $tag, "/setup.ftl")),
+                include_str!(concat!("../locales/", $tag, "/setup-review.ftl")),
+                include_str!(concat!("../locales/", $tag, "/shell.ftl")),
+                include_str!(concat!("../locales/", $tag, "/wizard.ftl")),
+                include_str!(concat!("../locales/", $tag, "/wizard-pull.ftl")),
+            ),
+        )
+    };
+}
+
+/// Every embedded source as `(language tag, Fluent text)`. English is the source and the fallback. The Latin and
+/// Cyrillic drafts are not yet reviewed by a native speaker (see the language stories in `docs/planning/`).
+pub const SOURCES: &[(&str, &str)] = &[
+    language!("en"),
+    language!("de"),
+    language!("fr"),
+    language!("es"),
+    language!("it"),
+    language!("pt"),
+    language!("nl"),
+    language!("pl"),
+    language!("cs"),
+    language!("sk"),
+    language!("hu"),
+    language!("ro"),
+    language!("bg"),
+    language!("sv"),
+    language!("da"),
+    language!("nb"),
+    language!("fi"),
+    language!("ru"),
+    language!("uk"),
+    language!("tr"),
+    language!("vi"),
+    language!("id"),
+    language!("ms"),
+    language!("fil"),
+    language!("sw"),
+    language!("hr"),
+    language!("sr"),
+    language!("sl"),
+    language!("lt"),
+    language!("lv"),
+    language!("et"),
+    language!("ca"),
+    language!("is"),
+];
 
 /// Build the catalogue for `selected` from [`SOURCES`].
 pub fn load_embedded(selected: &str) -> Result<Catalogue, I18nError> {

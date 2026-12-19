@@ -1,0 +1,7 @@
+# Draft translation (sv), not yet reviewed by a native speaker. Source: locales/en/common.ftl.
+app-name = StudyFrog
+common-ok = OK
+common-cancel = Avbryt
+common-greeting = Hej, { $name }!
+settings-language-title = Språk
+settings-language-auto = Följ systemspråket

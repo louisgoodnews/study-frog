@@ -20,18 +20,37 @@ INCLUDE = re.compile(r'include_str!\(\s*"([^"]+)"\s*\)')
 MESSAGE = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*)\s*=(.*)$")
 
 
+LANGUAGE_CALL = re.compile(r'language!\(\s*"([^"]+)"\s*\)')
+MACRO_FILE = re.compile(r'"/([^"/]+\.ftl)"')
+ENTRY_OR_CALL = re.compile(
+    r'language!\(\s*"([^"]+)"\s*\)|' + SOURCE_ENTRY.pattern
+)
+
+
+def macro_files(head: str) -> list:
+    """The `.ftl` file names the `language!` macro joins, read from its body (one source of truth)."""
+    return MACRO_FILE.findall(head.split("macro_rules! language", 1)[1])
+
+
 def sources(path: pathlib.Path = EMBEDDED) -> list:
     """`(language tag, resolved .ftl path)` for each file of each entry of `SOURCES`, in table order.
 
-    A language may have several files (`concat!` of `include_str!`), so a tag can appear more than once.
+    An entry is either a literal `("tag", concat!(include_str!(..)))` or a `language!("tag")` call, which the
+    macro expands to the files it names. A language may have several files, so a tag can appear more than once.
     """
     text = path.read_text(encoding="utf-8")
-    block = text.split("pub const SOURCES", 1)[1].split("];", 1)[0]
-    return [
-        (tag, (path.parent / rel).resolve())
-        for tag, body in SOURCE_ENTRY.findall(block)
-        for rel in INCLUDE.findall(body)
-    ]
+    head, rest = text.split("pub const SOURCES", 1)
+    block = rest.split("];", 1)[0]
+    names = macro_files(head) if "macro_rules! language" in head else []
+    found = []
+    for match in ENTRY_OR_CALL.finditer(block):
+        if match.group(1) is not None:
+            tag = match.group(1)
+            found += [(tag, (path.parent / "../locales" / tag / name).resolve()) for name in names]
+        else:
+            tag, body = match.group(2), match.group(3)
+            found += [(tag, (path.parent / rel).resolve()) for rel in INCLUDE.findall(body)]
+    return found
 
 
 def message_keys(path: pathlib.Path) -> dict:
