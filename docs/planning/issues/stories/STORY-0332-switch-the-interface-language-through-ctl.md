@@ -2,8 +2,8 @@
 id: STORY-0332
 type: story
 title: "Switch the interface language through the ctl command protocol"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: EPIC-087
 milestone: null
@@ -32,7 +32,7 @@ Settings screen by hand.
 - [x] Given a running window, when `studyfrog ctl appearance language TAG` is sent with a language in the catalogue
       (for example `de`), then the window shows that language on the next frame, the setting is saved, and the reply
       names the language in effect.
-- [ ] Given `studyfrog ctl appearance language auto`, then the language follows the operating system again, and the
+- [x] Given `studyfrog ctl appearance language auto`, then the language follows the operating system again, and the
       reply says so.
 - [x] Given a tag that is not in the catalogue, when it is sent, then it is refused with the reason and the list of
       available languages, as the other `appearance` settings are.
@@ -44,8 +44,8 @@ Settings screen by hand.
 
 - Checked 2026-12-19 in a running window (1600x900, scratch home): `de` and `en` change the Settings text both ways;
   screenshots of Settings in each language are in the session scratchpad (not committed). Unknown tag refused with the
-  choice list (auto and the 33 catalogue languages). The `auto` command is covered by a unit test; its live run timed out
-  and is still to be checked in the window.
+  choice list (auto and the 33 catalogue languages). The `auto` command is checked live (2026-12-19, after `de`): the reply is
+  `follows_system: true, language: null`, and `en` switches back with `follows_system: false`.
 - Findings from the check, not in this story's scope: Vietnamese `Tiếng Việt` shows missing-glyph boxes for some letters
   (the bundled egui font lacks them; relevant to TASK-0374); the German draft leaves the Theme and Size sections in English
   (appearance strings not migrated, TASK-0373); "Dismiss diary hint" stays English in German (key missing from the draft).

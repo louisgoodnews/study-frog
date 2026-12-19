@@ -83,13 +83,12 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 75 | [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) | Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand | story | medium | - | backlog | - |
 | 76 | [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) | Convert a card into a question and a question into a card during a rehearsal, and report on format fit | story | medium | - | in-progress | - |
 | 77 | [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) | Redesign the StudyFrog icon and favicon as a kawaii desert rain frog | story | medium | - | backlog | - |
-| 78 | [STORY-0332](issues/stories/STORY-0332-switch-the-interface-language-through-ctl.md) | Switch the interface language through the ctl command protocol | story | medium | - | in-progress | - |
-| 79 | [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) | Rehearse: the setup should use the full width | task | medium | - | in-progress | - |
-| 80 | [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) | Homework: the two panels should expand in Y | task | medium | - | in-progress | - |
-| 81 | [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) | Achievements: tab views should expand in X within the tabs | task | medium | - | in-progress | - |
-| 82 | [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) | Prompts: the panels should expand in X | task | medium | - | in-progress | - |
-| 83 | [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) | Settings: the panels in each tab should expand in X | task | medium | - | in-progress | - |
-| 84 | [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) | Help: panels and content should expand in X, with more padding from the scrollbar | task | medium | - | in-progress | - |
-| 85 | [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) | Measure the binary size and start-up memory with and without the script fonts on the reference machine | task | medium | - | backlog | - |
-| 86 | [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) | Node-based visual prompt editor built from the prompt library | epic | low | - | backlog | - |
-| 87 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
+| 78 | [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) | Rehearse: the setup should use the full width | task | medium | - | in-progress | - |
+| 79 | [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) | Homework: the two panels should expand in Y | task | medium | - | in-progress | - |
+| 80 | [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) | Achievements: tab views should expand in X within the tabs | task | medium | - | in-progress | - |
+| 81 | [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) | Prompts: the panels should expand in X | task | medium | - | in-progress | - |
+| 82 | [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) | Settings: the panels in each tab should expand in X | task | medium | - | in-progress | - |
+| 83 | [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) | Help: panels and content should expand in X, with more padding from the scrollbar | task | medium | - | in-progress | - |
+| 84 | [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) | Measure the binary size and start-up memory with and without the script fonts on the reference machine | task | medium | - | backlog | - |
+| 85 | [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) | Node-based visual prompt editor built from the prompt library | epic | low | - | backlog | - |
+| 86 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
