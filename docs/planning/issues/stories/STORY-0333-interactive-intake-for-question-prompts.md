@@ -46,6 +46,9 @@ request myself.
   Write now is the default, so the one-shot run keeps working. Ask first needs the prompt run to continue the
   conversation: show the assistant's questions, send the user's answers back, and import only the final CSV. That run
   flow is not built yet and needs a design decision (where the answers are typed, and whether the run keeps its state).
+- 2026-12-20: the design is `docs/decisions/DEC-0083-multi-turn-prompt-run-for-the-intake.md` (proposed). The run
+  already keeps its conversation and has a follow-up path (`ask_to_fix`); the design adds the answer box and treats a
+  question as a reply. Three choices need the owner: where answers are typed, the turn limit, and keeping the conversation.
 
 - Split out of STORY-0328 on 2026-12-19. STORY-0328 delivered the single-choice and multiple-select prompts, their
   format blocks and the importer round trip.
