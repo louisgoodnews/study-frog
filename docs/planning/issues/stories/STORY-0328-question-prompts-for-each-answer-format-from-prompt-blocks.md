@@ -2,8 +2,8 @@
 id: STORY-0328
 type: story
 title: "Question prompts for each answer format, built from standard prompt blocks, with an interactive intake"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: high
 epic: null
 milestone: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [prompts, ui, ai]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 ---
 
 # STORY-0328: Question prompts for each answer format, built from standard prompt blocks, with an interactive intake
@@ -29,23 +29,23 @@ I have not said it, so that I do not have to write the whole request myself.
 
 ## Acceptance criteria
 
-- [ ] Given the prompt library, when a question prompt is assembled, then it is built from standard blocks (role,
+- [x] Given the prompt library, when a question prompt is assembled, then it is built from standard blocks (role,
       source, output format, answer format, rules, self-check), and each answer format has its own block: open
       question, single choice and multiple select.
-- [ ] Given the single-choice format, when the prompt runs, then each row uses the choice syntax of STORY-0220 with
+- [x] Given the single-choice format, when the prompt runs, then each row uses the choice syntax of STORY-0220 with
       exactly one correct option, and the answer names it.
-- [ ] Given the multiple-select format, when the prompt runs, then each row uses the choice syntax with one or more
+- [x] Given the multiple-select format, when the prompt runs, then each row uses the choice syntax with one or more
       correct options, and the answer names every correct one.
-- [ ] Given the open-question format, when the prompt runs, then it produces the same CSV columns as the current prompt
+- [x] Given the open-question format, when the prompt runs, then it produces the same CSV columns as the current prompt
       (`stack,kind,title,front,back,tags`), and the existing prompt tests still pass.
-- [ ] Given a single-choice or multiple-select row in the CSV, when it is imported, then it becomes a question of that
+- [x] Given a single-choice or multiple-select row in the CSV, when it is imported, then it becomes a question of that
       answer type in the stack (round-trip test through the question importer).
-- [ ] Given the interactive intake is on and the user starts a question prompt, when the agent runs, then it first
+- [ ] (moved to STORY-0333) Given the interactive intake is on and the user starts a question prompt, when the agent runs, then it first
       asks an orientation set of questions (answer format, number of questions, topic, source), and it may ask further
       questions of its own when it judges them useful, before it writes any question.
-- [ ] Given a format or intake change, when the prompt is assembled, then a test fixes the text for each format
+- [x] Given a format change, when the prompt is assembled, then a test fixes the text for each format
       (open, single, multiple) so a silent change fails the build.
-- [ ] Given the user-visible change, when the story is delivered, then `CHANGELOG.md` names `STORY-0328`.
+- [x] Given the user-visible change, when the story is delivered, then `CHANGELOG.md` names `STORY-0328`.
 
 ## Notes
 
@@ -62,4 +62,4 @@ I have not said it, so that I do not have to write the whole request myself.
 
 ## Resolution
 
-When closed: what was delivered, with links to commits or PRs. When dropped: why.
+Delivered 2026-12-19: `assets/prompts/questions_single.md` and `questions_multiple.md` with their own format text, the shared blocks `_layout_choice.md` and `_answer_choice.md` (seven columns with `answer_type`), the choice examples read by the importer and by `parse_choice` (`tests/prompts/choice_examples.rs`), and the open prompt unchanged. The interactive intake (criterion 6) is split out as STORY-0333.

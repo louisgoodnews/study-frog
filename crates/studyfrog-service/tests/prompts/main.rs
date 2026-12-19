@@ -11,5 +11,6 @@ use studyfrog_service::prompts_meta::{
 use studyfrog_service::xfer_adapters::CSV_LAYOUT;
 use studyfrog_service::xfer_csv_map::{CsvOptions, read_csv};
 
+mod choice_examples;
 mod every_prompt_has_a_category_and_every_category_has_prompts;
-mod there_are_ten_prompts_with_a_title_and_a_summary;
+mod there_are_thirteen_prompts_with_a_title_and_a_summary;

@@ -25,8 +25,10 @@ prompt_fn!(p7, 7);
 prompt_fn!(p8, 8);
 prompt_fn!(p9, 9);
 prompt_fn!(p10, 10);
+prompt_fn!(p11, 11);
+prompt_fn!(p12, 12);
 
 /// The function that writes one standard prompt's messages.
 pub(super) type PromptFn = fn(&mut VaultCtx, &Value) -> Result<Vec<McpPromptMessage>, McpError>;
 /// The getters of the standard prompts, in the order of `PROMPTS`.
-pub(super) const GETS: [PromptFn; 11] = [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10];
+pub(super) const GETS: [PromptFn; 13] = [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12];

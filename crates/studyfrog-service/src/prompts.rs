@@ -28,6 +28,8 @@ pub const PROMPTS: &[PromptSource] = &[
     prompt!("flashcards"),
     prompt!("interactive_extract"),
     prompt!("questions"),
+    prompt!("questions_single"),
+    prompt!("questions_multiple"),
     prompt!("stack"),
     prompt!("notes"),
     prompt!("summary"),
@@ -44,6 +46,10 @@ const LAYOUT: &str = include_str!("../../../assets/prompts/_layout.md");
 const FILES: &str = include_str!("../../../assets/prompts/_files.md");
 /// The answer-writing prompt text, loaded from the assets folder at build time.
 const ANSWER: &str = include_str!("../../../assets/prompts/_answer.md");
+/// The layout of a choice question file (seven columns), loaded from the assets folder at build time.
+const LAYOUT_CHOICE: &str = include_str!("../../../assets/prompts/_layout_choice.md");
+/// The self-check of a choice question file, loaded from the assets folder at build time.
+const ANSWER_CHOICE: &str = include_str!("../../../assets/prompts/_answer_choice.md");
 
 /// A prompt ready to copy.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -71,6 +77,8 @@ fn expand(text: &str) -> String {
         .replace("{{layout}}", LAYOUT.trim_end())
         .replace("{{files}}", FILES.trim_end())
         .replace("{{answer}}", ANSWER.trim_end())
+        .replace("{{layout_choice}}", LAYOUT_CHOICE.trim_end())
+        .replace("{{answer_choice}}", ANSWER_CHOICE.trim_end())
 }
 
 /// The summary: the line under the title.

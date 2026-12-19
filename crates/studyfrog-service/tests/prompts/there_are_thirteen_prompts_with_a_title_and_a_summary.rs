@@ -1,7 +1,7 @@
 use super::*;
 
 #[test]
-pub(super) fn there_are_ten_prompts_with_a_title_and_a_summary() {
+pub(super) fn there_are_thirteen_prompts_with_a_title_and_a_summary() {
     let all = prompts();
     let ids: Vec<_> = all.iter().map(|p| p.id).collect();
     assert_eq!(
@@ -10,6 +10,8 @@ pub(super) fn there_are_ten_prompts_with_a_title_and_a_summary() {
             "flashcards",
             "interactive_extract",
             "questions",
+            "questions_single",
+            "questions_multiple",
             "stack",
             "notes",
             "summary",
@@ -30,12 +32,17 @@ pub(super) fn there_are_ten_prompts_with_a_title_and_a_summary() {
 pub(super) fn each_prompt_hand_holds_the_ai() {
     for p in prompts() {
         let t = &p.text;
+        let cells = if p.id.starts_with("questions_") {
+            "seven cells"
+        } else {
+            "six cells"
+        };
         for needed in [
             "stack,kind,title,front,back,tags",
             "| Column |",
             "double quotes",
             "UTF-8",
-            "six cells",
+            cells,
             "PROBLEM:",
             "one code block",
             "python, r, rust, php, java, cpp",
@@ -52,7 +59,7 @@ pub(super) fn each_prompt_hand_holds_the_ai() {
 pub(super) fn the_worked_example_of_every_prompt_is_read_by_the_importer_without_a_problem() {
     let kinds = |id: &str| match id {
         "flashcards" | "exam" => vec![ItemKind::Card],
-        "questions" => vec![ItemKind::Question],
+        "questions" | "questions_single" | "questions_multiple" => vec![ItemKind::Question],
         "stack" => vec![ItemKind::Note, ItemKind::Card, ItemKind::Question],
         "interactive_extract" => vec![ItemKind::Card, ItemKind::Question],
         _ => vec![ItemKind::Note],
@@ -61,9 +68,20 @@ pub(super) fn the_worked_example_of_every_prompt_is_read_by_the_importer_without
         let example = example_of(source.text).unwrap();
         let r = read_csv(example.as_bytes(), &CsvOptions::default()).unwrap();
         assert!(r.problems.is_empty(), "{}: {:?}", source.id, r.problems);
-        assert!(
-            r.sheet.header && r.sheet.names == ["stack", "kind", "title", "front", "back", "tags"]
-        );
+        let columns: &[&str] = if source.id.starts_with("questions_") {
+            &[
+                "stack",
+                "kind",
+                "title",
+                "front",
+                "back",
+                "tags",
+                "answer_type",
+            ]
+        } else {
+            &["stack", "kind", "title", "front", "back", "tags"]
+        };
+        assert!(r.sheet.header && r.sheet.names == columns, "{}", source.id);
         let wanted = kinds(source.id);
         for it in &r.bundle.items {
             assert!(wanted.contains(&it.kind), "{}: {:?}", source.id, it.kind);
