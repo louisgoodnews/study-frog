@@ -40,6 +40,7 @@ pub const COMMANDS: &[Row] = &[
     ("rehearse answer <text>", "AnswerEdited, RunAction(SubmitAnswer) -> Effect::Answer(AnswerEffect::Score); refused in an exam case (rehearse choose first)", "write"),
     ("rehearse rate again|hard|good|easy", "RunAction(Rate) -> Effect::RecordStep", "write"),
     ("rehearse mark easy|medium|difficult", "RunAction(Mark)", "write"),
+    ("rehearse hint", "RunAction(OpenHint) -> rehearsal step records HintOpened once per item step, before the reveal; refused in an exam", "write"),
     ("rehearse convert card|question", "RunAction(Convert) -> run_update::convert (logged as a format conversion); before the reveal only", "write"),
     ("rehearse choose <n>[,<n>...]", "Msg::Rehearsal(Choice(Set)) on a choice item, or Msg::Case(RunPick) per option of a case (ticks exactly these); the picks are checked, then rehearse submit grades them", "write"),
     ("rehearse leave", "Msg::LeaveRun", "read"),

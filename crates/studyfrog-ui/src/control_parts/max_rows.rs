@@ -74,7 +74,7 @@ pub(in super::super) fn run_json(r: &RunView) -> Value {
         "paused": s.paused_at_ms.is_some(), "item": current.map(ulid),
         "title": content.map(|c| c.title.clone()), "prompt": content.map(|c| c.prompt.clone()),
         "answer": content.filter(|_| revealed).map(|c| c.answer.clone()),
-        "typed": r.answer, "scored": scored, "events": r.events.len(),
+        "typed": r.answer, "scored": scored, "events": r.events.len(), "hint_open": s.hint_open,
         "exam": crate::control_exam::exam_json(r),
     })
 }
