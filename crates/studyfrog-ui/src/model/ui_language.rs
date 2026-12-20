@@ -65,7 +65,9 @@ pub fn system_locale() -> Option<String> {
 
 /// Whether the interface language is written right to left; `false` until a catalogue is built.
 pub fn rtl(lang: &LangState) -> bool {
-    lang.catalogue.as_ref().is_some_and(|built| built.0.is_rtl())
+    lang.catalogue
+        .as_ref()
+        .is_some_and(|built| studyfrog_i18n::is_selected_rtl(&built.0))
 }
 
 /// The text of `key` in the language in use; the key itself when no catalogue is built.

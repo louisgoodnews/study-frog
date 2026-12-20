@@ -53,9 +53,7 @@ pub fn load_catalogue(selected: &str, sources: &[(&str, &str)]) -> Result<Catalo
     })
 }
 
-impl Catalogue {
-    /// Whether the language lookups use is written right to left (its text is shown in visual order).
-    pub fn is_rtl(&self) -> bool {
-        self.rtl.get(self.selected) == Some(&true)
-    }
+/// Whether the language lookups use is written right to left (its text is shown in visual order).
+pub fn is_selected_rtl(catalogue: &Catalogue) -> bool {
+    catalogue.rtl.get(catalogue.selected) == Some(&true)
 }
