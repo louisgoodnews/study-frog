@@ -5,6 +5,7 @@ pub mod notice;
 pub mod notice_view;
 pub mod ptt;
 pub mod ptt_level;
+pub mod ptt_timer;
 pub mod read_aloud;
 pub mod read_exec;
 pub mod read_view;

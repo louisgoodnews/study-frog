@@ -16,6 +16,7 @@ use studyfrog_speech::stt_model::SttPaths;
 
 use super::notice;
 use super::ptt_level::Measured;
+use super::ptt_timer;
 
 use crate::effect::Effect;
 use crate::model::ui_language::label_args;
@@ -32,6 +33,9 @@ pub fn ready(state: &State) -> bool {
 /// replaces the answer field's text. A press is ignored while no speech model is present or the voice notice is not yet
 /// acknowledged (DEC-0101 item 7).
 pub fn update(state: &mut State, event: PttEvent) -> Vec<Effect> {
+    if event == PttEvent::Released {
+        ptt_timer::stamp_release();
+    }
     if event == PttEvent::Pressed && (!ready(state) || notice::needed(&state.app)) {
         return Vec::new();
     }
@@ -99,7 +103,12 @@ pub fn run(command: PttCommand, language: Language) -> PttEvent {
         chosen,
         language,
     };
-    perform(command, &mut recorder, &mut transcriber)
+    let finish = matches!(command, PttCommand::Finish(_));
+    let event = perform(command, &mut recorder, &mut transcriber);
+    if finish {
+        ptt_timer::log_finish(&app.logs, &event);
+    }
+    event
 }
 
 /// Where the recognizer runtime and the models are. Both sit under the models folder, where the setup wizard
