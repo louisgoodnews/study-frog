@@ -21,7 +21,9 @@ fn crop_key() -> Id {
 /// it is for.
 pub fn set_crop(ctx: &egui::Context, edit: Option<&CropEdit>) {
     ctx.data_mut(|d| match edit {
-        Some(e) => d.insert_temp(crop_key(), e.clone()),
+        Some(e) => {
+            d.insert_temp(crop_key(), e.clone());
+        }
         None => d.remove::<CropEdit>(crop_key()),
     });
 }

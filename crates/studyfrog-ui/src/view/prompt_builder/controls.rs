@@ -29,7 +29,7 @@ pub fn show(ui: &mut egui::Ui, lang: &LangState, edit: &EditView, out: &mut Vec<
 /// Reads the keys: Delete removes the selection, Ctrl+Z undoes the last change. Nothing is read while a text field has
 /// focus, so typing in the palette is not taken as a command.
 pub fn keys(ui: &egui::Ui, edit: &EditView, out: &mut Vec<Msg>) {
-    if ui.ctx().wants_keyboard_input() {
+    if ui.ctx().egui_wants_keyboard_input() {
         return;
     }
     let (delete, undo) = ui.input(|i| {
