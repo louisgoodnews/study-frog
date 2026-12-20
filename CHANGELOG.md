@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- Changed: closing a create dialog with unsaved input asks "Discard what you wrote?" in a pop-up window with Keep editing and Discard (`STORY-0273`).
 - Changed: draft translations of the catalogue into 32 more languages (Latin and Cyrillic scripts), not yet reviewed by a native speaker; a language is selectable in Settings once its entry is in `SOURCES` (`STORY-0274` to `STORY-0318` except the non-Latin ones, DEC-0081).
 - Changed: STORY-0267 step 2 (handwriting recognition) is recorded as blocked on a recogniser, German and English samples and an error threshold; the review slice is unchanged (`STORY-0267`, DEC-0080).
 - Changed: the Achievements filter tabs have a line above them that says what All, Vault-wide and each stack tab show; the tab labels and that line come from the catalogue (`STORY-0319`, DEC-0075).

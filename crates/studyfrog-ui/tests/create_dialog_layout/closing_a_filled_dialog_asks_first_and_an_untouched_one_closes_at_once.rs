@@ -49,7 +49,7 @@ pub(super) fn closing_a_filled_dialog_asks_first_and_an_untouched_one_closes_at_
 }
 
 #[test]
-pub(super) fn the_question_shows_two_named_buttons_in_the_dialog() {
+pub(super) fn the_question_shows_two_named_buttons_in_a_pop_up_window() {
     let mut m = with_dialog();
     apply(
         &mut m,

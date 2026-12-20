@@ -81,7 +81,7 @@ pub(in super::super) fn footer(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<
 pub fn create(state: &State, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     header(state, f, ui, out);
     if f.confirm_discard {
-        super::super::modal_size::discard_question(ui, out);
+        super::super::modal_size::discard_question(ui.ctx(), out);
     }
     if let Some(warn) = &f.complexity_warning {
         super::super::modal_size::complexity_banner(warn, ui, out);
