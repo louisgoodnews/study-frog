@@ -71,6 +71,7 @@ fn policy(attempts: u32) -> RetryPolicy {
     RetryPolicy {
         attempts,
         pause: Duration::ZERO,
+        cap: Duration::ZERO,
     }
 }
 
@@ -109,20 +110,17 @@ fn a_dropped_connection_is_retried() {
 #[test]
 fn when_every_try_fails_no_final_file_is_left_and_the_error_says_the_count() {
     const GOOD: &[u8] = b"the file the plan expects";
-    let (url, count) = serve(vec![
-        Step::Body(b"wrong one"),
-        Step::Body(b"wrong two"),
-        Step::Body(b"wrong three"),
-    ]);
+    let (url, count) = serve(vec![Step::Body(b"wrong one"), Step::Body(b"wrong two")]);
     let dir = fresh_dir("exhaust");
     let p = plan(url, GOOD, compute_sha256_hex(GOOD));
 
     let err =
         fetch_confirmed_with(&p, &dir, |_| true, |_, _| {}, policy(3)).expect_err("all tries fail");
 
-    assert_eq!(count.load(Ordering::SeqCst), 3);
+    // A digest mismatch is retried once only (DEC-0118), so two connections are the whole budget.
+    assert_eq!(count.load(Ordering::SeqCst), 2);
     assert!(err.starts_with("runtime.bin: "), "{err}");
-    assert!(err.ends_with("(after 3 tries)"), "{err}");
+    assert!(err.ends_with("(after 2 tries)"), "{err}");
     assert!(!dir.join("runtime.bin").exists());
     assert!(!dir.join("runtime.bin.part").exists());
     let _ = fs::remove_dir_all(dir);

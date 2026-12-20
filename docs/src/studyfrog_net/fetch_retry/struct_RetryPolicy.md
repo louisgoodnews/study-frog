@@ -7,7 +7,7 @@
 
 ## Purpose
 
-How many times a step is tried, and the pause before each try after the first.
+How many times a step is tried, the pause before the first retry (later pauses double), and the longest pause.
 
 ## Notes
 

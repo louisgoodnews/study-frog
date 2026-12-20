@@ -6,8 +6,8 @@
 use std::fs;
 use std::path::Path;
 
-use crate::fetch_retry::{DEFAULT_POLICY, RetryPolicy, retry_fetch, wait};
-use crate::model_download::{DownloadProgress, download_resumable, verify_file_sha256};
+use crate::fetch_retry::{DEFAULT_POLICY, RetryPolicy, is_retryable, retry_fetch, wait};
+use crate::model_download::{DownloadProgress, download_attempt, verify_file_sha256};
 use crate::model_plan::{Plan, PlanFile};
 
 /// Fetches every file of `plan` into `dir`, retrying failed downloads under [`DEFAULT_POLICY`]. `confirm` is asked
@@ -69,13 +69,13 @@ where
         }
         let _ = fs::remove_file(&part);
     }
-    retry_fetch(policy, wait, |_| {
-        download_resumable(&file.url, &part, Some(&file.sha256), |p| {
+    retry_fetch(policy, wait, is_retryable, |_| {
+        download_attempt(&file.url, &part, Some(&file.sha256), |p| {
             on_progress(&file.name, p)
         })
         .map(|_| ())
-        .map_err(|e| format!("{}: {e}", file.name))
-    })?;
+    })
+    .map_err(|e| format!("{}: {e}", file.name))?;
     finish(&part, &dest, &file.name)
 }
 

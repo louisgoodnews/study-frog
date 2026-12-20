@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Three tries; the pauses are two and then four seconds.
+Five tries; the pauses are 5, 10, 20 and 40 seconds, never more than 60 (DEC-0118).
 
 ## Notes
 
