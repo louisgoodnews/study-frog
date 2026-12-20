@@ -2,7 +2,9 @@
 //! the end of the text. Pure.
 use crate::effect::EffectImport;
 
-use studyfrog_service::image_edit::Turn;
+use studyfrog_service::image_edit::{CropBox, EditOp};
+
+use crate::crop_geometry::CropEdit;
 
 use crate::effect::Effect;
 use crate::images::{append_line, image_markdown};
@@ -75,12 +77,46 @@ pub fn added(state: &mut State, target: ImageTarget, result: Added) -> Vec<Effec
     Vec::new()
 }
 
-/// The user asked for a rotated copy of a vault picture; the copy is made by the effect.
-pub fn rotate_copy(path: String, turn: Turn) -> Vec<Effect> {
-    vec![Effect::Import(EffectImport::EditPicture(path, turn))]
+/// The user asked for an edited copy of a vault picture (a turn or a crop); the copy is made by the effect.
+pub fn edit_copy(path: String, op: EditOp) -> Vec<Effect> {
+    vec![Effect::Import(EffectImport::EditPicture(path, op))]
 }
 
-/// The rotated copy was made (or it failed). Both outcomes go to the notice line; the notice holds the
+/// The user asked to crop a vault picture: the crop mode starts on it, with no rectangle yet.
+pub fn crop_start(state: &mut State, path: String) -> Vec<Effect> {
+    state.crop = Some(CropEdit { path, rect: None });
+    Vec::new()
+}
+
+/// The drag over the cropped picture gave this rectangle, or none when it is too small.
+pub fn crop_set(state: &mut State, rect: Option<CropBox>) -> Vec<Effect> {
+    if let Some(edit) = state.crop.as_mut() {
+        edit.rect = rect;
+    }
+    Vec::new()
+}
+
+/// The user cancelled the crop: the crop mode ends and nothing is made.
+pub fn crop_cancel(state: &mut State) -> Vec<Effect> {
+    state.crop = None;
+    Vec::new()
+}
+
+/// The user confirmed the crop: the crop mode ends and the crop goes to the same effect as a turn. Without
+/// a rectangle nothing happens, and the mode stays on.
+pub fn crop_confirm(state: &mut State) -> Vec<Effect> {
+    let Some(CropEdit {
+        path,
+        rect: Some(rect),
+    }) = state.crop.clone()
+    else {
+        return Vec::new();
+    };
+    state.crop = None;
+    edit_copy(path, EditOp::Crop(rect))
+}
+
+/// The edited copy was made (or it failed). Both outcomes go to the notice line; the notice holds the
 /// new vault path or the error text. Wording the notice needs the catalogue, which this layer does not have.
 pub fn rotated(state: &mut State, result: Result<String, String>) -> Vec<Effect> {
     state.notice = Some(match result {

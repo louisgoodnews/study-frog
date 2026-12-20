@@ -107,6 +107,7 @@ pub(in crate::view) fn spans_line(
                     None => {
                         let shown = crate::view::image::draw_image(ui, &span.text, path);
                         shown.context_menu(|ui| crate::view::image::picture_menu(ui, path, out));
+                        crate::view::crop_view::crop_on(ui, path, &shown, out);
                     }
                 },
                 None => {

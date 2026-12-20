@@ -57,6 +57,7 @@ fn the_inserted_markdown_names_the_picture_and_sits_on_its_own_line() {
     assert_eq!(append_line("text\n\n", "X"), "text\n\nX\n");
 }
 
+mod crop;
 mod flow;
 #[allow(unused_imports)]
 use flow::*;

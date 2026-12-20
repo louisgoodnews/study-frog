@@ -7,12 +7,12 @@ use std::rc::Rc;
 use eframe::egui::{self, Id, load::SizedTexture};
 use studyfrog_i18n::{Catalogue, t_args};
 
-use studyfrog_service::image_edit::Turn;
+use studyfrog_service::image_edit::{EditOp, Turn};
 
 use crate::images::image_uri;
 use crate::model::ui_language::LangState;
-use crate::picture_budget::texture_bytes;
 use crate::msg::{Msg, MsgImport};
+use crate::picture_budget::texture_bytes;
 use crate::picture_card;
 use crate::picture_load::{self, Picture};
 
@@ -22,7 +22,7 @@ thread_local! {
 }
 
 /// Returns the id under which the vault root is remembered in the UI memory.
-fn root_key() -> Id {
+pub(crate) fn root_key() -> Id {
     Id::NULL.with("studyfrog-vault-root")
 }
 
@@ -44,7 +44,7 @@ pub fn set_catalogue(lang: &LangState) {
 
 /// The placeholder text `key` with its named arguments, from the catalogue of the frame; the key itself
 /// before a catalogue is built.
-fn placeholder(key: &str, pairs: &[(&str, &str)]) -> String {
+pub fn placeholder(key: &str, pairs: &[(&str, &str)]) -> String {
     let catalogue = CATALOGUE.with(|c| c.borrow().clone());
     match catalogue {
         Some(catalogue) => t_args(&catalogue, key, pairs),
@@ -69,7 +69,7 @@ fn picture_in_card(ui: &egui::Ui, uri: &str, file: &Path) -> Picture {
 }
 
 /// The vault root and the picture's address under it, when the picture may be shown at all.
-fn root_and_uri(root: Option<&str>, path: &str) -> Option<(String, String)> {
+pub(crate) fn root_and_uri(root: Option<&str>, path: &str) -> Option<(String, String)> {
     let root = root?;
     let uri = image_uri(root, path)?;
     Some((root.to_owned(), uri))
@@ -101,16 +101,24 @@ pub fn draw_image(ui: &mut egui::Ui, alt: &str, path: &str) -> egui::Response {
     }
 }
 
-/// The right-click menu of a vault picture: each entry queues a rotated copy of it (EPIC-094 slice 1).
+/// The right-click menu of a vault picture: each turn queues a turned copy of it (EPIC-094 slice 1), and
+/// crop starts the crop mode on it (slice 2).
 pub fn picture_menu(ui: &mut egui::Ui, path: &str, out: &mut Vec<Msg>) {
     for (turn, key) in [
         (Turn::Right, "picture-rotate-right"),
         (Turn::Left, "picture-rotate-left"),
     ] {
         if ui.button(placeholder(key, &[])).clicked() {
-            out.push(Msg::Import(MsgImport::EditPicture(path.to_owned(), turn)));
+            out.push(Msg::Import(MsgImport::EditPicture(
+                path.to_owned(),
+                EditOp::Rotate(turn),
+            )));
             ui.close();
         }
+    }
+    if ui.button(placeholder("picture-crop", &[])).clicked() {
+        out.push(Msg::Import(MsgImport::CropStart(path.to_owned())));
+        ui.close();
     }
 }
 
