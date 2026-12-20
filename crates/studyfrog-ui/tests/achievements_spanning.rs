@@ -53,6 +53,7 @@ fn left_edges(width: f32) -> (f32, f32) {
         Msg::Reports(MsgReports::AchievementsChecked(Ok(report()))),
     );
     let mut h = Harness::builder()
+        .allow_missing_glyphs()
         .with_size(vec2(width, 720.0))
         .build_ui_state(
             |ui, (model, effects): &mut App| effects.extend(frame(model, ui)),

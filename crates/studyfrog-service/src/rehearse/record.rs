@@ -63,7 +63,13 @@ pub fn record_step(
                 let stacks = rated_stacks(&tx, ctx.run, item)?;
                 // The rating was made with the hint open exactly when the engine saved a lowered rating (DEC-0097).
                 let hinted = out.saved_rating.is_some();
-                rate_item_in(&tx, (item, &stacks), (rating, ctx.timing, hinted), now, vault)?;
+                rate_item_in(
+                    &tx,
+                    (item, &stacks),
+                    (rating, ctx.timing, hinted),
+                    now,
+                    vault,
+                )?;
             }
             let scheduled = ctx.effect == ScheduleEffect::UpdateSchedule;
             log_rating(

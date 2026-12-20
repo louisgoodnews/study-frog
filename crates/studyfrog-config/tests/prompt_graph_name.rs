@@ -14,8 +14,13 @@ fn ordinary_names_are_valid_and_give_a_file_name() {
 
 #[test]
 fn names_a_file_cannot_hold_are_refused() {
-    let names = ["", ".", "..", ".hidden", "end.", " lead", "trail ", "a/b", "a\\b", "a:b", "a*b", "a?b"];
-    for name in names.into_iter().chain(["a\"b", "a<b", "a>b", "a|b", "tab\there"]) {
+    let names = [
+        "", ".", "..", ".hidden", "end.", " lead", "trail ", "a/b", "a\\b", "a:b", "a*b", "a?b",
+    ];
+    for name in names
+        .into_iter()
+        .chain(["a\"b", "a<b", "a>b", "a|b", "tab\there"])
+    {
         assert!(!valid_name(name), "{name:?}");
         assert_eq!(file_name_for(name, "toml"), None, "{name:?}");
     }

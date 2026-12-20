@@ -55,8 +55,14 @@ fn a_backup_and_restore_keep_the_pictures_and_the_references_to_them() {
     restore_backup(&report.path, &target, None).unwrap();
 
     let restored = fs::read(target.join("assets/map-1a2b3c4d.png")).unwrap();
-    assert_eq!(restored, picture, "the picture bytes survive the round trip");
+    assert_eq!(
+        restored, picture,
+        "the picture bytes survive the round trip"
+    );
     let card = fs::read_to_string(target.join("french/card.md")).unwrap();
-    assert!(card.contains(REFERENCE), "the item still refers to the picture");
+    assert!(
+        card.contains(REFERENCE),
+        "the item still refers to the picture"
+    );
     let _ = fs::remove_dir_all(&base);
 }

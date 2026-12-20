@@ -2,8 +2,8 @@
 //! user attached and, when there is none, the branch picked for each condition. Each library node gives its library
 //! prompt and each blank node its normalised text, in edge order, and the branch not taken is left out.
 
-mod piece;
 mod picks;
+mod piece;
 mod walk;
 
 use studyfrog_core::prompt_graph::validate::{check_library_refs, validate_structure};

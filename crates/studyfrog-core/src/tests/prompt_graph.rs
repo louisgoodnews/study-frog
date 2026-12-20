@@ -137,7 +137,10 @@ fn an_input_fed_by_two_edges_is_refused() {
 
 #[test]
 fn an_edge_to_a_missing_node_is_refused() {
-    let g = graph(vec![node("t", NodeKind::Trigger)], vec![edge("t", 0, "x", 0)]);
+    let g = graph(
+        vec![node("t", NodeKind::Trigger)],
+        vec![edge("t", 0, "x", 0)],
+    );
     assert_eq!(
         validate_structure(&g),
         Err(GraphError::UnknownNode("x".to_owned()))

@@ -67,8 +67,7 @@ fn a_stack_export_imported_elsewhere_restores_the_picture_and_its_reference() {
     assert_eq!(restored, picture, "the picture is restored under assets/");
     let uid = studyfrog_store::item_meta::load_item_meta(&target.conn)
         .unwrap()
-        .into_iter()
-        .map(|(uid, _)| uid)
+        .into_keys()
         .next()
         .expect("the card was imported");
     let content = load_item_content(&target, uid).unwrap();

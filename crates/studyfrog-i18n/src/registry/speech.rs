@@ -79,9 +79,5 @@ pub const SPEECH: &[KeyEntry] = &[
         "A remote speech service would need your explicit opt-in first. None is used.",
         "speech",
     ),
-    entry(
-        "speech-notice-ok",
-        "I understand",
-        "speech",
-    ),
+    entry("speech-notice-ok", "I understand", "speech"),
 ];

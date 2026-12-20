@@ -22,7 +22,9 @@ fn sample() -> PromptGraph {
             Node {
                 id: "a".to_owned(),
                 kind: NodeKind::Action,
-                source: NodeSource::Blank("Write \"three\" questions.\nKeep them short.".to_owned()),
+                source: NodeSource::Blank(
+                    "Write \"three\" questions.\nKeep them short.".to_owned(),
+                ),
                 position: None,
             },
         ],
@@ -73,7 +75,8 @@ fn an_unknown_node_kind_is_an_error() {
 
 #[test]
 fn a_node_needs_exactly_one_source() {
-    let both = "name = \"x\"\n\n[[node]]\nid = \"n\"\nkind = \"task\"\nlibrary = \"a\"\ntext = \"b\"\n";
+    let both =
+        "name = \"x\"\n\n[[node]]\nid = \"n\"\nkind = \"task\"\nlibrary = \"a\"\ntext = \"b\"\n";
     let neither = "name = \"x\"\n\n[[node]]\nid = \"n\"\nkind = \"task\"\n";
     assert!(parse_prompt_graph(both).is_err());
     assert!(parse_prompt_graph(neither).is_err());

@@ -7,6 +7,7 @@ use studyfrog_ui::view::kit_card::spanning_frame;
 /// The row's width and the frame's outer width, measured in one headless frame.
 fn measure(text: String) -> (f32, f32) {
     let mut h = egui_kittest::Harness::builder()
+        .allow_missing_glyphs()
         .with_size(vec2(640.0, 200.0))
         .build_ui_state(
             |ui, widths: &mut (f32, f32)| {

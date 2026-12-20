@@ -37,7 +37,7 @@ fn side_row(lang: &LangState, name: String, key: &str, b: &RetentionBucket) -> O
 pub(super) fn hints(r: &ReportBundle, lang: &LangState, ui: &mut egui::Ui) {
     let h = &r.hints;
     ui.add_space(8.0);
-    kit::section(ui, &label(lang, "reports-hints-title").into_owned());
+    kit::section(ui, &label(lang, "reports-hints-title"));
     if h.hinted == 0 {
         kit::reading(ui, |ui| ui.label(label(lang, "reports-hints-none").into_owned()));
     } else {

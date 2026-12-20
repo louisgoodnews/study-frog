@@ -13,7 +13,9 @@ use crate::session::ServiceError;
 /// built-in library prompt (compared without case, as Windows does).
 pub(super) fn target(dir: &Path, name: &str) -> Result<PathBuf, ServiceError> {
     if PROMPTS.iter().any(|p| p.id.eq_ignore_ascii_case(name)) {
-        return Err(ServiceError::Invalid(format!("`{name}` is a built-in prompt and cannot be changed")));
+        return Err(ServiceError::Invalid(format!(
+            "`{name}` is a built-in prompt and cannot be changed"
+        )));
     }
     let file = file_name_for(name, "toml")
         .ok_or_else(|| ServiceError::Invalid(format!("`{name}` cannot be used as a file name")))?;

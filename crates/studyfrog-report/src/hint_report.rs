@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use studyfrog_core::review::Rating;
 use studyfrog_core::uid::Uid;
 
-use crate::retention::{ReviewPoint, RetentionBucket, retention_curve};
+use crate::retention::{RetentionBucket, ReviewPoint, retention_curve};
 
 /// Milliseconds in a week, for the weekly rate.
 const WEEK_MS: i64 = 7 * 24 * 60 * 60 * 1000;

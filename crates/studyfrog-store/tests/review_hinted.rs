@@ -30,8 +30,22 @@ fn review(item: Uid, rating: Rating, at: i64) -> Review {
 fn the_hinted_flag_round_trips_and_defaults_to_unhinted() {
     let conn = db();
     let (item, stack) = (Uid(1), Uid(7));
-    insert_review_of(&conn, &review(item, Rating::Good, 1_000), (stack, None), None, false).unwrap();
-    insert_review_of(&conn, &review(item, Rating::Hard, 2_000), (stack, None), None, true).unwrap();
+    insert_review_of(
+        &conn,
+        &review(item, Rating::Good, 1_000),
+        (stack, None),
+        None,
+        false,
+    )
+    .unwrap();
+    insert_review_of(
+        &conn,
+        &review(item, Rating::Hard, 2_000),
+        (stack, None),
+        None,
+        true,
+    )
+    .unwrap();
 
     // The rating itself comes back unchanged, hinted or not.
     let back = load_reviews(&conn, item).unwrap();
@@ -41,19 +55,32 @@ fn the_hinted_flag_round_trips_and_defaults_to_unhinted() {
     );
 
     // Only the hinted review's time is read back, for the stack and for the item.
-    assert_eq!(load_hinted_in(&conn, (item, stack)).unwrap(), vec![UnixMs(2_000)]);
+    assert_eq!(
+        load_hinted_in(&conn, (item, stack)).unwrap(),
+        vec![UnixMs(2_000)]
+    );
     assert_eq!(
         load_hinted_by_stack(&conn).unwrap().get(&(item, stack)),
         Some(&vec![UnixMs(2_000)])
     );
-    assert_eq!(load_hinted_once(&conn).unwrap().get(&item), Some(&vec![UnixMs(2_000)]));
+    assert_eq!(
+        load_hinted_once(&conn).unwrap().get(&item),
+        Some(&vec![UnixMs(2_000)])
+    );
 }
 
 #[test]
 fn a_review_without_a_hint_is_never_read_as_hinted() {
     let conn = db();
     let (item, stack) = (Uid(2), Uid(7));
-    insert_review_of(&conn, &review(item, Rating::Easy, 5_000), (stack, None), None, false).unwrap();
+    insert_review_of(
+        &conn,
+        &review(item, Rating::Easy, 5_000),
+        (stack, None),
+        None,
+        false,
+    )
+    .unwrap();
     assert!(load_hinted_in(&conn, (item, stack)).unwrap().is_empty());
     assert!(load_hinted_once(&conn).unwrap().is_empty());
 }

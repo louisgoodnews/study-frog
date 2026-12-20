@@ -3,6 +3,7 @@ use super::*;
 #[test]
 pub(super) fn answering_widgets_accept_text_gaps_radio_and_checkbox_input() {
     let mut h = egui_kittest::Harness::builder()
+        .allow_missing_glyphs()
         .with_size(eframe::egui::vec2(1000.0, 1200.0))
         .build_ui_state(
             |ui, (model, effects): &mut common::views::App| {

@@ -16,7 +16,10 @@ fn pause() {
 fn a_script_over_its_timeout_is_killed_with_the_program_it_started() {
     let run = ScriptRun {
         program: "cmd".into(),
-        args: vec!["/C".into(), "echo begun & ping -n 30 127.0.0.1 > nul".into()],
+        args: vec![
+            "/C".into(),
+            "echo begun & ping -n 30 127.0.0.1 > nul".into(),
+        ],
         cwd: std::env::temp_dir(),
         env: Vec::new(),
         timeout: Duration::from_millis(1_000),

@@ -37,7 +37,10 @@ fn a_hint_opened_in_an_earlier_step_of_a_requeued_item_does_not_count() {
         ev(3, Some(ITEM), EventKind::ItemShown),
         ev(4, Some(ITEM), EventKind::ItemRated(Rating::Good)),
     ];
-    assert!(!rated_step_hinted(&events, ITEM), "the later Good was not hinted");
+    assert!(
+        !rated_step_hinted(&events, ITEM),
+        "the later Good was not hinted"
+    );
 }
 
 #[test]
@@ -61,5 +64,8 @@ fn an_unrated_item_and_other_items_do_not_count() {
         ev(2, Some(other), EventKind::ItemRated(Rating::Good)),
     ];
     assert!(!rated_step_hinted(&events, ITEM), "ITEM was never rated");
-    assert!(!rated_step_hinted(&events, other), "OTHER was rated without a hint");
+    assert!(
+        !rated_step_hinted(&events, other),
+        "OTHER was rated without a hint"
+    );
 }

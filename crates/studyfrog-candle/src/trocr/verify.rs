@@ -24,7 +24,10 @@ pub fn read_verified(
     let after = fingerprint(path).map_err(|e| failed(path, e))?;
     // A change during the read leaves the fingerprint before and after different, so nothing may be trusted.
     let stable = before.is_some() && before == after;
-    let skip = stable && record.as_ref().is_some_and(|r| may_skip(r, path, before.as_ref()));
+    let skip = stable
+        && record
+            .as_ref()
+            .is_some_and(|r| may_skip(r, path, before.as_ref()));
     if skip {
         return Ok((bytes, false));
     }

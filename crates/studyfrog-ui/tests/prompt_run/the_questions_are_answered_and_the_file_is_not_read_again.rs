@@ -1,7 +1,7 @@
 use super::*;
 use crate::common::TempDir;
 use studyfrog_ui::exec::Worker;
-use studyfrog_ui::prompt_run::{MAX_TURNS, is_question};
+use studyfrog_ui::prompt_run::{MAX_TURNS, is_question, turns};
 
 /// Runs the prompt on a file, sends it and gives the assistant's first answer: a question, not a CSV.
 fn asked(label: &str) -> (TempDir, Model, Worker) {
@@ -91,7 +91,7 @@ pub(super) fn write_now_asks_for_the_file_and_the_turn_limit_stops_the_answers()
         run(&mut m, PromptRunMsg::Send);
         run(&mut m, PromptRunMsg::Replied(Ok("And?".into())));
     }
-    assert_eq!(m.state.prompt_run.turns(), MAX_TURNS);
+    assert_eq!(turns(&m.state.prompt_run), MAX_TURNS);
     answer(&mut m, "one more");
     assert!(m.state.prompt_run.outgoing.is_none());
     assert!(

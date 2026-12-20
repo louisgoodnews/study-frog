@@ -1,6 +1,8 @@
 //! The walk that collects the pieces of a graph in edge order, following only the branch each condition takes.
 
-use studyfrog_core::prompt_graph::{GraphError, Node, NodeKind, NodeSource, PromptGraph, rule_of_file};
+use studyfrog_core::prompt_graph::{
+    GraphError, Node, NodeKind, NodeSource, PromptGraph, rule_of_file,
+};
 
 use super::piece::piece_of;
 
@@ -20,7 +22,11 @@ pub(super) fn walk<C: Fn(&str) -> Option<usize>>(
     if let Some(text) = piece_of(node)?.filter(|text| !text.is_empty()) {
         pieces.push(text);
     }
-    for edge in graph.edges.iter().filter(|e| e.from == node.id && e.from_port == port) {
+    for edge in graph
+        .edges
+        .iter()
+        .filter(|e| e.from == node.id && e.from_port == port)
+    {
         if let Some(next) = graph.nodes.iter().find(|n| n.id == edge.to) {
             walk(graph, next, file_name, choose, pieces)?;
         }

@@ -38,7 +38,7 @@ pub struct Draft {
 
 /// Shows the palette: the content choice, then one button per kind and the file-type choice of a condition.
 pub fn show(ui: &mut egui::Ui, lang: &LangState, out: &mut Vec<Msg>) {
-    let id = ui.id().with("prompt_builder_draft");
+    let id = ui.scope_id().with("prompt_builder_draft");
     let mut draft = ui.data(|d| d.get_temp::<Draft>(id)).unwrap_or_default();
     ui.horizontal(|ui| {
         ui.label(label(lang, "graph-edit-add").into_owned());

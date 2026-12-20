@@ -34,7 +34,10 @@ fn a_single_library_node_gives_the_library_prompt_byte_for_byte() {
 
 #[test]
 fn a_library_pick_is_resolved_by_option_name() {
-    let source = PROMPTS.iter().find(|s| s.id == "explain").expect("explain exists");
+    let source = PROMPTS
+        .iter()
+        .find(|s| s.id == "explain")
+        .expect("explain exists");
     let technical = params_of("explain")[0]
         .options
         .iter()
@@ -112,7 +115,10 @@ fn an_empty_blank_node_adds_nothing() {
 #[test]
 fn a_graph_that_fails_the_checks_does_not_compile() {
     let no_trigger = graph(vec![node("a", NodeKind::Action, blank("x"))], vec![]);
-    assert_eq!(compile_prompt(&no_trigger, None, no_pick), Err(GraphError::NoTrigger));
+    assert_eq!(
+        compile_prompt(&no_trigger, None, no_pick),
+        Err(GraphError::NoTrigger)
+    );
     let unknown = graph(
         vec![node(
             "t",
@@ -126,6 +132,8 @@ fn a_graph_that_fails_the_checks_does_not_compile() {
     );
     assert_eq!(
         compile_prompt(&unknown, None, no_pick),
-        Err(GraphError::UnknownLibraryPrompt("no-such-prompt".to_owned()))
+        Err(GraphError::UnknownLibraryPrompt(
+            "no-such-prompt".to_owned()
+        ))
     );
 }
