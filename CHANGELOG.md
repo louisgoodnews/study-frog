@@ -17,6 +17,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Added: a vault picture can be saved as a copy turned a quarter turn left or right, from its right-click menu in the preview; the original is kept. Crop and the pure edit (`studyfrog-service` `image_edit`, `image_edit_vault`) are in place, the crop selection is not in the UI yet (`EPIC-094`, slice 1).
 - Added: a test that a note saved from a page's handwriting parses in the md crate as a note, with its `source` key and typed text (`EPIC-084`, STORY-0267 criterion 4).
 - Added: a vault picture's right-click menu has "Crop the picture": a drag over the shown picture chooses the part to keep, Save a cropped copy writes it as a new file and keeps the original; the drag geometry is pure and unit-tested (`EPIC-094`, slice 2).
+- Added: every prompt graph fault has an English catalogue key (`prompt-graph-*`, `registry/prompt_graph.rs`), with its named arguments from `studyfrog-core` `prompt_graph::fault_key`; other languages fall back to English until translated (`EPIC-095`, slice 2 item R4).
 
 ### Changed
 - Changed: CI runs `scripts/check.sh` on Ubuntu, Windows (Git Bash) and macOS on every push to main and every pull request; the AppImage job stays on Linux (`EPIC-089`).

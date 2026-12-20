@@ -3,6 +3,7 @@
 
 pub mod cycle;
 pub mod edge;
+pub mod fault_key;
 pub mod node;
 pub mod reach;
 pub mod rule;

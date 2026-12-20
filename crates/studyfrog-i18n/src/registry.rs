@@ -5,6 +5,7 @@ mod achievements;
 mod hint;
 mod report_hint;
 mod picture;
+mod prompt_graph;
 mod agent;
 mod convert;
 mod home;
@@ -74,7 +75,8 @@ const TOTAL: usize = COMMON.len()
     + hint::HINT.len()
     + report_hint::REPORT_HINT.len()
     + speech::SPEECH.len()
-    + picture::PICTURE.len();
+    + picture::PICTURE.len()
+    + prompt_graph::PROMPT_GRAPH.len();
 
 /// Every key of the English catalogue.
 pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
@@ -99,6 +101,7 @@ pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
     report_hint::REPORT_HINT,
     speech::SPEECH,
     picture::PICTURE,
+    prompt_graph::PROMPT_GRAPH,
 ]);
 
 /// The parts one after another, in a table of `N` entries. Runs at compile time.
