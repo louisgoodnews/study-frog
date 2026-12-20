@@ -6,3 +6,11 @@ convert-to-card-hint = Visar den här frågan som ett kort: du vänder det för 
 fit-heading = Format som passar
 fit-hint = Första försök per format för det här objektet hittills. Träffsäkerheten visas när ett format har tillräckligt många bedömda första försök.
 fit-none = Inga bedömda första försök för det här objektet ännu.
+
+convert-handwriting-reading = Modellen läser handskriften. Texten visas här när den är klar.
+convert-handwriting-read = Modellen läste den här texten. Kontrollera den mot handskriften innan du trycker på Spara.
+convert-handwriting-kept = Modellen läste text, men du hade redan skrivit något, så din text behålls.
+convert-handwriting-blank = Modellen läste ingen text på den här sidan. Skriv texten i stället.
+convert-handwriting-no-model = Handskriftsmodellen är inte installerad. Skriv texten i stället.
+convert-handwriting-not-approved = Handskriftsmodellen är inte godkänd för användning. Skriv texten i stället.
+convert-handwriting-failed = Modellen kunde inte läsa den här sidan. Skriv texten i stället.
