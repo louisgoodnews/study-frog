@@ -21,14 +21,14 @@ use crate::settings::{params_for, scheduler_for};
 pub(super) fn rate_in_stack(
     conn: &Connection,
     (item, stack, first): (Uid, Uid, Option<i64>),
-    (rating, timing): (Rating, Option<RatingTiming>),
+    (rating, timing, hinted): (Rating, Option<RatingTiming>, bool),
     now: UnixMs,
     vault: &VaultSettings,
 ) -> Result<i64, StoreError> {
     let key = (item, stack);
     let home = stack_home(conn, stack)?;
     let timed = timing.map(|t| (t.answer_ms, t.expected_ms));
-    let given = (item, rating, timing);
+    let given = (item, rating, timing, hinted);
     match scheduler_for(vault, home.as_ref()) {
         Scheduler::Fsrs => {
             let params = params_for(vault, home.and_then(|h| h.request_retention));
@@ -41,7 +41,7 @@ pub(super) fn rate_in_stack(
             let (review, mut mem) =
                 apply_rating_calibrated(prev.as_ref(), item, rating, now, &params, &observed);
             retime_fsrs(conn, &mut mem, given, (&params, vault, home.as_ref()))?;
-            let id = insert_review_of(conn, &review, (stack, first), timed)?;
+            let id = insert_review_of(conn, &review, (stack, first), timed, hinted)?;
             save_mem_state_in(conn, key, &mem).map(|()| id)
         }
         Scheduler::Sm2 => {
@@ -49,7 +49,7 @@ pub(super) fn rate_in_stack(
             let max = vault.maximum_interval_days;
             let (review, mut state) = apply_rating_sm2(prev.as_ref(), item, rating, now, max);
             retime_sm2(conn, &mut state, given, (vault, home.as_ref()))?;
-            let id = insert_review_of(conn, &review, (stack, first), timed)?;
+            let id = insert_review_of(conn, &review, (stack, first), timed, hinted)?;
             save_sm2_state_in(conn, key, &state).map(|()| id)
         }
     }

@@ -27,6 +27,27 @@ pub fn mark_of(m: &Model) -> Option<Difficulty> {
 }
 
 /// Item 1 has a twenty-word back and was reviewed before; it is read for `read_s` seconds.
+/// A run in which the hint of the item was opened before the answer was shown, then rated and ended.
+pub fn finished_hinted_run(read_s: f64, previous: Option<Rating>, rating: Rating) -> Model {
+    let mut m = running_model(RunMode::Flip);
+    let content = ItemContent {
+        title: "Numbers".into(),
+        prompt: "Count".into(),
+        answer: TWENTY_WORDS.into(),
+        previous,
+        ..Default::default()
+    };
+    apply(
+        &mut m,
+        Msg::Rehearsal(MsgRehearsal::ItemLoaded(Uid(1), Ok(content))),
+    );
+    act(&mut m, 0.5, Action::OpenHint);
+    act(&mut m, 1.0, Action::Flip);
+    act(&mut m, 1.0 + read_s, Action::Rate(rating));
+    act(&mut m, 20.0, Action::Abort);
+    m
+}
+
 pub fn finished_run(read_s: f64, previous: Option<Rating>, rating: Rating) -> Model {
     finished_run_marked(read_s, previous, rating, Difficulty::Medium)
 }

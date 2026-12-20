@@ -8,6 +8,7 @@ use studyfrog_store::error::StoreError;
 use studyfrog_store::item_meta::load_item_meta;
 use studyfrog_store::overview::{StackRow, load_indexed_items, load_overview};
 use studyfrog_store::reviews_by_stack::load_all_reviews_by_stack;
+use studyfrog_store::reviews_hinted::load_hinted_by_stack;
 use studyfrog_store::schedule_stacks::load_stack_schedules;
 use studyfrog_store::stack_scope::stack_homes;
 use studyfrog_store::views::load_all_views;
@@ -36,7 +37,11 @@ pub fn reference_scores(
 ) -> Result<Vec<RefScore>, StoreError> {
     let stacks = load_overview(conn)?.stacks;
     let by_folder = exams(conn, &stacks, now.0.div_euclid(DAY_MS))?;
-    let (reviews, views) = (load_all_reviews_by_stack(conn)?, load_all_views(conn)?);
+    let (reviews, hints, views) = (
+        load_all_reviews_by_stack(conn)?,
+        load_hinted_by_stack(conn)?,
+        load_all_views(conn)?,
+    );
     let meta = load_item_meta(conn)?;
     let homes = stack_homes(conn)?;
     let vault = studyfrog_core::settings::vault_settings_default();
@@ -60,7 +65,7 @@ pub fn reference_scores(
                 .and_then(|f| by_folder.get(f))
                 .map(|d| UnixMs(d * DAY_MS));
             let own = reviews.get(&(item.uid, stack));
-            let events = events_of(own, views.get(&item.uid));
+            let events = events_of(own, hints.get(&(item.uid, stack)), views.get(&item.uid));
             let ctx = fam_context(&item, status, exam);
             let kept = sched.get(&(item.uid, stack));
             out.push(RefScore {

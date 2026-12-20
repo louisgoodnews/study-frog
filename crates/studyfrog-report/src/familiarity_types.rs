@@ -92,6 +92,12 @@ pub enum FamEvent {
         /// When.
         at: UnixMs,
     },
+    /// The hint was opened for the rating made at the same time: a further share comes off (`loss_hint`, DEC-0091).
+    /// It sorts after the ratings of its instant.
+    Hint {
+        /// When the rating it belongs to was made.
+        at: UnixMs,
+    },
 }
 
 /// What is known about the item besides its history.

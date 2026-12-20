@@ -9,6 +9,11 @@ pub const HINT: &[KeyEntry] = &[
     entry("hint-saved-as", "Saved as { $rating }", "hint"),
     entry("hint-opened", "Hint opened", "hint"),
     entry("hint-review", "Hint opened: rated { $pressed }, saved as { $saved }", "hint"),
+    entry(
+        "hint-changed-note",
+        "The rating was saved as you chose. A hint lowers the rating only for the rating pressed during rehearsal.",
+        "hint",
+    ),
     entry("rating-again", "Again", "rating"),
     entry("rating-hard", "Hard", "rating"),
     entry("rating-good", "Good", "rating"),

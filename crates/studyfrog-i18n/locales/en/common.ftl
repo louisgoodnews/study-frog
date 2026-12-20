@@ -39,6 +39,7 @@ hint-toggle = Hint
 hint-saved-as = Saved as { $rating }
 hint-opened = Hint opened
 hint-review = Hint opened: rated { $pressed }, saved as { $saved }
+hint-changed-note = The rating was saved as you chose. A hint lowers the rating only for the rating pressed during rehearsal.
 rating-again = Again
 rating-hard = Hard
 rating-good = Good

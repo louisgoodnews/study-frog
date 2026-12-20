@@ -8,7 +8,8 @@
 ## Purpose
 
 The item's familiarity after the rating just given, and how many reviews it now has. The answer time of each
-rating, the reading time of each view and the exam or due date of the stack all count.
+rating, the hint of each hinted rating (the one just given is passed as `hinted`), the reading time of each view and
+the exam or due date of the stack all count.
 
 ## Notes
 

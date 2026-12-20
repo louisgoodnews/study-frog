@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- Changed: a review records whether its item's hint was opened (migration 42, `reviews.hinted`), and the familiarity fold takes off the hint's share `loss_hint` after such a rating. The post-run "Change the rating" action expects the saved (lowered) rating and keeps writing the rating picked; a review note says so (`STORY-0326`, DEC-0097, DEC-0098).
 - Changed: the app icon and favicon are redrawn as a kawaii Breviceps macrops; the vector sources are `packaging/studyfrog.svg`, `studyfrog-brand.svg` and `studyfrog-favicon.svg`, and the app icon raster `packaging/studyfrog.png` is regenerated from the new source (`STORY-0331`).
 - Changed: the navbar logo is the approved 24 px brand raster instead of the drawn frog, and the window icon is the 48 px favicon raster (`STORY-0331`).
 - Changed: the assistant's questions in the prompt run read their text from the catalogue (`agent-ask-*` keys), with the English text unchanged (`TASK-0373`).

@@ -34,19 +34,20 @@ pub fn insert_review_in(
     stack: Uid,
     timing: Option<(u32, u32)>,
 ) -> Result<(), StoreError> {
-    insert_review_of(conn, r, (stack, None), timing).map(drop)
+    insert_review_of(conn, r, (stack, None), timing, false).map(drop)
 }
 
 /// Append a review made in one stack as part of a rating: `first` is the id of the rating's first row, `None` for
-/// the first. Returns the new row's id.
+/// the first. `hinted` is whether the item's hint was opened for that step (DEC-0097). Returns the new row's id.
 pub fn insert_review_of(
     conn: &Connection,
     r: &Review,
     (stack, first): (Uid, Option<i64>),
     timing: Option<(u32, u32)>,
+    hinted: bool,
 ) -> Result<i64, StoreError> {
     conn.prepare_cached(
-        "INSERT INTO review (item_uid, rating, at_ms, elapsed_days, answer_ms, expected_ms, stack_uid, rating_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+        "INSERT INTO review (item_uid, rating, at_ms, elapsed_days, answer_ms, expected_ms, stack_uid, rating_id, hinted) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
     )
     .and_then(|mut s| {
         s.execute(params![
@@ -57,7 +58,8 @@ pub fn insert_review_of(
             timing.map(|t| t.0),
             timing.map(|t| t.1),
             format_ulid(stack),
-            first
+            first,
+            hinted
         ])
     })
     .map(|_| conn.last_insert_rowid())

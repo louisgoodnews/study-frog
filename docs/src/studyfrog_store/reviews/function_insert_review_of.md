@@ -8,7 +8,7 @@
 ## Purpose
 
 Append a review made in one stack as part of a rating: `first` is the id of the rating's first row, `None` for
-the first. Returns the new row's id.
+the first. `hinted` records whether the item's hint was opened for that step (DEC-0097). Returns the new row's id.
 
 ## Notes
 

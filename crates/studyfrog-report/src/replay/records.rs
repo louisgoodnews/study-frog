@@ -53,6 +53,9 @@ pub(super) fn records(items: &[ReplayItem], params: &Params) -> Vec<Record> {
 /// When an event happened.
 fn event_time(e: &FamEvent) -> UnixMs {
     match e {
-        FamEvent::Rating { at, .. } | FamEvent::View { at, .. } | FamEvent::Edit { at } => *at,
+        FamEvent::Rating { at, .. }
+        | FamEvent::View { at, .. }
+        | FamEvent::Edit { at }
+        | FamEvent::Hint { at } => *at,
     }
 }

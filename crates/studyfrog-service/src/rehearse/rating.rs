@@ -22,15 +22,15 @@ pub(crate) fn rate_item(
     vault: &VaultSettings,
 ) -> Result<(), StoreError> {
     let stacks = holders_of(conn, item)?;
-    rate_item_in(conn, (item, &stacks), given, now, vault)
+    rate_item_in(conn, (item, &stacks), (given.0, given.1, false), now, vault)
 }
 
 /// One rating, written as one review and one new memory state for every stack in `stacks`, each with that stack's
-/// own scheduler, retention and history.
+/// own scheduler, retention and history. The flag says whether the item's hint was opened for it.
 pub(crate) fn rate_item_in(
     conn: &Connection,
     (item, stacks): (Uid, &[Uid]),
-    given: (Rating, Option<RatingTiming>),
+    given: (Rating, Option<RatingTiming>, bool),
     now: UnixMs,
     vault: &VaultSettings,
 ) -> Result<(), StoreError> {

@@ -41,6 +41,11 @@ pub(super) fn exam_share(at: UnixMs, exam: Option<UnixMs>, p: &FamParams) -> f32
     floor + (1.0 - floor) * (days_left / f64::from(ramp)).min(1.0) as f32
 }
 
+/// The familiarity after an opened hint: a further share taken off, on top of the lowered rating (DEC-0091).
+pub(super) fn hinted(f: f32, p: &FamParams) -> f32 {
+    f - p.loss_hint * f
+}
+
 /// The familiarity after one rating: gains for Easy and Good, losses for Hard and Again.
 pub(super) fn rated(f: f32, e: (Rating, f32, f32), p: &FamParams) -> f32 {
     let (rating, s, m) = e;

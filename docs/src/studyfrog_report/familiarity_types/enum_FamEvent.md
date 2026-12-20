@@ -7,7 +7,8 @@
 
 ## Purpose
 
-Something that happened to an item.
+Something that happened to an item. `Hint` marks a rating made with its hint opened (STORY-0326, DEC-0091): it takes
+off the hint's share (`loss_hint`) right after that rating.
 
 ## Notes
 

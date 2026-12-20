@@ -7,7 +7,8 @@
 
 ## Purpose
 
-The familiarity events of one item: its ratings with their answer times, then its views.
+The familiarity events of one item: its ratings with their answer times, the hints opened for some of them, then its
+views. Takes the hint times as a separate argument, so a caller that does not read hints passes none.
 
 ## Notes
 

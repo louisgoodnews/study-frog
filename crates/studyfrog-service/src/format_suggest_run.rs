@@ -9,6 +9,7 @@ use studyfrog_report::familiarity::{FamContext, FamEvent, fam_params_default, fa
 use studyfrog_report::format_suggest::{Suggestion, Try, suggest};
 use studyfrog_store::error::StoreError;
 use studyfrog_store::format_suggest_run::{RunFirstTry, run_first_tries};
+use studyfrog_store::reviews_hinted::load_hinted_in;
 use studyfrog_store::schedule::load_reviews_timed_in;
 use studyfrog_store::settings::item_home;
 
@@ -79,7 +80,7 @@ fn try_for(
 /// The item's familiarity just before the try, from its reviews made before it. `None` when it has no history.
 fn familiarity_before(conn: &Connection, r: &RunFirstTry) -> Result<Option<f64>, StoreError> {
     let stack = item_home(conn, r.item)?.map_or(Uid(0), |h| h.stack);
-    let events: Vec<FamEvent> = load_reviews_timed_in(conn, (r.item, stack))?
+    let mut events: Vec<FamEvent> = load_reviews_timed_in(conn, (r.item, stack))?
         .into_iter()
         .filter(|(review, _)| review.at.0 < r.at_ms)
         .map(|(review, timing)| FamEvent::Rating {
@@ -89,6 +90,12 @@ fn familiarity_before(conn: &Connection, r: &RunFirstTry) -> Result<Option<f64>,
             expected_ms: timing.map(|t| t.1),
         })
         .collect();
+    events.extend(
+        load_hinted_in(conn, (r.item, stack))?
+            .into_iter()
+            .filter(|at| at.0 < r.at_ms)
+            .map(|at| FamEvent::Hint { at }),
+    );
     let at = UnixMs(r.at_ms);
     Ok(
         familiarity(&events, at, &FamContext::default(), &fam_params_default())
