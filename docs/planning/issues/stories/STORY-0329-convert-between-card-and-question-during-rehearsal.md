@@ -96,11 +96,12 @@ its own item once the data exists.
 Criteria 1 to 6 are built. The owner decided DEC-0078 (too long = more than 100 tokens) and DEC-0079 (familiarity
 and "outperforms" definitions); both are accepted. Criterion 6 is built: the creation menu shows a note under a long
 answer that names the other format, with a kittest (`tests/long_answer_hint.rs`). Criterion 7 (the end-of-run
-suggestion) is next. The 1600x900 check waits on the owner (DEC-0065). The story stays in progress.
+suggestion): the rule is built in `studyfrog-report/src/format_suggest.rs` (DEC-0079); the store query, the service
+feed with familiarity and the summary line are next. The 1600x900 check waits on the owner (DEC-0065). The story stays in progress.
 
 ### Remaining work
 
-- Criterion 7: the end-of-run suggestion (DEC-0079, accepted; to build).
+- Criterion 7: the rule is built; the store query, service feed and summary line are to build (DEC-0079).
 - Persisting the conversion to the item file is not in the criteria text; DEC-0076 keeps it out for now (DEC-0077).
 - Outcomes are logged only for items that the STORY-0260 comparison assigns; the format-fit rows are empty for the rest.
 - The 1600x900 check (DEC-0065) is the owner's.

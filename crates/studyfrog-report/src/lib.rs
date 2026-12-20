@@ -20,6 +20,7 @@ pub mod forecast;
 pub mod forecast_sim;
 pub mod format_compare;
 pub mod format_fit;
+pub mod format_suggest;
 pub mod latency;
 pub mod leech;
 pub mod replay;
