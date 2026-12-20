@@ -16,9 +16,9 @@ use common::*;
 #[test]
 fn save_then_open_gives_the_graph_back_with_its_blank_text_normalised() {
     let t = TempDir::new("round");
-    let g = saved("Questions");
+    let g = saved("My questions");
     save_prompt(&t.prompts(), &g).expect("saves");
-    let back = open_prompt(&t.prompts(), "Questions").expect("opens");
+    let back = open_prompt(&t.prompts(), "My questions").expect("opens");
     assert_eq!(
         back.nodes[1].source,
         NodeSource::Blank(normalise_blank(OPEN_FENCE))
@@ -35,15 +35,15 @@ fn save_then_open_gives_the_graph_back_with_its_blank_text_normalised() {
 #[test]
 fn saving_the_same_name_replaces_the_saved_prompt() {
     let t = TempDir::new("replace");
-    save_prompt(&t.prompts(), &saved("Notes")).expect("saves");
-    let mut again = saved("Notes");
+    save_prompt(&t.prompts(), &saved("My notes")).expect("saves");
+    let mut again = saved("My notes");
     again.nodes.truncate(1);
     again.edges.clear();
     save_prompt(&t.prompts(), &again).expect("saves again");
-    assert_eq!(open_prompt(&t.prompts(), "Notes").expect("opens"), again);
+    assert_eq!(open_prompt(&t.prompts(), "My notes").expect("opens"), again);
     assert_eq!(
         list_prompts(&t.prompts()).unwrap(),
-        vec!["Notes".to_owned()]
+        vec!["My notes".to_owned()]
     );
 }
 
