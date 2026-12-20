@@ -21,6 +21,16 @@ pub const ROWS: &[Row] = &[
         "write",
     ),
     (
+        "ui scroll <label> down|up [points]",
+        "moves the pointer to the middle of the one widget labelled so and turns the wheel by the points (default 200), so the scroll area under it moves; refused when the widget has no place in the window",
+        "write",
+    ),
+    (
+        "ui resize <width>x<height>",
+        "sets the window's size in points while it runs (leaves the maximised state first); answers with the size asked for, or refuses after 10 s when the desktop keeps the window maximised",
+        "write",
+    ),
+    (
         "achievements | achievements list",
         "Navigate(Achievements), Achievements(Wanted) -> Effect::CheckAchievements; answer: every entry with its progress and whether it is unlocked",
         "read",

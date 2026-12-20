@@ -107,6 +107,8 @@ pub(super) fn every_new_command_has_a_help_row() {
     for usage in [
         "ui find",
         "ui click",
+        "ui scroll",
+        "ui resize",
         "achievements filter",
         "graph",
         "assistant send",
