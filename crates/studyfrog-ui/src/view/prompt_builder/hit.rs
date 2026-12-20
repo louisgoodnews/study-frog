@@ -1,12 +1,9 @@
 //! What a pointer hits on the Builder canvas (EPIC-095 slice 4). Pure: positions and pointers are in world units, and the
 //! canvas converts the pointer first. A port is hit before a title, so a port dot always wins.
 
-use std::collections::BTreeMap;
-
 use studyfrog_core::prompt_graph::{PromptGraph, ports_of};
 
-use super::layout::{NODE_H, NODE_W, port_fraction, positions};
-use crate::prompt_edit::Spot;
+use super::layout::{NODE_H, NODE_W, port_fraction};
 
 /// Height of the title area at the top of a node: dragging it moves the node.
 pub const TITLE_H: f64 = 26.0;
@@ -27,17 +24,6 @@ pub enum Hit {
         /// The index of the port in the kind's list of ports.
         port: usize,
     },
-}
-
-/// The top-left corner of each node in world units: where the user moved it, else where the layout puts it.
-pub fn points(graph: &PromptGraph, spots: &BTreeMap<String, Spot>) -> Vec<(f64, f64)> {
-    let mut at = positions(graph);
-    for (point, node) in at.iter_mut().zip(&graph.nodes) {
-        if let Some(&(x, y)) = spots.get(&node.id) {
-            *point = (f64::from(x), f64::from(y));
-        }
-    }
-    at
 }
 
 /// The world position of port `port` of `count` ports, on the node whose top-left corner is `at`.
@@ -88,6 +74,7 @@ mod tests {
                 id: format!("n{i}"),
                 kind: *kind,
                 source: NodeSource::Blank(String::new()),
+                position: None,
             })
             .collect();
         PromptGraph {
@@ -95,13 +82,6 @@ mod tests {
             nodes,
             edges: Vec::new(),
         }
-    }
-
-    #[test]
-    fn a_spot_overrides_the_layout() {
-        let g = graph(&[NodeKind::Trigger]);
-        let spots = BTreeMap::from([("n0".to_owned(), (5, 7))]);
-        assert_eq!(points(&g, &spots), vec![(5.0, 7.0)]);
     }
 
     #[test]

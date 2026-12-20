@@ -206,3 +206,23 @@ Built, not compiled or run (DEC-0087; the gate and the tests are for the build w
   connection; dragging backwards from an input is not accepted. The Builder edits only the loaded graph.
 - Open: the Builder's labels are English only; the other locales fall back. The English text of `graph-canvas-hint` changed
   (no longer "read only"), so its translations are stale until they are updated.
+
+### Node positions (AGT-272, branch `task/epic-095-node-positions`)
+
+Built, not compiled or run (no-build rule; the gate and the tests are for the build wave). Decision: DEC-0114.
+
+- A node carries an optional position, `Node.position: Option<(i32, i32)>` in whole world units (`studyfrog-core`
+  `prompt_graph::node`). `None` leaves it to the layout.
+- The TOML node entry reads and writes optional `x` and `y`, both or neither (`studyfrog-config` `prompt_graph`,
+  `raw_node.rs`). A file without them loads and round-trips unchanged.
+- The reducer's `Move` sets the node's position in the graph (`prompt_edit/reduce.rs`). `EditView.spots` is removed:
+  positions are in the graph now (DEC-0113's view-state note is superseded). `Spot` stays as the type of the move.
+- `layout::positions` uses the stored position and gives a placed node no row; `hit::points` and the canvas call it
+  directly. Layout tests moved to `prompt_builder/layout/tests/mod.rs` to keep `layout.rs` under 150 lines.
+- Tests: reducer (`prompt_edit/tests/mod.rs`: a move stores the position, a second move replaces it, an unknown node
+  is ignored); layout (`layout/tests/mod.rs`: a placed node keeps its position and takes no row); config
+  (`studyfrog-config/tests/prompt_graph_position.rs`: an old file loads with no position and writes none, positions
+  are written as `x`/`y` and round-trip, one coordinate alone is an error). The config tests are integration tests in
+  `studyfrog-config`, not unit tests in core, because core cannot depend on the config crate.
+- Not in this slice: save, open and rename (AGT-273), removal and undo (AGT-271). A move now changes the graph, so it
+  clears any prepared outgoing prompt, as any graph change does.

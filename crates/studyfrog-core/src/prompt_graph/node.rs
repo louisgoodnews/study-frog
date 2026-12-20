@@ -54,7 +54,7 @@ pub struct PortSpec {
     pub outputs: &'static [PortType],
 }
 
-/// A node: an id unique in its graph, its kind, and what it holds.
+/// A node: an id unique in its graph, its kind, what it holds, and where the user placed it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Node {
     /// The id, unique in the graph. Edges name nodes by this id.
@@ -63,6 +63,8 @@ pub struct Node {
     pub kind: NodeKind,
     /// The library prompt or the blank text the node holds.
     pub source: NodeSource,
+    /// The top-left corner in whole world units, when the user placed the node (DEC-0114). `None` leaves it to the layout.
+    pub position: Option<(i32, i32)>,
 }
 
 /// The ports of a kind of node. A trigger has one source output; an action turns a source into text; a condition

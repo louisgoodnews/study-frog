@@ -1,7 +1,5 @@
-//! The state and messages of the Builder's editing (EPIC-095 slice 4): where the user moved each node, and the last refused
-//! change. The graph itself stays in the run section (`prompt_run.graph`), so a run uses what the Builder shows.
-
-use std::collections::BTreeMap;
+//! The state and messages of the Builder's editing (EPIC-095 slice 4): the last refused change, and the messages. Node
+//! positions are in the graph (DEC-0114). The graph itself stays in the run section (`prompt_run.graph`), so a run uses what the Builder shows.
 
 use studyfrog_core::prompt_graph::validate::GraphError;
 use studyfrog_core::prompt_graph::{NodeKind, NodeSource, PromptGraph};
@@ -9,11 +7,9 @@ use studyfrog_core::prompt_graph::{NodeKind, NodeSource, PromptGraph};
 /// A node's top-left corner in whole world units. Whole units keep the messages comparable (`Eq`).
 pub type Spot = (i32, i32);
 
-/// What the editor keeps beyond the graph: where nodes were moved to, and the last refused change.
+/// What the editor keeps beyond the graph: the last refused change. Positions are in the graph (DEC-0114).
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct EditView {
-    /// Where the user moved each node, by node id. A node not listed sits where the layout puts it.
-    pub spots: BTreeMap<String, Spot>,
     /// The last change that was refused, shown above the canvas until the next change.
     pub error: Option<GraphError>,
 }

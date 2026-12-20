@@ -26,7 +26,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             ui.label(label(lang, "graph-edit-hint").into_owned());
             palette::show(ui, lang, out);
             refusal(ui, lang, state.prompt_edit.error.as_ref());
-            view::show(ui, lang, graph, &state.prompt_edit.spots, out);
+            view::show(ui, lang, graph, out);
         }
         None => {
             ui.label(label(lang, "graph-canvas-empty").into_owned());

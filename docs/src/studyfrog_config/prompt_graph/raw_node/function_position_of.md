@@ -1,13 +1,13 @@
-# `points`
+# `position_of`
 
 - **Kind:** function
-- **Crate:** `studyfrog_ui`
-- **Source:** `src/view/prompt_builder/hit.rs:33`
-- **Visibility:** `pub`
+- **Crate:** `studyfrog_config`
+- **Source:** `src/prompt_graph/raw_node.rs:54`
+- **Visibility:** private
 
 ## Purpose
 
-The top-left corner of each node in world units: where the user moved it, else where the layout puts it.
+The position a node was placed at: both `x` and `y`, or neither (`None`, which the layout places).
 
 ## Notes
 

@@ -7,7 +7,8 @@
 
 ## Purpose
 
-The top-left corner of each node, in world units, in the order of `graph.nodes`.
+The top-left corner of each node, in world units, in the order of `graph.nodes`: where the user placed it (DEC-0114),
+else where the layout puts it. A placed node takes no row.
 
 ## Notes
 

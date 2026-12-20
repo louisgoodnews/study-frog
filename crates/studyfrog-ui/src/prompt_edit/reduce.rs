@@ -14,8 +14,8 @@ pub fn reduce(mut m: Model, msg: EditMsg) -> Model {
             None
         }
         EditMsg::Move { id, to } => {
-            if m.graph.nodes.iter().any(|n| n.id == id) {
-                m.view.spots.insert(id, to);
+            if let Some(node) = m.graph.nodes.iter_mut().find(|n| n.id == id) {
+                node.position = Some(to);
             }
             None
         }
