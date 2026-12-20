@@ -91,6 +91,12 @@ its own item once the data exists.
 - Open, owner decision: the end-of-run rule for "outperforms" and "familiarity" (criterion 7, DEC-0079).
 - Open, owner check: the 1600x900 check (DEC-0065).
 
+### Review (2026-12-20)
+
+No criterion can be built without an owner decision. Criteria 1 to 5 are built (slices 1 to 3). Criterion 6 waits on
+DEC-0078 and criterion 7 on DEC-0079, both still proposed and awaiting the owner; choosing an option for either would
+decide it for the owner. The 1600x900 check waits on the owner (DEC-0065). The story stays in progress.
+
 ### Remaining work
 
 - Criterion 6: the creation-menu suggestion for content that is too long (DEC-0078, owner decision).
