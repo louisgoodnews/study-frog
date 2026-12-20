@@ -56,6 +56,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Fixed: a model download no longer fails after 60 seconds on a slow link; the connect, response and read phases each have their own timeout (30 s, 60 s and 120 s) instead of one limit for the whole transfer (`STORY-0324`).
 
 ### Added
+- Added: a prompt graph model (nodes that name a prompt-library entry or hold blank text, typed ports, edges) with structure, cycle and library-reference checks, and a TOML prompt graph file that round-trips. No canvas yet (`EPIC-095`).
 - Added: a card or a question can carry an optional hint (Markdown) in the create dialog; it is saved in the item's front matter and read back, and an item without one is unchanged (`STORY-0326`).
 - Added: in a rehearsal run a hint of the item on screen opens from a collapsible that starts closed; the hint is recorded once per item step and is never offered in an exam (DEC-0093, `STORY-0326`).
 - Added: an opened hint saves the rating one step lower (Easy to Good, Good to Hard, Hard and Again to Again), and the rating buttons say what will be saved; the run review shows the rating pressed and the rating saved (DEC-0056, `STORY-0326`).

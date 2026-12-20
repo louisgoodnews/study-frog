@@ -60,3 +60,66 @@ When closed: what was delivered. When dropped: why the work is no longer wanted.
 - Builds on the prompt categories and parameterised execution of STORY-0092 and the interactive prompts of EPIC-042.
 - The Markdown formatting of blank nodes is applied on save, so the saved and exported text is always valid Markdown.
 - Milestone: none yet. Put it into the v2.0 milestone once that milestone exists.
+
+### Slice 1 (done, AGT-249, branch `task/epic-095-node-editor`)
+
+Built: the pure data model and its checks in `studyfrog-core` (`prompt_graph`, with `node`, `edge`, `cycle` and
+`validate`), and the TOML file in `studyfrog-config` (`prompt_graph`, with `raw` and `names`). Unit tests are in
+`studyfrog-core/src/tests/prompt_graph*.rs`, file tests in `studyfrog-config/tests/prompt_graph.rs`. Nothing was
+compiled or run in this session (DEC-0087); the gate runs in the build wave.
+
+- Node kinds: trigger, action, condition, task. The ports of each kind come from `ports_of`.
+- Provisional port rules (owner question Q1): trigger has one source output; action takes a source and gives text;
+  condition takes a source and gives two source outputs (then and else); task takes text and gives text.
+- Checks: unique non-empty ids; edges name existing nodes and ports; both ends have one port type; an input port takes
+  one edge; no cycle; library ids known to the caller's lookup (`check_library_refs`).
+- File: `name`, then `[[node]]` tables (`id`, `kind`, and exactly one of `library` or `text`) and `[[edge]]` tables.
+  Written with the `toml` crate already in the workspace, behind a header comment, as ADR 0007 asks for non-content files.
+- Not in slice 1: where the file is saved (Q3), how a graph runs (Q4), how a condition picks a branch (Q5), and
+  Markdown formatting of blank text (R2).
+
+Build vs buy (CLAUDE.md, P10):
+
+| Need | Options | Decision |
+|------|---------|----------|
+| Cycle check | `petgraph` (a general graph library with its own dependencies) or an own Kahn's algorithm | Build: about 50 lines on indices, no dependency. |
+| TOML read and write | `toml` (already a workspace dependency) | Reuse; no new crate. |
+| Node canvas (slice 3) | `egui-snarl`, `egui_node_graph`, or an own painter on egui | Open: research item R1. No crate added in slice 1. |
+
+Owner questions (QUESTION entries in the forum; the slice does not decide them):
+
+- Q1. Port rules: are the port types and the kind-to-port table above right? Blocks slices 2 and 3.
+- Q2. Saved-prompt format: TOML (ADR 0007: no Markdown body, comments kept) or Markdown with front matter (ADR 0005,
+  readable by note tools)? Slice 1 uses TOML. Confirm whether a saved prompt is content or settings.
+- Q3. Location: a `prompts/` folder in the vault, or the app home (`STUDYFROG_HOME`)? Blocks slice 6.
+- Q4. Run semantics: does a graph run as one prompt text sent once, or as a chain of model calls, one per action node?
+  Blocks slice 5.
+- Q5. Condition: who picks the branch, the user at run time, the model, or a rule on the source type? Blocks slices 2 and 5.
+
+Research items (each posts RESEARCH in the forum before its slice starts):
+
+- R1. Node canvas on egui 0.37: compare `egui-snarl`, `egui_node_graph` and an own painter (maintenance, licence,
+  egui version, ports and typed edges, input handling). Record the comparison here before any crate is added (P10).
+- R2. Markdown formatting of blank text on save: which existing function makes valid Markdown (the `studyfrog-md`
+  renderer or a new pass), and whether it changes text the library prompt would produce. Acceptance criterion 7 depends on it.
+- R3. Parameters in library nodes: how a node carries the STORY-0092 parameter picks (`fill_params`) inside a graph.
+- R4. Catalogue keys for `GraphError` (ADR 0019, DEC-0052): one key per variant, added when the UI first shows the errors.
+
+Remaining slices, in order:
+
+2. Compile to prompt text (pure). A graph becomes prompt text: a library node uses `prompts::prompt_with` with its picks,
+   a blank node its text, in edge order. A single library node must give the library's prompt text byte for byte
+   (criterion 7). The service calls `check_library_refs` with the real library ids. Needs Q1, Q5, R2, R3.
+3. Read-only canvas (egui). Draws nodes and edges from a graph; positions are UI state; labels come from the catalogue
+   (ADR 0019: `ui` depends on `i18n`). Layout is a pure function with unit tests; the window is smoke-tested only.
+   Needs R1, R4 and Q1. Owner question Q6: is the editor a tab of the Prompts screen or its own screen?
+4. Add, move and connect. A pure `update(State, Msg)` reducer adds nodes, moves them and connects ports. Each new edge
+   goes through `check_edge` before it is kept, so the canvas cannot make an invalid graph. Hit-testing of ports is a pure
+   function. Needs slice 3.
+5. Run the graph. The compiled text goes to the assistant or agent mode, from the Prompts tab and from the assistant
+   (criterion 6). Needs slice 2 and Q4.
+6. Save, open, rename, delete, export. Saved graphs are files at the location in Q3, written through the service layer.
+   Export writes `.md` with `prompts::file_text`. The built-in prompts in `assets/prompts/` are never written (criterion 8).
+   Needs slice 2, Q2 and Q3.
+
+Each slice adds its own changelog line naming EPIC-095, and its user-visible text goes through the catalogue.
