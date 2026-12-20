@@ -17,6 +17,7 @@ pub struct WideProse;
 
 /// Draw `blocks`; clicking a wikilink pushes [`Msg::Editor(MsgEditor::OpenLink)`].
 pub fn draw_blocks(ui: &mut egui::Ui, blocks: &[Block], out: &mut Vec<Msg>) {
+    crate::picture_card::begin(ui.ctx());
     let toc = if blocks.iter().any(|b| matches!(b, Block::Toc)) {
         rich::headings(blocks)
     } else {

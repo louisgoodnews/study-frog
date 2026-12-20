@@ -12,19 +12,17 @@ pub fn screen_rect(frame: Rect, (x, y, w, h): (f32, f32, f32, f32)) -> Rect {
 }
 
 /// The picture at most `max` wide and 440 high, with the rectangle it takes; `None` (after saying why)
-/// while it loads or when it cannot be shown.
+/// when it cannot be shown.
 pub fn picture(
     ui: &mut egui::Ui,
     path: &str,
     max: f32,
     sense: egui::Sense,
 ) -> Option<(Rect, egui::Response)> {
+    // The picture is the only one of its card, so it starts a card of its own (DEC-0102).
+    crate::picture_card::begin(ui.ctx());
     let tex = match crate::view::image::vault_texture(ui, path) {
-        Ok(Some(t)) => t,
-        Ok(None) => {
-            ui.weak(format!("[loading picture: {path}]"));
-            return None;
-        }
+        Ok(t) => t,
         Err(why) => {
             ui.weak(why);
             return None;
