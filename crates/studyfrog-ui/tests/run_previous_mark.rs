@@ -16,6 +16,7 @@ use studyfrog_ui::msg::Msg;
 
 fn content(previous: Option<Rating>) -> ItemContent {
     ItemContent {
+        hint: String::new(),
         language: None,
         fit: None,
         case: None,

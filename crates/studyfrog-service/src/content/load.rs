@@ -33,6 +33,7 @@ pub fn load_item_content(session: &VaultSession, uid: Uid) -> Result<ItemContent
             source: studyfrog_md::extra::extra_value(&doc, "source"),
             answer_type: studyfrog_md::extra::extra_value(&doc, "answer_type"),
             language: studyfrog_md::extra::extra_value(&doc, "language"),
+            hint: studyfrog_md::hint::hint_of(&doc),
             color: studyfrog_md::extra::extra_value(&doc, studyfrog_core::item_color::COLOR_FIELD)
                 .and_then(|c| studyfrog_core::item_color::normalize_color(&c)),
             ..content_of(&doc)

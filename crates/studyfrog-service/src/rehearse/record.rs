@@ -35,11 +35,13 @@ pub fn record_step(
         .then_some(now);
     set_run_state(&tx, ctx.run, ctx.state, started)?;
     for e in &stored {
-        if let (EventKind::ItemRated(rating), Some(item)) = (&e.kind, e.item) {
+        if let (EventKind::ItemRated(pressed), Some(item)) = (&e.kind, e.item) {
+            // The rating saved and scheduled: lower by one step when the hint was opened (STORY-0326).
+            let rating = out.saved_rating.unwrap_or(*pressed);
             // A custom run's graph decides whether the item comes back; a built-in run requeues on Again.
-            let back = crate::learn_run::record_rating(&tx, ctx.run, item, *rating, now)?;
+            let back = crate::learn_run::record_rating(&tx, ctx.run, item, rating, now)?;
             let back_in_run = match back {
-                None => *rating == Rating::Again,
+                None => rating == Rating::Again,
                 Some(b) => b != studyfrog_rehearsal::learn_path::Back::Out,
             };
             if back_in_run {
@@ -59,11 +61,11 @@ pub fn record_step(
             }
             if ctx.effect == ScheduleEffect::UpdateSchedule {
                 let stacks = rated_stacks(&tx, ctx.run, item)?;
-                rate_item_in(&tx, (item, &stacks), (*rating, ctx.timing), now, vault)?;
+                rate_item_in(&tx, (item, &stacks), (rating, ctx.timing), now, vault)?;
             }
             let scheduled = ctx.effect == ScheduleEffect::UpdateSchedule;
             log_rating(
-                &tx, ctx.run, item, *rating, ctx.timing, scheduled, now, vault,
+                &tx, ctx.run, item, rating, ctx.timing, scheduled, now, vault,
             )?;
         }
     }

@@ -52,6 +52,7 @@ pub fn rate(
         events: vec![event],
         latency: None,
         dwell_ms: None,
+        saved_rating: None,
     };
     let ctx = StepContext {
         run,

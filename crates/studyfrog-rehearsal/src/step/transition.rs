@@ -47,6 +47,7 @@ pub(super) fn apply(s: &mut Session, input: Input) -> StepOutput {
         Action::Mark(d) => out.events.push(event(s, t, item, EventKind::ItemMarked(d))),
         Action::Tick => {}
         Action::Convert(to) => super::convert::convert(s, to),
+        Action::OpenHint => super::hint::open_hint(s, t, item, &mut out),
         Action::Pause => pause(s, t, &mut out),
         Action::Resume => resume(s, t, &mut out),
         Action::Abort => abort(s, t, &mut out),
@@ -69,6 +70,7 @@ pub(super) fn show_next(s: &mut Session, t: u32, out: &mut StepOutput) {
             s.phase = ItemPhase::Shown;
             s.shown_at_ms = t;
             s.paused_in_item_ms = 0;
+            s.hint_open = false;
             out.events
                 .push(event(s, t, Some(item), EventKind::ItemShown));
         }

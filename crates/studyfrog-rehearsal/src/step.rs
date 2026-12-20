@@ -4,6 +4,7 @@
 mod control;
 mod convert;
 mod countdown;
+mod hint;
 mod rate;
 mod record;
 mod transition;
@@ -52,6 +53,7 @@ fn validate(s: &Session, action: &Action) -> Result<(), StepError> {
         (_, Action::Mark(_)) if s.phase == ItemPhase::NoItem => Err(StepError::NoItemShown),
         (_, Action::Mark(_)) => Ok(()),
         (_, Action::Convert(_)) => require_phase(s, ItemPhase::Shown, StepError::NotAwaitingReveal),
+        (_, Action::OpenHint) => require_phase(s, ItemPhase::Shown, StepError::HintAfterReveal),
     }
 }
 
