@@ -9,11 +9,13 @@ pub mod node;
 pub mod reach;
 pub mod rule;
 pub mod validate;
+pub mod validate_edges;
 
 pub use edge::Edge;
 pub use node::{Node, NodeKind, NodeSource, PortSpec, PortType, ports_of};
 pub use rule::{SourceRule, rule_of_file};
 pub use validate::GraphError;
+pub use validate_edges::check_edge;
 
 /// A prompt as a graph: its name, its nodes in the order they were added, and the edges between their ports.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]

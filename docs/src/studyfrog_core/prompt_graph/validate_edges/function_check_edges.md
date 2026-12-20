@@ -2,8 +2,8 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog-core`
-- **Source:** `src/prompt_graph/validate.rs:65`
-- **Visibility:** private
+- **Source:** `src/prompt_graph/validate_edges.rs:8`
+- **Visibility:** `pub(super)`
 
 ## Purpose
 

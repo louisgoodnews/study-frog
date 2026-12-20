@@ -67,6 +67,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: the frame allocation budgets for the rehearsal card and reports are re-based to 1130 and 1440 per frame, measured on the integration branch, by DEC-0125 (`studyfrog-ui` tests `alloc_rehearsal_card`, `alloc_reports`; `STORY-0325` test suite).
 
 ### Fixed
+- Fixed: the source gate passes again: the six missing item pages are written (`docs/src/`), and `prompt_graph::validate` is split so its edge checks live in `prompt_graph::validate_edges`, each file within the 150-line limit (`STORY-0325`).
 - Fixed: the create dialog keeps "More fields" in view by placing the hint editor below it, so the header is reachable at a 720 px window (`STORY-0327`); the settings test pre-loads the empty trash list instead of waiting on a load the harness never runs.
 - Fixed: a card or question hint is stored as the parser reads it (ending with its newline), so a hint round-trips through the file unchanged (`studyfrog-md` `hint`; `STORY-0326`, test `a_hint_round_trips_through_the_file`).
 - Fixed: the rehearsal card sizes its item area from the visible card rather than the window, so the speech notice shown above it no longer pushes Show answer, the answer field and the rating buttons out of reach; a short item's area shrinks to its content (`TASK-0370`, run view layout, six UI tests).

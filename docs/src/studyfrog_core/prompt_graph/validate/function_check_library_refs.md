@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog-core`
-- **Source:** `src/prompt_graph/validate.rs:40`
+- **Source:** `src/prompt_graph/validate.rs:80`
 - **Visibility:** `pub`
 
 ## Purpose

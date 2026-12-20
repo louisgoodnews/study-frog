@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog-core`
-- **Source:** `src/prompt_graph/validate.rs:104`
+- **Source:** `src/prompt_graph/validate_edges.rs:54`
 - **Visibility:** private
 
 ## Purpose
