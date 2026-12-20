@@ -4,7 +4,7 @@
 
 875 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (17)
+## Backlog (16)
 
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
@@ -22,14 +22,13 @@
 - [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) Localize StudyFrog into Japanese · story · medium
 - [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) Localize StudyFrog into Korean · story · medium
 - [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) Measure the binary size and start-up memory with and without the script fonts on the reference machine · task · medium
-- [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) Node-based visual prompt editor built from the prompt library · epic · low
 
 ## Ready (2)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 
-## In Progress (21)
+## In Progress (22)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -52,6 +51,7 @@
 - [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) Prompts: the panels should expand in X · task · medium
 - [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) Settings: the panels in each tab should expand in X · task · medium
 - [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) Help: panels and content should expand in X, with more padding from the scrollbar · task · medium
+- [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) Node-based visual prompt editor built from the prompt library · epic · low
 
 ## Blocked (1)
 

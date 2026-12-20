@@ -2,7 +2,7 @@
 id: EPIC-095
 type: epic
 title: "Node-based visual prompt editor built from the prompt library"
-status: backlog
+status: in-progress
 resolution: null
 priority: low
 milestone: null
@@ -15,7 +15,7 @@ commits: []
 pull_requests: []
 labels: [prompts, ui, v2]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-20
 ---
 
 # EPIC-095: Node-based visual prompt editor built from the prompt library
