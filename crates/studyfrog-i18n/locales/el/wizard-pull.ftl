@@ -1,3 +1,4 @@
+# Draft translation (el), not yet reviewed by a native speaker. Source: locales/en/wizard-pull.ftl.
 # Ελληνικός κατάλογος, περιοχή "wizard": το προτεινόμενο μοντέλο Ollama στο βήμα του τοπικού μοντέλου (TASK-0373).
 wizard-ollama-check-first = Ο έλεγχος του υπολογιστή εκτελείται πρώτος· το προτεινόμενο μοντέλο είναι γνωστό μετά από αυτόν.
 wizard-ollama-suggested = Προτεινόμενο μοντέλο: { $name }

@@ -1,3 +1,4 @@
+# Draft translation (zh-Hant), not yet reviewed by a native speaker. Source: locales/en/achievements.ftl.
 # English source catalogue, area "achievements": the Achievements screen's filter tabs, their explanation and the empty list (STORY-0319, DEC-0067).
 achievements-checking = 正在檢查成就…
 achievements-empty = 沒有符合此篩選條件的成就。

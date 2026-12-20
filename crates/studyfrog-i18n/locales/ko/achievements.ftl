@@ -1,3 +1,4 @@
+# Draft translation (ko), not yet reviewed by a native speaker. Source: locales/en/achievements.ftl.
 # 원문 카탈로그(영역 "achievements"): 업적 화면의 필터 탭, 설명, 빈 목록(STORY-0319, DEC-0067).
 achievements-checking = 업적을 확인하는 중…
 achievements-empty = 이 필터에 맞는 업적이 없습니다.

@@ -1,3 +1,4 @@
+# Draft translation (el), not yet reviewed by a native speaker. Source: locales/en/setup.ftl.
 # Ελληνικός κατάλογος, περιοχή "setup": η ρύθμιση της εξάσκησης Rehearse, τα τρία βήματά της και η εκκίνηση (TASK-0373).
 setup-step-what-tab = 1  Τι
 setup-step-how-tab = 2  Πώς

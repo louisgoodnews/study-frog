@@ -1,3 +1,4 @@
+# Draft translation (el), not yet reviewed by a native speaker. Source: locales/en/home.ftl.
 home-tour-title = Είστε νέος εδώ; Κάντε τα πρώτα βήματα
 home-tour-intro = Μια σύντομη ξενάγηση: μια στοίβα, μια κάρτα, μια εξάσκηση και το ημερολόγιο. Παραμένει στη Βοήθεια.
 home-tour-start-button = Έναρξη ξενάγησης

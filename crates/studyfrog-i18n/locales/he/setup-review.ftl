@@ -1,3 +1,4 @@
+# Draft translation (he), not yet reviewed by a native speaker. Source: locales/en/setup-review.ftl.
 # קטלוג עברי, אזור "setup": סיכום הגדרת האימון והמילים שלו (TASK-0373).
 setup-review-order-due = קודם הפריטים שמועד חזרתם הגיע
 setup-review-order-sequential = לפי הסדר

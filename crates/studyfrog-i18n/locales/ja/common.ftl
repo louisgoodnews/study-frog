@@ -1,3 +1,4 @@
+# Draft translation (ja), not yet reviewed by a native speaker. Source: locales/en/common.ftl.
 # 翻訳案（ja）。ネイティブ話者による確認は未実施です。原文: locales/en/common.ftl。
 app-name = StudyFrog
 common-ok = OK

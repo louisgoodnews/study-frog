@@ -1,3 +1,4 @@
+# Draft translation (ur), not yet reviewed by a native speaker. Source: locales/en/home.ftl.
 home-tour-title = یہاں نئے ہیں؟ پہلے قدم اٹھائیں
 home-tour-intro = ایک مختصر تعارف: ایک اسٹیک، ایک کارڈ، ایک مشق اور کیلنڈر۔ یہ مدد میں موجود رہتا ہے۔
 home-tour-start-button = تعارف شروع کریں

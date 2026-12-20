@@ -1,3 +1,4 @@
+# Draft translation (zh-Hans), not yet reviewed by a native speaker. Source: locales/en/wizard-pull.ftl.
 # English source catalogue, area "wizard": the suggested Ollama model on the local-model step (TASK-0373).
 wizard-ollama-check-first = 首先会检查本机；之后才能确定推荐模型。
 wizard-ollama-suggested = 推荐模型：{ $name }

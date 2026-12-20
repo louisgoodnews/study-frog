@@ -1,3 +1,4 @@
+# Draft translation (ja), not yet reviewed by a native speaker. Source: locales/en/setup.ftl.
 # 原文カタログ（領域 "setup"）：練習の実行設定、その3つのステップと開始（TASK-0373）。
 setup-step-what-tab = 1  内容
 setup-step-how-tab = 2  方法

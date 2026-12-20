@@ -1,3 +1,4 @@
+# Draft translation (th), not yet reviewed by a native speaker. Source: locales/en/wizard-pull.ftl.
 # ต้นฉบับ (หมวด "wizard"): โมเดล Ollama ที่แนะนำในขั้นตอนโมเดลในเครื่อง และโมเดลเสียง (TASK-0373)
 wizard-ollama-check-first = การตรวจสอบคอมพิวเตอร์เครื่องนี้จะทำก่อน หลังจากนั้นจึงทราบโมเดลที่แนะนำ
 wizard-ollama-suggested = โมเดลที่แนะนำ: { $name }

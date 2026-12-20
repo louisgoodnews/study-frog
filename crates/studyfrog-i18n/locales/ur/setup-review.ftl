@@ -1,3 +1,4 @@
+# Draft translation (ur), not yet reviewed by a native speaker. Source: locales/en/setup-review.ftl.
 # English source catalogue, area "setup": the summary of the run setup and its words (TASK-0373).
 setup-review-order-due = واجب الادا آئٹمز پہلے
 setup-review-order-sequential = ترتیب سے

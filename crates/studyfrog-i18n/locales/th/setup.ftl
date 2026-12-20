@@ -1,3 +1,4 @@
+# Draft translation (th), not yet reviewed by a native speaker. Source: locales/en/setup.ftl.
 # ต้นฉบับ (หมวด "setup"): การตั้งค่าการฝึก ขั้นตอนทั้งสาม และการเริ่ม (TASK-0373)
 setup-step-what-tab = 1  เนื้อหา
 setup-step-how-tab = 2  วิธีการ

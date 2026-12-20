@@ -1,3 +1,4 @@
+# Draft translation (ja), not yet reviewed by a native speaker. Source: locales/en/wizard.ftl.
 # 原文カタログ（領域 "wizard"）：初回セットアップのウィザードと、設定の項目（TASK-0373）。
 wizard-headline-title = StudyFrog をセットアップ
 wizard-headline-note = 各ステップは任意です。どれでもスキップできます。設定からセットアップをもう一度実行できます。

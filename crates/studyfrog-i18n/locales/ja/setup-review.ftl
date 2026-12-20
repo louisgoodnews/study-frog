@@ -1,3 +1,4 @@
+# Draft translation (ja), not yet reviewed by a native speaker. Source: locales/en/setup-review.ftl.
 # 原文カタログ（領域 "setup"）：実行設定の要約と、その語句（TASK-0373）。
 setup-review-order-due = 期限が来ているものから
 setup-review-order-sequential = 順番どおり

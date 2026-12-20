@@ -1,3 +1,4 @@
+# Draft translation (ko), not yet reviewed by a native speaker. Source: locales/en/setup.ftl.
 # 원문 카탈로그(영역 "setup"): 연습 실행 설정, 세 단계, 시작(TASK-0373).
 setup-step-what-tab = 1  내용
 setup-step-how-tab = 2  방식

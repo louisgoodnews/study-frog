@@ -1,3 +1,4 @@
+# Draft translation (he), not yet reviewed by a native speaker. Source: locales/en/home.ftl.
 home-tour-title = חדשים כאן? עשו את הצעדים הראשונים
 home-tour-intro = סיור קצר: ערימה, כרטיס, אימון ולוח השנה. הסיור יישאר בעזרה.
 home-tour-start-button = התחלת הסיור

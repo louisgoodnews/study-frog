@@ -1,3 +1,4 @@
+# Draft translation (he), not yet reviewed by a native speaker. Source: locales/en/setup.ftl.
 # קטלוג עברי, אזור "setup": הגדרת אימון Rehearse, שלושת שלביה והתחלה (TASK-0373).
 setup-step-what-tab = 1  מה
 setup-step-how-tab = 2  איך
