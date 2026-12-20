@@ -1,20 +1,38 @@
-//! Fetching a [`Plan`] into a folder, only after the user has confirmed it (TASK-0298, STORY-0321). A file is written
-//! under `<name>.part` and renamed to its name only after its SHA-256 matches, so a partial or wrong file is never in
-//! use. An interrupted `.part` resumes on the next call; a `.part` with a wrong digest is discarded and fetched again.
+//! Fetching a [`Plan`] into a folder, only after the user has confirmed it (TASK-0298, STORY-0321, STORY-0325). A file is
+//! written under `<name>.part` and renamed to its name only after its SHA-256 matches, so a partial or wrong file is never
+//! in use. An interrupted `.part` resumes on the next call; a `.part` with a wrong digest is discarded and fetched again.
+//! A failed download is retried under the policy (`fetch_retry`).
 
 use std::fs;
 use std::path::Path;
 
+use crate::fetch_retry::{DEFAULT_POLICY, RetryPolicy, retry_fetch, wait};
 use crate::model_download::{DownloadProgress, download_resumable, verify_file_sha256};
 use crate::model_plan::{Plan, PlanFile};
 
-/// Fetches every file of `plan` into `dir`. `confirm` is asked first, with the whole plan (its title, source and sizes);
-/// when it answers no, nothing is contacted and nothing is written. `on_progress` receives the file name and progress.
+/// Fetches every file of `plan` into `dir`, retrying failed downloads under [`DEFAULT_POLICY`]. `confirm` is asked
+/// first, with the whole plan (its title, source and sizes); when it answers no, nothing is contacted and nothing is
+/// written. `on_progress` receives the file name and progress.
 pub fn fetch_confirmed<C, F>(
     plan: &Plan,
     dir: &Path,
     confirm: C,
+    on_progress: F,
+) -> Result<(), String>
+where
+    C: FnOnce(&Plan) -> bool,
+    F: FnMut(&str, DownloadProgress),
+{
+    fetch_confirmed_with(plan, dir, confirm, on_progress, DEFAULT_POLICY)
+}
+
+/// As [`fetch_confirmed`], with the retry `policy` given by the caller.
+pub fn fetch_confirmed_with<C, F>(
+    plan: &Plan,
+    dir: &Path,
+    confirm: C,
     mut on_progress: F,
+    policy: RetryPolicy,
 ) -> Result<(), String>
 where
     C: FnOnce(&Plan) -> bool,
@@ -25,13 +43,18 @@ where
     }
     fs::create_dir_all(dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
     for file in &plan.files {
-        fetch_one(file, dir, &mut on_progress)?;
+        fetch_one(file, dir, &mut on_progress, policy)?;
     }
     Ok(())
 }
 
 /// Brings one file into `dir` with its digest checked. A file already there with the digest is kept.
-fn fetch_one<F>(file: &PlanFile, dir: &Path, on_progress: &mut F) -> Result<(), String>
+fn fetch_one<F>(
+    file: &PlanFile,
+    dir: &Path,
+    on_progress: &mut F,
+    policy: RetryPolicy,
+) -> Result<(), String>
 where
     F: FnMut(&str, DownloadProgress),
 {
@@ -46,10 +69,13 @@ where
         }
         let _ = fs::remove_file(&part);
     }
-    download_resumable(&file.url, &part, Some(&file.sha256), |p| {
-        on_progress(&file.name, p)
-    })
-    .map_err(|e| format!("{}: {e}", file.name))?;
+    retry_fetch(policy, wait, |_| {
+        download_resumable(&file.url, &part, Some(&file.sha256), |p| {
+            on_progress(&file.name, p)
+        })
+        .map(|_| ())
+        .map_err(|e| format!("{}: {e}", file.name))
+    })?;
     finish(&part, &dest, &file.name)
 }
 
