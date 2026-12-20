@@ -38,7 +38,8 @@ fn a_tag_outside_the_catalogue_is_refused_with_the_choices() {
     let cmd = parse_words("appearance language xx").unwrap();
     let err = plan_for(&State::default(), &cmd).unwrap_err();
     assert!(err.contains("unknown language xx"), "{err}");
-    assert!(err.contains("auto, en, de"), "{err}");
+    assert!(err.starts_with("unknown language xx (auto, en, "), "{err}");
+    assert!(err.contains(" de, "), "{err}");
 }
 
 #[test]

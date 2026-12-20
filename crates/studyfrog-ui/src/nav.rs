@@ -78,6 +78,12 @@ pub fn navigate(state: State, screen: Screen) -> (State, Vec<Effect>) {
     (state, fx)
 }
 
+/// Why `screen` cannot be entered now, or `None` when it can. Every screen but Welcome and Help needs an open vault.
+pub fn refusal(state: &State, screen: Screen) -> Option<String> {
+    let open = screen == Screen::Welcome || screen == Screen::Help || state.vault.is_some();
+    (!open).then(|| format!("the {screen:?} screen needs an open vault"))
+}
+
 /// [`navigate`] applied in place. Leaving with unsaved work waits for the save first.
 pub(crate) fn navigate_in_place(state: &mut State, screen: Screen) -> Vec<Effect> {
     if screen != Screen::Editor {
@@ -86,7 +92,7 @@ pub(crate) fn navigate_in_place(state: &mut State, screen: Screen) -> Vec<Effect
             return effects;
         }
     }
-    let allowed = (screen == Screen::Welcome || screen == Screen::Help || state.vault.is_some())
+    let allowed = refusal(state, screen).is_none()
         && (screen == Screen::Editor || !crate::editor::has_unsaved_changes(state));
     if !allowed {
         return Vec::new();

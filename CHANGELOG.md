@@ -22,6 +22,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: the over-limit `.rs` files that blocked the GAP-010 documentation slices are split in the GAP-009 batches, and the baseline entries that no longer match a problem are removed from `scripts/source/baseline.txt`; `planner_exam` moved its form helpers to `planner_exam_form.rs` (GAP-009).
 
 ### Fixed
+- Fixed: `ctl nav` to a screen that needs an open vault (Home, Library, Settings and the rest) is answered with an error, not `ok`, when no vault is open; the window itself repaints as expected (`BUG-0073`).
 - Fixed: `ctl` waits for the window are counted in time (10 s a phase), not frames, and a screenshot that no frame takes is answered with an error after 10 s; answers over 1 s are logged (`TASK-0387`).
 - Fixed: letters that egui's own fonts lack, such as Vietnamese `ế` and `ệ`, are drawn with a bundled Noto Sans fallback (OFL 1.1, `ATTRIBUTIONS.md`), so the language picker no longer shows tofu for `Tiếng Việt` (`STORY-0332`, DEC-0082).
 - Fixed: a model download no longer fails after 60 seconds on a slow link; the connect, response and read phases each have their own timeout (30 s, 60 s and 120 s) instead of one limit for the whole transfer (`STORY-0324`).

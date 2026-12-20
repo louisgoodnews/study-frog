@@ -64,7 +64,10 @@ fn language(state: &State, tag: &Option<String>) -> Result<Plan, String> {
 pub fn plan_for(state: &State, cmd: &Command) -> Result<Plan, String> {
     let one = |m: Msg| Ok(vec![vec![m]]);
     match cmd {
-        Command::Nav(screen) => one(Msg::Vault(MsgVault::Navigate(*screen))),
+        Command::Nav(screen) => match crate::nav::refusal(state, *screen) {
+            Some(why) => Err(why),
+            None => one(Msg::Vault(MsgVault::Navigate(*screen))),
+        },
         Command::Back => one(Msg::Chrome(ChromeMsg::History(HistoryMsg::Back))),
         Command::Forward => one(Msg::Chrome(ChromeMsg::History(HistoryMsg::Forward))),
         Command::VaultOpen(path) => one(Msg::Vault(MsgVault::OpenRecent(path.clone()))),
