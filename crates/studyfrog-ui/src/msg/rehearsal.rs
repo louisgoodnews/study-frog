@@ -44,6 +44,8 @@ pub enum MsgRehearsal {
     Speech(studyfrog_speech::ptt_state::PttEvent),
     /// Read aloud: a press, a stop, a synthesis result or the end of playback (STORY-0272).
     ReadAloud(studyfrog_speech::read_state::ReadEvent),
+    /// The first-use voice notice was acknowledged (DEC-0101 item 7).
+    SpeechNoticeAcknowledged,
     /// "Apply" was activated for a suggested rating.
     ApplySuggestion {
         /// Item UID.

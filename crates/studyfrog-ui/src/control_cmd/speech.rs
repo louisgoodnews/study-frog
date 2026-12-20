@@ -54,6 +54,9 @@ pub fn plan(state: &State, cmd: &SpeechCmd) -> Result<Plan, String> {
     let event = match cmd {
         SpeechCmd::Release => PttEvent::Released,
         SpeechCmd::Press | SpeechCmd::Record(_) => {
+            if crate::speech_choice::notice::needed(&state.app) {
+                return Err("the voice notice is not acknowledged yet: the learner must accept it on the run screen".to_owned());
+            }
             if !crate::speech_choice::ptt::ready(state) {
                 return Err(
                     "the push-to-talk button is disabled: no speech model is present".to_owned(),
