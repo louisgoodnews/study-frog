@@ -4,7 +4,7 @@
 
 871 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (64)
+## Backlog (63)
 
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
@@ -18,7 +18,6 @@
 - [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) Inline images in item Markdown · epic · medium
 - [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) Image editor inside the application · epic · medium
 - [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules · story · medium
-- [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) Ask to keep or discard when cancelling a create dialog · story · medium
 - [STORY-0274](issues/stories/STORY-0274-localize-studyfrog-into-english.md) Localize StudyFrog into English · story · medium
 - [STORY-0275](issues/stories/STORY-0275-localize-studyfrog-into-german.md) Localize StudyFrog into German · story · medium
 - [STORY-0276](issues/stories/STORY-0276-localize-studyfrog-into-french.md) Localize StudyFrog into French · story · medium
@@ -75,7 +74,7 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (18)
+## In Progress (19)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -88,6 +87,7 @@
 - [STORY-0330](issues/stories/STORY-0330-pointer-scroll-and-window-resize-in-ctl.md) ctl can scroll a widget with the pointer and resize the window while it runs · story · high
 - [TASK-0370](issues/tasks/TASK-0370-add-studyfrog-i18n-crate-with-fluent-catalogue.md) Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback · task · high
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
+- [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) Ask to keep or discard when cancelling a create dialog · story · medium
 - [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) Convert a card into a question and a question into a card during a rehearsal, and report on format fit · story · medium
 - [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) Rehearse: the setup should use the full width · task · medium
 - [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) Homework: the two panels should expand in Y · task · medium

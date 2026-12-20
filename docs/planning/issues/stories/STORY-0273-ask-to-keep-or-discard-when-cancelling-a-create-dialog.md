@@ -2,7 +2,7 @@
 id: STORY-0273
 type: story
 title: "Ask to keep or discard when cancelling a create dialog"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 epic: EPIC-087
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-20
 ---
 
 # STORY-0273: Ask to keep or discard when cancelling a create dialog
@@ -28,7 +28,15 @@ so that I do not lose my work by accident.
 
 ## Acceptance criteria
 
-- [ ] Cancelling a create dialog with unsaved input asks: Keep or Discard
-- [ ] The question appears as a pop-up dialog or as a toast with Keep and Discard buttons
-- [ ] Keep leaves the input in place; Discard closes the dialog and drops the input
-- [ ] Cancelling an empty dialog closes it without asking
+- [x] Cancelling a create dialog with unsaved input asks: Keep or Discard
+- [ ] The question appears as a pop-up dialog or as a toast with Keep and Discard buttons (open: it is a banner inside the create dialog, see notes)
+- [x] Keep leaves the input in place; Discard closes the dialog and drops the input
+- [x] Cancelling an empty dialog closes it without asking
+
+## Notes
+
+- 2026-12-20: already built: `crates/studyfrog-ui/src/modal_discard.rs` asks when the form is dirty, and
+  `view/modal_size/discard_question.rs` draws the question as a banner with "Keep editing" and "Discard".
+  `tests/create_dialog_layout/closing_a_filled_dialog_asks_first_and_an_untouched_one_closes_at_once.rs` covers the
+  three behaviours (5 tests pass). Open: the criterion asks for a pop-up dialog or a toast; the banner sits inside the
+  dialog. The owner decides whether that meets the criterion, or whether it should become a pop-up.

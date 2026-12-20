@@ -31,7 +31,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 23 | [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) | Image editor inside the application | epic | medium | - | backlog | - |
 | 24 | [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) | Opt-in cloud handwriting recognition under the provider rules | story | medium | - | backlog | - |
 | 25 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | blocked | - |
-| 26 | [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) | Ask to keep or discard when cancelling a create dialog | story | medium | - | backlog | - |
+| 26 | [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) | Ask to keep or discard when cancelling a create dialog | story | medium | - | in-progress | - |
 | 27 | [STORY-0274](issues/stories/STORY-0274-localize-studyfrog-into-english.md) | Localize StudyFrog into English | story | medium | - | backlog | - |
 | 28 | [STORY-0275](issues/stories/STORY-0275-localize-studyfrog-into-german.md) | Localize StudyFrog into German | story | medium | - | backlog | - |
 | 29 | [STORY-0276](issues/stories/STORY-0276-localize-studyfrog-into-french.md) | Localize StudyFrog into French | story | medium | - | backlog | - |
