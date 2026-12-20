@@ -41,7 +41,10 @@ fn opening_the_hint_records_one_event_and_a_second_opening_records_none() {
     assert_eq!(hints_in(&first), 1);
     assert_eq!(first.events[0].item, Some(Uid(1)));
     let again = act(&mut s, 20, Action::OpenHint).unwrap();
-    assert!(again.events.is_empty(), "a second opening in the same step records nothing");
+    assert!(
+        again.events.is_empty(),
+        "a second opening in the same step records nothing"
+    );
 }
 
 #[test]
@@ -52,7 +55,11 @@ fn a_rating_after_an_opened_hint_saves_one_step_lower() {
     act(&mut s, 20, Action::Flip).unwrap();
     let out = act(&mut s, 30, Action::Rate(Rating::Good)).unwrap();
     assert_eq!(out.saved_rating, Some(Rating::Hard));
-    assert!(out.events.iter().any(|e| e.kind == EventKind::ItemRated(Rating::Good)));
+    assert!(
+        out.events
+            .iter()
+            .any(|e| e.kind == EventKind::ItemRated(Rating::Good))
+    );
 }
 
 #[test]

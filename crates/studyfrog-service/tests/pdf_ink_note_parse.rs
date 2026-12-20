@@ -20,7 +20,10 @@ fn a_saved_handwriting_note_parses_as_a_note_with_its_source() {
     let (_, made) = note_from_ink(&mut s, &req(1, "Die Zelle teilt sich."), ids(3)).unwrap();
     let text = fs::read_to_string(dir.0.join(&made.path)).unwrap();
     let doc = parse_doc(&text).unwrap();
-    assert!(matches!(doc, Doc::Note(_)), "the saved file is a note:\n{text}");
+    assert!(
+        matches!(doc, Doc::Note(_)),
+        "the saved file is a note:\n{text}"
+    );
     assert_eq!(
         extra_value(&doc, "source").as_deref(),
         Some("bio/three.pdf#page=2"),

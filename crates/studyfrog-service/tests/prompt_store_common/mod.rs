@@ -11,15 +11,17 @@ use studyfrog_service::session::ServiceError;
 
 #[path = "../prompt_compile_common/mod.rs"]
 mod compile;
-pub use compile::{blank, edge, graph, node, no_pick};
+pub use compile::{blank, edge, graph, no_pick, node};
 
 /// A folder under the system temporary folder, named for the test, removed when the value is dropped.
 pub struct TempDir(pub PathBuf);
 
 impl TempDir {
     pub fn new(label: &str) -> Self {
-        let dir = std::env::temp_dir()
-            .join(format!("studyfrog-prompt-store-{label}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "studyfrog-prompt-store-{label}-{}",
+            std::process::id()
+        ));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         Self(dir)

@@ -105,7 +105,9 @@ pub fn describe_step_error(e: StepError) -> &'static str {
         StepError::NoItemShown => "there is no item on screen",
         StepError::WrongMode => "free-text answers need an answer-mode run",
         StepError::TimeWentBackwards => "input time is earlier than the previous input",
-        StepError::NotInExam => "an exam takes only written answers: no flip, skip, rating, mark or hint",
+        StepError::NotInExam => {
+            "an exam takes only written answers: no flip, skip, rating, mark or hint"
+        }
         StepError::EmptyAnswer => "write an answer before submitting it",
         StepError::HintAfterReveal => "the hint can only be opened before the answer is revealed",
     }

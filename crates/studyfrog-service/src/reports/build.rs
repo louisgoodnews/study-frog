@@ -94,7 +94,14 @@ pub fn build_reports_with(
     let percents = crate::fam_report::item_percents(&session.conn, now).map_err(store)?;
     Ok(ReportBundle {
         reviews: rows.len(),
-        hints: hint_report(&hint_rows, &events, &title_of, &stack_of, &percents, offset_minutes),
+        hints: hint_report(
+            &hint_rows,
+            &events,
+            &title_of,
+            &stack_of,
+            &percents,
+            offset_minutes,
+        ),
         cognitive,
         retention: retention_curve(&points),
         latency: latency_stats(&mut all),

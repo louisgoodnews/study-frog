@@ -26,7 +26,10 @@ fn an_open_fence_is_closed_at_the_end() {
 
 #[test]
 fn blank_lines_inside_a_code_block_are_kept() {
-    assert_eq!(normalise_blank("```\na\n\n\nb\n```"), "```\na\n\n\nb\n```\n");
+    assert_eq!(
+        normalise_blank("```\na\n\n\nb\n```"),
+        "```\na\n\n\nb\n```\n"
+    );
 }
 
 #[test]

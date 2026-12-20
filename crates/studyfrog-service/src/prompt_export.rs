@@ -19,11 +19,15 @@ pub fn export_prompt(
     attached: Option<&str>,
     choose: impl Fn(&str) -> Option<usize>,
 ) -> Result<PathBuf, ServiceError> {
-    let file = file_name_for(&graph.name, "md")
-        .ok_or_else(|| ServiceError::Invalid(format!("`{}` cannot be used as a file name", graph.name)))?;
+    let file = file_name_for(&graph.name, "md").ok_or_else(|| {
+        ServiceError::Invalid(format!("`{}` cannot be used as a file name", graph.name))
+    })?;
     let path = dir.join(file);
     if path.exists() {
-        return Err(ServiceError::Conflict(format!("{} already exists", path.display())));
+        return Err(ServiceError::Conflict(format!(
+            "{} already exists",
+            path.display()
+        )));
     }
     let text = compile_prompt(graph, attached, choose)
         .map_err(|e| ServiceError::Invalid(format!("{e:?}")))?;

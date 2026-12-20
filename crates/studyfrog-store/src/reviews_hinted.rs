@@ -20,7 +20,9 @@ pub fn load_hinted_in(
         )
         .map_err(sql_err)?;
     let rows = stmt
-        .query_map([format_ulid(item), format_ulid(stack)], |r| r.get::<_, i64>(0))
+        .query_map([format_ulid(item), format_ulid(stack)], |r| {
+            r.get::<_, i64>(0)
+        })
         .map_err(sql_err)?;
     rows.map(|at| at.map(UnixMs).map_err(sql_err)).collect()
 }

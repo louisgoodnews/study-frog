@@ -33,7 +33,11 @@ impl fmt::Display for SttError {
             SttError::AudioMissing(path) => write!(f, "the recording is missing: {path}"),
             SttError::Start(e) => write!(f, "{}", start_reason(e, cfg!(windows))),
             SttError::Runtime { code, line } => {
-                write!(f, "{}", exit_reason(*code, line.as_deref().unwrap_or("").as_bytes()))
+                write!(
+                    f,
+                    "{}",
+                    exit_reason(*code, line.as_deref().unwrap_or("").as_bytes())
+                )
             }
             SttError::NoTranscript => write!(f, "the speech runtime printed no transcript"),
         }

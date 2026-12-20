@@ -43,7 +43,10 @@ fn key_and_args(e: &SttError) -> (&'static str, Vec<(&'static str, String)>) {
         SttError::Runtime {
             code: Some(code),
             line: None,
-        } => ("speech-stt-exit-code-quiet", vec![("code", code.to_string())]),
+        } => (
+            "speech-stt-exit-code-quiet",
+            vec![("code", code.to_string())],
+        ),
         SttError::Runtime {
             code: None,
             line: Some(line),

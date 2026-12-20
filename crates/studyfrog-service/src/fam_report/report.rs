@@ -82,7 +82,10 @@ pub(crate) fn item_percents(
     let all = score_all(conn, &stacks, now)?;
     let mut by_item: std::collections::BTreeMap<Uid, Vec<f32>> = std::collections::BTreeMap::new();
     for s in &all {
-        by_item.entry(s.uid).or_default().extend(s.fam.map(|f| f.value));
+        by_item
+            .entry(s.uid)
+            .or_default()
+            .extend(s.fam.map(|f| f.value));
     }
     Ok(by_item
         .into_iter()

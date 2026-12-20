@@ -52,4 +52,3 @@ fn with_no_file_and_no_pick_the_branch_is_needed() {
         Err(GraphError::BranchNeeded("c".to_owned()))
     );
 }
-

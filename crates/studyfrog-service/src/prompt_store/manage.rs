@@ -17,7 +17,9 @@ pub fn delete_prompt(dir: &Path, name: &str) -> Result<(), ServiceError> {
 pub fn rename_prompt(dir: &Path, old: &str, new: &str) -> Result<PathBuf, ServiceError> {
     let new_path = target(dir, new)?;
     if new_path.exists() {
-        return Err(ServiceError::Conflict(format!("a saved prompt named `{new}` already exists")));
+        return Err(ServiceError::Conflict(format!(
+            "a saved prompt named `{new}` already exists"
+        )));
     }
     let mut graph = open_prompt(dir, old)?;
     graph.name = new.to_owned();

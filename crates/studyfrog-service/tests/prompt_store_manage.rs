@@ -8,7 +8,9 @@ use std::fs;
 use studyfrog_core::prompt_graph::{NodeKind, NodeSource, SourceRule};
 use studyfrog_service::prompt_compile::compile_prompt;
 use studyfrog_service::prompt_export::export_prompt;
-use studyfrog_service::prompt_store::{delete_prompt, list_prompts, open_prompt, rename_prompt, save_prompt};
+use studyfrog_service::prompt_store::{
+    delete_prompt, list_prompts, open_prompt, rename_prompt, save_prompt,
+};
 use studyfrog_service::session::ServiceError;
 
 #[path = "prompt_store_common/mod.rs"]
@@ -29,7 +31,10 @@ fn rename_refuses_a_taken_name_and_a_built_in_name() {
     let t = TempDir::new("rename-refuse");
     save_prompt(&t.prompts(), &saved("a")).expect("saves");
     save_prompt(&t.prompts(), &saved("b")).expect("saves");
-    assert!(matches!(rename_prompt(&t.prompts(), "a", "b"), Err(ServiceError::Conflict(_))));
+    assert!(matches!(
+        rename_prompt(&t.prompts(), "a", "b"),
+        Err(ServiceError::Conflict(_))
+    ));
     assert!(is_invalid(&rename_prompt(&t.prompts(), "a", "flashcards")));
     assert_eq!(list_prompts(&t.prompts()).unwrap(), vec!["a", "b"]);
 }
@@ -41,7 +46,10 @@ fn delete_removes_a_saved_prompt_and_refuses_built_in_or_missing_ones() {
     delete_prompt(&t.prompts(), "gone").expect("deletes");
     assert!(list_prompts(&t.prompts()).unwrap().is_empty());
     assert!(is_invalid(&delete_prompt(&t.prompts(), "questions")));
-    assert!(matches!(delete_prompt(&t.prompts(), "gone"), Err(ServiceError::Io(_))));
+    assert!(matches!(
+        delete_prompt(&t.prompts(), "gone"),
+        Err(ServiceError::Io(_))
+    ));
 }
 
 #[test]
@@ -52,8 +60,14 @@ fn export_writes_the_compiled_prompt_as_markdown_and_never_overwrites() {
     let path = export_prompt(&vault, &g, None, no_pick).expect("exports");
     assert_eq!(path, vault.join("Questions notes.md"));
     let compiled = compile_prompt(&g, None, no_pick).expect("compiles");
-    assert_eq!(fs::read_to_string(&path).unwrap(), format!("# Questions notes\n\n{compiled}"));
-    assert!(matches!(export_prompt(&vault, &g, None, no_pick), Err(ServiceError::Conflict(_))));
+    assert_eq!(
+        fs::read_to_string(&path).unwrap(),
+        format!("# Questions notes\n\n{compiled}")
+    );
+    assert!(matches!(
+        export_prompt(&vault, &g, None, no_pick),
+        Err(ServiceError::Conflict(_))
+    ));
 }
 
 #[test]
@@ -62,6 +76,11 @@ fn export_of_a_condition_with_no_file_and_no_branch_picked_is_refused() {
     let mut g = saved("Branching");
     g.nodes[1] = node("c", NodeKind::Condition, NodeSource::Rule(SourceRule::Code));
     g.edges = vec![edge("t", 0, "c")];
-    assert!(is_invalid(&export_prompt(&t.0.join("vault"), &g, None, no_pick)));
+    assert!(is_invalid(&export_prompt(
+        &t.0.join("vault"),
+        &g,
+        None,
+        no_pick
+    )));
     assert!(!t.0.join("vault").join("Branching.md").exists());
 }

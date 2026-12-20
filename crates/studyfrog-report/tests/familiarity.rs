@@ -88,9 +88,7 @@ fn all_day(e: &FamEvent) -> i64 {
         FamEvent::Rating { at, .. }
         | FamEvent::View { at, .. }
         | FamEvent::Edit { at }
-        | FamEvent::Hint { at } => {
-            at.0 / DAY
-        }
+        | FamEvent::Hint { at } => at.0 / DAY,
     }
 }
 
