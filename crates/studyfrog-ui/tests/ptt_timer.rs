@@ -24,7 +24,10 @@ fn the_log_line_names_the_time_and_the_outcome() {
 
 #[test]
 fn each_finished_outcome_has_a_name() {
-    assert_eq!(outcome(&PttEvent::Finished(Finished::TooShort)), "too short");
+    assert_eq!(
+        outcome(&PttEvent::Finished(Finished::TooShort)),
+        "too short"
+    );
     assert_eq!(
         outcome(&PttEvent::Finished(Finished::Failed("x".to_owned()))),
         "failed"

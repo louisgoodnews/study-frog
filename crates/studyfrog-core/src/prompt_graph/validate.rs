@@ -59,7 +59,10 @@ pub fn validate_structure(graph: &PromptGraph) -> Result<(), GraphError> {
 
 /// Checks that every library node names a prompt that `known` accepts. The caller passes the library's own lookup, so
 /// this crate does not depend on the service that holds the library.
-pub fn check_library_refs(graph: &PromptGraph, known: impl Fn(&str) -> bool) -> Result<(), GraphError> {
+pub fn check_library_refs(
+    graph: &PromptGraph,
+    known: impl Fn(&str) -> bool,
+) -> Result<(), GraphError> {
     let missing = graph.nodes.iter().find_map(|node| match &node.source {
         NodeSource::Library { id, .. } if !known(id) => Some(id.clone()),
         _ => None,
@@ -119,14 +122,20 @@ pub fn check_edge(graph: &PromptGraph, edge: &Edge) -> Result<(), GraphError> {
     let to = find(graph, &edge.to)?;
     let out_spec = ports_of(from.kind);
     let in_spec = ports_of(to.kind);
-    let out = out_spec.outputs.get(edge.from_port).ok_or_else(|| GraphError::UnknownPort {
-        node: edge.from.clone(),
-        port: edge.from_port,
-    })?;
-    let input = in_spec.inputs.get(edge.to_port).ok_or_else(|| GraphError::UnknownPort {
-        node: edge.to.clone(),
-        port: edge.to_port,
-    })?;
+    let out = out_spec
+        .outputs
+        .get(edge.from_port)
+        .ok_or_else(|| GraphError::UnknownPort {
+            node: edge.from.clone(),
+            port: edge.from_port,
+        })?;
+    let input = in_spec
+        .inputs
+        .get(edge.to_port)
+        .ok_or_else(|| GraphError::UnknownPort {
+            node: edge.to.clone(),
+            port: edge.to_port,
+        })?;
     if out != input {
         return Err(GraphError::IncompatiblePorts {
             from: edge.from.clone(),
