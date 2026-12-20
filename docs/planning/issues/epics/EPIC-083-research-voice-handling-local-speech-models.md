@@ -96,3 +96,27 @@ Open.
 
 - Resolved 2026-11-29 by the owner: German, then English.
 - Is an always-listening mode in scope, or only push-to-talk?
+
+### Implementation slices (AGT-253, 2026-12-20, code only)
+
+Decided by DEC-0101: push-to-talk only, English read-aloud, the first-use notice (done by AGT-250), no speaker
+identification, latency measured on the owner's machine with no budget yet.
+
+- **Slice 1, done in this branch (`task/epic-083-next-slice`).** Latency timer. The release is stamped in the push-to-talk
+  update (`speech_choice/ptt_timer.rs`); the worker writes `push-to-talk release to transcript <ms> ms (<outcome>)` to the
+  application log (`studyfrog.log`, source `speech`) when the command finishes. The owner reads the log after
+  `rehearse speech record <s>` or a real hold. Unit tests in `tests/ptt_timer.rs`. Not built (DEC-0087).
+- **Slice 2, open: owner measurement (STORY-0322 criterion 7).** Owner runs a 10-second answer on the reference machine
+  through the app and records the log lines (median of 5). No code. Output feeds DEC-0101 item 2 (2 s or 6 s rule).
+- **Slice 3, open: wording of the failure text in the answer view.** `view/run_card/parts/answer.rs` and
+  `choice_text.rs` (STORY-0324), and `ptt_mic.rs` plus the English "application folders are not known" in
+  `speech_choice/ptt.rs` `unavailable()` (STORY-0323) are still hard-coded. Move them to `speech-*` catalogue keys.
+  Counts as a ratchet reduction in `literal-baseline.txt` (run `check_literals.py --write` only after the change).
+- **Slice 4, open: memory figure per model.** `choice_text.rs` says "not yet measured" for Parakeet. Measure peak RSS
+  for Parakeet and Whisper on the reference machine (owner) before any memory line is shown.
+- **Slice 5, open: German voice (STORY-0270).** Measurement allowed by DEC-0101 item 4. Shipping waits for the voice
+  file licence check. Code is not started until the eSpeak-ng licence note is written.
+- **Slice 6, open: settings for the speech model download (story 7 above).** Wizard rules: size and source shown, SHA-256,
+  retry. Needs the speech runtime ADR (STORY-0271) first.
+- **Slice 7, open: speech runtime ADR (STORY-0271).** Depends on slices 2, 4 and 5. Owner decides after the numbers.
+- **Not planned:** always-listening, speaker identification, any remote speech service (DEC-0101 items 6 and 7).
