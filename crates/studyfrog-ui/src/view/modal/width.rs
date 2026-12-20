@@ -21,6 +21,11 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             Modal::MockExamFormat(_) => 620.0,
             _ => WIDTH,
         });
+        if let Modal::Create(_) = modal {
+            // Capped up front: the modal centres itself on last frame's size, so an uncapped create dialog
+            // kept growing and moving its controls for several frames.
+            ui.set_max_height((ui.ctx().content_rect().height() - 20.0).max(240.0));
+        }
         match modal {
             Modal::Create(form) => super::super::modal_create::create(state, form, ui, out),
             Modal::Vault => vault(state, ui, out),
