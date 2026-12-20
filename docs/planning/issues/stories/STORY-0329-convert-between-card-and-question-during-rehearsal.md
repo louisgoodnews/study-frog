@@ -106,3 +106,19 @@ story stays in progress for the 1600x900 check (DEC-0065), which is the owner's.
 - Persisting the conversion to the item file is not in the criteria text; DEC-0076 keeps it out for now (DEC-0077).
 - Outcomes are logged only for items that the STORY-0260 comparison assigns; the format-fit rows are empty for the rest.
 - The 1600x900 check (DEC-0065) is the owner's.
+
+### Review (AGT-235, 2026-12-20, on main 470f540f)
+
+Checked by reading, against the criteria text. No code was open, so nothing new was built.
+
+- Criterion 1, done: `ab32db2d` (rehearsal convert, `Action::Convert`, before the reveal only).
+- Criterion 2, done: `8445c30d` (`format_conversion` log with item, both formats and run).
+- Criterion 3, done: `8445c30d` and `56a4d077` (format-fit report with sample size); `d590d442` (item page "Format fit").
+- Criterion 4, done: `d590d442` (question fields kept on the way back; DEC-0077, `tests/convert.rs`).
+- Criterion 5, done: `8445c30d` (`MIN_ARM_SAMPLE` = 20 gates every comparison; the report does not need a conversion).
+- Criterion 6, done: `9376e0d2` (`LONG_ANSWER_TOKENS` = 100; DEC-0078 accepted 2026-12-20).
+- Criterion 7, done: `56a4d077` (rule), `adb6bf3b` (summary line), `96ec218d` (service test with review history; DEC-0079 accepted).
+- Open, owner check (not code): the 1600x900 screenshot check (DEC-0065) and a look at the criterion 7 summary line in the running app.
+- Open, not a criterion: persisting the conversion to the item file (DEC-0076, DEC-0077).
+- Checks run: `check_source.py` passes, `check_literals.py` at baseline 1649, `planning.py check` passes. No migration was needed in this review.
+- The DEC-0078 direction (card back suggests a question, question answer suggests a card) is marked "to confirm" in the decision; the owner has not confirmed it.
