@@ -24,7 +24,7 @@ pub fn host() -> Host {
         registry,
         transport: Some(studyfrog_net::send),
         get: Some(studyfrog_net::get),
-        opener: Some(picker::open_folder),
+        opener: Some(picker::open_path),
         models: Some(model_host::model_host()),
     }
 }

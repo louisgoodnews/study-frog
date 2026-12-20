@@ -1,14 +1,14 @@
-# `open_folder`
+# `open_path`
 
 - **Kind:** function
 - **Crate:** `studyfrog_app`
-- **Source:** `src/picker.rs:36`
+- **Source:** `src/picker.rs:40`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Show `dir` in the system's file manager. The program is started and left to run; a thread
-waits for it so it leaves no zombie process behind.
+Open `path` (a folder or an exported file) with the system's program. The program is started and
+left to run; a thread waits for it so it leaves no zombie process behind.
 
 ## Notes
 
