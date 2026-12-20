@@ -315,4 +315,3 @@ crates/studyfrog-ui/src/view/summary_items.rs	1
 crates/studyfrog-ui/src/view/toast.rs	1
 crates/studyfrog-ui/src/view/tutorial.rs	9
 crates/studyfrog-ui/src/view/vault_menu.rs	6
-crates/studyfrog-ui/src/view/welcome.rs	9
