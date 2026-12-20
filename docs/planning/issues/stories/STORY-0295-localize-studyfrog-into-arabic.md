@@ -30,3 +30,5 @@ As a Arabic-speaking user, I want StudyFrog in Arabic, so that I can use it in m
 - [ ] Every string in the catalogue has a Arabic translation
 - [ ] The translation is reviewed by a native speaker
 - [ ] Arabic is selectable in Settings and the UI renders correctly in it (including text length and direction)
+- 2026-12-20: the draft translation is in `crates/studyfrog-i18n/locales/`, not yet selectable. The font for its script is
+  the subject of DEC-0084 (proposed). Right-to-left layout is not supported yet (see DEC-0084) for the Arabic, Hebrew, Persian and Urdu stories.
