@@ -27,6 +27,7 @@ fn the_executor_creates_nested_stacks_and_items_and_reports_refusals() {
             title: title.into(),
             text: text.into(),
             answer: answer.into(),
+            hint: String::new(),
             tags: vec![],
             parent: parent.map(str::to_owned),
             due: None,
