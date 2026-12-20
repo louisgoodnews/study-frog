@@ -5,6 +5,7 @@
 mod limits;
 mod output;
 mod process;
+mod tree;
 mod types;
 
 pub use limits::MAX_OUTPUT;

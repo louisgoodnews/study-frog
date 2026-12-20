@@ -1,13 +1,13 @@
-# `kill_all`
+# `prepare`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/scripting/exec/process.rs:12`
-- **Visibility:** private
+- **Source:** `src/scripting/exec/tree/windows.rs:8`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Kill the child and, on Unix, the process group it leads (programs it started).
+Nothing is needed before the start on Windows: the tree is found from the parent processes at the kill.
 
 ## Notes
 

@@ -6,17 +6,8 @@ use std::time::{Duration, Instant};
 
 use super::limits::OUTPUT_GRACE;
 use super::output::{drain, text};
+use super::tree::{kill_tree, prepare};
 use super::types::{ScriptOutcome, ScriptRun};
-
-/// Kill the child and, on Unix, the process group it leads (programs it started).
-fn kill_all(child: &mut Child) {
-    #[cfg(unix)]
-    {
-        let group = format!("-{}", child.id());
-        let _ = Command::new("kill").args(["-KILL", "--", &group]).status();
-    }
-    let _ = child.kill();
-}
 
 /// Wait for the child until `timeout`, looking every `pause`; true when it had to be killed.
 fn wait_or_kill(child: &mut Child, timeout: Duration, started: Instant, pause: &dyn Fn()) -> bool {
@@ -25,7 +16,7 @@ fn wait_or_kill(child: &mut Child, timeout: Duration, started: Instant, pause: &
             return false;
         }
         if started.elapsed() >= timeout {
-            kill_all(child);
+            kill_tree(child);
             return true;
         }
         pause();
@@ -36,8 +27,7 @@ fn wait_or_kill(child: &mut Child, timeout: Duration, started: Instant, pause: &
 pub fn run_script(run: &ScriptRun, pause: &dyn Fn()) -> ScriptOutcome {
     let started = Instant::now();
     let mut cmd = Command::new(&run.program);
-    #[cfg(unix)]
-    std::os::unix::process::CommandExt::process_group(&mut cmd, 0);
+    prepare(&mut cmd);
     let spawned = cmd
         .args(&run.args)
         .current_dir(&run.cwd)
