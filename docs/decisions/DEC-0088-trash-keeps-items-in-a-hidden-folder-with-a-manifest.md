@@ -1,10 +1,8 @@
 # DEC-0088: The vault trash is a hidden `.trash/` folder with one manifest per deletion
 
-- **Status:** proposed (2026-12-20, recorded by AGT-204 for STORY-0327; the owner has not yet confirmed the open
-  choices listed in the story's Notes)
+- **Status:** accepted (2026-12-20: the owner accepted it, with the open choices in the story's Notes)
 - **Date:** 2026-12-20
-- **Decided by:** AGT-204, under the coordinator's brief, for the choices the story leaves open. The owner may override
-  any part of it.
+- **Decided by:** AGT-204, under the coordinator's brief; accepted by the owner (chat, "DEC-0088 -> accepted").
 - **Items affected:** STORY-0327
 - **ADR:** none
 
