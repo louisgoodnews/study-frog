@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Checks a graph's structure and returns the first fault: ids, then edges, then the cycle check.
+Checks a graph's structure and returns the first fault: ids, the source of each kind, edges, the cycle check, then reachability from a trigger.
 
 ## Errors
 

@@ -1,5 +1,7 @@
 //! Unit tests of the prompt graph's ids and library references.
 
+use std::collections::BTreeMap;
+
 use super::prompt_graph::{graph, node};
 use crate::prompt_graph::validate::{check_library_refs, validate_structure};
 use crate::prompt_graph::{GraphError, Node, NodeKind, NodeSource};
@@ -24,7 +26,10 @@ fn library_nodes_must_name_a_known_prompt() {
         vec![Node {
             id: "t".to_owned(),
             kind: NodeKind::Trigger,
-            source: NodeSource::Library("flashcards".to_owned()),
+            source: NodeSource::Library {
+                id: "flashcards".to_owned(),
+                picks: BTreeMap::new(),
+            },
         }],
         vec![],
     );

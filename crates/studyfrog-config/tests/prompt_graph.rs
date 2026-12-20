@@ -1,7 +1,9 @@
 //! Tests of the prompt graph file: the round trip, and the errors a hand-edited file can produce.
 
+use std::collections::BTreeMap;
+
 use studyfrog_config::prompt_graph::{parse_prompt_graph, render_prompt_graph};
-use studyfrog_core::prompt_graph::{Edge, Node, NodeKind, NodeSource, PromptGraph};
+use studyfrog_core::prompt_graph::{Edge, Node, NodeKind, NodeSource, PromptGraph, SourceRule};
 
 /// A graph with a library node, a blank node whose text has quotes and two lines, and one edge between them.
 fn sample() -> PromptGraph {
@@ -11,7 +13,10 @@ fn sample() -> PromptGraph {
             Node {
                 id: "t".to_owned(),
                 kind: NodeKind::Trigger,
-                source: NodeSource::Library("questions".to_owned()),
+                source: NodeSource::Library {
+                    id: "questions".to_owned(),
+                    picks: BTreeMap::new(),
+                },
             },
             Node {
                 id: "a".to_owned(),
@@ -75,4 +80,49 @@ fn a_node_needs_exactly_one_source() {
 #[test]
 fn a_missing_name_is_an_error() {
     assert!(parse_prompt_graph("[[node]]\nid = \"n\"\n").is_err());
+}
+
+#[test]
+fn a_library_node_keeps_its_picks_by_option_name() {
+    let mut picks = BTreeMap::new();
+    picks.insert("depth".to_owned(), "Core concepts".to_owned());
+    let graph = PromptGraph {
+        name: "Explain".to_owned(),
+        nodes: vec![Node {
+            id: "t".to_owned(),
+            kind: NodeKind::Trigger,
+            source: NodeSource::Library {
+                id: "explain".to_owned(),
+                picks,
+            },
+        }],
+        edges: vec![],
+    };
+    let text = render_prompt_graph(&graph).expect("renders");
+    assert!(text.contains("[node.picks]"), "{text}");
+    assert_eq!(parse_prompt_graph(&text), Ok(graph));
+}
+
+#[test]
+fn a_condition_keeps_its_rule_and_an_unknown_rule_is_an_error() {
+    let graph = PromptGraph {
+        name: "Branch".to_owned(),
+        nodes: vec![Node {
+            id: "c".to_owned(),
+            kind: NodeKind::Condition,
+            source: NodeSource::Rule(SourceRule::Csv),
+        }],
+        edges: vec![],
+    };
+    let text = render_prompt_graph(&graph).expect("renders");
+    assert!(text.contains("rule = \"csv\""), "{text}");
+    assert_eq!(parse_prompt_graph(&text), Ok(graph));
+    let bad = "name = \"x\"\n\n[[node]]\nid = \"c\"\nkind = \"condition\"\nrule = \"poem\"\n";
+    assert!(parse_prompt_graph(bad).is_err());
+}
+
+#[test]
+fn picks_are_refused_on_a_blank_node() {
+    let text = "name = \"x\"\n\n[[node]]\nid = \"a\"\nkind = \"action\"\ntext = \"hi\"\n\n[node.picks]\ndepth = \"Core\"\n";
+    assert!(parse_prompt_graph(text).is_err());
 }
