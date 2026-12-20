@@ -17,6 +17,7 @@ pub fn worker_new(config_dir: Option<PathBuf>) -> Worker {
         slm: None,
         loader: None,
         recogniser: None,
+        verified_model: None,
         folder_picker: None,
         file_picker: None,
         registry: Registry::default(),

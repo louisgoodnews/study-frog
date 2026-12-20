@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use studyfrog_ext::types::Registry;
 use studyfrog_slm::models::Loader;
 use studyfrog_slm::recogniser::{RecogniseError, Recogniser};
+use studyfrog_slm::verified::VerifiedRecord;
 
 use crate::state::Extensions;
 
@@ -20,8 +21,10 @@ pub type FilePicker = fn(&[&str]) -> Option<PathBuf>;
 /// Shows a folder in the system's file manager; the error is a sentence for the user.
 pub type Opener = fn(&std::path::Path) -> Result<(), String>;
 
-/// Opens the approved handwriting recogniser from the models folder; the application supplies it.
-pub type RecogniserOpener = fn(&Path) -> Result<Box<dyn Recogniser>, RecogniseError>;
+/// Opens the approved handwriting recogniser from the models folder; the application supplies it. The verified record
+/// is the worker's, kept for the app session, so the weights are checked once per start (DEC-0103).
+pub type RecogniserOpener =
+    fn(&Path, &mut Option<VerifiedRecord>) -> Result<Box<dyn Recogniser>, RecogniseError>;
 
 /// The pieces the host provides.
 #[derive(Clone, Default)]

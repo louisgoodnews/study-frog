@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Open the model. Refused, before the weights are read into memory, when no folder is configured or the gate fails.
+Open the model, with the approved hash checked once per app session (DEC-0103). `record` carries the check from an earlier Convert. Any refusal or error clears it, so the next Convert checks again.
 
 ## Notes
 

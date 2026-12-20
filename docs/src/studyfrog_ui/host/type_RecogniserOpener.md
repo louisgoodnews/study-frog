@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Opens the approved handwriting recogniser from the models folder; the application supplies it.
+Opens the approved handwriting recogniser from the models folder; the application supplies it. The verified record is the worker's, kept for the app session, so the weights are checked once per start (DEC-0103).
 
 ## Notes
 

@@ -7,8 +7,7 @@
 
 ## Purpose
 
-Opens the approved model from the models folder, or says why it cannot: no folder is known, or the host has no
-recogniser. The opener itself refuses a missing file or an unapproved hash.
+Opens the approved model from the models folder, or says why it cannot: no folder is known, or the host has no recogniser. The opener itself refuses a missing file or an unapproved hash, and keeps the verified record (DEC-0103).
 
 ## Notes
 

@@ -37,6 +37,8 @@ pub struct Worker {
     pub loader: Option<studyfrog_slm::models::Loader>,
     /// How to open the handwriting recogniser, if the host has one (STORY-0267).
     pub recogniser: Option<crate::host::RecogniserOpener>,
+    /// The approved model's check, kept for the app session; any refusal clears it (DEC-0103).
+    pub verified_model: Option<studyfrog_slm::verified::VerifiedRecord>,
     /// The native folder dialog, if the host has one.
     pub folder_picker: Option<FolderPicker>,
     /// The native file dialog, if the host has one.

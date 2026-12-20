@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- Changed: the handwriting model's weights are read once per Convert, and the approved hash is checked once per app start, then skipped only while the file is unchanged (DEC-0103, `STORY-0267`).
 - Changed: the picture placeholders of Markdown text (missing, loading, outside the vault, unreadable) read their text from the catalogue (`picture-*` keys, English unchanged), and tests pin a backup and restore, and an export and import, that keep a vault's pictures and their references (`EPIC-093`).
 - Changed: inline pictures are decoded to fit 1600 px on the longer side, refused above 24 megapixels from the header, held in one least-recently-used cache of at most 64 MiB, limited to 32 MiB per card, and their CPU copy is dropped after upload (DEC-0102, `EPIC-093`).
 - Changed: the UI state is passed to fewer functions by value: the unused by-value wrappers of the Canvas entry, the setup preview and start, screen navigation, the Exit button, the bulk library update and the notification push are removed, and their in-place versions stay (`EPIC-086`).

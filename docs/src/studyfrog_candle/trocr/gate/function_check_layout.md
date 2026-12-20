@@ -1,13 +1,13 @@
-# `sha256_file`
+# `check_layout`
 
 - **Kind:** function
 - **Crate:** `studyfrog_candle`
-- **Source:** `src/trocr/gate.rs:35`
+- **Source:** `src/trocr/gate.rs:10`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The SHA-256 of a file's bytes, in lower-case hex, read in blocks.
+Checks that every file of the layout is in the model folder. Refuses with the first missing path.
 
 ## Notes
 

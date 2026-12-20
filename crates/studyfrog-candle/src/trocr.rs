@@ -8,15 +8,21 @@ mod gate;
 mod load;
 mod model;
 mod raster;
+mod stat;
+mod verify;
 
 use std::sync::Mutex;
 
 use candle_core::{Device, Tensor};
 use candle_transformers::models::trocr::TrOCRModel;
 use studyfrog_slm::recogniser::{InputLine, RecogniseError, Recogniser};
+use studyfrog_slm::verified::VerifiedRecord;
 
-pub use gate::{check_model, sha256_file};
+use gate::check_layout;
+use model::WEIGHTS_FILE;
+
 pub use model::ModelSpec;
+pub use verify::read_verified;
 
 /// The recogniser's name, recorded with the note.
 pub const TROCR_NAME: &str = "TrOCR German handwritten (fhswf/TrOCR_german_handwritten)";
@@ -35,12 +41,34 @@ fn failed(cause: impl std::fmt::Display) -> RecogniseError {
     RecogniseError::Failed(cause.to_string())
 }
 
-/// Open the model. Refused, before the weights are read into memory, when no folder is configured or the gate fails.
-pub fn trocr_open(spec: Option<&ModelSpec>) -> Result<Trocr, RecogniseError> {
+/// Open the model, with the approved hash checked once per app session (DEC-0103). `record` carries the check from
+/// an earlier Convert. Any refusal or error clears it, so the next Convert checks again.
+pub fn trocr_open(
+    spec: Option<&ModelSpec>,
+    record: &mut Option<VerifiedRecord>,
+) -> Result<Trocr, RecogniseError> {
+    let opened = open_checked(spec, record);
+    if opened.is_err() {
+        *record = None;
+    }
+    opened
+}
+
+/// The steps of [`trocr_open`] in order: the layout, then the one checked read of the weights, then the model built
+/// from those bytes. Refused before any weights are read when no folder is configured or no hash is approved.
+fn open_checked(
+    spec: Option<&ModelSpec>,
+    record: &mut Option<VerifiedRecord>,
+) -> Result<Trocr, RecogniseError> {
     let spec = spec
         .ok_or_else(|| RecogniseError::ModelMissing("no model folder is configured".to_owned()))?;
-    check_model(spec)?;
-    let loaded = load::load(&spec.dir)?;
+    check_layout(spec)?;
+    let approved = spec
+        .sha256
+        .as_deref()
+        .ok_or(RecogniseError::ModelNotApproved)?;
+    let (bytes, _hashed) = verify::read_verified(&spec.dir.join(WEIGHTS_FILE), approved, record)?;
+    let loaded = load::load(&spec.dir, bytes)?;
     Ok(Trocr {
         model: Mutex::new(loaded.model),
         tokenizer: loaded.tokenizer,
