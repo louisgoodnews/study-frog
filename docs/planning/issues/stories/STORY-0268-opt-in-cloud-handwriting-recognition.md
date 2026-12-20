@@ -2,7 +2,7 @@
 id: STORY-0268
 type: story
 title: "Opt-in cloud handwriting recognition under the provider rules"
-status: wont-do
+status: dropped
 resolution: wont-do
 priority: medium
 epic: EPIC-084
