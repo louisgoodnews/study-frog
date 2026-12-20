@@ -3,6 +3,7 @@
 use std::fs;
 use std::path::Path;
 
+use studyfrog_core::prompt_graph::PromptGraph;
 use studyfrog_service::prompts::{PROMPTS, clip, file_name, file_text, prompt_with};
 
 use crate::exec::Worker;
@@ -34,6 +35,12 @@ const EXTENSIONS: [&str; 17] = [
     "txt", "md", "py", "r", "rs", "php", "java", "toml", "html", "xml", "json", "csv", "tsv",
     "cpp", "c", "h", "hpp",
 ];
+
+/// Reads a prompt graph from its TOML file (EPIC-095 slice 5).
+fn read_graph(path: &str) -> Result<PromptGraph, String> {
+    let text = fs::read_to_string(path).map_err(|e| e.to_string())?;
+    studyfrog_config::prompt_graph::parse_prompt_graph(&text).map_err(|e| e.to_string())
+}
 
 /// Read a text file for the assistant, cut to the limit. Nothing leaves this computer here.
 fn read_attachment(path: &str) -> Result<Attachment, String> {
@@ -80,5 +87,6 @@ pub fn run(w: &Worker, effect: PromptsEffect) -> Msg {
         }
         PromptsEffect::Read(path) => run_msg(PromptRunMsg::Read(read_attachment(&path))),
         PromptsEffect::WriteReply(csv) => run_msg(PromptRunMsg::Written(write_reply(&csv))),
+        PromptsEffect::ReadGraph(path) => run_msg(PromptRunMsg::GraphLoaded(read_graph(&path))),
     }
 }

@@ -104,3 +104,16 @@ prompt-graph-no-trigger = The prompt has no trigger, so nothing starts it.
 prompt-graph-unreachable = { $node } is not reached from a trigger, so it would be left out of the prompt.
 prompt-graph-unknown-option = { $node } picks { $option } for { $key }, which the library does not offer.
 prompt-graph-branch-needed = The condition { $node } has no file to check its rule against, and no branch was picked.
+
+# Running a prompt graph from the prompt run (EPIC-095 slice 5).
+graph-run-heading = Run a prompt graph
+graph-run-path-label = Graph file (TOML)
+graph-run-path-hint = /path/to/graph.toml
+graph-run-load = Load graph
+graph-run-load-hint = Reads the graph file. It runs with the file to attach, if there is one.
+graph-run-loaded = Graph: { $name }
+graph-run-branch-needed = No file is attached: choose the branch of the condition { $node }.
+graph-run-branch-first = First branch
+graph-run-branch-second = Second branch
+graph-run-no-path = Choose a graph file first.
+graph-run-no-graph = Load a graph first.

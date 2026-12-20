@@ -58,6 +58,7 @@ pub(in super::super) fn section(state: &State, ui: &mut egui::Ui, out: &mut Vec<
     );
     ui.label(RichText::new("Uses the connection chosen on the Connections tab. The file is read here; you see exactly what would be sent and nothing is sent until you press Send.").color(palette_of(ui).text_weak));
     pickers(run, ui, out);
+    super::graph::controls(state, ui, out);
     if let Some(e) = &run.error {
         ui.colored_label(ui.visuals().error_fg_color, e);
     }

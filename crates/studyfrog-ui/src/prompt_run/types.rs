@@ -1,6 +1,9 @@
 //! The messages and state of a prompt run, and the file it attaches.
 
+use std::collections::BTreeMap;
+
 use studyfrog_agent::provider::{Message, Role};
+use studyfrog_core::prompt_graph::PromptGraph;
 
 /// The most answers to the assistant's questions before the run only offers writing the file (DEC-0083).
 pub const MAX_TURNS: usize = 5;
@@ -29,6 +32,14 @@ pub struct PromptRun {
     pub error: Option<String>,
     /// The answer being written to the assistant's questions.
     pub draft: String,
+    /// The graph to run, when a graph runs instead of a library prompt (EPIC-095 slice 5).
+    pub graph: Option<PromptGraph>,
+    /// The path of the graph file to load.
+    pub graph_path: String,
+    /// The branch picked for each condition, by node id: 0 for the first port, 1 for the second.
+    pub branches: BTreeMap<String, usize>,
+    /// The condition that needs a branch picked, because no file is attached.
+    pub branch_ask: Option<String>,
 }
 
 impl PromptRun {
@@ -75,4 +86,12 @@ pub enum PromptRunMsg {
     Answer,
     /// Show a request to write the file now, to be sent after Send.
     WriteNow,
+    /// The graph file's path was edited.
+    GraphPath(String),
+    /// Read the graph file at the path.
+    LoadGraph,
+    /// The graph file was read, or it failed.
+    GraphLoaded(Result<PromptGraph, String>),
+    /// The branch picked for the condition asked for: 0 or 1.
+    Branch(usize),
 }
