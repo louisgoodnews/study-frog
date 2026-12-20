@@ -2,7 +2,7 @@
 
 use super::*;
 use crate::model::ui_language::{label, label_args};
-use crate::prompt_run::{MAX_TURNS, PromptRunMsg};
+use crate::prompt_run::{MAX_TURNS, PromptRunMsg, turns};
 use crate::view::widgets::text_field;
 
 /// Draws the assistant's questions, the answer box and "Write the file now".
@@ -16,7 +16,7 @@ pub(in super::super) fn questions(
     let lang = &state.lang;
     ui.label(RichText::new(label(lang, "agent-ask-heading")).strong());
     text_box(text, ui);
-    let left = MAX_TURNS.saturating_sub(run.turns());
+    let left = MAX_TURNS.saturating_sub(turns(run));
     if left > 0 {
         let answer_label = label(lang, "agent-ask-answer-label");
         let placeholder = label(lang, "agent-ask-answer-placeholder");

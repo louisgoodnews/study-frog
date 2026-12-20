@@ -17,21 +17,20 @@ pub use compile::{blank, edge, graph, no_pick, node};
 /// A folder under the system temporary folder, named for the test, removed when the value is dropped.
 pub struct TempDir(pub PathBuf);
 
-impl TempDir {
-    pub fn new(label: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!(
-            "studyfrog-prompt-store-{label}-{}",
-            std::process::id()
-        ));
-        let _ = fs::remove_dir_all(&dir);
-        fs::create_dir_all(&dir).unwrap();
-        Self(dir)
-    }
+/// A new temporary folder for `label`, created empty; any earlier folder of that name is removed first.
+pub fn temp_dir(label: &str) -> TempDir {
+    let dir = std::env::temp_dir().join(format!(
+        "studyfrog-prompt-store-{label}-{}",
+        std::process::id()
+    ));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).unwrap();
+    TempDir(dir)
+}
 
-    /// The saved prompts folder inside the temporary folder (created on the first save).
-    pub fn prompts(&self) -> PathBuf {
-        self.0.join("prompts")
-    }
+/// The saved prompts folder inside `t` (created on the first save).
+pub fn prompts_dir(t: &TempDir) -> PathBuf {
+    t.0.join("prompts")
 }
 
 impl Drop for TempDir {
