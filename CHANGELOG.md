@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: the Builder removes a selected node (with its edges and spot) or edge, by the Delete key or button, and undoes the last change (add, move, connect or remove, up to 50) by the Undo button or Ctrl+Z; a removal that leaves no trigger shows a notice (`studyfrog-ui` `prompt_edit`, `studyfrog-core` `prompt_graph::edit`; `EPIC-095`, removal and undo).
 - Added: a prompt graph is saved as `<name>.toml` in the application home's `prompts/` folder, and can be opened, listed, renamed, deleted and exported as a `.md` file on request; saving normalises blank text and refuses built-in prompt names (`studyfrog-service` `prompt_store`, `prompt_export`; `EPIC-095`, slice 6).
 - Added: `scripts/measure/stack_peak.py` runs a debug binary on a 1 MB main-thread stack (PE reserve checked on Windows) and reports peak depth per screen from temporary `STACK-MARK` lines, for the TASK-0343 measurement (dev tooling).
 - Added: `scripts/measure/size_mem.py` measures the binary size and start-up peak memory with and without the script fonts from two prebuilt binaries, with a machine description (`TASK-0386`).

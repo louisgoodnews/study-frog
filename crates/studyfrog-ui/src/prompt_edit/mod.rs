@@ -1,14 +1,16 @@
-//! Editing the prompt graph of the Builder (EPIC-095 slice 4): add, move and connect nodes. The reducer (`reduce`) is pure;
-//! `update` applies one message to the state, and keeps the edited graph in the run section.
+//! Editing the prompt graph of the Builder (EPIC-095 slice 4 and removal): add, move, connect, remove, select and undo.
+//! The reducer (`reduce`) is pure; `update` applies one message to the state, and keeps the edited graph in the run section.
 
 mod reduce;
 mod types;
+mod undo;
 
 #[cfg(test)]
 mod tests;
 
 pub use reduce::reduce;
-pub use types::{EditMsg, EditView, Model, Spot};
+pub use types::{EditMsg, EditView, Model, Notice, Selection, Spot};
+pub use undo::can_undo;
 
 use crate::effect::Effect;
 use crate::state::State;

@@ -206,3 +206,24 @@ Built, not compiled or run (DEC-0087; the gate and the tests are for the build w
   connection; dragging backwards from an input is not accepted. The Builder edits only the loaded graph.
 - Open: the Builder's labels are English only; the other locales fall back. The English text of `graph-canvas-hint` changed
   (no longer "read only"), so its translations are stale until they are updated.
+
+### Removal and undo (AGT-271, branch `task/epic-095-removal-undo`)
+
+Built, not compiled or run (the no-build rule for this wave; the gate and the tests are for the build wave):
+
+- Remove: a selected node goes with every edge that touches it and its spot; a selected edge goes alone. Both are removed by the
+  Delete key or the Delete button. A removal that leaves the graph with no trigger shows a notice (`Notice::NoTrigger`,
+  `graph-edit-no-trigger`), not an error; the graph can still be saved as a draft.
+- Select: a click on a node title or on an edge line selects it (`view/prompt_builder/select.rs`, pure). A selection is not a
+  change and is not undone. Removing the selected item clears the selection.
+- Undo: the undo history is in `EditView.history` (`prompt_edit/undo.rs`), at most 50 states, oldest dropped first. Each accepted
+  change that changed the graph or a spot records the state before it; a refused change records nothing. Undo restores the
+  graph and the spots, and clears the selection, the error and the notice. Undo is the Undo button or Ctrl+Z. No redo.
+- Core: `prompt_graph::edit::remove_node` and `remove_edge` (each returns whether it removed anything).
+- Reducer tests: `prompt_edit/tests/remove.rs` and `prompt_edit/tests/undo.rs` (remove a node with its edges; remove an edge;
+  a notice, not an error, when the last trigger goes; unknown node changes nothing; undo after add, move, connect, remove node
+  and remove edge; a refused connect records nothing; undo with an empty history; the history is bounded at 50).
+- Positions: the spots are read and written as before (`EditView.spots`); the position storage is for AGT-272 to change, and
+  undo snapshots `spots` as they are now.
+- Open: the labels are English only (the other locales fall back). Redo is not in this slice. The Builder still edits only
+  the loaded graph.

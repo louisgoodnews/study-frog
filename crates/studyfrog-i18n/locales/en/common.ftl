@@ -141,3 +141,7 @@ graph-edit-source-blank = Own text
 graph-edit-blank-hint = Type the text of the node
 graph-edit-hint = Drag a title to move a node. Drag from an output dot to an input dot to connect them.
 graph-edit-refused = The change was not made. { $why }
+graph-edit-delete = Delete the selection
+graph-edit-undo = Undo
+graph-edit-select-hint = Click a node or an edge to select it. Delete removes the selection; Ctrl+Z undoes the last change.
+graph-edit-no-trigger = The graph has no trigger, so it cannot run until one is added. It can still be saved as a draft.

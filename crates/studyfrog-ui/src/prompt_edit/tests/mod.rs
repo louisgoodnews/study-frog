@@ -8,6 +8,8 @@ use studyfrog_core::prompt_graph::{Node, NodeKind, NodeSource, PromptGraph, Sour
 use super::{EditMsg, Model, reduce};
 
 mod connect;
+mod remove;
+mod undo;
 
 /// The content a node of this kind gets in the tests: a rule for a condition, empty text otherwise.
 fn content(kind: NodeKind) -> NodeSource {

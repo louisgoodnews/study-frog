@@ -9,12 +9,14 @@ use studyfrog_core::prompt_graph::{PromptGraph, ports_of};
 use super::drag::{Drag, finish, start, track};
 use super::hit::{hit, points, port_at};
 use super::layout::{initial_pan, positions};
+use super::mark::mark;
 use super::paint::paint;
+use super::select::select_at;
 use crate::canvas_types::{CanvasTransform, screen_to_world, world_to_screen};
 use crate::canvas_ui::{apply_pan, apply_zoom_at};
 use crate::model::ui_language::LangState;
 use crate::msg::Msg;
-use crate::prompt_edit::Spot;
+use crate::prompt_edit::{EditMsg, Selection, Spot};
 use crate::prompts_ui::PromptsMsg;
 
 /// Shows the graph on a canvas that fills the rest of the space, and keeps the pan, the zoom and any drag in progress.
@@ -23,9 +25,10 @@ pub fn show(
     lang: &LangState,
     graph: &PromptGraph,
     spots: &BTreeMap<String, Spot>,
+    selection: Option<&Selection>,
     out: &mut Vec<Msg>,
 ) {
-    let (rect, response) = ui.allocate_exact_size(ui.available_size(), Sense::drag());
+    let (rect, response) = ui.allocate_exact_size(ui.available_size(), Sense::click_and_drag());
     let center = (rect.center().x, rect.center().y);
     let id = ui.id().with("prompt_builder_transform");
     let mut tx = ui
@@ -66,6 +69,11 @@ pub fn show(
         }
         drag = Drag::Idle;
     }
+    if response.clicked() {
+        let press = response.interact_pointer_pos().map(|p| to_world(&tx, p, center));
+        let sel = press.and_then(|w| select_at(graph, &at, w));
+        out.push(Msg::Prompts(PromptsMsg::Edit(EditMsg::Select(sel))));
+    }
     if let Drag::Move {
         id: node_id,
         origin,
@@ -82,6 +90,7 @@ pub fn show(
         d.insert_temp(drag_id, drag.clone());
     });
     paint(ui, rect, lang, graph, &at, &tx);
+    mark(ui, graph, &at, &tx, center, selection);
     link_preview(ui, graph, &at, &tx, center, &drag);
 }
 
