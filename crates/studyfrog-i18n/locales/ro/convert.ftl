@@ -6,3 +6,11 @@ convert-to-card-hint = Prezintă această întrebare ca un card: întoarceți ca
 fit-heading = Potrivirea formatului
 fit-hint = Primele încercări până acum, pe format, pentru acest element. Acuratețea se afișează după ce un format are suficiente prime încercări notate.
 fit-none = Încă nu există prime încercări notate pentru acest element.
+
+convert-handwriting-reading = Modelul citește scrisul de mână. Textul apare aici când este gata.
+convert-handwriting-read = Modelul a citit acest text. Verificați-l cu scrisul de mână înainte de a apăsa Salvează.
+convert-handwriting-kept = Modelul a citit text, dar ați scris deja ceva, așa că textul dvs. este păstrat.
+convert-handwriting-blank = Modelul nu a citit text pe această pagină. Scrieți textul în schimb.
+convert-handwriting-no-model = Modelul pentru scrisul de mână nu este instalat. Scrieți textul în schimb.
+convert-handwriting-not-approved = Modelul pentru scrisul de mână nu este aprobat pentru utilizare. Scrieți textul în schimb.
+convert-handwriting-failed = Modelul nu a putut citi această pagină. Scrieți textul în schimb.
