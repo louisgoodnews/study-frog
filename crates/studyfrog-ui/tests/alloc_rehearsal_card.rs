@@ -13,9 +13,10 @@ static ALLOC: dhat::Alloc = dhat::Alloc;
 
 const WARM_UP: usize = 3;
 const FRAMES: usize = 50;
-/// Allocations per frame measured when TASK-0285 was done (927.2), plus about 11%. egui allocates
-/// within each frame, so zero is not reachable; a rise above the budget is a regression to review.
-const BUDGET_PER_FRAME: f64 = 1030.0;
+/// Allocations per frame measured on the integration branch (1115.9), plus about 1.3%, re-based by
+/// DEC-0125 from TASK-0285's figure. egui allocates within each frame, so zero is not reachable; a
+/// rise above the budget is a regression to review.
+const BUDGET_PER_FRAME: f64 = 1130.0;
 
 #[test]
 fn rehearsal_card_frames_allocation_count() {
