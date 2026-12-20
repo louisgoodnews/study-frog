@@ -65,6 +65,24 @@ Open.
 
 - **2026-12-01 research note (`STORY-0263`, `docs/research/pdf-ink-and-recognition.md`, status `review`).** Recommends a separate stroke sidecar `name.pdf.ink.toml` (owner to confirm). No local recogniser is chosen: CPU time and German and English accuracy are unmeasured, and the note lists them as blocking. Unblocks on merge to main: `STORY-0264` (stroke schema) and `STORY-0265` (gated only by the merge). Subsequently (`2026-12-02`, `DEC-0007`–`DEC-0012`): `STORY-0264`, `STORY-0265`, and `STORY-0266` are `done`; `STORY-0267` Step 1 is `review` while Step 2 recognition awaits owner samples, error threshold, and recogniser measurement; `STORY-0268` stays `backlog` waiting on `STORY-0267` and owner provider/localhost decisions.
 
+- **2026-12-20 first vertical slice (AGT-238, branch `task/epic-084-pdf-editor`, code-only, not built, DEC-0087).** Audit of main:
+  the path from ink to the recogniser boundary is already on main. Write mode, touch (`view/pdf_touch`, `pdf_write_touch`),
+  the stroke sidecar (`service/pdf_ink.rs`), line grouping and `convert_page` / `convert_selection`
+  (`service/pdf_recognise.rs`), and the `Recogniser` trait (`slm/recogniser.rs`) all exist. The candle TrOCR opener
+  `trocr_open` exists but no app code calls it. The review (`ui/pdf_ui/review.rs`) saves typed text only.
+  Missing link: no Convert action calls `convert_page` with a real recogniser, which is STORY-0267 Step 2, owned by
+  AGT-229 (in progress). This agent does not touch it (CONTRACT section 10). No code change in this slice.
+  Remaining split, in order, for the coordinator to deploy:
+  1. **STORY-0267 Step 2 (owner, AGT-229):** `Recognise` effect: worker runs `trocr_open` then `convert_page`, fills the
+     review text, keeps manual entry as fallback. Needs the model folder and approved SHA-256 (owner); until then it
+     returns `ModelMissing` / `ModelNotApproved` and the UI shows the manual path.
+  2. **STORY-0267 Step 3:** review shows the Markdown per line with the strokes' page in the note, then Save (already
+     exists as typed-text review). Covers epic criterion 2.
+  3. **EPIC-084 pinch and pan check (small):** confirm `view/pdf_touch` gestures meet criterion 3 on a touch screen,
+     by a measured run, not only by code reading.
+  4. **STORY-0268:** opt-in cloud recogniser under ADR 0009, after owner provider and localhost decisions (criterion 4).
+  5. **Closing:** owner marks criteria 1 to 5 against the built result; epic `done` only after that.
+
 ### Design Notes
 
 - The PDF file is never modified; annotations live beside it.
