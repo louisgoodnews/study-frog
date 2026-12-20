@@ -35,6 +35,7 @@ fn items_reference_their_stack_and_live_in_separate_arenas() {
         reversible: false,
         front: "Capital of France?".into(),
         back: "Paris".into(),
+        hint: String::new(),
     };
     let question = Question {
         meta: meta(3, "Explain FSRS"),
@@ -44,6 +45,7 @@ fn items_reference_their_stack_and_live_in_separate_arenas() {
         accepted: Vec::new(),
         rubric: Vec::new(),
         min_score: DEFAULT_MIN_SCORE,
+        hint: String::new(),
     };
     let card_idx = arena_push(&mut lib.cards, card.clone()).unwrap();
     arena_push(&mut lib.questions, question).unwrap();

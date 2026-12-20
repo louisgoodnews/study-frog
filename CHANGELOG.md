@@ -42,6 +42,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ### Added
 - Added: log files can roll over by size, at 5 MiB, keeping the configured number of files (`<prefix>.log`, `<prefix>.log.1`, ...), next to the time rotations (`GAP-001`, DEC-0089).
 - Added: a card or question can carry an optional Markdown hint, entered in the editor's Hint area and saved in the file as a `hint` block; an item without one is unchanged. Rehearsal, the rating step and the reports are not done yet (`STORY-0326`).
+- Added: the create dialog takes an optional hint for a card or question and saves it with the item; the hint is read into the card and question items for rehearsal. Rehearsal, the rating step and the reports are not done yet (`STORY-0326`).
 - Added: the question prompts have an `intake` choice (Write now by default; Ask first gives the orientation questions, `STORY-0333`). In a prompt run the assistant's questions are shown with an answer box, the answers are sent back after review, and "Write the file now" stops the questions (at most five answers, `STORY-0333`).
 - Added: the question prompts for single-choice and multiple-select questions, with a seven-column CSV layout (`answer_type`) that the importer reads as questions of that type (`STORY-0328`). The interactive intake is `STORY-0333`.
 - Added: `studyfrog ctl appearance language TAG|auto` sets the interface language of the running window and saves it; the picker names the 33 catalogue languages in their own names (`STORY-0332`).

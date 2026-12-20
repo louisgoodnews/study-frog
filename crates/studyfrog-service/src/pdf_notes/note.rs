@@ -78,6 +78,7 @@ pub fn note_from_pdf(
     let text = format!("From {name}, {pages}.\n\n{body}{images}");
     let source = source_of(req.pdf, first);
     let item = NewItem {
+        hint: "",
         answer_type: None,
         kind: NewKind::Note,
         title: &title,

@@ -40,6 +40,7 @@ pub(crate) fn create_effect(f: &CreateForm) -> EffectImport {
         title: f.title.trim().to_owned(),
         text,
         answer: answer_of(f),
+        hint: f.hint.clone(),
         tags: tags_of(&f.tags),
         parent: f.parent.clone(),
         also_in: f.also_in.clone(),

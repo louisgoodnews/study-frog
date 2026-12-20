@@ -62,6 +62,7 @@ pub fn import(w: &mut Worker, e: EffectImport, now_ns: i64) -> Vec<Msg> {
             title,
             text,
             answer,
+            hint,
             tags,
             parent,
             also_in,
@@ -71,7 +72,7 @@ pub fn import(w: &mut Worker, e: EffectImport, now_ns: i64) -> Vec<Msg> {
         } => exec_import::create_item(
             w,
             kind,
-            [&title, &text, &answer],
+            [&title, &text, &answer, &hint],
             (&tags, parent.as_deref(), also_in.as_deref(), due.as_ref()),
             (choices.0, choices.1, answer_type),
             now_ns,

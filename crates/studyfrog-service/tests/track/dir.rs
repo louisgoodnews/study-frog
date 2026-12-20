@@ -27,6 +27,7 @@ pub(super) fn vault(label: &str) -> (Dir, VaultSession) {
 
 pub(super) fn item<'a>(kind: NewKind, title: &'a str, parent: Option<&'a str>) -> NewItem<'a> {
     NewItem {
+        hint: "",
         answer_type: None,
         source: None,
         kind,

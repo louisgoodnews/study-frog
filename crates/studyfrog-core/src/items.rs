@@ -33,6 +33,8 @@ pub struct Card {
     pub front: String,
     /// Answer side.
     pub back: String,
+    /// The optional hint, Markdown; empty when the card has none (STORY-0326).
+    pub hint: String,
 }
 
 /// Prompt with a reference answer, graded by the SLM.
@@ -52,6 +54,8 @@ pub struct Question {
     pub rubric: Vec<String>,
     /// The `min_score` key, resolved to [`DEFAULT_MIN_SCORE`] when absent.
     pub min_score: f32,
+    /// The optional hint, Markdown; empty when the question has none (STORY-0326).
+    pub hint: String,
 }
 
 /// Default `min_score` from the markdown schema.

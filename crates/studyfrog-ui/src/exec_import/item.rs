@@ -22,7 +22,7 @@ type ItemOpts<'a> = (
 pub fn create_item(
     w: &mut Worker,
     kind: NewKind,
-    [title, text, answer]: [&str; 3],
+    [title, text, answer, hint]: [&str; 4],
     (tags, parent, also_in, due): ItemOpts<'_>,
     (priority, difficulty, answer_type): (
         Option<studyfrog_core::priority::Priority>,
@@ -41,6 +41,7 @@ pub fn create_item(
         title,
         text,
         answer,
+        hint,
         tags,
         parent,
         priority,

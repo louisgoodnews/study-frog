@@ -22,6 +22,7 @@ fn card() -> Card {
         reversible: true,
         front: "Capital of France?".into(),
         back: "Paris".into(),
+        hint: "Think of the country's capital city.".into(),
     }
 }
 
@@ -34,6 +35,7 @@ fn question() -> Question {
         accepted: vec!["Paris, France".into()],
         rubric: vec!["names the city".into()],
         min_score: 0.9,
+        hint: "Think of the country's capital city.".into(),
     }
 }
 

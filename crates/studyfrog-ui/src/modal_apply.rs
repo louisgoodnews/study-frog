@@ -68,6 +68,7 @@ pub(crate) fn apply(state: &mut State, msg: ModalMsg) -> Vec<Effect> {
                     Field::Title => f.title = text,
                     Field::Text => f.text = text,
                     Field::Answer => f.answer = text,
+                    Field::Hint => f.hint = text,
                     Field::Tags => f.tags = text,
                     Field::Due => f.due = text,
                 }

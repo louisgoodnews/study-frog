@@ -39,6 +39,8 @@ pub struct NewItem<'a> {
     pub also_in: Option<&'a str>,
     /// For a question: `open`, `single` or `multiple`, written as the `answer_type` key; `None` writes none.
     pub answer_type: Option<&'a str>,
+    /// The optional hint of a card or question, Markdown; empty writes none (STORY-0326).
+    pub hint: &'a str,
 }
 
 /// What was created.

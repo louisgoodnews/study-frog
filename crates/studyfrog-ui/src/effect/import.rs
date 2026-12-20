@@ -31,6 +31,8 @@ pub enum EffectImport {
         text: String,
         /// Back or reference answer.
         answer: String,
+        /// The hint of a card or question (empty: none).
+        hint: String,
         /// Tags.
         tags: Vec<String>,
         /// The stack it goes into.

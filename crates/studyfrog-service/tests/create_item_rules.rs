@@ -38,6 +38,7 @@ fn item(
     parent: Option<&'static str>,
 ) -> NewItem<'static> {
     NewItem {
+        hint: "",
         answer_type: None,
         source: None,
         kind,

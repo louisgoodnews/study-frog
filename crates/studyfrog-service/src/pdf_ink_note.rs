@@ -53,6 +53,7 @@ pub fn note_from_ink(
     let body = format!("From {name}, page {page}.\n\n{text}");
     let source = source_of(req.pdf, req.page);
     let item = NewItem {
+        hint: "",
         answer_type: None,
         kind: NewKind::Note,
         title: &title,

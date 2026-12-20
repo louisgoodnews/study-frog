@@ -63,3 +63,11 @@ pub(super) fn with_choices(doc: Doc, item: &NewItem<'_>) -> Doc {
         None => doc,
     }
 }
+
+/// The document with the hint the user wrote, when the item is a card or a question (STORY-0326).
+pub(super) fn with_item_hint(doc: Doc, item: &NewItem<'_>) -> Doc {
+    match item.kind {
+        NewKind::Card | NewKind::Question => studyfrog_md::hint::with_hint(&doc, item.hint),
+        _ => doc,
+    }
+}

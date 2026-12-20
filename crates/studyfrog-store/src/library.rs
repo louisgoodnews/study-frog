@@ -11,6 +11,7 @@ use studyfrog_core::settings::StackSettings;
 use studyfrog_core::stack::Stack;
 use studyfrog_core::uid::Uid;
 use studyfrog_md::doc::{CardDoc, Doc, NoteDoc, QuestionDoc, StackDoc};
+use studyfrog_md::hint::hint_of;
 
 use crate::scan::Scan;
 
@@ -87,20 +88,21 @@ fn push_note(lib: &mut Library, d: &NoteDoc, stack: Idx<Stack>) {
     let _ = arena_push(&mut lib.notes, note);
 }
 
-/// Adds a card document to the library under its stack.
-fn push_card(lib: &mut Library, d: &CardDoc, stack: Idx<Stack>) {
+/// Adds a card document to the library under its stack, with the hint the document holds (STORY-0326).
+fn push_card(lib: &mut Library, d: &CardDoc, stack: Idx<Stack>, hint: String) {
     let card = Card {
         meta: d.meta.clone(),
         stack,
         reversible: d.reversible,
         front: d.front.clone(),
         back: d.back.clone(),
+        hint,
     };
     let _ = arena_push(&mut lib.cards, card);
 }
 
-/// Adds a question document to the library under its stack.
-fn push_question(lib: &mut Library, d: &QuestionDoc, stack: Idx<Stack>) {
+/// Adds a question document to the library under its stack, with the hint the document holds (STORY-0326).
+fn push_question(lib: &mut Library, d: &QuestionDoc, stack: Idx<Stack>, hint: String) {
     let question = Question {
         meta: d.meta.clone(),
         stack,
@@ -109,6 +111,7 @@ fn push_question(lib: &mut Library, d: &QuestionDoc, stack: Idx<Stack>) {
         accepted: d.accepted.clone(),
         rubric: d.rubric.clone(),
         min_score: d.min_score,
+        hint,
     };
     let _ = arena_push(&mut lib.questions, question);
 }
@@ -126,8 +129,8 @@ pub fn build_library(scan: &Scan) -> Library {
         match doc {
             Doc::Stack(_) => {}
             Doc::Note(d) => push_note(&mut lib, d, stack),
-            Doc::Card(d) => push_card(&mut lib, d, stack),
-            Doc::Question(d) => push_question(&mut lib, d, stack),
+            Doc::Card(d) => push_card(&mut lib, d, stack, hint_of(doc)),
+            Doc::Question(d) => push_question(&mut lib, d, stack, hint_of(doc)),
             Doc::Diary(_) => {}
         }
     }

@@ -48,6 +48,7 @@ pub fn item_from_pdf(
     }
     let source = source_of(req.pdf, req.page);
     let item = NewItem {
+        hint: "",
         answer_type: None,
         kind: req.kind,
         title: "",

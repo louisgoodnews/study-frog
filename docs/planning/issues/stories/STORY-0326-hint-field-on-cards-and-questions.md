@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [items, rehearsal, ui, store, report, familiarity]
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-20
 ---
 
 # STORY-0326: Hint field on cards and questions, shown in a collapsible during rehearsal and recorded
@@ -79,6 +79,14 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
   unchanged. The edit dialog has a third area, labelled through the catalogue (`common-hint-label`). Criteria 1 and 2
   are done at the file and edit level. Not done yet: the create dialog, core `Card`/`Question` fields, rehearsal,
   rating, familiarity, reports and the control protocol. Not built or tested (DEC-0087).
+- 2026-12-20 (AGT-210, slice 2): criterion 1 is implemented at the create level. The create dialog has a hint
+  area for cards and questions (`ModalMsg::Edit(Field::Hint)`, `common-hint-label`); `EffectImport::CreateItem`
+  carries the hint; `NewItem.hint` is written by `create_more::build::with_item_hint` for cards and questions only.
+  `Card.hint` and `Question.hint` (studyfrog-core `items.rs`) are filled from `studyfrog_md::hint::hint_of` by the
+  store's `build_library` (`studyfrog-store/src/library.rs`), and `convert.rs` carries the hint across a conversion.
+  Tests added (not run, DEC-0087): `studyfrog-service/tests/create_hint.rs`. Still open: the store round-trip test
+  and the view check of criterion 1. Not done: criterion 3 onward (rehearsal collapsible, hint event, rating,
+  familiarity, reports, control protocol). Not built or tested (DEC-0087).
 - Scope: cards (`Card`) and questions (`Question`) in `studyfrog-core` `items.rs`; notes are out of scope unless the
   owner says otherwise. Cloze hints (`{{c1::answer::hint}}`, EPIC-035) are a separate, inline mechanism and stay
   as they are.

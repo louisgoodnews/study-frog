@@ -101,6 +101,7 @@ fn a_cloze_card_needs_no_back_and_its_title_gives_nothing_away() {
     let dir = gapped("cloze-create");
     let mut s = open(&dir);
     let item = NewItem {
+        hint: "",
         answer_type: None,
         kind: NewKind::Card,
         title: "",
@@ -125,6 +126,7 @@ fn a_cloze_card_needs_no_back_and_its_title_gives_nothing_away() {
         "the syntax is kept as written: {text}"
     );
     let plain = NewItem {
+        hint: "",
         answer_type: None,
         text: "no gaps",
         ..item

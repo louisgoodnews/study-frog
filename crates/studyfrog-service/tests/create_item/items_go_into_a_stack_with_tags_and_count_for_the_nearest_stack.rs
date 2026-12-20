@@ -12,6 +12,7 @@ pub(super) fn items_go_into_a_stack_with_tags_and_count_for_the_nearest_stack() 
     .unwrap();
     let tags = vec!["geo".to_owned(), "easy".to_owned()];
     let card = NewItem {
+        hint: "",
         answer_type: None,
         source: None,
         tags: &tags,

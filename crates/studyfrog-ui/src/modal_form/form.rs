@@ -33,6 +33,7 @@ pub(crate) fn form_new(state: &State, kind: Option<NewKind>) -> CreateForm {
         title: String::new(),
         text: String::new(),
         answer: String::new(),
+        hint: String::new(),
         tags: String::new(),
         parent: default_parent(state),
         also_in: None,

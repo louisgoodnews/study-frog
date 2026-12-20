@@ -53,6 +53,26 @@ pub(in super::super) fn fields(
     }
 }
 
+/// Draws the hint editor of a card or question (STORY-0326), labelled through the catalogue; sends the edit when it changes.
+pub(in super::super) fn hint_editor(
+    state: &State,
+    f: &CreateForm,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
+    if !matches!(f.kind, NewKind::Card | NewKind::Question) {
+        return;
+    }
+    ui.add_space(6.0);
+    let label = crate::model::ui_language::label(&state.lang, "common-hint-label");
+    let edited = super::super::modal_size::modal_card(ui, |ui| {
+        md_editor(ui, &label, &f.hint, (3, Mode::Write), None, out)
+    });
+    if let Some(t) = edited {
+        send(out, ModalMsg::Edit(Field::Hint, t));
+    }
+}
+
 /// The note under the answer when it is too long for the format, and which format suits it better (DEC-0078).
 pub(in super::super) fn long_hint(state: &State, f: &CreateForm, ui: &mut egui::Ui) {
     let format = match f.kind {
@@ -118,6 +138,7 @@ pub fn create(state: &State, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Ms
         .show(ui, |ui| {
             title_field(f, ui, out);
             editors(f, ui, out);
+            hint_editor(state, f, ui, out);
             long_hint(state, f, ui);
             fields(state, f, ui, out);
         });

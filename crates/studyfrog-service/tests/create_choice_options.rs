@@ -18,6 +18,7 @@ fn options_disagree_with_open_text_and_a_single_choice_needs_exactly_one_correct
     let open = "Q\n\n- [x] a\n- [ ] b";
     // Open text needs a reference answer, so the option lines are the only thing that can disagree here.
     let q = NewItem {
+        hint: "",
         answer: "a",
         ..item(NewKind::Question, "o", open, Some("open"), Some("french"))
     };

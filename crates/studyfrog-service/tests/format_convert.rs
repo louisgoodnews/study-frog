@@ -27,6 +27,7 @@ fn card() -> Card {
         reversible: false,
         front: "What is an anion?".into(),
         back: "A negative ion".into(),
+        hint: String::new(),
     }
 }
 

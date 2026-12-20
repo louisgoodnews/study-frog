@@ -50,6 +50,8 @@ pub struct CreateForm {
     pub text: String,
     /// Back or reference answer.
     pub answer: String,
+    /// The optional hint of a card or question, Markdown (STORY-0326).
+    pub hint: String,
     /// Tags, comma separated.
     pub tags: String,
     /// The stack it goes into (vault-relative folder).
@@ -91,6 +93,8 @@ pub enum Field {
     Text,
     /// The second text.
     Answer,
+    /// The hint of a card or question (STORY-0326).
+    Hint,
     /// The tags.
     Tags,
     /// The due date.

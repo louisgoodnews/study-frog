@@ -36,6 +36,7 @@ pub fn card_to_question(card: Card, fields: QuestionFields) -> Question {
         accepted: fields.accepted,
         rubric: fields.rubric,
         min_score: fields.min_score,
+        hint: card.hint,
     }
 }
 
@@ -53,6 +54,7 @@ pub fn question_to_card(question: Question) -> (Card, QuestionFields) {
         reversible: false,
         front: question.prompt,
         back: question.reference,
+        hint: question.hint,
     };
     (card, fields)
 }

@@ -14,7 +14,7 @@ use crate::create::{
 use crate::create_choice::answer_type_agrees;
 use crate::session::{ServiceError, VaultInfo, VaultSession};
 
-use super::build::{doc_of, with_choices};
+use super::build::{doc_of, with_choices, with_item_hint};
 use super::checks::{parent_dir, title_of};
 use super::types::{Created, NewItem, NewKind};
 
@@ -40,7 +40,10 @@ pub fn create_item(
         None => session.root.clone(),
     };
     let doc = with_extra(
-        &with_choices(with_new_defaults(doc_of(item, &title, ids)?), item),
+        &with_item_hint(
+            with_choices(with_new_defaults(doc_of(item, &title, ids)?), item),
+            item,
+        ),
         "source",
         item.source.map(|s| format!("\"{s}\"")).as_deref(),
     );

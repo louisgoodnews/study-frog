@@ -35,6 +35,7 @@ pub(super) fn item<'a>(
     priority: Option<Priority>,
 ) -> NewItem<'a> {
     NewItem {
+        hint: "",
         answer_type: None,
         source: None,
         kind,
