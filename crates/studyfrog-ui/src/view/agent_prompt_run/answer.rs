@@ -71,7 +71,7 @@ pub(in super::super) fn section(state: &State, ui: &mut egui::Ui, out: &mut Vec<
         review(state, messages, ui, out);
     } else if let Some(text) = &run.reply {
         if is_question(text) {
-            questions(run, text, ui, out);
+            questions(state, text, ui, out);
         } else {
             answer(text, ui, out);
         }
