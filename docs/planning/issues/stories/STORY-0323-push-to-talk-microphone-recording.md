@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, audio]
 estimate: 5
 created: 2026-12-05
-updated: 2026-12-08
+updated: 2026-12-20
 ---
 
 # STORY-0323: Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter
@@ -89,3 +89,17 @@ resampling and WAV writer are ours. Rejected: `rodio` (playback only), `hound` (
 
 - **Machine checks (2026-12-08, Windows, through the control protocol):** the record reply now reports the recording's level (samples, peak, RMS). An 11 s hold captured silence (181,440 samples, peak 7), so the capture check is not yet a pass. Not run: release within 0.1 s writes no file; microphone privacy off gives a `Device` error. Record: docs/manual-checks/speech-machine-checks-2026-12-08.md. Status stays in-progress.
 - **Capture with signal (2026-12-08, later):** with Stereo Mix as the default input, the same 10 s clip was recorded through the app: 175,840 samples, peak 29079, RMS 7535, so the capture is no longer silent. The default was restored to the Microphone Array afterwards. Still open: the spoken-words check on the reference machine, release within 0.1 s, and the microphone privacy-off check. Status stays in-progress.
+
+## Progress (2026-12-20, AGT-211, worktree `story-0323-mic-recording`)
+
+- **Code state:** the recorder is already on `main` (commit `5f55adbb`, with its CHANGELOG line under Unreleased). This pass
+  checked each criterion by reading the code and made no code change: `record_wav.rs` writes 16 kHz mono 16-bit PCM;
+  `record_format.rs` keeps the 0.2 s (3,200-sample) rule; `record_background.rs` runs on its own thread; `record_error.rs`
+  and `ptt_mic.rs` return error values, not panics; `tests/record_wav_format.rs` and `tests/record_discard.rs` cover the
+  header, samples, 48 kHz input and the no-device and denied-device values. Build and test were not run (DEC-0087).
+- **Open, hardware only:** the device-capture criterion stays unticked until the owner's manual checks on the reference
+  machine (spoken words, release within 0.1 s, microphone privacy off) are recorded, as in the notes above.
+- **Gap found, not fixed here:** the user-visible error strings are English literals, not catalogue keys. They are
+  `RecordError`'s `Display` in `record_error.rs`, and the `format!`/`map_err` messages in `ptt_mic.rs`. The speech crate
+  has no `studyfrog-i18n` dependency, so moving them needs a design choice (catalogue keys carried as values, or a
+  dependency), and it touches the push-to-talk flow of STORY-0324. Raise as a follow-up task.
