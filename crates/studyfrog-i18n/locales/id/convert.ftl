@@ -6,3 +6,11 @@ convert-to-card-hint = Menampilkan pertanyaan ini sebagai kartu: Anda membalik k
 fit-heading = Kecocokan format
 fit-hint = Percobaan pertama per format untuk item ini, sejauh ini. Akurasi ditampilkan setelah sebuah format memiliki cukup percobaan pertama yang dinilai.
 fit-none = Belum ada percobaan pertama yang dinilai untuk item ini.
+
+convert-handwriting-reading = Model sedang membaca tulisan tangan. Teks akan muncul di sini saat siap.
+convert-handwriting-read = Model membaca teks ini. Periksa dengan tulisan tangan sebelum menekan Simpan.
+convert-handwriting-kept = Model membaca teks, tetapi Anda sudah mengetik sebagian, jadi teks Anda dipertahankan.
+convert-handwriting-blank = Model tidak membaca teks di halaman ini. Ketik teksnya sebagai gantinya.
+convert-handwriting-no-model = Model tulisan tangan belum terpasang. Ketik teksnya sebagai gantinya.
+convert-handwriting-not-approved = Model tulisan tangan belum disetujui untuk digunakan. Ketik teksnya sebagai gantinya.
+convert-handwriting-failed = Model tidak dapat membaca halaman ini. Ketik teksnya sebagai gantinya.
