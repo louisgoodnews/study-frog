@@ -7,11 +7,12 @@
 
 ## Purpose
 
-What a node holds: the id of a prompt-library entry, or the text the user typed in a blank node.
+What a node holds: a prompt-library entry with the user's picks, the text the user typed in a blank node, or the file type a condition tests.
 
 ## Parameters or fields
 
-- `Library(String)`: a library prompt id, its file name without `.md`.
+- `Library { id, picks }`: a library prompt id, its file name without `.md`, and the changed choices as parameter key to option name.
+- `Rule(SourceRule)`: the file type a condition tests (EPIC-095 Q5). Only a condition holds it.
 - `Blank(String)`: user text, kept as written; Markdown formatting is applied on save (a later slice).
 
 ## Notes

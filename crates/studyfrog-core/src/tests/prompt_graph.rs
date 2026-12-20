@@ -1,7 +1,7 @@
 //! Unit tests of the prompt graph model: structure checks, ports and cycles.
 
 use crate::prompt_graph::validate::validate_structure;
-use crate::prompt_graph::{Edge, GraphError, Node, NodeKind, NodeSource, PromptGraph};
+use crate::prompt_graph::{Edge, GraphError, Node, NodeKind, NodeSource, PromptGraph, SourceRule};
 
 /// A node with blank text, which the structure checks do not look at.
 pub(super) fn node(id: &str, kind: NodeKind) -> Node {
@@ -9,6 +9,15 @@ pub(super) fn node(id: &str, kind: NodeKind) -> Node {
         id: id.to_owned(),
         kind,
         source: NodeSource::Blank(String::new()),
+    }
+}
+
+/// A condition that tests `rule`.
+pub(super) fn condition(id: &str, rule: SourceRule) -> Node {
+    Node {
+        id: id.to_owned(),
+        kind: NodeKind::Condition,
+        source: NodeSource::Rule(rule),
     }
 }
 
@@ -46,19 +55,6 @@ fn chain() -> PromptGraph {
 #[test]
 fn a_chain_of_compatible_ports_is_valid() {
     assert_eq!(validate_structure(&chain()), Ok(()));
-}
-
-#[test]
-fn a_condition_routes_to_either_branch() {
-    let g = graph(
-        vec![
-            node("t", NodeKind::Trigger),
-            node("c", NodeKind::Condition),
-            node("a", NodeKind::Action),
-        ],
-        vec![edge("t", 0, "c", 0), edge("c", 1, "a", 0)],
-    );
-    assert_eq!(validate_structure(&g), Ok(()));
 }
 
 #[test]

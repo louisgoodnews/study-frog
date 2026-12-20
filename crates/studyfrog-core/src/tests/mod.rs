@@ -14,5 +14,6 @@ mod library;
 mod plan;
 mod prompt_graph;
 mod prompt_graph_refs;
+mod prompt_graph_rules;
 mod review;
 mod run;

@@ -11,7 +11,7 @@ A fault in a prompt graph. Each variant names the node or edge at fault. It carr
 
 ## Errors
 
-The variants are `EmptyId`, `DuplicateId`, `UnknownNode`, `UnknownPort`, `IncompatiblePorts`, `InputTaken`, `Cycle` and `UnknownLibraryPrompt`.
+The variants are `EmptyId`, `DuplicateId`, `UnknownNode`, `UnknownPort`, `IncompatiblePorts`, `InputTaken`, `Cycle`, `UnknownLibraryPrompt`, `ConditionNeedsRule`, `RuleOnNonCondition`, `NoTrigger`, `Unreachable`, `UnknownOption` (a library choice the library does not offer) and `BranchNeeded` (a condition with no file and no picked branch).
 
 ## Notes
 

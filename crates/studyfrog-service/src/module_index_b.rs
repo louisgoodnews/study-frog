@@ -23,6 +23,8 @@ pub mod planning;
 pub mod priority_queue;
 pub mod progress_prompt;
 pub mod progress_report;
+pub mod prompt_compile;
+pub mod prompt_normalise;
 pub mod prompts;
 pub mod prompts_meta;
 pub mod queue;
