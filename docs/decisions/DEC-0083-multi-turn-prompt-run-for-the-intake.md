@@ -1,6 +1,6 @@
 # DEC-0083: A multi-turn prompt run for the intake: answers go back on the same conversation, each one reviewed before Send
 
-- **Status:** proposed
+- **Status:** accepted (2026-12-20: the owner accepted the recommendations A, B and C)
 - **Date:** 2026-12-20
 - **Decided by:** the agent, for owner review (the owner asked for the design; the choices below need the owner)
 - **Items affected:** STORY-0333, STORY-0328

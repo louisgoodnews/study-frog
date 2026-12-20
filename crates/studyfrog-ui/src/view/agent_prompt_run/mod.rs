@@ -12,6 +12,8 @@ use crate::view::widgets::text_field;
 
 mod send;
 mod answer;
+mod ask;
 
 pub(super) use send::*;
 pub use answer::*;
+pub(super) use ask::*;

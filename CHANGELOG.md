@@ -22,7 +22,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Fixed: a model download no longer fails after 60 seconds on a slow link; the connect, response and read phases each have their own timeout (30 s, 60 s and 120 s) instead of one limit for the whole transfer (`STORY-0324`).
 
 ### Added
-- Added: the question prompts have an `intake` choice (Write now by default; Ask first gives the orientation questions, `STORY-0333`). Ask first does not yet continue the conversation in a run, so the run fails until that flow is built.
+- Added: the question prompts have an `intake` choice (Write now by default; Ask first gives the orientation questions, `STORY-0333`). In a prompt run the assistant's questions are shown with an answer box, the answers are sent back after review, and "Write the file now" stops the questions (at most five answers, `STORY-0333`).
 - Added: the question prompts for single-choice and multiple-select questions, with a seven-column CSV layout (`answer_type`) that the importer reads as questions of that type (`STORY-0328`). The interactive intake is `STORY-0333`.
 - Added: `studyfrog ctl appearance language TAG|auto` sets the interface language of the running window and saves it; the picker names the 33 catalogue languages in their own names (`STORY-0332`).
 - Added: `studyfrog ctl ui scroll LABEL down|up [POINTS]` scrolls a widget with the pointer wheel, and `ctl ui resize WxH` sets the window size at runtime (`STORY-0330`, `BUG-0072`).

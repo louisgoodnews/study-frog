@@ -1,8 +1,8 @@
 use super::*;
+use crate::prompt_run::is_question;
 
-/// Draws the assistant's answer to the prompt run as selectable text.
-pub(in super::super) fn answer(text: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.label(RichText::new("The assistant's answer").strong());
+/// Draws the text of an answer as selectable monospace text, in a box that scrolls.
+pub(in super::super) fn text_box(text: &str, ui: &mut egui::Ui) {
     egui::ScrollArea::vertical()
         .id_salt("prompt-answer")
         .max_height(260.0)
@@ -16,6 +16,12 @@ pub(in super::super) fn answer(text: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>
                 .wrap(),
             );
         });
+}
+
+/// Draws the assistant's answer to the prompt run as selectable text.
+pub(in super::super) fn answer(text: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    ui.label(RichText::new("The assistant's answer").strong());
+    text_box(text, ui);
     ui.horizontal(|ui| {
         if ui
             .button("Copy the answer")
@@ -64,6 +70,10 @@ pub(in super::super) fn section(state: &State, ui: &mut egui::Ui, out: &mut Vec<
     if let Some(messages) = &run.outgoing {
         review(state, messages, ui, out);
     } else if let Some(text) = &run.reply {
-        answer(text, ui, out);
+        if is_question(text) {
+            questions(run, text, ui, out);
+        } else {
+            answer(text, ui, out);
+        }
     }
 }

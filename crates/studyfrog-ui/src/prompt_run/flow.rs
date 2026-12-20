@@ -3,10 +3,13 @@
 use studyfrog_agent::provider::{Message, Role, may_send};
 use studyfrog_service::prompts::{PROMPTS, prompt_with, run_message};
 
-use super::types::Attachment;
+use super::types::{Attachment, MAX_TURNS, PromptRun};
 use crate::agent_types::{ChatPurpose, selected_provider};
 use crate::effect::{Effect, EffectAssistant};
 use crate::state::State;
+
+/// The request that asks the assistant to stop asking and write the file.
+pub(super) const WRITE_NOW: &str = "Write the file now with what you have, as the CSV block in one code block.";
 
 /// The system prompt that every prompt run sends with its messages.
 const SYSTEM: &str = "You are a careful assistant that follows the user's instructions exactly.";
@@ -35,6 +38,7 @@ pub(super) fn prepared(state: &mut State, file: Attachment) -> Vec<Effect> {
     }]);
     (run.convo, run.reply, run.file, run.busy, run.error) =
         (Vec::new(), None, Some(file), false, None);
+    run.draft.clear();
     Vec::new()
 }
 
@@ -76,7 +80,43 @@ pub(super) fn replied(state: &mut State, result: Result<String, String>) -> Vec<
                 content: text.clone(),
             });
             (run.reply, run.busy, run.error) = (Some(text), false, None);
+            run.draft.clear();
         }
     }
+    Vec::new()
+}
+
+/// Show the learner's answer to the assistant's questions, to be sent after Send.
+pub(super) fn answer(state: &mut State) -> Vec<Effect> {
+    let text = state.prompt_run.draft.trim().to_owned();
+    if text.is_empty() {
+        failed(state, "Write an answer first.");
+        return Vec::new();
+    }
+    follow_up(state, text)
+}
+
+/// Show a request to write the file now with what the assistant has, to be sent after Send.
+pub(super) fn write_now(state: &mut State) -> Vec<Effect> {
+    follow_up(state, WRITE_NOW.to_owned())
+}
+
+/// Append a message to the conversation as it would be sent, if the turn limit allows it.
+fn follow_up(state: &mut State, text: String) -> Vec<Effect> {
+    let run: &mut PromptRun = &mut state.prompt_run;
+    if run.convo.is_empty() {
+        failed(state, "Run a prompt first.");
+        return Vec::new();
+    }
+    if run.turns() >= MAX_TURNS {
+        failed(state, "The limit of answers is reached: write the file now.");
+        return Vec::new();
+    }
+    let mut messages = run.convo.clone();
+    messages.push(Message {
+        role: Role::User,
+        content: text,
+    });
+    (run.outgoing, run.error) = (Some(messages), None);
     Vec::new()
 }

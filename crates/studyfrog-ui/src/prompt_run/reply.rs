@@ -11,6 +11,11 @@ use crate::prompts_ui::PromptsEffect;
 use crate::state::State;
 use crate::transfer_ui::{Tab, TransferMsg};
 
+/// Whether the answer is questions to the learner: no CSV block and no problem.
+pub fn is_question(reply: &str) -> bool {
+    csv_of_reply(reply).is_none() && problem_of_reply(reply).is_none()
+}
+
 /// Start the import of the CSV block in the answer, or say why there is none.
 pub(super) fn import_reply(state: &mut State) -> Vec<Effect> {
     let reply = state.prompt_run.reply.clone().unwrap_or_default();

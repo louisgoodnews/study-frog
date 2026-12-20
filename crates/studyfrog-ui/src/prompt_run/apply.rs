@@ -1,6 +1,6 @@
 //! Applying a prompt-run message to the state: the prompt, the attachment and the reply.
 
-use super::{PromptRunMsg, failed, import_reply, prepared, replied, send};
+use super::{PromptRunMsg, answer, failed, import_reply, prepared, replied, send, write_now};
 use crate::effect::Effect;
 use crate::prompts_ui::PromptsEffect;
 use crate::state::State;
@@ -45,6 +45,12 @@ pub(super) fn apply(state: &mut State, msg: PromptRunMsg) -> Vec<Effect> {
         }
         PromptRunMsg::Replied(ok) => replied(state, ok),
         PromptRunMsg::ImportReply => import_reply(state),
+        PromptRunMsg::Draft(text) => {
+            state.prompt_run.draft = text;
+            Vec::new()
+        }
+        PromptRunMsg::Answer => answer(state),
+        PromptRunMsg::WriteNow => write_now(state),
         PromptRunMsg::Written(Ok(_)) | PromptRunMsg::AskToFix => Vec::new(), // handled by update
     }
 }
