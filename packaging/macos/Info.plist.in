@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template for the app bundle's Info.plist. scripts/package-macos.sh replaces __VERSION__ (the app version, in both version keys). -->
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>StudyFrog</string>
+    <key>CFBundleDisplayName</key>
+    <string>StudyFrog</string>
+    <key>CFBundleIdentifier</key>
+    <string>app.studyfrog.StudyFrog</string>
+    <key>CFBundleExecutable</key>
+    <string>studyfrog</string>
+    <key>CFBundleIconFile</key>
+    <string>studyfrog</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>__VERSION__</string>
+    <key>CFBundleVersion</key>
+    <string>__VERSION__</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>11.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.education</string>
+</dict>
+</plist>

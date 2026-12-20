@@ -47,6 +47,16 @@ available on Windows and macOS, so users are not blocked on the platform they ru
 - Depends on the gate and the platform code being in place, so it starts after EPIC-089 to EPIC-091 have their first
   stories done.
 
+- Packaging choice (AGT-259, proposed): Windows ships a zip, not an MSI: the zip needs no WiX toolchain, runs without
+  install rights and meets the criteria; an MSI can follow once the owner wants Start-menu entries. macOS ships an unsigned
+  `StudyFrog.app` in a dmg: `hdiutil` is on every runner and the dmg is the usual drag-to-Applications form; a bare zip was
+  the alternative. Both are built from the same binary and notes as the Linux files.
+- Limits recorded for the release notes: both packages are unsigned; the Windows `.exe` has no embedded icon yet (it needs a
+  resource step in the app crate); the macOS icon has no 512 or 1024 px master in `packaging/`; the Windows and macOS jobs do not
+  run the Linux gate (the `release` job still does, on the same commit); the macOS build is arm64 only.
+- The bundle identifier `app.studyfrog.StudyFrog` and `LSMinimumSystemVersion` 11.0 in `packaging/macos/Info.plist.in` are
+  assumptions for the owner to confirm.
+
 ## Dependencies
 - EPIC-089, EPIC-090, EPIC-091.
 
