@@ -11,7 +11,7 @@ blocked_by: [TASK-0370]
 blocks: []
 relates_to: [EPIC-087]
 duplicate_of: null
-references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0052-translation-catalogue-format.md]
+references: [docs/research/fluent-catalogue-strategy.md, docs/decisions/DEC-0052-translation-catalogue-format.md, docs/decisions/DEC-0054-os-locale-from-sys-locale.md, docs/decisions/DEC-0123-accept-dec-0054-and-adr-0019.md]
 commits: [f28c2017, d01054c3]
 pull_requests: []
 labels: [localization]

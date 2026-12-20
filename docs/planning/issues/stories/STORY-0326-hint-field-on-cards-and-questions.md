@@ -11,7 +11,7 @@ blocked_by: []
 blocks: []
 relates_to: [EPIC-007, EPIC-065, EPIC-035]
 duplicate_of: null
-references: [docs/decisions/DEC-0056-an-opened-hint-lowers-the-rating-by-one-step.md, docs/decisions/DEC-0057-hint-use-in-reports-and-a-familiarity-penalty.md, docs/specs/familiarity.md]
+references: [docs/decisions/DEC-0117-automatic-rating-on-hint-dropped.md, docs/decisions/DEC-0056-an-opened-hint-lowers-the-rating-by-one-step.md, docs/decisions/DEC-0057-hint-use-in-reports-and-a-familiarity-penalty.md, docs/specs/familiarity.md]
 commits: []
 pull_requests: []
 labels: [items, rehearsal, ui, store, report, familiarity]
@@ -44,8 +44,8 @@ needed one.
       opening the hint again in the same step lowers nothing further
 - [ ] Given an opened hint, when the rating buttons are shown, then each button says the rating that will be saved
       (for example "Good, saved as Hard"), and Again shows no change
-- [ ] Given a rating that does not come from a button (an automatic rating from typed-answer comparison), when the
-      hint was opened, then it is lowered the same way
+- ~~[ ] Given a rating that does not come from a button (an automatic rating from typed-answer comparison), when the
+      hint was opened, then it is lowered the same way~~ Dropped by DEC-0117 (2026-12-20): no automatic rating path exists.
 - [ ] Given a finished run, when I look at its review, then the items whose hint was opened are marked, with the
       rating pressed and the rating saved
 - [ ] Given an opened hint, when familiarity is computed, then it reads the saved (lowered) rating and then takes off
@@ -105,8 +105,7 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
   unit test in `tests/review.rs`); and criterion 10's constant, `FamParams.loss_hint` = 0.25 (DEC-0091,
   `docs/specs/familiarity.md` section 7). Remaining criteria, in order: 3 (the rehearsal collapsible, closed at the
   start), 4 (no collapsible without a hint), 5 (the engine input that opens a hint and records the event once per
-  step), 6 (wiring: the rating write path stores the lowered rating), 7 (the button labels), 8 (the automatic-rating
-  case), 9 (the run review), 10 (the penalty in the familiarity fold, the `FamEvent` change and the validation cases),
+  step), 6 (wiring: the rating write path stores the lowered rating), 7 (the button labels), 9 (the run review), 10 (the penalty in the familiarity fold, the `FamEvent` change and the validation cases),
   11 to 13 (the retention, familiarity and answer-time reports), 14 (the bench reruns), 15 (the control protocol) and
   16 (the catalogue strings and the accessibility audit). Open question before criterion 5 reaches exam runs: an exam
   takes only written answers (`exam.rs`), and no decision records whether a hint is offered there; this needs a

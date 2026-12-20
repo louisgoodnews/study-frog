@@ -1,6 +1,6 @@
 # ADR 0019: The UI depends on the translation catalogue, and reads the OS locale through sys-locale
 
-- Status: **Proposed** (2026-12-09, awaiting the owner)
+- Status: **Accepted** (2026-12-20, DEC-0123; proposed 2026-12-09)
 - Date: 2026-12-09
 - Related: TASK-0371, TASK-0370, EPIC-087, DEC-0052, DEC-0054, ADR 0001, ADR 0018, P8, P9, P10
 - Decision record: `docs/decisions/DEC-0054-os-locale-from-sys-locale.md`

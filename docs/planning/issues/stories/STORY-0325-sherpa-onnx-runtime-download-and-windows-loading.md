@@ -11,7 +11,7 @@ blocked_by: []
 blocks: [STORY-0322, STORY-0324]
 relates_to: [STORY-0321, STORY-0272]
 duplicate_of: null
-references: [docs/adr/0016-speech-runtime.md, docs/decisions/DEC-0030-speech-runtime-and-models.md, ATTRIBUTIONS.md, crates/studyfrog-net/src/model_plan.rs, crates/studyfrog-speech/src/stt_run.rs]
+references: [docs/decisions/DEC-0118-download-retry-defaults.md, docs/adr/0016-speech-runtime.md, docs/decisions/DEC-0030-speech-runtime-and-models.md, ATTRIBUTIONS.md, crates/studyfrog-net/src/model_plan.rs, crates/studyfrog-speech/src/stt_run.rs]
 commits: []
 pull_requests: []
 labels: [speech, setup, windows]

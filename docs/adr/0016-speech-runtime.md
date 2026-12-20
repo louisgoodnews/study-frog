@@ -72,9 +72,7 @@ not compared with it. A 10-second answer at the median RTF takes about 6.6 secon
    words on three clips. The results files do not establish their cause, and the three-clip set cannot separate 1.7 %
    from 5.1 % reliably. The runtime choice does not rest on German WER: it rests on the RTF and memory gap, which is far
    larger than the run-to-run spread. German accuracy is open and needs a larger German clip set (see Consequences).
-3. **Model for the first release: not decided.** On sherpa-onnx the candidates are Whisper small (fp32 measured, int8
-   not measured) and Parakeet TDT v3 int8 (faster and lower memory; higher German WER on this set). Parakeet's weights are
-   CC-BY-4.0 (attribution required); Whisper's are MIT. The recommendation is to decide after the int8 measurement.
+3. **Model for the first release: decided, Whisper small int8 (DEC-0034, accepted 2026-12-05; DEC-0035 for the GUI choice).** On sherpa-onnx the candidates were Whisper small (fp32 and int8 both measured) and Parakeet TDT v3 int8 (faster and lower memory; higher German WER on this set). Parakeet's weights are CC-BY-4.0 (attribution required); Whisper's are MIT. Updated 2026-12-20 to match the decision records.
 4. **Speech output: sherpa-onnx for English, measured** (STORY-0272). For German, sherpa-onnx is the planned runtime
    (Piper, DEC-0015) but nothing is measured. So the answer to "does one runtime serve both" is: yes as planned, and
    demonstrated for English only. If the German path needs another runtime, this ADR must be revised.
@@ -115,7 +113,7 @@ not compared with it. A 10-second answer at the median RTF takes about 6.6 secon
     Apache-2.0, but the runtime licence was not read in a results file. The candle crate licence was not read either.
   - German speech output (Piper or any other German voice): not measured.
   - Product-build memory and latency: only the research spike is measured.
-  - int8 Whisper small: not measured, and no int8 candle build exists.
+  - int8 Whisper small: measured through sherpa-onnx (DEC-0034); no int8 candle build exists.
 - **Second reader.** The figures were checked against their results files by the author (AGT-003). The second-reader check
   required by STORY-0271 is still open and is recorded in its review note when done.
 - **Follow-up stories to file (not decided here, no new run in this ADR):**
@@ -128,7 +126,7 @@ not compared with it. A 10-second answer at the median RTF takes about 6.6 secon
 ## Open for the owner
 
 - Accept or reject this ADR, and the runtime choice in item 1.
-- Choose the model for the first release (item 3). The recommendation is to wait for the int8 measurement.
+- Choose the model for the first release (item 3): decided by DEC-0034; no longer open.
 - Set the push-to-talk budget. This ADR does not set one.
 - Decide the German speech output path (Piper after the eSpeak-ng licence check, or a community Kokoro fine-tune, per
   `docs/benchmarks/kokoro-spike-2026-12-02/results.md`, section 7).

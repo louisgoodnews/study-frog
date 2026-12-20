@@ -11,7 +11,7 @@ blocked_by: []
 blocks: []
 relates_to: []
 duplicate_of: null
-references: []
+references: [docs/decisions/DEC-0122-help-page-reading-measure.md]
 commits: []
 pull_requests: []
 labels: [ui]

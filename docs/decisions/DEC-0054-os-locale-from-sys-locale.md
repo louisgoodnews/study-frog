@@ -1,6 +1,6 @@
 # DEC-0054: The OS locale comes from sys-locale; negotiation reuses studyfrog-i18n
 
-- **Status:** proposed, owner to accept
+- **Status:** accepted (DEC-0123, 2026-12-20; the picker's naming question stays open)
 - **Date:** 2026-12-09
 - **Decided by:** proposed by the TASK-0371 agent; the owner (Louis) to accept
 - **Research:** `docs/research/fluent-catalogue-strategy.md` section 4.4 (the `auto` setting) and owner decision 6 (section 8.3); DEC-0052 (the catalogue format, which left the locale crate to this task)

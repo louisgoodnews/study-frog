@@ -1,6 +1,6 @@
 # DEC-0082: Bundle Noto Sans as the fallback font for the letters egui's own fonts lack
 
-- **Status:** accepted
+- **Status:** accepted; for icon glyphs, partly superseded by DEC-0119 (2026-12-20)
 - **Date:** 2026-12-19
 - **Decided by:** the owner (Louis), in chat: "go for option 1"
 - **Items affected:** STORY-0332, TASK-0374, TASK-0386, EPIC-087

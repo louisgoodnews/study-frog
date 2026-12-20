@@ -29,7 +29,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 21 | [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) | Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball | epic | medium | - | backlog | - |
 | 22 | [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) | Inline images in item Markdown | epic | medium | - | backlog | - |
 | 23 | [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) | Image editor inside the application | epic | medium | - | backlog | - |
-| 24 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | blocked | - |
+| 24 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | backlog | - |
 | 25 | [STORY-0301](issues/stories/STORY-0301-localize-studyfrog-into-chinese-simplified.md) | Localize StudyFrog into Chinese (Simplified) | story | medium | - | backlog | - |
 | 26 | [STORY-0302](issues/stories/STORY-0302-localize-studyfrog-into-chinese-traditional.md) | Localize StudyFrog into Chinese (Traditional) | story | medium | - | backlog | - |
 | 27 | [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) | Localize StudyFrog into Japanese | story | medium | - | backlog | - |

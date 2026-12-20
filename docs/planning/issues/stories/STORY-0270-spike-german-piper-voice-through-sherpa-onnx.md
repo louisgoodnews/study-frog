@@ -2,7 +2,7 @@
 id: STORY-0270
 type: story
 title: "Spike: German Piper voice through sherpa-onnx"
-status: blocked
+status: backlog
 resolution: null
 priority: medium
 epic: EPIC-083
@@ -11,13 +11,13 @@ blocked_by: []
 blocks: []
 relates_to: []
 duplicate_of: null
-references: []
+references: [docs/decisions/DEC-0121-piper-spike-unblocked.md, docs/decisions/DEC-0043-espeak-ng-data-licence-accepted-as-apache.md, docs/decisions/DEC-0101-voice-handling-open-questions-decided.md]
 commits: [aa5c454a, c27ec515, 537ecaf2, 62af1419, a7490941]
 pull_requests: []
 labels: [m14, docs, slm]
 estimate: 3
 created: 2026-12-02
-updated: 2026-12-07
+updated: 2026-12-20
 ---
 
 # STORY-0270: Spike: German Piper voice through sherpa-onnx
@@ -50,7 +50,7 @@ updated: 2026-12-07
 
 ## Resolution
 
-Blocked (2026-12-06, DEC-0043). Gate result: no-go until the owner decides. The eSpeak-ng data licence is unstated
+Unblocked 2026-12-20 (DEC-0121): the 2026-12-06 gate was cleared by DEC-0043 on 2026-12-07, and `blocked_by` is empty, so the status is backlog. The earlier gate result was no-go until the owner decided. The eSpeak-ng data licence is unstated
 upstream (the program is GPL-3.0 or later), so criterion 2 treats it as unclear. No German voice was downloaded.
 Done: voice metadata and digests from primary sources, the download plan in `crates/studyfrog-net/src/piper_plan.rs`
 (not offered without the credit notice, 5 tests pass), and the results file
