@@ -15,6 +15,7 @@ fluent-bundle = "0.16"
 fluent-syntax = "0.12"
 unic-langid = "0.9"
 thiserror = "2"
+unicode-bidi = "0.3"
 
 [dev-dependencies]
 criterion.workspace = true

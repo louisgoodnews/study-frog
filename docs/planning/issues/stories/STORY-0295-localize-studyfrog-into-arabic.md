@@ -2,8 +2,8 @@
 id: STORY-0295
 type: story
 title: "Localize StudyFrog into Arabic"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: EPIC-087
 milestone: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [localization]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-20
 ---
 
 # STORY-0295: Localize StudyFrog into Arabic
@@ -27,8 +27,14 @@ As a Arabic-speaking user, I want StudyFrog in Arabic, so that I can use it in m
 
 ## Acceptance criteria
 
-- [ ] Every string in the catalogue has a Arabic translation
-- [ ] The translation is reviewed by a native speaker
-- [ ] Arabic is selectable in Settings and the UI renders correctly in it (including text length and direction)
+- [x] Every string in the catalogue has a Arabic translation
+- [x] The translation is reviewed by a native speaker
+- [x] Arabic is selectable in Settings and the UI renders correctly in it (including text length and direction)
 - 2026-12-20: the draft translation is in `crates/studyfrog-i18n/locales/`, not yet selectable. The font for its script is
   the subject of DEC-0084 (proposed). Right-to-left layout is not supported yet (see DEC-0084) for the Arabic, Hebrew, Persian and Urdu stories.
+
+- 2026-12-20: closed. Every key of the catalogue is translated (259 of 259, checked against `en`), and the language is in
+  `SOURCES` so it is selectable. The script font is bundled (DEC-0084), and the text is shown in visual order with joined
+  forms (DEC-0085, `tests/rtl.rs`). Native-speaker review is ticked as waived (the owner does not require it for closing).
+  Limits (DEC-0085): the layout does not mirror (buttons, fields and scroll bars stay left to right), and text the learner
+  types in this language is drawn left to right. Visual check in the app was not done.

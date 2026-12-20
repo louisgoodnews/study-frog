@@ -5,8 +5,13 @@
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 
-/// Sample text in Devanagari (Hindi), Bengali and Thai, from the draft catalogues.
-const SAMPLES: [&str; 3] = ["नमस्ते दुनिया", "নমস্কার বিশ্ব", "สวัสดีชาวโลก"];
+/// Sample text in Devanagari (Hindi), Bengali and Thai, from the draft catalogues, and Arabic presentation forms.
+const SAMPLES: [&str; 4] = [
+    "नमस्ते दुनिया",
+    "নমস্কার বিশ্ব",
+    "สวัสดีชาวโลก",
+    "\u{FEE1}\u{FEFC}\u{FEB3}",
+];
 
 #[test]
 fn the_script_fonts_draw_the_hindi_bengali_and_thai_drafts() {

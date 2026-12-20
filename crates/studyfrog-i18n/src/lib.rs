@@ -12,6 +12,8 @@ pub mod lookup;
 pub mod negotiate;
 pub mod registry;
 pub mod resolve;
+mod shape;
+pub mod visual;
 
 pub use catalogue::{Catalogue, load_catalogue};
 pub use embedded::load_embedded;

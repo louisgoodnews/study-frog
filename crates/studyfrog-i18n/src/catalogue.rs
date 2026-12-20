@@ -6,6 +6,7 @@ use unic_langid::LanguageIdentifier;
 use crate::bundle::build_bundle;
 use crate::error::I18nError;
 use crate::negotiate::{choose, parse_tag};
+use crate::visual::is_rtl;
 
 /// Every language bundle, the index of the selected language and the index of English.
 ///
@@ -17,6 +18,8 @@ pub struct Catalogue {
     pub(crate) selected: usize,
     /// Index of the English bundle, the second step of the fallback.
     pub(crate) english: usize,
+    /// Whether each bundle's language is written right to left; its text is put in visual order.
+    pub(crate) rtl: Vec<bool>,
 }
 
 /// Build a catalogue from `(language tag, Fluent text)` pairs. `selected` picks the language
@@ -33,6 +36,10 @@ pub fn load_catalogue(selected: &str, sources: &[(&str, &str)]) -> Result<Catalo
         .position(|language| language.language == english_tag.language)
         .ok_or(I18nError::NoEnglish)?;
     let selected = choose(&languages, &wanted, english);
+    let rtl = languages
+        .iter()
+        .map(|language| is_rtl(language.language.as_str()))
+        .collect();
     let bundles = languages
         .into_iter()
         .zip(sources)
@@ -42,5 +49,6 @@ pub fn load_catalogue(selected: &str, sources: &[(&str, &str)]) -> Result<Catalo
         bundles,
         selected,
         english,
+        rtl,
     })
 }

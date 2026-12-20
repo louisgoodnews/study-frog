@@ -25,13 +25,17 @@ macro_rules! language {
 }
 
 /// Every embedded source as `(language tag, Fluent text)`. English is the source and the fallback. The Latin, Cyrillic,
-/// Greek, Devanagari, Bengali and Thai drafts are not yet reviewed by a native speaker (see the language stories in `docs/planning/`).
+/// Greek, Devanagari, Bengali, Thai, Arabic, Hebrew, Persian and Urdu drafts are not yet reviewed by a native speaker (see the language stories in `docs/planning/`).
 pub const SOURCES: &[(&str, &str)] = &[
     language!("en"),
     language!("el"),
     language!("hi"),
     language!("bn"),
     language!("th"),
+    language!("ar"),
+    language!("he"),
+    language!("fa"),
+    language!("ur"),
     language!("de"),
     language!("fr"),
     language!("es"),

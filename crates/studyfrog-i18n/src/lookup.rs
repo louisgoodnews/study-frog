@@ -6,6 +6,7 @@ use fluent_bundle::{FluentArgs, FluentBundle, FluentResource};
 
 use crate::catalogue::Catalogue;
 use crate::error::I18nError;
+use crate::visual::visual;
 
 /// Text for `key` in the selected language, else in English, else `key` itself.
 pub fn t<'a>(catalogue: &'a Catalogue, key: &'a str) -> Cow<'a, str> {
@@ -52,7 +53,11 @@ fn format_at<'a>(
     args: Option<&FluentArgs<'_>>,
 ) -> Option<Cow<'a, str>> {
     let bundle = catalogue.bundles.get(index)?;
-    format_in(bundle, key, args)
+    let text = format_in(bundle, key, args)?;
+    if catalogue.rtl.get(index) == Some(&true) {
+        return Some(Cow::Owned(visual(&text)));
+    }
+    Some(text)
 }
 
 /// Format the value of `key` with `args`. Resolver errors (such as a missing argument) are not

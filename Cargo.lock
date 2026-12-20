@@ -5653,6 +5653,7 @@ dependencies = [
  "fluent-syntax",
  "thiserror 2.0.21",
  "unic-langid",
+ "unicode-bidi",
 ]
 
 [[package]]
