@@ -11,9 +11,11 @@ use studyfrog_service::track::track_cards;
 
 mod image;
 mod item;
+mod picture_edit;
 mod sources;
 
 pub use image::add_image;
+pub use picture_edit::edit_picture;
 pub use item::{create, create_item};
 pub use sources::{from_card_type, import_file, pick_file};
 

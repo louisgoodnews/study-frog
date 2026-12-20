@@ -9,4 +9,6 @@ pub const PICTURE: &[KeyEntry] = &[
     entry("picture-failed", "[picture: { $name } could not be shown]", "picture"),
     entry("picture-outside-hint", "Only pictures inside the vault are shown.", "picture"),
     entry("picture-outside-text", "[picture: { $path }] Only pictures inside the vault are shown.", "picture"),
+    entry("picture-rotate-right", "Save a copy turned right", "picture"),
+    entry("picture-rotate-left", "Save a copy turned left", "picture"),
 ];

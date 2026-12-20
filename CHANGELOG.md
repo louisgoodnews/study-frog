@@ -7,6 +7,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Added
+- Added: a vault picture can be saved as a copy turned a quarter turn left or right, from its right-click menu in the preview; the original is kept. Crop and the pure edit (`studyfrog-service` `image_edit`, `image_edit_vault`) are in place, the crop selection is not in the UI yet (`EPIC-094`, slice 1).
+
 ### Changed
 - Changed: the handwriting model's weights are read once per Convert, and the approved hash is checked once per app start, then skipped only while the file is unchanged (DEC-0103, `STORY-0267`).
 - Changed: the picture placeholders of Markdown text (missing, loading, outside the vault, unreadable) read their text from the catalogue (`picture-*` keys, English unchanged), and tests pin a backup and restore, and an export and import, that keep a vault's pictures and their references (`EPIC-093`).

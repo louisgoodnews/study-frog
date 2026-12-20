@@ -3,7 +3,7 @@
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
 - **Source:** `src/view/image.rs:40`
-- **Visibility:** private
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 

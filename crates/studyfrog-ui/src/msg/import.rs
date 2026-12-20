@@ -21,4 +21,8 @@ pub enum MsgImport {
     PickImage(crate::image_ui::ImageTarget),
     /// A picture was copied into the vault (or the user cancelled).
     ImageAdded(crate::image_ui::ImageTarget, crate::image_ui::Added),
+    /// The user asked for a rotated copy of a vault picture: its path and the turn.
+    EditPicture(String, studyfrog_service::image_edit::Turn),
+    /// The rotated copy was made: its new vault path, or the error text.
+    PictureEdited(Result<String, String>),
 }
