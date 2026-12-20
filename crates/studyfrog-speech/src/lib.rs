@@ -31,6 +31,7 @@ pub mod runtime_layout;
 pub mod stt_args;
 pub mod stt_background;
 pub mod stt_error;
+pub mod stt_fault;
 pub mod stt_model;
 pub mod stt_parse;
 pub mod stt_run;

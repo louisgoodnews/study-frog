@@ -14,6 +14,7 @@ mod setup_4;
 mod setup_5;
 mod setup_6;
 mod shell;
+mod speech;
 mod trash;
 mod wizard;
 mod wizard_2;
@@ -70,7 +71,8 @@ const TOTAL: usize = COMMON.len()
     + agent::AGENT.len()
     + trash::TRASH.len()
     + hint::HINT.len()
-    + report_hint::REPORT_HINT.len();
+    + report_hint::REPORT_HINT.len()
+    + speech::SPEECH.len();
 
 /// Every key of the English catalogue.
 pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
@@ -93,6 +95,7 @@ pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
     trash::TRASH,
     hint::HINT,
     report_hint::REPORT_HINT,
+    speech::SPEECH,
 ]);
 
 /// The parts one after another, in a table of `N` entries. Runs at compile time.

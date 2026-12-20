@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use studyfrog_speech::choice::SpeechModel;
 use studyfrog_speech::ptt_perform::{Recorder, Transcriber, perform};
 use studyfrog_speech::ptt_state::{PttEvent, PttState, next};
+use studyfrog_speech::stt_fault::SttFault;
 use studyfrog_speech::stt_run::Transcript;
 
 /// The model the user chose in these tests.
@@ -35,13 +36,13 @@ impl Recorder for FakeRecorder {
 /// An adapter that returns a fixed result and counts its calls.
 pub struct FakeAdapter {
     /// What `transcribe` returns.
-    pub result: Result<Transcript, String>,
+    pub result: Result<Transcript, SttFault>,
     /// How many times `transcribe` ran.
     pub calls: usize,
 }
 
 impl Transcriber for FakeAdapter {
-    fn transcribe(&mut self, _wav: &Path) -> Result<Transcript, String> {
+    fn transcribe(&mut self, _wav: &Path) -> Result<Transcript, SttFault> {
         self.calls += 1;
         self.result.clone()
     }
@@ -57,7 +58,7 @@ pub fn recorder(stop: Result<Option<PathBuf>, String>) -> FakeRecorder {
 }
 
 /// An adapter that returns `result`.
-pub fn adapter(result: Result<Transcript, String>) -> FakeAdapter {
+pub fn adapter(result: Result<Transcript, SttFault>) -> FakeAdapter {
     FakeAdapter { result, calls: 0 }
 }
 

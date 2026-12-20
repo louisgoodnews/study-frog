@@ -5,6 +5,8 @@ mod ptt_common;
 use studyfrog_speech::choice::SpeechModel;
 use studyfrog_speech::ptt_perform::perform;
 use studyfrog_speech::ptt_state::{PttCommand, PttEvent, PttState};
+use studyfrog_speech::stt_error::SttError;
+use studyfrog_speech::stt_fault::fault_of;
 
 use ptt_common::{CHOSEN, FakeRecorder, adapter, recorder, step, transcript, wav_file};
 
@@ -76,7 +78,7 @@ fn a_fallback_run_reports_the_model_that_ran() {
 #[test]
 fn a_failed_transcription_shows_the_adapter_message() {
     let mut rec = recorder(Ok(Some(wav_file("failed"))));
-    let mut tr = adapter(Err("no speech-to-text model is installed".to_owned()));
+    let mut tr = adapter(Err(fault_of(&SttError::ModelMissing)));
     let state = step(&PttState::Recording, PttEvent::Released, &mut rec, &mut tr);
     assert_eq!(
         state,
