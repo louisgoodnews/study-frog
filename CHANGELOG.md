@@ -7,6 +7,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+### Added
+- Added: a one-time first-use notice for voice before the first push-to-talk or read-aloud use: what is recorded, that it is processed on this computer, that no speaker is identified or voiceprint made, and the opt-in rule for remote services; the acknowledgement is saved in `app.toml` as `speech_notice_acknowledged` (DEC-0101 item 7, `EPIC-083`).
+
 ### Changed
 - Changed: the handwriting model's weights are read once per Convert, and the approved hash is checked once per app start, then skipped only while the file is unchanged (DEC-0103, `STORY-0267`).
 - Changed: the picture placeholders of Markdown text (missing, loading, outside the vault, unreadable) read their text from the catalogue (`picture-*` keys, English unchanged), and tests pin a backup and restore, and an export and import, that keep a vault's pictures and their references (`EPIC-093`).

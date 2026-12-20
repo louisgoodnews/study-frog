@@ -51,6 +51,9 @@ pub fn render_app_settings(s: &AppSettings) -> String {
     }
     out.push_str(&crate::app_lines::companion_lines(s));
     out.push_str(&crate::app_lines::speech_line(s));
+    if s.speech_notice_acknowledged {
+        out.push_str("speech_notice_acknowledged = true\n");
+    }
     out.push_str(&crate::app_lines::language_line(s));
     if let Some(columns) = &s.library_columns {
         out.push_str(&format!("library_columns = {}\n", toml_string(columns)));

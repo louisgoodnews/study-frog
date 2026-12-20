@@ -53,6 +53,7 @@ struct RawApp {
     companion_skin: Option<String>,
     touch_seen: Option<bool>,
     speech_model: Option<String>,
+    speech_notice_acknowledged: Option<bool>,
     language: Option<String>,
 }
 
@@ -130,6 +131,7 @@ pub fn parse_app_settings(text: &str) -> Result<AppSettings, ConfigError> {
         companion_skin: raw.companion_skin,
         touch_seen: raw.touch_seen == Some(true),
         speech_model: raw.speech_model,
+        speech_notice_acknowledged: raw.speech_notice_acknowledged == Some(true),
         language: crate::app_language::parse(text, raw.language)?,
     })
 }

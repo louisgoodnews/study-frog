@@ -54,4 +54,34 @@ pub const SPEECH: &[KeyEntry] = &[
         "The speech runtime printed no transcript.",
         "speech",
     ),
+    entry(
+        "speech-notice-heading",
+        "Voice: a first-use notice",
+        "speech",
+    ),
+    entry(
+        "speech-notice-recorded",
+        "While you hold the speak button, StudyFrog records your voice from the microphone. The recording is deleted once it is transcribed.",
+        "speech",
+    ),
+    entry(
+        "speech-notice-location",
+        "Your voice is processed on this computer, and read-aloud speech is made here too. Nothing is sent to a remote service.",
+        "speech",
+    ),
+    entry(
+        "speech-notice-no-id",
+        "StudyFrog does not identify who is speaking and makes no voiceprint.",
+        "speech",
+    ),
+    entry(
+        "speech-notice-remote",
+        "A remote speech service would need your explicit opt-in first. None is used.",
+        "speech",
+    ),
+    entry(
+        "speech-notice-ok",
+        "I understand",
+        "speech",
+    ),
 ];

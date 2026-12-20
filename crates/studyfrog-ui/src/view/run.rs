@@ -56,6 +56,10 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                         ui.add_space(8.0);
                         super::games::draw_bio_checkin(state, true, ui, out);
                     } else {
+                        if crate::speech_choice::notice::needed(&state.app) {
+                            crate::speech_choice::notice_view::draw(&state.lang, ui, out);
+                            ui.add_space(6.0);
+                        }
                         item_scroll(run, &state.lang, crate::speech_choice::ptt::ready(state), ui, out);
                     }
                 });

@@ -19,6 +19,9 @@ thread_local! {
 /// Moves the read-aloud control of the open run for one event and runs the command it needs. The synthesis goes to
 /// the worker; playing and stopping happen here, on the thread that holds the output.
 pub fn update(state: &mut State, event: ReadEvent) -> Vec<Effect> {
+    if matches!(event, ReadEvent::Start { .. }) && super::notice::needed(&state.app) {
+        return Vec::new();
+    }
     let Some(run) = state.rehearse.run.as_mut() else {
         return Vec::new();
     };

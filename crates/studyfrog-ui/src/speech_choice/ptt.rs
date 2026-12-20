@@ -14,6 +14,7 @@ use studyfrog_speech::runtime_layout::stt_paths_at;
 use studyfrog_speech::stt_args::{Language, language_of};
 use studyfrog_speech::stt_model::SttPaths;
 
+use super::notice;
 use super::ptt_level::Measured;
 
 use crate::effect::Effect;
@@ -28,9 +29,10 @@ pub fn ready(state: &State) -> bool {
 }
 
 /// Moves the push-to-talk button of the open run for one event and asks for the command it needs. A transcript
-/// replaces the answer field's text. A press is ignored while no speech model is present.
+/// replaces the answer field's text. A press is ignored while no speech model is present or the voice notice is not yet
+/// acknowledged (DEC-0101 item 7).
 pub fn update(state: &mut State, event: PttEvent) -> Vec<Effect> {
-    if event == PttEvent::Pressed && !ready(state) {
+    if event == PttEvent::Pressed && (!ready(state) || notice::needed(&state.app)) {
         return Vec::new();
     }
     let event = localise(state, event);

@@ -123,6 +123,8 @@ pub struct AppSettings {
     pub touch_seen: bool,
     /// The speech-to-text model the user chose, by its stored name; `None` is the recommended model (STORY-0320).
     pub speech_model: Option<String>,
+    /// The first-use notice for voice (DEC-0101 item 7) has been acknowledged; it is shown until then.
+    pub speech_notice_acknowledged: bool,
     /// The interface language as a tag such as `de`; `None` is `auto`, which follows the operating system (TASK-0371).
     pub language: Option<String>,
 }

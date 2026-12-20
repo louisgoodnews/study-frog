@@ -31,6 +31,9 @@ pub(super) fn rehearsal_group(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Rehearsal(MsgRehearsal::ReadAloud(event)) => {
             crate::speech_choice::read_aloud::update(state, event)
         }
+        Msg::Rehearsal(MsgRehearsal::SpeechNoticeAcknowledged) => {
+            crate::speech_choice::notice::acknowledge(state)
+        }
         _ => unreachable!("the router sends only this group's messages here"),
     }
 }
