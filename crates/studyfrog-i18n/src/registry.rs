@@ -13,6 +13,7 @@ mod setup_6;
 mod shell;
 mod wizard;
 mod wizard_2;
+mod welcome;
 mod wizard_3;
 
 /// One translatable message: its key, the English text and the screen area that owns it.
@@ -59,7 +60,8 @@ const TOTAL: usize = COMMON.len()
     + wizard_2::WIZARD_2.len()
     + wizard_3::WIZARD_3.len()
     + achievements::ACHIEVEMENTS.len()
-    + convert::CONVERT.len();
+    + convert::CONVERT.len()
+    + welcome::WELCOME.len();
 
 /// Every key of the English catalogue.
 pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
@@ -77,6 +79,7 @@ pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
     wizard_3::WIZARD_3,
     achievements::ACHIEVEMENTS,
     convert::CONVERT,
+    welcome::WELCOME,
 ]);
 
 /// The parts one after another, in a table of `N` entries. Runs at compile time.

@@ -22,6 +22,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: the over-limit `.rs` files that blocked the GAP-010 documentation slices are split in the GAP-009 batches, and the baseline entries that no longer match a problem are removed from `scripts/source/baseline.txt`; `planner_exam` moved its form helpers to `planner_exam_form.rs` (GAP-009).
 
 ### Fixed
+- Fixed: the welcome page (title, description, its actions and the recent vaults) reads its text from the catalogue, so it follows the chosen language, Arabic included (`BUG-0075`).
 - Fixed: in a right-to-left language the top bar and the status bar are no longer clipped; a mirrored child does not count toward its panel height, so both bars now reserve their height (`BUG-0074`).
 - Fixed: `ctl nav` to a screen that needs an open vault (Home, Library, Settings and the rest) is answered with an error, not `ok`, when no vault is open; the window itself repaints as expected (`BUG-0073`).
 - Fixed: `ctl` waits for the window are counted in time (10 s a phase), not frames, and a screenshot that no frame takes is answered with an error after 10 s; answers over 1 s are logged (`TASK-0387`).

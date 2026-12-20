@@ -14,3 +14,14 @@ shell-window-exit-hint = Exit StudyFrog
 shell-window-restore-hint = Restore window size
 shell-window-maximize-hint = Maximize window
 shell-window-minimize-hint = Minimize window
+
+# The welcome page, shown before a vault is open.
+welcome-title = Welcome to StudyFrog
+welcome-intro = Write notes in Markdown, turn them into flashcards, and rehearse them with spaced repetition. Everything stays in a folder on this computer.
+welcome-opening = Opening and indexing the vault…
+welcome-open = Open or create a vault…
+welcome-open-hint = Opens a vault, or creates one in a new folder.
+welcome-restore = Restore from a backup…
+welcome-restore-hint = Restores the vault from a backup file you choose.
+welcome-recent = Recent vaults
+welcome-recent-hint = Opens this recent vault.

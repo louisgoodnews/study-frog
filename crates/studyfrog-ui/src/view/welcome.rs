@@ -6,6 +6,7 @@ use eframe::egui::{self, RichText};
 
 use crate::backup_ui::BackupMsg;
 use crate::modal::ModalMsg;
+use crate::model::ui_language::label;
 use crate::msg::{Msg, MsgVault};
 use crate::state::State;
 use crate::theme::MIN_TARGET;
@@ -22,7 +23,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let size = egui::vec2(520.0, ui.available_height());
     ui.allocate_ui_with_layout(size, egui::Layout::top_down(egui::Align::Min), |ui| {
         ui.add_space(16.0);
-        gradient_panel::panel(ui, HEADLINE_HEIGHT, greeting);
+        gradient_panel::panel(ui, HEADLINE_HEIGHT, |ui, s| greeting(state, ui, s));
         ui.add_space(12.0);
         actions(state, ui, out);
         recent(state, ui, out);
@@ -30,16 +31,16 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 }
 
 /// The title and the one-paragraph description, on the gradient.
-fn greeting(ui: &mut egui::Ui, s: Style) {
+fn greeting(state: &State, ui: &mut egui::Ui, s: Style) {
     ui.label(
-        RichText::new("Welcome to StudyFrog")
+        RichText::new(label(&state.lang, "welcome-title"))
             .size(crate::typo::size(ui, crate::typo::Tier::Heading))
             .strong()
             .color(s.gradient_text),
     );
     ui.add(
         egui::Label::new(
-            RichText::new("Write notes in Markdown, turn them into flashcards, and rehearse them with spaced repetition. Everything stays in a folder on this computer.")
+            RichText::new(label(&state.lang, "welcome-intro"))
                 .color(s.gradient_text),
         )
         .wrap(),
@@ -53,17 +54,17 @@ fn actions(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         if state.opening {
             ui.horizontal(|ui| {
                 ui.spinner();
-                ui.label("Opening and indexing the vault…");
+                ui.label(label(&state.lang, "welcome-opening"));
             });
-        } else if kit::primary_button(ui, "Open or create a vault…")
-            .on_hover_text("Opens a vault, or creates one in a new folder.")
+        } else if kit::primary_button(ui, &label(&state.lang, "welcome-open"))
+            .on_hover_text(label(&state.lang, "welcome-open-hint"))
             .clicked()
         {
             out.push(Msg::Modal(ModalMsg::OpenVault));
         }
         if !state.opening
-            && kit::quiet_button(ui, "Restore from a backup…")
-                .on_hover_text("Restores the vault from a backup file you choose.")
+            && kit::quiet_button(ui, &label(&state.lang, "welcome-restore"))
+                .on_hover_text(label(&state.lang, "welcome-restore-hint"))
                 .clicked()
         {
             out.push(Msg::Backup(BackupMsg::Choose));
@@ -85,7 +86,7 @@ fn recent(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         return;
     }
     ui.add_space(12.0);
-    kit::caption(ui, "Recent vaults");
+    kit::caption(ui, &label(&state.lang, "welcome-recent"));
     for path in &state.app.recent {
         home_hero::card(ui, |ui| {
             ui.set_width(ui.available_width());
@@ -93,7 +94,7 @@ fn recent(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             let button = egui::Button::new(path.as_str()).min_size(size);
             if ui
                 .add_enabled(!state.opening, button)
-                .on_hover_text("Opens this recent vault.")
+                .on_hover_text(label(&state.lang, "welcome-recent-hint"))
                 .clicked()
             {
                 out.push(Msg::Vault(MsgVault::OpenRecent(path.clone())));

@@ -14,3 +14,14 @@ shell-window-exit-hint = الخروج من StudyFrog
 shell-window-restore-hint = استعادة حجم النافذة
 shell-window-maximize-hint = تكبير النافذة
 shell-window-minimize-hint = تصغير النافذة
+
+# صفحة الترحيب، وتظهر قبل فتح أي خزينة.
+welcome-title = مرحبًا بك في StudyFrog
+welcome-intro = اكتب ملاحظات بلغة Markdown، وحوّلها إلى بطاقات تعليمية، وراجعها بالتكرار المتباعد. كل شيء يبقى في مجلد على هذا الحاسوب.
+welcome-opening = جارٍ فتح الخزينة وفهرستها…
+welcome-open = فتح خزينة أو إنشاؤها…
+welcome-open-hint = يفتح خزينة، أو ينشئ واحدة في مجلد جديد.
+welcome-restore = الاستعادة من نسخة احتياطية…
+welcome-restore-hint = يستعيد الخزينة من ملف النسخة الاحتياطية الذي تختاره.
+welcome-recent = الخزائن الأخيرة
+welcome-recent-hint = يفتح هذه الخزينة الأخيرة.
