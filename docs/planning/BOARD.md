@@ -4,7 +4,7 @@
 
 875 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (20)
+## Backlog (19)
 
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
@@ -25,11 +25,11 @@
 - [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) Redesign the StudyFrog icon and favicon as a kawaii desert rain frog · story · medium
 - [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) Measure the binary size and start-up memory with and without the script fonts on the reference machine · task · medium
 - [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) Node-based visual prompt editor built from the prompt library · epic · low
-- [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 
-## Ready (1)
+## Ready (2)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
+- [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 
 ## In Progress (20)
 

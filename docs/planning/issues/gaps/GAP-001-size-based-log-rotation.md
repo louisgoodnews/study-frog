@@ -2,7 +2,7 @@
 id: GAP-001
 type: gap
 title: "Log files roll by time only, not by size"
-status: open
+status: planned
 resolution: null
 priority: low
 area: logging
@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [crate-logging]
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-20
 ---
 
 # GAP-001: Log files roll by time only, not by size
@@ -40,3 +40,10 @@ A busy process can write one large file within a single rolling period.
 
 Open. Time-based rolling meets the acceptance criteria of the template's logging story (agentic-starter-for-rust STORY-003). Size-based rolling needs its own
 appender, to be planned when a project needs it.
+
+## Notes
+
+- 2026-12-20 (AGT-208; status `planned`, because the gap statuses have no `in-progress`, branch `task/gap-001-size-rotation`): size rotation added as `Rotation::Size`, with a
+  writer in `studyfrog-logging` (`sink/size.rs`). Defaults: 5 MiB limit (`SIZE_LIMIT_BYTES`, the application log's
+  limit), files kept = the existing `keep` setting, current file `<prefix>.log`. Recorded in DEC-0089. Not built:
+  the build and tests run in the final wave (DEC-0087).

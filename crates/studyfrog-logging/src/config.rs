@@ -14,7 +14,10 @@ pub enum Format {
     Json,
 }
 
-/// How often a log file rolls over to a new file.
+/// The size at which a file rotated by size starts a new file: 5 MiB, the limit of the application log.
+pub const SIZE_LIMIT_BYTES: u64 = 5 * 1024 * 1024;
+
+/// When a log file rolls over to a new file.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Rotation {
@@ -24,6 +27,9 @@ pub enum Rotation {
     Hourly,
     /// A new file every day.
     Daily,
+    /// A new file once the current one reaches [`SIZE_LIMIT_BYTES`]. The files are `<prefix>.log`,
+    /// `<prefix>.log.1` and so on.
+    Size,
     /// One file that never rolls over.
     Never,
 }
@@ -35,7 +41,7 @@ pub struct FileConfig {
     pub directory: PathBuf,
     /// File name prefix, for example `app` gives `app.2026-12-02`.
     pub prefix: String,
-    /// How often a new file starts.
+    /// When a new file starts: on a time schedule, or once the file is full.
     pub rotation: Rotation,
     /// How many files are kept. Must be at least 1.
     pub keep: usize,

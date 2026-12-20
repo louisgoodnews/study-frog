@@ -47,4 +47,4 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 39 | [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) | Help: panels and content should expand in X, with more padding from the scrollbar | task | medium | - | in-progress | - |
 | 40 | [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) | Measure the binary size and start-up memory with and without the script fonts on the reference machine | task | medium | - | backlog | - |
 | 41 | [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) | Node-based visual prompt editor built from the prompt library | epic | low | - | backlog | - |
-| 42 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | open | - |
+| 42 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | planned | - |
