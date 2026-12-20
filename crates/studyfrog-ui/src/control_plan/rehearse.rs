@@ -30,6 +30,7 @@ pub fn plan(state: &State, cmd: &RehearseCmd) -> Result<Plan, String> {
         RehearseCmd::Mark(d) => act(Action::Mark(*d)),
         RehearseCmd::Skip => act(Action::Skip),
         RehearseCmd::Convert(to) => act(Action::Convert(*to)),
+        RehearseCmd::Hint => act(Action::OpenHint),
         RehearseCmd::Pause => act(Action::Pause),
         RehearseCmd::Resume => act(Action::Resume),
         RehearseCmd::Stop => act(Action::Abort),

@@ -2,6 +2,7 @@
 //! catalogue. The table is joined at compile time from one part per file, so each part stays under the line limit.
 
 mod achievements;
+mod hint;
 mod agent;
 mod convert;
 mod home;
@@ -66,7 +67,8 @@ const TOTAL: usize = COMMON.len()
     + convert::CONVERT.len()
     + welcome::WELCOME.len()
     + agent::AGENT.len()
-    + trash::TRASH.len();
+    + trash::TRASH.len()
+    + hint::HINT.len();
 
 /// Every key of the English catalogue.
 pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
@@ -87,6 +89,7 @@ pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
     welcome::WELCOME,
     agent::AGENT,
     trash::TRASH,
+    hint::HINT,
 ]);
 
 /// The parts one after another, in a table of `N` entries. Runs at compile time.

@@ -37,7 +37,12 @@ pub(crate) fn paused(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 }
 
 /// Four equal buttons, coloured from "again" to "easy"; the suggested one is filled stronger.
-pub(super) fn rating_buttons(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(super) fn rating_buttons(
+    run: &RunView,
+    lang: &crate::model::ui_language::LangState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let p = palette_of(ui);
     let colors = [p.danger, p.warning, p.success, p.accent];
     let suggested = run.scored.as_ref().map(|s| s.rating);
@@ -51,7 +56,11 @@ pub(super) fn rating_buttons(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg
             let (c, strong) = (colors[i], suggested == Some(rating));
             // One line in every column, so the buttons stay level even in a narrow window. The blank line is space,
             // not a label, so it has no accessible name to report.
-            if let Some(text) = last_time_line(&p, previous, rating, line_size) {
+            let line = match super::hint::saved_line(run, lang, rating) {
+                Some(saved) => Some(RichText::new(saved).size(line_size).color(p.text).strong()),
+                None => last_time_line(&p, previous, rating, line_size),
+            };
+            if let Some(text) = line {
                 cols[i].add(egui::Label::new(text).truncate());
             } else {
                 cols[i].allocate_exact_size(vec2(0.0, text_height), Sense::hover());

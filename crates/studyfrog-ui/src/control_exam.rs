@@ -45,8 +45,9 @@ pub fn check(state: &State, cmd: &RehearseCmd) -> Result<(), String> {
         | RehearseCmd::Skip
         | RehearseCmd::Rate(_)
         | RehearseCmd::Mark(_)
-        | RehearseCmd::Convert(_) => {
-            Err("an exam takes only written answers: no flip, skip, rating or mark".to_owned())
+        | RehearseCmd::Convert(_)
+        | RehearseCmd::Hint => {
+            Err("an exam takes only written answers: no flip, skip, rating, mark or hint".to_owned())
         }
         RehearseCmd::Answer(t) if blank(t) => {
             Err("write an answer before submitting it".to_owned())

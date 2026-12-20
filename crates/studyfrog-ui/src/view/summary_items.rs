@@ -13,12 +13,22 @@ use crate::view::kit;
 use crate::view::summary::{mark_name, rating_name, rating_text, verdict_label};
 
 /// The title, the previous rating, your mark, your rating, the answer match and the suggestion.
-pub fn card(run: &RunView, row: &ReviewRow, updates: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub fn card(
+    run: &RunView,
+    row: &ReviewRow,
+    updates: bool,
+    lang: &crate::model::ui_language::LangState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let p = palette_of(ui);
     kit::card(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
         ui.label(RichText::new(&row.title).strong());
+        if let Some(text) = super::run_card::hint::review_line(run, lang, row.item, row.rated) {
+            ui.label(RichText::new(text).strong());
+        }
         ui.horizontal_wrapped(|ui| {
             ui.label(format!("Previous rating: {}", rating_text(row.previous)));
             ui.label(format!("Your mark: {}", mark_name(row.marked)));
