@@ -7,10 +7,15 @@ use eframe::egui::{self, Panel};
 use crate::msg::Msg;
 use crate::state::{NoticeKind, State};
 
+/// The height of the status bar: the row of the notice or the vault size, as the English layout draws it.
+const STATUS_HEIGHT: f32 = 35.0;
+
 /// The latest notice with a dismiss button, or the size of the vault when there is none.
 pub fn status(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let rtl = crate::view::mirror::on(state);
     Panel::bottom("status").show(ui, |ui| {
+        // A mirrored child does not count toward the panel's height, so the bar keeps its own.
+        ui.set_min_height(STATUS_HEIGHT);
         let mut mirrored = crate::view::mirror::child(ui, rtl);
         let ui = mirrored.as_mut().unwrap_or(ui);
         ui.horizontal(|ui| match &state.notice {

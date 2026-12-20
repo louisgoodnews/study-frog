@@ -38,6 +38,8 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let mut narrow = false;
     let rtl = crate::view::mirror::on(state);
     Panel::top("navbar").show(ui, |ui| {
+        // A mirrored child does not count toward the panel's height, so the bar keeps its own.
+        ui.set_min_height(HEIGHT);
         let mut mirrored = crate::view::mirror::child(ui, rtl);
         let ui = mirrored.as_mut().unwrap_or(ui);
         super::window_frame::drag_area(ui, ui.max_rect());
