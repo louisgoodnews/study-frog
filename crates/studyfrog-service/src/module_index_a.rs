@@ -71,6 +71,8 @@ pub mod help;
 pub mod help_user;
 pub mod home;
 pub mod homework;
+pub mod image_edit;
+pub mod image_edit_vault;
 pub mod images;
 pub mod import;
 pub mod inline_sync;

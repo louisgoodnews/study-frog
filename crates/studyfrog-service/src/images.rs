@@ -14,7 +14,7 @@ pub const ASSETS_DIR: &str = "assets";
 /// Largest picture accepted, in bytes.
 pub const MAX_IMAGE_BYTES: u64 = 20 * 1024 * 1024;
 /// The image file extensions that can be attached to a card.
-const EXTENSIONS: [&str; 4] = ["png", "jpg", "jpeg", "gif"];
+pub(crate) const EXTENSIONS: [&str; 4] = ["png", "jpg", "jpeg", "gif"];
 
 /// Builds an invalid-input service error with the given reason.
 fn invalid(why: impl Into<String>) -> ServiceError {

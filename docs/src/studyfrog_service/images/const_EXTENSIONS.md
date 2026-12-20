@@ -3,7 +3,7 @@
 - **Kind:** const
 - **Crate:** `studyfrog_service`
 - **Source:** `src/images.rs:17`
-- **Visibility:** private
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 

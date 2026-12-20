@@ -36,10 +36,10 @@ toml.workspace = true
 ron.workspace = true
 zip.workspace = true
 sha2.workspace = true
+image.workspace = true
 
 [dev-dependencies]
 lopdf.workspace = true
-image.workspace = true
 
 [[bin]]
 name = "studyfrog-fake-mcp"
