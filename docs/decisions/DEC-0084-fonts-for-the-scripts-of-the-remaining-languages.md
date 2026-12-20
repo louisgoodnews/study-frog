@@ -1,8 +1,8 @@
 # DEC-0084: Fonts for the scripts of the remaining languages
 
-- **Status:** proposed (for the owner's choice on the CJK fonts; the other scripts are recommended below)
+- **Status:** accepted for the five non-CJK scripts (2026-12-20). The CJK options stay open.
 - **Date:** 2026-12-20
-- **Decided by:** pending, the owner
+- **Decided by:** the owner, in chat: "Bundle the five non-CJK fonts"
 - **Items affected:** STORY-0295 to STORY-0306 (Arabic, Hebrew, Persian, Hindi, Bengali, Urdu, Chinese, Japanese, Korean, Thai), STORY-0287 (Greek, closed), DEC-0082
 - **ADR:** none
 

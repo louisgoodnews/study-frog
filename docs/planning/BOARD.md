@@ -4,7 +4,7 @@
 
 871 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (29)
+## Backlog (26)
 
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
@@ -21,14 +21,11 @@
 - [STORY-0295](issues/stories/STORY-0295-localize-studyfrog-into-arabic.md) Localize StudyFrog into Arabic · story · medium
 - [STORY-0296](issues/stories/STORY-0296-localize-studyfrog-into-hebrew.md) Localize StudyFrog into Hebrew · story · medium
 - [STORY-0297](issues/stories/STORY-0297-localize-studyfrog-into-persian.md) Localize StudyFrog into Persian · story · medium
-- [STORY-0298](issues/stories/STORY-0298-localize-studyfrog-into-hindi.md) Localize StudyFrog into Hindi · story · medium
-- [STORY-0299](issues/stories/STORY-0299-localize-studyfrog-into-bengali.md) Localize StudyFrog into Bengali · story · medium
 - [STORY-0300](issues/stories/STORY-0300-localize-studyfrog-into-urdu.md) Localize StudyFrog into Urdu · story · medium
 - [STORY-0301](issues/stories/STORY-0301-localize-studyfrog-into-chinese-simplified.md) Localize StudyFrog into Chinese (Simplified) · story · medium
 - [STORY-0302](issues/stories/STORY-0302-localize-studyfrog-into-chinese-traditional.md) Localize StudyFrog into Chinese (Traditional) · story · medium
 - [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) Localize StudyFrog into Japanese · story · medium
 - [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) Localize StudyFrog into Korean · story · medium
-- [STORY-0306](issues/stories/STORY-0306-localize-studyfrog-into-thai.md) Localize StudyFrog into Thai · story · medium
 - [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) Hint field on cards and questions, shown in a collapsible during rehearsal and recorded · story · medium
 - [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand · story · medium
 - [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) Redesign the StudyFrog icon and favicon as a kawaii desert rain frog · story · medium
@@ -65,7 +62,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (822)
+## Closed (825)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -542,7 +539,10 @@
 - [STORY-0292](issues/stories/STORY-0292-localize-studyfrog-into-russian.md) Localize StudyFrog into Russian · story · medium
 - [STORY-0293](issues/stories/STORY-0293-localize-studyfrog-into-ukrainian.md) Localize StudyFrog into Ukrainian · story · medium
 - [STORY-0294](issues/stories/STORY-0294-localize-studyfrog-into-turkish.md) Localize StudyFrog into Turkish · story · medium
+- [STORY-0298](issues/stories/STORY-0298-localize-studyfrog-into-hindi.md) Localize StudyFrog into Hindi · story · medium
+- [STORY-0299](issues/stories/STORY-0299-localize-studyfrog-into-bengali.md) Localize StudyFrog into Bengali · story · medium
 - [STORY-0305](issues/stories/STORY-0305-localize-studyfrog-into-vietnamese.md) Localize StudyFrog into Vietnamese · story · medium
+- [STORY-0306](issues/stories/STORY-0306-localize-studyfrog-into-thai.md) Localize StudyFrog into Thai · story · medium
 - [STORY-0307](issues/stories/STORY-0307-localize-studyfrog-into-indonesian.md) Localize StudyFrog into Indonesian · story · medium
 - [STORY-0308](issues/stories/STORY-0308-localize-studyfrog-into-malay.md) Localize StudyFrog into Malay · story · medium
 - [STORY-0309](issues/stories/STORY-0309-localize-studyfrog-into-filipino.md) Localize StudyFrog into Filipino · story · medium

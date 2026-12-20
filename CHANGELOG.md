@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- Changed: the Noto script fonts for Arabic, Hebrew, Devanagari, Bengali and Thai are bundled as fallbacks (about 2.3 MB, DEC-0084); Hindi, Bengali and Thai are selectable. Arabic, Hebrew, Persian and Urdu wait for right-to-left support, and Chinese, Japanese and Korean wait for the system fonts decision (`STORY-0298`, `STORY-0299`, `STORY-0306`).
 - Changed: draft translations of the catalogue into Greek (selectable), and into Arabic, Hebrew, Persian, Hindi, Bengali, Urdu, Chinese (Simplified and Traditional), Japanese, Korean and Thai, not yet reviewed by a native speaker; those languages are not selectable until the fonts for their scripts are bundled (`STORY-0287`, `STORY-0295` to `STORY-0306`).
 - Changed: closing a create dialog with unsaved input asks "Discard what you wrote?" in a pop-up window with Keep editing and Discard (`STORY-0273`).
 - Changed: draft translations of the catalogue into 32 more languages (Latin and Cyrillic scripts), not yet reviewed by a native speaker; a language is selectable in Settings once its entry is in `SOURCES` (`STORY-0274` to `STORY-0318` except the non-Latin ones, DEC-0081).

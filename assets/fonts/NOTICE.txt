@@ -1,0 +1,12 @@
+Noto script fonts bundled with StudyFrog (SIL Open Font License 1.1; the licence text is in OFL-NotoSans.txt).
+
+Arabic: NotoSansArabic.ttf, Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+  version: ['Version 2.012']
+Hebrew: NotoSansHebrew.ttf, Copyright 2024 The Noto Project Authors (https://github.com/notofonts/hebrew)
+  version: ['Version 3.001']
+Devanagari: NotoSansDevanagari.ttf, Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+  version: ['Version 2.007']
+Bengali: NotoSansBengali.ttf, Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
+  version: ['Version 3.011']
+Thai: NotoSansThai.ttf, Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+  version: ['Version 2.002']
