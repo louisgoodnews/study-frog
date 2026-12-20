@@ -21,6 +21,7 @@ pub mod formula_gen;
 pub mod formula_report;
 pub mod formula_trace;
 pub mod grade;
+pub mod hint_step;
 pub mod input;
 pub mod learn_graph;
 pub mod learn_interp;

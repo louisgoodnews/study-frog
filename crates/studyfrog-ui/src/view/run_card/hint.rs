@@ -8,6 +8,7 @@ use studyfrog_core::event::EventKind;
 use studyfrog_core::review::{Rating, after_hint};
 use studyfrog_core::uid::Uid;
 use studyfrog_md::blocks::{Block, parse_blocks};
+use studyfrog_rehearsal::hint_step::rated_step_hinted;
 use studyfrog_rehearsal::input::Action;
 use studyfrog_rehearsal::session::current_item;
 
@@ -80,7 +81,8 @@ pub(super) fn saved_line(run: &RunView, lang: &LangState, rating: Rating) -> Opt
     Some(label_args(lang, "hint-saved-as", &[("rating", word.as_str())]))
 }
 
-/// Whether the hint of `item` was opened at some point in the run.
+/// Whether the hint of `item` was opened at some point in the run. Used only for an item never rated, where no
+/// rating was lowered; a rated item asks `rated_step_hinted`, since an earlier step's hint lowers nothing.
 pub(crate) fn hint_opened(run: &RunView, item: Uid) -> bool {
     run.events
         .iter()
@@ -88,9 +90,9 @@ pub(crate) fn hint_opened(run: &RunView, item: Uid) -> bool {
 }
 
 /// The rating the review's "Change the rating" action expects to find saved: the one pressed, one step lower when
-/// the hint was opened (DEC-0056), since that is what the engine wrote (DEC-0098).
+/// the hint was opened in the step of that rating (DEC-0056), since that is what the engine wrote (DEC-0098).
 pub(crate) fn saved_rating(run: &RunView, item: Uid, pressed: Rating) -> Rating {
-    if hint_opened(run, item) {
+    if rated_step_hinted(&run.events, item) {
         after_hint(pressed)
     } else {
         pressed
@@ -100,7 +102,7 @@ pub(crate) fn saved_rating(run: &RunView, item: Uid, pressed: Rating) -> Rating 
 /// The note under a suggested change for an item whose hint was opened: the rating is saved as chosen, and the
 /// lowering applies only to the rating pressed during rehearsal (DEC-0098).
 pub(crate) fn changed_note(run: &RunView, lang: &LangState, item: Uid) -> Option<String> {
-    hint_opened(run, item).then(|| label(lang, "hint-changed-note").into_owned())
+    rated_step_hinted(&run.events, item).then(|| label(lang, "hint-changed-note").into_owned())
 }
 
 /// The line for an item whose hint was opened in the run: the rating pressed and the one saved, or only that the
@@ -111,12 +113,12 @@ pub(crate) fn review_line(
     item: Uid,
     rated: Option<Rating>,
 ) -> Option<String> {
-    if !hint_opened(run, item) {
+    let Some(pressed) = rated else {
+        return hint_opened(run, item).then(|| label(lang, "hint-opened").into_owned());
+    };
+    if !rated_step_hinted(&run.events, item) {
         return None;
     }
-    let Some(pressed) = rated else {
-        return Some(label(lang, "hint-opened").into_owned());
-    };
     let (pressed_word, saved_word) = (
         rating_word(lang, pressed),
         rating_word(lang, after_hint(pressed)),

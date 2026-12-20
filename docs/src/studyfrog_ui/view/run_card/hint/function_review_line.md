@@ -8,7 +8,8 @@
 ## Purpose
 
 The line for an item whose hint was opened in the run: the rating pressed and the one saved, or only that the
-hint was opened when the item was never rated (STORY-0326 criterion 9).
+hint was opened when the item was never rated (STORY-0326 criterion 9). A rated item shows only when its hint was
+opened in the step of that rating.
 
 ## Notes
 

@@ -7,7 +7,8 @@
 
 ## Purpose
 
-Whether the hint of `item` was opened at some point in the run.
+Whether the hint of `item` was opened at some point in the run. Used only for an item never rated; a rated item asks
+`rated_step_hinted`, since a hint opened in an earlier step of a requeued item lowers nothing.
 
 ## Notes
 

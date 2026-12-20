@@ -8,7 +8,7 @@
 ## Purpose
 
 The rating the review's "Change the rating" action expects to find saved: the one pressed, one step lower when
-the hint was opened (DEC-0056), since that is what the engine wrote (DEC-0098).
+the hint was opened in the step of that rating (DEC-0056), since that is what the engine wrote (DEC-0098).
 
 ## Notes
 
