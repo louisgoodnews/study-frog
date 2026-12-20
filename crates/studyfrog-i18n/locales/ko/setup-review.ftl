@@ -1,3 +1,4 @@
+# Draft translation (ko), not yet reviewed by a native speaker. Source: locales/en/setup-review.ftl.
 # 원문 카탈로그(영역 "setup"): 실행 설정 요약과 그 표현(TASK-0373).
 setup-review-order-due = 복습 기한이 된 것부터
 setup-review-order-sequential = 순서대로

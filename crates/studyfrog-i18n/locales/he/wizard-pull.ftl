@@ -1,3 +1,4 @@
+# Draft translation (he), not yet reviewed by a native speaker. Source: locales/en/wizard-pull.ftl.
 # קטלוג עברי, אזור "wizard": מודל Ollama המוצע בשלב המודל המקומי (TASK-0373).
 wizard-ollama-check-first = בדיקת המחשב הזה רצה תחילה; המודל המוצע ידוע לאחר מכן.
 wizard-ollama-suggested = מודל מוצע: { $name }

@@ -1,3 +1,4 @@
+# Draft translation (ko), not yet reviewed by a native speaker. Source: locales/en/wizard-pull.ftl.
 # 원문 카탈로그(영역 "wizard"): 로컬 모델 단계에서 제안되는 Ollama 모델, 음성 모델(TASK-0373).
 wizard-ollama-check-first = 이 컴퓨터의 점검이 먼저 실행됩니다. 추천 모델은 점검이 끝난 뒤에 알 수 있습니다.
 wizard-ollama-suggested = 추천 모델: { $name }

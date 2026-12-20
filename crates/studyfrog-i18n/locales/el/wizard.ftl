@@ -1,3 +1,4 @@
+# Draft translation (el), not yet reviewed by a native speaker. Source: locales/en/wizard.ftl.
 # Ελληνικός κατάλογος, περιοχή "wizard": ο οδηγός πρώτης ρύθμισης και η καταχώριση στις Ρυθμίσεις (TASK-0373).
 wizard-headline-title = Ρύθμιση του StudyFrog
 wizard-headline-note = Κάθε βήμα είναι προαιρετικό. Παραλείψτε όποιο θέλετε. Οι Ρυθμίσεις εκτελούν ξανά αυτή τη ρύθμιση.

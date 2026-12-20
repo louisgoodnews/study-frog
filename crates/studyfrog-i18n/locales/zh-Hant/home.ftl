@@ -1,3 +1,4 @@
+# Draft translation (zh-Hant), not yet reviewed by a native speaker. Source: locales/en/home.ftl.
 home-tour-title = 第一次使用？請先了解基本步驟
 home-tour-intro = 簡短導覽：卡組、卡片、練習與日曆。它會保留在說明中。
 home-tour-start-button = 開始導覽

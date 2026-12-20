@@ -1,3 +1,4 @@
+# Draft translation (ur), not yet reviewed by a native speaker. Source: locales/en/wizard-pull.ftl.
 # English source catalogue, area "wizard": the suggested Ollama model on the local-model step (TASK-0373).
 wizard-ollama-check-first = اس کمپیوٹر کی جانچ پہلے چلتی ہے؛ اس کے بعد تجویز کردہ ماڈل معلوم ہوتا ہے۔
 wizard-ollama-suggested = تجویز کردہ ماڈل: { $name }

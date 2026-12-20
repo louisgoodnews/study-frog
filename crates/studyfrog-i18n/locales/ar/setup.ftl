@@ -1,3 +1,4 @@
+# Draft translation (ar), not yet reviewed by a native speaker. Source: locales/en/setup.ftl.
 # كتالوج عربي، منطقة "setup": إعداد جلسة Rehearse وخطواته الثلاث والبدء (TASK-0373).
 setup-step-what-tab = 1  ماذا
 setup-step-how-tab = 2  كيف

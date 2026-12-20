@@ -1,3 +1,4 @@
+# Draft translation (ja), not yet reviewed by a native speaker. Source: locales/en/wizard-pull.ftl.
 # 原文カタログ（領域 "wizard"）：ローカルモデルの手順で提案される Ollama モデル、音声モデル（TASK-0373）。
 wizard-ollama-check-first = このコンピューターの確認が先に実行されます。おすすめのモデルは、その後にわかります。
 wizard-ollama-suggested = おすすめのモデル：{ $name }

@@ -1,3 +1,4 @@
+# Draft translation (th), not yet reviewed by a native speaker. Source: locales/en/common.ftl.
 # ร่างการแปล (th) ยังไม่ผ่านการตรวจโดยเจ้าของภาษา ต้นฉบับ: locales/en/common.ftl
 app-name = StudyFrog
 common-ok = ตกลง

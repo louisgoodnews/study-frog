@@ -1,3 +1,4 @@
+# Draft translation (el), not yet reviewed by a native speaker. Source: locales/en/setup-review.ftl.
 # Ελληνικός κατάλογος, περιοχή "setup": η σύνοψη της ρύθμισης της εξάσκησης και οι λέξεις της (TASK-0373).
 setup-review-order-due = πρώτα τα προς επανάληψη
 setup-review-order-sequential = με τη σειρά

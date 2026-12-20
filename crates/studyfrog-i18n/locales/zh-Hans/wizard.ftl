@@ -1,3 +1,4 @@
+# Draft translation (zh-Hans), not yet reviewed by a native speaker. Source: locales/en/wizard.ftl.
 # English source catalogue, area "wizard": the first-run setup wizard and its Settings entry (TASK-0373).
 wizard-headline-title = 设置 StudyFrog
 wizard-headline-note = 每个步骤都是可选的，您可以跳过任意一步。“设置”会再次运行此向导。

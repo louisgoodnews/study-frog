@@ -1,3 +1,4 @@
+# Draft translation (ar), not yet reviewed by a native speaker. Source: locales/en/setup-review.ftl.
 # كتالوج عربي، منطقة "setup": ملخص إعداد التدريب وكلماته (TASK-0373).
 setup-review-order-due = المستحقة أولًا
 setup-review-order-sequential = بالترتيب

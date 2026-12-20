@@ -1,3 +1,4 @@
+# Draft translation (ar), not yet reviewed by a native speaker. Source: locales/en/home.ftl.
 home-tour-title = جديد هنا؟ ابدأ الخطوات الأولى
 home-tour-intro = جولة قصيرة: مجموعة، وبطاقة، وجلسة تدريب، والتقويم. تبقى متاحة في المساعدة.
 home-tour-start-button = بدء الجولة

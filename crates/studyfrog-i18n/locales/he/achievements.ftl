@@ -1,3 +1,4 @@
+# Draft translation (he), not yet reviewed by a native speaker. Source: locales/en/achievements.ftl.
 # קטלוג עברי, אזור "achievements": לשוניות הסינון של מסך ההישגים, הסבר עליהן והרשימה הריקה (STORY-0319, DEC-0067).
 achievements-checking = בודק הישגים…
 achievements-empty = אין הישג שתואם את הסינון הזה.

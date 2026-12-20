@@ -1,3 +1,4 @@
+# Draft translation (th), not yet reviewed by a native speaker. Source: locales/en/wizard.ftl.
 # ต้นฉบับ (หมวด "wizard"): ตัวช่วยตั้งค่าครั้งแรกและรายการในการตั้งค่า (TASK-0373)
 wizard-headline-title = ตั้งค่า StudyFrog
 wizard-headline-note = แต่ละขั้นตอนเป็นตัวเลือก ข้ามขั้นตอนใดก็ได้ การตั้งค่าจะเรียกการตั้งค่านี้อีกครั้งได้

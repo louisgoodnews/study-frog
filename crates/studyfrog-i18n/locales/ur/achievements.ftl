@@ -1,3 +1,4 @@
+# Draft translation (ur), not yet reviewed by a native speaker. Source: locales/en/achievements.ftl.
 # English source catalogue, area "achievements": the Achievements screen's filter tabs, their explanation and the empty list (STORY-0319, DEC-0067).
 achievements-checking = کامیابیاں جانچی جا رہی ہیں…
 achievements-empty = اس فلٹر سے کوئی کامیابی مطابقت نہیں رکھتی۔

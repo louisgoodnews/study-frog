@@ -1,3 +1,4 @@
+# Draft translation (th), not yet reviewed by a native speaker. Source: locales/en/setup-review.ftl.
 # ต้นฉบับ (หมวด "setup"): สรุปการตั้งค่าการฝึกและคำที่ใช้ (TASK-0373)
 setup-review-order-due = รายการที่ถึงกำหนดก่อน
 setup-review-order-sequential = เรียงตามลำดับ

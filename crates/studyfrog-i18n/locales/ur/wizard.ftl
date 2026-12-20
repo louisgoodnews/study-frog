@@ -1,3 +1,4 @@
+# Draft translation (ur), not yet reviewed by a native speaker. Source: locales/en/wizard.ftl.
 # English source catalogue, area "wizard": the first-run setup wizard and its Settings entry (TASK-0373).
 wizard-headline-title = StudyFrog ترتیب دیں
 wizard-headline-note = ہر مرحلہ اختیاری ہے۔ ان میں سے کوئی بھی چھوڑ سکتے ہیں۔ ترتیبات یہ سیٹ اپ دوبارہ چلاتی ہیں۔

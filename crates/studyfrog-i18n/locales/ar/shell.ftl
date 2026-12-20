@@ -1,3 +1,4 @@
+# Draft translation (ar), not yet reviewed by a native speaker. Source: locales/en/shell.ftl.
 # كتالوج عربي، منطقة "shell": الشريط العلوي للنافذة وأزرار السجل وعناصر التحكم في النافذة (TASK-0373).
 shell-sidebar-hint = إظهار الشريط الجانبي أو إخفاؤه
 shell-vault-switch-hint = تبديل الخزينة

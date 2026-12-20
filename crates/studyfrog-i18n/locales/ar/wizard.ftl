@@ -1,3 +1,4 @@
+# Draft translation (ar), not yet reviewed by a native speaker. Source: locales/en/wizard.ftl.
 # كتالوج عربي، منطقة "wizard": معالج الإعداد الأول وإدخاله في الإعدادات (TASK-0373).
 wizard-headline-title = إعداد StudyFrog
 wizard-headline-note = كل خطوة اختيارية. يمكنك تخطي أيٍّ منها. تعيد الإعدادات تشغيل هذا الإعداد.

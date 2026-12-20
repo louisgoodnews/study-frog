@@ -1,3 +1,4 @@
+# Draft translation (ur), not yet reviewed by a native speaker. Source: locales/en/setup.ftl.
 # English source catalogue, area "setup": the Rehearse run setup, its three steps and the start (TASK-0373).
 setup-step-what-tab = 1  کیا
 setup-step-how-tab = 2  کیسے

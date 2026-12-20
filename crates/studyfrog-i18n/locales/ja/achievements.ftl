@@ -1,3 +1,4 @@
+# Draft translation (ja), not yet reviewed by a native speaker. Source: locales/en/achievements.ftl.
 # 原文カタログ（領域 "achievements"）：実績画面のフィルタータブ、その説明、空の一覧（STORY-0319, DEC-0067）。
 achievements-checking = 実績を確認しています…
 achievements-empty = このフィルターに一致する実績はありません。

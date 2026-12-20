@@ -1,3 +1,4 @@
+# Draft translation (ar), not yet reviewed by a native speaker. Source: locales/en/wizard-pull.ftl.
 # كتالوج عربي، منطقة "wizard": نموذج Ollama المقترح في خطوة النموذج المحلي (TASK-0373).
 wizard-ollama-check-first = يعمل فحص هذا الجهاز أولًا؛ يُعرف النموذج المقترح بعد انتهائه.
 wizard-ollama-suggested = النموذج المقترح: { $name }

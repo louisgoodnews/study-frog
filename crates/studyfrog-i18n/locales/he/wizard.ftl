@@ -1,3 +1,4 @@
+# Draft translation (he), not yet reviewed by a native speaker. Source: locales/en/wizard.ftl.
 # קטלוג עברי, אזור "wizard": אשף ההגדרה הראשונה וכניסתו בהגדרות (TASK-0373).
 wizard-headline-title = הגדרת StudyFrog
 wizard-headline-note = כל שלב הוא אופציונלי. אפשר לדלג על כל אחד מהם. ההגדרות מפעילות את ההגדרה הזו שוב.

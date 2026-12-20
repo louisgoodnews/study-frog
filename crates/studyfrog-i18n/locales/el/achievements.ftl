@@ -1,3 +1,4 @@
+# Draft translation (el), not yet reviewed by a native speaker. Source: locales/en/achievements.ftl.
 # Ελληνικός κατάλογος, περιοχή "achievements": οι καρτέλες φίλτρου της οθόνης Επιτευγμάτων, η εξήγησή τους και η κενή λίστα (STORY-0319, DEC-0067).
 achievements-checking = Έλεγχος επιτευγμάτων…
 achievements-empty = Κανένα επίτευγμα δεν ταιριάζει με αυτό το φίλτρο.

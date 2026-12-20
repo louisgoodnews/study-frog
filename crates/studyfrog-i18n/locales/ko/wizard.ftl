@@ -1,3 +1,4 @@
+# Draft translation (ko), not yet reviewed by a native speaker. Source: locales/en/wizard.ftl.
 # 원문 카탈로그(영역 "wizard"): 처음 실행하는 설정 마법사와 설정 항목(TASK-0373).
 wizard-headline-title = StudyFrog 설정
 wizard-headline-note = 각 단계는 선택 사항입니다. 어느 단계든 건너뛸 수 있습니다. 설정에서 이 설정을 다시 실행할 수 있습니다.

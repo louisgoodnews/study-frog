@@ -1,3 +1,4 @@
+# Draft translation (ko), not yet reviewed by a native speaker. Source: locales/en/common.ftl.
 # 번역 초안(ko). 원어민 검토 전입니다. 원문: locales/en/common.ftl.
 app-name = StudyFrog
 common-ok = 확인

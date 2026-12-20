@@ -1,3 +1,4 @@
+# Draft translation (ar), not yet reviewed by a native speaker. Source: locales/en/achievements.ftl.
 # كتالوج عربي، منطقة "achievements": علامات تبويب التصفية في شاشة الإنجازات وشرحها والقائمة الفارغة (STORY-0319, DEC-0067).
 achievements-checking = جارٍ فحص الإنجازات…
 achievements-empty = لا يوجد إنجاز يطابق هذا الفلتر.
