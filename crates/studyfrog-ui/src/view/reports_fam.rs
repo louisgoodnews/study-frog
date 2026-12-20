@@ -78,6 +78,8 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             groups("By stack", &b.familiarity.stacks, ui, out);
             ui.add_space(16.0);
             groups("By subject", &b.familiarity.subjects, ui, out);
+            ui.add_space(16.0);
+            crate::view::reports::hint_items(&b.hints, &state.lang, ui);
         });
     });
 }

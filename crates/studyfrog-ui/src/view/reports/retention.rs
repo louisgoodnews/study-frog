@@ -8,7 +8,7 @@ use crate::view::home_hero;
 use crate::view::kit::{self, BarRow};
 
 /// The label of a retention interval: a single day, a range, or an open range such as `30+ days`.
-fn bucket_label(b: &RetentionBucket) -> String {
+pub(super) fn bucket_label(b: &RetentionBucket) -> String {
     match (b.from_days, b.to_days) {
         (f, t) if f == t => format!("{f} day{}", if f == 1 { "" } else { "s" }),
         (f, u32::MAX) => format!("{f}+ days"),

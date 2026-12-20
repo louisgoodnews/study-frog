@@ -1,0 +1,15 @@
+# `most`
+
+- **Kind:** function
+- **Crate:** `studyfrog_ui`
+- **Source:** `src/view/reports/hints.rs:107`
+- **Visibility:** `pub(crate)`
+
+## Purpose
+
+The items that most often needed a hint, with their familiarity when they have a history.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

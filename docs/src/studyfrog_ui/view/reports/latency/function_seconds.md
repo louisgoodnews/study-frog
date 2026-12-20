@@ -3,7 +3,7 @@
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
 - **Source:** `src/view/reports/latency.rs:13`
-- **Visibility:** private
+- **Visibility:** `pub(super)`
 
 ## Purpose
 

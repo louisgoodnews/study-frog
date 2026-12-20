@@ -10,11 +10,14 @@ use crate::view::kit;
 use crate::view::reports_header;
 
 mod forecast;
+mod hints;
 mod labels;
 mod latency;
 mod retention;
 
 use forecast::forecast;
+pub(super) use hints::most as hint_items;
+use hints::hints;
 use latency::latency;
 use retention::retention;
 
@@ -57,6 +60,8 @@ fn memory(state: &State, ui: &mut egui::Ui) {
             crate::view::reports_survival::draw(&r.analytics.survival, ui);
             ui.add_space(16.0);
             latency(r, ui);
+            ui.add_space(16.0);
+            hints(r, &state.lang, ui);
             ui.add_space(16.0);
             forecast(r, ui);
         });

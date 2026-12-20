@@ -46,6 +46,13 @@ pub fn bundle() -> ReportBundle {
     };
     ReportBundle {
         replay: no_replay(),
+        hints: studyfrog_service::reports::HintReport {
+            hinted: 0,
+            retention: vec![],
+            weekly: vec![],
+            most_hinted: vec![],
+            opened_after: None,
+        },
         runs: vec![],
         familiarity: studyfrog_service::fam_report::FamReport {
             spread: [0, 0, 1, 0, 0, 0, 0, 2, 0, 1],

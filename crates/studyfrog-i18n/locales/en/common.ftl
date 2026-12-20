@@ -44,3 +44,18 @@ rating-again = Again
 rating-hard = Hard
 rating-good = Good
 rating-easy = Easy
+
+# The hint section of the memory reports (STORY-0326).
+reports-hints-title = Hints
+reports-hints-none = No hint has been opened in a review yet.
+reports-hints-summary = { $hinted } of { $reviews } reviews had their hint opened.
+reports-hints-retention = Recall by interval, without a hint and with one
+reports-hints-plain = no hint: { $rate } of { $n }
+reports-hints-hinted = hint opened: { $rate } of { $n }
+reports-hints-weekly = Hint use by stack, in recent weeks
+reports-hints-week = { $stack }, { $weeks } weeks ago: { $hinted } of { $reviews } hinted
+reports-hints-most = Items that most often needed a hint
+reports-hints-item = { $title }: hinted { $hinted } of { $reviews }, familiarity { $percent }
+reports-hints-item-new = { $title }: hinted { $hinted } of { $reviews }, no familiarity yet
+reports-hints-opened = Median answer { $answer }; the hint was opened after a median of { $hint } ({ $n } openings)
+reports-hints-opened-none = No hint has been opened in a run yet.

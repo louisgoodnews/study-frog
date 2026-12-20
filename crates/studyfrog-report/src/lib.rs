@@ -16,6 +16,8 @@ pub mod explore;
 pub mod familiarity;
 mod familiarity_types;
 pub mod fatigue;
+pub mod hint_latency;
+pub mod hint_report;
 pub mod forecast;
 pub mod forecast_sim;
 pub mod format_compare;

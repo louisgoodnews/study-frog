@@ -90,6 +90,13 @@ fn an_empty_history_says_so_and_still_draws() {
     m.state.explorer.tab = studyfrog_ui::explorer_ui::ReportTab::Memory;
     let empty = ReportBundle {
         replay: no_replay(),
+        hints: studyfrog_service::reports::HintReport {
+            hinted: 0,
+            retention: vec![],
+            weekly: vec![],
+            most_hinted: vec![],
+            opened_after: None,
+        },
         runs: vec![],
         familiarity: studyfrog_service::fam_report::FamReport {
             spread: [0; 10],

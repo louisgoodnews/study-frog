@@ -5,6 +5,8 @@ use studyfrog_report::backtest::BacktestError;
 use studyfrog_report::latency::LatencyStats;
 use studyfrog_report::retention::RetentionBucket;
 
+use super::hints::HintReport;
+
 /// Days the forecast covers.
 pub const FORECAST_DAYS: usize = 30;
 /// Days the backtest forecasts and compares.
@@ -43,6 +45,8 @@ pub struct ReportBundle {
     pub histogram: Vec<u32>,
     /// The same by the user's difficulty mark.
     pub by_mark: Vec<MarkLatency>,
+    /// The hint figures: retention with and without a hint, the hint use by stack and week, the most hinted items.
+    pub hints: HintReport,
     /// Expected reviews on each of the next days, starting today.
     pub forecast: Vec<f32>,
     /// How good such a forecast has been.

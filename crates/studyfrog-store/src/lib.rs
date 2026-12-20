@@ -62,6 +62,7 @@ pub mod rag_store;
 pub mod refs_index;
 pub mod reindex;
 pub mod report_stacks;
+pub mod hint_rows;
 pub mod reports;
 pub mod reviews;
 pub mod reviews_by_stack;

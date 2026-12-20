@@ -3,6 +3,7 @@
 
 mod achievements;
 mod hint;
+mod report_hint;
 mod agent;
 mod convert;
 mod home;
@@ -68,7 +69,8 @@ const TOTAL: usize = COMMON.len()
     + welcome::WELCOME.len()
     + agent::AGENT.len()
     + trash::TRASH.len()
-    + hint::HINT.len();
+    + hint::HINT.len()
+    + report_hint::REPORT_HINT.len();
 
 /// Every key of the English catalogue.
 pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
@@ -90,6 +92,7 @@ pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
     agent::AGENT,
     trash::TRASH,
     hint::HINT,
+    report_hint::REPORT_HINT,
 ]);
 
 /// The parts one after another, in a table of `N` entries. Runs at compile time.

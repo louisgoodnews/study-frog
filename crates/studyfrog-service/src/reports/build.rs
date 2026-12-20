@@ -5,6 +5,7 @@ use studyfrog_report::backtest::estimate_model;
 use studyfrog_report::forecast::{ScheduledItem, forecast};
 use studyfrog_report::latency::{flip_samples, histogram, latency_stats};
 use studyfrog_report::retention::{ReviewPoint, retention_curve};
+use studyfrog_store::hint_rows::load_hint_rows;
 use studyfrog_store::reports::{load_all_events, load_review_history, load_scheduled};
 use studyfrog_store::telemetry::load_telemetry_range;
 
@@ -13,6 +14,7 @@ use crate::settings::params_for;
 
 use super::backtest::backtest_report;
 use super::day::{dated, day_of};
+use super::hints::hint_report;
 use super::latency::latency_by_mark;
 use super::types::{FORECAST_DAYS, ReportBundle};
 
@@ -77,8 +79,22 @@ pub fn build_reports_with(
     cognitive.schedule = Some(crate::schedule_compare::compare_second_reviews(
         &rows, &params,
     ));
+    let hint_rows = load_hint_rows(&session.conn).map_err(store)?;
+    let title_of: std::collections::HashMap<studyfrog_core::uid::Uid, String> = titles
+        .iter()
+        .map(|(uid, (title, _))| (*uid, title.clone()))
+        .collect();
+    let stack_of: std::collections::HashMap<studyfrog_core::uid::Uid, String> =
+        studyfrog_store::overview::load_overview(&session.conn)
+            .map_err(store)?
+            .stacks
+            .into_iter()
+            .map(|s| (s.uid, s.title))
+            .collect();
+    let percents = crate::fam_report::item_percents(&session.conn, now).map_err(store)?;
     Ok(ReportBundle {
         reviews: rows.len(),
+        hints: hint_report(&hint_rows, &events, &title_of, &stack_of, &percents, offset_minutes),
         cognitive,
         retention: retention_curve(&points),
         latency: latency_stats(&mut all),

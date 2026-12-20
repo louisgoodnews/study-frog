@@ -3,7 +3,7 @@
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
 - **Source:** `src/view/reports/retention.rs:11`
-- **Visibility:** private
+- **Visibility:** `pub(super)`
 
 ## Purpose
 

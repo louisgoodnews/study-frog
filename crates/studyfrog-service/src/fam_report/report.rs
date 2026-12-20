@@ -71,3 +71,21 @@ pub fn familiarity_report(
         subjects: per_subject,
     })
 }
+
+/// The familiarity in percent of each item that has a history, averaged over its stacks (STORY-0326: beside the
+/// hint counts of the familiarity report).
+pub(crate) fn item_percents(
+    conn: &rusqlite::Connection,
+    now: UnixMs,
+) -> Result<std::collections::HashMap<Uid, u8>, StoreError> {
+    let stacks = load_overview(conn)?.stacks;
+    let all = score_all(conn, &stacks, now)?;
+    let mut by_item: std::collections::BTreeMap<Uid, Vec<f32>> = std::collections::BTreeMap::new();
+    for s in &all {
+        by_item.entry(s.uid).or_default().extend(s.fam.map(|f| f.value));
+    }
+    Ok(by_item
+        .into_iter()
+        .filter_map(|(uid, v)| average_over(v.iter().copied()).map(|a| (uid, percent(a))))
+        .collect())
+}

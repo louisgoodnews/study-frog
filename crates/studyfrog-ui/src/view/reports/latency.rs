@@ -10,7 +10,7 @@ use crate::view::home_hero;
 use crate::view::kit::{self, BarRow};
 
 /// Milliseconds as seconds with one decimal place, for example `2.5 s`.
-fn seconds(ms: u32) -> String {
+pub(super) fn seconds(ms: u32) -> String {
     format!("{:.1} s", f64::from(ms) / 1000.0)
 }
 
