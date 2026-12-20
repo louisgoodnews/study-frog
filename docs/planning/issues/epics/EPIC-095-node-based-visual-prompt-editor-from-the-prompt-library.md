@@ -124,6 +124,21 @@ Remaining slices, in order:
 
 Each slice adds its own changelog line naming EPIC-095, and its user-visible text goes through the catalogue.
 
+### Slice 6 (AGT-268, branch `task/epic-095-slice-6-save`)
+
+Built, not compiled or run (DEC-0087; no build in this wave, so the gate and the tests are unverified):
+
+- Location (DEC-0110, Q3): `AppPaths::prompts` is `STUDYFROG_HOME/prompts/` (`PROMPTS_DIR`). One `<name>.toml` per saved
+  prompt; the name must be a file name (`prompt_graph::valid_name`, at most 100 characters).
+- `studyfrog-service` `prompt_store`: `save_prompt` (normalises blank text with `normalise_blank`, R2; writes through
+  `create::write_new`, which writes a temporary file and renames it), `open_prompt`, `list_prompts`, `delete_prompt`,
+  `rename_prompt` (refuses a taken name; writes the new file, then removes the old).
+- Built-in prompts (`PROMPTS` ids, compared without case) are refused on save, open, rename and delete.
+- `prompt_export::export_prompt`: explicit only; writes `<name>.md` (heading, then the compiled text) into the vault
+  folder given; refuses to overwrite. The brief named `prompts::file_text`, but it takes a built-in `Prompt`, so the
+  heading is written directly.
+- Open: the Builder buttons (slice 3), any folder picker for the vault, and the user-facing error texts (catalogue keys).
+
 ### Slice 2 (AGT-262, branch `task/epic-095-slice-2`)
 
 Built, not compiled or run (DEC-0087):
