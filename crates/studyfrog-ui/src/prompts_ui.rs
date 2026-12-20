@@ -68,6 +68,8 @@ pub enum PromptsEffect {
     Read(String),
     /// Write the CSV of an answer to a file to import.
     WriteReply(String),
+    /// Read this prompt graph file (TOML) to run it.
+    ReadGraph(String),
 }
 
 /// Shows a notice of the given kind with the text.

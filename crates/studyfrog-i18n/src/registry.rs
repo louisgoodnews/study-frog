@@ -2,6 +2,7 @@
 //! catalogue. The table is joined at compile time from one part per file, so each part stays under the line limit.
 
 mod achievements;
+mod graph_run;
 mod hint;
 mod report_hint;
 mod picture;
@@ -74,7 +75,8 @@ const TOTAL: usize = COMMON.len()
     + hint::HINT.len()
     + report_hint::REPORT_HINT.len()
     + speech::SPEECH.len()
-    + picture::PICTURE.len();
+    + picture::PICTURE.len()
+    + graph_run::GRAPH_RUN.len();
 
 /// Every key of the English catalogue.
 pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
@@ -98,6 +100,7 @@ pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
     hint::HINT,
     report_hint::REPORT_HINT,
     speech::SPEECH,
+    graph_run::GRAPH_RUN,
     picture::PICTURE,
 ]);
 

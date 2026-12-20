@@ -13,6 +13,7 @@ use crate::view::widgets::text_field;
 mod send;
 mod answer;
 mod ask;
+mod graph;
 
 pub(super) use send::*;
 pub use answer::*;

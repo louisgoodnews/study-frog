@@ -9,7 +9,7 @@ mod walk;
 use studyfrog_core::prompt_graph::validate::{check_library_refs, validate_structure};
 use studyfrog_core::prompt_graph::{GraphError, NodeKind, PromptGraph};
 
-use crate::prompts::PROMPTS;
+use crate::prompts::{PROMPTS, Prompt, run_message};
 
 /// The prompt text of a graph. `file_name` is the attached file; its type picks the branch of each condition. With no
 /// file, `choose` gives the port (0 or 1) taken by the condition with the id it is passed, or `None` when unpicked,
@@ -26,6 +26,18 @@ pub fn compile_prompt(
         walk::walk(graph, node, file_name, &choose, &mut pieces)?;
     }
     Ok(join(&pieces))
+}
+
+/// The message that sends a compiled graph with the attached file, in the same form as a library prompt's message
+/// (`prompts::run_message`), so a graph run goes through the existing prompt run.
+pub fn graph_message(text: &str, file_name: &str, file_text: &str) -> String {
+    let prompt = Prompt {
+        id: "graph",
+        title: String::new(),
+        summary: String::new(),
+        text: text.to_owned(),
+    };
+    run_message(&prompt, file_name, file_text)
 }
 
 /// The pieces, one after another with a blank line between. A piece that already ends in a newline gets one more

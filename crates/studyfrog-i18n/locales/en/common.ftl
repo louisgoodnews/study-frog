@@ -89,3 +89,16 @@ speech-notice-location = Your voice is processed on this computer, and read-alou
 speech-notice-no-id = StudyFrog does not identify who is speaking and makes no voiceprint.
 speech-notice-remote = A remote speech service would need your explicit opt-in first. None is used.
 speech-notice-ok = I understand
+
+# Running a prompt graph from the prompt run (EPIC-095 slice 5).
+graph-run-heading = Run a prompt graph
+graph-run-path-label = Graph file (TOML)
+graph-run-path-hint = /path/to/graph.toml
+graph-run-load = Load graph
+graph-run-load-hint = Reads the graph file. It runs with the file to attach, if there is one.
+graph-run-loaded = Graph: { $name }
+graph-run-branch-needed = No file is attached: choose the branch of the condition { $node }.
+graph-run-branch-first = First branch
+graph-run-branch-second = Second branch
+graph-run-no-path = Choose a graph file first.
+graph-run-no-graph = Load a graph first.

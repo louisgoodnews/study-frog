@@ -141,3 +141,13 @@ Built, not compiled or run (DEC-0087):
   every `PROMPTS` entry).
 - Open: the `.ftl` keys for the new `GraphError` variants (R4) are not added; the research puts them in slice 3 with the
   first UI (question posted in the forum). Save (R2 on save) is slice 6; the normaliser is wired at compile only.
+
+### Slice 5 (AGT-267, branch `task/epic-095-slice-5-run`)
+
+Built, not compiled or run (DEC-0087): a graph runs as one compiled prompt text sent once through the existing prompt
+run (DEC-0110 Q4). The graph is loaded from a TOML file in the prompt run's section (`graph_path`, `LoadGraph`,
+`GraphLoaded`). The message is `prompt_compile::graph_message`, which uses `prompts::run_message`. With no file attached,
+`compile_prompt` returns `BranchNeeded` and the run asks for the branch (`branch_ask`, `Branch(port)`); with a file, the
+branch comes from its type. Labels are catalogue keys `graph-run-*` (English only for now; the other locales fall back
+with warnings). `GraphError` has no Display, so a compile error other than `BranchNeeded` is shown with its Debug text
+until AGT-263's keys for those variants land. Tests: `studyfrog-service/tests/prompt_compile_run.rs`.

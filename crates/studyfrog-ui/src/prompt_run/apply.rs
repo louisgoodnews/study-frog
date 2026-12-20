@@ -1,5 +1,6 @@
 //! Applying a prompt-run message to the state: the prompt, the attachment and the reply.
 
+use super::graph_run;
 use super::{PromptRunMsg, answer, failed, import_reply, prepared, replied, send, write_now};
 use crate::effect::Effect;
 use crate::prompts_ui::PromptsEffect;
@@ -9,8 +10,20 @@ use crate::state::State;
 pub(super) fn apply(state: &mut State, msg: PromptRunMsg) -> Vec<Effect> {
     match msg {
         PromptRunMsg::Choose(id) => {
-            (state.prompt_run.prompt, state.prompt_run.outgoing) = (Some(id), None);
+            (state.prompt_run.prompt, state.prompt_run.outgoing, state.prompt_run.graph) =
+                (Some(id), None, None);
             Vec::new()
+        }
+        PromptRunMsg::GraphPath(text) => {
+            (state.prompt_run.graph_path, state.prompt_run.outgoing) = (text, None);
+            Vec::new()
+        }
+        PromptRunMsg::LoadGraph => graph_run::load(state),
+        PromptRunMsg::GraphLoaded(result) => graph_run::loaded(state, result),
+        PromptRunMsg::Branch(port) => graph_run::choose(state, port),
+        PromptRunMsg::Prepare if state.prompt_run.graph.is_some() => graph_run::prepare(state),
+        PromptRunMsg::Read(Ok(file)) if state.prompt_run.graph.is_some() => {
+            graph_run::compile(state, Some(file))
         }
         PromptRunMsg::Path(text) => {
             (state.prompt_run.path, state.prompt_run.outgoing) = (text, None);
