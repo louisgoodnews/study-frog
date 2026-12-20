@@ -65,7 +65,7 @@ pub(super) fn advance(tree: &Shared, ctx: &egui::Context, p: &mut UiPending, now
         UiCmd::Tree => Next::Done(Ok(tree_json(&frame))),
         UiCmd::Find(label) => Next::Done(find_json(&frame, &label)),
         UiCmd::Click(label) => click(tree, p, &frame, &label, now),
-        UiCmd::Scroll { label, points } => scroll(tree, p, &frame, &label, points, now),
+        UiCmd::Scroll { label, points } => scroll(tree, ctx, p, &frame, &label, points, now),
         UiCmd::Resize(..) => Next::Wait,
     }
 }

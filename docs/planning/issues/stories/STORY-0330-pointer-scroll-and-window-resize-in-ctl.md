@@ -48,11 +48,11 @@ policy. Scroll injects a pointer move and a wheel event for the next frames; res
 - Resize on 2026-12-20: a window started without `--size` is maximised, and the desktop (Wayland) ignores an inner
   size asked for while it is maximised, so the reply said ok and the window stayed 1920x1048. The resize step now
   leaves the maximised state first (`control_window/ui/steps/resize.rs`) and the screenshot is 800x900 afterwards.
-- `ui scroll` on the import Preview (BUG-0072) is not verified. The preview is reachable: `vault open` a folder, then
-  `import big.csv --preview` (200 rows) opens it. But the row labels are not found by `ui find "Question 0"` after the
-  preview opens, and only after a `screenshot` does `ui scroll "Question 0"` see them, as "2 widgets show Question 0".
-  The two matches are not yet told apart (bounds unknown). Open: why the labels appear only after a frame, and how to
-  pick one row.
+- `ui scroll` on the import Preview (BUG-0072) is verified: `ui scroll "Question 0" down 20000` moves the 200-row list
+  to its end (the sample rows and the Import button), and `ui scroll "Question 0" up 20000` returns it to the first row.
+  The cause of the "2 widgets show Question 0" error: egui also lists rows scrolled out of view, so one row matched
+  twice. The scroll target now counts only widgets inside the window. `ui find` still matches labels only; rows have
+  no label, so `find` does not see them, and `scroll` is the command for them.
 - Found on the way: in Arabic the accessibility labels are in visual order (the button reads backwards in `ui tree`),
   so `ui click` needs the label as the tree gives it. Not fixed here.
 

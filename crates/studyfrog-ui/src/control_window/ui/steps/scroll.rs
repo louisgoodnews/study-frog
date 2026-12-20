@@ -11,9 +11,21 @@ use crate::control_window::ui::{Next, UiPending};
 /// Frames to wait after a scroll before the answer, so the scroll area has moved.
 const SCROLL_FRAMES: u64 = 4;
 
+/// Whether a widget's rectangle (left, top, right, bottom) shares a point with the window.
+fn on_screen([x0, y0, x1, y1]: [f64; 4], view: egui::Rect) -> bool {
+    x1 > f64::from(view.min.x)
+        && x0 < f64::from(view.max.x)
+        && y1 > f64::from(view.min.y)
+        && y0 < f64::from(view.max.y)
+}
+
 /// The widget a scroll points at: the one labelled `label` (as `pick`), else the one whose value holds it. The rows
 /// of a list are text runs without a label, so their text is the only name they have.
-fn target(frame: &egui::accesskit::TreeUpdate, label: &str) -> Result<Widget, String> {
+fn target(
+    frame: &egui::accesskit::TreeUpdate,
+    label: &str,
+    view: egui::Rect,
+) -> Result<Widget, String> {
     pick(frame, label).or_else(|why| {
         let want = label.trim().to_lowercase();
         let valued: Vec<Widget> = widgets(frame)
@@ -41,6 +53,8 @@ fn target(frame: &egui::accesskit::TreeUpdate, label: &str) -> Result<Widget, St
         } else {
             exact
         };
+        // A row scrolled out of its area is still in the tree, so only the rows in the window count.
+        hits.retain(|w| w.bounds.is_some_and(|b| on_screen(b, view)));
         // A label and its text run share one place on screen: that is one row, not two.
         hits.dedup_by(|a, b| a.bounds == b.bounds);
         match hits.len() {
@@ -55,6 +69,7 @@ fn target(frame: &egui::accesskit::TreeUpdate, label: &str) -> Result<Widget, St
 /// under the pointer takes it, as it would from a mouse.
 pub(super) fn scroll(
     tree: &Shared,
+    ctx: &egui::Context,
     p: &mut UiPending,
     frame: &egui::accesskit::TreeUpdate,
     label: &str,
@@ -64,7 +79,7 @@ pub(super) fn scroll(
     if let Some(done) = p.acted.take() {
         return Next::Done(Ok(done));
     }
-    let w = match target(frame, label) {
+    let w = match target(frame, label, ctx.content_rect()) {
         Ok(w) => w,
         Err(why) => return Next::Done(Err(why)),
     };

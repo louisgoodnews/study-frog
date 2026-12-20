@@ -22,6 +22,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: the over-limit `.rs` files that blocked the GAP-010 documentation slices are split in the GAP-009 batches, and the baseline entries that no longer match a problem are removed from `scripts/source/baseline.txt`; `planner_exam` moved its form helpers to `planner_exam_form.rs` (GAP-009).
 
 ### Fixed
+- Fixed: `ctl ui scroll` finds the row it names when egui also lists rows scrolled out of view: only widgets inside the window count, so a row matches once (`STORY-0330`).
 - Fixed: in a right-to-left language the setup's bottom action rows (Mock exam, Next: configure and the rest) are no longer cut off by the status bar; top and bottom panels now take the height of their contents through `mirror::within` (`BUG-0076`, `BUG-0074`).
 - Fixed: `ctl ui resize` takes effect on a window that starts maximised: the window leaves the maximised state first, and the reply is refused after 10 s if the desktop keeps it maximised (`STORY-0330`).
 - Fixed: the welcome page (title, description, its actions and the recent vaults) reads its text from the catalogue, so it follows the chosen language, Arabic included (`BUG-0075`).
