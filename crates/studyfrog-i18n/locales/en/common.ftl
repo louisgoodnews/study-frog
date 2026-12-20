@@ -76,6 +76,12 @@ picture-loading = [loading picture: { $name }]
 picture-failed = [picture: { $name } could not be shown]
 picture-outside-hint = Only pictures inside the vault are shown.
 picture-outside-text = [picture: { $path }] Only pictures inside the vault are shown.
+picture-rotate-right = Save a copy turned right
+picture-rotate-left = Save a copy turned left
+picture-crop = Crop the picture
+picture-crop-hint = Drag over the picture to choose the part to keep.
+picture-crop-confirm = Save a cropped copy
+picture-crop-cancel = Cancel
 # The first-use voice notice (DEC-0101 item 7, EPIC-083). Each key is also in registry/speech.rs with the same English text.
 speech-notice-heading = Voice: a first-use notice
 speech-notice-recorded = While you hold the speak button, StudyFrog records your voice from the microphone. The recording is deleted once it is transcribed.
