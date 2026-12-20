@@ -6,3 +6,11 @@ convert-to-card-hint = Viser dette spørsmålet som et kort: du snur det for å 
 fit-heading = Formatpassform
 fit-hint = Første forsøk etter format for dette elementet så langt. Treffsikkerheten vises når et format har nok bedømte første forsøk.
 fit-none = Ingen bedømte første forsøk for dette elementet ennå.
+
+convert-handwriting-reading = Modellen leser håndskriften. Teksten vises her når den er klar.
+convert-handwriting-read = Modellen leste denne teksten. Kontroller den mot håndskriften før du trykker Lagre.
+convert-handwriting-kept = Modellen leste tekst, men du hadde allerede skrevet noe, så teksten din beholdes.
+convert-handwriting-blank = Modellen leste ingen tekst på denne siden. Skriv teksten i stedet.
+convert-handwriting-no-model = Håndskriftmodellen er ikke installert. Skriv teksten i stedet.
+convert-handwriting-not-approved = Håndskriftmodellen er ikke godkjent for bruk. Skriv teksten i stedet.
+convert-handwriting-failed = Modellen kunne ikke lese denne siden. Skriv teksten i stedet.

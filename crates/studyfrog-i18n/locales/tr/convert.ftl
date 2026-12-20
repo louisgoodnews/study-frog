@@ -6,3 +6,11 @@ convert-to-card-hint = Bu soruyu kart olarak gösterir: cevabı görmek için ka
 fit-heading = Biçim uyumu
 fit-hint = Bu öğe için şimdiye kadarki biçime göre ilk denemeler. Bir biçimde yeterli sayıda puanlanmış ilk deneme birikince doğruluk gösterilir.
 fit-none = Bu öğe için henüz puanlanmış ilk deneme yok.
+
+convert-handwriting-reading = Model el yazısını okuyor. Hazır olduğunda metin burada görünecek.
+convert-handwriting-read = Model bu metni okudu. Kaydet'e basmadan önce el yazısıyla karşılaştırın.
+convert-handwriting-kept = Model metin okudu, ancak siz zaten bir şeyler yazmıştınız, bu yüzden metniniz korunuyor.
+convert-handwriting-blank = Model bu sayfada metin okumadı. Bunun yerine metni yazın.
+convert-handwriting-no-model = El yazısı modeli kurulu değil. Bunun yerine metni yazın.
+convert-handwriting-not-approved = El yazısı modeli kullanım için onaylanmamış. Bunun yerine metni yazın.
+convert-handwriting-failed = Model bu sayfayı okuyamadı. Bunun yerine metni yazın.

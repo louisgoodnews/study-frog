@@ -6,3 +6,11 @@ convert-to-card-hint = A kérdést kártyaként jeleníti meg: megfordítva lát
 fit-heading = Formátum illeszkedése
 fit-hint = Eddigi első próbálkozások formátumonként ehhez a tételhez. A pontosság akkor jelenik meg, ha egy formátumnál elegendő értékelt első próbálkozás van.
 fit-none = Ehhez a tételhez még nincs értékelt első próbálkozás.
+
+convert-handwriting-reading = A modell a kézírást olvassa. A szöveg itt jelenik meg, amint elkészül.
+convert-handwriting-read = A modell elolvasta ezt a szöveget. Mentés előtt ellenőrizze a kézírással.
+convert-handwriting-kept = A modell olvasott szöveget, de Ön már gépelt valamit, ezért az Ön szövege megmarad.
+convert-handwriting-blank = A modell nem olvasott szöveget ezen az oldalon. Írja be helyette a szöveget.
+convert-handwriting-no-model = A kézírás-modell nincs telepítve. Írja be helyette a szöveget.
+convert-handwriting-not-approved = A kézírás-modell nincs jóváhagyva használatra. Írja be helyette a szöveget.
+convert-handwriting-failed = A modell nem tudta elolvasni ezt az oldalt. Írja be helyette a szöveget.

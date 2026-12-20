@@ -6,3 +6,11 @@ convert-to-card-hint = Rodo šį klausimą kaip kortelę: apverčiate, kad pamat
 fit-heading = Formato tinkamumas
 fit-hint = Kol kas pirmi bandymai pagal formatą šiam elementui. Tikslumas rodomas, kai formatas turi pakankamai įvertintų pirmųjų bandymų.
 fit-none = Šiam elementui dar nėra įvertintų pirmųjų bandymų.
+
+convert-handwriting-reading = Modelis skaito rašyseną. Tekstas čia pasirodys, kai bus paruoštas.
+convert-handwriting-read = Modelis perskaitė šį tekstą. Prieš spausdami Įrašyti, patikrinkite jį su rašysena.
+convert-handwriting-kept = Modelis perskaitė tekstą, bet jau buvote įvedę dalį, todėl jūsų tekstas išsaugomas.
+convert-handwriting-blank = Modelis šiame puslapyje teksto neperskaitė. Įveskite tekstą patys.
+convert-handwriting-no-model = Rašysenos modelis neįdiegtas. Įveskite tekstą patys.
+convert-handwriting-not-approved = Rašysenos modelis nepatvirtintas naudoti. Įveskite tekstą patys.
+convert-handwriting-failed = Modelis nepajėgė perskaityti šio puslapio. Įveskite tekstą patys.

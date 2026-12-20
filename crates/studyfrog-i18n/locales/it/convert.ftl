@@ -6,3 +6,11 @@ convert-to-card-hint = Presenta questa domanda come scheda: Lei gira la scheda p
 fit-heading = Adeguatezza per formato
 fit-hint = Primi tentativi per formato per questo elemento, finora. La precisione viene mostrata quando un formato ha abbastanza primi tentativi valutati.
 fit-none = Non ci sono ancora primi tentativi valutati per questo elemento.
+
+convert-handwriting-reading = Il modello sta leggendo la scrittura a mano. Il testo comparirà qui quando sarà pronto.
+convert-handwriting-read = Il modello ha letto questo testo. Controllalo con la scrittura prima di premere Salva.
+convert-handwriting-kept = Il modello ha letto del testo, ma avevi già scritto qualcosa, quindi il tuo testo viene conservato.
+convert-handwriting-blank = Il modello non ha letto testo in questa pagina. Scrivi invece il testo.
+convert-handwriting-no-model = Il modello di scrittura a mano non è installato. Scrivi invece il testo.
+convert-handwriting-not-approved = Il modello di scrittura a mano non è approvato per l'uso. Scrivi invece il testo.
+convert-handwriting-failed = Il modello non è riuscito a leggere questa pagina. Scrivi invece il testo.

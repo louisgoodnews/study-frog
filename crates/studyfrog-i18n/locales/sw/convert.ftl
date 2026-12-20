@@ -6,3 +6,11 @@ convert-to-card-hint = Inaonyesha swali hili kama kadi: unageuza ili kuona jibu.
 fit-heading = Ulinganifu wa muundo
 fit-hint = Majaribio ya kwanza kwa kila muundo wa kipengee hiki, hadi sasa. Usahihi unaonyeshwa baada ya muundo kuwa na majaribio ya kwanza yenye alama za kutosha.
 fit-none = Bado hakuna majaribio ya kwanza yenye alama kwa kipengee hiki.
+
+convert-handwriting-reading = Modeli inasoma maandishi ya mkono. Maandishi yataonekana hapa yakiwa tayari.
+convert-handwriting-read = Modeli imesoma maandishi haya. Yakague dhidi ya maandishi ya mkono kabla ya kubonyeza Hifadhi.
+convert-handwriting-kept = Modeli imesoma maandishi, lakini tayari umeandika baadhi, kwa hiyo maandishi yako yamehifadhiwa.
+convert-handwriting-blank = Modeli haikusoma maandishi yoyote kwenye ukurasa huu. Andika maandishi badala yake.
+convert-handwriting-no-model = Modeli ya maandishi ya mkono haijasakinishwa. Andika maandishi badala yake.
+convert-handwriting-not-approved = Modeli ya maandishi ya mkono haijaidhinishwa kutumika. Andika maandishi badala yake.
+convert-handwriting-failed = Modeli haikuweza kusoma ukurasa huu. Andika maandishi badala yake.
