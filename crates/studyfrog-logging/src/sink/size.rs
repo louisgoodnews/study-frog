@@ -88,17 +88,22 @@ fn rotate(writer: &mut SizeWriter) -> io::Result<()> {
     Ok(())
 }
 
+/// Writes `buf` into the current file, first starting a new one when this write would pass the limit.
+/// A file that is still empty takes the write even when it is larger than the limit.
+fn write_bounded(writer: &mut SizeWriter, buf: &[u8]) -> io::Result<usize> {
+    let len = u64::try_from(buf.len()).unwrap_or(u64::MAX);
+    if writer.written > 0 && writer.written.saturating_add(len) > writer.max_bytes {
+        rotate(writer)?;
+    }
+    let n = writer.file.write(buf)?;
+    writer.written = writer.written.saturating_add(n as u64);
+    Ok(n)
+}
+
 impl Write for SizeWriter {
-    /// Writes into the current file, first starting a new one when this write would pass the limit.
-    /// A file that is still empty takes the write even when it is larger than the limit.
+    /// Delegates to [`write_bounded`].
     fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        let len = u64::try_from(buf.len()).unwrap_or(u64::MAX);
-        if self.written > 0 && self.written.saturating_add(len) > self.max_bytes {
-            rotate(self)?;
-        }
-        let n = self.file.write(buf)?;
-        self.written = self.written.saturating_add(n as u64);
-        Ok(n)
+        write_bounded(self, buf)
     }
 
     /// Flushes the current file.
