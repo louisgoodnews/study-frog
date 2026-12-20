@@ -33,7 +33,23 @@ pub fn edit_picture(session: &VaultSession, rel: &str, op: EditOp) -> Result<Str
     let stem = path
         .file_stem()
         .and_then(|s| s.to_str())
+        .map(without_content_hash)
         .unwrap_or("picture");
     let edited = apply(&bytes, &ext, op)?;
     store_image(session, &format!("{stem}-edited"), &ext, &edited)
+}
+
+/// The name of a stored picture without the `-xxxxxxxx` content hash that `store_image` appends, so the edit is
+/// named after the picture (`map-1a2b3c4d` becomes `map`, and the edit is `map-edited-…`).
+fn without_content_hash(stem: &str) -> &str {
+    match stem.rsplit_once('-') {
+        Some((base, hash))
+            if !base.is_empty()
+                && hash.len() == 8
+                && hash.bytes().all(|b| b.is_ascii_hexdigit()) =>
+        {
+            base
+        }
+        _ => stem,
+    }
 }

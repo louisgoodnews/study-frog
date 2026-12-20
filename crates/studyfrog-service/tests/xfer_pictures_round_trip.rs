@@ -55,6 +55,7 @@ fn a_stack_export_imported_elsewhere_restores_the_picture_and_its_reference() {
     fs::write(&archive, zip).unwrap();
     let (read, _) = read_source(&archive).unwrap();
 
+    fs::create_dir_all(&dst).unwrap();
     let (mut target, _) = open_vault(dst.to_str().unwrap()).unwrap();
     let ids = IdSource {
         now_ms: 1_700_000_000_000,
