@@ -2,7 +2,7 @@
 id: TASK-0342
 type: task
 title: "Add a repeatable frame-size script for the studyfrog_ui debug rlib"
-status: backlog
+status: blocked
 resolution: null
 priority: high
 story: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [windows, ui, perf]
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-20
 ---
 
 # TASK-0342: Add a repeatable frame-size script for the studyfrog_ui debug rlib

@@ -15,7 +15,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 7 | [STORY-0324](issues/stories/STORY-0324-push-to-talk-button-and-transcript.md) | Push-to-talk button: record while held, transcribe with the chosen model, show the transcript | story | high | - | in-progress | - |
 | 8 | [STORY-0325](issues/stories/STORY-0325-sherpa-onnx-runtime-download-and-windows-loading.md) | Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows | story | high | - | in-progress | - |
 | 9 | [STORY-0330](issues/stories/STORY-0330-pointer-scroll-and-window-resize-in-ctl.md) | ctl can scroll a widget with the pointer and resize the window while it runs | story | high | - | in-progress | - |
-| 10 | [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) | Add a repeatable frame-size script for the studyfrog_ui debug rlib | task | high | - | backlog | - |
+| 10 | [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) | Add a repeatable frame-size script for the studyfrog_ui debug rlib | task | high | - | blocked | - |
 | 11 | [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) | Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included | task | high | - | backlog | - |
 | 12 | [TASK-0370](issues/tasks/TASK-0370-add-studyfrog-i18n-crate-with-fluent-catalogue.md) | Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback | task | high | - | in-progress | - |
 | 13 | [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) | Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical | task | high | - | in-progress | TASK-0370, TASK-0371, TASK-0372 |
@@ -46,4 +46,3 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 38 | [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) | Help: panels and content should expand in X, with more padding from the scrollbar | task | medium | - | in-progress | - |
 | 39 | [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) | Measure the binary size and start-up memory with and without the script fonts on the reference machine | task | medium | - | backlog | - |
 | 40 | [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) | Node-based visual prompt editor built from the prompt library | epic | low | - | in-progress | - |
-| 41 | [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) | Log files roll by time only, not by size | gap | low | - | planned | - |

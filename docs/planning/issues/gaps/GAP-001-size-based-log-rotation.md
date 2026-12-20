@@ -2,8 +2,8 @@
 id: GAP-001
 type: gap
 title: "Log files roll by time only, not by size"
-status: planned
-resolution: null
+status: resolved
+resolution: delivered
 priority: low
 area: logging
 epic: EPIC-085
@@ -14,8 +14,8 @@ blocks: []
 relates_to: [GAP-002]
 duplicate_of: null
 references: [docs/decisions/DEC-0023-adopt-the-template-standard-crates.md]
-commits: []
-pull_requests: []
+commits: [82ce6e96, 968122ea]
+pull_requests: [36]
 labels: [crate-logging]
 created: 2026-12-03
 updated: 2026-12-20
