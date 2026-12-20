@@ -9,6 +9,7 @@ use studyfrog_service::scripting::config::Access;
 use crate::script_runner::child_pause;
 
 /// True when a control socket at `socket` accepts a connection, so an instance is already running.
+#[cfg(unix)]
 pub(super) fn answers(socket: &Path) -> bool {
     std::os::unix::net::UnixStream::connect(socket).is_ok()
 }

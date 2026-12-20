@@ -91,3 +91,17 @@ Criteria status:
   LF files. The three CSV files are `-text` and kept byte for byte. Needs a fresh Windows clone to confirm.
 - Criterion 4 (CI matrix on `main`): code-complete in `ci.yml`. Needs the first green run on `main`, which the owner
   watches.
+
+Criterion 2 gap review (AGT-265, branch `task/epic-089-cfg-fix`, code and grep only, no build, DEC-0087):
+- Closed: `script_cli/headless.rs` `answers` (the `UnixStream` connect) now has `#[cfg(unix)]` on the item. The module
+  was already gated in `studyfrog-ui/src/lib.rs` (`#[cfg(unix)] pub mod script_cli`), so this only makes the item explicit.
+- Already closed on main, no change needed: `tests/script_runner/main.rs` has `#![cfg(unix)]` after its `//!` comments,
+  so `runner.rs` (its `PermissionsExt` at line 14) is compiled only on Unix.
+- Already gated by item or by parent, checked by reading: `studyfrog-service` `backup/private.rs`, `scripting/exec/tree`,
+  `tests/agent/seen.rs`, `tests/backup/opts.rs`; `studyfrog-candle` `trocr/stat.rs`; `studyfrog-store` `app_migrate.rs`
+  (src and test); `studyfrog-speech` `tests/runner_fake.rs`; `studyfrog-app` `tests/script_run_binary.rs`;
+  `studyfrog-ui` `control_client.rs`, `control_socket.rs`, `control_socket/bind.rs`, `control_socket/serve.rs`,
+  `control_socket/meta.rs`, `script_socket/bind.rs`, `script_cli` callers in `studyfrog-app/src/main.rs` (`#[cfg(unix)]`),
+  `tests/console_script.rs`, `tests/control_socket.rs`, `tests/script_runner/main.rs`.
+- Still open: none found by grep of `crates/` for `std::os::unix`, `UnixStream`, `UnixListener`, `PermissionsExt`,
+  `MetadataExt`, `CommandExt`, `from_mode` and `libc`. The Windows compile itself is not verified (no build, DEC-0087).

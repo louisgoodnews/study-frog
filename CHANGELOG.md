@@ -19,6 +19,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ### Changed
 - Changed: CI runs `scripts/check.sh` on Ubuntu, Windows (Git Bash) and macOS on every push to main and every pull request; the AppImage job stays on Linux (`EPIC-089`).
 - Changed: a script over its timeout is killed through one platform boundary (`studyfrog-service` `scripting/exec/tree`): the process group on Unix as before, `taskkill /T` on Windows; the opener is one `open_path` function with a table per operating system (`EPIC-090`).
+- Changed: the headless script socket check (`studyfrog-ui` `script_cli/headless.rs`) is gated `cfg(unix)` on the item, so the Windows build has no ungated Unix socket use (`EPIC-089`).
 - Changed: inline pictures are decoded on a background worker thread (DEC-0102); the UI thread only uploads them, and a picture still decoding shows the loading placeholder (`EPIC-093`).
 - Added: the missing UI keys in the catalogues of the 40 non-English languages are filled with machine-drafted translations marked as not yet reviewed by a native speaker; the Chinese (Simplified and Traditional), Japanese and Korean drafts are not registered yet (CJK fonts, DEC-0084), and the English common catalogue is restored after a merge (`EPIC-087`).
 - Changed: the handwriting model's weights are read once per Convert, and the approved hash is checked once per app start, then skipped only while the file is unchanged (DEC-0103, `STORY-0267`).
