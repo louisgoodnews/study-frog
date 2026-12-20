@@ -25,3 +25,7 @@ welcome-restore = Restore from a backup…
 welcome-restore-hint = Restores the vault from a backup file you choose.
 welcome-recent = Recent vaults
 welcome-recent-hint = Opens this recent vault.
+
+# The creation menu: a note under the answer when it is too long for the format (DEC-0078).
+create-long-back-hint = This answer is too long for a card. A question may suit it better.
+create-long-reference-hint = This reference answer is too long for a question. A card may suit it better.

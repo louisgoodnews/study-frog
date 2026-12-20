@@ -19,4 +19,6 @@ pub const SHELL: &[KeyEntry] = &[
     entry("shell-window-restore-hint", "Restore window size", "shell"),
     entry("shell-window-maximize-hint", "Maximize window", "shell"),
     entry("shell-window-minimize-hint", "Minimize window", "shell"),
+    entry("create-long-back-hint", "This answer is too long for a card. A question may suit it better.", "create"),
+    entry("create-long-reference-hint", "This reference answer is too long for a question. A card may suit it better.", "create"),
 ];

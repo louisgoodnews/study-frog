@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- Added: the creation menu suggests the other format when an answer is too long (more than 100 tokens): a long card back suggests a question, a long question reference suggests a card (DEC-0078, `STORY-0329`).
 - Changed: the layout mirrors for Arabic, Hebrew, Persian and Urdu: the sidebar moves to the right, the panels, the action rows and the top bar read from the right; the content editors keep their direction (DEC-0086, `STORY-0295`, `STORY-0296`, `STORY-0297`, `STORY-0300`).
 - Added: right-to-left text for Arabic, Hebrew, Persian and Urdu: Arabic letters take their joined forms and the line is drawn in visual order (DEC-0085). The layout itself is not mirrored yet, and typed text is not reordered (`STORY-0295`, `STORY-0296`, `STORY-0297`, `STORY-0300`).
 - Changed: the Noto script fonts for Arabic, Hebrew, Devanagari, Bengali and Thai are bundled as fallbacks (about 2.3 MB, DEC-0084); Hindi, Bengali and Thai are selectable. Arabic, Hebrew, Persian and Urdu wait for right-to-left support, and Chinese, Japanese and Korean wait for the system fonts decision (`STORY-0298`, `STORY-0299`, `STORY-0306`).

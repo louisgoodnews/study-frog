@@ -93,14 +93,14 @@ its own item once the data exists.
 
 ### Review (2026-12-20)
 
-No criterion can be built without an owner decision. Criteria 1 to 5 are built (slices 1 to 3). Criterion 6 waits on
-DEC-0078 and criterion 7 on DEC-0079, both still proposed and awaiting the owner; choosing an option for either would
-decide it for the owner. The 1600x900 check waits on the owner (DEC-0065). The story stays in progress.
+Criteria 1 to 6 are built. The owner decided DEC-0078 (too long = more than 100 tokens) and DEC-0079 (familiarity
+and "outperforms" definitions); both are accepted. Criterion 6 is built: the creation menu shows a note under a long
+answer that names the other format, with a kittest (`tests/long_answer_hint.rs`). Criterion 7 (the end-of-run
+suggestion) is next. The 1600x900 check waits on the owner (DEC-0065). The story stays in progress.
 
 ### Remaining work
 
-- Criterion 6: the creation-menu suggestion for content that is too long (DEC-0078, owner decision).
-- Criterion 7: the end-of-run suggestion (DEC-0079, owner decision).
+- Criterion 7: the end-of-run suggestion (DEC-0079, accepted; to build).
 - Persisting the conversion to the item file is not in the criteria text; DEC-0076 keeps it out for now (DEC-0077).
 - Outcomes are logged only for items that the STORY-0260 comparison assigns; the format-fit rows are empty for the rest.
 - The 1600x900 check (DEC-0065) is the owner's.

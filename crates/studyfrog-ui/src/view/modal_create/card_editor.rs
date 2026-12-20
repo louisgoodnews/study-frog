@@ -1,4 +1,5 @@
 use super::*;
+use studyfrog_core::format_fit::{FitFormat, better_fit_for_long};
 
 /// Draws one Markdown editor inside a modal card and returns its edited text when it changed.
 pub(in super::super) fn card_editor(
@@ -9,11 +10,18 @@ pub(in super::super) fn card_editor(
     target: ImageTarget,
     out: &mut Vec<Msg>,
 ) -> Option<String> {
-    super::super::modal_size::modal_card(ui, |ui| md_editor(ui, label, value, cfg, Some(target), out))
+    super::super::modal_size::modal_card(ui, |ui| {
+        md_editor(ui, label, value, cfg, Some(target), out)
+    })
 }
 
 /// Draws the metadata fields for the item kind: a collapsible More fields section for cards, and for stacks the priority, the stack-folder mark, the tags and the due fields.
-pub(in super::super) fn fields(state: &State, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn fields(
+    state: &State,
+    f: &CreateForm,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     if f.kind == NewKind::Card {
         let has_extra = !f.tags.is_empty()
             || f.priority != Priority::Medium
@@ -43,6 +51,21 @@ pub(in super::super) fn fields(state: &State, f: &CreateForm, ui: &mut egui::Ui,
             modal_fields::due_fields(state, f, ui, out);
         }
     }
+}
+
+/// The note under the answer when it is too long for the format, and which format suits it better (DEC-0078).
+pub(in super::super) fn long_hint(state: &State, f: &CreateForm, ui: &mut egui::Ui) {
+    let format = match f.kind {
+        NewKind::Card => FitFormat::Card,
+        NewKind::Question => FitFormat::Question,
+        _ => return,
+    };
+    let key = match better_fit_for_long(format, &f.answer) {
+        None => return,
+        Some(_) if format == FitFormat::Card => "create-long-back-hint",
+        Some(_) => "create-long-reference-hint",
+    };
+    ui.weak(crate::model::ui_language::label(&state.lang, key));
 }
 
 /// Draws the dialog footer: the size grip, the Create button, Cancel and the Create another checkbox.
@@ -95,6 +118,7 @@ pub fn create(state: &State, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Ms
         .show(ui, |ui| {
             title_field(f, ui, out);
             editors(f, ui, out);
+            long_hint(state, f, ui);
             fields(state, f, ui, out);
         });
     if let Some(e) = &f.error {
