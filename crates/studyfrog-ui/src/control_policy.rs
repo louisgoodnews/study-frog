@@ -7,7 +7,7 @@ use crate::control_cmd::diary::DiaryCmd;
 use crate::control_cmd::screens::{AssistantCmd, MatchCmd, ScreenCmd, SettingsCmd};
 use crate::control_cmd::ui::UiCmd;
 use crate::control_cmd::wizard::WizardCmd;
-use crate::control_cmd::{Command, HomeworkCmd, ItemCmd, RehearseCmd, StackCmd};
+use crate::control_cmd::{Command, HomeworkCmd, ItemCmd, RehearseCmd, StackCmd, TrashCmd};
 
 /// How much a command may change.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -60,6 +60,9 @@ pub fn class_of(cmd: &Command) -> Class {
             Class::Read
         }
         C::Homework(_) => Class::Write,
+        C::Trash(TrashCmd::List) => Class::Read,
+        C::Trash(TrashCmd::Restore(_)) => Class::Write,
+        C::Trash(_) => Class::Destructive,
         C::Calendar(CalendarCmd::SessionAdd(_)) => Class::Write,
         C::Board(BoardCmd::Add { .. }) | C::Diary(DiaryCmd::Add(_)) => Class::Write,
         C::Board(_) | C::Diary(_) => Class::Read,

@@ -5,7 +5,7 @@ use serde_json::{Value, json};
 
 use crate::control_cmd::calendar::CalendarCmd;
 use crate::control_cmd::ollama::OllamaCmd;
-use crate::control_cmd::{Command, HomeworkCmd, StackCmd};
+use crate::control_cmd::{Command, HomeworkCmd, StackCmd, TrashCmd};
 use crate::control_help::help_json;
 use crate::control_state::{notices_json, state_json};
 use crate::state::{Notice, NoticeKind, State};
@@ -26,6 +26,7 @@ mod reads;
 pub mod report_tabs;
 pub mod reports;
 pub mod tooltip;
+pub mod trash;
 pub mod ui;
 pub mod wizard;
 
@@ -90,6 +91,7 @@ pub fn result_for(state: &State, cmd: &Command, before: &Option<Notice>) -> Resu
     }
     match cmd {
         Command::Homework(HomeworkCmd::List) => Ok(homework::list_json(state)),
+        Command::Trash(TrashCmd::List) => Ok(trash::list_json(state)),
         Command::Appearance(_) => Ok(appearance::appearance_json(state)),
         Command::Language(_) => Ok(appearance::language_json(state)),
         Command::Import { .. } => Ok(with_part(

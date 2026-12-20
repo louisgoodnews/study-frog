@@ -7,8 +7,25 @@ use crate::model::ui_language::{label, label_args};
 use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
+use crate::theme_space::rhythm_of;
 use crate::trash_ui::{TrashMsg, TrashRow};
 use crate::view::kit;
+
+/// The section heading, looking like the other sections' headings but announced as a heading, so a
+/// screen reader can jump to the list.
+fn heading(ui: &mut egui::Ui, title: &str) {
+    let r = rhythm_of(ui);
+    ui.add_space((r.section - ui.spacing().item_spacing.y).max(0.0));
+    let size = crate::typo::size(ui, crate::typo::Tier::Heading);
+    let resp = ui.label(RichText::new(title).size(size).strong());
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Heading, true, title));
+}
+
+/// Gives a button its accessible name (the item it acts on), so each row's buttons are told apart.
+fn named(button: egui::Response, name: &str) -> egui::Response {
+    button.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, name));
+    button
+}
 
 /// Pushes a trash message onto the output.
 fn send(out: &mut Vec<Msg>, m: TrashMsg) {
@@ -22,7 +39,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
     let lang = &state.lang;
     let weak = palette_of(ui).text_weak;
-    kit::section(ui, &label(lang, "trash-title"));
+    heading(ui, &label(lang, "trash-title"));
     kit::reading(ui, |ui| {
         ui.label(RichText::new(label(lang, "trash-hint").into_owned()).color(weak));
     });
@@ -61,18 +78,22 @@ fn row_card(state: &State, row: &TrashRow, ui: &mut egui::Ui, out: &mut Vec<Msg>
             &[("days", days.as_str())],
         ));
         ui.horizontal(|ui| {
-            if ui
+            let restore = ui
                 .button(label(lang, "trash-restore").into_owned())
-                .on_hover_text(label(lang, "trash-restore-hint").into_owned())
-                .clicked()
-            {
+                .on_hover_text(label(lang, "trash-restore-hint").into_owned());
+            let name = label_args(lang, "trash-restore-named", &[("item", row.paths.as_str())]);
+            if named(restore, &name).clicked() {
                 send(out, TrashMsg::Restore(row.id.clone()));
             }
-            if ui
+            let delete = ui
                 .button(label(lang, "trash-delete-now").into_owned())
-                .on_hover_text(label(lang, "trash-delete-now-hint").into_owned())
-                .clicked()
-            {
+                .on_hover_text(label(lang, "trash-delete-now-hint").into_owned());
+            let name = label_args(
+                lang,
+                "trash-delete-now-named",
+                &[("item", row.paths.as_str())],
+            );
+            if named(delete, &name).clicked() {
                 send(out, TrashMsg::DeleteForever(row.id.clone()));
             }
         });

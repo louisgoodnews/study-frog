@@ -87,3 +87,19 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
 - Not done: the control protocol (the control part of criterion 8), the accessibility audit, and running the tests.
   The trash section reads the trash when it is shown and keeps its rows until a change, so a vault switch while the
   settings screen is open can show the previous vault's rows until the next change.
+
+## Progress (AGT-216, 2026-12-20)
+
+- Criterion 8, control part (built, not compiled, DEC-0087): `trash list`, `trash restore <id>`, `trash delete <id>`
+  and `trash empty` in the control protocol, following the homework pattern: `control_cmd/trash.rs` (`TrashCmd`),
+  `control_words/trash.rs`, `control_plan/trash.rs` (a named entry must be one the last listing showed),
+  `control_reply/trash.rs` (the list answer, null until read), `control_help/trash.rs`. Classes: list reads, restore
+  writes, delete and empty are destructive (refused unless `--control-allow-destructive`).
+- Accessibility audit of the trash section, fixed in `view/trash.rs` only: the section title is announced as a heading
+  (its own helper, so `kit::section` and other screens are unchanged); each row's Restore and Delete for good buttons
+  are named with their item (`trash-restore-named`, `trash-delete-now-named` in `en/common.ftl`, other locales fall
+  back to English per key). Checked by reading: every button label comes from the catalogue; focus order follows the
+  visual order (per row restore, delete for good, then empty trash, then in the confirmation confirm and cancel).
+- Tests added in `crates/studyfrog-ui/tests/control_trash/main.rs` (words, class, plan, list answer); not run.
+- Not verified: compilation, clippy, the tests, screen-reader output on a real platform, and the non-English
+  catalogues (the trash keys exist in English only).

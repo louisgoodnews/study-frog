@@ -13,9 +13,11 @@ pub mod homework;
 pub mod ollama;
 pub mod screens;
 pub mod speech;
+pub mod trash;
 pub mod ui;
 pub mod wizard;
 pub use homework::{HomeworkCmd, HomeworkNew};
+pub use trash::TrashCmd;
 pub use crate::control_logs::LogsQuery;
 pub use crate::control_policy::{Class, ControlPolicy, allowed, class_of, policy_default};
 

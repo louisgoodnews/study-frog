@@ -16,6 +16,7 @@ pub mod pdf;
 mod rehearsal;
 pub mod reports;
 mod screens;
+pub mod trash;
 pub mod ui;
 pub mod wizard;
 use crate::transfer_types::Format;
@@ -53,6 +54,7 @@ fn two_words(words: &[String]) -> Result<Command, String> {
         "item" => Command::Item(item(rest)?),
         "stack" => Command::Stack(stack(rest)?),
         "homework" => Command::Homework(homework::parse(rest)?),
+        "trash" => Command::Trash(trash::parse(rest)?),
         "appearance" if rest.first().map(String::as_str) == Some("language") => {
             Command::Language(appearance::language(&rest[1..])?)
         }

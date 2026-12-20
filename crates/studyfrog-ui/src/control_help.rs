@@ -7,6 +7,7 @@ pub mod ollama;
 pub mod panels;
 pub mod screens;
 pub mod session;
+pub mod trash;
 pub mod wizard;
 
 /// One row: usage, what it does in the application (messages or effects), class.
@@ -69,6 +70,7 @@ pub fn help_json() -> Value {
         .chain(ollama::ROWS.iter())
         .chain(wizard::ROWS.iter())
         .chain(session::ROWS.iter())
+        .chain(trash::ROWS.iter())
         .map(|(usage, does, class)| json!({"usage": usage, "does": does, "class": class}))
         .collect();
     json!({

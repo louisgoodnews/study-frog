@@ -53,6 +53,8 @@ pub enum Command {
     },
     /// Homework: the list, tabs, new items, advancing and ticking.
     Homework(HomeworkCmd),
+    /// The trash: the list, restore, delete for good, empty (STORY-0327).
+    Trash(TrashCmd),
     /// Appearance: one setting (theme, density, text size, accent), saved.
     Appearance(crate::appearance_ui::AppearanceMsg),
     /// The interface language: a catalogue tag, or `None` to follow the operating system (checked against the catalogue when planned).

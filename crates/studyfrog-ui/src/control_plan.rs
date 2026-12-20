@@ -26,6 +26,7 @@ mod resolve;
 pub mod screens;
 pub mod search;
 mod stacks;
+mod trash;
 use item_cmds::{create, item};
 pub use resolve::{resolve_item, resolve_stack};
 use stacks::stack;
@@ -75,6 +76,7 @@ pub fn plan_for(state: &State, cmd: &Command) -> Result<Plan, String> {
         Command::Item(c) => item(state, c),
         Command::Stack(c) => stack(state, c),
         Command::Homework(c) => homework::plan(state, c),
+        Command::Trash(c) => trash::plan(state, c),
         Command::Appearance(m) => one(Msg::Appearance(*m)),
         Command::Language(tag) => language(state, tag),
         Command::Rehearse(c) => rehearse::plan(state, c),
