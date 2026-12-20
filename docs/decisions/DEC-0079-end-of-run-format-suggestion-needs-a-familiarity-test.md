@@ -1,31 +1,32 @@
-# DEC-0079: The end-of-run format suggestion needs a definition of "outperforms" and of "familiarity"
+# DEC-0079: The end-of-run format suggestion: "outperforms" and "familiarity"
 
-- **Status:** proposed (agent decision, awaiting owner review)
-- **Date:** 2026-12-18
-- **Decided by:** agent on STORY-0329 (criterion 7), for owner review
+- **Status:** accepted
+- **Date:** 2026-12-20
+- **Decided by:** owner ("outperforms" means: within a run, the converted type has better reaction times than the
+  original); the familiarity test, the margin and the per-run sample are the agent's choice, for the owner to confirm
 - **Items affected:** STORY-0329, DEC-0073
 - **ADR:** none
 
 ## Question
 
 STORY-0329 criterion 7 says the end-of-run summary suggests a format "when a converted item outperforms its native form
-and familiarity does not explain the difference". The format-fit data (DEC-0073) gives first-try accuracy by format per
-item. Two terms are not defined: what "outperforms" means, and how familiarity is separated from the format.
-
-## Options
-
-1. **Accuracy gap with a minimum sample.** The converted format's first-try accuracy exceeds the native format's by a
-   margin, with at least `MIN_ARM_SAMPLE` scored first tries in each format. The margin is not chosen here.
-2. **Control for familiarity.** Familiarity is the item's familiarity score (`studyfrog-report::familiarity`). The
-   suggestion is shown only when the two items' familiarity at the time of each first try is close, or when the gap
-   stays after a familiarity adjustment. The closeness and the adjustment are not chosen here.
-3. **Compare the item with other items of the same deck.** Does not use the item's own history; not proposed.
+and familiarity does not explain the difference".
 
 ## Decision
 
-Not decided. The criterion needs the owner to fix the margin, the sample rule and the familiarity test. No end-of-run
-suggestion is shown yet. Criterion 7 stays open on STORY-0329.
+- **Outperforms** (owner): within one run, the converted format is faster than the item's original format. Reaction
+  time is the time to a correct first answer (`format_outcome.latency_ms`).
+- **Comparison** (agent): for each original format F and converted format C, within one run, compare the converted
+  items (originally F, shown as C) with the items of the same run that stayed in F. Only correct first tries count.
+  The suggestion needs at least `MIN_RUN_SAMPLE = 3` such tries in each group.
+- **Margin** (agent): the median time of the converted group is at least 20% lower than the original group's median.
+- **Familiarity** (agent): the item's familiarity just before its first try (from its review history, as the item
+  page shows it). If the converted group's mean familiarity is more than 0.10 above the original group's, familiarity
+  may explain the speed, so no suggestion is shown.
+- The end-of-run summary shows one line for the format the run's converted items outperformed in, with both medians
+  and the sample sizes. Nothing else changes.
 
 ## Consequences
 
-- Criterion 7 stays open. The run summary screen does not change in this slice.
+- Criterion 7 is built as the rule above. The thresholds are constants in `studyfrog-report/src/format_suggest.rs`.
+- The owner should confirm the margin, the sample and the familiarity gap; each is one constant.
