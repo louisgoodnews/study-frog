@@ -101,7 +101,8 @@ story stays in progress for the 1600x900 check (DEC-0065), which is the owner's.
 
 ### Remaining work
 
-- Criterion 7: built (DEC-0079). Not yet checked in the running app; the service has no test with reviews.
+- Criterion 7: built (DEC-0079). Not yet checked in the running app. The service test with review history is written
+  (`tests/format_run_suggest.rs`: a level-familiarity suggestion and a familiarity-explained `None`), not yet built.
 - Persisting the conversion to the item file is not in the criteria text; DEC-0076 keeps it out for now (DEC-0077).
 - Outcomes are logged only for items that the STORY-0260 comparison assigns; the format-fit rows are empty for the rest.
 - The 1600x900 check (DEC-0065) is the owner's.
