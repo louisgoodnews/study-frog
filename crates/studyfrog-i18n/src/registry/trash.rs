@@ -48,4 +48,9 @@ pub const TRASH: &[KeyEntry] = &[
         "Delete { $item } for good",
         "trash",
     ),
+    entry(
+        "trash-empty-cancel-hint",
+        "Keeps the trash as it is.",
+        "trash",
+    ),
 ];

@@ -80,4 +80,9 @@ pub const SPEECH: &[KeyEntry] = &[
         "speech",
     ),
     entry("speech-notice-ok", "I understand", "speech"),
+    entry(
+        "speech-notice-ok-hint",
+        "Confirms you have read this notice.",
+        "speech",
+    ),
 ];

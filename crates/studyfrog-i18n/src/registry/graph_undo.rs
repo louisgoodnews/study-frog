@@ -17,4 +17,9 @@ pub const GRAPH_UNDO: &[KeyEntry] = &[
         "The graph has no trigger, so it cannot run until one is added. It can still be saved as a draft.",
         "common",
     ),
+    entry(
+        "graph-edit-undo-hint",
+        "Undoes the last change to the graph. Ctrl+Z does the same.",
+        "common",
+    ),
 ];
