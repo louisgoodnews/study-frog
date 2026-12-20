@@ -2,6 +2,7 @@
 //! on the CPU. The model is opened only after the gate: the files are present and the weights match the
 //! SHA-256 the owner approved. Without a model, [`trocr_open`] refuses and the caller offers manual entry.
 
+pub mod approved;
 mod decode;
 mod gate;
 mod load;

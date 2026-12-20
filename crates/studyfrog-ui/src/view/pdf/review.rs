@@ -4,10 +4,11 @@
 use eframe::egui::{self, Align2, ComboBox, TextEdit};
 use studyfrog_store::overview::StackRow;
 
+use crate::model::ui_language::{LangState, label};
 use crate::msg::Msg;
 use crate::pdf_extract_types::ExtractMsg;
 use crate::pdf_types::{PdfMsg, PdfView};
-use crate::pdf_ui::review_types::ReviewMsg;
+use crate::pdf_ui::review_types::{Reading, ReviewMsg};
 
 /// Pushes a review message, wrapped as a PDF message, onto the output.
 fn send(out: &mut Vec<Msg>, m: ReviewMsg) {
@@ -32,8 +33,27 @@ fn stack_choice(view: &PdfView, stacks: &[StackRow], ui: &mut egui::Ui, out: &mu
         });
 }
 
+/// The catalogue key of the line that says how the text came to be, or nothing when it needs no line.
+fn reading_key(reading: Reading) -> Option<&'static str> {
+    match reading {
+        Reading::Busy => Some("convert-handwriting-reading"),
+        Reading::Read => Some("convert-handwriting-read"),
+        Reading::Kept => Some("convert-handwriting-kept"),
+        Reading::Blank => Some("convert-handwriting-blank"),
+        Reading::NoModel => Some("convert-handwriting-no-model"),
+        Reading::NotApproved => Some("convert-handwriting-not-approved"),
+        Reading::Failed => Some("convert-handwriting-failed"),
+    }
+}
+
 /// The dialog, when a review is open.
-pub fn show(view: &PdfView, stacks: &[StackRow], ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub fn show(
+    view: &PdfView,
+    stacks: &[StackRow],
+    lang: &LangState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let Some(review) = &view.review else {
         return;
     };
@@ -45,6 +65,9 @@ pub fn show(view: &PdfView, stacks: &[StackRow], ui: &mut egui::Ui, out: &mut Ve
         .resizable(false)
         .show(ui.ctx(), |ui| {
             ui.label("Type the text of the handwriting as Markdown. Nothing is saved until you press Save.");
+            if let Some(key) = reading_key(review.reading) {
+                ui.weak(label(lang, key).into_owned());
+            }
             let field = ui.add(
                 TextEdit::multiline(&mut text)
                     .hint_text("Text of the handwriting")

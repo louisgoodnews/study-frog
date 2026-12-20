@@ -1,13 +1,16 @@
 //! The review of converted handwriting: open, edit, save, cancel. Pure; the write happens on the worker. Works on the
 //! state in place.
 
+use studyfrog_slm::recogniser::RecogniseError;
+
 use crate::effect::Effect;
 use crate::pdf_types::PdfEffect;
 use crate::pdf_ui::fail;
-use crate::pdf_ui::review_types::{Review, ReviewJob, ReviewMade, ReviewMsg};
+use crate::pdf_ui::review_types::{Reading, Review, ReviewJob, ReviewMade, ReviewMsg, reading_of};
 use crate::state::{Notice, NoticeKind, State};
 
-/// Opens handwriting review for the current page when it has ink, or shows that there is nothing to convert.
+/// Opens handwriting review for the current page when it has ink, or shows that there is nothing to convert. The
+/// page is read by the model in the same step; the review shows the reading as it arrives.
 fn open(state: &mut State) -> Vec<Effect> {
     let Some(view) = state.pdf.as_ref() else {
         return Vec::new();
@@ -16,13 +19,33 @@ fn open(state: &mut State) -> Vec<Effect> {
     if !view.ink.iter().any(|s| s.page == page) {
         return fail(state, "This page has no handwriting to convert.".to_owned());
     }
+    let strokes = view.ink.clone();
     if let Some(v) = state.pdf.as_mut() {
         v.review = Some(Review {
             page,
             text: String::new(),
             busy: false,
+            reading: Reading::Busy,
         });
     }
+    vec![Effect::Pdf(PdfEffect::Recognise { page, strokes })]
+}
+
+/// Shows the outcome of reading the page. The read text fills the review only when nothing is typed yet, so the
+/// person's text is never replaced. A missing or unapproved model is said, and the text is typed by hand (DEC-0090).
+fn recognised(state: &mut State, result: Result<String, RecogniseError>) -> Vec<Effect> {
+    let Some(r) = state.pdf.as_mut().and_then(|v| v.review.as_mut()) else {
+        return Vec::new();
+    };
+    r.reading = match result {
+        Ok(text) if text.trim().is_empty() => Reading::Blank,
+        Ok(_) if !r.text.trim().is_empty() => Reading::Kept,
+        Ok(text) => {
+            r.text = text;
+            Reading::Read
+        }
+        Err(e) => reading_of(&e),
+    };
     Vec::new()
 }
 
@@ -108,5 +131,6 @@ pub(crate) fn apply(state: &mut State, msg: ReviewMsg) -> Vec<Effect> {
         ReviewMsg::Save => save(state),
         ReviewMsg::Cancel => cancel(state),
         ReviewMsg::Saved(r) => saved(state, r),
+        ReviewMsg::Recognised(r) => recognised(state, r),
     }
 }

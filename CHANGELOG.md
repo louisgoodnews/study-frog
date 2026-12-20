@@ -9,6 +9,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Changed
 - Changed: the UI state is passed to fewer functions by value: the unused by-value wrappers of the Canvas entry, the setup preview and start, screen navigation, the Exit button, the bulk library update and the notification push are removed, and their in-place versions stay (`EPIC-086`).
+- Added: the handwriting review reads the page with the approved German TrOCR model (DEC-0094) on a worker when it opens, and fills the text only when it is empty; a missing or unapproved model, or a failed reading, says so and the text is typed by hand (DEC-0090, `STORY-0267` step 2).
 - Changed: a review records whether its item's hint was opened (migration 42, `reviews.hinted`), and the familiarity fold takes off the hint's share `loss_hint` after such a rating. The post-run "Change the rating" action expects the saved (lowered) rating and keeps writing the rating picked; a review note says so (`STORY-0326`, DEC-0097, DEC-0098).
 - Changed: the app icon and favicon are redrawn as a kawaii Breviceps macrops; the vector sources are `packaging/studyfrog.svg`, `studyfrog-brand.svg` and `studyfrog-favicon.svg`, and the app icon raster `packaging/studyfrog.png` is regenerated from the new source (`STORY-0331`).
 - Changed: the navbar logo is the approved 24 px brand raster instead of the drawn frog, and the window icon is the 48 px favicon raster (`STORY-0331`).

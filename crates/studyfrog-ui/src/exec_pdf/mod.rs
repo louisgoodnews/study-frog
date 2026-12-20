@@ -13,6 +13,7 @@ mod marks;
 mod merge;
 mod notes;
 mod read;
+mod recognise;
 
 pub use find::{find, search};
 pub use read::{open, render, text};
@@ -72,6 +73,7 @@ pub fn run(w: &mut Worker, effect: PdfEffect, now_ns: i64) -> Msg {
             Msg::Pdf(PdfMsg::Scanned(path, result))
         }
         PdfEffect::LoadSourced(path) => sourced(w, &path),
+        PdfEffect::Recognise { page, strokes } => recognise::recognise(w, page, &strokes),
         PdfEffect::PickMerge => pick_merge(w),
         PdfEffect::SaveCopy(req) => Msg::Pdf(PdfMsg::Arrange(ArrangeMsg::Saved(
             w.session
