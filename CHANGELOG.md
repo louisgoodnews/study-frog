@@ -65,6 +65,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: the over-limit `.rs` files that blocked the GAP-010 documentation slices are split in the GAP-009 batches, and the baseline entries that no longer match a problem are removed from `scripts/source/baseline.txt`; `planner_exam` moved its form helpers to `planner_exam_form.rs` (GAP-009).
 
 ### Fixed
+- Fixed: a card or question hint is stored as the parser reads it (ending with its newline), so a hint round-trips through the file unchanged (`studyfrog-md` `hint`; `STORY-0326`, test `a_hint_round_trips_through_the_file`).
 - Fixed: the workspace builds, passes `cargo clippy --workspace --all-targets -- -D warnings`, and the gate's format check and harness glyph guard pass; `check.sh` finds Python without braces inside `${...}` for macOS bash 3.2 (`DEC-0116`, `DEC-0119`).
 - Fixed: a stack's export (JSON, ZIP or Markdown) carries the pictures its items reference in `assets/`, which were left out because only the stack's own folder was collected (`EPIC-093`).
 - Fixed: a failed speech-to-text transcription shows its message in the interface language from the catalogue (`speech-stt-*` keys), not an English sentence from the adapter (`STORY-0322`).

@@ -61,7 +61,8 @@ pub fn with_hint(doc: &Doc, hint: &str) -> Doc {
         if let Ok(text) = serde_saphyr::to_string(&raw) {
             list.push(RawEntry {
                 key: HINT_FIELD.to_owned(),
-                text: text.trim_end().to_owned(),
+                // Stored as the parser reads it: verbatim, ending with its newline.
+                text: format!("{}\n", text.trim_end()),
             });
         }
     }
