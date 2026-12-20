@@ -1,13 +1,13 @@
-# `InputPoint`
+# `RecogniseError`
 
-- **Kind:** struct
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/input.rs:11`
+- **Kind:** enum
+- **Crate:** `studyfrog_slm`
+- **Source:** `src/recogniser.rs:30`
 - **Visibility:** `pub`
 
 ## Purpose
 
-One point in page coordinates: points from the top left.
+Why a line could not be read. Only the developer sees the detail; the UI shows its own catalogue text.
 
 ## Notes
 

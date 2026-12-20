@@ -2,10 +2,13 @@
 //! are joined as Markdown lines, top to bottom. Makes no network call. The caller runs it on a worker thread.
 //! When no recogniser can run, the caller offers manual entry instead (DEC-0049, option 7).
 
+mod input;
+mod lines;
+
 use studyfrog_config::pdf_ink::Stroke;
-use studyfrog_config::pdf_recognise::{
-    RecogniseError, Recogniser, RecogniserInput, collect_page, collect_selection,
-};
+use studyfrog_slm::recogniser::{RecogniseError, Recogniser};
+
+pub use input::{RecogniserInput, collect_page, collect_selection};
 
 /// Reads every line of the input. Lines that read as blank are dropped; the rest are joined with newlines.
 pub fn convert_input(

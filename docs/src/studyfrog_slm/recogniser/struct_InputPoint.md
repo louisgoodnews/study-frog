@@ -1,13 +1,13 @@
-# `TROCR_FILES`
+# `InputPoint`
 
-- **Kind:** const
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/model.rs:7`
+- **Kind:** struct
+- **Crate:** `studyfrog_slm`
+- **Source:** `src/recogniser.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The files of the TrOCR layout (a Hugging Face vision encoder-decoder): configuration, tokenizer and weights.
+One point in page coordinates: points from the top left.
 
 ## Notes
 

@@ -1,7 +1,29 @@
-//! The recogniser boundary (ADR 0018): one text line in, its text out. The first implementation is the German
-//! TrOCR model run by candle in `studyfrog-candle`; manual text entry is the fallback when no recogniser runs.
+//! The recogniser boundary (ADR 0018, DEC-0095): one text line in, its text out. The first implementation is the
+//! German TrOCR model run by candle in `studyfrog-candle`; manual text entry is the fallback when no recogniser
+//! runs. The input form is plain data, so the boundary needs no settings or ink crate.
 
-use super::input::InputLine;
+/// One point in page coordinates: points from the top left.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct InputPoint {
+    /// Distance from the left edge, in points.
+    pub x: f32,
+    /// Distance from the top edge, in points.
+    pub y: f32,
+}
+
+/// One stroke: its points in the order they were drawn.
+#[derive(Debug, Clone, PartialEq)]
+pub struct InputStroke {
+    /// The points, in drawing order.
+    pub points: Vec<InputPoint>,
+}
+
+/// One text line: its strokes in the order they were drawn.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct InputLine {
+    /// The strokes of the line.
+    pub strokes: Vec<InputStroke>,
+}
 
 /// Why a line could not be read. Only the developer sees the detail; the UI shows its own catalogue text.
 #[derive(Debug, Clone, PartialEq, Eq)]

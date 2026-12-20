@@ -1,13 +1,13 @@
-# `height_of`
+# `centre_of`
 
 - **Kind:** function
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/lines.rs:39`
+- **Crate:** `studyfrog_service`
+- **Source:** `src/pdf_recognise/lines.rs:34`
 - **Visibility:** private
 
 ## Purpose
 
-The mean height of an open line.
+The mean centre of an open line.
 
 ## Notes
 

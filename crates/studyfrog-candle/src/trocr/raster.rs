@@ -2,7 +2,7 @@
 //! -1.0 (the processor's normalisation of white and black). The line's bounding box is stretched to fill the
 //! square inside a margin, as the TrOCR image processor resizes. Pure; no tensor types.
 
-use studyfrog_config::pdf_recognise::InputLine;
+use studyfrog_slm::recogniser::InputLine;
 
 /// Side of the square, in pixels (TrOCR's input size).
 pub const SIDE: usize = 384;

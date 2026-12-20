@@ -1,13 +1,13 @@
-# `Open`
+# `to_stroke`
 
-- **Kind:** struct
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/lines.rs:12`
+- **Kind:** function
+- **Crate:** `studyfrog_service`
+- **Source:** `src/pdf_recognise/input.rs:47`
 - **Visibility:** private
 
 ## Purpose
 
-A line being built: its strokes and the running sums of their centres and heights.
+The input form of one stroke.
 
 ## Notes
 

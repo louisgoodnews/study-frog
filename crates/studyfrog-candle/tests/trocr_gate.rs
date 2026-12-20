@@ -4,8 +4,8 @@
 
 use std::path::PathBuf;
 
-use studyfrog_candle::trocr::trocr_open;
-use studyfrog_config::pdf_recognise::{ModelSpec, RecogniseError};
+use studyfrog_candle::trocr::{ModelSpec, trocr_open};
+use studyfrog_slm::recogniser::RecogniseError;
 
 #[test]
 fn no_configured_folder_is_refused() {

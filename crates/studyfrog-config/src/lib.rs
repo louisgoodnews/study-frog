@@ -11,7 +11,6 @@ pub mod filters;
 pub mod paths;
 pub mod pdf_ink;
 pub mod pdf_ink_pointer;
-pub mod pdf_recognise;
 pub mod pdf_marks;
 pub mod profiles;
 pub mod retention_edit;

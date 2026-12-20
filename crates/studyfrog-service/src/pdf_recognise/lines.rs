@@ -2,7 +2,7 @@
 //! line when its centre lies within [`LINE_GAP_FACTOR`] times the line's mean height of the line's centre.
 //! Otherwise it starts a new line. The factor is a heuristic and is not measured yet (STORY-0267, open).
 
-use crate::pdf_ink::Stroke;
+use studyfrog_config::pdf_ink::Stroke;
 
 /// How far a stroke's centre may lie from its line's centre, as a multiple of the line's mean stroke height.
 /// Not measured: the value is a placeholder until the owner's samples exist (DEC-0018).

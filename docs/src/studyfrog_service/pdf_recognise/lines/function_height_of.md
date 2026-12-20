@@ -1,13 +1,13 @@
-# `RecogniserInput`
+# `height_of`
 
-- **Kind:** struct
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/input.rs:34`
-- **Visibility:** `pub`
+- **Kind:** function
+- **Crate:** `studyfrog_service`
+- **Source:** `src/pdf_recognise/lines.rs:39`
+- **Visibility:** private
 
 ## Purpose
 
-The input for one page or selection, as lines in reading order.
+The mean height of an open line.
 
 ## Notes
 

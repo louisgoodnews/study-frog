@@ -7,8 +7,10 @@ use candle_core::{DType, Device};
 use candle_nn::VarBuilder;
 use candle_transformers::models::trocr::{TrOCRConfig, TrOCRModel};
 use candle_transformers::models::vit::Config as VitConfig;
-use studyfrog_config::pdf_recognise::{RecogniseError, WEIGHTS_FILE};
+use studyfrog_slm::recogniser::RecogniseError;
 use tokenizers::Tokenizer;
+
+use super::model::WEIGHTS_FILE;
 
 /// The parts a recogniser needs, and the decoder's start and end token ids.
 /// The loaded model, its tokenizer and device, and the start and end token ids of the decoder.

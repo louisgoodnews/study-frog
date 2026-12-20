@@ -1,13 +1,13 @@
-# `RecogniseError`
+# `TROCR_FILES`
 
-- **Kind:** enum
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/recogniser.rs:8`
+- **Kind:** const
+- **Crate:** `studyfrog_candle`
+- **Source:** `src/trocr/model.rs:7`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Why a line could not be read. Only the developer sees the detail; the UI shows its own catalogue text.
+The files of the TrOCR layout (a Hugging Face vision encoder-decoder): configuration, tokenizer and weights.
 
 ## Notes
 

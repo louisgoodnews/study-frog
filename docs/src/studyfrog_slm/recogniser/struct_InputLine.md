@@ -1,13 +1,13 @@
-# `Recogniser`
+# `InputLine`
 
-- **Kind:** trait
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/recogniser.rs:33`
+- **Kind:** struct
+- **Crate:** `studyfrog_slm`
+- **Source:** `src/recogniser.rs:23`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Reads one line of handwriting into text. Implementations hold their model and run on a worker thread.
+One text line: its strokes in the order they were drawn.
 
 ## Notes
 

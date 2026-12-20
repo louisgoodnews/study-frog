@@ -5,7 +5,9 @@ use std::io::Read;
 use std::path::Path;
 
 use sha2::{Digest, Sha256};
-use studyfrog_config::pdf_recognise::{ModelSpec, RecogniseError, TROCR_FILES, WEIGHTS_FILE};
+use studyfrog_slm::recogniser::RecogniseError;
+
+use super::model::{ModelSpec, TROCR_FILES, WEIGHTS_FILE};
 
 /// Read buffer for hashing, in bytes.
 const BUFFER: usize = 1 << 16;

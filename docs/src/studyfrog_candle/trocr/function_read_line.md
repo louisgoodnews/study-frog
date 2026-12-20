@@ -1,13 +1,13 @@
-# `to_stroke`
+# `read_line`
 
 - **Kind:** function
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/input.rs:68`
+- **Crate:** `studyfrog_candle`
+- **Source:** `src/trocr.rs:59`
 - **Visibility:** private
 
 ## Purpose
 
-The input form of one stroke.
+Reads one line with the loaded model: the image is encoded, decoded greedily, and the tokens become text.
 
 ## Notes
 

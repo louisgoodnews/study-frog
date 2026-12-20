@@ -1,13 +1,13 @@
-# `InputStroke`
+# `RecogniserInput`
 
 - **Kind:** struct
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/input.rs:20`
+- **Crate:** `studyfrog_service`
+- **Source:** `src/pdf_recognise/input.rs:13`
 - **Visibility:** `pub`
 
 ## Purpose
 
-One stroke: its points in the order they were drawn.
+The input for one page or selection, as lines in reading order.
 
 ## Notes
 

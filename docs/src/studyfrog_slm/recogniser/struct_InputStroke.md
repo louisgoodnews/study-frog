@@ -1,14 +1,13 @@
-# `ModelSpec`
+# `InputStroke`
 
 - **Kind:** struct
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/model.rs:15`
+- **Crate:** `studyfrog_slm`
+- **Source:** `src/recogniser.rs:16`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Where the model is, and the hash the owner approved. `sha256` is `None` until the owner approves a hash;
-without it no model is run.
+One stroke: its points in the order they were drawn.
 
 ## Notes
 

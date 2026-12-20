@@ -49,6 +49,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Added: the control protocol opens the hint with `rehearse hint` (`STORY-0326`).
 - Added: `ctl help` lists `ui scroll` and `ui resize` as write commands (`STORY-0330`).
 - Added: the handwriting recogniser boundary and the TrOCR model run through candle, behind a model folder and SHA-256 gate that refuses without an approved hash (manual text entry is the fallback); the conversion joins the recognised lines (no model is downloaded or measured yet, DEC-0092, `STORY-0267`).
+- Changed: the handwriting recogniser boundary moves from `studyfrog-config` to `studyfrog-slm`, the TrOCR layout to `studyfrog-candle`, and the stroke collection to `studyfrog-service`; candle no longer depends on config (DEC-0095, ADR 0021, `STORY-0267`).
 - Added: log files can roll over by size, at 5 MiB, keeping the configured number of files (`<prefix>.log`, `<prefix>.log.1`, ...), next to the time rotations (`GAP-001`, DEC-0089).
 - Added: a card or question can carry an optional Markdown hint, entered in the editor's Hint area and saved in the file as a `hint` block; an item without one is unchanged. Rehearsal, the rating step and the reports are not done yet (`STORY-0326`).
 - Added: the create dialog takes an optional hint for a card or question and saves it with the item; the hint is read into the card and question items for rehearsal. Rehearsal, the rating step and the reports are not done yet (`STORY-0326`).

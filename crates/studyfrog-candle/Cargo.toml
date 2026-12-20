@@ -12,7 +12,6 @@ workspace = true
 
 [dependencies]
 studyfrog-slm.workspace = true
-studyfrog-config.workspace = true
 candle-core.workspace = true
 candle-nn.workspace = true
 candle-transformers.workspace = true

@@ -25,7 +25,7 @@ Textual rules (also in [ADR 0001](../adr/0001-workspace-and-crate-layout.md)):
 | `store` | core, md, config, calendar, board | SQLite and file layer; the only crate doing storage I/O. |
 | `srs` | core | Scheduling functions. |
 | `rehearsal` | core, srs | Run state machine, latency capture. |
-| `slm` | core | Comparison trait and local runtime. |
+| `slm` | core | Comparison trait, the handwriting recogniser boundary ([DEC-0095](../decisions/DEC-0095-the-recogniser-boundary-lives-in-slm.md)) and local runtime. |
 | `candle` | slm | The semantic runtime (MiniLM via candle); only `app` links it. |
 | `report` | core, srs | Retention, latency distributions, forecasts. |
 | `achieve` | core | Achievement rules and evaluation. |

@@ -1,13 +1,13 @@
-# `vertical`
+# `build`
 
 - **Kind:** function
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/lines.rs:19`
+- **Crate:** `studyfrog_service`
+- **Source:** `src/pdf_recognise/input.rs:31`
 - **Visibility:** private
 
 ## Purpose
 
-The vertical centre and height of a stroke, in points. A stroke with no height counts as one point tall.
+Groups the picked strokes into lines on each page, pages in order.
 
 ## Notes
 

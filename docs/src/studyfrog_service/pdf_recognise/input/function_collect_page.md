@@ -1,13 +1,13 @@
-# `WEIGHTS_FILE`
+# `collect_page`
 
-- **Kind:** const
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/model.rs:10`
+- **Kind:** function
+- **Crate:** `studyfrog_service`
+- **Source:** `src/pdf_recognise/input.rs:19`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The weights file whose SHA-256 is checked before the model is used.
+Collects the strokes of one page (0-based) into lines.
 
 ## Notes
 

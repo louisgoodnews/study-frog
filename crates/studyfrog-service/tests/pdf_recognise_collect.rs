@@ -2,7 +2,7 @@
 //! The recogniser input: strokes of a page grouped into lines, top to bottom; a selection ignores unknown ids.
 
 use studyfrog_config::pdf_ink::{InkPoint, Stroke};
-use studyfrog_config::pdf_recognise::{collect_page, collect_selection};
+use studyfrog_service::pdf_recognise::{collect_page, collect_selection};
 
 fn stroke(id: u32, page: usize, y: f32) -> Stroke {
     let points = (0..5)

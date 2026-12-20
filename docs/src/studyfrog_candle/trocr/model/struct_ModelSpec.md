@@ -1,13 +1,14 @@
-# `InputLine`
+# `ModelSpec`
 
 - **Kind:** struct
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/input.rs:27`
+- **Crate:** `studyfrog_candle`
+- **Source:** `src/trocr/model.rs:15`
 - **Visibility:** `pub`
 
 ## Purpose
 
-One text line: its strokes in the order they were drawn.
+Where the model is, and the hash the owner approved. `sha256` is `None` until the owner approves a hash;
+without it no model is run.
 
 ## Notes
 

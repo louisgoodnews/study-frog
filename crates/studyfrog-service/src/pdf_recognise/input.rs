@@ -3,31 +3,10 @@
 
 use std::collections::BTreeMap;
 
+use studyfrog_config::pdf_ink::Stroke;
+use studyfrog_slm::recogniser::{InputLine, InputPoint, InputStroke};
+
 use super::lines::group_lines;
-use crate::pdf_ink::Stroke;
-
-/// One point in page coordinates: points from the top left.
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct InputPoint {
-    /// Distance from the left edge, in points.
-    pub x: f32,
-    /// Distance from the top edge, in points.
-    pub y: f32,
-}
-
-/// One stroke: its points in the order they were drawn.
-#[derive(Debug, Clone, PartialEq)]
-pub struct InputStroke {
-    /// The points, in drawing order.
-    pub points: Vec<InputPoint>,
-}
-
-/// One text line: its strokes in the order they were drawn.
-#[derive(Debug, Clone, PartialEq, Default)]
-pub struct InputLine {
-    /// The strokes of the line.
-    pub strokes: Vec<InputStroke>,
-}
 
 /// The input for one page or selection, as lines in reading order.
 #[derive(Debug, Clone, PartialEq, Default)]

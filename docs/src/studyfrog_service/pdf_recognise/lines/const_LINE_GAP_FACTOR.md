@@ -1,7 +1,7 @@
 # `LINE_GAP_FACTOR`
 
 - **Kind:** const
-- **Crate:** `studyfrog_config`
+- **Crate:** `studyfrog_service`
 - **Source:** `src/pdf_recognise/lines.rs:9`
 - **Visibility:** `pub`
 

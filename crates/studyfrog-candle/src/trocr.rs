@@ -5,15 +5,17 @@
 mod decode;
 mod gate;
 mod load;
+mod model;
 mod raster;
 
 use std::sync::Mutex;
 
 use candle_core::{Device, Tensor};
 use candle_transformers::models::trocr::TrOCRModel;
-use studyfrog_config::pdf_recognise::{InputLine, ModelSpec, RecogniseError, Recogniser};
+use studyfrog_slm::recogniser::{InputLine, RecogniseError, Recogniser};
 
 pub use gate::{check_model, sha256_file};
+pub use model::ModelSpec;
 
 /// The recogniser's name, recorded with the note.
 pub const TROCR_NAME: &str = "TrOCR German handwritten (fhswf/TrOCR_german_handwritten)";
@@ -53,23 +55,28 @@ fn image_tensor(line: &InputLine, device: &Device) -> Result<Tensor, RecogniseEr
     Tensor::from_vec(plane.repeat(3), (1, 3, raster::SIDE, raster::SIDE), device).map_err(failed)
 }
 
+/// Reads one line with the loaded model: the image is encoded, decoded greedily, and the tokens become text.
+fn read_line(trocr: &Trocr, line: &InputLine) -> Result<String, RecogniseError> {
+    if line.strokes.is_empty() {
+        return Err(RecogniseError::NoInk);
+    }
+    let image = image_tensor(line, &trocr.device)?;
+    let mut guard = trocr
+        .model
+        .lock()
+        .map_err(|_| failed("the model lock is poisoned"))?;
+    let model = &mut *guard;
+    let encoded = model.encoder().forward(&image).map_err(failed)?;
+    let ids = decode::greedy(model, &encoded, trocr.start, trocr.end).map_err(failed)?;
+    trocr.tokenizer.decode(&ids, true).map_err(failed)
+}
+
 impl Recogniser for Trocr {
     fn name(&self) -> &str {
         TROCR_NAME
     }
 
     fn recognise_line(&self, line: &InputLine) -> Result<String, RecogniseError> {
-        if line.strokes.is_empty() {
-            return Err(RecogniseError::NoInk);
-        }
-        let image = image_tensor(line, &self.device)?;
-        let mut guard = self
-            .model
-            .lock()
-            .map_err(|_| failed("the model lock is poisoned"))?;
-        let model = &mut *guard;
-        let encoded = model.encoder().forward(&image).map_err(failed)?;
-        let ids = decode::greedy(model, &encoded, self.start, self.end).map_err(failed)?;
-        self.tokenizer.decode(&ids, true).map_err(failed)
+        read_line(self, line)
     }
 }

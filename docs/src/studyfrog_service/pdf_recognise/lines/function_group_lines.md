@@ -1,13 +1,14 @@
-# `collect_selection`
+# `group_lines`
 
 - **Kind:** function
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/input.rs:46`
+- **Crate:** `studyfrog_service`
+- **Source:** `src/pdf_recognise/lines.rs:45`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Collects the strokes with these ids into lines. Ids that are not in `strokes` are ignored.
+Groups the strokes of one page into lines, top to bottom; each line's strokes are in drawing order.
+Strokes with no points are left out.
 
 ## Notes
 

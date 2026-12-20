@@ -1,13 +1,13 @@
-# `collect_page`
+# `Recogniser`
 
-- **Kind:** function
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/input.rs:40`
+- **Kind:** trait
+- **Crate:** `studyfrog_slm`
+- **Source:** `src/recogniser.rs:55`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Collects the strokes of one page (0-based) into lines.
+Reads one line of handwriting into text. Implementations hold their model and run on a worker thread.
 
 ## Notes
 

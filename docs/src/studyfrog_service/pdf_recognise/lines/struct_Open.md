@@ -1,13 +1,13 @@
-# `centre_of`
+# `Open`
 
-- **Kind:** function
-- **Crate:** `studyfrog_config`
-- **Source:** `src/pdf_recognise/lines.rs:34`
+- **Kind:** struct
+- **Crate:** `studyfrog_service`
+- **Source:** `src/pdf_recognise/lines.rs:12`
 - **Visibility:** private
 
 ## Purpose
 
-The mean centre of an open line.
+A line being built: its strokes and the running sums of their centres and heights.
 
 ## Notes
 

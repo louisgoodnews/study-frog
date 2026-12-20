@@ -1,10 +1,10 @@
-# DEC-0091: The handwriting recogniser is one line in, text out, and the model runs only behind an approved hash
+# DEC-0092: The handwriting recogniser is one line in, text out, and the model runs only behind an approved hash
 
 - **Status:** proposed (2026-12-20, by AGT-214 for the owner's review; the code is not built, DEC-0087)
 - **Date:** 2026-12-20
 - **Decided by:** the agent (AGT-214), within DEC-0090 and ADR 0018; the owner confirms
 - **Items affected:** STORY-0267 (step 2 pipeline), STORY-0263 (criterion 2 stays open), DEC-0090, DEC-0049
-- **ADR:** none. ADR 0018 already sets the boundary; this records the shape the first implementation takes
+- **ADR:** [ADR 0021](../adr/0021-the-recogniser-boundary-lives-in-slm.md) for the layering (the boundary lives in `studyfrog-slm`); ADR 0018 already sets the boundary, and this records the shape the first implementation takes
 
 ## Question
 
@@ -12,8 +12,8 @@ How is the recogniser shaped so that the German TrOCR model can be measured late
 
 ## Decision
 
-1. **Trait boundary.** `Recogniser` (in `studyfrog-config`, `pdf_recognise/recogniser.rs`) takes one text line and returns its
-   text. The conversion (`studyfrog-service`, `pdf_recognise.rs`) runs each line and joins the non-blank texts with newlines.
+1. **Trait boundary.** `Recogniser` (in `studyfrog-slm`, `recogniser.rs`) takes one text line and returns its
+   text. The collection of strokes into lines (`studyfrog-service`, `pdf_recognise/input.rs` and `pdf_recognise/lines.rs`) and the conversion (`studyfrog-service`, `pdf_recognise.rs`) run each line and join the non-blank texts with newlines.
    Lines, not pages, because TrOCR reads one text line per image.
 2. **First implementation.** `studyfrog-candle` (`trocr.rs` and `trocr/`) runs the TrOCR vision encoder-decoder through candle
    on the CPU, with greedy decoding (argmax, end token, 1000-token limit). It reads the Hugging Face layout: `config.json`
@@ -38,9 +38,12 @@ How is the recogniser shaped so that the German TrOCR model can be measured late
 
 ## Layering
 
-`studyfrog-candle` now depends on `studyfrog-config` (for the `Recogniser` trait and the input form, which read the ink types).
-The allow-list in `scripts/check-deps.sh` for `candle` is widened from `slm` to `slm config`. `config` does not depend on
-`candle`, so there is no cycle. ADR 0001's direction is kept; this is the one allowed edge added.
+The recogniser boundary (`Recogniser`, `RecogniseError`, the input form `InputLine`, `InputStroke`, `InputPoint`) lives in
+`studyfrog-slm`, which `studyfrog-candle` already depends on. The TrOCR layout (`ModelSpec`, `TROCR_FILES`, `WEIGHTS_FILE`)
+lives in `studyfrog-candle` (`trocr/model.rs`). `studyfrog-candle` no longer depends on `studyfrog-config`, so no edge is added and
+`scripts/check-deps.sh` keeps `candle = slm` as on main. Config stays settings-only (ADR 0007). ADR 0001's direction is kept.
+The decision and its alternatives are in [DEC-0095](DEC-0095-the-recogniser-boundary-lives-in-slm.md) and
+[ADR 0021](../adr/0021-the-recogniser-boundary-lives-in-slm.md).
 
 ## Consequences
 
