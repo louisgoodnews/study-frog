@@ -62,3 +62,32 @@ Unix-only imports, tests and helpers, and on a few `cfg`-dependent dead-code war
 ## Open Questions
 - Whether the macOS CI job runs the full gate or only the build and tests (macOS runners are slower and billed).
 - Whether `tools/speech-spike` joins the workspace fmt step or stays an out-of-workspace experiment.
+
+## Notes
+
+CI (AGT-256, branch `task/epic-089-ci`, no build run, DEC-0087): `.github/workflows/ci.yml` runs the `check` job as a
+matrix over `ubuntu-latest`, `windows-latest` (Git Bash) and `macos-latest`. Each leg runs `scripts/check.sh`
+unchanged, with `fail-fast: false`. Python 3.12 is set up explicitly on every leg. `release.yml` still runs the gate
+on Ubuntu only.
+
+Linux-only steps, each skipped elsewhere with a stated reason (none is disabled silently):
+- The apt system libraries for the window and folder dialog: `if: runner.os == 'Linux'`. Windows and macOS need none.
+- The `appimage` job: `ubuntu-latest` only, because the AppImage is a Linux package. It now waits for all gate legs,
+  since `needs` cannot name one matrix leg.
+- The `#![cfg(unix)]` test binaries (17 files) compile out on Windows, so that leg runs fewer tests. macOS runs them.
+
+Open question answered by the workflow: macOS runs the full gate, not build and tests only. The owner may change this
+if the macOS runner cost is too high.
+
+Criteria status:
+- Criterion 1 (`check.sh` passes unchanged on all three): code-complete, since the script is unchanged. Needs a CI run
+  on each platform to confirm. The known gap below would fail the Windows compile.
+- Criterion 2 (no unix-only code without a cfg gate): not complete. Two ungated uses were found by grep:
+  `crates/studyfrog-ui/src/script_cli/headless.rs` (`answers` calls `std::os::unix::net::UnixStream` with no cfg) and
+  `crates/studyfrog-ui/tests/script_runner/runner.rs` (`PermissionsExt`, in a module whose `main.rs` has no `cfg(unix)`).
+  The crate-level `//!` comments come before `#![cfg(unix)]` in all 17 gated files (checked). Both gaps need a fix
+  and a CI run on Windows.
+- Criterion 3 (`.gitattributes` keeps LF): code-complete. `* text=auto eol=lf` is on `main`, and the index holds 16308
+  LF files. The three CSV files are `-text` and kept byte for byte. Needs a fresh Windows clone to confirm.
+- Criterion 4 (CI matrix on `main`): code-complete in `ci.yml`. Needs the first green run on `main`, which the owner
+  watches.
