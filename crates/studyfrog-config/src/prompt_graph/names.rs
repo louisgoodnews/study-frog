@@ -1,0 +1,24 @@
+//! The words a prompt graph file uses for the kind of a node.
+
+use studyfrog_core::prompt_graph::NodeKind;
+
+/// The word a node kind is written as in a prompt graph file.
+pub fn kind_name(kind: NodeKind) -> &'static str {
+    match kind {
+        NodeKind::Trigger => "trigger",
+        NodeKind::Action => "action",
+        NodeKind::Condition => "condition",
+        NodeKind::Task => "task",
+    }
+}
+
+/// The node kind that a word in a prompt graph file names, if it names one.
+pub fn kind_of(name: &str) -> Option<NodeKind> {
+    match name {
+        "trigger" => Some(NodeKind::Trigger),
+        "action" => Some(NodeKind::Action),
+        "condition" => Some(NodeKind::Condition),
+        "task" => Some(NodeKind::Task),
+        _ => None,
+    }
+}

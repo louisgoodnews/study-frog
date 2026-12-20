@@ -13,6 +13,7 @@ pub mod pdf_ink;
 pub mod pdf_ink_pointer;
 pub mod pdf_marks;
 pub mod profiles;
+pub mod prompt_graph;
 pub mod retention_edit;
 pub mod stack;
 pub mod subjects;
