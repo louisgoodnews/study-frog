@@ -1,4 +1,5 @@
-//! Stylized Breviceps macrops brand mascot and companion icon (`STORY-0146`, `EPIC-081`).
+//! Stylized Breviceps macrops companion icon (`STORY-0146`, `EPIC-081`). The navbar logo is the
+//! approved raster in `view/navbar/brand.rs` (`STORY-0331`), not this drawing.
 //!
 //! Uses only `palette_of(ui)` theme tokens and vector `egui::Painter` shapes (zero emoji).
 
@@ -6,11 +7,6 @@ use eframe::egui::{self, Pos2, Stroke, vec2};
 use studyfrog_achieve::companion::CompanionMood;
 
 use crate::theme::palette_of;
-
-/// The header logo: a stylized Breviceps macrops (desert rain frog).
-pub fn frog(ui: &mut egui::Ui) {
-    frog_with_skin(ui, None, CompanionMood::Focused, 24.0);
-}
 
 /// Draw the vector companion frog at `size` px using theme tokens and optional `skin_id` accessory.
 pub fn frog_with_skin(ui: &mut egui::Ui, skin_id: Option<&str>, mood: CompanionMood, size: f32) {
