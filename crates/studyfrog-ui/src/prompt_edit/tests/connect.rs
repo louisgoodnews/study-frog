@@ -3,6 +3,7 @@
 use studyfrog_core::prompt_graph::validate::GraphError;
 use studyfrog_core::prompt_graph::{Edge, NodeKind};
 
+use super::super::EditMsg;
 use super::super::reduce;
 use super::{link, model};
 use crate::prompt_edit::EditMsg;
