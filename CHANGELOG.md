@@ -42,6 +42,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Fixed: a model download no longer fails after 60 seconds on a slow link; the connect, response and read phases each have their own timeout (30 s, 60 s and 120 s) instead of one limit for the whole transfer (`STORY-0324`).
 
 ### Added
+- Added: `ctl help` lists `ui scroll` and `ui resize` as write commands (`STORY-0330`).
 - Added: log files can roll over by size, at 5 MiB, keeping the configured number of files (`<prefix>.log`, `<prefix>.log.1`, ...), next to the time rotations (`GAP-001`, DEC-0089).
 - Added: a card or question can carry an optional Markdown hint, entered in the editor's Hint area and saved in the file as a `hint` block; an item without one is unchanged. Rehearsal, the rating step and the reports are not done yet (`STORY-0326`).
 - Added: the create dialog takes an optional hint for a card or question and saves it with the item; the hint is read into the card and question items for rehearsal. Rehearsal, the rating step and the reports are not done yet (`STORY-0326`).
