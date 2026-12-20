@@ -63,6 +63,8 @@ pub struct State {
     pub prompts_view: crate::prompts_ui::PromptsView,
     /// The Builder's editing: moved nodes and the last refused change (EPIC-095 slice 4).
     pub prompt_edit: crate::prompt_edit::EditView,
+    /// The Builder's saved prompts: the name, the open prompt and the last notice (EPIC-095 slice 7).
+    pub prompt_file: crate::prompt_file::PromptFile,
     /// Sidebar, menus, search and notifications.
     pub chrome: Chrome,
     /// The registered importers and card types.

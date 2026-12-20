@@ -141,3 +141,27 @@ graph-edit-source-blank = Own text
 graph-edit-blank-hint = Type the text of the node
 graph-edit-hint = Drag a title to move a node. Drag from an output dot to an input dot to connect them.
 graph-edit-refused = The change was not made. { $why }
+
+# The Builder's saved prompts: save, open and rename (EPIC-095 slice 7).
+prompt-file-name-label = Name
+prompt-file-name-hint = The name of the saved prompt
+prompt-file-save = Save
+prompt-file-save-hint = Saves the graph in the prompts folder under the name above, or under its own name when the box is empty.
+prompt-file-open = Open a saved prompt
+prompt-file-none = No saved prompts yet.
+prompt-file-rename = Rename
+prompt-file-rename-hint = Renames the open saved prompt to the name above.
+prompt-file-discard = Discard changes and open
+prompt-file-saved = Saved as { $name }.
+prompt-file-opened = Opened { $name }.
+prompt-file-renamed = Renamed to { $name }.
+prompt-file-name-empty = Give the prompt a name first.
+prompt-file-name-not-file = { $name } cannot be a file name.
+prompt-file-name-builtin = { $name } is a built-in prompt, so it cannot be changed.
+prompt-file-name-taken = A saved prompt named { $name } already exists.
+prompt-file-failed = The change was not made. { $why }
+prompt-file-no-home = No home folder is known, so saved prompts cannot be read or written.
+prompt-file-no-graph = There is no graph to save. Load or open one first.
+prompt-file-no-open = Open a saved prompt before renaming it.
+prompt-file-rename-unsaved = Save the graph before renaming the prompt.
+prompt-file-unsaved = The graph has unsaved changes. Choose the prompt again to discard them.

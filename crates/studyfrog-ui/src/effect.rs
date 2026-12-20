@@ -50,6 +50,8 @@ pub enum Effect {
     Answer(crate::run_state::AnswerEffect),
     /// Write prompt files.
     Prompts(crate::prompts_ui::PromptsEffect),
+    /// The Builder's saved prompts: list, save, read and rename them (EPIC-095 slice 7).
+    PromptFile(crate::prompt_file::FileEffect),
     /// Assistant, wiki and exam effects.
     Assistant(EffectAssistant),
     /// The assistant's connections, staged proposals and undo entries.

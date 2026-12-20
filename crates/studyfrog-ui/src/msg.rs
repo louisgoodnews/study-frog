@@ -33,6 +33,8 @@ pub enum Msg {
     Agent(crate::agent_types::AgentMsg),
     /// The prompts for an AI.
     Prompts(crate::prompts_ui::PromptsMsg),
+    /// The Builder's saved prompts: save, open and rename (EPIC-095 slice 7).
+    PromptFile(crate::prompt_file::FileMsg),
     /// The PDF viewer.
     Pdf(crate::pdf_types::PdfMsg),
     /// A message about profiles.

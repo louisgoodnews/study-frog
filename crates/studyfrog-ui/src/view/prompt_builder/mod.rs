@@ -2,11 +2,13 @@
 //! palette adds nodes, the canvas moves them and connects their ports; every change goes through `prompt_edit`.
 
 mod drag;
+mod file_text;
 mod hit;
 mod labels;
 mod layout;
 mod paint;
 mod palette;
+mod toolbar;
 mod view;
 
 use eframe::egui;
@@ -17,9 +19,11 @@ use crate::model::ui_language::{LangState, label, label_args};
 use crate::msg::Msg;
 use crate::state::State;
 
-/// The Builder: a line of help, the palette, any refused change, and the canvas; or a note that no graph is loaded yet.
+/// The Builder: the toolbar of saved prompts, then a line of help, the palette, any refused change, and the canvas; or a
+/// note that no graph is loaded yet.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let lang = &state.lang;
+    toolbar::show(ui, state, out);
     match &state.prompt_run.graph {
         Some(graph) => {
             ui.label(label(lang, "graph-canvas-hint").into_owned());

@@ -95,6 +95,7 @@ pub fn execute(w: &mut Worker, effect: Effect, now_ns: i64) -> Vec<Msg> {
         Effect::Reviews(e) => exec_plan::reviews_effect(w, e, now_ns),
         Effect::Help(e) => crate::exec_help::run(w, e),
         Effect::Prompts(e) => crate::exec_prompts::run(w, e),
+        Effect::PromptFile(e) => crate::exec_prompts::run_file(e),
         Effect::Diary(e) => return crate::exec_diary::execute(w, e, now_ns),
         Effect::Agent(e) => crate::exec_mcp::run(w, e, now_ns),
         Effect::Classroom(e) => classroom::run(w, e, now_ns),

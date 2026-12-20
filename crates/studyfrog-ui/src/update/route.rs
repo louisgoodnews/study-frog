@@ -38,6 +38,7 @@ pub(super) fn route(msg: &Msg) -> Group {
         Msg::Classroom(_)
         | Msg::Wizard(_)
         | Msg::Prompts(_)
+        | Msg::PromptFile(_)
         | Msg::Pdf(_)
         | Msg::Diary(_)
         | Msg::Subjects(_) => families_c::people_group,

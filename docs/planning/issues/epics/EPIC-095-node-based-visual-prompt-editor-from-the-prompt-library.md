@@ -206,3 +206,26 @@ Built, not compiled or run (DEC-0087; the gate and the tests are for the build w
   connection; dragging backwards from an input is not accepted. The Builder edits only the loaded graph.
 - Open: the Builder's labels are English only; the other locales fall back. The English text of `graph-canvas-hint` changed
   (no longer "read only"), so its translations are stale until they are updated.
+
+### Builder save, open and rename (AGT-273, branch `task/epic-095-builder-save-open`)
+
+Built, not compiled or run (DEC-0087; the gate and the tests are for the build wave):
+
+- A toolbar above the Builder (`view/prompt_builder/toolbar.rs`): a name box, Save (with a graph), Open (a list of the saved
+  prompts, refreshed each time it opens), Rename (with an open saved prompt) and the notice of the last step. It shows with no
+  graph too, so a saved prompt can be opened into an empty Builder.
+- Save writes the graph by `prompt_store::save_prompt` under the typed name, or the graph's own name when the box is empty.
+  A built-in name is refused before anything is written.
+- Open reads the saved prompt by `open_prompt` and replaces the Builder graph. With unsaved changes the first Open asks, and a
+  second Open (the Discard button) discards them. A graph with no saved copy counts as unsaved.
+- Rename uses `rename_prompt` on the open saved prompt. It is refused with unsaved changes (the file would not hold them),
+  without an open prompt, or for an unusable name. A taken name is refused by the service.
+- Errors keep their kind: a taken name, an invalid request, a file error, or no home folder, each with its own `prompt-file-*` key.
+- Code: `studyfrog-ui` `prompt_file/` (state `PromptFile`, `FileMsg`, `FileEffect`, `FileNotice`, `FileFault`; the reducer
+  `update` changes state and returns effects, and `save`, `steps` hold the steps). The worker is `exec_prompts::run_file`, which
+  does the files and sends the results back as `Msg::PromptFile`. The pure helpers `has_unsaved` and `name_refusal` have unit
+  tests in `prompt_file/tests.rs`. Keys are in `common.ftl` and `registry/prompt_file.rs`, English only.
+- Not in this slice: delete (the service has `delete_prompt`, but no button), a file dialog, export from the Builder, undo and
+  removal (AGT-271), and stored positions (AGT-272).
+- Open: opening a saved prompt clears the Builder's edit view as loading a graph does. Under DEC-0114 the positions come with the
+  graph, so check this once AGT-272 lands. The empty-Builder hint still says to load a graph in the Library view.
