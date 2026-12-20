@@ -7,8 +7,8 @@
 
 ## Purpose
 
-The texture of the vault picture at `path`: `Ok(None)` while it loads, `Err` with what to say when it
-cannot be shown.
+The texture of the vault picture at `path`, for a picture drawn inside a larger view: `Err` with what to
+say when it cannot be shown. Decoding is synchronous, so there is no loading state (DEC-0102).
 
 ## Notes
 
