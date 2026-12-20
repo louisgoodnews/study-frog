@@ -13,8 +13,10 @@ use crate::control_reply::ui::{Widget, click_request, find_json, pick, tree_json
 use crate::control_reply::{err_line, ok_line};
 use crate::control_window::tree::{self, Shared};
 
+mod resize;
 mod scroll;
 
+use resize::resize;
 use scroll::scroll;
 
 /// The click's answer: the role, label, value and enabled flag of the widget clicked.
@@ -54,10 +56,7 @@ fn click(
 /// One step of a pending command against the latest tree: the answer, or a wait for the action.
 pub(super) fn advance(tree: &Shared, ctx: &egui::Context, p: &mut UiPending, now: u64) -> Next {
     if let UiCmd::Resize(w, h) = p.cmd {
-        ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(
-            w as f32, h as f32,
-        )));
-        return Next::Done(Ok(json!({"size": [w, h]})));
+        return resize(ctx, p, w, h, now);
     }
     let Some(frame) = tree::latest(tree) else {
         return Next::Done(Err("no widget tree was drawn yet".to_owned()));

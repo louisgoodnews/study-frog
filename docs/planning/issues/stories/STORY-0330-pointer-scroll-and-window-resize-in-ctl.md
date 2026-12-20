@@ -45,10 +45,13 @@ policy. Scroll injects a pointer move and a wheel event for the next frames; res
 
 ## Notes
 
-- Checked on 2026-12-20 in a running window: `ui resize 800x900` answers `{"size":[800,900]}`, but a screenshot
-  taken after it is still 1920x1048. The reply is sent before the window changes, or the size is ignored (for example
-  while the window is maximised). Not yet found which. `ui scroll` was not checked: the welcome page has nothing to
-  scroll, and the import Preview (BUG-0072) needs a vault and an import.
+- Resize on 2026-12-20: a window started without `--size` is maximised, and the desktop (Wayland) ignores an inner
+  size asked for while it is maximised, so the reply said ok and the window stayed 1920x1048. The resize step now
+  leaves the maximised state first (`control_window/ui/steps/resize.rs`) and the screenshot is 800x900 afterwards.
+- `ui scroll` is not checked yet: the welcome page has nothing to scroll, and the import Preview (BUG-0072) needs a
+  vault and an import.
+- Found on the way: in Arabic the accessibility labels are in visual order (the button reads backwards in `ui tree`),
+  so `ui click` needs the label as the tree gives it. Not fixed here.
 
 - Scroll uses egui's own input path: `PointerMoved` and `MouseWheel` events are pushed into `egui::Context` input,
   so the scroll area reacts as it does to a mouse. egui 0.37 also has accesskit `ScrollDown`/`ScrollUp` actions
