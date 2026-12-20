@@ -123,3 +123,21 @@ Remaining slices, in order:
    Needs slice 2, Q2 and Q3.
 
 Each slice adds its own changelog line naming EPIC-095, and its user-visible text goes through the catalogue.
+
+### Slice 2 (AGT-262, branch `task/epic-095-slice-2`)
+
+Built, not compiled or run (DEC-0087):
+
+- `core`: a condition holds `NodeSource::Rule(SourceRule)` (closed list code, markdown, pdf, csv, other; `rule_of_file`
+  reads the extension). Its own variant keeps one `source` per node, so a condition cannot hold text or a library prompt.
+  A library node holds `picks` (option name per key, R3). New `GraphError` variants: `ConditionNeedsRule`,
+  `RuleOnNonCondition`, `NoTrigger`, `Unreachable` (Q1), `UnknownOption` (R3), `BranchNeeded`. Reachability is checked
+  in `validate_structure` after the cycle check.
+- `config`: `rule = "..."` on a condition and `[node.picks]` on a library node; `raw_node` split from `raw`.
+- `service`: `prompt_compile::compile_prompt(graph, file_name, choose)`. Order: validate, check library ids against
+  `PROMPTS`, then walk each trigger in edge order, following only the taken branch. A library piece is
+  `prompt_with(source, picks)` and is not normalised; a blank piece is `prompt_normalise::normalise_blank` (R2, idempotent,
+  closes an open fence). Pieces are joined by a blank line; a single piece is returned unchanged (criterion 7 test:
+  every `PROMPTS` entry).
+- Open: the `.ftl` keys for the new `GraphError` variants (R4) are not added; the research puts them in slice 3 with the
+  first UI (question posted in the forum). Save (R2 on save) is slice 6; the normaliser is wired at compile only.
