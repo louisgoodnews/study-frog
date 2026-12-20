@@ -14,7 +14,6 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Added: a one-time first-use notice for voice before the first push-to-talk or read-aloud use: what is recorded, that it is processed on this computer, that no speaker is identified or voiceprint made, and the opt-in rule for remote services; the acknowledgement is saved in `app.toml` as `speech_notice_acknowledged` (DEC-0101 item 7, `EPIC-083`).
 - Added: the push-to-talk latency timer writes the time from button release to the transcript to the application log (`studyfrog.log`, source `speech`), with the outcome, for the owner's measurement on the reference machine; no budget is set (DEC-0101 item 2, `EPIC-083`).
 - Added: a vault picture can be saved as a copy turned a quarter turn left or right, from its right-click menu in the preview; the original is kept. Crop and the pure edit (`studyfrog-service` `image_edit`, `image_edit_vault`) are in place, the crop selection is not in the UI yet (`EPIC-094`, slice 1).
-<<<<<<< HEAD
 - Added: a test that a note saved from a page's handwriting parses in the md crate as a note, with its `source` key and typed text (`EPIC-084`, STORY-0267 criterion 4).
 - Added: a vault picture's right-click menu has "Crop the picture": a drag over the shown picture chooses the part to keep, Save a cropped copy writes it as a new file and keeps the original; the drag geometry is pure and unit-tested (`EPIC-094`, slice 2).
 
