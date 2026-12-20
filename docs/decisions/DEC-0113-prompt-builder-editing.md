@@ -1,6 +1,6 @@
 # DEC-0113: How the prompt Builder edits a graph (EPIC-095 slice 4)
 
-- **Status:** proposed, for the coordinator to accept.
+- **Status:** accepted on the owner's delegation (2026-12-20); the owner may revisit it.
 - **Date:** 2026-12-20
 - **Decided by:** AGT-270, the slice 4 build agent, within the brief of EPIC-095 slice 4.
 - **Items affected:** EPIC-095 (slice 4), DEC-0110 (Q6), DEC-0106 (Q1 port rules, which are unchanged).
