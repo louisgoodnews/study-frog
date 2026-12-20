@@ -165,3 +165,8 @@ prompt-file-no-graph = There is no graph to save. Load or open one first.
 prompt-file-no-open = Open a saved prompt before renaming it.
 prompt-file-rename-unsaved = Save the graph before renaming the prompt.
 prompt-file-unsaved = The graph has unsaved changes. Choose the prompt again to discard them.
+
+graph-edit-delete = Delete the selection
+graph-edit-undo = Undo
+graph-edit-select-hint = Click a node or an edge to select it. Delete removes the selection; Ctrl+Z undoes the last change.
+graph-edit-no-trigger = The graph has no trigger, so it cannot run until one is added. It can still be saved as a draft.

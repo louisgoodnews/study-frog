@@ -28,6 +28,12 @@ pub struct RawNode {
     /// The file type a condition tests, as `rule_name` writes it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rule: Option<String>,
+    /// The left edge in whole world units, when the user placed the node. Written with `y`, or not at all.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub x: Option<i32>,
+    /// The top edge in whole world units, when the user placed the node. Written with `x`, or not at all.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub y: Option<i32>,
 }
 
 /// A node as the core model has it, from its TOML shape.
@@ -35,11 +41,25 @@ pub(super) fn node_of(raw: RawNode) -> Result<Node, ConfigError> {
     let kind = kind_of(&raw.kind)
         .ok_or_else(|| config_error(None, format!("unknown node kind `{}`", raw.kind)))?;
     let source = source_of(&raw)?;
+    let position = position_of(&raw)?;
     Ok(Node {
         id: raw.id,
         kind,
         source,
+        position,
     })
+}
+
+/// The position a node was placed at: both `x` and `y`, or neither (`None`, which the layout places).
+fn position_of(raw: &RawNode) -> Result<Option<(i32, i32)>, ConfigError> {
+    match (raw.x, raw.y) {
+        (Some(x), Some(y)) => Ok(Some((x, y))),
+        (None, None) => Ok(None),
+        _ => Err(config_error(
+            None,
+            format!("node `{}` needs both `x` and `y`, or neither", raw.id),
+        )),
+    }
 }
 
 /// The source a node holds, from its TOML shape. Exactly one of `library`, `text` and `rule`; `picks` only with
@@ -73,6 +93,8 @@ pub(super) fn raw_node_of(node: &Node) -> RawNode {
         picks: BTreeMap::new(),
         text: None,
         rule: None,
+        x: node.position.map(|(x, _)| x),
+        y: node.position.map(|(_, y)| y),
     };
     match &node.source {
         NodeSource::Library { id, picks } => {

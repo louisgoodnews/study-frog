@@ -1,13 +1,13 @@
-# `points`
+# `distance`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/prompt_builder/hit.rs:33`
-- **Visibility:** `pub`
+- **Source:** `src/view/prompt_builder/select.rs:53`
+- **Visibility:** private
 
 ## Purpose
 
-The top-left corner of each node in world units: where the user moved it, else where the layout puts it.
+The distance from `p` to the segment from `a` to `b`, in world units.
 
 ## Notes
 

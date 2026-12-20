@@ -1,14 +1,18 @@
-//! The Builder half of the Prompts screen (EPIC-095 slices 3 and 4): the prompt graph of the run section, on a canvas. The
-//! palette adds nodes, the canvas moves them and connects their ports; every change goes through `prompt_edit`.
+//! The Builder half of the Prompts screen (EPIC-095 slices 3 and 4, removal and undo): the prompt graph of the run section,
+//! on a canvas. The palette adds nodes, the canvas moves them and connects their ports, and the controls remove and undo;
+//! every change goes through `prompt_edit`.
 
+mod controls;
 mod drag;
 mod file_text;
 mod hit;
 mod labels;
 mod layout;
+mod mark;
 mod paint;
 mod palette;
 mod toolbar;
+mod select;
 mod view;
 
 use eframe::egui;
@@ -28,9 +32,13 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         Some(graph) => {
             ui.label(label(lang, "graph-canvas-hint").into_owned());
             ui.label(label(lang, "graph-edit-hint").into_owned());
+            ui.label(label(lang, "graph-edit-select-hint").into_owned());
             palette::show(ui, lang, out);
+            controls::show(ui, lang, &state.prompt_edit, out);
+            controls::keys(ui, &state.prompt_edit, out);
             refusal(ui, lang, state.prompt_edit.error.as_ref());
-            view::show(ui, lang, graph, &state.prompt_edit.spots, out);
+            let selection = state.prompt_edit.selection.as_ref();
+            view::show(ui, lang, graph, selection, out);
         }
         None => {
             ui.label(label(lang, "graph-canvas-empty").into_owned());

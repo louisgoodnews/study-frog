@@ -1,5 +1,5 @@
-//! Changes to a prompt graph made by the editor (EPIC-095 slice 4): adding a node and connecting two ports. Each change
-//! is checked before it is kept, so the graph never holds a refused edge.
+//! Changes to a prompt graph made by the editor (EPIC-095 slices 4 and removal): adding a node, connecting two ports,
+//! removing a node or an edge. Each change is checked before it is kept, so the graph never holds a refused edge.
 
 use crate::prompt_graph::cycle::has_cycle;
 use crate::prompt_graph::validate::{GraphError, check_edge};
@@ -12,6 +12,7 @@ pub fn add_node(graph: &mut PromptGraph, kind: NodeKind, source: NodeSource) -> 
         id: id.clone(),
         kind,
         source,
+        position: None,
     });
     id
 }
@@ -36,6 +37,29 @@ pub fn connect(graph: &mut PromptGraph, edge: Edge) -> Result<(), GraphError> {
         return Err(GraphError::Cycle);
     }
     Ok(())
+}
+
+/// Removes the node with this id and every edge that touches it. Returns false, and changes nothing, when no node has
+/// the id. The graph may lose its last trigger; saving it as a draft is still allowed.
+pub fn remove_node(graph: &mut PromptGraph, id: &str) -> bool {
+    let before = graph.nodes.len();
+    graph.nodes.retain(|n| n.id != id);
+    if graph.nodes.len() == before {
+        return false;
+    }
+    graph.edges.retain(|e| e.from != id && e.to != id);
+    true
+}
+
+/// Removes the edge equal to `edge`. Returns false, and changes nothing, when the graph has no such edge.
+pub fn remove_edge(graph: &mut PromptGraph, edge: &Edge) -> bool {
+    match graph.edges.iter().position(|e| e == edge) {
+        Some(at) => {
+            graph.edges.remove(at);
+            true
+        }
+        None => false,
+    }
 }
 
 /// A new id for a node of this kind, such as `task-3`, that no node of the graph has yet.

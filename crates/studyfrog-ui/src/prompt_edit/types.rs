@@ -1,21 +1,42 @@
-//! The state and messages of the Builder's editing (EPIC-095 slice 4): where the user moved each node, and the last refused
-//! change. The graph itself stays in the run section (`prompt_run.graph`), so a run uses what the Builder shows.
-
-use std::collections::BTreeMap;
+//! The state and messages of the Builder's editing (EPIC-095 slice 4 and removal): the selection, the last refused change,
+//! the notice, and the undo history. Node positions are in the graph (DEC-0114). The graph itself stays in the run section
+//! (`prompt_run.graph`), so a run uses what the Builder shows.
 
 use studyfrog_core::prompt_graph::validate::GraphError;
-use studyfrog_core::prompt_graph::{NodeKind, NodeSource, PromptGraph};
+use studyfrog_core::prompt_graph::{Edge, NodeKind, NodeSource, PromptGraph};
+
+use super::undo::History;
 
 /// A node's top-left corner in whole world units. Whole units keep the messages comparable (`Eq`).
 pub type Spot = (i32, i32);
 
-/// What the editor keeps beyond the graph: where nodes were moved to, and the last refused change.
+/// What the user has selected on the canvas: a node by id, or an edge by value.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Selection {
+    /// The node with this id.
+    Node(String),
+    /// The edge equal to this one.
+    Edge(Edge),
+}
+
+/// A notice shown above the canvas until the next change. It is not an error: the change was made.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Notice {
+    /// The graph has no trigger now, so it cannot run until one is added.
+    NoTrigger,
+}
+
+/// What the editor keeps beyond the graph: the last refused change, the selection, the notice, and the states to undo to.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct EditView {
-    /// Where the user moved each node, by node id. A node not listed sits where the layout puts it.
-    pub spots: BTreeMap<String, Spot>,
     /// The last change that was refused, shown above the canvas until the next change.
     pub error: Option<GraphError>,
+    /// The node or edge the user selected, if any.
+    pub selection: Option<Selection>,
+    /// The notice of the last change, if it left a note for the user.
+    pub notice: Option<Notice>,
+    /// The states before the last changes, for Undo.
+    pub history: History,
 }
 
 /// The reducer's state: the graph and the view state, together.
@@ -23,7 +44,7 @@ pub struct EditView {
 pub struct Model {
     /// The graph being edited.
     pub graph: PromptGraph,
-    /// The view state: moved nodes and the last refused change.
+    /// The view state: the selection, the last refused change, the notice and the undo history.
     pub view: EditView,
 }
 
@@ -51,4 +72,12 @@ pub enum EditMsg {
         /// The input port the edge enters: node id and port index.
         to: (String, usize),
     },
+    /// Remove the node with this id, every edge that touches it, and its spot.
+    RemoveNode(String),
+    /// Remove this edge.
+    RemoveEdge(Edge),
+    /// Select a node or an edge, or nothing. A selection is not a change and is not undone.
+    Select(Option<Selection>),
+    /// Undo the last change: the state before it comes back. Nothing is recorded.
+    Undo,
 }
