@@ -15,11 +15,26 @@ pub enum GraphError {
     /// An edge names a node id that the graph does not have.
     UnknownNode(String),
     /// An edge names a port index that the node's kind does not offer.
-    UnknownPort { node: String, port: usize },
+    UnknownPort {
+        /// The node that has the port.
+        node: String,
+        /// The port index that does not exist.
+        port: usize,
+    },
     /// An edge joins two ports of different types.
-    IncompatiblePorts { from: String, to: String },
+    IncompatiblePorts {
+        /// The node the edge leaves.
+        from: String,
+        /// The node the edge enters.
+        to: String,
+    },
     /// Two edges feed the same input port.
-    InputTaken { node: String, port: usize },
+    InputTaken {
+        /// The node whose input is taken.
+        node: String,
+        /// The input port that is fed twice.
+        port: usize,
+    },
     /// The edges form a loop.
     Cycle,
     /// A library node names a prompt that the library does not have.
