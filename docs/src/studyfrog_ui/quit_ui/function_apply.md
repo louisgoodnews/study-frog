@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Applies the Exit button to the state: waits for the editor's save, or marks the window to close.
+Applies the Exit button to the state: closes at once, or after the editor's edits are on disk.
 
 ## Notes
 

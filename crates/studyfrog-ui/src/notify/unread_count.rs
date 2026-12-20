@@ -57,18 +57,8 @@ pub(in super::super) fn persisting(state: &State) -> bool {
     state.chrome.notify_vault.is_some() && state.chrome.notify_loaded
 }
 
-/// Raise a notification. It is stored when the vault's list has been read.
-pub fn push(
-    state: State,
-    notice: (NoticeKind, String),
-    target: Option<NotifyTarget>,
-) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let effects = push_in_place(&mut state, notice, target);
-    (state, effects)
-}
-
-/// Adds a notice to the list of the state in place, and returns the effects that store it.
+/// Raise a notification: adds a notice to the list of the state in place, and returns the effects that store
+/// it. It is stored when the vault's list has been read.
 pub fn push_in_place(
     state: &mut State,
     (kind, text): (NoticeKind, String),

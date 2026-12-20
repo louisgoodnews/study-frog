@@ -7,7 +7,8 @@
 
 ## Purpose
 
-Adds a notice to the list of the state in place, and returns the effects that store it.
+Raise a notification: adds a notice to the list of the state in place, and returns the effects that store
+it. It is stored when the vault's list has been read.
 
 ## Notes
 

@@ -20,14 +20,6 @@ pub(in super::super) fn save_current(state: &mut State) -> Vec<Effect> {
     }))]
 }
 
-/// Handle a message of the selection, the bulk bar or the saved filters. Every change is applied in
-/// place by [`apply`]; the library's other modules take the state by reference, so none stays here.
-pub fn update(state: State, msg: BulkMsg) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = apply(&mut state, msg);
-    (state, fx)
-}
-
 /// Keep the selection to rows that still exist after a load.
 pub fn prune_selection(state: &mut State) {
     let lib = &mut state.library;

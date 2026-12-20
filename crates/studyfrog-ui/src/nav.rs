@@ -71,20 +71,14 @@ fn screen_effects(state: &mut State, screen: Screen) -> Vec<Effect> {
     fx
 }
 
-/// Go to `screen` if allowed, asking for whatever data it shows.
-pub fn navigate(state: State, screen: Screen) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = navigate_in_place(&mut state, screen);
-    (state, fx)
-}
-
 /// Why `screen` cannot be entered now, or `None` when it can. Every screen but Welcome and Help needs an open vault.
 pub fn refusal(state: &State, screen: Screen) -> Option<String> {
     let open = screen == Screen::Welcome || screen == Screen::Help || state.vault.is_some();
     (!open).then(|| format!("the {screen:?} screen needs an open vault"))
 }
 
-/// [`navigate`] applied in place. Leaving with unsaved work waits for the save first.
+/// Go to `screen` if allowed, asking for whatever data it shows, applied in place. Leaving with unsaved
+/// work waits for the save first.
 pub(crate) fn navigate_in_place(state: &mut State, screen: Screen) -> Vec<Effect> {
     if screen != Screen::Editor {
         let then = crate::msg::Msg::Vault(MsgVault::Navigate(screen));

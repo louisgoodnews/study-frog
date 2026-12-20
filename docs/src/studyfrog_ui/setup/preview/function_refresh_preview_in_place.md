@@ -7,7 +7,7 @@
 
 ## Purpose
 
-[`refresh_preview`] applied in place.
+Ask for a fresh count (or show why the form is invalid), applied in place.
 
 ## Notes
 

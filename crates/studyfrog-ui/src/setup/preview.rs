@@ -57,14 +57,7 @@ pub struct Rehearse {
     pub phase2: Option<Box<games::Phase2Session>>,
 }
 
-/// Ask for a fresh count (or show why the form is invalid).
-pub fn refresh_preview(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = refresh_preview_in_place(&mut state);
-    (state, fx)
-}
-
-/// [`refresh_preview`] applied in place.
+/// Ask for a fresh count (or show why the form is invalid), applied in place.
 pub(crate) fn refresh_preview_in_place(state: &mut State) -> Vec<Effect> {
     let mode = state.rehearse.form.mode;
     match plan_from_form(&state.rehearse.form, 0) {
@@ -129,10 +122,3 @@ pub fn preset_of(f: &SetupForm) -> Option<Preset> {
     .find(|p| apply_edit(f.clone(), SetupEdit::Preset(*p)) == *f)
 }
 
-/// A new setup starts from Spaced (BUG-0054): the preset is reset, and the stacks, kinds and tags
-/// chosen before are kept.
-pub fn start_setup(state: State) -> State {
-    let mut state = state;
-    start_setup_in_place(&mut state);
-    state
-}
