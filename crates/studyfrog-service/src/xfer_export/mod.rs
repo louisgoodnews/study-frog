@@ -16,7 +16,9 @@ use studyfrog_store::reviews::load_reviews;
 mod export_bundle;
 mod export_markdown_zip;
 mod file_exts;
+mod referenced_images;
 
 pub use export_bundle::*;
 pub use export_markdown_zip::*;
 use file_exts::*;
+use referenced_images::*;

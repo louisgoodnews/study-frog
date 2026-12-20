@@ -15,7 +15,7 @@ fn is_safe_image_path(path: &str) -> bool {
 }
 
 /// The vault-relative path of a picture, looked up directly and then in `assets/`, or none when the file is not there.
-pub(super) fn resolve_image_file(root: &Path, img_path: &str) -> Option<String> {
+pub(crate) fn resolve_image_file(root: &Path, img_path: &str) -> Option<String> {
     if !is_safe_image_path(img_path) {
         return None;
     }

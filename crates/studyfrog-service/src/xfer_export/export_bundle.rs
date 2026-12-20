@@ -102,6 +102,7 @@ pub fn export_bundle(
     }
     let base = scope.map_or_else(|| session.root.clone(), |s| session.root.join(s));
     files_under(&session.root, &base, &mut b.files);
+    add_referenced_pictures(&session.root, &b.items, &mut b.files);
     Ok(b)
 }
 
