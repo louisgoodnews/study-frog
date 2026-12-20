@@ -3,7 +3,7 @@
 - **Kind:** function
 - **Crate:** `studyfrog_service`
 - **Source:** `src/pdf_export_doc/paths.rs:18`
-- **Visibility:** `pub(super)`
+- **Visibility:** `pub(crate)`
 
 ## Purpose
 
