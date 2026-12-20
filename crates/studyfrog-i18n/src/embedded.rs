@@ -24,10 +24,11 @@ macro_rules! language {
     };
 }
 
-/// Every embedded source as `(language tag, Fluent text)`. English is the source and the fallback. The Latin and
-/// Cyrillic drafts are not yet reviewed by a native speaker (see the language stories in `docs/planning/`).
+/// Every embedded source as `(language tag, Fluent text)`. English is the source and the fallback. The Latin, Cyrillic and
+/// Greek drafts are not yet reviewed by a native speaker (see the language stories in `docs/planning/`).
 pub const SOURCES: &[(&str, &str)] = &[
     language!("en"),
+    language!("el"),
     language!("de"),
     language!("fr"),
     language!("es"),

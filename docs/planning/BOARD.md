@@ -4,7 +4,7 @@
 
 871 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (30)
+## Backlog (29)
 
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
@@ -18,7 +18,6 @@
 - [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) Inline images in item Markdown · epic · medium
 - [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) Image editor inside the application · epic · medium
 - [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules · story · medium
-- [STORY-0287](issues/stories/STORY-0287-localize-studyfrog-into-greek.md) Localize StudyFrog into Greek · story · medium
 - [STORY-0295](issues/stories/STORY-0295-localize-studyfrog-into-arabic.md) Localize StudyFrog into Arabic · story · medium
 - [STORY-0296](issues/stories/STORY-0296-localize-studyfrog-into-hebrew.md) Localize StudyFrog into Hebrew · story · medium
 - [STORY-0297](issues/stories/STORY-0297-localize-studyfrog-into-persian.md) Localize StudyFrog into Persian · story · medium
@@ -66,7 +65,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (821)
+## Closed (822)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -535,6 +534,7 @@
 - [STORY-0284](issues/stories/STORY-0284-localize-studyfrog-into-hungarian.md) Localize StudyFrog into Hungarian · story · medium
 - [STORY-0285](issues/stories/STORY-0285-localize-studyfrog-into-romanian.md) Localize StudyFrog into Romanian · story · medium
 - [STORY-0286](issues/stories/STORY-0286-localize-studyfrog-into-bulgarian.md) Localize StudyFrog into Bulgarian · story · medium
+- [STORY-0287](issues/stories/STORY-0287-localize-studyfrog-into-greek.md) Localize StudyFrog into Greek · story · medium
 - [STORY-0288](issues/stories/STORY-0288-localize-studyfrog-into-swedish.md) Localize StudyFrog into Swedish · story · medium
 - [STORY-0289](issues/stories/STORY-0289-localize-studyfrog-into-danish.md) Localize StudyFrog into Danish · story · medium
 - [STORY-0290](issues/stories/STORY-0290-localize-studyfrog-into-norwegian.md) Localize StudyFrog into Norwegian · story · medium
