@@ -37,3 +37,10 @@ Area: `crates/studyfrog-ui/src/view/rehearse*`. Use the same full-width layout a
 ## Resolution
 
 When closed: what was delivered, with links to commits or PRs. When dropped: why.
+
+## Screenshot check (2026-12-20)
+
+Checked in the running app: the setup fills the content area at 1600 by 900 points (left and right margins about 20
+points) and at 800 by 900 points (margins about 20 points), in English and in Arabic. In Arabic the bottom action rows
+were cut off at 800 wide; that is BUG-0076, fixed in the same change. The screenshot box is left for the owner to close,
+per DEC-0065.

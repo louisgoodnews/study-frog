@@ -13,12 +13,20 @@ pub fn on(state: &State) -> bool {
 
 /// The panel on the start side: the left, or the right when the interface is right to left.
 pub fn start_panel(id: &str, rtl: bool) -> egui::Panel {
-    if rtl { egui::Panel::right(id) } else { egui::Panel::left(id) }
+    if rtl {
+        egui::Panel::right(id)
+    } else {
+        egui::Panel::left(id)
+    }
 }
 
 /// The panel on the end side: the right, or the left when the interface is right to left.
 pub fn end_panel(id: &str, rtl: bool) -> egui::Panel {
-    if rtl { egui::Panel::left(id) } else { egui::Panel::right(id) }
+    if rtl {
+        egui::Panel::left(id)
+    } else {
+        egui::Panel::right(id)
+    }
 }
 
 /// A child of `ui` that lays its contents out right to left (aligned to the right), when `rtl`. Use it at the start of
@@ -26,7 +34,11 @@ pub fn end_panel(id: &str, rtl: bool) -> egui::Panel {
 pub fn child(ui: &mut egui::Ui, rtl: bool) -> Option<egui::Ui> {
     rtl.then(|| {
         let rect = ui.available_rect_before_wrap();
-        ui.new_child(UiBuilder::new().max_rect(rect).layout(Layout::top_down(Align::Max)))
+        ui.new_child(
+            UiBuilder::new()
+                .max_rect(rect)
+                .layout(Layout::top_down(Align::Max)),
+        )
     })
 }
 
@@ -42,15 +54,36 @@ pub fn remember(ctx: &egui::Context, rtl: bool) {
 
 /// Whether this frame's layout is mirrored.
 fn mirrored(ui: &egui::Ui) -> bool {
-    ui.ctx().data(|d| d.get_temp::<bool>(flag_id())).unwrap_or(false)
+    ui.ctx()
+        .data(|d| d.get_temp::<bool>(flag_id()))
+        .unwrap_or(false)
 }
 
 /// The end-aligned row: right to left, or left to right when mirrored. It replaces `Layout::right_to_left`.
 pub fn end(ui: &egui::Ui, align: Align) -> Layout {
-    if mirrored(ui) { Layout::left_to_right(align) } else { Layout::right_to_left(align) }
+    if mirrored(ui) {
+        Layout::left_to_right(align)
+    } else {
+        Layout::right_to_left(align)
+    }
 }
 
 /// The start-aligned row: left to right, or right to left when mirrored. It replaces `Layout::left_to_right`.
 pub fn start(ui: &egui::Ui, align: Align) -> Layout {
-    if mirrored(ui) { Layout::right_to_left(align) } else { Layout::left_to_right(align) }
+    if mirrored(ui) {
+        Layout::right_to_left(align)
+    } else {
+        Layout::left_to_right(align)
+    }
+}
+
+/// Runs `add` in a right-to-left child when `rtl`, or directly in `ui` otherwise. Unlike [`child`], the child's height
+/// counts toward `ui`, so a top or bottom panel takes the height of its contents (BUG-0074).
+pub fn within<R>(ui: &mut egui::Ui, rtl: bool, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    if rtl {
+        ui.scope_builder(UiBuilder::new().layout(Layout::top_down(Align::Max)), add)
+            .inner
+    } else {
+        add(ui)
+    }
 }

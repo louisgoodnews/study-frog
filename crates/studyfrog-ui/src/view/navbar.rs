@@ -38,25 +38,27 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let mut narrow = false;
     let rtl = crate::view::mirror::on(state);
     Panel::top("navbar").show(ui, |ui| {
-        // A mirrored child does not count toward the panel's height, so the bar keeps its own.
-        ui.set_min_height(HEIGHT);
-        let mut mirrored = crate::view::mirror::child(ui, rtl);
-        let ui = mirrored.as_mut().unwrap_or(ui);
-        super::window_frame::drag_area(ui, ui.max_rect());
-        ui.horizontal(|ui| {
-            let signed_in = state.vault.is_some();
-            let row = vec2(ui.available_width(), HEIGHT);
-            ui.allocate_ui_with_layout(row, crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-                super::window_frame::controls(state, ui, out);
-                ui.add_space(8.0);
-                if signed_in {
-                    right_cluster(state, ui, out, &mut anchors);
-                } else {
-                    help_button(state, ui, out);
-                }
-                ui.with_layout(crate::view::mirror::start(ui, Align::Center), |ui| {
-                    narrow = left_and_middle(state, ui, out, &mut anchors);
-                });
+        crate::view::mirror::within(ui, rtl, |ui| {
+            super::window_frame::drag_area(ui, ui.max_rect());
+            ui.horizontal(|ui| {
+                let signed_in = state.vault.is_some();
+                let row = vec2(ui.available_width(), HEIGHT);
+                ui.allocate_ui_with_layout(
+                    row,
+                    crate::view::mirror::end(ui, egui::Align::Center),
+                    |ui| {
+                        super::window_frame::controls(state, ui, out);
+                        ui.add_space(8.0);
+                        if signed_in {
+                            right_cluster(state, ui, out, &mut anchors);
+                        } else {
+                            help_button(state, ui, out);
+                        }
+                        ui.with_layout(crate::view::mirror::start(ui, Align::Center), |ui| {
+                            narrow = left_and_middle(state, ui, out, &mut anchors);
+                        });
+                    },
+                );
             });
         });
     });

@@ -41,9 +41,9 @@ minimum height.
 
 ## Resolution
 
-The top bar and the status bar reserve their height on the panel (`set_min_height`) before the
-mirrored child is made. The status bar's height is a constant that matches the English layout.
-Verified in the running app: the Arabic top and status bars are fully visible.
+The top and status bars now build their contents with `mirror::within`, which runs the right-to-left
+part in a scope that advances the panel. The panel then takes the height of its contents, as it does
+in English. Verified in the running app: the Arabic top and status bars are fully visible.
 
 The window buttons stay on the left in Arabic. That is the mirror of the top bar, as in DEC-0086,
 and is not part of this bug.
