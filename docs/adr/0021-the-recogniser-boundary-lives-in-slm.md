@@ -1,6 +1,6 @@
 # ADR 0021: The recogniser boundary lives in studyfrog-slm
 
-- **Status:** proposed (see DEC-0095; the owner may amend it)
+- **Status:** accepted (see DEC-0095)
 - **Date:** 2026-12-20
 - **Decision record:** [DEC-0095](../decisions/DEC-0095-the-recogniser-boundary-lives-in-slm.md)
 
