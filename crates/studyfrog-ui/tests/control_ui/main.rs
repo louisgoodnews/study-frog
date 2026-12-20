@@ -15,7 +15,10 @@ use studyfrog_ui::control_window::ui::destructive;
 
 mod a_click_is_refused_when_writing_is_switched_off;
 mod cmd;
+mod scroll_resize;
 #[allow(unused_imports)]
 use a_click_is_refused_when_writing_is_switched_off::*;
 #[allow(unused_imports)]
 use cmd::*;
+#[allow(unused_imports)]
+use scroll_resize::*;
