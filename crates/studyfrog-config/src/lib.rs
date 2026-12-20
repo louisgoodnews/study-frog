@@ -9,6 +9,7 @@ pub mod backup;
 pub mod error;
 pub mod filters;
 pub mod paths;
+pub mod platform_home;
 pub mod pdf_ink;
 pub mod pdf_ink_pointer;
 pub mod pdf_marks;

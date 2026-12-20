@@ -34,6 +34,9 @@ pub mod hash;
 pub mod home;
 pub mod homework;
 pub mod homework_toml;
+pub mod private_file;
+#[cfg(windows)]
+mod private_file_windows;
 pub mod index;
 pub mod index_item;
 mod index_write;

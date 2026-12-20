@@ -6,9 +6,9 @@ use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
 use crate::error::{StoreError, io_err};
+use crate::private_file::secure_file;
 
 /// The file that holds the provider keys.
-#[cfg(unix)]
 const SECRETS_FILE: &str = "secrets.toml";
 
 /// Copy every file under `legacy` to the same place under `config` unless one is already there.
@@ -55,18 +55,10 @@ fn copy_entry(
 }
 
 /// Make the provider keys readable by the owner only. A missing file is fine.
-#[cfg(unix)]
 pub fn secure_secrets(config: &Path) -> Result<(), StoreError> {
-    use std::os::unix::fs::PermissionsExt;
     let path = config.join(SECRETS_FILE);
-    match fs::set_permissions(&path, fs::Permissions::from_mode(0o600)) {
+    match secure_file(&path) {
         Err(e) if e.kind() != ErrorKind::NotFound => Err(io_err(&path, &e)),
         _ => Ok(()),
     }
-}
-
-/// Make the provider keys readable by the owner only. Nothing to do off Unix.
-#[cfg(not(unix))]
-pub fn secure_secrets(_config: &Path) -> Result<(), StoreError> {
-    Ok(())
 }

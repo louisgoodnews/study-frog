@@ -8,7 +8,8 @@ use std::thread;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use eframe::egui;
-use studyfrog_config::paths::{AppPaths, HOME_ENV, app_home, app_paths};
+use studyfrog_config::paths::{AppPaths, HOME_ENV, app_paths};
+use studyfrog_config::platform_home::platform_app_home;
 use studyfrog_store::app_config::app_config_dir;
 use studyfrog_store::app_migrate::{migrate_legacy_config, secure_secrets};
 
@@ -48,11 +49,23 @@ fn env(name: &str) -> Option<String> {
 }
 
 /// Where the application keeps its files, with the old config directory copied in on first use.
-/// An explicit `STUDYFROG_HOME` is an isolated home, so nothing is copied into it.
+/// An explicit `STUDYFROG_HOME` is an isolated home, so nothing is copied into it. Windows has no
+/// old config directory, so nothing is copied there.
 fn resolve_paths() -> Option<AppPaths> {
+    let windows = cfg!(windows);
     let (own, data, home) = (env(HOME_ENV), env("XDG_DATA_HOME"), env("HOME"));
-    let paths = app_paths(&app_home(own.as_deref(), data.as_deref(), home.as_deref())?);
-    let legacy = app_config_dir(env("XDG_CONFIG_HOME").as_deref(), home.as_deref());
+    let local = env("LOCALAPPDATA");
+    let root = platform_app_home(
+        windows,
+        own.as_deref(),
+        data.as_deref(),
+        home.as_deref(),
+        local.as_deref(),
+    )?;
+    let paths = app_paths(&root);
+    let legacy = (!windows)
+        .then(|| app_config_dir(env("XDG_CONFIG_HOME").as_deref(), home.as_deref()))
+        .flatten();
     if let Some(legacy) = legacy.filter(|l| own.is_none() && *l != paths.config) {
         let _ = migrate_legacy_config(&legacy, &paths.config);
     }
