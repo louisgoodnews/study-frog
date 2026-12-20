@@ -1,7 +1,9 @@
 //! The semantic runtime for answer comparison, kept in its own crate so that only the application
 //! binary links the tensor library; every other crate and test stays fast to build and link.
+//! It also hosts the handwriting recogniser (STORY-0267): TrOCR through candle, behind the recogniser trait.
 
 pub mod minilm;
+pub mod trocr;
 
 use std::path::Path;
 

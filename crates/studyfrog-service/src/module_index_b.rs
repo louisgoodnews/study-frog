@@ -12,6 +12,7 @@ pub mod pdf_export;
 pub mod pdf_export_types;
 pub mod pdf_ink;
 pub mod pdf_ink_note;
+pub mod pdf_recognise;
 pub mod pdf_library;
 pub mod pdf_marks;
 pub mod pdf_notes;

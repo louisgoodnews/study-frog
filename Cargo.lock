@@ -5574,7 +5574,10 @@ dependencies = [
  "candle-core",
  "candle-nn",
  "candle-transformers",
+ "serde",
  "serde_json",
+ "sha2",
+ "studyfrog-config",
  "studyfrog-slm",
  "tokenizers",
 ]

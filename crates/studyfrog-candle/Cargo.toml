@@ -1,6 +1,6 @@
 [package]
 name = "studyfrog-candle"
-description = "The semantic answer-comparison runtime: a MiniLM sentence embedder run by candle on the CPU."
+description = "The semantic answer-comparison runtime (MiniLM) and the handwriting recogniser (TrOCR), run by candle on the CPU."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -12,8 +12,11 @@ workspace = true
 
 [dependencies]
 studyfrog-slm.workspace = true
+studyfrog-config.workspace = true
 candle-core.workspace = true
 candle-nn.workspace = true
 candle-transformers.workspace = true
 tokenizers.workspace = true
+serde.workspace = true
 serde_json.workspace = true
+sha2.workspace = true

@@ -17,6 +17,9 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
 ## Active work (2026-12-20)
 - **STORY-0327 (in progress, branch `story/story-0327-trash`):** the vault trash in the service layer (DEC-0088). Open: the trash view and control protocol in the UI, and the accessibility audit. Not compiled (DEC-0087).
 
+## Active work (2026-12-20, STORY-0267 step 2)
+- **STORY-0267 (in progress, branch `task/story-0267-handwriting`):** the recogniser pipeline (DEC-0092): the line boundary, the TrOCR candle implementation behind an approved-hash gate, and the conversion. Open: the model folder and SHA-256 (owner), the measurements (DEC-0090), the UI wiring of Convert. Not built (DEC-0087).
+
 ## Active work (2026-12-15)
 - **Merged today:** GAP-008 `ctl quit`, `app run` and the signal stop (PR #20, PR #24); GAP-009 store split (PR #21) and the first two service files (PR #25); planning (PR #22, PR #23).
 - **GAP-008 (`resolved`, delivered):** the `quit` reply and the SIGINT/SIGTERM stop are verified. DEC-0023 option B was closed by DEC-0071 (keep the current shape).

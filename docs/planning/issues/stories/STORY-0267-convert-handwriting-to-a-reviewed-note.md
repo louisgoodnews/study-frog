@@ -17,7 +17,7 @@ pull_requests: []
 labels: [m14, pdf, md, slm, ui, in-review]
 estimate: 8
 created: 2026-12-01
-updated: 2026-12-18
+updated: 2026-12-20
 ---
 
 # STORY-0267: Convert handwriting to a reviewed Markdown note
@@ -72,6 +72,15 @@ Step 1 (review screen, manual text entry, Save and Cancel) is committed and gate
 Step 2 (recognition) is blocked: no handwriting model is cached or in the repository, no German or English sample set exists, and
 the research note has no error threshold. The owner decides these (DEC-0049, DEC-0080); no recogniser code or dependency was added.
 Criteria 1 (selection) and 3 (item-page check) are buildable without a model and remain open. Status stays in-progress.
+
+### Step 2 build (2026-12-20, AGT-214, DEC-0092)
+
+The recogniser pipeline is written, not built or run (DEC-0087: no cargo, no gate). Nothing is measured and no model is downloaded.
+
+- Boundary: `Recogniser` (one line in, text out) in `studyfrog-config`; the conversion joins the recognised lines in `studyfrog-service` (`pdf_recognise.rs`). Selection and page inputs share one form (`collect_selection`, `collect_page`).
+- First implementation: TrOCR through candle in `studyfrog-candle` (`trocr.rs`, `trocr/`), reading the Hugging Face layout. It opens only after the gate: the three files exist and the weights' SHA-256 equals the approved hash. With no folder or no approved hash it refuses, and manual entry stays the path (DEC-0049 option 7).
+- Open for the owner: the model folder and the approved SHA-256 (configuration, no settings key yet; the download needs the owner's click, DEC-0090); the line-gap factor, pen radius and image stretch (placeholders, unmeasured); the recogniser name in the note's front matter; the UI wiring of Convert, the worker thread and the catalogue texts for the refusal reasons (criteria 1, 3, 4, 5, 7 stay open).
+- Tests written, not run: `studyfrog-config/tests/pdf_recognise.rs`, `studyfrog-service/tests/pdf_recognise.rs`, `studyfrog-candle/tests/trocr_gate.rs`.
 
 ### Design Notes
 
