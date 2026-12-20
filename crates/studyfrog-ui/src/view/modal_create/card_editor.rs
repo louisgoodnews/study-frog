@@ -138,9 +138,9 @@ pub fn create(state: &State, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Ms
         .show(ui, |ui| {
             title_field(f, ui, out);
             editors(f, ui, out);
+            fields(state, f, ui, out);
             hint_editor(state, f, ui, out);
             long_hint(state, f, ui);
-            fields(state, f, ui, out);
         });
     if let Some(e) = &f.error {
         ui.colored_label(ui.visuals().error_fg_color, e);
