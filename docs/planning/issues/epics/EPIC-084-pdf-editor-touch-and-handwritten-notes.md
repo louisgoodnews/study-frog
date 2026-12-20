@@ -83,6 +83,19 @@ Open.
   4. **STORY-0268:** opt-in cloud recogniser under ADR 0009, after owner provider and localhost decisions (criterion 4).
   5. **Closing:** owner marks criteria 1 to 5 against the built result; epic `done` only after that.
 
+- **2026-12-20 second slice (AGT-254, branch `task/epic-084-next-slice`, code-only, not built, DEC-0087).** STORY-0267
+  Step 3's Save is on main: `pdf_ink_note::note_from_ink` writes the note with the `source` key, and the review wires it
+  (`exec/pdf_ink.rs`). The pinch and pan check is already a test: `studyfrog-ui/tests/pdf_touch.rs` (STORY-0265) pinches
+  about the point between two fingers and drags one finger, by injected touch events; the on-device run stays with the
+  owner. This slice adds the md-crate parse check for the saved note (`studyfrog-service/tests/pdf_ink_note_parse.rs`,
+  STORY-0267 criterion 4). Remaining, in order:
+  1. **STORY-0267 criterion 5 sample set:** German and English handwriting samples and the error threshold (owner, DEC-0012).
+  2. **Recogniser name in the note (STORY-0267 criterion 3 and Step 3):** `Recogniser::name()` exists, but the name does
+     not reach `note_from_ink`. The front-matter key is an owner decision: QUESTION posted, not built.
+  3. **Measured pinch and pan on a touch screen (owner):** the code test exists; the measurement is the owner's.
+  4. **STORY-0268:** opt-in cloud recogniser under ADR 0009, after owner provider and localhost decisions (criterion 4).
+  5. **Closing:** owner marks criteria 1 to 5 against the built result; epic `done` only after that.
+
 ### Design Notes
 
 - The PDF file is never modified; annotations live beside it.
