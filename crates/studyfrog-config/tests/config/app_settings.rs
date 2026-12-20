@@ -28,6 +28,7 @@ fn app_settings_round_trip_awkward_paths_and_track_recent_vaults() {
         companion_off: true,
         companion_skin: Some("scholar-cap".into()),
         touch_seen: true,
+        speech_notice_acknowledged: true,
         ..Default::default()
     };
     assert_eq!(parse_app_settings(&render_app_settings(&s)), Ok(s));
@@ -54,7 +55,7 @@ fn app_settings_round_trip_awkward_paths_and_track_recent_vaults() {
 proptest! {
     #[test]
     fn any_vault_path_round_trips(path in "\\PC{0,40}") {
-        let s = AppSettings { first_run: false, memory_best: Vec::new(), vault: Some(path.clone()), recent: vec![path], reading_wpm: None, answer_engine: Default::default(), choice_grading: Default::default(), reading: Default::default(), settings_tab: None, views_untracked: false, library_columns: None, calendar_reviews_off: false, slow_answer_notice_off: false, stack_tabs: Vec::new(), language: None, tutorial_offered: false, appearance: Default::default(), companion_off: false, companion_skin: None, touch_seen: false, speech_model: None };
+        let s = AppSettings { first_run: false, memory_best: Vec::new(), vault: Some(path.clone()), recent: vec![path], reading_wpm: None, answer_engine: Default::default(), choice_grading: Default::default(), reading: Default::default(), settings_tab: None, views_untracked: false, library_columns: None, calendar_reviews_off: false, slow_answer_notice_off: false, stack_tabs: Vec::new(), language: None, tutorial_offered: false, appearance: Default::default(), companion_off: false, companion_skin: None, touch_seen: false, speech_model: None, speech_notice_acknowledged: false };
         prop_assert_eq!(parse_app_settings(&render_app_settings(&s)), Ok(s));
     }
 }

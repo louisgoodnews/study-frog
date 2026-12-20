@@ -21,3 +21,18 @@ fn the_chosen_model_is_written_only_when_set_and_reads_back() {
     assert!(text.contains("speech_model = \"whisper-small-int8\""));
     assert_eq!(parse_app_settings(&text), Ok(chosen));
 }
+
+#[test]
+fn the_voice_notice_is_unacknowledged_by_default_and_written_only_when_acknowledged() {
+    let s = parse_app_settings("reading_wpm = 200\n").expect("valid");
+    assert!(!s.speech_notice_acknowledged);
+    assert!(!render_app_settings(&AppSettings::default()).contains("speech_notice_acknowledged"));
+
+    let done = AppSettings {
+        speech_notice_acknowledged: true,
+        ..AppSettings::default()
+    };
+    let text = render_app_settings(&done);
+    assert!(text.contains("speech_notice_acknowledged = true"));
+    assert_eq!(parse_app_settings(&text), Ok(done));
+}
