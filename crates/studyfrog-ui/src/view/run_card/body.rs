@@ -2,9 +2,9 @@
 
 use super::*;
 
-/// The room the card takes below the item's area: the header, the hints and the rating buttons (the row
-/// above them is counted by `rating_row_height`), so the item's area stays in view.
-const ITEM_CHROME: f32 = 332.0;
+/// The room below the item's area kept in the visible card for the reveal or rating buttons (the row above the
+/// rating buttons is counted by `rating_row_height`). The area itself shrinks to a short item.
+const ITEM_BELOW: f32 = 60.0;
 
 /// The least height of the item's area, however small the window.
 const ITEM_MIN: f32 = 40.0;
@@ -44,12 +44,16 @@ pub(crate) fn item_scroll(
     ui: &mut egui::Ui,
     out: &mut Vec<Msg>,
 ) {
-    let fixed = ITEM_CHROME + rating_row_height(ui);
-    let height = (ui.ctx().content_rect().height() - fixed).max(ITEM_MIN);
+    // The room left in the visible card (a speech notice above the item takes some of it), less what must
+    // stay in view below the item's area.
+    let fixed = ITEM_BELOW + rating_row_height(ui);
+    let bottom = ui.clip_rect().bottom();
+    let height = (bottom - ui.cursor().top() - fixed).max(ITEM_MIN);
     let rating = egui::ScrollArea::vertical()
         .id_salt("rehearsal-item-scroll")
         .max_height(height)
-        .auto_shrink([false, false])
+        // Shrinks to a short item, so its answer field and buttons sit right under it.
+        .auto_shrink([false, true])
         .show(ui, |ui| item(run, lang, ready, ui, out))
         .inner;
     if rating {
