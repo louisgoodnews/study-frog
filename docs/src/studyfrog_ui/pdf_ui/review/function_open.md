@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Opens handwriting review for the current page when it has ink, or shows that there is nothing to convert.
+Opens handwriting review for the current page when it has ink, or shows that there is nothing to convert. The page is read by the model in the same step; the review shows the reading as it arrives.
 
 ## Notes
 

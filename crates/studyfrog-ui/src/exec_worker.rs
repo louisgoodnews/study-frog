@@ -16,6 +16,7 @@ pub fn worker_new(config_dir: Option<PathBuf>) -> Worker {
         models_dir: None,
         slm: None,
         loader: None,
+        recogniser: None,
         folder_picker: None,
         file_picker: None,
         registry: Registry::default(),
@@ -37,6 +38,7 @@ pub fn worker_with_host(
     Worker {
         models_dir,
         loader: host.model_loader,
+        recogniser: host.recogniser,
         folder_picker: host.folder_picker,
         file_picker: host.file_picker,
         registry: host.registry,

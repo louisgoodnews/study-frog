@@ -84,7 +84,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             format!("This PDF cannot be shown: {error}"),
         );
     }
-    review::show(view, stacks, ui, out);
+    review::show(view, stacks, &state.lang, ui, out);
     headline(view, ui);
     ui.add_space(8.0);
     pdf_touch::scope(ui, |ui| {

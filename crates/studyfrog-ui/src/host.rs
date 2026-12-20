@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 
 use studyfrog_ext::types::Registry;
 use studyfrog_slm::models::Loader;
+use studyfrog_slm::recogniser::{RecogniseError, Recogniser};
 
 use crate::state::Extensions;
 
@@ -19,11 +20,16 @@ pub type FilePicker = fn(&[&str]) -> Option<PathBuf>;
 /// Shows a folder in the system's file manager; the error is a sentence for the user.
 pub type Opener = fn(&std::path::Path) -> Result<(), String>;
 
+/// Opens the approved handwriting recogniser from the models folder; the application supplies it.
+pub type RecogniserOpener = fn(&Path) -> Result<Box<dyn Recogniser>, RecogniseError>;
+
 /// The pieces the host provides.
 #[derive(Clone, Default)]
 pub struct Host {
     /// How to open the language-model runtime.
     pub model_loader: Option<Loader>,
+    /// How to open the handwriting recogniser (STORY-0267); `None` for a build without one.
+    pub recogniser: Option<RecogniserOpener>,
     /// The native folder dialog.
     pub folder_picker: Option<FolderPicker>,
     /// The native file dialog.

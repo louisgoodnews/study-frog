@@ -35,6 +35,8 @@ pub struct Worker {
     pub slm: Option<Opened>,
     /// How to open the semantic runtime; `None` for a build without one.
     pub loader: Option<studyfrog_slm::models::Loader>,
+    /// How to open the handwriting recogniser, if the host has one (STORY-0267).
+    pub recogniser: Option<crate::host::RecogniserOpener>,
     /// The native folder dialog, if the host has one.
     pub folder_picker: Option<FolderPicker>,
     /// The native file dialog, if the host has one.

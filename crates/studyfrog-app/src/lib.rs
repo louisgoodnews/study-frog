@@ -18,6 +18,7 @@ pub fn host() -> Host {
     }
     Host {
         model_loader: Some(studyfrog_candle::minilm_loader),
+        recogniser: Some(studyfrog_candle::trocr::approved::open_approved),
         folder_picker: Some(picker::pick_folder),
         file_picker: Some(picker::pick_file),
         registry,

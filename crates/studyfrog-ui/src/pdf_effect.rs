@@ -86,6 +86,13 @@ pub enum PdfEffect {
     LoadMarks(String),
     /// Read the strokes written on a PDF.
     LoadInk(String),
+    /// Read the handwriting of a page with the approved model, for the review to show (STORY-0267).
+    Recognise {
+        /// The page (0-based).
+        page: usize,
+        /// The strokes of the PDF; the page's own are picked when the page is read.
+        strokes: std::sync::Arc<Vec<studyfrog_config::pdf_ink::Stroke>>,
+    },
     /// Write a note from the handwriting of a page, with the text the person typed.
     SaveInkNote(crate::pdf_ui::review_types::ReviewJob),
     /// Write the strokes written on a PDF.
