@@ -75,8 +75,10 @@ fn the_trash_section_names_each_row_and_empty_button() {
     h.run();
     assert_all_named(&h, "settings data tab with a trashed item");
     assert!(
-        h.query_all_by_role(Role::Button)
-            .any(|n| n.accesskit_node().label().is_some_and(|l| l.contains("Notes/a.md"))),
+        h.query_all_by_role(Role::Button).any(|n| n
+            .accesskit_node()
+            .label()
+            .is_some_and(|l| l.contains("Notes/a.md"))),
         "each row's buttons name the item they act on"
     );
 }
