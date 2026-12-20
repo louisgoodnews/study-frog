@@ -39,9 +39,18 @@ fn size_rotation_with_three_kept_files_shifts_them_in_order() {
     for chunk in [b"aaaaaaaa", b"bbbbbbbb", b"cccccccc", b"dddddddd"] {
         writer.write_all(chunk).expect("write");
     }
-    assert_eq!(std::fs::read_to_string(dir.join("app.log")).expect("read"), "dddddddd");
-    assert_eq!(std::fs::read_to_string(dir.join("app.log.1")).expect("read"), "cccccccc");
-    assert_eq!(std::fs::read_to_string(dir.join("app.log.2")).expect("read"), "bbbbbbbb");
+    assert_eq!(
+        std::fs::read_to_string(dir.join("app.log")).expect("read"),
+        "dddddddd"
+    );
+    assert_eq!(
+        std::fs::read_to_string(dir.join("app.log.1")).expect("read"),
+        "cccccccc"
+    );
+    assert_eq!(
+        std::fs::read_to_string(dir.join("app.log.2")).expect("read"),
+        "bbbbbbbb"
+    );
     assert!(!dir.join("app.log.3").exists());
 }
 
