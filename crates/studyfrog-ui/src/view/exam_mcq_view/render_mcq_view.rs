@@ -36,7 +36,7 @@ pub(in super::super) fn render_question(
         ui.horizontal(|ui| {
             ui.label(RichText::new("Distractor Exam").color(p.text_weak));
             if state.total_answered > 0 {
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                     kit::pill(
                         ui,
                         &format!("Score: {}/{}", state.score, state.total_answered),

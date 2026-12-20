@@ -33,11 +33,16 @@ pub(in crate::view::console) fn studio_editor(
     let width = ui.available_width();
     let height = (ui.available_height() * STUDIO_SHARE).max(STUDIO_MIN_HEIGHT);
     let band = egui::vec2(width, height);
+    let rtl = crate::view::mirror::on(state);
     ui.allocate_ui_with_layout(band, egui::Layout::top_down(egui::Align::Min), |ui| {
-        egui::Panel::right("studio-reference")
+        crate::view::mirror::end_panel("studio-reference", rtl)
             .default_size((width * REFERENCE_SHARE).max(REFERENCE_MIN))
             .size_range(REFERENCE_MIN..=(width - EDITOR_MIN).max(REFERENCE_MIN))
-            .show(ui, |ui| crate::view::studio_reference::draw(state, ui, out));
+            .show(ui, |ui| {
+                let mut mirrored = crate::view::mirror::child(ui, rtl);
+                let ui = mirrored.as_mut().unwrap_or(ui);
+                crate::view::studio_reference::draw(state, ui, out)
+            });
         egui::CentralPanel::default().show(ui, |ui| editor_column(state, ui, out));
     });
 }

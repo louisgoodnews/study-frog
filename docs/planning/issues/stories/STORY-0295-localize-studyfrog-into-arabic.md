@@ -38,3 +38,7 @@ As a Arabic-speaking user, I want StudyFrog in Arabic, so that I can use it in m
   forms (DEC-0085, `tests/rtl.rs`). Native-speaker review is ticked as waived (the owner does not require it for closing).
   Limits (DEC-0085): the layout does not mirror (buttons, fields and scroll bars stay left to right), and text the learner
   types in this language is drawn left to right. Visual check in the app was not done.
+
+- 2026-12-20: the layout is mirrored for the shell, the panels and the dialog and action rows (DEC-0086, `tests/mirror_layout.rs`).
+  Still open (DEC-0086): the navbar's section order, the sidebar labels (not in the catalogue), typed text (DEC-0085), and a
+  visual check of each screen in the running app.

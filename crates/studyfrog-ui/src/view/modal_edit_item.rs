@@ -1,7 +1,7 @@
 //! In-rehearsal edit dialog: quick edits for prompt, answer, title, and tags.
 use crate::msg::MsgBrowse;
 
-use eframe::egui::{self, Align, Layout, RichText};
+use eframe::egui::{self, RichText};
 use studyfrog_service::create_more::NewKind;
 
 use crate::msg::Msg;
@@ -81,7 +81,7 @@ fn header(f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                 .strong(),
         );
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if icon_button(ui, Glyph::Close, "Close", false).clicked() {
                 send(out, RehearsalEditMsg::Close);
             }
@@ -102,7 +102,7 @@ fn header(f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 fn footer(f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         ui.weak("Ctrl+Enter to save · Esc to cancel");
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             let can_save = !f.busy && !f.title.trim().is_empty();
             let label = if f.busy { "Saving…" } else { "Save changes" };
             if ui

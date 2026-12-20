@@ -53,10 +53,13 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         return;
     }
     let step = state.rehearse.step;
+    let rtl = crate::view::mirror::on(state);
     egui::Panel::bottom("setup-nav")
         .show_separator_line(false)
         .frame(egui::Frame::new().inner_margin(egui::Margin::symmetric(0, 8)))
         .show(ui, |ui| {
+            let mut mirrored = crate::view::mirror::child(ui, rtl);
+            let ui = mirrored.as_mut().unwrap_or(ui);
             spanning_frame(ui, egui::Frame::new(), |ui| navigation(state, ui, out));
         });
     egui::ScrollArea::vertical()

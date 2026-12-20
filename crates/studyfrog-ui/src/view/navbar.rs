@@ -1,7 +1,7 @@
 //! The top bar: sidebar toggle and vault switcher, brand, global search and Create, and the
 //! notification, help, settings and profile buttons on the right. Menus open under their button.
 
-use eframe::egui::{self, Align, Layout, Panel, Rect, vec2};
+use eframe::egui::{self, Align, Panel, Rect, vec2};
 
 use crate::chrome::{ChromeMsg, Menu};
 use crate::msg::Msg;
@@ -36,12 +36,15 @@ fn chrome(out: &mut Vec<Msg>, m: ChromeMsg) {
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let mut anchors: Vec<(Menu, Rect)> = Vec::new();
     let mut narrow = false;
+    let rtl = crate::view::mirror::on(state);
     Panel::top("navbar").show(ui, |ui| {
+        let mut mirrored = crate::view::mirror::child(ui, rtl);
+        let ui = mirrored.as_mut().unwrap_or(ui);
         super::window_frame::drag_area(ui, ui.max_rect());
         ui.horizontal(|ui| {
             let signed_in = state.vault.is_some();
             let row = vec2(ui.available_width(), HEIGHT);
-            ui.allocate_ui_with_layout(row, Layout::right_to_left(Align::Center), |ui| {
+            ui.allocate_ui_with_layout(row, crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                 super::window_frame::controls(state, ui, out);
                 ui.add_space(8.0);
                 if signed_in {
@@ -49,7 +52,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 } else {
                     help_button(state, ui, out);
                 }
-                ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                ui.with_layout(crate::view::mirror::start(ui, Align::Center), |ui| {
                     narrow = left_and_middle(state, ui, out, &mut anchors);
                 });
             });
@@ -74,7 +77,7 @@ fn left_and_middle(
         LEFT_WIDTH.min(total * 0.45)
     };
     let middle_w = (total - left_w - ui.spacing().item_spacing.x).max(0.0);
-    let left_to_right = Layout::left_to_right(Align::Center);
+    let left_to_right = crate::view::mirror::start(ui, Align::Center);
     // A section keeps its full width even when its content is narrower, so the sections stay where they are.
     let section = |ui: &mut egui::Ui, w: f32, add: &mut dyn FnMut(&mut egui::Ui)| {
         ui.allocate_ui_with_layout(vec2(w, HEIGHT), left_to_right, |ui| {

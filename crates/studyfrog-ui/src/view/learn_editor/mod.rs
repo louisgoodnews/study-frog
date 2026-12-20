@@ -39,7 +39,7 @@ pub fn draw(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 fn body(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         ui.heading("Learn modes");
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if ui
                 .button("Close")
                 .on_hover_text("Closes the learn-mode editor; a saved mode stays saved.")

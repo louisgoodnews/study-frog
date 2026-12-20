@@ -1,6 +1,6 @@
 //! The size of the Create dialog and the buttons at the top right and the grip at the lower left that change it.
 
-use eframe::egui::{self, Align, Context, Id, Layout, Role, Sense, WidgetInfo, vec2};
+use eframe::egui::{self, Context, Id, Role, Sense, WidgetInfo, vec2};
 use studyfrog_service::create_more::NewKind;
 use crate::modal::{CreateForm, ModalMsg};
 use crate::msg::Msg;

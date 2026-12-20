@@ -58,7 +58,7 @@ fn draw_saved_card(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                     .color(p.success)
                     .strong(),
             );
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                 let btn = ui.button("Dismiss").on_hover_text("Hides this message.");
                 btn.widget_info(|| WidgetInfo::labeled(Role::Button, true, "Dismiss"));
                 if btn.clicked() {

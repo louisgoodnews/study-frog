@@ -71,7 +71,7 @@ fn studio_tab_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         if ui.button("+ Tab").on_hover_text("Opens a new tab.").clicked() {
             out.push(Msg::Console(ConsoleMsg::StudioNewTab));
         }
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if kit::primary_button(ui, "Run FrogScript").on_hover_text("Runs the script in the active tab.").clicked() {
                 out.push(Msg::Console(ConsoleMsg::StudioRunScript));
             }

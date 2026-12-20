@@ -27,7 +27,7 @@ pub(in super::super) fn toolbar(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg
             crate::view::pdf_split::jump_button(&source, ui, out);
         }
         crate::view::extract_panel::button(e, ui, out);
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             ui.menu_button("More actions", |ui| {
                 if let Some(key) = key_of(e)
                     && ui

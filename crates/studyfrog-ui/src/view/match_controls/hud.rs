@@ -35,7 +35,7 @@ pub(in crate::view) fn draw_hud(
             },
         );
 
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if ui
                 .button("Exit")
                 .on_hover_text("Leaves Match mode.")

@@ -33,7 +33,7 @@ pub fn transfer(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 send(out, TransferMsg::Tab(tab));
             }
         }
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if ui
                 .button("Cancel")
                 .on_hover_text("Closes this without making the change.")

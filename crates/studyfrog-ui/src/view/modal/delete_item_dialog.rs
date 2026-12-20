@@ -4,7 +4,7 @@ use super::*;
 pub(in super::super) fn delete_item_dialog(title: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         ui.strong("Delete item");
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if icon_button(ui, Glyph::Close, "Close", false).clicked() {
                 send(out, ModalMsg::Close);
             }

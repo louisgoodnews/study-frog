@@ -1,6 +1,6 @@
 //! Interactive modal for configuring mock exam item formats and mix (STORY-0207).
 
-use eframe::egui::{self, Align, Layout, RichText, Role, WidgetInfo};
+use eframe::egui::{self, RichText, Role, WidgetInfo};
 use studyfrog_rehearsal::exam_format::{
     ALL_EXAM_FORMATS, ExamItemFormat, FormatPlan, MAX_EXAM_QUESTIONS, MixMode, format_index,
     format_label, plan_count, resolve_format_plan, resolved_mix_total,

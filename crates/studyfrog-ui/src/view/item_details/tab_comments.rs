@@ -37,7 +37,7 @@ fn comment_card(c: &ItemComment, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                     .color(ui.visuals().hyperlink_color),
             );
             ui.weak(format_time(c.created));
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                 if ui
                     .small_button("Delete")
                     .on_hover_text("Delete comment")

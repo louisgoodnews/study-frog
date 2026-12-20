@@ -39,7 +39,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                 .strong(),
         );
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if kit::primary_button(ui, "+ Add lecture / class")
                 .on_hover_text("Adds a lecture or class to the timetable.")
                 .clicked()

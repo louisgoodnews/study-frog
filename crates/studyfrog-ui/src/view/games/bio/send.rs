@@ -40,7 +40,7 @@ pub fn draw_bio_checkin(state: &State, is_mid_run: bool, ui: &mut egui::Ui, out:
         ui.set_width(ui.available_width());
         ui.horizontal(|ui| {
             ui.label(text(ui, "Quick bio check-in", Tier::Heading).strong());
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                 if kit::quiet_button(ui, "Skip")
                     .on_hover_text("Dismisses this bio check-in for the current session.")
                     .clicked()

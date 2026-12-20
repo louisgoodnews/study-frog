@@ -4,7 +4,7 @@ mod cards;
 mod list;
 mod overview;
 
-use eframe::egui::{self, Panel};
+use eframe::egui::{self};
 use studyfrog_store::overview::StackRow;
 
 use crate::msg::Msg;
@@ -19,10 +19,15 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if state.vault.is_none() {
         return;
     }
-    Panel::left("stack-list")
+    let rtl = crate::view::mirror::on(state);
+    crate::view::mirror::start_panel("stack-list", rtl)
         .default_size(220.0)
         .size_range(170.0..=320.0)
-        .show(ui, |ui| stack_list(state, ui, out));
+        .show(ui, |ui| {
+            let mut mirrored = crate::view::mirror::child(ui, rtl);
+            let ui = mirrored.as_mut().unwrap_or(ui);
+            stack_list(state, ui, out)
+        });
     egui::Frame::new()
         .inner_margin(egui::Margin {
             left: 16,

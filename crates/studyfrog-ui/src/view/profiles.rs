@@ -80,7 +80,7 @@ pub(super) fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                     }
 
                     if *name != DEFAULT_PROFILE {
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                             if p.confirm_delete.as_deref() == Some(name.as_str()) {
                                 if ui
                                     .small_button("Keep")

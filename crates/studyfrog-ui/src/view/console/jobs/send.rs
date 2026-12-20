@@ -27,7 +27,7 @@ pub(in super::super) fn body(e: &JobsEditor, ui: &mut egui::Ui, out: &mut Vec<Ms
     let p = palette_of(ui);
     ui.horizontal(|ui| {
         ui.heading("Scheduled jobs");
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if ui
                 .button("Close")
                 .on_hover_text("Closes the job editor. Saved changes stay saved.")

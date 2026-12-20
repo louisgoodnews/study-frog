@@ -2,7 +2,7 @@
 
 use crate::msg::MsgEditor;
 use crate::msg::MsgVault;
-use eframe::egui::{self, Align, Layout, RichText};
+use eframe::egui::{self, RichText};
 use crate::modal::{Modal, ModalMsg};
 use crate::msg::Msg;
 use crate::state::State;

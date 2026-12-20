@@ -3,6 +3,8 @@ use super::*;
 /// Draw the whole window for `state`.
 pub fn draw(state: &State, ui: &mut egui::Ui) -> Vec<Msg> {
     let mut out = Vec::new();
+    let rtl = crate::view::mirror::on(state);
+    crate::view::mirror::remember(ui.ctx(), rtl);
     image::set_vault_root(ui.ctx(), state.vault.as_ref().map(|v| v.root.as_str()));
     window_frame::frame(ui);
     navbar::draw(state, ui, &mut out);
@@ -15,7 +17,11 @@ pub fn draw(state: &State, ui: &mut egui::Ui) -> Vec<Msg> {
     let page = egui::Frame::central_panel(ui.style()).inner_margin(egui::Margin::symmetric(20, 14));
     egui::CentralPanel::default()
         .frame(page)
-        .show(ui, |ui| screens::draw_screen(state, ui, &mut out));
+        .show(ui, |ui| {
+            let mut mirrored = crate::view::mirror::child(ui, rtl);
+            let ui = mirrored.as_mut().unwrap_or(ui);
+            screens::draw_screen(state, ui, &mut out)
+        });
     if ui.input(|i| i.key_pressed(egui::Key::F1)) {
         out.push(Msg::Help(crate::help_types::HelpMsg::ForScreen));
     }

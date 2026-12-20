@@ -59,7 +59,7 @@ pub(super) fn cell_content(
         // Numbers sit at the right edge, so their (tabular) digits line up.
         let numeric = matches!(c, Column::Reviews | Column::Familiarity);
         let layout = if numeric {
-            egui::Layout::right_to_left(egui::Align::Center)
+            crate::view::mirror::end(ui, egui::Align::Center)
         } else {
             egui::Layout::left_to_right(egui::Align::Center)
         };

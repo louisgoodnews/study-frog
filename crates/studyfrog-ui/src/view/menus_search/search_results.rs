@@ -74,7 +74,7 @@ pub fn search_cluster(
     narrow: bool,
 ) {
     if narrow {
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             create_button(ui, out);
             let room = ui.available_width().max(40.0);
             search_field(state, ui, out, room);

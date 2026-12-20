@@ -32,7 +32,7 @@ pub(super) fn draw(s: &EncodeGateSession, ui: &mut egui::Ui, out: &mut Vec<Msg>)
     let p = palette_of(ui);
     ui.horizontal(|ui| {
         ui.label(text(ui, "Initial Learning (PracticeOnly)", Tier::Heading).strong());
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if kit::quiet_button(ui, "Skip to Active Recall")
                 .on_hover_text("Closes Initial Learning immediately so you stay in control.")
                 .clicked()

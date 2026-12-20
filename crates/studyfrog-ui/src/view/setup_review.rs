@@ -41,7 +41,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             ui.horizontal(|ui| {
                 ui.label(RichText::new(head.as_str()).strong());
                 ui.label(RichText::new(text).color(weak));
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                     let change = label_args(lang, "setup-review-change-button", &[("head", &head)]);
                     if ui
                         .small_button(change)

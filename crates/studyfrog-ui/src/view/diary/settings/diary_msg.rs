@@ -91,7 +91,7 @@ pub(in super::super) fn custom_scales_section(state: &State, ui: &mut egui::Ui, 
                 ui.horizontal(|ui| {
                     ui.strong(&scale.name);
                     ui.label(format!("({}..={}): {}", scale.min, scale.max, scale.prompt));
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                         let del = ui.button("Remove").on_hover_text(
                             "Removes this rating scale; past entries keep their ratings.",
                         );

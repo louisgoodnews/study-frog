@@ -47,7 +47,7 @@ pub fn set_width(ctx: &Context, kind: NewKind, w: f32) {
 
 /// Draws the Cancel and Create buttons of the create dialog and sends the choice.
 pub(in super::super) fn window_buttons(ctx: &Context, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+    ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
         if icon_button(ui, Glyph::Close, "Close", false).clicked() {
             out.push(Msg::Modal(ModalMsg::Close));
         }

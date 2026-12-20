@@ -18,7 +18,7 @@ pub(in super::super) fn format_row(
         if chk.changed() {
             send(out, FormatModalMsg::ToggleFormat(fmt, enabled));
         }
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             let resolved = plan.map_or(0, |p| plan_count(p, fmt));
             kit::pill(
                 ui,
@@ -103,7 +103,7 @@ pub(in super::super) fn footer_buttons(modal: &MockExamFormatModal, ui: &mut egu
         {
             out.push(Msg::Modal(ModalMsg::Close));
         }
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             let valid = modal.error.is_none();
             ui.add_enabled_ui(valid, |ui| {
                 if kit::primary_button(ui, "Generate exam")

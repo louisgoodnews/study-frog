@@ -1,7 +1,7 @@
 //! Quiet, dismissible Home screen hint when no diary entry exists yet today.
 use crate::msg::MsgVault;
 
-use eframe::egui::{self, Align, Layout, RichText, Role, WidgetInfo};
+use eframe::egui::{self, RichText, Role, WidgetInfo};
 use studyfrog_core::civil::date_from_days;
 
 use crate::diary_filter::has_entry_for_date;
@@ -27,7 +27,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         ui.set_width(ui.available_width());
         ui.horizontal(|ui| {
             ui.label(RichText::new("No diary entry yet today").color(p.text_weak));
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                 let dismiss_btn = ui.button("Dismiss").on_hover_text("Hides this message.");
                 dismiss_btn
                     .widget_info(|| WidgetInfo::labeled(Role::Button, true, "Dismiss diary hint"));

@@ -11,7 +11,7 @@ pub(in super::super) fn bottom_actions(form: &PdfExportState, ui: &mut egui::Ui,
             out.push(Msg::Modal(ModalMsg::Close));
         }
 
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             let can_export = !form.busy && !form.destination.trim().is_empty();
             let label = if form.busy {
                 "Exporting…"
@@ -43,7 +43,7 @@ pub fn draw(state: &State, form: &PdfExportState, ui: &mut egui::Ui, out: &mut V
         ui.label(
             RichText::new(format!("({})", target_label(state, &form.target))).color(p.text_weak),
         );
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if icon_button(ui, Glyph::Close, "Close", false).clicked() {
                 out.push(Msg::Modal(ModalMsg::Close));
             }

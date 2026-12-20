@@ -1,6 +1,6 @@
 //! Comments drawer displayed during active rehearsal and exam runs (STORY-0140).
 
-use eframe::egui::{self, Align, Layout, RichText};
+use eframe::egui::{self, RichText};
 use studyfrog_core::comment::ItemComment;
 use studyfrog_rehearsal::session::current_item;
 
@@ -27,7 +27,7 @@ pub fn draw(_state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>
         ui.horizontal(|ui| {
             ui.label(RichText::new("Card Comments").strong());
             kit::pill(ui, &format!("{}", comments.len()), pal.accent);
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                 if ui
                     .small_button("Close (C)")
                     .on_hover_text("Closes this (C).")

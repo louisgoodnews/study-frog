@@ -83,7 +83,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                     ui.set_width(280.0);
                     ui.horizontal(|ui| {
                         ui.label(RichText::new("Quick Navigation").strong());
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                             if kit::quiet_button(ui, "×")
                                 .on_hover_text("Closes this.")
                                 .clicked()

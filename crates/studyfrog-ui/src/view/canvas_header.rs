@@ -63,7 +63,7 @@ fn zoom_row(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// Draws the canvas edit buttons, the reset-view button, the zoom out and in buttons, and the current zoom percentage.
 fn zoom_buttons(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+    ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
         edit_buttons(canvas, ui, out);
         if ui
             .button("Reset View")

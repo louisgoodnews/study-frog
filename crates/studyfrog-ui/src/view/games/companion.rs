@@ -63,7 +63,7 @@ pub fn draw_unlock_reveal(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
                     });
                 }
             });
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::TOP), |ui| {
+            ui.with_layout(crate::view::mirror::end(ui, egui::Align::TOP), |ui| {
                 if kit::quiet_button(ui, "Dismiss")
                     .on_hover_text(
                         "Closes this reveal and shows the next unlocked achievement, if any.",

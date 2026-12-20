@@ -106,7 +106,7 @@ pub fn import(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                 .strong(),
         );
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if icon_button(ui, Glyph::Close, "Close", false).clicked() {
                 out.push(Msg::Modal(ModalMsg::Close));
             }

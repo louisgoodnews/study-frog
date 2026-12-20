@@ -58,7 +58,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                         for s in &entry.stacks {
                             redesign_parts::badge(ui, s);
                         }
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                             let open_btn = ui
                                 .button("Open in Editor")
                                 .on_hover_text("Opens this in the Markdown editor.");

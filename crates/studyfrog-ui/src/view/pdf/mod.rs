@@ -11,7 +11,7 @@ use self::link::link_question;
 use self::more_menu::more;
 use self::search_bar::search;
 use self::toolbar_nav::navigation;
-use eframe::egui::{self, Panel, RichText};
+use eframe::egui::{self, RichText};
 
 use crate::msg::Msg;
 use crate::pdf_types::{PdfMsg, PdfView, Side};
@@ -111,10 +111,15 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             if n == 1 { "It" } else { "They" },
         ));
     }
+    let rtl = crate::view::mirror::on(state);
     if view.side != Side::Closed {
-        Panel::left("pdf-side")
+        crate::view::mirror::start_panel("pdf-side", rtl)
             .default_size(170.0)
-            .show(ui, |ui| pdf_side::draw(view, stacks, ui, out));
+            .show(ui, |ui| {
+                let mut mirrored = crate::view::mirror::child(ui, rtl);
+                let ui = mirrored.as_mut().unwrap_or(ui);
+                pdf_side::draw(view, stacks, ui, out)
+            });
     }
     egui::CentralPanel::default().show(ui, |ui| match &view.arrange {
         Some(a) => pdf_arrange::draw(view, a, ui, out),

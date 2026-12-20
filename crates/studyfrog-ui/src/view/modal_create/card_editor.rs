@@ -50,7 +50,7 @@ pub(in super::super) fn footer(f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<
     ui.separator();
     ui.horizontal(|ui| {
         super::super::modal_size::grip(f.kind, ui);
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             let label = if f.busy { "Creating…" } else { "Create" };
             if ui
                 .add_enabled_ui(!f.busy, |ui| {

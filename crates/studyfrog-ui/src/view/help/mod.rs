@@ -52,15 +52,20 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let _timer = studyfrog_debugging::timed("ui", "help draw");
     let help = &state.help;
     log_page_change(&format!("{:?}", current(help)));
-    egui::Panel::left("help-tree")
+    let rtl = crate::view::mirror::on(state);
+    crate::view::mirror::start_panel("help-tree", rtl)
         .resizable(false)
         .exact_size(TREE_WIDTH)
         .show(ui, |ui| {
+            let mut mirrored = crate::view::mirror::child(ui, rtl);
+            let ui = mirrored.as_mut().unwrap_or(ui);
             ScrollArea::vertical()
                 .id_salt("help-tree")
                 .show(ui, |ui| help_tree::inset(ui, |ui| side(state, ui, out)));
         });
     egui::CentralPanel::default().show(ui, |ui| {
+        let mut mirrored = crate::view::mirror::child(ui, rtl);
+        let ui = mirrored.as_mut().unwrap_or(ui);
         ScrollArea::vertical()
             .id_salt("help-page")
             .auto_shrink([false, false])

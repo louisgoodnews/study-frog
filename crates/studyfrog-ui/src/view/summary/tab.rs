@@ -27,7 +27,7 @@ pub fn draw(state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>)
                             .strong()
                             .color(s.gradient_text),
                     );
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                         let button = egui::Button::new(
                             RichText::new("Back to setup").color(s.gradient_text),
                         )

@@ -1,7 +1,7 @@
 //! The sidebar: grouped screen navigation with visual breathing room.
 use crate::msg::MsgVault;
 
-use eframe::egui::{self, Panel, RichText};
+use eframe::egui::{self, RichText};
 
 use crate::msg::Msg;
 use crate::state::{Screen, State};
@@ -69,10 +69,13 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if state.vault.is_none() || state.chrome.sidebar_hidden {
         return;
     }
-    Panel::left("sidebar")
+    let rtl = crate::view::mirror::on(state);
+    crate::view::mirror::start_panel("sidebar", rtl)
         .resizable(false)
         .exact_size(150.0)
         .show(ui, |ui| {
+            let mut mirrored = crate::view::mirror::child(ui, rtl);
+            let ui = mirrored.as_mut().unwrap_or(ui);
             ui.spacing_mut().item_spacing.y = ROW_GAP;
             // The list stops above the floating menu button, which sits over the bottom corner of the
             // window. The bottom is measured from the window, the same way the button is placed.

@@ -53,7 +53,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 pub(in super::super) fn header(ui: &mut egui::Ui, out: &mut Vec<Msg>, add: impl FnOnce(&mut egui::Ui, &mut Vec<Msg>)) {
     ui.horizontal(|ui| {
         add(ui, out);
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if icon_button(ui, Glyph::Close, "Close", false).clicked() {
                 send(out, ModalMsg::Close);
             }

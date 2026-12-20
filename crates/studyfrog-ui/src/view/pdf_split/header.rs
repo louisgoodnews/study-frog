@@ -40,7 +40,7 @@ pub(super) fn draw_split_header(
                 out.push(Msg::Pdf(PdfMsg::GoTo(target_p)));
             }
         }
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if ui
                 .small_button("✕")
                 .on_hover_text("Close split view (Alt+W)")

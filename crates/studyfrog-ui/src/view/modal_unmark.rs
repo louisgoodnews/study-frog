@@ -1,6 +1,6 @@
 //! The confirmation modal for turning a stack into a normal folder (ADR 0011, TASK-0217).
 
-use eframe::egui::{self, Align, Layout, RichText, Role, WidgetInfo};
+use eframe::egui::{self, RichText, Role, WidgetInfo};
 use studyfrog_service::stack_mark::UnmarkPlan;
 
 use crate::modal::ModalMsg;
@@ -25,7 +25,7 @@ pub fn draw(plan: &UnmarkPlan, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                     .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                     .strong(),
             );
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                 if icon_button(ui, Glyph::Close, "Close", false).clicked() {
                     send(out, ModalMsg::Close);
                 }
@@ -95,7 +95,7 @@ pub fn draw(plan: &UnmarkPlan, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
         ui.add_space(14.0);
         ui.horizontal(|ui| {
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                 let confirm = ui.button(
                     RichText::new("Make normal folder").color(p.warning),
                 ).on_hover_text("Turns this stack back into a normal folder.");

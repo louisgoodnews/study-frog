@@ -63,6 +63,11 @@ pub fn system_locale() -> Option<String> {
     sys_locale::get_locale()
 }
 
+/// Whether the interface language is written right to left; `false` until a catalogue is built.
+pub fn rtl(lang: &LangState) -> bool {
+    lang.catalogue.as_ref().is_some_and(|built| built.0.is_rtl())
+}
+
 /// The text of `key` in the language in use; the key itself when no catalogue is built.
 pub fn label<'a>(lang: &'a LangState, key: &'a str) -> Cow<'a, str> {
     match &lang.catalogue {

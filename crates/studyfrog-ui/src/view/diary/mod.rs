@@ -77,7 +77,7 @@ fn header_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             diary_msg(out, DiaryMsg::SetViewMode(DiaryViewMode::MonthCalendar));
         }
 
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             let new_btn = crate::view::kit::primary_button(ui, "+ New entry")
                 .on_hover_text("Starts a new entry.");
             new_btn

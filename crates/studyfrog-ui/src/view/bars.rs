@@ -9,7 +9,10 @@ use crate::state::{NoticeKind, State};
 
 /// The latest notice with a dismiss button, or the size of the vault when there is none.
 pub fn status(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let rtl = crate::view::mirror::on(state);
     Panel::bottom("status").show(ui, |ui| {
+        let mut mirrored = crate::view::mirror::child(ui, rtl);
+        let ui = mirrored.as_mut().unwrap_or(ui);
         ui.horizontal(|ui| match &state.notice {
             Some(n) => {
                 let color = match n.kind {

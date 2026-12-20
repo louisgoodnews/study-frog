@@ -75,7 +75,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui) {
         }
     };
 
-    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+    ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
         let frame = egui::Frame::new()
             .fill(pal.surface)
             .stroke(Stroke::new(1.0, pal.border))

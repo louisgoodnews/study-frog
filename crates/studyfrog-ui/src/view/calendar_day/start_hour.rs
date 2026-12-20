@@ -28,7 +28,7 @@ pub fn draw(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<
                 .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                 .strong(),
         );
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if kit::primary_button(ui, "+ Add session")
                 .on_hover_text("Adds a study session to the calendar.")
                 .clicked()

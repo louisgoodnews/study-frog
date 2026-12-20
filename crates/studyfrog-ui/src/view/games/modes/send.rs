@@ -9,7 +9,7 @@ pub(in super::super) fn send(out: &mut Vec<Msg>, m: Phase2Msg) {
 pub(in super::super) fn header_with_close(title: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         ui.label(text(ui, title, Tier::Heading).strong());
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if kit::quiet_button(ui, "Close")
                 .on_hover_text("Returns to rehearsal setup.")
                 .clicked()

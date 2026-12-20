@@ -2,7 +2,7 @@
 //! and the other text as Markdown editors, then the fields. The dialog can be widened by dragging its grip or with
 //! the Enlarge button, and every editor can be made taller by dragging its lower edge.
 
-use eframe::egui::{self, Align, ComboBox, Layout, RichText, Role, TextEdit, WidgetInfo};
+use eframe::egui::{self, ComboBox, RichText, Role, TextEdit, WidgetInfo};
 use studyfrog_core::event::Difficulty;
 use studyfrog_core::priority::Priority;
 use studyfrog_service::create_more::NewKind;

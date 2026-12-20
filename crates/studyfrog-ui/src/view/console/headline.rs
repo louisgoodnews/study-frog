@@ -22,7 +22,7 @@ pub fn draw(expanded: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                     .strong()
                     .color(s.gradient_text),
             );
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                 if action(ui, s, "Run Command", "Runs the command you typed.") {
                     out.push(Msg::Console(ConsoleMsg::Submit));
                 }

@@ -22,7 +22,7 @@ pub(super) fn mark_row(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 act(out, Action::Mark(difficulty));
             }
         }
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if let Some(uid) = current_item(&run.session)
                 && ui
                     .small_button("Edit")

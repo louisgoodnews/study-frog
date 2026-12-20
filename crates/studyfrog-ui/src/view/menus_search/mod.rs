@@ -1,7 +1,7 @@
 //! The top-bar search: the field, its matches, and Create and Import beside it.
 
 use crate::msg::MsgBrowse;
-use eframe::egui::{self, Align, Key, Layout, Rect, Role, TextEdit, WidgetInfo};
+use eframe::egui::{self, Key, Rect, Role, TextEdit, WidgetInfo};
 use studyfrog_core::plan::item_kind_name;
 use crate::chrome::ChromeMsg;
 use crate::library_ui::LibraryMsg;
