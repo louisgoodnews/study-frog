@@ -7,7 +7,7 @@
 
 ## Purpose
 
-The logo: stylized Breviceps macrops brand mascot.
+The logo: the approved kawaii Breviceps macrops brand raster, drawn at 24 by 24 points (`STORY-0331`).
 
 ## Notes
 

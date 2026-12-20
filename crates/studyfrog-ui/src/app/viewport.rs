@@ -25,9 +25,10 @@ pub(super) fn viewport_for(options: &RunOptions) -> egui::ViewportBuilder {
         .with_min_inner_size([640.0, 420.0])
         .with_decorations(false)
         .with_title(window_title());
-    if let Ok(icon) =
-        eframe::icon_data::from_png_bytes(include_bytes!("../../../../packaging/studyfrog.png"))
-    {
+    // The approved 48 by 48 favicon raster (`STORY-0331`): legible in the title bar and the task switcher.
+    if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!(
+        "../../../../packaging/studyfrog-favicon-48.png"
+    )) {
         view = view.with_icon(icon);
     }
     match remembered {

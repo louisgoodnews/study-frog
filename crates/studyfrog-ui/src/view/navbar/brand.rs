@@ -76,7 +76,10 @@ fn vault_and_history(
     crate::view::navbar_history::buttons(state, ui, out, anchors);
 }
 
-/// The logo: stylized Breviceps macrops brand mascot.
+/// The logo: the approved kawaii Breviceps macrops brand raster, drawn at 24 by 24 points (`STORY-0331`).
 fn frog(ui: &mut egui::Ui) {
-    crate::view::navbar_logo::frog(ui);
+    let logo = egui::Image::new(egui::include_image!(
+        "../../../../../packaging/studyfrog-brand-24.png"
+    ));
+    ui.add(logo.fit_to_exact_size(egui::vec2(24.0, 24.0)));
 }
