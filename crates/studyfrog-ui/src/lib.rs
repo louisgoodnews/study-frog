@@ -92,7 +92,7 @@ modules! {
     pub mod pdf_ui; pub mod picture_budget; pub mod picture_cache; pub mod picture_card; pub mod picture_load; pub mod picture_decode; pub mod picture_schedule; pub mod picture_worker; pub mod plan_msg; pub mod planner; pub mod planner_ops; pub mod planner_rehearse; pub mod planner_reviews;
 }
 modules! {
-    pub mod poll_ui; pub mod profile_ui; pub mod prompt_run; pub mod prompts_ui; pub mod quit_ui; pub mod reading_test;
+    pub mod poll_ui; pub mod profile_ui; pub mod prompt_edit; pub mod prompt_run; pub mod prompts_ui; pub mod quit_ui; pub mod reading_test;
 }
 modules! {
     pub mod recall_types; pub mod recall_ui; pub mod rehearsal_edit; pub mod rehearsal_edit_doc; pub mod reminder_ui; pub mod reports;

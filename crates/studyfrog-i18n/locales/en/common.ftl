@@ -122,7 +122,7 @@ graph-run-no-graph = Load a graph first.
 prompts-part-library = Library
 prompts-part-builder = Builder
 graph-canvas-empty = No prompt graph is loaded. Load a graph file in the Library view, then open the Builder.
-graph-canvas-hint = Read only: drag to pan, scroll to zoom.
+graph-canvas-hint = Drag empty space to pan, scroll to zoom.
 graph-canvas-kind-trigger = Trigger
 graph-canvas-kind-action = Action
 graph-canvas-kind-condition = Condition
@@ -133,3 +133,11 @@ graph-canvas-rule-markdown = Markdown
 graph-canvas-rule-pdf = PDF
 graph-canvas-rule-csv = CSV table
 graph-canvas-rule-other = Other file
+
+# The palette, the hint and the refusal of the Builder's editing (EPIC-095 slice 4).
+graph-edit-add = Add a node
+graph-edit-source-library = Library prompt
+graph-edit-source-blank = Own text
+graph-edit-blank-hint = Type the text of the node
+graph-edit-hint = Drag a title to move a node. Drag from an output dot to an input dot to connect them.
+graph-edit-refused = The change was not made. { $why }

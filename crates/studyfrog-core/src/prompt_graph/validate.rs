@@ -112,8 +112,9 @@ fn check_edges(graph: &PromptGraph) -> Result<(), GraphError> {
     Ok(())
 }
 
-/// One edge: both ends exist, both port indices are offered by their kinds, and the port types are equal.
-fn check_edge(graph: &PromptGraph, edge: &Edge) -> Result<(), GraphError> {
+/// One edge: both ends exist, both port indices are offered by their kinds, and the port types are equal. The editor
+/// calls this before it adds an edge (EPIC-095 slice 4).
+pub fn check_edge(graph: &PromptGraph, edge: &Edge) -> Result<(), GraphError> {
     let from = find(graph, &edge.from)?;
     let to = find(graph, &edge.to)?;
     let out_spec = ports_of(from.kind);

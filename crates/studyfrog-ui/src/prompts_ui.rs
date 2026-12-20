@@ -67,6 +67,8 @@ pub enum PromptsMsg {
     Run(crate::prompt_run::PromptRunMsg),
     /// Show the Library or the Builder.
     Part(PromptsPart),
+    /// A change made on the Builder: add, move or connect (EPIC-095 slice 4).
+    Edit(crate::prompt_edit::EditMsg),
     /// The files were written: the folder and the count, `None` when the folder dialog was cancelled, or why not.
     Saved(Result<Option<String>, String>),
 }
@@ -95,6 +97,7 @@ fn say(state: &mut State, kind: NoticeKind, text: String) {
 pub fn update(state: &mut State, msg: PromptsMsg) -> Vec<Effect> {
     match msg {
         PromptsMsg::Run(m) => crate::prompt_run::update(state, m),
+        PromptsMsg::Edit(m) => crate::prompt_edit::update(state, m),
         other => apply(state, other),
     }
 }
@@ -129,7 +132,7 @@ fn apply(state: &mut State, msg: PromptsMsg) -> Vec<Effect> {
             picks.push((key.to_owned(), at));
             Vec::new()
         }
-        PromptsMsg::Run(_) => Vec::new(), // handled by update, which runs the run module
+        PromptsMsg::Run(_) | PromptsMsg::Edit(_) => Vec::new(), // handled by update, which calls the module
         PromptsMsg::Saved(Ok(Some(text))) => {
             say(state, NoticeKind::Info, text);
             Vec::new()

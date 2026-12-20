@@ -61,6 +61,8 @@ pub struct State {
     pub prompt_run: Box<crate::prompt_run::PromptRun>,
     /// The Prompts tab: category, search and picked options.
     pub prompts_view: crate::prompts_ui::PromptsView,
+    /// The Builder's editing: moved nodes and the last refused change (EPIC-095 slice 4).
+    pub prompt_edit: crate::prompt_edit::EditView,
     /// Sidebar, menus, search and notifications.
     pub chrome: Chrome,
     /// The registered importers and card types.

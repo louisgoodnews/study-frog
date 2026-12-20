@@ -38,7 +38,7 @@ fn blank_text(lang: &LangState, text: &str) -> String {
 }
 
 /// The catalogue key of a file type.
-fn rule_key(rule: SourceRule) -> &'static str {
+pub fn rule_key(rule: SourceRule) -> &'static str {
     match rule {
         SourceRule::Code => "graph-canvas-rule-code",
         SourceRule::Markdown => "graph-canvas-rule-markdown",

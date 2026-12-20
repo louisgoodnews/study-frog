@@ -18,7 +18,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(8.0);
     match state.prompts_view.part {
         PromptsPart::Library => library(state, ui, out),
-        PromptsPart::Builder => prompt_builder::draw(state, ui),
+        PromptsPart::Builder => prompt_builder::draw(state, ui, out),
     }
 }
 

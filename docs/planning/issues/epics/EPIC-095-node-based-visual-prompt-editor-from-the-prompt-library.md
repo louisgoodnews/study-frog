@@ -185,3 +185,24 @@ Built, not compiled or run (DEC-0087; the gate and the tests are for the build w
 - Tests: the pure layout (`layout.rs`, unit tests). The canvas window itself is smoke-tested only, in the build wave.
 - Open: the Builder shows only the loaded run graph; a saved prompt cannot be opened in the Builder until the
   slice 6 UI lands.
+
+### Slice 4 (AGT-270, branch `task/epic-095-slice-4-edit`)
+
+Built, not compiled or run (DEC-0087; the gate and the tests are for the build wave):
+
+- The Builder adds, moves and connects nodes. The reducer is pure: `studyfrog-ui` `prompt_edit::reduce(Model, EditMsg) -> Model`,
+  with unit tests in `prompt_edit/tests/` (add, move, a valid edge, and a refusal for each kind: incompatible ports, unknown
+  port, unknown node, input taken, loop). `update(State, EditMsg)` applies it to `prompt_run.graph`, the graph the run uses.
+- Graph edits are in `studyfrog-core` `prompt_graph::edit` (`add_node`, `connect`). `connect` calls `check_edge` (now public),
+  then checks the input is free and that the edge closes no loop; a refused edge leaves the graph as it was.
+- Positions: `PromptGraph` has no position field, so moved nodes are view state (`EditView.spots`, whole world units). A
+  node not moved sits where the layout puts it. The TOML file format is unchanged (DEC-0113).
+- Canvas: a drag from a title moves the node; a drag from an output dot to an input dot connects; a drag from empty space pans.
+  The hit test is pure (`view/prompt_builder/hit.rs`); the drag bookkeeping is pure (`drag.rs`). A refused change shows its
+  `prompt-graph-*` message through `key_and_args`, inside `graph-edit-refused`.
+- Palette: a content choice (a library prompt from `PROMPTS`, or own text), then buttons for trigger, action and task, and a
+  condition with its file-type choice. The own-text choice is the "Blank" node of the brief.
+- Not in this slice: undo, removing a node or an edge, save, rename, delete (slice 6). Only an output port can start a
+  connection; dragging backwards from an input is not accepted. The Builder edits only the loaded graph.
+- Open: the Builder's labels are English only; the other locales fall back. The English text of `graph-canvas-hint` changed
+  (no longer "read only"), so its translations are stale until they are updated.

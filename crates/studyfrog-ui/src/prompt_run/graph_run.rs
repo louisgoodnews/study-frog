@@ -33,6 +33,7 @@ pub(super) fn loaded(state: &mut State, result: Result<PromptGraph, String>) -> 
     match result {
         Err(e) => failed(state, e),
         Ok(graph) => {
+            state.prompt_edit = Default::default();
             let run = &mut state.prompt_run;
             (run.graph, run.prompt, run.branches, run.branch_ask, run.outgoing, run.busy, run.error) =
                 (
