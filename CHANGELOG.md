@@ -65,6 +65,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: the over-limit `.rs` files that blocked the GAP-010 documentation slices are split in the GAP-009 batches, and the baseline entries that no longer match a problem are removed from `scripts/source/baseline.txt`; `planner_exam` moved its form helpers to `planner_exam_form.rs` (GAP-009).
 
 ### Fixed
+- Fixed: the rehearsal card sizes its item area from the visible card rather than the window, so the speech notice shown above it no longer pushes Show answer, the answer field and the rating buttons out of reach; a short item's area shrinks to its content (`TASK-0370`, run view layout, six UI tests).
 - Fixed: the workspace builds, passes `cargo clippy --workspace --all-targets -- -D warnings`, and the gate's format check and harness glyph guard pass; `check.sh` finds Python without braces inside `${...}` for macOS bash 3.2 (`DEC-0116`, `DEC-0119`).
 - Fixed: a stack's export (JSON, ZIP or Markdown) carries the pictures its items reference in `assets/`, which were left out because only the stack's own folder was collected (`EPIC-093`).
 - Fixed: a failed speech-to-text transcription shows its message in the interface language from the catalogue (`speech-stt-*` keys), not an English sentence from the adapter (`STORY-0322`).
