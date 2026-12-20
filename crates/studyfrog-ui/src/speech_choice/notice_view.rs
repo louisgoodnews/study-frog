@@ -21,7 +21,8 @@ pub fn draw(lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         for key in BODY {
             ui.label(label(lang, key).into_owned());
         }
-        if ui.button(label(lang, "speech-notice-ok").into_owned()).clicked() {
+        let hint = label(lang, "speech-notice-ok-hint").into_owned();
+        if ui.button(label(lang, "speech-notice-ok").into_owned()).on_hover_text(hint).clicked() {
             out.push(Msg::Rehearsal(MsgRehearsal::SpeechNoticeAcknowledged));
         }
     });

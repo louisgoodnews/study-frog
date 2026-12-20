@@ -116,11 +116,14 @@ fn empty_actions(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         let confirm = label(lang, "trash-empty-confirm").into_owned();
         let del = egui::Button::new(RichText::new(confirm).color(ui.visuals().error_fg_color));
-        if ui.add(del).clicked() {
+        let hint = label(lang, "trash-empty-hint").into_owned();
+        if ui.add(del).on_hover_text(hint).clicked() {
             send(out, TrashMsg::Empty);
         }
+        let hint = label(lang, "trash-empty-cancel-hint").into_owned();
         if ui
             .button(label(lang, "common-cancel").into_owned())
+            .on_hover_text(hint)
             .clicked()
         {
             send(out, TrashMsg::AskEmpty(false));

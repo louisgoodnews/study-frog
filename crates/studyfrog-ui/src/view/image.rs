@@ -108,7 +108,8 @@ pub fn picture_menu(ui: &mut egui::Ui, path: &str, out: &mut Vec<Msg>) {
         (Turn::Right, "picture-rotate-right"),
         (Turn::Left, "picture-rotate-left"),
     ] {
-        if ui.button(placeholder(key, &[])).clicked() {
+        let hint = placeholder(&format!("{key}-hint"), &[]);
+        if ui.button(placeholder(key, &[])).on_hover_text(hint).clicked() {
             out.push(Msg::Import(MsgImport::EditPicture(
                 path.to_owned(),
                 EditOp::Rotate(turn),
@@ -116,7 +117,8 @@ pub fn picture_menu(ui: &mut egui::Ui, path: &str, out: &mut Vec<Msg>) {
             ui.close();
         }
     }
-    if ui.button(placeholder("picture-crop", &[])).clicked() {
+    let hint = placeholder("picture-crop-hint", &[]);
+    if ui.button(placeholder("picture-crop", &[])).on_hover_text(hint).clicked() {
         out.push(Msg::Import(MsgImport::CropStart(path.to_owned())));
         ui.close();
     }

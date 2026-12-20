@@ -77,6 +77,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Fixed: `ctl` waits for the window are counted in time (10 s a phase), not frames, and a screenshot that no frame takes is answered with an error after 10 s; answers over 1 s are logged (`TASK-0387`).
 - Fixed: letters that egui's own fonts lack, such as Vietnamese `ế` and `ệ`, are drawn with a bundled Noto Sans fallback (OFL 1.1, `ATTRIBUTIONS.md`), so the language picker no longer shows tofu for `Tiếng Việt` (`STORY-0332`, DEC-0082).
 - Fixed: a model download no longer fails after 60 seconds on a slow link; the connect, response and read phases each have their own timeout (30 s, 60 s and 120 s) instead of one limit for the whole transfer (`STORY-0324`).
+- Fixed: the type scale and hover explanations of the prompt graph and picture, crop and trash controls (`TASK-0370`: the Builder's node text uses the type-scale tiers, 13 text buttons have a hover explanation, and the help table test counts the trash rows).
 
 ### Added
 - Added: a prompt graph model (nodes that name a prompt-library entry or hold blank text, typed ports, edges) with structure, cycle and library-reference checks, and a TOML prompt graph file that round-trips. No canvas yet (`EPIC-095`).

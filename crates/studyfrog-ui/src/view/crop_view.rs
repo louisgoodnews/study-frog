@@ -106,10 +106,12 @@ pub fn buttons(ui: &egui::Ui, shown: Rect, edit: &CropEdit, out: &mut Vec<Msg>) 
             ui.weak(placeholder("picture-crop-hint", &[]));
             ui.horizontal(|ui| {
                 let confirm = egui::Button::new(placeholder("picture-crop-confirm", &[]));
-                if ui.add_enabled(edit.rect.is_some(), confirm).clicked() {
+                let hint = placeholder("picture-crop-confirm-hint", &[]);
+                if ui.add_enabled(edit.rect.is_some(), confirm).on_hover_text(hint).clicked() {
                     out.push(Msg::Import(MsgImport::CropConfirm));
                 }
-                if ui.button(placeholder("picture-crop-cancel", &[])).clicked() {
+                let hint = placeholder("picture-crop-cancel-hint", &[]);
+                if ui.button(placeholder("picture-crop-cancel", &[])).on_hover_text(hint).clicked() {
                     out.push(Msg::Import(MsgImport::CropCancel));
                 }
             });
