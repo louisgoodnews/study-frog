@@ -52,7 +52,7 @@ done
 for manifest in examples/*/Cargo.toml; do
   [ -f "$manifest" ] || continue
   deps=$(sed -n '/^\[\(dev-\|build-\)\?dependencies\]/,/^\[/p' "$manifest" \
-    | grep -oE '^studyfrog-[a-z]+(-[a-z]+)*' | sed 's/^studyfrog-//' || true)
+    | grep -oE '^studyfrog-[a-z0-9]+(-[a-z0-9]+)*' | sed 's/^studyfrog-//' || true)
   for dep in $deps; do
     [ "$dep" = "ext" ] || { echo "forbidden dependency: $manifest -> studyfrog-$dep (examples use studyfrog-ext only)"; status=1; }
   done
