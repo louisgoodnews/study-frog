@@ -2,18 +2,11 @@
 
 use std::path::Path;
 
+use studyfrog_store::private_file::secure_file;
+
 use crate::session::ServiceError;
 
-/// Only the owner may read the keys.
-#[cfg(unix)]
+/// Only the owner may read the keys (mode `0600` on Unix; see `studyfrog_store::private_file`).
 pub fn set_private(path: &Path) -> Result<(), ServiceError> {
-    use std::os::unix::fs::PermissionsExt;
-    std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))
-        .map_err(|e| super::io_err(path, e))
-}
-
-/// Only the owner may read the keys. Off Unix there are no mode bits to set.
-#[cfg(not(unix))]
-pub fn set_private(_path: &Path) -> Result<(), ServiceError> {
-    Ok(())
+    secure_file(path).map_err(|e| super::io_err(path, e))
 }
