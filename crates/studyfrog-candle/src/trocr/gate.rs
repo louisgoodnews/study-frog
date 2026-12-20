@@ -1,53 +1,26 @@
-//! The gate before any model run: every file of the layout must be there, and the weights' SHA-256 must be
-//! the one the owner approved. A missing approval refuses the model; nothing is downloaded here.
-
-use std::io::Read;
-use std::path::Path;
+//! The layout check before any model run: every file of the layout must be in the model folder. Nothing is
+//! downloaded here, and the approved hash is checked by the single read in `verify.rs`.
 
 use sha2::{Digest, Sha256};
 use studyfrog_slm::recogniser::RecogniseError;
 
-use super::model::{ModelSpec, TROCR_FILES, WEIGHTS_FILE};
+use super::model::{ModelSpec, TROCR_FILES};
 
-/// Read buffer for hashing, in bytes.
-const BUFFER: usize = 1 << 16;
-
-/// Check the model folder against the layout and the approved hash. Hashes the weights, so it is not free.
-pub fn check_model(spec: &ModelSpec) -> Result<(), RecogniseError> {
+/// Checks that every file of the layout is in the model folder. Refuses with the first missing path.
+pub fn check_layout(spec: &ModelSpec) -> Result<(), RecogniseError> {
     for name in TROCR_FILES {
         let path = spec.dir.join(name);
         if !path.is_file() {
             return Err(RecogniseError::ModelMissing(path.display().to_string()));
         }
     }
-    let approved = spec
-        .sha256
-        .as_deref()
-        .ok_or(RecogniseError::ModelNotApproved)?;
-    let actual = sha256_file(&spec.dir.join(WEIGHTS_FILE))
-        .map_err(|e| RecogniseError::Failed(e.to_string()))?;
-    if actual.eq_ignore_ascii_case(approved) {
-        Ok(())
-    } else {
-        Err(RecogniseError::ModelNotApproved)
-    }
+    Ok(())
 }
 
-/// The SHA-256 of a file's bytes, in lower-case hex, read in blocks.
-pub fn sha256_file(path: &Path) -> std::io::Result<String> {
-    let mut file = std::fs::File::open(path)?;
-    let mut hasher = Sha256::new();
-    let mut buffer = vec![0u8; BUFFER];
-    loop {
-        let read = file.read(&mut buffer)?;
-        if read == 0 {
-            break;
-        }
-        hasher.update(&buffer[..read]);
-    }
-    Ok(hasher
-        .finalize()
+/// The SHA-256 of `bytes`, in lower-case hex.
+pub fn sha256_hex(bytes: &[u8]) -> String {
+    Sha256::digest(bytes)
         .iter()
         .map(|b| format!("{b:02x}"))
-        .collect())
+        .collect()
 }

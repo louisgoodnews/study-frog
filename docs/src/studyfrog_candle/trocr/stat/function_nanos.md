@@ -1,13 +1,13 @@
-# `BUFFER`
+# `nanos`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_candle`
-- **Source:** `src/trocr/gate.rs:11`
+- **Source:** `src/trocr/stat.rs:31`
 - **Visibility:** private
 
 ## Purpose
 
-Read buffer for hashing, in bytes.
+Whole seconds and the nanoseconds beyond them, as one count of nanoseconds since the Unix epoch.
 
 ## Notes
 

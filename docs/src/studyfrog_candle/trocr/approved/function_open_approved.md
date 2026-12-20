@@ -7,8 +7,7 @@
 
 ## Purpose
 
-Opens the approved model from the models folder `models` as a recogniser. Refused, before the weights are read,
-when its files are missing or the weights do not match [`SHA256`].
+Opens the approved model from the models folder `models` as a recogniser. `record` is the verified check the worker keeps for the app session (DEC-0103). Refused, before the weights are read, when its files are missing or no hash is approved; refused after the read when the weights do not match [`SHA256`].
 
 ## Notes
 

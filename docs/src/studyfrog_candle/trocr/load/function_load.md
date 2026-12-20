@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Load the model in `dir`. Assumes the layout in `TROCR_FILES`; the gate has checked it.
+Load the model in `dir`, from the weights `bytes` that the checked read returned. Assumes the layout in `TROCR_FILES`; the gate has checked it.
 
 ## Notes
 

@@ -12,3 +12,4 @@ pub mod runtime;
 pub mod score;
 pub mod text;
 pub mod vector;
+pub mod verified;

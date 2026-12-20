@@ -1,5 +1,6 @@
 //! Loading the TrOCR files: the two sections of `config.json` (encoder and decoder), the tokenizer and the
-//! weights, on the CPU in f32. The weights are read into memory, not mapped (the workspace forbids `unsafe`).
+//! weights, on the CPU in f32. The weights are the bytes the checked read returned (DEC-0103), so they are not read
+//! a second time, and not mapped (the workspace forbids `unsafe`).
 
 use std::path::Path;
 
@@ -39,8 +40,9 @@ fn section<T: serde::de::DeserializeOwned>(
     serde_json::from_value(value).map_err(|e| failed(key, e))
 }
 
-/// Load the model in `dir`. Assumes the layout in `TROCR_FILES`; the gate has checked it.
-pub fn load(dir: &Path) -> Result<Loaded, RecogniseError> {
+/// Load the model in `dir`, from the weights `bytes` that the checked read returned. Assumes the layout in
+/// `TROCR_FILES`; the gate has checked it.
+pub fn load(dir: &Path, bytes: Vec<u8>) -> Result<Loaded, RecogniseError> {
     let text = std::fs::read(dir.join("config.json")).map_err(|e| failed("config.json", e))?;
     let root: serde_json::Value =
         serde_json::from_slice(&text).map_err(|e| failed("config.json", e))?;
@@ -49,7 +51,6 @@ pub fn load(dir: &Path) -> Result<Loaded, RecogniseError> {
     let tokenizer = Tokenizer::from_file(dir.join("tokenizer.json"))
         .map_err(|e| failed("tokenizer.json", e))?;
     let device = Device::Cpu;
-    let bytes = std::fs::read(dir.join(WEIGHTS_FILE)).map_err(|e| failed(WEIGHTS_FILE, e))?;
     let vb = VarBuilder::from_buffered_safetensors(bytes, DType::F32, &device)
         .map_err(|e| failed(WEIGHTS_FILE, e))?;
     let model = TrOCRModel::new(&encoder, &decoder, vb).map_err(|e| failed("the model", e))?;

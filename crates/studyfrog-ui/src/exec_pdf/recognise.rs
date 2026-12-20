@@ -13,10 +13,10 @@ use crate::pdf_types::PdfMsg;
 use crate::pdf_ui::review_types::ReviewMsg;
 
 /// Opens the approved model from the models folder, or says why it cannot: no folder is known, or the host has no
-/// recogniser. The opener itself refuses a missing file or an unapproved hash.
-fn opened_model(w: &Worker) -> Result<Box<dyn Recogniser>, RecogniseError> {
+/// recogniser. The opener itself refuses a missing file or an unapproved hash, and keeps the verified record (DEC-0103).
+fn opened_model(w: &mut Worker) -> Result<Box<dyn Recogniser>, RecogniseError> {
     match (w.recogniser, w.models_dir.as_deref()) {
-        (Some(open), Some(models)) => open(models),
+        (Some(open), Some(models)) => open(models, &mut w.verified_model),
         (Some(_), None) => Err(RecogniseError::ModelMissing(
             "no data directory is known".to_owned(),
         )),
@@ -27,7 +27,7 @@ fn opened_model(w: &Worker) -> Result<Box<dyn Recogniser>, RecogniseError> {
 }
 
 /// Reads the strokes of one page (0-based) and reports the text, or why it could not be read.
-pub(super) fn recognise(w: &Worker, page: usize, strokes: &Arc<Vec<Stroke>>) -> Msg {
+pub(super) fn recognise(w: &mut Worker, page: usize, strokes: &Arc<Vec<Stroke>>) -> Msg {
     let result = opened_model(w).and_then(|model| convert_page(strokes, page, &*model));
     Msg::Pdf(PdfMsg::Review(ReviewMsg::Recognised(result)))
 }

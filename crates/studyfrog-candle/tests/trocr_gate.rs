@@ -9,7 +9,7 @@ use studyfrog_slm::recogniser::RecogniseError;
 
 #[test]
 fn no_configured_folder_is_refused() {
-    let refused = trocr_open(None);
+    let refused = trocr_open(None, &mut None);
     assert!(matches!(refused, Err(RecogniseError::ModelMissing(_))));
 }
 
@@ -19,6 +19,6 @@ fn a_missing_folder_is_refused_before_any_hash() {
         dir: PathBuf::from("/nonexistent/studyfrog-trocr-test"),
         sha256: None,
     };
-    let refused = trocr_open(Some(&spec));
+    let refused = trocr_open(Some(&spec), &mut None);
     assert!(matches!(refused, Err(RecogniseError::ModelMissing(_))));
 }

@@ -1,13 +1,13 @@
-# `check_model`
+# `sha256_hex`
 
 - **Kind:** function
 - **Crate:** `studyfrog_candle`
-- **Source:** `src/trocr/gate.rs:14`
+- **Source:** `src/trocr/gate.rs:21`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Check the model folder against the layout and the approved hash. Hashes the weights, so it is not free.
+The SHA-256 of `bytes`, in lower-case hex.
 
 ## Notes
 
