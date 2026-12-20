@@ -89,6 +89,8 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Fixed: a model download no longer fails after 60 seconds on a slow link; the connect, response and read phases each have their own timeout (30 s, 60 s and 120 s) instead of one limit for the whole transfer (`STORY-0324`).
 - Fixed: the type scale and hover explanations of the prompt graph and picture, crop and trash controls (`TASK-0370`: the Builder's node text uses the type-scale tiers, 13 text buttons have a hover explanation, and the help table test counts the trash rows).
 
+- Fixed: prose under the Settings headings (backup and restore, trash, file locations, replay) starts at the heading's edge instead of being centred on the page; `kit::measured` keeps the reading measure (`TASK-0331`).
+
 ### Added
 - Added: a prompt graph model (nodes that name a prompt-library entry or hold blank text, typed ports, edges) with structure, cycle and library-reference checks, and a TOML prompt graph file that round-trips. No canvas yet (`EPIC-095`).
 - Added: a card or a question can carry an optional hint (Markdown) in the create dialog; it is saved in the item's front matter and read back, and an item without one is unchanged (`STORY-0326`).

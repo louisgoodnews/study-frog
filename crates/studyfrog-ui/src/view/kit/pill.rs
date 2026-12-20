@@ -104,6 +104,16 @@ pub fn reading<R>(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui) -> R) -> R 
     column(ui, width, add)
 }
 
+/// A left-aligned column at the reading measure, for prose inside a card: lines keep the measure but start at the
+/// edge of the heading above them, unlike [`reading`], which centres the column on the page.
+pub fn measured<R>(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    ui.vertical(|ui| {
+        ui.set_max_width(crate::typo::measure(ui));
+        add(ui)
+    })
+    .inner
+}
+
 /// An opt-in horizontally scrollable strip bounded to the parent's available width (STORY-0243).
 /// Prevents wide single-line content (paths, code, tables, dense bars) from clipping or pushing sibling panes.
 pub fn hscroll<R>(

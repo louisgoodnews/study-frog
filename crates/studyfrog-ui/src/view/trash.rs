@@ -40,7 +40,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let lang = &state.lang;
     let weak = palette_of(ui).text_weak;
     heading(ui, &label(lang, "trash-title"));
-    kit::reading(ui, |ui| {
+    kit::measured(ui, |ui| {
         ui.label(RichText::new(label(lang, "trash-hint").into_owned()).color(weak));
     });
     match &state.trash.rows {

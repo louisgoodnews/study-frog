@@ -2,7 +2,7 @@
 
 # Board
 
-875 work items. Closed items stay in the Closed column so their resolution is visible.
+876 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (16)
 
@@ -23,9 +23,10 @@
 - [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) Localize StudyFrog into Korean · story · medium
 - [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) Measure the binary size and start-up memory with and without the script fonts on the reference machine · task · medium
 
-## Ready (2)
+## Ready (3)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
+- [GAP-014](issues/gaps/GAP-014-top-toolbar-overlaps-at-narrow-widths.md) The top toolbar overlaps its controls at 800 px wide · gap · medium
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 
 ## In Progress (22)

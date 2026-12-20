@@ -7,6 +7,8 @@ pub use super::kit_card::{caption, card, card_button, card_with, group, section}
 
 mod pill;
 mod bar_rows;
+#[cfg(test)]
+mod measured_tests;
 
 pub use pill::*;
 pub use bar_rows::*;
