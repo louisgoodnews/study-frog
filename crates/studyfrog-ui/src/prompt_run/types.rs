@@ -42,15 +42,13 @@ pub struct PromptRun {
     pub branch_ask: Option<String>,
 }
 
-impl PromptRun {
-    /// How many answers have been sent after the first message.
-    pub fn turns(&self) -> usize {
-        self.convo
-            .iter()
-            .filter(|m| matches!(m.role, Role::User))
-            .count()
-            .saturating_sub(1)
-    }
+/// How many answers have been sent after the first message.
+pub fn turns(run: &PromptRun) -> usize {
+    run.convo
+        .iter()
+        .filter(|m| matches!(m.role, Role::User))
+        .count()
+        .saturating_sub(1)
 }
 
 /// What the user does in the run.
