@@ -2,7 +2,7 @@
 
 # Board
 
-874 work items. Closed items stay in the Closed column so their resolution is visible.
+875 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (22)
 
@@ -58,7 +58,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (832)
+## Closed (833)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -161,6 +161,7 @@
 - [BUG-0072](issues/bugs/BUG-0072-import-preview-is-unusable-in-a-window.md) The import preview overflows the window, so it cannot be used · bug · medium
 - [BUG-0074](issues/bugs/BUG-0074-rtl-top-and-status-bars-are-clipped.md) In a right-to-left language the top bar and the status bar are clipped · bug · medium
 - [BUG-0075](issues/bugs/BUG-0075-welcome-page-text-is-hard-coded-english.md) The welcome page shows English whatever language is chosen · bug · medium
+- [BUG-0076](issues/bugs/BUG-0076-rtl-setup-action-rows-cut-off-by-the-status-bar.md) In a right-to-left language the setup's bottom action rows are cut off · bug · medium
 - [BUG-0073](issues/bugs/BUG-0073-ctl-nav-to-a-vault-screen-answers-ok-when-refused.md) ctl nav to a vault screen answers ok when no vault is open · bug · medium
 - [EPIC-001](issues/epics/EPIC-001-workspace-and-guardrails.md) Workspace and guardrails · epic · medium
 - [EPIC-002](issues/epics/EPIC-002-documentation-library.md) Documentation library · epic · medium

@@ -14,7 +14,7 @@ blocks: []
 relates_to: [BUG-0074]
 duplicate_of: null
 references: [DEC-0086]
-commits: []
+commits: [9a5b56e9]
 pull_requests: []
 labels: [ui, i18n, rtl, layout]
 created: 2026-12-20
