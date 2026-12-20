@@ -8,7 +8,7 @@ use crate::help_types::HelpMsg;
 use crate::help_ui::current;
 use crate::msg::Msg;
 use crate::state::{Screen, State};
-use crate::view::{help_tree, kit, screen_title};
+use crate::view::{help_tree, screen_title};
 
 mod bar;
 mod hits;
@@ -70,7 +70,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             .id_salt("help-page")
             .auto_shrink([false, false])
             .show(ui, |ui| {
-                help_tree::inset(ui, |ui| kit::reading(ui, |ui| page(state, help, ui, out)));
+                help_tree::inset(ui, |ui| page(state, help, ui, out));
             });
     });
 }

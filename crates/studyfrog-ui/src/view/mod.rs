@@ -38,7 +38,10 @@ modules! {
     mod explorer_charts; pub mod extract_panel; pub mod focus_bar; pub mod folders; mod games; mod grade_line;
 }
 modules! {
-    mod gradient_panel; mod graph; mod help; mod help_edit; mod help_tree; mod home; mod home_cards; mod home_hero;
+    pub mod help;
+}
+modules! {
+    mod gradient_panel; mod graph; mod help_edit; mod help_tree; mod home; mod home_cards; mod home_hero;
 }
 modules! {
     mod home_ring; mod home_tour; pub(crate) mod homework; mod homework_form_view; mod homework_header;
