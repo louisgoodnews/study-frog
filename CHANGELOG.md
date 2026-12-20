@@ -9,6 +9,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Changed
 - Changed: service tests of the end-of-run format suggestion with review history, not yet built (`STORY-0329`).
+- Added: the vault trash. A deleted note, card, question or stack moves into the vault's `.trash` folder (a question takes the items it links to that no other item links to, DEC-0088); it can be restored, expires after 30 days (checked when the vault opens), and can be emptied at once. Service layer only; the trash view and the control protocol follow (`STORY-0327`).
 - Added: the end-of-run summary suggests the other format when, within the run, the converted items were at least 20% faster to a correct first try than the items that stayed, with no familiarity gap above 0.10 (DEC-0079, `STORY-0329`).
 - Added: the creation menu suggests the other format when an answer is too long (more than 100 tokens): a long card back suggests a question, a long question reference suggests a card (DEC-0078, `STORY-0329`).
 - Changed: the layout mirrors for Arabic, Hebrew, Persian and Urdu: the sidebar moves to the right, the panels, the action rows and the top bar read from the right; the content editors keep their direction (DEC-0086, `STORY-0295`, `STORY-0296`, `STORY-0297`, `STORY-0300`).

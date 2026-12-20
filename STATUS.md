@@ -14,6 +14,9 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
   and FrogScript automation.
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, planning checks via `scripts/planning/planning.py`).
 
+## Active work (2026-12-20)
+- **STORY-0327 (in progress, branch `story/story-0327-trash`):** the vault trash in the service layer (DEC-0088). Open: the trash view and control protocol in the UI, and the accessibility audit. Not compiled (DEC-0087).
+
 ## Active work (2026-12-15)
 - **Merged today:** GAP-008 `ctl quit`, `app run` and the signal stop (PR #20, PR #24); GAP-009 store split (PR #21) and the first two service files (PR #25); planning (PR #22, PR #23).
 - **GAP-008 (`resolved`, delivered):** the `quit` reply and the SIGINT/SIGTERM stop are verified. DEC-0023 option B was closed by DEC-0071 (keep the current shape).

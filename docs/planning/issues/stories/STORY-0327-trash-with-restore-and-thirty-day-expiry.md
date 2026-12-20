@@ -2,7 +2,7 @@
 id: STORY-0327
 type: story
 title: "Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 epic: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [vault, items, ui, store]
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-20
 ---
 
 # STORY-0327: Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand
@@ -63,3 +63,15 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
 - Likely touches: `studyfrog-store` (move and restore on disk, expiry), `studyfrog-core` (the deletion date), the
   rehearsal and stack queues (exclude trashed items), `studyfrog-ui` (a trash view and the delete and restore
   actions), the control protocol.
+
+## Progress (AGT-204, 2026-12-20)
+
+- Service layer built, not compiled (DEC-0087): `trash_path` (criteria 1, 3), `trash_related` (criterion 4, option
+  recorded in DEC-0088), `restore_entry` (criteria 2, 3, 4), `expire_due` at vault open (criterion 5), `empty_trash`
+  and `delete_entry` (criterion 6 and the per-item delete of criterion 7), `list_trash` with `days_left` for the view.
+- Not done: the trash view and the delete and restore actions in `studyfrog-ui` and the control protocol (criterion 7
+  and the control part of criterion 8), the accessibility audit, and switching the UI's delete to the trash.
+- Criterion 8 (sync and move): `.trash` sits in the vault folder, so it travels; a backup that skips hidden folders is
+  not checked.
+- Tests in `crates/studyfrog-service/tests/trash/` have not been run; the question test assumes the index links from
+  the question body after `???`.

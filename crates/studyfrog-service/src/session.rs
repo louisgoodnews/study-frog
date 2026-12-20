@@ -89,6 +89,8 @@ pub fn open_vault(path: &str) -> Result<(VaultSession, VaultInfo), ServiceError>
         .map_err(|e| ServiceError::Io(format!("cannot create {}: {e}", dir.display())))?;
     let mut conn = open_db(&dir.join(INDEX_FILE)).map_err(store)?;
     migrate(&mut conn, MIGRATIONS).map_err(store)?;
+    // Start-up check: trash entries that have reached their 30 days are deleted for good (STORY-0327).
+    let _ = crate::trash_expiry::expire_due(&root, crate::trash::now_ms());
     crate::content::repair_imported_cards(&conn, &root);
     // Fingerprint first: a file that changes while indexing still shows up at the next poll.
     let poll = prime(&root).map_err(store)?;
