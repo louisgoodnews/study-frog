@@ -59,3 +59,9 @@ reports-hints-item = { $title }: hinted { $hinted } of { $reviews }, familiarity
 reports-hints-item-new = { $title }: hinted { $hinted } of { $reviews }, no familiarity yet
 reports-hints-opened = Median answer { $answer }; the hint was opened after a median of { $hint } ({ $n } openings)
 reports-hints-opened-none = No hint has been opened in a run yet.
+# Picture placeholders in Markdown text (EPIC-093). The name is the alt text, or the path when there is none.
+picture-named = [picture: { $name }]
+picture-loading = [loading picture: { $name }]
+picture-failed = [picture: { $name } could not be shown]
+picture-outside-hint = Only pictures inside the vault are shown.
+picture-outside-text = [picture: { $path }] Only pictures inside the vault are shown.

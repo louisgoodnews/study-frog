@@ -89,6 +89,8 @@ fn a_missing_or_unreadable_picture_is_named_and_never_crashes_the_window() {
         h.run_steps(2);
         std::thread::sleep(std::time::Duration::from_millis(30));
     }
-    assert!(h.query_all_by_label_contains("could not be shown").count() >= 2);
+    // Both failures show their placeholder from the catalogue, with the picture's name and no crash.
+    assert!(h.query_all_by_label_contains("[picture: gone could not be shown]").count() >= 1);
+    assert!(h.query_all_by_label_contains("[picture: bad could not be shown]").count() >= 1);
     let _ = std::fs::remove_dir_all(&dir);
 }
