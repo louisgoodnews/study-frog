@@ -170,3 +170,15 @@ graph-edit-delete = Delete the selection
 graph-edit-undo = Undo
 graph-edit-select-hint = Click a node or an edge to select it. Delete removes the selection; Ctrl+Z undoes the last change.
 graph-edit-no-trigger = The graph has no trigger, so it cannot run until one is added. It can still be saved as a draft.
+
+speech-notice-ok-hint = Confirms you have read this notice.
+graph-run-branch-first-hint = Takes the first branch of the condition for this run.
+graph-run-branch-second-hint = Takes the second branch of the condition for this run.
+picture-rotate-right-hint = Saves a copy of the picture turned a quarter turn to the right. The original is kept.
+picture-rotate-left-hint = Saves a copy of the picture turned a quarter turn to the left. The original is kept.
+picture-crop-confirm-hint = Saves the chosen part as a new copy. The original is kept.
+picture-crop-cancel-hint = Ends the crop without saving anything.
+graph-edit-add-hint = Adds a node of this kind to the graph, from the source chosen beside it.
+graph-edit-add-condition-hint = Adds a condition that checks the file type chosen beside it.
+graph-edit-undo-hint = Undoes the last change to the graph. Ctrl+Z does the same.
+trash-empty-cancel-hint = Keeps the trash as it is.

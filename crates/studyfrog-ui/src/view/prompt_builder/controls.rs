@@ -13,11 +13,13 @@ pub fn show(ui: &mut egui::Ui, lang: &LangState, edit: &EditView, out: &mut Vec<
     ui.horizontal(|ui| {
         let delete = remove_selected(edit);
         let text = label(lang, "graph-edit-delete").into_owned();
-        if ui.add_enabled(delete.is_some(), egui::Button::new(text)).clicked() {
+        let hint = label(lang, "graph-edit-select-hint").into_owned();
+        if ui.add_enabled(delete.is_some(), egui::Button::new(text)).on_hover_text(hint).clicked() {
             out.extend(delete.map(send));
         }
         let text = label(lang, "graph-edit-undo").into_owned();
-        if ui.add_enabled(can_undo(&edit.history), egui::Button::new(text)).clicked() {
+        let hint = label(lang, "graph-edit-undo-hint").into_owned();
+        if ui.add_enabled(can_undo(&edit.history), egui::Button::new(text)).on_hover_text(hint).clicked() {
             out.push(send(EditMsg::Undo));
         }
     });

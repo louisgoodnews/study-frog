@@ -35,7 +35,8 @@ pub fn show(ui: &mut egui::Ui, state: &State, out: &mut Vec<Msg>) {
         }
         if let Some(name) = &file.confirm {
             let discard = label(lang, "prompt-file-discard").into_owned();
-            if ui.button(discard).clicked() {
+            let hint = label(lang, "prompt-file-unsaved").into_owned();
+            if ui.button(discard).on_hover_text(hint).clicked() {
                 out.push(send(FileMsg::Open(name.clone())));
             }
         }
