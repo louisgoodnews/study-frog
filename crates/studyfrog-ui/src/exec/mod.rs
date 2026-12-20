@@ -71,6 +71,7 @@ pub fn execute(w: &mut Worker, effect: Effect, now_ns: i64) -> Vec<Msg> {
     let msg = match effect {
         Effect::Vault(e) => return areas::vault(w, e, now_ns),
         Effect::Backup(e) => return areas::backup(w, e, now_ns),
+        Effect::Trash(e) => return crate::exec_trash::execute(w, e, now_ns),
         Effect::Import(e) => return areas::import(w, e, now_ns),
         Effect::Browse(e) => return areas::browse(w, e, now_ns),
         Effect::Editor(e) => return areas::editor(w, e, now_ns),

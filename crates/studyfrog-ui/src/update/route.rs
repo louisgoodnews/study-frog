@@ -33,7 +33,8 @@ pub(super) fn route(msg: &Msg) -> Group {
         | Msg::Explorer(_)
         | Msg::Backup(_)
         | Msg::Profile(_)
-        | Msg::Agent(_) => families_b::exam_learn_group,
+        | Msg::Agent(_)
+        | Msg::Trash(_) => families_b::exam_learn_group,
         Msg::Classroom(_)
         | Msg::Wizard(_)
         | Msg::Prompts(_)

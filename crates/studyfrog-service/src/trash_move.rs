@@ -23,6 +23,14 @@ pub fn payload_name(index: usize) -> String {
 /// Moves `target` (a file or folder, with the related items of a question) into the trash. The
 /// entry is returned; the index is refreshed so the items leave their stack and queues.
 pub fn trash_path(session: &mut VaultSession, target: &str) -> Result<TrashEntry, ServiceError> {
+    let entry = trash_unindexed(session, target)?;
+    refresh_index(session)?;
+    Ok(entry)
+}
+
+/// Moves `target` into the trash as [`trash_path`] does, but leaves the index to the caller, so a bulk
+/// delete re-reads the index once instead of once per item.
+pub fn trash_unindexed(session: &VaultSession, target: &str) -> Result<TrashEntry, ServiceError> {
     let parts = plan_parts(session, target)?;
     let base = trash_root(&session.root);
     fs::create_dir_all(&base).map_err(|e| io_err(&base, &e))?;
@@ -33,7 +41,6 @@ pub fn trash_path(session: &mut VaultSession, target: &str) -> Result<TrashEntry
         let _ = fs::remove_dir_all(&dir);
         return Err(e);
     }
-    refresh_index(session)?;
     Ok(entry)
 }
 

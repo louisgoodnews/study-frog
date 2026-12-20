@@ -17,6 +17,7 @@ pub fn sections_of(tab: SettingsTab) -> &'static [Section] {
         SettingsTab::Answers => &[answer_comparison, crate::speech_chooser::draw],
         SettingsTab::Data => &[
             crate::view::backup::draw,
+            crate::view::trash::draw,
             transfer,
             crate::view::settings_files::draw,
             crate::view::wizard::reopen,

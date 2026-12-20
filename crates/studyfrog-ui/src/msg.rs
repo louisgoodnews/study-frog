@@ -39,6 +39,8 @@ pub enum Msg {
     Profile(crate::profile_ui::ProfileMsg),
     /// A message of the backup section.
     Backup(crate::backup_ui::BackupMsg),
+    /// The trash section of the settings screen (STORY-0327).
+    Trash(crate::trash_ui::TrashMsg),
     /// A message of the diary screen.
     Diary(crate::diary_msg::DiaryMsg),
     /// A message of the performance explorer.

@@ -9,6 +9,7 @@ use studyfrog_store::reindex::reindex;
 use crate::session::{ServiceError, VaultInfo, VaultSession, vault_info};
 
 use super::item::one;
+use super::trash_items::trash_items;
 use super::types::{BulkDone, BulkEdit, Snapshot};
 
 /// Reindex the vault after a change and describe it again.
@@ -34,6 +35,9 @@ pub fn bulk_apply(
                 "there is no stack \"{folder}\""
             )));
         }
+    }
+    if matches!(edit, BulkEdit::Delete) {
+        return trash_items(session, uids);
     }
     let (mut undo, mut skipped, mut changed) = (Snapshot::default(), Vec::new(), 0);
     for uid in uids {

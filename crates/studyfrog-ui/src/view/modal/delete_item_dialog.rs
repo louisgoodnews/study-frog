@@ -12,14 +12,14 @@ pub(in super::super) fn delete_item_dialog(title: &str, ui: &mut egui::Ui, out: 
     });
     ui.add_space(8.0);
     ui.label(format!(
-        "Are you sure you want to delete \"{title}\"? This action cannot be undone."
+        "Move \"{title}\" to the trash? You can restore it from the trash for 30 days."
     ));
     ui.add_space(12.0);
     ui.horizontal(|ui| {
         let del = egui::Button::new(RichText::new("Delete").color(ui.visuals().error_fg_color));
         if ui
             .add(del)
-            .on_hover_text("Deletes it for good, after you confirm.")
+            .on_hover_text("Moves it to the trash, after you confirm.")
             .clicked()
         {
             send(out, ModalMsg::Close);

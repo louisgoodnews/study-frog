@@ -71,6 +71,8 @@ pub struct State {
     pub profiles: crate::profile_ui::ProfileState,
     /// Backing up and restoring.
     pub backup: crate::backup_ui::BackupState,
+    /// The trash of the open vault (STORY-0327).
+    pub trash: crate::trash_ui::TrashState,
     /// The teachers and subjects of the vault.
     pub subjects: crate::subjects_ui::SubjectsState,
     /// The latest reports.

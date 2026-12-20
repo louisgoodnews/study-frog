@@ -56,6 +56,8 @@ pub enum Effect {
     Agent(crate::agent_mcp_types::AgentEffect),
     /// Backup, restore and profile effects.
     Backup(EffectBackup),
+    /// The trash section: read, restore, delete for good, empty (STORY-0327).
+    Trash(crate::trash_ui::TrashEffect),
     /// Report, explorer and achievement effects.
     Reports(EffectReports),
     /// Document and link effects.

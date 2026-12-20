@@ -14,7 +14,7 @@ modules! {
     mod agent_exam; mod agent_mcp; pub mod agent_progress; mod agent_prompt_run; mod agent_prompts; mod agent_servers;
 }
 modules! {
-    mod agent_staged; mod agent_wiki; mod backup; mod bars; mod board; mod burger_menu; pub(crate) mod calendar;
+    mod agent_staged; mod agent_wiki; mod backup; mod trash; mod bars; mod board; mod burger_menu; pub(crate) mod calendar;
 }
 modules! {
     mod calendar_day; mod calendar_grid; mod calendar_header; mod calendar_reviews; mod calendar_side;

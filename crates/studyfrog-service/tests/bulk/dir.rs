@@ -102,7 +102,9 @@ pub(super) fn moving_picks_a_free_name_and_delete_removes_and_both_can_be_undone
     let gone = bulk_apply(&mut s, &[Uid(11)], &BulkEdit::Delete, NOW).unwrap();
     assert!(!d.0.join("a/two.md").exists());
     assert!(gone.info.overview.problems.is_empty());
-    bulk_undo(&mut s, &gone.undo).unwrap();
+    let entry = studyfrog_service::trash_expiry::list_trash(&d.0).unwrap();
+    assert_eq!(entry.len(), 1, "the delete moved the item into the trash");
+    studyfrog_service::trash_restore::restore_entry(&mut s, &entry[0].id).unwrap();
     assert!(read(&d, "a/two.md").contains("Body of Two"));
 }
 

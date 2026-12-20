@@ -23,7 +23,7 @@ pub enum BulkEdit {
     MoveTo(String),
     /// Add to the stack with this folder as a reference.
     AddTo(String),
-    /// Delete the files.
+    /// Move the files into the vault trash (STORY-0327).
     Delete,
 }
 

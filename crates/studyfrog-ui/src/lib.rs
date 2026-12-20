@@ -10,7 +10,7 @@ modules! {
     pub mod agent_mcp_types; pub mod agent_run; pub mod agent_types; pub mod agent_ui; pub mod app; pub mod app_settings_ui;
 }
 modules! {
-    pub mod app_shot; pub mod appearance_ui; pub mod backup_ui; pub mod browse; pub mod calendar_mode; pub mod canvas; pub mod chrome;
+    pub mod app_shot; pub mod appearance_ui; pub mod backup_ui; pub mod trash_ui; pub mod browse; pub mod calendar_mode; pub mod canvas; pub mod chrome;
 }
 modules! {
     pub mod classroom_types; pub mod classroom_ui; pub mod classroom_work_ui; pub mod cli; pub mod color_science; pub mod console_link;
@@ -121,7 +121,7 @@ modules! {
 pub use canvas::{exec as exec_canvas, types as canvas_types, ui as canvas_ui};
 
 modules! {
-    pub mod exec_agent; pub mod exec_backup; pub mod exec_diary; pub mod exec_doc;
+    pub mod exec_agent; pub mod exec_backup; pub mod exec_trash; pub mod exec_diary; pub mod exec_doc;
     pub mod exec_exam; pub mod exec_folders; pub mod exec_help; pub mod exec_homework;
     pub mod exec_import; pub mod exec_items; pub mod exec_learn; pub mod exec_library;
     pub mod exec_log; pub mod exec_mark; pub mod exec_mcp; pub mod exec_pdf;

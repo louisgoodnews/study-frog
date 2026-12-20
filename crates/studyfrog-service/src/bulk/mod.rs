@@ -5,6 +5,7 @@ mod apply;
 mod doc_edit;
 mod files;
 mod item;
+mod trash_items;
 mod types;
 mod undo;
 

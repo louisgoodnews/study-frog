@@ -75,3 +75,15 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
   not checked.
 - Tests in `crates/studyfrog-service/tests/trash/` have not been run; the question test assumes the index links from
   the question body after `???`.
+
+## Progress (AGT-205, 2026-12-20)
+
+- UI slice written, not compiled (DEC-0087): a trash section on the settings screen's Data tab (`trash_ui`,
+  `exec_trash`, `view/trash`), with the days left, restore, delete for good, and empty trash after a confirmation
+  (criterion 7). The expiry pass stays at vault open and shows nothing.
+- Item delete now moves into the trash: `bulk_apply` with `BulkEdit::Delete` calls `trash_unindexed` per item and
+  re-reads the index once (`bulk/trash_items.rs`, criterion 1). A bulk delete no longer has an undo snapshot; the
+  trash section restores it instead. The delete dialog's wording now says "trash".
+- Not done: the control protocol (the control part of criterion 8), the accessibility audit, and running the tests.
+  The trash section reads the trash when it is shown and keeps its rows until a change, so a vault switch while the
+  settings screen is open can show the previous vault's rows until the next change.

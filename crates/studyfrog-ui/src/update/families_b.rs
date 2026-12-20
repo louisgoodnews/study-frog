@@ -11,6 +11,7 @@ pub(super) fn exam_learn_group(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Learn(m) => crate::learn_editor::update(state, m),
         Msg::Explorer(m) => crate::explorer_ui::update(state, m),
         Msg::Backup(m) => crate::backup_ui::update(state, m),
+        Msg::Trash(m) => crate::trash_ui::update(state, m),
         Msg::Profile(m) => crate::profile_ui::update(state, m),
         Msg::Agent(m) => crate::agent_ui::update(state, m),
         _ => unreachable!("the router sends only this group's messages here"),
