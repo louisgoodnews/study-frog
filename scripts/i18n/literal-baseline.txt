@@ -136,7 +136,6 @@ crates/studyfrog-ui/src/view/homework_form_view/actions.rs	13
 crates/studyfrog-ui/src/view/homework_form_view/fields.rs	7
 crates/studyfrog-ui/src/view/homework_header.rs	4
 crates/studyfrog-ui/src/view/homework_marks.rs	1
-crates/studyfrog-ui/src/view/image.rs	1
 crates/studyfrog-ui/src/view/item_details/color_row.rs	2
 crates/studyfrog-ui/src/view/item_details/mod.rs	1
 crates/studyfrog-ui/src/view/item_details/tab_comments.rs	6

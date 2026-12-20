@@ -6,6 +6,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui) -> Vec<Msg> {
     let rtl = crate::view::mirror::on(state);
     crate::view::mirror::remember(ui.ctx(), rtl);
     image::set_vault_root(ui.ctx(), state.vault.as_ref().map(|v| v.root.as_str()));
+    image::set_catalogue(&state.lang);
     window_frame::frame(ui);
     navbar::draw(state, ui, &mut out);
     zen::keys(ui, &mut out);

@@ -1,0 +1,13 @@
+//! The picture placeholders of Markdown text (EPIC-093): a picture that is missing, still loading, outside the vault or
+//! unreadable. Their English text is in the `common` file of the English catalogue.
+
+use super::{KeyEntry, entry};
+
+/// Registry entries of the picture placeholders.
+pub const PICTURE: &[KeyEntry] = &[
+    entry("picture-named", "[picture: { $name }]", "picture"),
+    entry("picture-loading", "[loading picture: { $name }]", "picture"),
+    entry("picture-failed", "[picture: { $name } could not be shown]", "picture"),
+    entry("picture-outside-hint", "Only pictures inside the vault are shown.", "picture"),
+    entry("picture-outside-text", "[picture: { $path }] Only pictures inside the vault are shown.", "picture"),
+];
