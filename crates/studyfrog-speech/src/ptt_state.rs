@@ -2,6 +2,7 @@
 //! Pure: no microphone, no file, no GUI. `next` says what the button shows and which command the executor runs.
 
 use crate::choice::SpeechModel;
+use crate::stt_fault::SttFault;
 
 /// Where the button is in one hold and release.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -42,8 +43,10 @@ pub enum Finished {
     },
     /// The recording was too short to keep; nothing was transcribed.
     TooShort,
-    /// The recording or the transcription failed. Holds the message to show.
+    /// The recording failed. Holds the message to show.
     Failed(String),
+    /// The transcription failed. The UI turns the fault into its message in the interface language.
+    Speech(SttFault),
 }
 
 /// Something that happened to the button: a user action, or the result of a command.
@@ -105,5 +108,6 @@ fn from_finished(done: Finished) -> PttState {
         },
         Finished::TooShort => PttState::TooShort,
         Finished::Failed(message) => PttState::Failed(message),
+        Finished::Speech(fault) => PttState::Failed(fault.english),
     }
 }

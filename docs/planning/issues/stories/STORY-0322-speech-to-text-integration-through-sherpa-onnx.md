@@ -102,3 +102,22 @@ the runtime: sherpa-onnx as a child process. The chooser rules (`choice.rs`, STO
      needs a build to verify, so it is left for a follow-up item.
 - **Pages dry run:** `scripts/source/pages.py --dry-run` lists no page for the STORY-0322 files. It lists one page outside
   this item, `docs/src/studyfrog_i18n/registry/agent/const_AGENT.md` (from `registry/agent.rs`, c036f6fb).
+
+## Progress (2026-12-20, AGT-236, code-only pass; not built, DEC-0087)
+
+- **Criteria on `main`, checked by reading:** criteria 1 to 6 are met. The adapter is `stt_run.rs` and `stt_args.rs` (bcc7c9c8),
+  German mapping is `stt_args::language_of` (821acca2), the fallback and reported model are in `choice.rs` and
+  `Transcript`, the off-thread run is `stt_background.rs` and the worker effect, and the stub-file and clip tests are in
+  `tests/stt_adapter.rs` and `tests/stt_clip.rs`. Criterion 7 stays open (below).
+- **Done in this pass (commit in the READY entry on the forum):** the adapter's errors reach the UI as catalogue messages.
+  `SttError::Runtime` carries the exit code and the first error line (it was a string). `stt_fault.rs` maps each
+  `SttError` to a `speech-stt-*` key, its arguments and the English text. `Finished::Speech` carries that fault from the
+  worker to the UI, which resolves the key with `label_args` in `speech_choice/ptt.rs` before the button state moves.
+  The keys are in `locales/en/common.ftl` and `registry/speech.rs`. Test: `tests/stt_fault.rs`. The fake adapter in
+  `tests/ptt_common` takes a fault. The English `Display` text is unchanged, so existing assertions still hold.
+- **Open, code-only, not in this item's scope:** the answer view's own English strings (`view/run_card/parts/answer.rs`:
+  "Speech failed:", "Hold to speak", the recording and transcribing lines) and the model lines in `choice_text.rs`
+  belong to STORY-0324's view and need the catalogue passed into the run card. Recorder errors (`ptt_mic.rs`, "the recording
+  folder could not be made") and "the application folders are not known" (`speech_choice/ptt.rs`) belong to STORY-0323.
+- **Open, owner or hardware:** criterion 7 (latency of a 10-second answer on the reference machine, no budget); the German
+  clip through the app; the Parakeet run on Windows. Not decided here.

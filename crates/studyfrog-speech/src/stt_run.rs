@@ -7,7 +7,7 @@ use std::process::Command;
 
 use crate::choice::{Resolved, SpeechModel, resolve};
 use crate::lib_path::set_library_path;
-use crate::runtime_failure::{check_binary, exit_reason};
+use crate::runtime_failure::{check_binary, first_line};
 use crate::stt_args::{Language, build_args};
 use crate::stt_error::SttError;
 use crate::stt_model::{SttPaths, files_present, model_dir};
@@ -55,10 +55,10 @@ pub fn transcribe(
     set_library_path(&mut cmd, &paths.binary, &paths.lib_dir);
     let output = cmd.output().map_err(SttError::Start)?;
     if !output.status.success() {
-        return Err(SttError::Runtime(exit_reason(
-            output.status.code(),
-            &output.stderr,
-        )));
+        return Err(SttError::Runtime {
+            code: output.status.code(),
+            line: first_line(&output.stderr),
+        });
     }
     let stdout = String::from_utf8_lossy(&output.stdout);
     let text = parse_text(&stdout).ok_or(SttError::NoTranscript)?;

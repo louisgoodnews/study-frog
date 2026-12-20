@@ -59,3 +59,14 @@ reports-hints-item = { $title }: hinted { $hinted } of { $reviews }, familiarity
 reports-hints-item-new = { $title }: hinted { $hinted } of { $reviews }, no familiarity yet
 reports-hints-opened = Median answer { $answer }; the hint was opened after a median of { $hint } ({ $n } openings)
 reports-hints-opened-none = No hint has been opened in a run yet.
+# The speech-to-text failures (STORY-0322). Each key is also in registry/speech.rs with the same English text.
+speech-stt-no-model = No speech-to-text model is installed.
+speech-stt-audio-missing = The recording is missing: { $path }
+speech-stt-start-dll = A DLL the speech runtime needs was not found, so it cannot load. Its folder may not be on PATH, or the runtime is incomplete ({ $reason }).
+speech-stt-start-not-found = The speech runtime program was not found: { $reason }
+speech-stt-start-failed = The speech runtime could not start: { $reason }
+speech-stt-exit-code = The speech runtime failed (exit code { $code }): { $line }
+speech-stt-exit-code-quiet = The speech runtime failed (exit code { $code }) and printed no error text.
+speech-stt-signal = The speech runtime failed (no exit code, it was ended by a signal): { $line }
+speech-stt-signal-quiet = The speech runtime failed (no exit code, it was ended by a signal) and printed no error text.
+speech-stt-no-transcript = The speech runtime printed no transcript.

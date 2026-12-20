@@ -35,6 +35,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ### Fixed
 - Fixed: a stack's export (JSON, ZIP or Markdown) carries the pictures its items reference in `assets/`, which were left out because only the stack's own folder was collected (`EPIC-093`).
+- Fixed: a failed speech-to-text transcription shows its message in the interface language from the catalogue (`speech-stt-*` keys), not an English sentence from the adapter (`STORY-0322`).
 - Fixed: `ctl ui scroll` finds the row it names when egui also lists rows scrolled out of view: only widgets inside the window count, so a row matches once (`STORY-0330`).
 - Fixed: in a right-to-left language the setup's bottom action rows (Mock exam, Next: configure and the rest) are no longer cut off by the status bar; top and bottom panels now take the height of their contents through `mirror::within` (`BUG-0076`, `BUG-0074`).
 - Fixed: `ctl ui resize` takes effect on a window that starts maximised: the window leaves the maximised state first, and the reply is refused after 10 s if the desktop keeps it maximised (`STORY-0330`).

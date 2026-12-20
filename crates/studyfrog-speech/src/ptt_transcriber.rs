@@ -5,6 +5,7 @@ use std::path::Path;
 use crate::choice::SpeechModel;
 use crate::ptt_perform::Transcriber;
 use crate::stt_args::Language;
+use crate::stt_fault::{SttFault, fault_of};
 use crate::stt_model::SttPaths;
 use crate::stt_run::Transcript;
 
@@ -19,8 +20,8 @@ pub struct SttTranscriber {
 }
 
 impl Transcriber for SttTranscriber {
-    fn transcribe(&mut self, wav: &Path) -> Result<Transcript, String> {
+    fn transcribe(&mut self, wav: &Path) -> Result<Transcript, SttFault> {
         crate::stt_run::transcribe(&self.paths, self.chosen, self.language, wav)
-            .map_err(|e| e.to_string())
+            .map_err(|e| fault_of(&e))
     }
 }

@@ -5,6 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use crate::ptt_state::{Finished, PttCommand, PttEvent};
+use crate::stt_fault::SttFault;
 use crate::stt_run::Transcript;
 
 /// Records from the microphone: one command starts it, the next stops it.
@@ -17,8 +18,8 @@ pub trait Recorder {
 
 /// Turns a recording file into text with the chosen model or its fallback.
 pub trait Transcriber {
-    /// Transcribes the WAV file at `wav`. An error is the message to show.
-    fn transcribe(&mut self, wav: &Path) -> Result<Transcript, String>;
+    /// Transcribes the WAV file at `wav`. An error is the fault to show.
+    fn transcribe(&mut self, wav: &Path) -> Result<Transcript, SttFault>;
 }
 
 /// Runs `command` and returns the event it produces. A transcribed recording file is removed afterwards.
@@ -48,7 +49,7 @@ fn finish<R: Recorder, T: Transcriber>(recorder: &mut R, transcriber: &mut T) ->
                     model: done.model,
                     fallback: done.fallback,
                 },
-                Err(message) => Finished::Failed(message),
+                Err(fault) => Finished::Speech(fault),
             }
         }
     }

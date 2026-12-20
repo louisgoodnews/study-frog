@@ -9,6 +9,7 @@ use studyfrog_speech::ptt_mic::MicRecorder;
 use studyfrog_speech::ptt_perform::perform;
 use studyfrog_speech::ptt_state::{Finished, PttCommand, PttEvent, PttState, next};
 use studyfrog_speech::ptt_transcriber::SttTranscriber;
+use studyfrog_speech::stt_fault::SttFault;
 use studyfrog_speech::runtime_layout::stt_paths_at;
 use studyfrog_speech::stt_args::{Language, language_of};
 use studyfrog_speech::stt_model::SttPaths;
@@ -16,6 +17,7 @@ use studyfrog_speech::stt_model::SttPaths;
 use super::ptt_level::Measured;
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::run_state::{AnswerEffect, RunView};
 use crate::speech_choice::{chosen_of, in_use};
 use crate::state::State;
@@ -31,6 +33,7 @@ pub fn update(state: &mut State, event: PttEvent) -> Vec<Effect> {
     if event == PttEvent::Pressed && !ready(state) {
         return Vec::new();
     }
+    let event = localise(state, event);
     let chosen = chosen_of(&state.app);
     let Some(run) = state.rehearse.run.as_mut() else {
         return Vec::new();
@@ -45,6 +48,30 @@ pub fn update(state: &mut State, event: PttEvent) -> Vec<Effect> {
         .map(|c| Effect::Answer(AnswerEffect::Speech(c, language)))
         .into_iter()
         .collect()
+}
+
+/// Turns a transcription fault into its message in the interface language (STORY-0322). Without a catalogue the
+/// English text is kept. Other events pass through unchanged.
+fn localise(state: &State, event: PttEvent) -> PttEvent {
+    match event {
+        PttEvent::Finished(Finished::Speech(fault)) => {
+            PttEvent::Finished(Finished::Failed(fault_text(state, fault)))
+        }
+        other => other,
+    }
+}
+
+/// The message of a fault in the interface language, or its English text when no catalogue is built.
+fn fault_text(state: &State, fault: SttFault) -> String {
+    if state.lang.catalogue.is_none() {
+        return fault.english;
+    }
+    let pairs: Vec<(&str, &str)> = fault
+        .args
+        .iter()
+        .map(|(name, value)| (*name, value.as_str()))
+        .collect();
+    label_args(&state.lang, fault.key, &pairs)
 }
 
 /// The dictation language of the card on screen, from its `language` front-matter value. English when unset.
