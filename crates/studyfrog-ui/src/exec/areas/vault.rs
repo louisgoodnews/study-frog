@@ -57,6 +57,7 @@ pub fn import(w: &mut Worker, e: EffectImport, now_ns: i64) -> Vec<Msg> {
             source,
         } => exec_import::from_card_type(w, &folder, &type_id, &source, now_ns),
         EffectImport::AddImage(target) => exec_import::add_image(w, target),
+        EffectImport::EditPicture(path, turn) => exec_import::edit_picture(w, &path, turn),
         EffectImport::CreateItem {
             kind,
             title,

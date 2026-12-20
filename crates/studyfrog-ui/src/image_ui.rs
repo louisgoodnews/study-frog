@@ -2,6 +2,8 @@
 //! the end of the text. Pure.
 use crate::effect::EffectImport;
 
+use studyfrog_service::image_edit::Turn;
+
 use crate::effect::Effect;
 use crate::images::{append_line, image_markdown};
 use crate::modal::{CreateForm, Field, Modal};
@@ -70,5 +72,26 @@ pub fn added(state: &mut State, target: ImageTarget, result: Added) -> Vec<Effec
             }
         }
     }
+    Vec::new()
+}
+
+/// The user asked for a rotated copy of a vault picture; the copy is made by the effect.
+pub fn rotate_copy(path: String, turn: Turn) -> Vec<Effect> {
+    vec![Effect::Import(EffectImport::EditPicture(path, turn))]
+}
+
+/// The rotated copy was made (or it failed). Both outcomes go to the notice line; the notice holds the
+/// new vault path or the error text. Wording the notice needs the catalogue, which this layer does not have.
+pub fn rotated(state: &mut State, result: Result<String, String>) -> Vec<Effect> {
+    state.notice = Some(match result {
+        Ok(rel) => Notice {
+            kind: NoticeKind::Info,
+            text: rel,
+        },
+        Err(e) => Notice {
+            kind: NoticeKind::Error,
+            text: e,
+        },
+    });
     Vec::new()
 }

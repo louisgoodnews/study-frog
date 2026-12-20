@@ -7,8 +7,11 @@ use std::rc::Rc;
 use eframe::egui::{self, Id, TextureHandle, load::SizedTexture};
 use studyfrog_i18n::{Catalogue, t_args};
 
+use studyfrog_service::image_edit::Turn;
+
 use crate::images::image_uri;
 use crate::model::ui_language::LangState;
+use crate::msg::{Msg, MsgImport};
 use crate::picture_budget::texture_bytes;
 use crate::{picture_card, picture_load};
 
@@ -40,7 +43,7 @@ pub fn set_catalogue(lang: &LangState) {
 
 /// The placeholder text `key` with its named arguments, from the catalogue of the frame; the key itself
 /// before a catalogue is built.
-fn placeholder(key: &str, pairs: &[(&str, &str)]) -> String {
+pub(crate) fn placeholder(key: &str, pairs: &[(&str, &str)]) -> String {
     let catalogue = CATALOGUE.with(|c| c.borrow().clone());
     match catalogue {
         Some(catalogue) => t_args(&catalogue, key, pairs),
@@ -66,23 +69,37 @@ fn root_and_uri(root: Option<&str>, path: &str) -> Option<(String, String)> {
 /// The picture at `path` (relative to the vault), or its description when it cannot be shown. egui's
 /// own image widget prints a warning sign when loading fails, and the bundled fonts have no glyph for
 /// it, so the loading is handled here.
-pub fn draw_image(ui: &mut egui::Ui, alt: &str, path: &str) {
+///
+/// The response is returned so that the caller can attach a menu; a shown picture senses clicks for that.
+pub fn draw_image(ui: &mut egui::Ui, alt: &str, path: &str) -> egui::Response {
     let root = ui.ctx().data(|d| d.get_temp::<String>(root_key()));
     let name = if alt.is_empty() { path } else { alt };
     let Some((root, uri)) = root_and_uri(root.as_deref(), path) else {
-        ui.weak(placeholder("picture-named", &[("name", name)]))
+        return ui
+            .weak(placeholder("picture-named", &[("name", name)]))
             .on_hover_text(placeholder("picture-outside-hint", &[]));
-        return;
     };
     match texture_in_card(ui, &uri, &Path::new(&root).join(path)) {
         Some(texture) => {
             let image = egui::Image::from_texture(SizedTexture::from_handle(&texture))
                 .max_width(ui.available_width())
-                .alt_text(alt.to_owned());
-            ui.add(image);
+                .alt_text(alt.to_owned())
+                .sense(egui::Sense::click());
+            ui.add(image)
         }
-        None => {
-            ui.weak(placeholder("picture-failed", &[("name", name)]));
+        None => ui.weak(placeholder("picture-failed", &[("name", name)])),
+    }
+}
+
+/// The right-click menu of a vault picture: each entry queues a rotated copy of it (EPIC-094 slice 1).
+pub fn picture_menu(ui: &mut egui::Ui, path: &str, out: &mut Vec<Msg>) {
+    for (turn, key) in [
+        (Turn::Right, "picture-rotate-right"),
+        (Turn::Left, "picture-rotate-left"),
+    ] {
+        if ui.button(placeholder(key, &[])).clicked() {
+            out.push(Msg::Import(MsgImport::EditPicture(path.to_owned(), turn)));
+            ui.close();
         }
     }
 }
