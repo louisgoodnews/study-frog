@@ -24,6 +24,16 @@ pub fn achievements(w: &mut Worker, now_ns: i64) -> Msg {
     Msg::Reports(MsgReports::AchievementsChecked(result))
 }
 
+/// Read the end-of-run format suggestion of a run (STORY-0329 criterion 7).
+pub fn format_suggestion(w: &Worker, run: studyfrog_core::uid::Uid) -> Msg {
+    let result = match &w.session {
+        Some(session) => studyfrog_service::format_suggest_run::run_suggestion(&session.conn, run)
+            .map_err(|e| e.to_string()),
+        None => Err("no vault is open".to_owned()),
+    };
+    Msg::Reports(MsgReports::FormatSuggested(run, result))
+}
+
 /// Compute the reports at the current local time.
 pub fn reports(w: &Worker, now_ns: i64) -> Msg {
     let _timer = studyfrog_debugging::timed("reports", "build");

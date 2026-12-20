@@ -25,7 +25,7 @@ mod answers;
 mod stats;
 
 pub use answers::answer;
-pub use stats::{achievements, explorer, home, reports};
+pub use stats::{achievements, explorer, format_suggestion, home, reports};
 
 /// Converts a nanosecond timestamp to whole milliseconds.
 fn millis(now_ns: i64) -> i64 {

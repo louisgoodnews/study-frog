@@ -21,4 +21,7 @@ pub const SHELL: &[KeyEntry] = &[
     entry("shell-window-minimize-hint", "Minimize window", "shell"),
     entry("create-long-back-hint", "This answer is too long for a card. A question may suit it better.", "create"),
     entry("create-long-reference-hint", "This reference answer is too long for a question. A card may suit it better.", "create"),
+    entry("summary-format-suggestion", "Converted items were faster as a { $to }: median { $converted } s over { $converted-count } first tries, against median { $original } s over { $original-count } as a { $from }.", "summary"),
+    entry("summary-format-card", "card", "summary"),
+    entry("summary-format-question", "question", "summary"),
 ];

@@ -13,6 +13,9 @@ pub(super) fn canvas_group(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Reports(MsgReports::AchievementsChecked(result)) => {
             crate::achievements::checked(state, result)
         }
+        Msg::Reports(MsgReports::FormatSuggested(run, result)) => {
+            crate::run_results::suggestion_arrived(state, run, result)
+        }
         _ => unreachable!("the router sends only this group's messages here"),
     }
 }

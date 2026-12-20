@@ -54,6 +54,7 @@ pub fn reports(w: &mut Worker, e: EffectReports, now_ns: i64) -> Vec<Msg> {
         EffectReports::BuildReports => exec_run::reports(w, now_ns),
         EffectReports::Explore { scope, period } => exec_run::explorer(w, (scope, period), now_ns),
         EffectReports::CheckAchievements => exec_run::achievements(w, now_ns),
+        EffectReports::RunFormatSuggestion(run) => exec_run::format_suggestion(w, run),
     };
     vec![msg]
 }

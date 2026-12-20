@@ -92,3 +92,27 @@ pub fn rerated(state: &mut State, uid: Uid, result: Result<(), String>) -> Vec<E
         }
     }
 }
+
+/// The end-of-run format suggestion arrived. It is kept only for the run that is on screen.
+pub fn suggestion_arrived(
+    state: &mut State,
+    run_uid: Uid,
+    result: Result<Option<studyfrog_service::format_suggest_run::RunSuggestion>, String>,
+) -> Vec<Effect> {
+    let same_run = state
+        .rehearse
+        .run
+        .as_ref()
+        .is_some_and(|r| r.session.run.uid == run_uid);
+    if !same_run {
+        return Vec::new();
+    }
+    match result {
+        Ok(suggestion) => with_run(state, |mut r| {
+            r.format_suggestion = suggestion;
+            r
+        }),
+        Err(e) => set_error(state, format!("Could not read the format comparison: {e}")),
+    }
+    Vec::new()
+}

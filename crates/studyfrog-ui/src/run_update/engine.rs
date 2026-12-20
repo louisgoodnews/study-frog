@@ -76,6 +76,10 @@ pub(crate) fn act_in_place(state: &mut State, action: Action) -> Vec<Effect> {
         let mut ctx = step_context(&run.session);
         ctx.timing = rated_item.and_then(|item| rating_timing(&run, item, (dwell, judged)));
         effects.push(Effect::Rehearsal(EffectRehearsal::RecordStep { ctx, out }));
+        // After the last step is recorded, so the suggestion reads the final first try.
+        if is_over(&run) {
+            effects.push(Effect::Reports(EffectReports::RunFormatSuggestion(run.session.run.uid)));
+        }
         // Graded after the finish is recorded, so the worker reads the exam as finished.
         if is_over(&run) && crate::exam_ui::is_exam(&run) {
             effects.extend(crate::exam_ui::grade_when_ready(&mut run));

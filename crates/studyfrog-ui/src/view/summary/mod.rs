@@ -17,6 +17,7 @@ use crate::theme::palette_of;
 use crate::view::{gradient_panel, kit, summary_items};
 
 mod keys;
+mod format_line;
 mod names;
 mod tab;
 mod totals;

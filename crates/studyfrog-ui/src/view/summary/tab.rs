@@ -44,6 +44,7 @@ pub fn draw(state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>)
                 });
             });
             counts(run, ui);
+            format_line::line(state, run, ui);
             ui.weak(crate::run_time::run_line(
                 run.session.run.plan.pacing,
                 studyfrog_rehearsal::pacing::run_active_ms(&run.events),

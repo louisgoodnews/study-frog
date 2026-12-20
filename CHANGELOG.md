@@ -8,7 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
-- Added: the end-of-run format rule (within a run, a converted group that is at least 20% faster than the original, without a familiarity gap above 0.10; `studyfrog-report/src/format_suggest.rs`), not yet shown in the summary (DEC-0079, `STORY-0329`).
+- Added: the end-of-run summary suggests the other format when, within the run, the converted items were at least 20% faster to a correct first try than the items that stayed, with no familiarity gap above 0.10 (DEC-0079, `STORY-0329`).
 - Added: the creation menu suggests the other format when an answer is too long (more than 100 tokens): a long card back suggests a question, a long question reference suggests a card (DEC-0078, `STORY-0329`).
 - Changed: the layout mirrors for Arabic, Hebrew, Persian and Urdu: the sidebar moves to the right, the panels, the action rows and the top bar read from the right; the content editors keep their direction (DEC-0086, `STORY-0295`, `STORY-0296`, `STORY-0297`, `STORY-0300`).
 - Added: right-to-left text for Arabic, Hebrew, Persian and Urdu: Arabic letters take their joined forms and the line is drawn in visual order (DEC-0085). The layout itself is not mirrored yet, and typed text is not reordered (`STORY-0295`, `STORY-0296`, `STORY-0297`, `STORY-0300`).

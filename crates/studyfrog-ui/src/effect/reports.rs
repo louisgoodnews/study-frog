@@ -14,4 +14,6 @@ pub enum EffectReports {
     },
     /// Measure the achievements and remember new unlocks.
     CheckAchievements,
+    /// Suggest the other format when the run's converted items were faster in it (STORY-0329 criterion 7).
+    RunFormatSuggestion(studyfrog_core::uid::Uid),
 }

@@ -29,3 +29,8 @@ welcome-recent-hint = يفتح هذه الخزينة الأخيرة.
 # نافذة الإنشاء: ملاحظة تحت الإجابة عندما تكون طويلة على الصيغة (DEC-0078).
 create-long-back-hint = هذه الإجابة طويلة جدًا على البطاقة. قد يناسبها السؤال أكثر.
 create-long-reference-hint = هذه الإجابة المرجعية طويلة جدًا على السؤال. قد تناسبها البطاقة أكثر.
+
+# اقتراح الصيغة في نهاية الجولة (STORY-0329 criterion 7, DEC-0079).
+summary-format-suggestion = كانت العناصر المحوّلة أسرع بوصفها { $to }: الوسيط { $converted } ث على { $converted-count } محاولات أولى، مقابل الوسيط { $original } ث على { $original-count } بوصفها { $from }.
+summary-format-card = بطاقة
+summary-format-question = سؤال

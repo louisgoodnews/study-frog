@@ -69,6 +69,8 @@ pub struct RunView {
     pub speech: PttState,
     /// The read-aloud control of the card (STORY-0272).
     pub read: ReadState,
+    /// The end-of-run format suggestion, once the run is over and one is supported (STORY-0329 criterion 7).
+    pub format_suggestion: Option<studyfrog_service::format_suggest_run::RunSuggestion>,
 }
 
 /// A fresh view of a not-yet-started session.
@@ -95,6 +97,7 @@ pub fn run_view_new(session: Session, started_time: f64) -> RunView {
         choice: Default::default(),
         speech: PttState::default(),
         read: ReadState::default(),
+        format_suggestion: None,
     }
 }
 

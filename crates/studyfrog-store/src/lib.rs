@@ -29,6 +29,7 @@ pub mod format_fit;
 pub mod format_fit_presented;
 mod format_outcome;
 pub mod format_run;
+pub mod format_suggest_run;
 pub mod hash;
 pub mod home;
 pub mod homework;
