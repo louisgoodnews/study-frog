@@ -1,14 +1,13 @@
-# `open_folder`
+# `prepare`
 
 - **Kind:** function
-- **Crate:** `studyfrog_app`
-- **Source:** `src/picker.rs:36`
+- **Crate:** `studyfrog_service`
+- **Source:** `src/scripting/exec/tree/windows.rs:8`
 - **Visibility:** `pub`
 
 ## Purpose
 
-Show `dir` in the system's file manager. The program is started and left to run; a thread
-waits for it so it leaves no zombie process behind.
+Nothing is needed before the start on Windows: the tree is found from the parent processes at the kill.
 
 ## Notes
 

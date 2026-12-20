@@ -55,3 +55,33 @@ script, the `ctl` client or the MCP server cannot be used there.
 ## Open Questions
 - Named pipe or loopback TCP for the control socket on Windows, and how the token is stored there.
 - Whether a job object kill is enough for scripts that spawn detached processes.
+
+## Notes
+
+Status by criterion (AGT-257, worktree `epic-090-ipc`, 2026-12-20; code only, no build, no Windows run):
+
+- **Control protocol on Windows (criterion 1): code-complete before this work.** ADR 0017 chose loopback TCP with a
+  token; `control_socket/` binds it on Windows, `control_client.rs` and `control.json` carry the endpoint. Not changed here.
+  Needs a Windows run (`ctl state`, `--control-stdio`, window control). Open: the window and MCP HTTP tests are `cfg(unix)`
+  only, so the token path has no Windows test yet.
+- **Script timeout kills the tree (criterion 2): code-complete for the exec path, needs a Windows run.** The boundary is
+  `scripting/exec/tree.rs` with `tree/unix.rs` (process group, same calls as before) and `tree/windows.rs`
+  (`taskkill /T /F /PID`). Tests: `scripting_exec.rs` (Unix, existing) and `tests/scripting_tree_windows.rs` (Windows,
+  written, not run). The Windows test checks timed out and prompt return, not that the grandchild is gone.
+  Open: the script CLI and the script socket (`script_socket.rs`, `script_cli.rs`, `#[cfg(unix)]` in `main.rs`) are
+  still Unix-only, so a user cannot reach this path on Windows. Owner decision posted as a QUESTION.
+- **Opener (criterion 3): code-complete, needs a hand check.** `picker::open_path` (renamed from `open_folder`) uses the
+  table `picker::opener_for`: `open` on macOS, `explorer` on Windows, `xdg-open` elsewhere. Test:
+  `studyfrog-app/tests/picker_opener.rs`. The code has no separate "Open exported file" action; the same function serves
+  folders and files. Needs a hand check of "Open logs folder" on Windows and macOS.
+- **ADR for the Windows IPC choice (criterion 4): done before this work.** ADR 0017 (Accepted 2026-12-03) records the
+  loopback TCP and token choice and its security model, including the ACL caveat. No new ADR.
+
+Build versus buy (P10): no dependency added.
+- Process tree kill on Windows. Job objects need Win32 calls, which are `unsafe` (forbidden, P9) unless a crate such as
+  `windows-sys` is used. Chosen: `taskkill /T /F`, standard library only. Cost: it finds children only through live
+  parent links, so a detached process whose parent has already exited is not killed. If the Windows run shows such
+  orphans, the job object route needs an ADR.
+- Opener: standard library `Command`, as before.
+
+Open for the Windows run: criteria 1 to 3 as above; orphaned detached processes after `taskkill`.

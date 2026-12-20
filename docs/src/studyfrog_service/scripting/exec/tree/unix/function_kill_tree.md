@@ -1,13 +1,13 @@
-# `kill_all`
+# `kill_tree`
 
 - **Kind:** function
 - **Crate:** `studyfrog_service`
-- **Source:** `src/scripting/exec/process.rs:12`
-- **Visibility:** private
+- **Source:** `src/scripting/exec/tree/unix.rs:11`
+- **Visibility:** `pub`
 
 ## Purpose
 
-Kill the child and, on Unix, the process group it leads (programs it started).
+Kill the process group the child leads, then the child itself.
 
 ## Notes
 

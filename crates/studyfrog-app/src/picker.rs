@@ -1,5 +1,5 @@
 //! The native "choose a folder" and "choose a file" dialogs, through the desktop portal (no GTK needed), and
-//! the system program that shows a folder in the file manager.
+//! the system program that opens a folder or a file (one table per operating system).
 
 use std::path::PathBuf;
 
@@ -19,24 +19,28 @@ pub fn pick_folder() -> Option<PathBuf> {
         .pick_folder()
 }
 
-/// The system's program that shows a folder: `xdg-open` on Linux and the BSDs, `open` on macOS,
+/// The system's program that opens a folder or a file: `xdg-open` on Linux and the BSDs, `open` on macOS,
 /// `explorer` on Windows.
 pub fn opener_program() -> &'static str {
-    if cfg!(target_os = "macos") {
-        "open"
-    } else if cfg!(windows) {
-        "explorer"
-    } else {
-        "xdg-open"
+    opener_for(std::env::consts::OS)
+}
+
+/// The opener for an operating system named as `std::env::consts::OS` names it. Kept apart from
+/// [`opener_program`] so every row of the table can be tested on any platform.
+pub fn opener_for(os: &str) -> &'static str {
+    match os {
+        "macos" => "open",
+        "windows" => "explorer",
+        _ => "xdg-open",
     }
 }
 
-/// Show `dir` in the system's file manager. The program is started and left to run; a thread
-/// waits for it so it leaves no zombie process behind.
-pub fn open_folder(dir: &std::path::Path) -> Result<(), String> {
+/// Open `path` (a folder or an exported file) with the system's program. The program is started and
+/// left to run; a thread waits for it so it leaves no zombie process behind.
+pub fn open_path(path: &std::path::Path) -> Result<(), String> {
     let program = opener_program();
     let mut child = std::process::Command::new(program)
-        .arg(dir)
+        .arg(path)
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
