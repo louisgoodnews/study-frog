@@ -89,8 +89,15 @@ fn clicking_a_wikilink_opens_the_target_or_says_there_is_none() {
     let fx = apply(&mut m, Msg::Editor(MsgEditor::OpenLink("beta".into())));
     run_to_idle(&mut m, &mut w, fx);
     let e = m.state.editor.as_ref().unwrap();
+    // A card has two sides and a hint area (STORY-0326, DEC-0056); the hint is not a side.
+    let sides = e
+        .form
+        .fields
+        .iter()
+        .filter(|f| f.label == "Front" || f.label == "Back")
+        .count();
     assert_eq!(
-        (e.uid, e.form.fields.len()),
+        (e.uid, sides),
         (Uid(0xB), 2),
         "Beta is a card with two sides"
     );
