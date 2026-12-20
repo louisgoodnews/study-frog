@@ -7,7 +7,8 @@
 
 ## Purpose
 
-[`enter`] applied in place.
+The Canvas screen was opened, applied in place. A layout that has not been saved yet is saved again;
+otherwise the stack used last is loaded.
 
 ## Notes
 

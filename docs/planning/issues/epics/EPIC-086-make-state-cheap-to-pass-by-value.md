@@ -58,6 +58,31 @@ Re-measured on 2026-12-14 with a temporary probe (`size_of_val` of `State::defau
 before. Every boxed field is 8 B; `reports` 744 B, `library` 624 B and `diary` 608 B are the largest unboxed fields. The
 Windows debug stack run (BUG-0064's check) and the hot-path timings are not done, so the epic stays open.
 
+## Criteria status (2026-12-20, AGT-233, code-only pass)
+
+Checked by reading the code on main, not by a build (DEC-0087: no build before the wave).
+
+- [x] **Decision record.** DEC-0050 chooses boxing with measured trade-offs (commit `8ce9c634`). Its status is still
+  `proposed` for owner review. Its option 2 (`&mut State`) is now the route the update groups use, so DEC-0050 is partly
+  superseded in practice; the owner should accept it or add a superseding record.
+- [ ] **State small enough for a 1 MB debug stack on Windows.** Open. The last evidence is the owner's screen check on the
+  1 MB stack on 2026-12-05 (BUG-0064), taken before the boxing steps. The size (8096 B, measured 2026-12-14) is not
+  re-measured, and no Windows debug first-frame run on current main has been done.
+- [x] **Interim 4 MB stack removed.** `.cargo/config.toml` is gone from main, removed by `249b31f8` on the owner's
+  decision (2026-12-05). That came before criterion 2 was verified on current code.
+- [ ] **BUG-0064 closed with a resolution that cites the measurements.** Partly. BUG-0064 is closed (`fixed`, `249b31f8`),
+  but its resolution cites the owner's screen checks, not the State size measurements, and its body still says
+  "Real fix (to do)". Left for the coordinator to reconcile, since planning status files are not edited here.
+- [ ] **Hot paths measured before and after.** Open. Needs a timed release build in a build wave; not code-only.
+
+Code work in this pass (`8fcf3090`): the by-value `State` wrappers that had no callers are removed: Canvas `enter`, setup
+`refresh_preview` and `start_setup`, `navigate`, the Exit `update`, the bulk library `update` and the notification `push`.
+Their in-place versions stay. After this, only `update(State, Msg)` in `update.rs` takes `State` by value, besides the
+group functions that already take `&mut State`. Behaviour is unchanged. Not built and not tested here.
+
+Left for later: `update(State, Msg)` moves the whole State once per message. Changing it to `&mut State` changes a
+signature used by the app and the tests, so it needs a build to check.
+
 ## Resolution
 
 When closed: what was delivered. When dropped: why the work is no longer wanted.

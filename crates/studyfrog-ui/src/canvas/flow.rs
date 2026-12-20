@@ -13,15 +13,8 @@ use crate::notify;
 use crate::notify_types::NotifyTarget;
 use crate::state::{NoticeKind, Screen, State};
 
-/// The Canvas screen was opened. A layout that has not been saved yet is saved again; otherwise the stack used
-/// last is loaded.
-pub fn enter(state: State) -> (State, Vec<Effect>) {
-    let mut state = state;
-    let fx = enter_in_place(&mut state);
-    (state, fx)
-}
-
-/// [`enter`] applied in place.
+/// The Canvas screen was opened, applied in place. A layout that has not been saved yet is saved again;
+/// otherwise the stack used last is loaded.
 pub(crate) fn enter_in_place(state: &mut State) -> Vec<Effect> {
     match state
         .canvas

@@ -7,7 +7,8 @@
 
 ## Purpose
 
-[`navigate`] applied in place. Leaving with unsaved work waits for the save first.
+Go to `screen` if allowed, asking for whatever data it shows, applied in place. Leaving with unsaved
+work waits for the save first.
 
 ## Notes
 
