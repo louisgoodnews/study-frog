@@ -21,18 +21,7 @@ pub fn render_app_settings(s: &AppSettings) -> String {
             answer_engine_name(s.answer_engine)
         ));
     }
-    for (key, value) in [
-        ("reading_fast_percent", s.reading.fast_percent),
-        ("reading_slow_percent", s.reading.slow_percent),
-        ("reading_min_words", s.reading.min_words),
-    ] {
-        if let Some(v) = value {
-            out.push_str(&format!("{key} = {v}\n"));
-        }
-    }
-    if let Some(w) = s.reading_wpm {
-        out.push_str(&format!("reading_wpm = {w}\n"));
-    }
+    out.push_str(&reading_lines(s));
     if s.views_untracked {
         out.push_str("track_views = false\n");
     }
@@ -70,6 +59,24 @@ pub fn render_app_settings(s: &AppSettings) -> String {
             toml_string(&b.stack),
             b.best_ms
         ));
+    }
+    out
+}
+
+/// The reading settings that are set: the three percentages and minimum words, and the words per minute.
+fn reading_lines(s: &AppSettings) -> String {
+    let mut out = String::new();
+    for (key, value) in [
+        ("reading_fast_percent", s.reading.fast_percent),
+        ("reading_slow_percent", s.reading.slow_percent),
+        ("reading_min_words", s.reading.min_words),
+    ] {
+        if let Some(v) = value {
+            out.push_str(&format!("{key} = {v}\n"));
+        }
+    }
+    if let Some(w) = s.reading_wpm {
+        out.push_str(&format!("reading_wpm = {w}\n"));
     }
     out
 }

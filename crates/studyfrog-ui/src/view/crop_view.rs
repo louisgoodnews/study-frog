@@ -68,12 +68,12 @@ pub fn drag_area(
     edit: &CropEdit,
     out: &mut Vec<Msg>,
 ) {
-    let id = ui.id().with("studyfrog-crop-drag");
+    let id = ui.scope_id().with("studyfrog-crop-drag");
     let response = ui.interact(shown, id, Sense::drag());
-    if response.drag_started() {
-        if let Some(start) = response.interact_pointer_pos() {
-            ui.data_mut(|d| d.insert_temp::<Pos2>(id, start));
-        }
+    if response.drag_started()
+        && let Some(start) = response.interact_pointer_pos()
+    {
+        ui.data_mut(|d| d.insert_temp::<Pos2>(id, start));
     }
     if response.dragged() {
         let start = ui.data(|d| d.get_temp::<Pos2>(id));
@@ -99,7 +99,7 @@ fn draw_rect(ui: &egui::Ui, shown: Rect, pixels: [u32; 2], rect: Option<CropBox>
 /// has given a rectangle.
 pub fn buttons(ui: &egui::Ui, shown: Rect, edit: &CropEdit, out: &mut Vec<Msg>) {
     let origin = shown.left_bottom() + vec2(0.0, 4.0);
-    egui::Area::new(Id::new("studyfrog-crop-bar"))
+    egui::Area::new(Id::unique("studyfrog-crop-bar"))
         .order(egui::Order::Foreground)
         .fixed_pos(origin)
         .show(ui.ctx(), |ui| {

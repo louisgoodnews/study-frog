@@ -38,6 +38,7 @@ fn age(record: &mut Option<VerifiedRecord>) {
 }
 
 /// Lets the clock move past the change time, so a later write certainly changes it.
+#[allow(clippy::disallowed_methods)] // a test waits on the file clock on purpose
 fn tick() {
     std::thread::sleep(Duration::from_millis(50));
 }

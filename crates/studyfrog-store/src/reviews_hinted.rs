@@ -27,10 +27,11 @@ pub fn load_hinted_in(
     rows.map(|at| at.map(UnixMs).map_err(sql_err)).collect()
 }
 
+/// Hinted review times keyed by item and stack, oldest first.
+pub type HintedByStack = HashMap<(Uid, Uid), Vec<UnixMs>>;
+
 /// The times of the hinted reviews of every item, by item and stack, oldest first.
-pub fn load_hinted_by_stack(
-    conn: &Connection,
-) -> Result<HashMap<(Uid, Uid), Vec<UnixMs>>, StoreError> {
+pub fn load_hinted_by_stack(conn: &Connection) -> Result<HintedByStack, StoreError> {
     let mut stmt = conn
         .prepare(
             "SELECT item_uid, stack_uid, at_ms FROM review WHERE hinted = 1 ORDER BY at_ms, id",

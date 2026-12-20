@@ -60,13 +60,12 @@ pub fn shape(text: &str) -> String {
         let after = neighbour(&chars, i, false);
         if c == LAM
             && let Some(j) = after
+            && let Some((_, iso, fin)) = LAM_ALEFS.iter().find(|(a, _, _)| *a == chars[j])
         {
-            if let Some((_, iso, fin)) = LAM_ALEFS.iter().find(|(a, _, _)| *a == chars[j]) {
-                let back = before.is_some_and(joins_forward);
-                out.push(char::from_u32(if back { *fin } else { *iso }).unwrap_or(c));
-                i = j + 1;
-                continue;
-            }
+            let back = before.is_some_and(joins_forward);
+            out.push(char::from_u32(if back { *fin } else { *iso }).unwrap_or(c));
+            i = j + 1;
+            continue;
         }
         let back = before.is_some_and(joins_forward) && joins_back(c);
         let fwd = joins_forward(c) && after.is_some_and(|j| joins_back(chars[j]));

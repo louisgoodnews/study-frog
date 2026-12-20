@@ -72,8 +72,7 @@ pub(super) fn scroll(
     ctx: &egui::Context,
     p: &mut UiPending,
     frame: &egui::accesskit::TreeUpdate,
-    label: &str,
-    points: i32,
+    (label, points): (&str, i32),
     now: u64,
 ) -> Next {
     if let Some(done) = p.acted.take() {

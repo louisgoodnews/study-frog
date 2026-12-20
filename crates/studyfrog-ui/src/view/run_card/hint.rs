@@ -55,7 +55,7 @@ pub(super) fn collapsible(run: &RunView, lang: &LangState, ui: &mut egui::Ui, ou
 
 /// The parsed hint of `uid`, from the egui memory when the text has not changed.
 fn cached_blocks(ui: &egui::Ui, uid: Uid, text: &str) -> Cached {
-    let key = egui::Id::new(("rehearsal-hint-blocks", uid));
+    let key = egui::Id::unique(("rehearsal-hint-blocks", uid));
     if let Some(hit) = ui
         .data(|d| d.get_temp::<Cached>(key))
         .filter(|c| c.0 == text)

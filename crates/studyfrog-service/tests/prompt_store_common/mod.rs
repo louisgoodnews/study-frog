@@ -11,6 +11,7 @@ use studyfrog_service::session::ServiceError;
 
 #[path = "../prompt_compile_common/mod.rs"]
 mod compile;
+#[allow(unused_imports)] // each test binary uses a different subset of these helpers
 pub use compile::{blank, edge, graph, no_pick, node};
 
 /// A folder under the system temporary folder, named for the test, removed when the value is dropped.

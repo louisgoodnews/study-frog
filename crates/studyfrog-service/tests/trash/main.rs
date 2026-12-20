@@ -52,6 +52,7 @@ pub fn note(id: &str, title: &str, body: &str) -> String {
 }
 
 #[test]
+/// Deleting moves an item into the trash, and the item is hidden from the library.
 pub fn test_delete_moves_into_trash_and_hides_the_item() {
     let (d, mut s) = setup(
         "delete",
@@ -69,6 +70,7 @@ pub fn test_delete_moves_into_trash_and_hides_the_item() {
 }
 
 #[test]
+/// Emptying the trash deletes every entry in it.
 pub fn test_empty_trash_deletes_every_entry() {
     let (d, mut s) = setup(
         "empty",
@@ -85,6 +87,7 @@ pub fn test_empty_trash_deletes_every_entry() {
 }
 
 #[test]
+/// Expiry deletes only the trash entries older than thirty days.
 pub fn test_expiry_deletes_only_entries_older_than_thirty_days() {
     let (d, mut s) = setup(
         "expiry",
