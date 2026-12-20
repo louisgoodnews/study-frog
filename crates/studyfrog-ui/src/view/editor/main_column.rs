@@ -1,7 +1,12 @@
 use super::*;
 
 /// Draws the main column of the editor: the headline, the title field, and one Markdown editor card for each field.
-pub(in super::super) fn main_column(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn main_column(
+    state: &State,
+    e: &Editor,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     headline(e, ui);
     let title = ui.label(RichText::new("Title").color(palette_of(ui).text_weak));
     let mut text = e.form.title.clone();
@@ -23,9 +28,10 @@ pub(in super::super) fn main_column(e: &Editor, ui: &mut egui::Ui, out: &mut Vec
         // Each prompt or reference field is one redesign card; the text it returns is saved as before.
         let mut edited = None;
         home_hero::card(ui, |ui| {
+            let label = crate::model::ui_language::label(&state.lang, f.label);
             edited = md_editor(
                 ui,
-                f.label,
+                &label,
                 &f.text,
                 (f.rows, start),
                 Some(ImageTarget::Item(i)),

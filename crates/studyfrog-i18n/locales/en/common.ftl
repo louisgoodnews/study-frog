@@ -5,3 +5,4 @@ common-cancel = Cancel
 common-greeting = Hello, { $name }!
 settings-language-title = Language
 settings-language-auto = Follow the system language
+common-hint-label = Hint (optional, Markdown)

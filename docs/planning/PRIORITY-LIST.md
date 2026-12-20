@@ -35,7 +35,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 27 | [STORY-0302](issues/stories/STORY-0302-localize-studyfrog-into-chinese-traditional.md) | Localize StudyFrog into Chinese (Traditional) | story | medium | - | backlog | - |
 | 28 | [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) | Localize StudyFrog into Japanese | story | medium | - | backlog | - |
 | 29 | [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) | Localize StudyFrog into Korean | story | medium | - | backlog | - |
-| 30 | [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) | Hint field on cards and questions, shown in a collapsible during rehearsal and recorded | story | medium | - | backlog | - |
+| 30 | [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) | Hint field on cards and questions, shown in a collapsible during rehearsal and recorded | story | medium | - | in-progress | - |
 | 31 | [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) | Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand | story | medium | - | backlog | - |
 | 32 | [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) | Convert a card into a question and a question into a card during a rehearsal, and report on format fit | story | medium | - | in-progress | - |
 | 33 | [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) | Redesign the StudyFrog icon and favicon as a kawaii desert rain frog | story | medium | - | backlog | - |

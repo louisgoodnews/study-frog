@@ -2,7 +2,7 @@
 id: STORY-0326
 type: story
 title: "Hint field on cards and questions, shown in a collapsible during rehearsal and recorded"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 epic: null
@@ -74,6 +74,11 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
 ## Notes
 
 - Requested by the owner on 2026-12-09.
+- 2026-12-20 (AGT-203, slice 1): the hint is stored as a `hint` block in the extra front-matter, read and written
+  by `studyfrog-md/src/hint.rs` (the same pattern as comments); a blank hint writes no key, so unhinted files are
+  unchanged. The edit dialog has a third area, labelled through the catalogue (`common-hint-label`). Criteria 1 and 2
+  are done at the file and edit level. Not done yet: the create dialog, core `Card`/`Question` fields, rehearsal,
+  rating, familiarity, reports and the control protocol. Not built or tested (DEC-0087).
 - Scope: cards (`Card`) and questions (`Question`) in `studyfrog-core` `items.rs`; notes are out of scope unless the
   owner says otherwise. Cloze hints (`{{c1::answer::hint}}`, EPIC-035) are a separate, inline mechanism and stay
   as they are.

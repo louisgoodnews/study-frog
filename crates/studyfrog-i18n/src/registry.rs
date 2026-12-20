@@ -38,6 +38,7 @@ const COMMON: &[KeyEntry] = &[
     entry("common-ok", "OK", "common"),
     entry("common-cancel", "Cancel", "common"),
     entry("common-greeting", "Hello, { $name }!", "common"),
+    entry("common-hint-label", "Hint (optional, Markdown)", "common"),
     entry("settings-language-title", "Language", "common"),
     entry(
         "settings-language-auto",

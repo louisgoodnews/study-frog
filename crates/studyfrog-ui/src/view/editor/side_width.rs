@@ -33,7 +33,7 @@ pub(in super::super) fn page(state: &State, e: &Editor, ui: &mut egui::Ui, out: 
         ui.allocate_ui_with_layout(egui::vec2(total - side - 12.0, height), down, |ui| {
             egui::ScrollArea::vertical()
                 .id_salt("main")
-                .show(ui, |ui| main_column(e, ui, out));
+                .show(ui, |ui| main_column(state, e, ui, out));
         });
         ui.allocate_ui_with_layout(egui::vec2(side, height), down, |ui| {
             // The column is `side` wide: without this bound the row offers the rest of the window, and the

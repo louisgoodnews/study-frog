@@ -65,6 +65,11 @@ pub fn apply_form(doc: &Doc, form: &EditForm) -> Result<Doc, String> {
             (d.meta.title, d.meta.tags, d.body) = (form.title.clone(), tags, text(form, 0));
         }
     }
+    let out = if matches!(out, Doc::Card(_) | Doc::Question(_)) {
+        studyfrog_md::hint::with_hint(&out, &text(form, 2)) // STORY-0326: the hint area is the third
+    } else {
+        out
+    };
     let out = with_extra(&out, "priority", form.priority.map(priority_name));
     let out = with_extra(&out, "difficulty", form.difficulty.map(difficulty_name));
     let out = with_references(&out, &form.referenced_by);

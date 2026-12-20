@@ -28,6 +28,7 @@ mod highlight_generic;
 pub mod highlight_langs;
 mod highlight_words;
 mod highlight_words_c;
+pub mod hint;
 pub mod hue;
 pub mod inline_cards;
 pub mod inline_extract;
