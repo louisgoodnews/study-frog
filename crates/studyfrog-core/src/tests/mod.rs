@@ -12,5 +12,7 @@ mod diary;
 mod exam;
 mod library;
 mod plan;
+mod prompt_graph;
+mod prompt_graph_refs;
 mod review;
 mod run;
