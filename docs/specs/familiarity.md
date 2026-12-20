@@ -27,6 +27,7 @@ time order (events at the same instant are ordered by kind and size, so the resu
 | Rating **Good** | `F += 0.30 * (1 - F) * s * m` |
 | Rating **Hard** | `F -= 0.25 * F` |
 | Rating **Again** | `F -= 0.50 * F` |
+| **Hint opened** on the rated item (after the rating step; STORY-0326, DEC-0057) | `F -= 0.25 * F` (`loss_hint`), applied after the rating's own change. Not applied yet: the hint does not reach familiarity until the run records it (STORY-0326 criterion 10, open) |
 | **View** of the item page (no rating) | `F += 0.02 * (1 - F) * s_v` |
 | **Edit** | no change: the value neither rises nor falls faster (the fall is exponential, so there is no clock to restart); the event is kept so that a different fall can use it |
 
@@ -65,7 +66,7 @@ derived, never stored.
 
 ## 7. Constants
 All constants live in one record (`FamParams`) with these defaults, so calibration changes data, not code:
-gains 0.45 and 0.30, losses 0.25 and 0.50, view gain 0.02, half-life 365 days, speed bounds 0.5 and 1.5, view bounds 0.25 and
+gains 0.45 and 0.30, losses 0.25 and 0.50, hint loss 0.25 (`loss_hint`, below `loss_again`; DEC-0091), view gain 0.02, half-life 365 days, speed bounds 0.5 and 1.5, view bounds 0.25 and
 1.5, note cap 0.8, mark factors 1.1 and 0.8, confidence 5 ratings and 10 views.
 
 ## 8. Worked examples

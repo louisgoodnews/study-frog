@@ -35,6 +35,15 @@ pub fn rating_value(rating: Rating) -> u8 {
     rating as u8
 }
 
+/// The rating saved when the item's hint was opened: one step lower, and Again stays Again (DEC-0056).
+pub fn after_hint(rating: Rating) -> Rating {
+    match rating {
+        Rating::Easy => Rating::Good,
+        Rating::Good => Rating::Hard,
+        Rating::Hard | Rating::Again => Rating::Again,
+    }
+}
+
 /// Inverse of [`rating_value`]; `None` for anything outside 1 to 4.
 pub fn rating_from_value(value: u8) -> Option<Rating> {
     match value {

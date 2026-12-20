@@ -15,6 +15,8 @@ pub struct FamParams {
     pub loss_hard: f32,
     /// Share of the value an Again rating takes away.
     pub loss_again: f32,
+    /// Share taken off after a rating whose hint was opened, on top of the lowered rating (DEC-0057). Below `loss_again`.
+    pub loss_hint: f32,
     /// Share of the gap a counted view closes (before speed).
     pub view_gain: f32,
     /// Days without contact in which the value halves.
@@ -47,6 +49,7 @@ pub fn fam_params_default() -> FamParams {
         gain_good: 0.30,
         loss_hard: 0.25,
         loss_again: 0.50,
+        loss_hint: 0.25,
         view_gain: 0.02,
         half_life_days: 365.0,
         gap_factor: 0.0,

@@ -99,3 +99,15 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
   buttons, run review, report screens), the control protocol. This is large: split into tasks when it moves to
   `ready` (for example: item field and store; rehearsal collapsible, event and lowered rating; familiarity penalty;
   reports).
+- 2026-12-20 (AGT-215, slice 3, rules only; not built or tested, DEC-0087): the rules are in place and the rest is
+  wiring. Done at the rule level: the `hint_opened` event kind (`EventKind::HintOpened`, studyfrog-core `event.rs`, and
+  the spec's event table); criterion 6, `after_hint`, the one-step lowering of DEC-0056 (studyfrog-core `review.rs`,
+  unit test in `tests/review.rs`); and criterion 10's constant, `FamParams.loss_hint` = 0.25 (DEC-0091,
+  `docs/specs/familiarity.md` section 7). Remaining criteria, in order: 3 (the rehearsal collapsible, closed at the
+  start), 4 (no collapsible without a hint), 5 (the engine input that opens a hint and records the event once per
+  step), 6 (wiring: the rating write path stores the lowered rating), 7 (the button labels), 8 (the automatic-rating
+  case), 9 (the run review), 10 (the penalty in the familiarity fold, the `FamEvent` change and the validation cases),
+  11 to 13 (the retention, familiarity and answer-time reports), 14 (the bench reruns), 15 (the control protocol) and
+  16 (the catalogue strings and the accessibility audit). Open question before criterion 5 reaches exam runs: an exam
+  takes only written answers (`exam.rs`), and no decision records whether a hint is offered there; this needs a
+  RESEARCH entry first.

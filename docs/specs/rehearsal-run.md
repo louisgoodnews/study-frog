@@ -64,6 +64,7 @@ All events carry `run_id`, `item_id`, `t_ms` (monotonic ms since run start) and 
 | `ItemFlipped` | answer revealed; latency = time-to-flip |
 | `AnswerSubmitted` | free text submitted; latency = time-to-answer; text stored |
 | `ItemRated` | Again/Hard/Good/Easy chosen (feeds SRS) |
+| `HintOpened` | the item's hint was opened (STORY-0326); the saved rating is one step lower (DEC-0056) |
 | `RunPaused` / `RunResumed` | paused time is excluded from latency |
 | `TimeUp` | a countdown ran out; carries the item on screen, if any; followed by `RunFinished` |
 | `RunFinished` | normal end; `RunAborted` for early exit |

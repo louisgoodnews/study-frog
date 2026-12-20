@@ -27,6 +27,8 @@ pub enum EventKind {
     ItemRated(Rating),
     /// The user marked how hard the item on screen is (the last mark before leaving it counts).
     ItemMarked(Difficulty),
+    /// The hint of the item on screen was opened (STORY-0326).
+    HintOpened,
     /// Run paused.
     RunPaused,
     /// Run resumed.
@@ -86,6 +88,7 @@ pub fn event_name(kind: &EventKind) -> &'static str {
         EventKind::AnswerSubmitted(_) => "answer_submitted",
         EventKind::ItemRated(_) => "item_rated",
         EventKind::ItemMarked(_) => "item_marked",
+        EventKind::HintOpened => "hint_opened",
         EventKind::RunPaused => "run_paused",
         EventKind::RunResumed => "run_resumed",
         EventKind::TimeUp => "time_up",
@@ -104,6 +107,7 @@ pub fn is_item_event(kind: &EventKind) -> bool {
             | EventKind::AnswerSubmitted(_)
             | EventKind::ItemRated(_)
             | EventKind::ItemMarked(_)
+            | EventKind::HintOpened
     )
 }
 
@@ -131,6 +135,7 @@ pub fn event_from_parts(name: &str, payload: Option<&str>) -> Option<EventKind> 
             .and_then(rating_from_value)
             .map(EventKind::ItemRated),
         ("item_marked", Some(v)) => difficulty_from_name(v).map(EventKind::ItemMarked),
+        ("hint_opened", None) => Some(EventKind::HintOpened),
         ("run_paused", None) => Some(EventKind::RunPaused),
         ("run_resumed", None) => Some(EventKind::RunResumed),
         ("time_up", None) => Some(EventKind::TimeUp),
