@@ -35,6 +35,7 @@ fn help_model(editing: bool) -> Model {
 /// The width of a labelled widget in a window `width` points wide, after one frame of the Help screen.
 fn width_of(m: Model, label: &str, width: f32) -> f32 {
     let mut h = egui_kittest::Harness::builder()
+        .allow_missing_glyphs()
         .with_size(eframe::egui::vec2(width, 720.0))
         .build_ui_state(
             |ui, state: &mut studyfrog_ui::state::State| {
