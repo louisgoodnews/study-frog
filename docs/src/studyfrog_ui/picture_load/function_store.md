@@ -1,13 +1,15 @@
-# `reader`
+# `store`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/picture_load.rs:22`
+- **Source:** `src/picture_load.rs:115`
 - **Visibility:** private
 
 ## Purpose
 
-Open the picture at `file` as an image reader, with its format guessed from the content.
+Upload a finished decode and keep it in the cache: a texture when it has pixels, a miss when it has none.
+The entries the cache drops are released after the context lock is free, since a texture frees itself
+through the context.
 
 ## Notes
 

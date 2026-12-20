@@ -1,14 +1,13 @@
-# `texture_in_card`
+# `run`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/view/image.rs:53`
+- **Source:** `src/picture_worker.rs:58`
 - **Visibility:** private
 
 ## Purpose
 
-The texture of the vault picture at `file` under `uri`, or `None` when it cannot be shown: unreadable,
-refused by the size budget, or past the budget of the card being drawn (DEC-0102).
+The worker's loop: decode each job in turn, send the result back and ask the window to repaint.
 
 ## Notes
 

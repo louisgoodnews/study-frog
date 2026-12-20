@@ -1,14 +1,13 @@
-# `decode`
+# `reader`
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/picture_load.rs:28`
+- **Source:** `src/picture_decode.rs:14`
 - **Visibility:** private
 
 ## Purpose
 
-Decode the picture at `file` scaled to the size rule. `None` when it cannot be read, is not a picture,
-or its header declares more pixels than the budget allows; a refused picture is never decoded.
+Open the picture at `file` as an image reader, with its format guessed from the content.
 
 ## Notes
 

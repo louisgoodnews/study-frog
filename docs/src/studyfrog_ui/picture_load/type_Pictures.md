@@ -2,7 +2,7 @@
 
 - **Kind:** type
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/picture_load.rs:14`
+- **Source:** `src/picture_load.rs:28`
 - **Visibility:** `pub`
 
 ## Purpose

@@ -2,14 +2,13 @@
 
 - **Kind:** function
 - **Crate:** `studyfrog_ui`
-- **Source:** `src/picture_load.rs:49`
+- **Source:** `src/picture_load.rs:55`
 - **Visibility:** `pub`
 
 ## Purpose
 
-The texture of the picture at `file`, drawn under `uri`: from the cache when it is held, otherwise
-decoded and uploaded. The decoded copy is moved into the upload and dropped there, so only the GPU
-texture stays. `None` when the picture cannot be shown.
+The picture at `file` under `uri` as this frame shows it. Finished decodes are uploaded first; then the
+cache decides: a texture or a miss is shown as it is, and a picture that is neither is queued on the worker.
 
 ## Notes
 

@@ -4,16 +4,17 @@ use std::cell::RefCell;
 use std::path::Path;
 use std::rc::Rc;
 
-use eframe::egui::{self, Id, TextureHandle, load::SizedTexture};
+use eframe::egui::{self, Id, load::SizedTexture};
 use studyfrog_i18n::{Catalogue, t_args};
 
 use studyfrog_service::image_edit::Turn;
 
 use crate::images::image_uri;
 use crate::model::ui_language::LangState;
-use crate::msg::{Msg, MsgImport};
 use crate::picture_budget::texture_bytes;
-use crate::{picture_card, picture_load};
+use crate::msg::{Msg, MsgImport};
+use crate::picture_card;
+use crate::picture_load::{self, Picture};
 
 thread_local! {
     /// The catalogue of the frame being drawn, for the placeholder texts; `None` until one is built.
@@ -43,7 +44,7 @@ pub fn set_catalogue(lang: &LangState) {
 
 /// The placeholder text `key` with its named arguments, from the catalogue of the frame; the key itself
 /// before a catalogue is built.
-pub(crate) fn placeholder(key: &str, pairs: &[(&str, &str)]) -> String {
+fn placeholder(key: &str, pairs: &[(&str, &str)]) -> String {
     let catalogue = CATALOGUE.with(|c| c.borrow().clone());
     match catalogue {
         Some(catalogue) => t_args(&catalogue, key, pairs),
@@ -51,12 +52,20 @@ pub(crate) fn placeholder(key: &str, pairs: &[(&str, &str)]) -> String {
     }
 }
 
-/// The texture of the vault picture at `file` under `uri`, or `None` when it cannot be shown: unreadable,
-/// refused by the size budget, or past the budget of the card being drawn (DEC-0102).
-fn texture_in_card(ui: &egui::Ui, uri: &str, file: &Path) -> Option<TextureHandle> {
-    let texture = picture_load::load(ui.ctx(), uri, file)?;
-    let [w, h] = texture.size();
-    picture_card::admit(ui.ctx(), uri, texture_bytes(w, h)).then_some(texture)
+/// The picture at `file` under `uri` as the card shows it: a texture that is ready and fits the budget of the
+/// card being drawn (DEC-0102). A ready picture past that budget is a failure; loading and failure pass through.
+fn picture_in_card(ui: &egui::Ui, uri: &str, file: &Path) -> Picture {
+    match picture_load::load(ui.ctx(), uri, file) {
+        Picture::Ready(texture) => {
+            let [w, h] = texture.size();
+            if picture_card::admit(ui.ctx(), uri, texture_bytes(w, h)) {
+                Picture::Ready(texture)
+            } else {
+                Picture::Failed
+            }
+        }
+        other => other,
+    }
 }
 
 /// The vault root and the picture's address under it, when the picture may be shown at all.
@@ -79,15 +88,16 @@ pub fn draw_image(ui: &mut egui::Ui, alt: &str, path: &str) -> egui::Response {
             .weak(placeholder("picture-named", &[("name", name)]))
             .on_hover_text(placeholder("picture-outside-hint", &[]));
     };
-    match texture_in_card(ui, &uri, &Path::new(&root).join(path)) {
-        Some(texture) => {
+    match picture_in_card(ui, &uri, &Path::new(&root).join(path)) {
+        Picture::Ready(texture) => {
             let image = egui::Image::from_texture(SizedTexture::from_handle(&texture))
                 .max_width(ui.available_width())
                 .alt_text(alt.to_owned())
                 .sense(egui::Sense::click());
             ui.add(image)
         }
-        None => ui.weak(placeholder("picture-failed", &[("name", name)])),
+        Picture::Loading => ui.weak(placeholder("picture-loading", &[("name", name)])),
+        Picture::Failed => ui.weak(placeholder("picture-failed", &[("name", name)])),
     }
 }
 
@@ -110,7 +120,9 @@ pub fn vault_texture(ui: &egui::Ui, path: &str) -> Result<SizedTexture, String> 
     let root = ui.ctx().data(|d| d.get_temp::<String>(root_key()));
     let (root, uri) = root_and_uri(root.as_deref(), path)
         .ok_or_else(|| placeholder("picture-outside-text", &[("path", path)]))?;
-    texture_in_card(ui, &uri, &Path::new(&root).join(path))
-        .map(|texture| SizedTexture::from_handle(&texture))
-        .ok_or_else(|| placeholder("picture-failed", &[("name", path)]))
+    match picture_in_card(ui, &uri, &Path::new(&root).join(path)) {
+        Picture::Ready(texture) => Ok(SizedTexture::from_handle(&texture)),
+        Picture::Loading => Err(placeholder("picture-loading", &[("name", path)])),
+        Picture::Failed => Err(placeholder("picture-failed", &[("name", path)])),
+    }
 }
