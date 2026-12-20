@@ -8,6 +8,7 @@ use studyfrog_store::error::StoreError;
 use studyfrog_store::item_meta::load_item_meta;
 use studyfrog_store::overview::{load_indexed_items, load_overview};
 use studyfrog_store::reviews::load_all_reviews_timed;
+use studyfrog_store::reviews_hinted::load_hinted_once;
 use studyfrog_store::views::load_all_views;
 
 use crate::fam_all::fam_context;
@@ -41,7 +42,10 @@ pub struct ItemCurve {
 /// The time of a familiarity event, whether it is a rating, a view or an edit.
 fn at(e: &FamEvent) -> UnixMs {
     match e {
-        FamEvent::Rating { at, .. } | FamEvent::View { at, .. } | FamEvent::Edit { at } => *at,
+        FamEvent::Rating { at, .. }
+        | FamEvent::View { at, .. }
+        | FamEvent::Edit { at }
+        | FamEvent::Hint { at } => *at,
     }
 }
 
@@ -74,8 +78,12 @@ pub fn item_curve(
         .and_then(|f| by_folder.get(f))
         .map(|d| UnixMs(d * DAY_MS));
     let ctx = fam_context(&item, status, exam);
-    let (reviews, views) = (load_all_reviews_timed(conn)?, load_all_views(conn)?);
-    let mut events = events_of(reviews.get(&uid), views.get(&uid));
+    let (reviews, hints, views) = (
+        load_all_reviews_timed(conn)?,
+        load_hinted_once(conn)?,
+        load_all_views(conn)?,
+    );
+    let mut events = events_of(reviews.get(&uid), hints.get(&uid), views.get(&uid));
     events.sort_by_key(at);
     let params = fam_params_default();
     let mut points: Vec<CurvePoint> = (0..events.len())

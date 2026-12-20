@@ -51,6 +51,7 @@ pub fn familiarity(
                     (views, last_view) = (views + 1, Some(at));
                 }
             }
+            FamEvent::Hint { .. } => f = hinted(f, p),
             FamEvent::Edit { .. } => {}
         }
     }

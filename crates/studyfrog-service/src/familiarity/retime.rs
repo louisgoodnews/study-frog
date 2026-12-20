@@ -41,14 +41,15 @@ fn factor_params(vault: &VaultSettings) -> FactorParams {
 pub fn retime_fsrs(
     conn: &Connection,
     mem: &mut StoredMem,
-    given: (Uid, Rating, Option<RatingTiming>),
+    given: (Uid, Rating, Option<RatingTiming>, bool),
     (params, vault, home): (&Params, &VaultSettings, Option<&ItemHome>),
 ) -> Result<(), StoreError> {
     if !enabled(vault, home) {
         return Ok(());
     }
     let now = mem.last_review;
-    let Some((fam, reviews)) = familiarity_after(conn, home, (given.0, given.1, given.2, now))?
+    let Some((fam, reviews)) =
+        familiarity_after(conn, home, (given.0, given.1, given.2, given.3, now))?
     else {
         return Ok(());
     };
@@ -66,14 +67,15 @@ pub fn retime_fsrs(
 pub fn retime_sm2(
     conn: &Connection,
     stored: &mut StoredSm2,
-    given: (Uid, Rating, Option<RatingTiming>),
+    given: (Uid, Rating, Option<RatingTiming>, bool),
     (vault, home): (&VaultSettings, Option<&ItemHome>),
 ) -> Result<(), StoreError> {
     if !enabled(vault, home) {
         return Ok(());
     }
     let now = stored.last_review;
-    let Some((fam, reviews)) = familiarity_after(conn, home, (given.0, given.1, given.2, now))?
+    let Some((fam, reviews)) =
+        familiarity_after(conn, home, (given.0, given.1, given.2, given.3, now))?
     else {
         return Ok(());
     };

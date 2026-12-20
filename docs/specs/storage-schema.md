@@ -18,7 +18,7 @@ Status: implemented in `studyfrog-store` (`schema.rs`, migration v1). See [ADR 0
 | `item` | one parsed item per good file: kind, title, owning stack folder, timestamps | `uid`, unique `path` (cascades from `file`) |
 | `link` | wikilinks per item | (`src_uid`, `seq`) |
 | `tag` | tags per item | (`uid`, `tag`) |
-| `review` | one row per recorded review | `id` |
+| `review` | one row per recorded review; `hinted` is 1 when the item's hint was opened for it (DEC-0097) | `id` |
 | `mem_state` | FSRS state and due time per item | `item_uid` |
 | `sm2_state` | SM-2 state and due time per item | `item_uid` |
 | `run`, `run_queue`, `run_event` | rehearsal runs and their append-only event log | see `schema.rs` |

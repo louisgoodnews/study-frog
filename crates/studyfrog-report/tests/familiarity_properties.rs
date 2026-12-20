@@ -33,7 +33,10 @@ fn plain() -> FamContext {
 
 fn all_day(e: &FamEvent) -> i64 {
     match e {
-        FamEvent::Rating { at, .. } | FamEvent::View { at, .. } | FamEvent::Edit { at } => {
+        FamEvent::Rating { at, .. }
+        | FamEvent::View { at, .. }
+        | FamEvent::Edit { at }
+        | FamEvent::Hint { at } => {
             at.0 / DAY
         }
     }

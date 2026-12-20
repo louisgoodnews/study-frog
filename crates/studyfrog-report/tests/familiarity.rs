@@ -85,7 +85,10 @@ fn the_card_over_ten_reviews_follows_the_specification_table() {
 
 fn all_day(e: &FamEvent) -> i64 {
     match e {
-        FamEvent::Rating { at, .. } | FamEvent::View { at, .. } | FamEvent::Edit { at } => {
+        FamEvent::Rating { at, .. }
+        | FamEvent::View { at, .. }
+        | FamEvent::Edit { at }
+        | FamEvent::Hint { at } => {
             at.0 / DAY
         }
     }

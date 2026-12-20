@@ -80,6 +80,29 @@ pub(super) fn saved_line(run: &RunView, lang: &LangState, rating: Rating) -> Opt
     Some(label_args(lang, "hint-saved-as", &[("rating", word.as_str())]))
 }
 
+/// Whether the hint of `item` was opened at some point in the run.
+pub(crate) fn hint_opened(run: &RunView, item: Uid) -> bool {
+    run.events
+        .iter()
+        .any(|e| e.item == Some(item) && e.kind == EventKind::HintOpened)
+}
+
+/// The rating the review's "Change the rating" action expects to find saved: the one pressed, one step lower when
+/// the hint was opened (DEC-0056), since that is what the engine wrote (DEC-0098).
+pub(crate) fn saved_rating(run: &RunView, item: Uid, pressed: Rating) -> Rating {
+    if hint_opened(run, item) {
+        after_hint(pressed)
+    } else {
+        pressed
+    }
+}
+
+/// The note under a suggested change for an item whose hint was opened: the rating is saved as chosen, and the
+/// lowering applies only to the rating pressed during rehearsal (DEC-0098).
+pub(crate) fn changed_note(run: &RunView, lang: &LangState, item: Uid) -> Option<String> {
+    hint_opened(run, item).then(|| label(lang, "hint-changed-note").into_owned())
+}
+
 /// The line for an item whose hint was opened in the run: the rating pressed and the one saved, or only that the
 /// hint was opened when the item was never rated (STORY-0326 criterion 9).
 pub(crate) fn review_line(
@@ -88,11 +111,7 @@ pub(crate) fn review_line(
     item: Uid,
     rated: Option<Rating>,
 ) -> Option<String> {
-    let opened = run
-        .events
-        .iter()
-        .any(|e| e.item == Some(item) && e.kind == EventKind::HintOpened);
-    if !opened {
+    if !hint_opened(run, item) {
         return None;
     }
     let Some(pressed) = rated else {

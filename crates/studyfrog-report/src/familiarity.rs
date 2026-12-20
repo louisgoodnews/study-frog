@@ -18,6 +18,6 @@ mod stack;
 
 use constants::MS_PER_DAY;
 use events::{at_of, sort_key};
-use factors::{decay, exam_share, mark_factor, rated, speed};
+use factors::{decay, exam_share, hinted, mark_factor, rated, speed};
 pub use item::familiarity;
 pub use stack::stack_familiarity;

@@ -10,6 +10,7 @@ use crate::review::ReviewRow;
 use crate::run_state::RunView;
 use crate::theme::palette_of;
 use crate::view::kit;
+use crate::view::run_card::hint::{changed_note, saved_rating};
 use crate::view::summary::{mark_name, rating_name, rating_text, verdict_label};
 
 /// The title, the previous rating, your mark, your rating, the answer match and the suggestion.
@@ -52,7 +53,7 @@ pub fn card(
             ui.label(
                 RichText::new(format!("Suggested rating: {}", rating_name(s.rating))).strong(),
             );
-            suggestion(run, row, (s, rated), updates, ui, out);
+            suggestion(run, row, (s, rated), updates, lang, ui, out);
         }
     });
 }
@@ -63,9 +64,13 @@ fn suggestion(
     row: &ReviewRow,
     (s, rated): (Suggestion, Rating),
     updates: bool,
+    lang: &crate::model::ui_language::LangState,
     ui: &mut egui::Ui,
     out: &mut Vec<Msg>,
 ) {
+    if let Some(note) = changed_note(run, lang, row.item) {
+        ui.weak(note);
+    }
     ui.label(match s.reason {
         Reason::KnownAndFast => "This item was rather easy for you.",
         Reason::NewAndFast => "This new item went by very fast: it may be harder than it looked.",
@@ -97,7 +102,7 @@ fn suggestion(
     {
         out.push(Msg::Rehearsal(MsgRehearsal::ApplySuggestion {
             item: row.item,
-            expected: rated,
+            expected: saved_rating(run, row.item, rated),
             to: s.rating,
         }));
     }

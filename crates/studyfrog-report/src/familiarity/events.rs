@@ -5,7 +5,10 @@ use super::*;
 /// When an event happened.
 pub(super) fn at_of(e: &FamEvent) -> UnixMs {
     match e {
-        FamEvent::Rating { at, .. } | FamEvent::View { at, .. } | FamEvent::Edit { at } => *at,
+        FamEvent::Rating { at, .. }
+        | FamEvent::View { at, .. }
+        | FamEvent::Edit { at }
+        | FamEvent::Hint { at } => *at,
     }
 }
 
@@ -14,6 +17,8 @@ pub(super) fn at_of(e: &FamEvent) -> UnixMs {
 pub(super) fn sort_key(e: &FamEvent) -> (i64, u8, u32, u32) {
     match *e {
         FamEvent::Edit { at } => (at.0, 0, 0, 0),
+        // Ratings have values 1 to 4, so a hint sorts after every rating of its instant.
+        FamEvent::Hint { at } => (at.0, 1, 5, 0),
         FamEvent::Rating {
             at,
             rating,
