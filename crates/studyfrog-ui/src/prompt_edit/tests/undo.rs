@@ -41,9 +41,9 @@ fn undo_restores_after_move() {
             to: (10, 20),
         },
     );
-    assert_eq!(m.graph.nodes[0].position, Some((10, 20)));
+    assert_eq!(m.graph.nodes[1].position, Some((10, 20)));
     let m = reduce(m, EditMsg::Undo);
-    assert_eq!(m.graph.nodes[0].position, None);
+    assert_eq!(m.graph.nodes[1].position, None);
     assert_eq!(m.graph, before.graph);
 }
 
@@ -92,7 +92,9 @@ fn a_refused_connect_records_nothing_to_undo() {
 
 #[test]
 fn undo_with_nothing_to_undo_changes_nothing() {
-    let before = pair();
+    // `pair` records the connect it makes; this test needs an empty history.
+    let mut before = pair();
+    before.view.history = Default::default();
     let m = reduce(before.clone(), EditMsg::Undo);
     assert_eq!(m.graph, before.graph);
 }

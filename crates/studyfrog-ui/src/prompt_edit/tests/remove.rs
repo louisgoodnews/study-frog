@@ -68,7 +68,8 @@ fn removing_an_unknown_node_changes_nothing() {
     let before = chain();
     let m = reduce(before.clone(), EditMsg::RemoveNode("nope".into()));
     assert_eq!(m.graph, before.graph);
-    assert!(m.view.history.steps.is_empty());
+    // `chain` recorded its two connects; the refused removal must add nothing to them.
+    assert_eq!(m.view.history.steps, before.view.history.steps);
 }
 
 #[test]
@@ -89,6 +90,7 @@ fn select_is_not_a_change() {
         EditMsg::Select(Some(Selection::Node("t".into()))),
     );
     assert_eq!(m.graph, before.graph);
-    assert!(m.view.history.steps.is_empty());
+    // `chain` recorded its two connects; selecting must add nothing to them.
+    assert_eq!(m.view.history.steps, before.view.history.steps);
     assert_eq!(m.view.selection, Some(Selection::Node("t".into())));
 }
