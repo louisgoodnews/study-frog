@@ -6,6 +6,7 @@ use super::{KeyEntry, entry};
 /// Registry entries of the picture placeholders.
 pub const PICTURE: &[KeyEntry] = &[
     entry("picture-named", "[picture: { $name }]", "picture"),
+    entry("picture-loading", "[loading picture: { $name }]", "picture"),
     entry("picture-failed", "[picture: { $name } could not be shown]", "picture"),
     entry("picture-outside-hint", "Only pictures inside the vault are shown.", "picture"),
     entry("picture-outside-text", "[picture: { $path }] Only pictures inside the vault are shown.", "picture"),
