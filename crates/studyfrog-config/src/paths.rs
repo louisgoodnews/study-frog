@@ -4,6 +4,8 @@ use std::path::{Path, PathBuf};
 
 /// Names the application home in place of the default one (for isolated tests and self-hosting).
 pub const HOME_ENV: &str = "STUDYFROG_HOME";
+/// The folder inside the application home that holds the saved prompt graphs, one `<name>.toml` each (EPIC-095).
+pub const PROMPTS_DIR: &str = "prompts";
 /// The human-readable application log inside `logs/`.
 pub const LOG_TEXT_FILE: &str = "studyfrog.log";
 /// The structured application log (JSON Lines) inside `logs/`.
@@ -26,6 +28,8 @@ pub struct AppPaths {
     pub run: PathBuf,
     /// User scripts, `scripts.toml` and the Python client (`lib/`).
     pub scripts: PathBuf,
+    /// Saved prompt graphs (EPIC-095), one TOML file each.
+    pub prompts: PathBuf,
 }
 
 /// `$STUDYFROG_HOME`, else `$XDG_DATA_HOME/studyfrog`, else `$HOME/.local/share/studyfrog`. Pure:
@@ -51,6 +55,7 @@ pub fn app_paths(root: &Path) -> AppPaths {
         models: root.join("models"),
         run: root.join("run"),
         scripts: root.join("scripts"),
+        prompts: root.join(PROMPTS_DIR),
     }
 }
 

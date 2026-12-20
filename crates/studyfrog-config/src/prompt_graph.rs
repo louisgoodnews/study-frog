@@ -1,9 +1,12 @@
 //! `prompt graph` files: a saved prompt built from nodes and edges, as TOML. Pure; the caller reads and writes the file.
 //! The format follows ADR 0007: a prompt graph is not Markdown content, and TOML keeps its comments and is easy to edit.
 
+mod file_name;
 mod names;
 mod raw;
 mod raw_node;
+
+pub use file_name::{NAME_MAX, file_name_for, valid_name};
 
 use studyfrog_core::prompt_graph::PromptGraph;
 

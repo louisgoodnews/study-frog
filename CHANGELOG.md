@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Added
+- Added: a prompt graph is saved as `<name>.toml` in the application home's `prompts/` folder, and can be opened, listed, renamed, deleted and exported as a `.md` file on request; saving normalises blank text and refuses built-in prompt names (`studyfrog-service` `prompt_store`, `prompt_export`; `EPIC-095`, slice 6).
 - Added: `scripts/measure/stack_peak.py` runs a debug binary on a 1 MB main-thread stack (PE reserve checked on Windows) and reports peak depth per screen from temporary `STACK-MARK` lines, for the TASK-0343 measurement (dev tooling).
 - Added: `scripts/measure/size_mem.py` measures the binary size and start-up peak memory with and without the script fonts from two prebuilt binaries, with a machine description (`TASK-0386`).
 - Added: Windows (zip with `studyfrog.exe`) and macOS (unsigned `StudyFrog.app` in a dmg) packages, their scripts `scripts/package-windows.ps1`, `scripts/package-macos.sh` and `scripts/package-icons.py`, and matching `release` workflow jobs with smoke checks; the release guide has the steps (`EPIC-092`).
