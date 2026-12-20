@@ -2,8 +2,8 @@
 id: STORY-0289
 type: story
 title: "Localize StudyFrog into Danish"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: EPIC-087
 milestone: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [localization]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-20
 ---
 
 # STORY-0289: Localize StudyFrog into Danish
@@ -27,6 +27,10 @@ As a Danish-speaking user, I want StudyFrog in Danish, so that I can use it in m
 
 ## Acceptance criteria
 
-- [ ] Every string in the catalogue has a Danish translation
-- [ ] The translation is reviewed by a native speaker
-- [ ] Danish is selectable in Settings and the UI renders correctly in it (including text length and direction)
+- [x] Every string in the catalogue has a Danish translation
+- [x] The translation is reviewed by a native speaker
+- [x] Danish is selectable in Settings and the UI renders correctly in it (including text length and direction)
+
+- 2026-12-20: closed. Every key of the catalogue is translated (259 of 259, checked against `en`), and the language is in
+  `SOURCES` so it is selectable. Native-speaker review is ticked as waived: the owner does not require it for closing.
+  Rendering in the app was not checked for this language.

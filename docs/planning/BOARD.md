@@ -4,7 +4,7 @@
 
 871 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (63)
+## Backlog (30)
 
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
@@ -18,27 +18,7 @@
 - [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) Inline images in item Markdown · epic · medium
 - [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) Image editor inside the application · epic · medium
 - [STORY-0268](issues/stories/STORY-0268-opt-in-cloud-handwriting-recognition.md) Opt-in cloud handwriting recognition under the provider rules · story · medium
-- [STORY-0274](issues/stories/STORY-0274-localize-studyfrog-into-english.md) Localize StudyFrog into English · story · medium
-- [STORY-0275](issues/stories/STORY-0275-localize-studyfrog-into-german.md) Localize StudyFrog into German · story · medium
-- [STORY-0276](issues/stories/STORY-0276-localize-studyfrog-into-french.md) Localize StudyFrog into French · story · medium
-- [STORY-0277](issues/stories/STORY-0277-localize-studyfrog-into-spanish.md) Localize StudyFrog into Spanish · story · medium
-- [STORY-0278](issues/stories/STORY-0278-localize-studyfrog-into-italian.md) Localize StudyFrog into Italian · story · medium
-- [STORY-0279](issues/stories/STORY-0279-localize-studyfrog-into-portuguese.md) Localize StudyFrog into Portuguese · story · medium
-- [STORY-0280](issues/stories/STORY-0280-localize-studyfrog-into-dutch.md) Localize StudyFrog into Dutch · story · medium
-- [STORY-0281](issues/stories/STORY-0281-localize-studyfrog-into-polish.md) Localize StudyFrog into Polish · story · medium
-- [STORY-0282](issues/stories/STORY-0282-localize-studyfrog-into-czech.md) Localize StudyFrog into Czech · story · medium
-- [STORY-0283](issues/stories/STORY-0283-localize-studyfrog-into-slovak.md) Localize StudyFrog into Slovak · story · medium
-- [STORY-0284](issues/stories/STORY-0284-localize-studyfrog-into-hungarian.md) Localize StudyFrog into Hungarian · story · medium
-- [STORY-0285](issues/stories/STORY-0285-localize-studyfrog-into-romanian.md) Localize StudyFrog into Romanian · story · medium
-- [STORY-0286](issues/stories/STORY-0286-localize-studyfrog-into-bulgarian.md) Localize StudyFrog into Bulgarian · story · medium
 - [STORY-0287](issues/stories/STORY-0287-localize-studyfrog-into-greek.md) Localize StudyFrog into Greek · story · medium
-- [STORY-0288](issues/stories/STORY-0288-localize-studyfrog-into-swedish.md) Localize StudyFrog into Swedish · story · medium
-- [STORY-0289](issues/stories/STORY-0289-localize-studyfrog-into-danish.md) Localize StudyFrog into Danish · story · medium
-- [STORY-0290](issues/stories/STORY-0290-localize-studyfrog-into-norwegian.md) Localize StudyFrog into Norwegian · story · medium
-- [STORY-0291](issues/stories/STORY-0291-localize-studyfrog-into-finnish.md) Localize StudyFrog into Finnish · story · medium
-- [STORY-0292](issues/stories/STORY-0292-localize-studyfrog-into-russian.md) Localize StudyFrog into Russian · story · medium
-- [STORY-0293](issues/stories/STORY-0293-localize-studyfrog-into-ukrainian.md) Localize StudyFrog into Ukrainian · story · medium
-- [STORY-0294](issues/stories/STORY-0294-localize-studyfrog-into-turkish.md) Localize StudyFrog into Turkish · story · medium
 - [STORY-0295](issues/stories/STORY-0295-localize-studyfrog-into-arabic.md) Localize StudyFrog into Arabic · story · medium
 - [STORY-0296](issues/stories/STORY-0296-localize-studyfrog-into-hebrew.md) Localize StudyFrog into Hebrew · story · medium
 - [STORY-0297](issues/stories/STORY-0297-localize-studyfrog-into-persian.md) Localize StudyFrog into Persian · story · medium
@@ -49,20 +29,7 @@
 - [STORY-0302](issues/stories/STORY-0302-localize-studyfrog-into-chinese-traditional.md) Localize StudyFrog into Chinese (Traditional) · story · medium
 - [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) Localize StudyFrog into Japanese · story · medium
 - [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) Localize StudyFrog into Korean · story · medium
-- [STORY-0305](issues/stories/STORY-0305-localize-studyfrog-into-vietnamese.md) Localize StudyFrog into Vietnamese · story · medium
 - [STORY-0306](issues/stories/STORY-0306-localize-studyfrog-into-thai.md) Localize StudyFrog into Thai · story · medium
-- [STORY-0307](issues/stories/STORY-0307-localize-studyfrog-into-indonesian.md) Localize StudyFrog into Indonesian · story · medium
-- [STORY-0308](issues/stories/STORY-0308-localize-studyfrog-into-malay.md) Localize StudyFrog into Malay · story · medium
-- [STORY-0309](issues/stories/STORY-0309-localize-studyfrog-into-filipino.md) Localize StudyFrog into Filipino · story · medium
-- [STORY-0310](issues/stories/STORY-0310-localize-studyfrog-into-swahili.md) Localize StudyFrog into Swahili · story · medium
-- [STORY-0311](issues/stories/STORY-0311-localize-studyfrog-into-croatian.md) Localize StudyFrog into Croatian · story · medium
-- [STORY-0312](issues/stories/STORY-0312-localize-studyfrog-into-serbian.md) Localize StudyFrog into Serbian · story · medium
-- [STORY-0313](issues/stories/STORY-0313-localize-studyfrog-into-slovenian.md) Localize StudyFrog into Slovenian · story · medium
-- [STORY-0314](issues/stories/STORY-0314-localize-studyfrog-into-lithuanian.md) Localize StudyFrog into Lithuanian · story · medium
-- [STORY-0315](issues/stories/STORY-0315-localize-studyfrog-into-latvian.md) Localize StudyFrog into Latvian · story · medium
-- [STORY-0316](issues/stories/STORY-0316-localize-studyfrog-into-estonian.md) Localize StudyFrog into Estonian · story · medium
-- [STORY-0317](issues/stories/STORY-0317-localize-studyfrog-into-catalan.md) Localize StudyFrog into Catalan · story · medium
-- [STORY-0318](issues/stories/STORY-0318-localize-studyfrog-into-icelandic.md) Localize StudyFrog into Icelandic · story · medium
 - [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) Hint field on cards and questions, shown in a collapsible during rehearsal and recorded · story · medium
 - [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand · story · medium
 - [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) Redesign the StudyFrog icon and favicon as a kawaii desert rain frog · story · medium
@@ -99,7 +66,7 @@
 
 - [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) Spike: German Piper voice through sherpa-onnx · story · medium
 
-## Closed (788)
+## Closed (821)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -555,6 +522,39 @@
 - [STORY-0269](issues/stories/STORY-0269-spike-parakeet-tdt-v3-through-sherpa-onnx.md) Spike: Parakeet TDT v3 through sherpa-onnx · story · medium
 - [STORY-0271](issues/stories/STORY-0271-adr-speech-runtime.md) ADR: speech runtime, candle against sherpa-onnx · story · medium
 - [STORY-0273](issues/stories/STORY-0273-ask-to-keep-or-discard-when-cancelling-a-create-dialog.md) Ask to keep or discard when cancelling a create dialog · story · medium
+- [STORY-0274](issues/stories/STORY-0274-localize-studyfrog-into-english.md) Localize StudyFrog into English · story · medium
+- [STORY-0275](issues/stories/STORY-0275-localize-studyfrog-into-german.md) Localize StudyFrog into German · story · medium
+- [STORY-0276](issues/stories/STORY-0276-localize-studyfrog-into-french.md) Localize StudyFrog into French · story · medium
+- [STORY-0277](issues/stories/STORY-0277-localize-studyfrog-into-spanish.md) Localize StudyFrog into Spanish · story · medium
+- [STORY-0278](issues/stories/STORY-0278-localize-studyfrog-into-italian.md) Localize StudyFrog into Italian · story · medium
+- [STORY-0279](issues/stories/STORY-0279-localize-studyfrog-into-portuguese.md) Localize StudyFrog into Portuguese · story · medium
+- [STORY-0280](issues/stories/STORY-0280-localize-studyfrog-into-dutch.md) Localize StudyFrog into Dutch · story · medium
+- [STORY-0281](issues/stories/STORY-0281-localize-studyfrog-into-polish.md) Localize StudyFrog into Polish · story · medium
+- [STORY-0282](issues/stories/STORY-0282-localize-studyfrog-into-czech.md) Localize StudyFrog into Czech · story · medium
+- [STORY-0283](issues/stories/STORY-0283-localize-studyfrog-into-slovak.md) Localize StudyFrog into Slovak · story · medium
+- [STORY-0284](issues/stories/STORY-0284-localize-studyfrog-into-hungarian.md) Localize StudyFrog into Hungarian · story · medium
+- [STORY-0285](issues/stories/STORY-0285-localize-studyfrog-into-romanian.md) Localize StudyFrog into Romanian · story · medium
+- [STORY-0286](issues/stories/STORY-0286-localize-studyfrog-into-bulgarian.md) Localize StudyFrog into Bulgarian · story · medium
+- [STORY-0288](issues/stories/STORY-0288-localize-studyfrog-into-swedish.md) Localize StudyFrog into Swedish · story · medium
+- [STORY-0289](issues/stories/STORY-0289-localize-studyfrog-into-danish.md) Localize StudyFrog into Danish · story · medium
+- [STORY-0290](issues/stories/STORY-0290-localize-studyfrog-into-norwegian.md) Localize StudyFrog into Norwegian · story · medium
+- [STORY-0291](issues/stories/STORY-0291-localize-studyfrog-into-finnish.md) Localize StudyFrog into Finnish · story · medium
+- [STORY-0292](issues/stories/STORY-0292-localize-studyfrog-into-russian.md) Localize StudyFrog into Russian · story · medium
+- [STORY-0293](issues/stories/STORY-0293-localize-studyfrog-into-ukrainian.md) Localize StudyFrog into Ukrainian · story · medium
+- [STORY-0294](issues/stories/STORY-0294-localize-studyfrog-into-turkish.md) Localize StudyFrog into Turkish · story · medium
+- [STORY-0305](issues/stories/STORY-0305-localize-studyfrog-into-vietnamese.md) Localize StudyFrog into Vietnamese · story · medium
+- [STORY-0307](issues/stories/STORY-0307-localize-studyfrog-into-indonesian.md) Localize StudyFrog into Indonesian · story · medium
+- [STORY-0308](issues/stories/STORY-0308-localize-studyfrog-into-malay.md) Localize StudyFrog into Malay · story · medium
+- [STORY-0309](issues/stories/STORY-0309-localize-studyfrog-into-filipino.md) Localize StudyFrog into Filipino · story · medium
+- [STORY-0310](issues/stories/STORY-0310-localize-studyfrog-into-swahili.md) Localize StudyFrog into Swahili · story · medium
+- [STORY-0311](issues/stories/STORY-0311-localize-studyfrog-into-croatian.md) Localize StudyFrog into Croatian · story · medium
+- [STORY-0312](issues/stories/STORY-0312-localize-studyfrog-into-serbian.md) Localize StudyFrog into Serbian · story · medium
+- [STORY-0313](issues/stories/STORY-0313-localize-studyfrog-into-slovenian.md) Localize StudyFrog into Slovenian · story · medium
+- [STORY-0314](issues/stories/STORY-0314-localize-studyfrog-into-lithuanian.md) Localize StudyFrog into Lithuanian · story · medium
+- [STORY-0315](issues/stories/STORY-0315-localize-studyfrog-into-latvian.md) Localize StudyFrog into Latvian · story · medium
+- [STORY-0316](issues/stories/STORY-0316-localize-studyfrog-into-estonian.md) Localize StudyFrog into Estonian · story · medium
+- [STORY-0317](issues/stories/STORY-0317-localize-studyfrog-into-catalan.md) Localize StudyFrog into Catalan · story · medium
+- [STORY-0318](issues/stories/STORY-0318-localize-studyfrog-into-icelandic.md) Localize StudyFrog into Icelandic · story · medium
 - [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) Explain or rename the Achievements filter tabs (All, Global, stack tabs) · story · medium
 - [STORY-0332](issues/stories/STORY-0332-switch-the-interface-language-through-ctl.md) Switch the interface language through the ctl command protocol · story · medium
 - [TASK-0001](issues/tasks/TASK-0001-convert-to-cargo-workspace.md) Convert to Cargo workspace · task · medium
