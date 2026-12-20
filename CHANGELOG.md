@@ -11,7 +11,6 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Added: `scripts/measure/stack_peak.py` runs a debug binary on a 1 MB main-thread stack (PE reserve checked on Windows) and reports peak depth per screen from temporary `STACK-MARK` lines, for the TASK-0343 measurement (dev tooling).
 - Added: `scripts/measure/size_mem.py` measures the binary size and start-up peak memory with and without the script fonts from two prebuilt binaries, with a machine description (`TASK-0386`).
 - Added: Windows (zip with `studyfrog.exe`) and macOS (unsigned `StudyFrog.app` in a dmg) packages, their scripts `scripts/package-windows.ps1`, `scripts/package-macos.sh` and `scripts/package-icons.py`, and matching `release` workflow jobs with smoke checks; the release guide has the steps (`EPIC-092`).
->>>>>>> task/epic-092-packaging
 - Added: a one-time first-use notice for voice before the first push-to-talk or read-aloud use: what is recorded, that it is processed on this computer, that no speaker is identified or voiceprint made, and the opt-in rule for remote services; the acknowledgement is saved in `app.toml` as `speech_notice_acknowledged` (DEC-0101 item 7, `EPIC-083`).
 - Added: the push-to-talk latency timer writes the time from button release to the transcript to the application log (`studyfrog.log`, source `speech`), with the outcome, for the owner's measurement on the reference machine; no budget is set (DEC-0101 item 2, `EPIC-083`).
 - Added: a vault picture can be saved as a copy turned a quarter turn left or right, from its right-click menu in the preview; the original is kept. Crop and the pure edit (`studyfrog-service` `image_edit`, `image_edit_vault`) are in place, the crop selection is not in the UI yet (`EPIC-094`, slice 1).
@@ -20,7 +19,6 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ### Changed
 - Changed: CI runs `scripts/check.sh` on Ubuntu, Windows (Git Bash) and macOS on every push to main and every pull request; the AppImage job stays on Linux (`EPIC-089`).
 - Changed: a script over its timeout is killed through one platform boundary (`studyfrog-service` `scripting/exec/tree`): the process group on Unix as before, `taskkill /T` on Windows; the opener is one `open_path` function with a table per operating system (`EPIC-090`).
->>>>>>> task/epic-090-ipc
 - Changed: inline pictures are decoded on a background worker thread (DEC-0102); the UI thread only uploads them, and a picture still decoding shows the loading placeholder (`EPIC-093`).
 - Added: the missing UI keys in the catalogues of the 40 non-English languages are filled with machine-drafted translations marked as not yet reviewed by a native speaker; the Chinese (Simplified and Traditional), Japanese and Korean drafts are not registered yet (CJK fonts, DEC-0084), and the English common catalogue is restored after a merge (`EPIC-087`).
 - Changed: the handwriting model's weights are read once per Convert, and the approved hash is checked once per app start, then skipped only while the file is unchanged (DEC-0103, `STORY-0267`).
