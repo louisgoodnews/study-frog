@@ -42,6 +42,10 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Fixed: a model download no longer fails after 60 seconds on a slow link; the connect, response and read phases each have their own timeout (30 s, 60 s and 120 s) instead of one limit for the whole transfer (`STORY-0324`).
 
 ### Added
+- Added: a card or a question can carry an optional hint (Markdown) in the create dialog; it is saved in the item's front matter and read back, and an item without one is unchanged (`STORY-0326`).
+- Added: in a rehearsal run a hint of the item on screen opens from a collapsible that starts closed; the hint is recorded once per item step and is never offered in an exam (DEC-0093, `STORY-0326`).
+- Added: an opened hint saves the rating one step lower (Easy to Good, Good to Hard, Hard and Again to Again), and the rating buttons say what will be saved; the run review shows the rating pressed and the rating saved (DEC-0056, `STORY-0326`).
+- Added: the control protocol opens the hint with `rehearse hint` (`STORY-0326`).
 - Added: log files can roll over by size, at 5 MiB, keeping the configured number of files (`<prefix>.log`, `<prefix>.log.1`, ...), next to the time rotations (`GAP-001`, DEC-0089).
 - Added: a card or question can carry an optional Markdown hint, entered in the editor's Hint area and saved in the file as a `hint` block; an item without one is unchanged. Rehearsal, the rating step and the reports are not done yet (`STORY-0326`).
 - Added: the create dialog takes an optional hint for a card or question and saves it with the item; the hint is read into the card and question items for rehearsal. Rehearsal, the rating step and the reports are not done yet (`STORY-0326`).

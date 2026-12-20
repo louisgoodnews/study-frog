@@ -93,6 +93,7 @@ pub(super) fn rate_new(
         }],
         latency: None,
         dwell_ms: None,
+        saved_rating: None,
     };
     let ctx = StepContext {
         run,

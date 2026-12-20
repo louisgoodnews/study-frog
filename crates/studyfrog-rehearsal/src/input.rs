@@ -32,6 +32,9 @@ pub enum Action {
     /// Present the item on screen as the other format (STORY-0329): a card becomes a question (typed answer),
     /// a question becomes a card (flip). Only before the answer is revealed.
     Convert(FitFormat),
+    /// Open the hint of the item on screen, before its answer is revealed (STORY-0326). Recorded once per
+    /// item step; never in an exam.
+    OpenHint,
 }
 
 /// An action with the monotonic time (milliseconds since run start) at which it happened.
@@ -53,6 +56,9 @@ pub struct StepOutput {
     /// For a rating: how long the item was on screen before it was rated, paused time excluded
     /// (its dwell, which the latency does not cover).
     pub dwell_ms: Option<u32>,
+    /// For a rating of an item whose hint was opened in this step: the rating saved and scheduled, one step
+    /// lower than the one pressed (DEC-0056). `None` when no hint was opened.
+    pub saved_rating: Option<Rating>,
 }
 
 /// Why an input was refused. The session is unchanged.
@@ -78,10 +84,12 @@ pub enum StepError {
     WrongMode,
     /// The timestamp is earlier than the previous input's.
     TimeWentBackwards,
-    /// An exam takes only written answers: no flip, skip, rating or mark.
+    /// An exam takes only written answers: no flip, skip, rating, mark or hint.
     NotInExam,
     /// An exam answer must not be empty.
     EmptyAnswer,
+    /// A hint is opened before the answer is revealed, not after.
+    HintAfterReveal,
 }
 
 /// Human-readable description.
@@ -97,8 +105,9 @@ pub fn describe_step_error(e: StepError) -> &'static str {
         StepError::NoItemShown => "there is no item on screen",
         StepError::WrongMode => "free-text answers need an answer-mode run",
         StepError::TimeWentBackwards => "input time is earlier than the previous input",
-        StepError::NotInExam => "an exam takes only written answers: no flip, skip, rating or mark",
+        StepError::NotInExam => "an exam takes only written answers: no flip, skip, rating, mark or hint",
         StepError::EmptyAnswer => "write an answer before submitting it",
+        StepError::HintAfterReveal => "the hint can only be opened before the answer is revealed",
     }
 }
 

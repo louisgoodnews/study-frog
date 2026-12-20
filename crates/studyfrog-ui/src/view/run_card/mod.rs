@@ -24,6 +24,7 @@ use crate::view::{kit, preview::draw_blocks};
 
 mod body;
 mod controls;
+pub(crate) mod hint;
 
 pub(crate) use self::body::item_scroll;
 pub(crate) use self::controls::{MARKS, RATINGS, paused};

@@ -45,6 +45,8 @@ pub enum RehearseCmd {
     Skip,
     /// Present the item on screen as the other format (STORY-0329).
     Convert(studyfrog_core::format_fit::FitFormat),
+    /// Open the hint of the item on screen (STORY-0326).
+    Hint,
     /// Pause the timer.
     Pause,
     /// Resume after a pause.

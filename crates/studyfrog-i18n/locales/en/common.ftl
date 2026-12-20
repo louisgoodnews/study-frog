@@ -33,3 +33,13 @@ trash-empty-hint = Deletes every item in the trash for good.
 trash-empty-ask = Delete everything in the trash for good? This cannot be undone.
 trash-empty-confirm = Empty trash
 trash-failed = The trash could not be changed: { $error }
+
+# The hint of a rehearsal item and the rating names it uses (STORY-0326).
+hint-toggle = Hint
+hint-saved-as = Saved as { $rating }
+hint-opened = Hint opened
+hint-review = Hint opened: rated { $pressed }, saved as { $saved }
+rating-again = Again
+rating-hard = Hard
+rating-good = Good
+rating-easy = Easy

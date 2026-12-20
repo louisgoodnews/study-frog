@@ -1,7 +1,7 @@
 //! Rating the current item: the rating event, and where the item goes next in the queue.
 
 use studyfrog_core::event::EventKind;
-use studyfrog_core::review::Rating;
+use studyfrog_core::review::{Rating, after_hint};
 use studyfrog_core::uid::Uid;
 
 use crate::input::StepOutput;
@@ -21,11 +21,15 @@ pub(super) fn rate(
     out.dwell_ms = item.map(|_| item_latency(s, t));
     out.events
         .push(event(s, t, item, EventKind::ItemRated(rating)));
+    // The event keeps the rating pressed; what is saved and scheduled is one step lower when the hint was
+    // opened (DEC-0056), so requeueing and the learn graph see the saved rating too.
+    let saved = if s.hint_open { after_hint(rating) } else { rating };
+    out.saved_rating = s.hint_open.then_some(saved);
     if let Some(uid) = item {
         use crate::learn_path::Back;
         let back = match s.learn.as_mut() {
-            Some(path) => crate::learn_path::rate(path, uid, rating),
-            None if rating == Rating::Again && s.run.plan.requeue_again => Back::End,
+            Some(path) => crate::learn_path::rate(path, uid, saved),
+            None if saved == Rating::Again && s.run.plan.requeue_again => Back::End,
             None => Back::Out,
         };
         match back {

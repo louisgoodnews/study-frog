@@ -86,6 +86,7 @@ pub(super) fn rehearse(words: &[String]) -> Result<RehearseCmd, String> {
         "mark" => RehearseCmd::Mark(mark(arg("mark")?)?),
         "skip" => RehearseCmd::Skip,
         "convert" => RehearseCmd::Convert(fit_format(arg("format")?)?),
+        "hint" => RehearseCmd::Hint,
         "pause" => RehearseCmd::Pause,
         "resume" => RehearseCmd::Resume,
         "stop" | "abort" => RehearseCmd::Stop,

@@ -73,7 +73,7 @@ pub fn draw(state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>)
                     .max_height(review_height)
                     .show(ui, |ui| {
                         for row in &rows {
-                            summary_items::card(run, row, updates, ui, out);
+                            summary_items::card(run, row, updates, &state.lang, ui, out);
                         }
                     });
             }

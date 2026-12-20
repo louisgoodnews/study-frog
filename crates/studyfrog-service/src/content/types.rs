@@ -33,4 +33,6 @@ pub struct ItemContent {
     pub language: Option<String>,
     /// The item's own format when it is a card or a question (STORY-0329); `None` for a note, stack or diary entry.
     pub fit: Option<studyfrog_core::format_fit::FitFormat>,
+    /// The item's hint, Markdown; empty when it has none (STORY-0326).
+    pub hint: String,
 }

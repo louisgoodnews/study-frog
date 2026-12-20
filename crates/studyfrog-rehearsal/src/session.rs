@@ -54,6 +54,9 @@ pub struct Session {
     pub formats: HashMap<Uid, ComparedFormat>,
     /// The format each item was converted to during this run (STORY-0329). Items not listed keep their own format.
     pub fit: HashMap<Uid, FitFormat>,
+    /// Whether the hint of the item on screen has been opened in this item's step (STORY-0326). Reset when the
+    /// next item is shown.
+    pub hint_open: bool,
 }
 
 /// Whether `item` is answered by typing: its presented format when the comparison gives it one, else the run's mode.
@@ -83,6 +86,7 @@ pub fn session_new(run: Run) -> Session {
         learn: None,
         formats: HashMap::new(),
         fit: HashMap::new(),
+        hint_open: false,
     }
 }
 

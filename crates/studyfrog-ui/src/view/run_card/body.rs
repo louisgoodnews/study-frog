@@ -50,10 +50,10 @@ pub(crate) fn item_scroll(
         .id_salt("rehearsal-item-scroll")
         .max_height(height)
         .auto_shrink([false, false])
-        .show(ui, |ui| item(run, ready, ui, out))
+        .show(ui, |ui| item(run, lang, ready, ui, out))
         .inner;
     if rating {
-        rating_buttons(run, ui, out);
+        rating_buttons(run, lang, ui, out);
     } else if awaiting_reveal(run) && !crate::exam_ui::is_exam(run) {
         ui.add_space(8.0);
         ui.vertical_centered(|ui| parts::reveal_buttons(run, lang, ui, out));
@@ -61,7 +61,13 @@ pub(crate) fn item_scroll(
 }
 
 /// Draws the item's text and marks. Returns whether the rating buttons follow it.
-pub(crate) fn item(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) -> bool {
+pub(crate) fn item(
+    run: &RunView,
+    lang: &crate::model::ui_language::LangState,
+    ready: bool,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) -> bool {
     let Some((uid, content)) =
         current_item(&run.session).and_then(|uid| run.content.get(&uid).map(|c| (uid, c)))
     else {
@@ -81,6 +87,10 @@ pub(crate) fn item(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<
     let on_screen = choice::shown(run);
     let prompt = choice::prompt_or(run, prompt);
     markdown(ui, &prompt, heading, None, out);
+    if hint::offered(run) {
+        hint::collapsible(run, lang, ui, out);
+        ui.add_space(6.0);
+    }
     crate::speech_choice::read_view::draw(run, content, ui, out);
     if let Some(v) = &content.occlusion {
         let shown = awaiting_rating(run) && !crate::exam_ui::is_exam(run);

@@ -63,6 +63,7 @@ fn rate(conn: &mut rusqlite::Connection, item: Uid, at: i64, answer_ms: u32, exp
         }],
         latency: None,
         dwell_ms: None,
+        saved_rating: None,
     };
     let ctx = StepContext {
         run: item,
