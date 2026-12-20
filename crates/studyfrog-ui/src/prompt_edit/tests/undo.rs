@@ -41,9 +41,9 @@ fn undo_restores_after_move() {
             to: (10, 20),
         },
     );
-    assert_eq!(m.view.spots.get("a"), Some(&(10, 20)));
+    assert_eq!(m.graph.nodes[0].position, Some((10, 20)));
     let m = reduce(m, EditMsg::Undo);
-    assert!(m.view.spots.is_empty());
+    assert_eq!(m.graph.nodes[0].position, None);
     assert_eq!(m.graph, before.graph);
 }
 

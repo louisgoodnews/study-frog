@@ -8,6 +8,7 @@ pub fn node(id: &str, kind: NodeKind, source: NodeSource) -> Node {
         id: id.to_owned(),
         kind,
         source,
+        position: None,
     }
 }
 

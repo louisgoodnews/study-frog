@@ -217,13 +217,32 @@ Built, not compiled or run (the no-build rule for this wave; the gate and the te
 - Select: a click on a node title or on an edge line selects it (`view/prompt_builder/select.rs`, pure). A selection is not a
   change and is not undone. Removing the selected item clears the selection.
 - Undo: the undo history is in `EditView.history` (`prompt_edit/undo.rs`), at most 50 states, oldest dropped first. Each accepted
-  change that changed the graph or a spot records the state before it; a refused change records nothing. Undo restores the
-  graph and the spots, and clears the selection, the error and the notice. Undo is the Undo button or Ctrl+Z. No redo.
+  change that changed the graph records the graph before it; a refused change records nothing. Undo restores the graph
+  (node positions included), and clears the selection, the error and the notice. Undo is the Undo button or Ctrl+Z. No redo.
 - Core: `prompt_graph::edit::remove_node` and `remove_edge` (each returns whether it removed anything).
 - Reducer tests: `prompt_edit/tests/remove.rs` and `prompt_edit/tests/undo.rs` (remove a node with its edges; remove an edge;
   a notice, not an error, when the last trigger goes; unknown node changes nothing; undo after add, move, connect, remove node
   and remove edge; a refused connect records nothing; undo with an empty history; the history is bounded at 50).
-- Positions: the spots are read and written as before (`EditView.spots`); the position storage is for AGT-272 to change, and
-  undo snapshots `spots` as they are now.
+- Positions: they live in the graph (`Node.position`, AGT-272), so a graph snapshot covers moves; `EditView.spots` is gone.
 - Open: the labels are English only (the other locales fall back). Redo is not in this slice. The Builder still edits only
   the loaded graph.
+
+### Node positions (AGT-272, branch `task/epic-095-node-positions`)
+
+Built, not compiled or run (no-build rule; the gate and the tests are for the build wave). Decision: DEC-0114.
+
+- A node carries an optional position, `Node.position: Option<(i32, i32)>` in whole world units (`studyfrog-core`
+  `prompt_graph::node`). `None` leaves it to the layout.
+- The TOML node entry reads and writes optional `x` and `y`, both or neither (`studyfrog-config` `prompt_graph`,
+  `raw_node.rs`). A file without them loads and round-trips unchanged.
+- The reducer's `Move` sets the node's position in the graph (`prompt_edit/reduce.rs`). `EditView.spots` is removed:
+  positions are in the graph now (DEC-0113's view-state note is superseded). `Spot` stays as the type of the move.
+- `layout::positions` uses the stored position and gives a placed node no row; `hit::points` and the canvas call it
+  directly. Layout tests moved to `prompt_builder/layout/tests/mod.rs` to keep `layout.rs` under 150 lines.
+- Tests: reducer (`prompt_edit/tests/mod.rs`: a move stores the position, a second move replaces it, an unknown node
+  is ignored); layout (`layout/tests/mod.rs`: a placed node keeps its position and takes no row); config
+  (`studyfrog-config/tests/prompt_graph_position.rs`: an old file loads with no position and writes none, positions
+  are written as `x`/`y` and round-trip, one coordinate alone is an error). The config tests are integration tests in
+  `studyfrog-config`, not unit tests in core, because core cannot depend on the config crate.
+- Not in this slice: save, open and rename (AGT-273), removal and undo (AGT-271). A move now changes the graph, so it
+  clears any prepared outgoing prompt, as any graph change does.

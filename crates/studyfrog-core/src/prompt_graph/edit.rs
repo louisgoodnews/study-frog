@@ -12,6 +12,7 @@ pub fn add_node(graph: &mut PromptGraph, kind: NodeKind, source: NodeSource) -> 
         id: id.clone(),
         kind,
         source,
+        position: None,
     });
     id
 }

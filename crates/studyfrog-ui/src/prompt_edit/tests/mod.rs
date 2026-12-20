@@ -27,6 +27,7 @@ pub(super) fn model(nodes: &[(&str, NodeKind)]) -> Model {
             id: (*id).into(),
             kind: *kind,
             source: content(*kind),
+            position: None,
         })
         .collect();
     Model {
@@ -95,8 +96,8 @@ fn add_a_library_node_keeps_its_id() {
 }
 
 #[test]
-fn move_stores_the_spot_and_keeps_the_graph() {
-    let before = model(&[("a", NodeKind::Action)]);
+fn move_stores_the_position_in_the_graph() {
+    let before = model(&[("a", NodeKind::Action), ("b", NodeKind::Task)]);
     let m = reduce(
         before.clone(),
         EditMsg::Move {
@@ -104,8 +105,31 @@ fn move_stores_the_spot_and_keeps_the_graph() {
             to: (10, -4),
         },
     );
-    assert_eq!(m.view.spots.get("a"), Some(&(10, -4)));
-    assert_eq!(m.graph, before.graph);
+    assert_eq!(m.graph.nodes[0].position, Some((10, -4)));
+    assert_eq!(m.graph.nodes[1].position, None);
+    assert_eq!(m.graph.nodes[0].kind, NodeKind::Action);
+    assert_eq!(m.graph.nodes[0].source, before.graph.nodes[0].source);
+    assert_eq!(m.graph.edges, before.graph.edges);
+    assert_eq!(m.view, before.view);
+}
+
+#[test]
+fn a_second_move_replaces_the_first_position() {
+    let m = reduce(
+        model(&[("a", NodeKind::Action)]),
+        EditMsg::Move {
+            id: "a".into(),
+            to: (1, 1),
+        },
+    );
+    let m = reduce(
+        m,
+        EditMsg::Move {
+            id: "a".into(),
+            to: (2, 3),
+        },
+    );
+    assert_eq!(m.graph.nodes[0].position, Some((2, 3)));
 }
 
 #[test]
@@ -117,5 +141,5 @@ fn move_of_an_unknown_node_is_ignored() {
             to: (1, 1),
         },
     );
-    assert!(m.view.spots.is_empty());
+    assert!(m.graph.nodes.iter().all(|n| n.position.is_none()));
 }

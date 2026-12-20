@@ -3,11 +3,10 @@
 //! The transform and the drag are UI state kept in the egui memory; only the finished drag sends a message.
 
 use eframe::egui::{self, Pos2, Rect, Sense, Stroke};
-use std::collections::BTreeMap;
 use studyfrog_core::prompt_graph::{PromptGraph, ports_of};
 
 use super::drag::{Drag, finish, start, track};
-use super::hit::{hit, points, port_at};
+use super::hit::{hit, port_at};
 use super::layout::{initial_pan, positions};
 use super::mark::mark;
 use super::paint::paint;
@@ -16,7 +15,7 @@ use crate::canvas_types::{CanvasTransform, screen_to_world, world_to_screen};
 use crate::canvas_ui::{apply_pan, apply_zoom_at};
 use crate::model::ui_language::LangState;
 use crate::msg::Msg;
-use crate::prompt_edit::{EditMsg, Selection, Spot};
+use crate::prompt_edit::{EditMsg, Selection};
 use crate::prompts_ui::PromptsMsg;
 
 /// Shows the graph on a canvas that fills the rest of the space, and keeps the pan, the zoom and any drag in progress.
@@ -24,7 +23,6 @@ pub fn show(
     ui: &mut egui::Ui,
     lang: &LangState,
     graph: &PromptGraph,
-    spots: &BTreeMap<String, Spot>,
     selection: Option<&Selection>,
     out: &mut Vec<Msg>,
 ) {
@@ -45,7 +43,7 @@ pub fn show(
     let mut drag = ui
         .data(|d| d.get_temp::<Drag>(drag_id))
         .unwrap_or(Drag::Idle);
-    let mut at = points(graph, spots);
+    let mut at = positions(graph);
     if response.drag_started() {
         let press = ui
             .input(|i| i.pointer.press_origin())

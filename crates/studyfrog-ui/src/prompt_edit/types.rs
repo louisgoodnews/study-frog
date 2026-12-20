@@ -1,8 +1,6 @@
-//! The state and messages of the Builder's editing (EPIC-095 slice 4 and removal): where the user moved each node, the
-//! selection, the last refused change, the notice, and the undo history. The graph itself stays in the run section
+//! The state and messages of the Builder's editing (EPIC-095 slice 4 and removal): the selection, the last refused change,
+//! the notice, and the undo history. Node positions are in the graph (DEC-0114). The graph itself stays in the run section
 //! (`prompt_run.graph`), so a run uses what the Builder shows.
-
-use std::collections::BTreeMap;
 
 use studyfrog_core::prompt_graph::validate::GraphError;
 use studyfrog_core::prompt_graph::{Edge, NodeKind, NodeSource, PromptGraph};
@@ -28,12 +26,9 @@ pub enum Notice {
     NoTrigger,
 }
 
-/// What the editor keeps beyond the graph: where nodes were moved to, the selection, the last refused change, the notice,
-/// and the states to undo to.
+/// What the editor keeps beyond the graph: the last refused change, the selection, the notice, and the states to undo to.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct EditView {
-    /// Where the user moved each node, by node id. A node not listed sits where the layout puts it.
-    pub spots: BTreeMap<String, Spot>,
     /// The last change that was refused, shown above the canvas until the next change.
     pub error: Option<GraphError>,
     /// The node or edge the user selected, if any.
@@ -49,7 +44,7 @@ pub struct EditView {
 pub struct Model {
     /// The graph being edited.
     pub graph: PromptGraph,
-    /// The view state: moved nodes, selection, the last refused change and the undo history.
+    /// The view state: the selection, the last refused change, the notice and the undo history.
     pub view: EditView,
 }
 

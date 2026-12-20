@@ -9,6 +9,7 @@ pub(super) fn node(id: &str, kind: NodeKind) -> Node {
         id: id.to_owned(),
         kind,
         source: NodeSource::Blank(String::new()),
+        position: None,
     }
 }
 
@@ -18,6 +19,7 @@ pub(super) fn condition(id: &str, rule: SourceRule) -> Node {
         id: id.to_owned(),
         kind: NodeKind::Condition,
         source: NodeSource::Rule(rule),
+        position: None,
     }
 }
 

@@ -28,16 +28,17 @@ fn remove_node_also_removes_its_edges() {
 }
 
 #[test]
-fn remove_node_clears_its_spot() {
+fn remove_node_keeps_the_other_positions() {
     let m = reduce(
         chain(),
         EditMsg::Move {
-            id: "a".into(),
+            id: "k".into(),
             to: (3, 4),
         },
     );
     let m = reduce(m, EditMsg::RemoveNode("a".into()));
-    assert!(m.view.spots.get("a").is_none());
+    let k = m.graph.nodes.iter().find(|n| n.id == "k").expect("k stays");
+    assert_eq!(k.position, Some((3, 4)));
 }
 
 #[test]

@@ -17,11 +17,13 @@ fn sample() -> PromptGraph {
                     id: "questions".to_owned(),
                     picks: BTreeMap::new(),
                 },
+                position: None,
             },
             Node {
                 id: "a".to_owned(),
                 kind: NodeKind::Action,
                 source: NodeSource::Blank("Write \"three\" questions.\nKeep them short.".to_owned()),
+                position: None,
             },
         ],
         edges: vec![Edge {
@@ -95,6 +97,7 @@ fn a_library_node_keeps_its_picks_by_option_name() {
                 id: "explain".to_owned(),
                 picks,
             },
+            position: None,
         }],
         edges: vec![],
     };
@@ -111,6 +114,7 @@ fn a_condition_keeps_its_rule_and_an_unknown_rule_is_an_error() {
             id: "c".to_owned(),
             kind: NodeKind::Condition,
             source: NodeSource::Rule(SourceRule::Csv),
+            position: None,
         }],
         edges: vec![],
     };

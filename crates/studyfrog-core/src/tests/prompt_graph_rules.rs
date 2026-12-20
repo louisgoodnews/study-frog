@@ -23,6 +23,7 @@ fn a_rule_on_a_kind_other_than_a_condition_is_refused() {
             id: "t".to_owned(),
             kind: NodeKind::Trigger,
             source: NodeSource::Rule(SourceRule::Pdf),
+            position: None,
         }],
         vec![],
     );

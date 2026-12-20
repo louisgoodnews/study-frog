@@ -46,8 +46,8 @@ fn apply(m: &mut Model, msg: EditMsg) -> Option<GraphError> {
             None
         }
         EditMsg::Move { id, to } => {
-            if m.graph.nodes.iter().any(|n| n.id == id) {
-                m.view.spots.insert(id, to);
+            if let Some(node) = m.graph.nodes.iter_mut().find(|n| n.id == id) {
+                node.position = Some(to);
             }
             None
         }
@@ -72,12 +72,11 @@ fn apply(m: &mut Model, msg: EditMsg) -> Option<GraphError> {
     }
 }
 
-/// Removes a node, its spot and its edges. A removal that leaves the graph with no trigger leaves a notice.
+/// Removes a node, with its position and its edges. A removal that leaves the graph with no trigger leaves a notice.
 fn remove_node_here(m: &mut Model, id: &str) {
     if !remove_node(&mut m.graph, id) {
         return;
     }
-    m.view.spots.remove(id);
     if !has_trigger(&m.graph) {
         m.view.notice = Some(Notice::NoTrigger);
     }

@@ -34,7 +34,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             controls::keys(ui, &state.prompt_edit, out);
             refusal(ui, lang, state.prompt_edit.error.as_ref());
             let selection = state.prompt_edit.selection.as_ref();
-            view::show(ui, lang, graph, &state.prompt_edit.spots, selection, out);
+            view::show(ui, lang, graph, selection, out);
         }
         None => {
             ui.label(label(lang, "graph-canvas-empty").into_owned());

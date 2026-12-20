@@ -30,6 +30,7 @@ fn library_nodes_must_name_a_known_prompt() {
                 id: "flashcards".to_owned(),
                 picks: BTreeMap::new(),
             },
+            position: None,
         }],
         vec![],
     );
