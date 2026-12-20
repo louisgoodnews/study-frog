@@ -9,6 +9,7 @@ use super::{
     DownloadProgress, calculate_download_progress, format_range_header, parse_content_range,
     verify_file_sha256,
 };
+use crate::fetch_retry::FetchFailure;
 
 /// Opens the destination for the response: appended to when resuming (206), created afresh on success, else an error.
 fn open_dest_for_status(
@@ -17,36 +18,50 @@ fn open_dest_for_status(
     content_range: Option<&str>,
     content_length: Option<&str>,
     existing_len: u64,
-) -> Result<(File, u64, u64), String> {
+) -> Result<(File, u64, u64), FetchFailure> {
     if status == 206 {
         let f = OpenOptions::new()
             .create(true)
             .append(true)
             .open(dest)
-            .map_err(|e| format!("cannot open {dest:?}: {e}"))?;
+            .map_err(|e| FetchFailure::Local(format!("cannot open {dest:?}: {e}")))?;
         let total = content_range
             .and_then(parse_content_range)
             .map(|(_, tot)| tot)
             .unwrap_or(existing_len);
         Ok((f, existing_len, total))
     } else if (200..300).contains(&status) {
-        let f = File::create(dest).map_err(|e| format!("cannot create {dest:?}: {e}"))?;
+        let f = File::create(dest)
+            .map_err(|e| FetchFailure::Local(format!("cannot create {dest:?}: {e}")))?;
         let total = content_length
             .and_then(|v| v.parse::<u64>().ok())
             .unwrap_or(0);
         Ok((f, 0, total))
     } else {
-        Err(format!("unexpected HTTP {status}"))
+        Err(FetchFailure::Status(status))
     }
 }
 
-/// Downloads a remote file to `dest` with HTTP Range resumption and SHA-256 verification.
+/// Downloads a remote file to `dest` with HTTP Range resumption and SHA-256 verification; the error is a message.
 pub fn download_resumable<F>(
     url: &str,
     dest: &Path,
     expected_sha256: Option<&str>,
-    mut on_progress: F,
+    on_progress: F,
 ) -> Result<DownloadProgress, String>
+where
+    F: FnMut(DownloadProgress),
+{
+    download_attempt(url, dest, expected_sha256, on_progress).map_err(|e| e.to_string())
+}
+
+/// One download try, with its failure kind so the retry policy can decide (DEC-0118).
+pub fn download_attempt<F>(
+    url: &str,
+    dest: &Path,
+    expected_sha256: Option<&str>,
+    mut on_progress: F,
+) -> Result<DownloadProgress, FetchFailure>
 where
     F: FnMut(DownloadProgress),
 {
@@ -64,7 +79,9 @@ where
     if existing_len > 0 {
         req = req.header("Range", &format_range_header(existing_len));
     }
-    let mut resp = req.call().map_err(|e| format!("GET {url} failed: {e}"))?;
+    let mut resp = req
+        .call()
+        .map_err(|e| FetchFailure::Network(format!("GET {url} failed: {e}")))?;
     let status = resp.status().as_u16();
     let content_range = resp
         .headers()
@@ -81,21 +98,25 @@ where
     loop {
         let read = reader
             .read(&mut buf)
-            .map_err(|e| format!("read error: {e}"))?;
+            .map_err(|e| FetchFailure::Network(format!("read error: {e}")))?;
         if read == 0 {
             break;
         }
         file.write_all(&buf[..read])
-            .map_err(|e| format!("write error: {e}"))?;
+            .map_err(|e| FetchFailure::Local(format!("write error: {e}")))?;
         current += read as u64;
         on_progress(calculate_download_progress(current, total.max(current)));
     }
-    file.flush().map_err(|e| format!("flush error: {e}"))?;
+    file.flush()
+        .map_err(|e| FetchFailure::Local(format!("flush error: {e}")))?;
     if let Some(expected) = expected_sha256 {
-        let ok = verify_file_sha256(dest, expected).map_err(|e| format!("checksum error: {e}"))?;
+        let ok = verify_file_sha256(dest, expected)
+            .map_err(|e| FetchFailure::Local(format!("checksum error: {e}")))?;
         if !ok {
             let _ = fs::remove_file(dest);
-            return Err(format!("checksum mismatch for {dest:?}"));
+            return Err(FetchFailure::Digest(format!(
+                "checksum mismatch for {dest:?}"
+            )));
         }
     }
     Ok(calculate_download_progress(current, total.max(current)))
