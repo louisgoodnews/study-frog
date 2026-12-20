@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- Added: the missing UI keys in the catalogues of the 40 non-English languages are filled with machine-drafted translations marked as not yet reviewed by a native speaker; the Chinese (Simplified and Traditional), Japanese and Korean drafts are not registered yet (CJK fonts, DEC-0084), and the English common catalogue is restored after a merge (`EPIC-087`).
 - Changed: the handwriting model's weights are read once per Convert, and the approved hash is checked once per app start, then skipped only while the file is unchanged (DEC-0103, `STORY-0267`).
 - Changed: the picture placeholders of Markdown text (missing, loading, outside the vault, unreadable) read their text from the catalogue (`picture-*` keys, English unchanged), and tests pin a backup and restore, and an export and import, that keep a vault's pictures and their references (`EPIC-093`).
 - Changed: inline pictures are decoded to fit 1600 px on the longer side, refused above 24 megapixels from the header, held in one least-recently-used cache of at most 64 MiB, limited to 32 MiB per card, and their CPU copy is dropped after upload (DEC-0102, `EPIC-093`).
