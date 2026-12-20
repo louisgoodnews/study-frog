@@ -14,7 +14,7 @@ blocks: []
 relates_to: [BUG-0074]
 duplicate_of: null
 references: []
-commits: []
+commits: [ced07ccf]
 pull_requests: []
 labels: [ui, i18n, welcome]
 created: 2026-12-20
