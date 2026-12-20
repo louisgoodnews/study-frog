@@ -7,6 +7,7 @@ use studyfrog_ui::view::kit_card::filling_frame;
 /// The column's available height and the frame's outer height, measured in one headless frame.
 fn measure(text: String) -> (f32, f32) {
     let mut h = egui_kittest::Harness::builder()
+        .allow_missing_glyphs()
         .with_size(vec2(640.0, 480.0))
         .build_ui_state(
             |ui, heights: &mut (f32, f32)| {

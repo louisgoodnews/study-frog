@@ -82,6 +82,7 @@ pub(super) fn the_appearance_tab_offers_every_setting_with_names_and_a_click_cha
     apply(&mut m, Msg::Vault(MsgVault::Navigate(Screen::Settings)));
     // Tall enough for every group, so no control is below the fold.
     let mut h = egui_kittest::Harness::builder()
+        .allow_missing_glyphs()
         .with_size(egui::vec2(1000.0, 2600.0)) // tall enough for the language picker of 33 languages (STORY-0332)
         .build_ui_state(
             |ui, (model, effects): &mut common::views::App| {

@@ -20,6 +20,7 @@ type Shot = (Model, Option<Rect>);
 /// Draws the empty state in a panel of `PANEL_HEIGHT` and returns the panel rect and the text's rect.
 fn render(model: Model, width: f32, text: &str) -> (Rect, Rect) {
     let mut h = egui_kittest::Harness::builder()
+        .allow_missing_glyphs()
         .with_size(vec2(width, 900.0))
         .build_ui_state(
             |ui, (model, panel): &mut Shot| {

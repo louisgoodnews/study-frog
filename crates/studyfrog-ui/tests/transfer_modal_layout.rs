@@ -20,6 +20,7 @@ fn the_import_dialog_is_narrower_than_the_window_and_its_text_is_not_clipped() {
     m.state.modal = Some(Modal::Transfer);
     m.state.transfer.tab = Tab::Import;
     let mut harness = Harness::builder()
+        .allow_missing_glyphs()
         .with_size(egui::vec2(WINDOW_W, 420.0))
         .build_ui_state(
             |ui, (model, effects): &mut App| effects.extend(frame(model, ui)),

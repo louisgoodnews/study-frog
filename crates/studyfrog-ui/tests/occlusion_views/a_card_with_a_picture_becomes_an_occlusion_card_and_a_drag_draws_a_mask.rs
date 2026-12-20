@@ -4,6 +4,7 @@ use super::*;
 pub(super) fn a_card_with_a_picture_becomes_an_occlusion_card_and_a_drag_draws_a_mask() {
     let root = root();
     let mut h = egui_kittest::Harness::builder()
+        .allow_missing_glyphs()
         .with_size(eframe::egui::vec2(1000.0, 1600.0))
         .build_ui_state(
             |ui, (model, effects): &mut common::views::App| {
