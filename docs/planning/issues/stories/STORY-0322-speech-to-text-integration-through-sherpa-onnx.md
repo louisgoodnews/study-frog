@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, runtime]
 estimate: 8
 created: 2026-12-05
-updated: 2026-12-08
+updated: 2026-12-20
 ---
 
 # STORY-0322: Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx
@@ -87,3 +87,18 @@ the runtime: sherpa-onnx as a child process. The chooser rules (`choice.rs`, STO
 
 - **Machine checks (2026-12-08, Windows, through the control protocol):** `rehearse speech press|release|record <seconds>` added (commit 2db81966). An 11 s hold while the 10 s clip played out loud captured silence (peak 7, RMS 0.20), so the transcript was empty. The criterion 7 timing is still open: the clip has to reach the microphone. Record: docs/manual-checks/speech-machine-checks-2026-12-08.md. Status stays in-progress; the owner's boxes are unchanged.
 - **Transcription through the app (2026-12-08, later):** with Stereo Mix as the default input, a 10 s clip played on the speakers was recorded through the app (peak 29079, RMS 7535) and transcribed by Parakeet: "A satalite orbit source and send signals to receivers". Release to settled text took 7785 ms. The default input was restored to the Microphone Array afterwards (Settings → Sound shows it as the standard device). The timing criterion 7 is still unticked: this run is not the reference-machine measurement, and no budget is set.
+
+## Progress (2026-12-20, AGT-212, read-only verification)
+
+- **Code on `main`, checked by reading only.** The adapter (`stt_run.rs`, `stt_args.rs`, `stt_model.rs`, `stt_background.rs`),
+  the German/English mapping (`stt_args::language_of`), the chosen-or-fallback rule, and the stub-file, clip and argument
+  tests are all present. No code changed in this pass: the build was not run (DEC-0087), so no test was re-run here.
+- **Memory:** no memory figure is printed for any model (`choice_text.rs` shows "not yet measured" for Parakeet).
+- **Open, not done in this pass:**
+  1. Criterion 7 (10-second answer latency on the reference machine, no budget): still open, owner-run.
+  2. `SttError` `Display` strings (`stt_error.rs`) are English literals that reach the UI as `String` through
+     `PttState::Failed`. The rule is that user-visible strings come from the catalogue. Fixing it means carrying a typed
+     error through `ptt_perform`, `ptt_state` and the answer view, plus catalogue keys. That is a cross-crate change that
+     needs a build to verify, so it is left for a follow-up item.
+- **Pages dry run:** `scripts/source/pages.py --dry-run` lists no page for the STORY-0322 files. It lists one page outside
+  this item, `docs/src/studyfrog_i18n/registry/agent/const_AGENT.md` (from `registry/agent.rs`, c036f6fb).
