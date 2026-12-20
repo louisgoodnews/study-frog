@@ -64,19 +64,22 @@ picture lives in `assets/` lost it in a stack's JSON, ZIP or Markdown export. Fi
 `add_referenced_pictures` adds every `![..](path)` picture named by the in-scope items, resolved with the PDF
 export's `resolve_image_file` (now `pub(crate)`). Test: `tests/xfer_scoped_pictures.rs`. CHANGELOG line under Fixed.
 
-### Remaining slices, in order (each is one agent, one item)
+### Status of the remaining slices (AGT-260, 2026-12-20, code read on main 4844f237)
 
-2. **Backup and restore round trip (criterion 5).** Write a test: a vault with an item that references `assets/`,
-   backed up, restored into a new directory; the picture bytes and the reference both survive. No code change is
-   expected, because `vault_files` already walks `assets/`. Covers `studyfrog-service` backup and restore tests.
-3. **Export and import round trip (criterion 2).** Test that a stack export imported into a second vault restores the
-   picture under `assets/` (`xfer_files.rs` writes `Bundle.files` on import) and that the item's reference resolves.
-   Covers `xfer_formats*` style tests.
-4. **Missing and unreadable placeholder (criterion 3).** Test `draw_image` for a missing file and for bytes that do
-   not decode (`crates/studyfrog-ui/tests/image_render.rs` pattern). Its strings are literal in `view/image.rs`.
-   Move them to the catalogue, so `check_literals.py` stays at or below 1649. Must not raise the ratchet.
-5. **Memory budget (criterion 4).** Measure a reference-size picture's decoded texture memory on the reference
-   machine (BENCHMARKING.md, idle machine, `#[ignore]` budget test, DEC-0002). Needs the budget number first:
-   **QUESTION for the owner: what memory budget per inline picture and per card view?** Until answered, skip.
-6. **Close the epic.** Walk the five criteria against the tests above, set `status`, `resolution` and `commits`
-   through the coordinator, and add the STATUS entry. Not in this worktree unless the coordinator asks.
+Slices 2 to 4 and the memory budget are on main; this section replaces the earlier plan.
+
+- **Criterion 5, backup and restore:** done. `tests/backup_pictures.rs` (commit 2dc46485) backs up and restores
+  `assets/` and the reference.
+- **Criterion 2, export and import:** done. `tests/xfer_pictures_round_trip.rs` (commit 2dc46485) imports a stack
+  ZIP into a second vault and checks the picture under `assets/`.
+- **Criterion 3, placeholders:** done. The `picture-*` texts come from the catalogue (`check_literals` at 1648);
+  `tests/image_render.rs` covers an outside picture and a missing or unreadable one.
+- **Criterion 4, memory budget:** implemented under DEC-0102 (`picture_budget.rs`, `picture_cache.rs`,
+  `picture_card.rs`, `picture_load.rs`) and the decode moved to one worker thread under DEC-0104
+  (`picture_worker.rs`, `picture_schedule.rs`, `picture_decode.rs`). Not measured: the first-frame upload cost and
+  the texture bytes on the owner's machine are open. No `#[ignore]` budget test exists yet; add one only after a
+  measurement is planned. The QUESTION of 2026-12-20 is answered by DEC-0102 (the figures there are conventions
+  set by the research agent at the owner's request, to be confirmed by measurement).
+- **Criterion 1, inline render:** covered by `tests/image_render.rs`.
+- **Open for the coordinator:** the measurement on the reference machine (BENCHMARKING.md), and closing the epic
+  (`status`, `resolution`, `commits`) through the coordinator. No code slice is left that is not owner-blocked.
