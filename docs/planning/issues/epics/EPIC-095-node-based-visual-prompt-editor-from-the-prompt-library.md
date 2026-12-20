@@ -166,3 +166,22 @@ run (DEC-0110 Q4). The graph is loaded from a TOML file in the prompt run's sect
 branch comes from its type. Labels are catalogue keys `graph-run-*` (English only for now; the other locales fall back
 with warnings). `GraphError` has no Display, so a compile error other than `BranchNeeded` is shown with its Debug text
 until AGT-263's keys for those variants land. Tests: `studyfrog-service/tests/prompt_compile_run.rs`.
+
+### Slice 3 (AGT-269, branch `task/epic-095-slice-3-canvas`)
+
+Built, not compiled or run (DEC-0087; the gate and the tests are for the build wave):
+
+- The Prompts screen has a Library and Builder switch (`prompts_ui::PromptsPart`, DEC-0110 Q6). The Library is the
+  existing view in its one scroll area, unchanged. The Builder is outside it and takes the rest of the screen.
+- The Builder shows the prompt graph loaded in the run section (`prompt_run.graph`). It is read-only: nodes with their
+  kind and what they hold, typed ports, edges, pan by drag and zoom by wheel (`view/prompt_builder/`). Positions are
+  computed by `layout` (column is the longest path from a trigger, row is the order added); the transform is kept in the
+  egui memory, so no message is sent.
+- Painting is our own (DEC-0111), with the `FrogCanvas` transform helpers (`canvas_types`, `canvas_ui`).
+- Labels come from the catalogue: `graph-canvas-*` and `prompts-part-*` (`registry/graph_canvas.rs`).
+- The run section's non-branch errors show `prompt_graph::fault_key::key_and_args` text, not the Debug text.
+- Not in this slice: add, move, connect, delete, save, rename (slice 4 and slice 6 UI). A graph is loaded in the Library
+  view, not in the Builder.
+- Tests: the pure layout (`layout.rs`, unit tests). The canvas window itself is smoke-tested only, in the build wave.
+- Open: the Builder shows only the loaded run graph; a saved prompt cannot be opened in the Builder until the
+  slice 6 UI lands.

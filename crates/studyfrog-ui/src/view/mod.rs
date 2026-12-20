@@ -77,7 +77,7 @@ modules! {
     pub mod pdf_split; mod pdf_texture; mod pdf_touch; mod popup; mod preview; mod preview_rich; mod profiles;
 }
 modules! {
-    mod prompts_header; pub mod prompts_screen; pub mod rail; mod redesign_parts; mod report_cmrr; mod report_pacer;
+    mod prompt_builder; mod prompts_header; pub mod prompts_screen; pub mod rail; mod redesign_parts; mod report_cmrr; mod report_pacer;
 }
 modules! {
     mod report_rows; mod reports; mod reports_calibration; mod reports_cognitive; mod reports_cognitive_charts;

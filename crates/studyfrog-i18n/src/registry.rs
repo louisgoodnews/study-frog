@@ -3,6 +3,7 @@
 
 mod achievements;
 mod graph_run;
+mod graph_canvas;
 mod hint;
 mod report_hint;
 mod picture;
@@ -78,7 +79,8 @@ const TOTAL: usize = COMMON.len()
     + speech::SPEECH.len()
     + picture::PICTURE.len()
     + prompt_graph::PROMPT_GRAPH.len()
-    + graph_run::GRAPH_RUN.len();
+    + graph_run::GRAPH_RUN.len()
+    + graph_canvas::GRAPH_CANVAS.len();
 
 /// Every key of the English catalogue.
 pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
@@ -105,6 +107,7 @@ pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
     graph_run::GRAPH_RUN,
     picture::PICTURE,
     prompt_graph::PROMPT_GRAPH,
+    graph_canvas::GRAPH_CANVAS,
 ]);
 
 /// The parts one after another, in a table of `N` entries. Runs at compile time.

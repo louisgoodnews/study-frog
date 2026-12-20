@@ -5,13 +5,14 @@
 use std::collections::BTreeMap;
 
 use studyfrog_agent::provider::{Message, Role};
+use studyfrog_core::prompt_graph::fault_key::key_and_args;
 use studyfrog_core::prompt_graph::{GraphError, PromptGraph};
 use studyfrog_service::prompt_compile::{compile_prompt, graph_message};
 
 use super::flow::failed;
 use super::types::Attachment;
 use crate::effect::Effect;
-use crate::model::ui_language::label;
+use crate::model::ui_language::{label, label_args};
 use crate::prompts_ui::PromptsEffect;
 use crate::state::State;
 
@@ -87,7 +88,12 @@ pub(super) fn compile(state: &mut State, file: Option<Attachment>) -> Vec<Effect
             let run = &mut state.prompt_run;
             (run.busy, run.error, run.branch_ask, run.outgoing) = (false, None, Some(id), None);
         }
-        Err(e) => failed(state, format!("{e:?}")),
+        Err(e) => {
+            let (key, args) = key_and_args(&e);
+            let pairs: Vec<(&str, &str)> = args.iter().map(|(k, v)| (*k, v.as_str())).collect();
+            let why = label_args(&state.lang, key, &pairs);
+            failed(state, why);
+        }
     }
     Vec::new()
 }

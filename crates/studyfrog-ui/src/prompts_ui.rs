@@ -7,9 +7,21 @@ use studyfrog_service::prompts_meta::{PromptCategory, category_of};
 use crate::effect::Effect;
 use crate::state::{Notice, NoticeKind, State};
 
+/// Which half of the Prompts screen shows: the library of prompts, or the Builder canvas of a prompt graph (DEC-0110 Q6).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum PromptsPart {
+    /// The library of ready-made prompts, with the run section.
+    #[default]
+    Library,
+    /// The prompt graph of the run section, on a read-only canvas.
+    Builder,
+}
+
 /// What the Prompts tab shows: the category and the search, and the options picked in the prompts that have any.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct PromptsView {
+    /// Which half of the screen shows.
+    pub part: PromptsPart,
     /// Only this category; `None` shows all.
     pub category: Option<PromptCategory>,
     /// Only prompts whose title or summary contains this text.
@@ -53,6 +65,8 @@ pub enum PromptsMsg {
     Pick(&'static str, usize),
     /// A step of running a prompt through the assistant.
     Run(crate::prompt_run::PromptRunMsg),
+    /// Show the Library or the Builder.
+    Part(PromptsPart),
     /// The files were written: the folder and the count, `None` when the folder dialog was cancelled, or why not.
     Saved(Result<Option<String>, String>),
 }
@@ -99,6 +113,10 @@ fn apply(state: &mut State, msg: PromptsMsg) -> Vec<Effect> {
         }
         PromptsMsg::Category(category) => {
             state.prompts_view.category = category;
+            Vec::new()
+        }
+        PromptsMsg::Part(part) => {
+            state.prompts_view.part = part;
             Vec::new()
         }
         PromptsMsg::Query(query) => {

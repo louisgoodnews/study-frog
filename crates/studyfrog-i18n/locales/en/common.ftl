@@ -117,3 +117,19 @@ graph-run-branch-first = First branch
 graph-run-branch-second = Second branch
 graph-run-no-path = Choose a graph file first.
 graph-run-no-graph = Load a graph first.
+
+# The Library and Builder switch of the Prompts screen, and the read-only canvas of the Builder (EPIC-095 slice 3).
+prompts-part-library = Library
+prompts-part-builder = Builder
+graph-canvas-empty = No prompt graph is loaded. Load a graph file in the Library view, then open the Builder.
+graph-canvas-hint = Read only: drag to pan, scroll to zoom.
+graph-canvas-kind-trigger = Trigger
+graph-canvas-kind-action = Action
+graph-canvas-kind-condition = Condition
+graph-canvas-kind-task = Task
+graph-canvas-blank-empty = Empty text
+graph-canvas-rule-code = Source code
+graph-canvas-rule-markdown = Markdown
+graph-canvas-rule-pdf = PDF
+graph-canvas-rule-csv = CSV table
+graph-canvas-rule-other = Other file
