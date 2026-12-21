@@ -33,9 +33,9 @@ Prompt builder, trash, hints, a new icon, and a licence change.
 Download the file for your system from this release and verify it against `SHA256SUMS.txt`.
 
 - **Linux:** `StudyFrog-1.5.0-x86_64.AppImage` (or `StudyFrog-1.5.0-x86_64.tar.gz`). Run `chmod +x` on the AppImage and launch it from a desktop session.
-- **Windows:** `StudyFrog-1.5.0-windows-x86_64.exe`. **This file is not code-signed.** Windows SmartScreen may warn about an unknown publisher. The signing certificate is the owner's to provide, and the release is unsigned until it is.
+- **Windows:** `StudyFrog-1.5.0-windows-x86_64.msi` (installer, with a Start menu entry and an uninstaller), or `StudyFrog-1.5.0-windows-x86_64.exe` to run without installing. **Neither file is code-signed.** Windows SmartScreen will warn about an unknown publisher; choose "More info" and then "Run anyway" only if you trust this download. Signing needs a code-signing certificate, which the owner has not yet provided.
 
-The Windows build is cross-compiled on Linux and has not yet been run on Windows. Please report problems on the issue tracker.
+The Windows files are cross-compiled on Linux and have not yet been run on Windows. Please report problems on the issue tracker.
 
 ## Upgrading from 1.4.0
 
