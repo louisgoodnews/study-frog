@@ -9,7 +9,8 @@ use studyfrog_agent::mcp_types::{
 };
 use studyfrog_md::ulid::{compose_ulid, format_ulid};
 use studyfrog_service::create::fresh_id_source;
-use studyfrog_service::folder_ops::{FolderSnapshot, delete_path, move_path};
+use studyfrog_service::folder_ops::{FolderSnapshot, move_path};
+use studyfrog_service::trash_move::trash_path;
 use studyfrog_service::mcp_undo::{UndoEntry, record_undo};
 
 use crate::mcp_vault::{
@@ -72,22 +73,21 @@ fn move_stack(ctx: &mut VaultCtx, args: &Value) -> Result<McpContent, McpError> 
     })))
 }
 
-/// Deletes the named item's file, keeping it in an undo entry, and returns the deleted path with the undo id.
+/// Moves the named item's file to the trash (DEC-0130), and returns the deleted path with the trash entry id.
 fn delete_item(ctx: &mut VaultCtx, args: &Value) -> Result<McpContent, McpError> {
     let wanted = arg_str(args, "item").ok_or_else(|| invalid("name the item to delete"))?;
     let items = rows_of(ctx)?;
     let Some(item) = find_item(&items, wanted) else {
         return Ok(tool_error(format!("there is no item {wanted}")));
     };
-    let (path, title) = (item.row.path.clone(), item.row.title.clone());
-    let (_, snapshot, _) = match delete_path(&mut ctx.session, &path) {
-        Ok(done) => done,
+    let path = item.row.path.clone();
+    let entry = match trash_path(&mut ctx.session, &path) {
+        Ok(entry) => entry,
         Err(e) => return Ok(tool_error(e.to_string())),
     };
-    let undo = keep_undo(ctx, format!("Deleted \"{title}\" ({path})"), snapshot)?;
     Ok(json_result(&json!({
-        "deleted": path, "undo": undo,
-        "note": "The file is kept in the undo entry; the user can restore it in StudyFrog: Assistant > Work the vault > Changes by AI tools.",
+        "deleted": path, "trashed": entry.id,
+        "note": "The file is in the trash; the user can restore it in StudyFrog: Trash.",
     })))
 }
 
@@ -108,7 +108,7 @@ pub fn register(reg: McpRegistry<VaultCtx>) -> McpRegistry<VaultCtx> {
         reg,
         McpTool {
             name: "vault_delete_item",
-            description: "Delete an item (by id or key). Needs a server started with --mcp-allow-write --mcp-allow-destructive; the whole file is kept in an undo entry.",
+            description: "Delete an item (by id or key). Needs a server started with --mcp-allow-write --mcp-allow-destructive; the whole file goes to the trash, where the user can restore it.",
             input_schema: r#"{"type":"object","properties":{"item":{"type":"string","description":"The item's id or key"}},"required":["item"]}"#,
             annotations: destructive("Delete an item"),
             staged: false,

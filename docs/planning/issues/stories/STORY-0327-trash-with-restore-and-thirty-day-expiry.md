@@ -107,4 +107,4 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
 
 ## Progress (2026-12-21)
 
-Progress (2026-12-21): stays `in-progress`. Open: (1) one `scripts/check.sh` pass on main; (2) the code change for MCP `delete_item` (DEC-0130: route through the trash; it hard-deletes today via `mcp_structural.rs:83`).
+Progress (2026-12-21): stays `in-progress`. Done: the MCP `delete_item` now routes through the trash (DEC-0130), with tests in `mcp_structural` and `mcp_staged_ui` passing; `scripts/check.sh` passed on this change. Open: owner decision on closure.

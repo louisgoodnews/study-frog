@@ -27,6 +27,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Added: every prompt graph fault has an English catalogue key (`prompt-graph-*`, `registry/prompt_graph.rs`), with its named arguments from `studyfrog-core` `prompt_graph::fault_key`; other languages fall back to English until translated (`EPIC-095`, slice 2 item R4).
 
 ### Changed
+- Changed: the assistant's `vault_delete_item` tool moves the item's file to the trash, where it can be restored, and no longer deletes it outright (`STORY-0327`, `DEC-0130`).
 - Changed: runtime and model downloads retry up to five times, pausing 5 to 40 seconds, for network errors, HTTP 408, 429 and 5xx and a digest mismatch (once); a 404 is not retried (`STORY-0325`, `DEC-0118`).
 - Changed: a prompt graph error in the run section shows its catalogue text (`prompt_graph::fault_key`) instead of the Debug text (`EPIC-095`, slice 3).
 - Changed: CI runs `scripts/check.sh` on Ubuntu, Windows (Git Bash) and macOS on every push to main and every pull request; the AppImage job stays on Linux (`EPIC-089`).
