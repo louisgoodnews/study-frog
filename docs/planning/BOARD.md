@@ -2,9 +2,9 @@
 
 # Board
 
-876 work items. Closed items stay in the Closed column so their resolution is visible.
+877 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (16)
+## Backlog (17)
 
 - [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
 - [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
@@ -22,6 +22,7 @@
 - [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) Localize StudyFrog into Japanese · story · medium
 - [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) Localize StudyFrog into Korean · story · medium
 - [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) Measure the binary size and start-up memory with and without the script fonts on the reference machine · task · medium
+- [TASK-0388](issues/tasks/TASK-0388-format-suggest-compares-latency-within-one-response-mode.md) format suggestion compares latency only within one response mode · task · medium
 
 ## Ready (1)
 
