@@ -88,7 +88,8 @@ its own item once the data exists.
 - Done: `studyfrog_core::convert` keeps a question's `accepted`, `rubric` and `min_score` beside the card
   (`QuestionFields`), so the round trip is lossless (criterion 4). Tests: `studyfrog-core/tests/convert.rs`. DEC-0077.
 - Open, owner decision: the creation-menu threshold for "too long" (criterion 6, DEC-0078).
-- Open, owner decision: the end-of-run rule for "outperforms" and "familiarity" (criterion 7, DEC-0079).
+- DEC-0079 amended 2026-12-21: latency is compared only within one response mode. The code in
+  `studyfrog-report/src/format_suggest.rs` still compares across modes; a follow-up task is needed.
 - Open, owner check: the 1600x900 check (DEC-0065).
 
 ### Review (2026-12-20)

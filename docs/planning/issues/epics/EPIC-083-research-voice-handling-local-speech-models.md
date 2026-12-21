@@ -114,8 +114,9 @@ identification, latency measured on the owner's machine with no budget yet.
   Counts as a ratchet reduction in `literal-baseline.txt` (run `check_literals.py --write` only after the change).
 - **Slice 4, open: memory figure per model.** `choice_text.rs` says "not yet measured" for Parakeet. Measure peak RSS
   for Parakeet and Whisper on the reference machine (owner) before any memory line is shown.
-- **Slice 5, open: German voice (STORY-0270).** Measurement allowed by DEC-0101 item 4. Shipping waits for the voice
-  file licence check. Code is not started until the eSpeak-ng licence note is written.
+- **Slice 5, no-go: German voice (STORY-0270).** DEC-0126 (2026-12-21) decided the eSpeak-ng data is GPL-3.0-or-later,
+  so the German Piper path is a no-go and no German voice file is downloaded through it (DEC-0101 item 4 and DEC-0043 are
+  superseded on this point).
 - **Slice 6, open: settings for the speech model download (story 7 above).** Wizard rules: size and source shown, SHA-256,
   retry. Needs the speech runtime ADR (STORY-0271) first.
 - **Slice 7, open: speech runtime ADR (STORY-0271).** Depends on slices 2, 4 and 5. Owner decides after the numbers.

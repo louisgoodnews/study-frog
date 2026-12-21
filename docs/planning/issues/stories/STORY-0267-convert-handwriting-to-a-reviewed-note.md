@@ -70,7 +70,7 @@ Step 1 (review screen, manual text entry, Save and Cancel) is committed and gate
 ### Step 2 review (2026-12-18)
 
 Step 2 (recognition) is blocked: no handwriting model is cached or in the repository, no German or English sample set exists, and
-the research note has no error threshold. The owner decides these (DEC-0049, DEC-0080); no recogniser code or dependency was added.
+the research note has no error threshold. The owner decides these (DEC-0049; DEC-0080 is accepted with a change, 2026-12-21); no recogniser code or dependency was added.
 Criteria 1 (selection) and 3 (item-page check) are buildable without a model and remain open. Status stays in-progress.
 
 ### Step 2 build (2026-12-20, AGT-214, DEC-0092)

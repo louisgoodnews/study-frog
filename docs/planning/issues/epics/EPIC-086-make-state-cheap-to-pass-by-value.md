@@ -62,9 +62,9 @@ Windows debug stack run (BUG-0064's check) and the hot-path timings are not done
 
 Checked by reading the code on main, not by a build (DEC-0087: no build before the wave).
 
-- [x] **Decision record.** DEC-0050 chooses boxing with measured trade-offs (commit `8ce9c634`). Its status is still
-  `proposed` for owner review. Its option 2 (`&mut State`) is now the route the update groups use, so DEC-0050 is partly
-  superseded in practice; the owner should accept it or add a superseding record.
+- [x] **Decision record.** DEC-0050 chooses boxing with measured trade-offs (commit `8ce9c634`). It is accepted
+  with a change (2026-12-21, owner delegation): steps 1 and 2 are done and the step list ends there. Its option 2
+  (`&mut State`) is now the route the update groups use. The epic stays open.
 - [ ] **State small enough for a 1 MB debug stack on Windows.** Open. The last evidence is the owner's screen check on the
   1 MB stack on 2026-12-05 (BUG-0064), taken before the boxing steps. The size (8096 B, measured 2026-12-14) is not
   re-measured, and no Windows debug first-frame run on current main has been done.
