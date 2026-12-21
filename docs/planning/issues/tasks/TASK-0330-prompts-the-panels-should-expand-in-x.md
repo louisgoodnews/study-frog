@@ -58,3 +58,7 @@ Tests `prompts_spanning` (1) pass on the branch (2026-12-21). Still open: criter
 ## Progress (2026-12-21, owner check)
 
 Owner screenshot check accepted (2026-12-21) for the screenshots at 1600x900 and 800x900 posted in chat. The 800 px and 1600 px checks of the prompts panels are done. Criterion 6's running-window check is covered by these screenshots; criterion 4 still has no test.
+
+## Progress (2026-12-21, review)
+
+Status stays `in-progress`. Read-only review: code is in place (`view/prompts_screen.rs`, `agent_prompts.rs`). Open: `tests/prompts_spanning.rs` is one test; the task's note says criterion 4 has no test. Owner: decide whether criterion 4 needs one.

@@ -64,3 +64,7 @@ The familiarity verdict is already left-aligned (confirmed 2026-12-21). Still op
 ## Progress (2026-12-21, owner check)
 
 Owner screenshot check accepted (2026-12-21) for the screenshots at 1600x900 and 800x900 posted in chat. The check covered the Study tab only (1600 and 800 px). The other settings tabs are not yet checked.
+
+## Progress (2026-12-21, review)
+
+Status stays `in-progress`. Owner accepted (2026-12-21) that only the Study tab has been checked on screen. The "Screenshots checked at narrow and desktop widths" box is ticked, but Appearance, Rehearsal, Answers, Diary, Data and Subjects are not checked; the owner accepts this as it stands. Read-only review: `tests/settings_spanning.rs` covers Study, Data and Appearance at 1200 and 1600 px. Open: the prose wraps (Answers tab sentences, Familiarity note) are wider than the reading measure.

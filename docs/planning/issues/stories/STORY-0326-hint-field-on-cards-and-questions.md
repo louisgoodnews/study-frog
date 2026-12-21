@@ -114,3 +114,7 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
 ## Progress (2026-12-21)
 
 Progress (2026-12-21): `familiarity_validation` (3) passes in `studyfrog-report`. Open: criterion 14 (benchmark reruns), the accessibility audit, and the CHANGELOG entry.
+
+## Progress (2026-12-21, review)
+
+Status stays `in-progress`. Read-only review: criteria 1 to 13 are implemented (CHANGELOG lines 103 to 114). Open: criterion 14 (benchmark reruns; no hint-specific result exists under `docs/benchmarks/`), the accessibility audit (`tests/accessibility.rs` has no hint-specific case), and the closing CHANGELOG entry. Owner: run the benchmarks and the audit.

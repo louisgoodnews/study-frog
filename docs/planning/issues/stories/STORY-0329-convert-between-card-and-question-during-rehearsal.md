@@ -123,3 +123,7 @@ Checked by reading, against the criteria text. No code was open, so nothing new 
 - Open, not a criterion: persisting the conversion to the item file (DEC-0076, DEC-0077).
 - Checks run: `check_source.py` passes, `check_literals.py` at baseline 1649, `planning.py check` passes. No migration was needed in this review.
 - The DEC-0078 direction (card back suggests a question, question answer suggests a card) is marked "to confirm" in the decision; the owner has not confirmed it.
+
+## Progress (2026-12-21, review)
+
+Status stays `in-progress`. Criterion 7 (format suggestion) now uses first-try accuracy and familiarity (TASK-0388, DEC-0135) and is covered by `studyfrog-report` and `studyfrog-service` tests. Open: the running-app check of criterion 7. No manual-check record exists under `docs/manual-checks/`. Owner: run the app, reach an end-of-run summary with a suggestion, and record it.

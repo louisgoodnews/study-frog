@@ -60,3 +60,7 @@ Tests `achievements_spanning` (2) pass on the branch (2026-12-21). Still open: `
 ## Progress (2026-12-21, owner check)
 
 Owner screenshot check accepted (2026-12-21) for the screenshots at 1600x900 and 800x900 posted in chat. The narrow and desktop checks of the achievements panels are done.
+
+## Progress (2026-12-21, review)
+
+Status stays `in-progress`. Read-only review: code is in place (`view/achievements.rs` uses `spanning_frame`); tests `tests/achievements_spanning.rs` cover both edges. Open: the item's own check box; `scripts/check.sh` passed on main at `3923fa95`. Owner: tick the box if the edges test is accepted.

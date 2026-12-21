@@ -103,3 +103,7 @@ The artwork is approved as is (DEC-0131). The owner's visual check of the 16 px 
 ## Revision (2026-12-21)
 
 The owner asked for a redesign with round glasses and a study book. The packaged icon (`packaging/studyfrog.svg`, `studyfrog.png`) and favicon (`studyfrog-favicon.svg`, `-16`, `-32`, `-48` PNG) are replaced by it (DEC-0132), which supersedes the artwork approved in DEC-0131 for these files. The navbar mascot is unchanged. The 16 px favicon still needs a check in a running browser tab or task switcher.
+
+## Progress (2026-12-21, review)
+
+Status stays `in-progress`. The navbar mark now uses the new kawaii frog (DEC-0134). The project licence is GPL-3.0-or-later (DEC-0133), so the licence question in the story is answered. Open: the owner's check of the 16 px favicon in a browser tab or task switcher, and of the new navbar mark in the running app.

@@ -60,3 +60,7 @@ Unblocked: GAP-014 is resolved (2026-12-21). Still open: the owner's 800 px and 
 ## Progress (2026-12-21, owner check)
 
 Owner screenshot check accepted (2026-12-21) for the screenshots at 1600x900 and 800x900 posted in chat. The 800 px and 1600 px checks of the homework panels are done.
+
+## Progress (2026-12-21, review)
+
+Status stays `in-progress`. Read-only review: code is in place (`view/homework/mod.rs`, `kit_card::filling_frame`). Open: no homework-view test (only the helper is tested in `tests/kit_card_filling.rs`); `scripts/check.sh` passed on main at `3923fa95`, but the item's own check box is not ticked. Owner: decide whether the helper test is enough.

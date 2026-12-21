@@ -50,3 +50,7 @@ Tests `help_spanning` (2) pass on the branch (2026-12-21). Still open: the other
 ## Progress (2026-12-21, owner check)
 
 Owner screenshot check accepted (2026-12-21) for the screenshots at 1600x900 and 800x900 posted in chat. The narrow and desktop checks of the help panels are done.
+
+## Progress (2026-12-21, review)
+
+Status stays `in-progress`. Read-only review: code is in place (`view/help/mod.rs`, `help_tree::inset`); `tests/help_spanning.rs` covers the two spanning tests. Open: `scripts/check.sh` passed on main at `3923fa95`; the item's own check boxes are not ticked. Owner: tick them if accepted.
