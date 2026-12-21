@@ -40,7 +40,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 install -m 755 "$BINARY" "$APP/Contents/MacOS/studyfrog"
 sed "s/__VERSION__/$VERSION/g" packaging/macos/Info.plist.in > "$APP/Contents/Info.plist"
 python3 scripts/package-icons.py icns packaging "$APP/Contents/Resources/studyfrog.icns"
-install -m 644 README.md LICENSE-APACHE LICENSE-MIT CHANGELOG.md "$APP/Contents/Resources/"
+install -m 644 README.md LICENSE CHANGELOG.md "$APP/Contents/Resources/"
 if [ -f "docs/RELEASE_NOTES_$VERSION.md" ]; then
   install -m 644 "docs/RELEASE_NOTES_$VERSION.md" "$APP/Contents/Resources/RELEASE_NOTES.md"
 fi

@@ -26,6 +26,6 @@ welcome-recent = Magatzems recents
 welcome-recent-hint = Obre aquest magatzem recent.
 create-long-back-hint = Aquesta resposta és massa llarga per a una targeta. Potser una pregunta encaixa millor.
 create-long-reference-hint = Aquesta resposta de referència és massa llarga per a una pregunta. Potser una targeta encaixa millor.
-summary-format-suggestion = Els elements convertits anaven més ràpids com a { $to }: mediana de { $converted } s en els primers { $converted-count } intents, davant la mediana de { $original } s en { $original-count } com a { $from }.
+summary-format-suggestion = Els elements convertits eren més precisos com a { $to }: { $converted } % encertats al primer intent en { $converted-count } intents, davant { $original } % en { $original-count } com a { $from }.
 summary-format-card = targeta
 summary-format-question = pregunta

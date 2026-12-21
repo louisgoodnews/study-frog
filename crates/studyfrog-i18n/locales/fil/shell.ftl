@@ -26,6 +26,6 @@ welcome-recent = Mga kamakailang vault
 welcome-recent-hint = Binubuksan ang kamakailang vault na ito.
 create-long-back-hint = Masyadong mahaba ang sagot na ito para sa card. Baka mas bagay dito ang tanong.
 create-long-reference-hint = Masyadong mahaba ang reference na sagot na ito para sa tanong. Baka mas bagay dito ang card.
-summary-format-suggestion = Mas mabilis ang mga na-convert na item bilang { $to }: median na { $converted } s sa unang { $converted-count } pagsubok, kumpara sa median na { $original } s sa { $original-count } bilang { $from }.
+summary-format-suggestion = Mas tumpak ang mga na-convert na item bilang { $to }: { $converted } % tama sa unang pagsubok sa { $converted-count } pagsubok, kumpara sa { $original } % sa { $original-count } bilang { $from }.
 summary-format-card = card
 summary-format-question = tanong

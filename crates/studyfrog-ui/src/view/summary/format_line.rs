@@ -1,4 +1,5 @@
-//! The end-of-run format suggestion (STORY-0329 criterion 7, DEC-0079): one line, with both medians and sample sizes.
+//! The end-of-run format suggestion (STORY-0329 criterion 7, DEC-0079, DEC-0135): one line, with both first-try
+//! accuracies and sample sizes.
 
 use super::*;
 use crate::model::ui_language::{label, label_args};
@@ -26,11 +27,11 @@ pub(super) fn line(state: &State, run: &RunView, ui: &mut egui::Ui) {
             ("from", &format_name(state, s.from)),
             (
                 "converted",
-                &format!("{:.1}", s.suggestion.converted_median_ms / 1000.0),
+                &format!("{:.0}", s.suggestion.converted_accuracy * 100.0),
             ),
             (
                 "original",
-                &format!("{:.1}", s.suggestion.original_median_ms / 1000.0),
+                &format!("{:.0}", s.suggestion.original_accuracy * 100.0),
             ),
             ("converted-count", &s.suggestion.converted_n.to_string()),
             ("original-count", &s.suggestion.original_n.to_string()),

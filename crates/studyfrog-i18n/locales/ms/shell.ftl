@@ -26,6 +26,6 @@ welcome-recent = Vault terkini
 welcome-recent-hint = Membuka vault terkini ini.
 create-long-back-hint = Jawapan ini terlalu panjang untuk kad. Soalan mungkin lebih sesuai.
 create-long-reference-hint = Jawapan rujukan ini terlalu panjang untuk soalan. Kad mungkin lebih sesuai.
-summary-format-suggestion = Item yang ditukar lebih pantas sebagai { $to }: median { $converted } s daripada { $converted-count } percubaan pertama, berbanding median { $original } s daripada { $original-count } sebagai { $from }.
+summary-format-suggestion = Item yang ditukar lebih tepat sebagai { $to }: { $converted } % betul pada percubaan pertama daripada { $converted-count } percubaan, berbanding { $original } % daripada { $original-count } sebagai { $from }.
 summary-format-card = kad
 summary-format-question = soalan

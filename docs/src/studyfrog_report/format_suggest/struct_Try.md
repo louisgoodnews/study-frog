@@ -7,7 +7,7 @@
 
 ## Purpose
 
-One correct first try within a run.
+One first try within a run, right or wrong.
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# `a_margin_below_twenty_percent_is_not_enough`
+# `GAIN`
 
-- **Kind:** function
+- **Kind:** const
 - **Crate:** `studyfrog_report`
-- **Source:** `src/format_suggest/tests.rs:44`
-- **Visibility:** private
+- **Source:** `src/format_suggest.rs:11`
+- **Visibility:** `pub`
 
 ## Purpose
 
-A speed difference under the twenty percent margin gives no suggestion.
+The converted group's first-try accuracy must exceed the original group's by at least this share (0.10 = 10 points).
 
 ## Notes
 

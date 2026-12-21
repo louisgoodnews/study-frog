@@ -1,4 +1,4 @@
-# `higher_familiarity_in_the_converted_group_explains_the_speed`
+# `higher_familiarity_in_the_converted_group_explains_the_accuracy`
 
 - **Kind:** function
 - **Crate:** `studyfrog_report`
@@ -7,7 +7,7 @@
 
 ## Purpose
 
-When the converted group is faster only because it is more familiar, no suggestion is made.
+When the converted group is more accurate only because it is more familiar, no suggestion is made.
 
 ## Notes
 

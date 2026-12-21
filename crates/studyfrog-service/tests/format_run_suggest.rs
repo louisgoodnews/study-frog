@@ -50,16 +50,16 @@ fn convert(s: &VaultSession, item: u128) {
     insert_conversion(&s.conn, &c).unwrap();
 }
 
-/// Log a correct first try of `item` in the run, shown in `format`, answered `latency` ms after it was shown.
-fn first_try(s: &VaultSession, item: u128, format: FitFormat, latency: u32) {
+/// Log a first try of `item` in the run, shown in `format`, right or wrong.
+fn first_try(s: &VaultSession, item: u128, format: FitFormat, correct: bool) {
     let row = OutcomeRow {
         folder: "chem",
         item: Uid(item),
         format: ComparedFormat::Flip,
-        correct: true,
+        correct,
         kind: OutcomeKind::FirstTry,
         run: Some(RUN),
-        latency_ms: Some(latency),
+        latency_ms: None,
         due_ms: None,
         item_format: Some(format),
         now_ms: T0 + 10 * DAY + item as i64,
@@ -68,16 +68,16 @@ fn first_try(s: &VaultSession, item: u128, format: FitFormat, latency: u32) {
 }
 
 #[test]
-fn a_faster_converted_group_is_suggested_when_familiarity_is_level() {
+fn a_more_accurate_converted_group_is_suggested_when_familiarity_is_level() {
     let (_d, s) = vault("run-suggest-level", &[("chem", 1, "Chemistry")], &CARDS);
     // Every item has the same two Good ratings before the run, so the familiarity gap is zero.
     rate_all(&s, &history(&[1, 2, 3, 4, 5, 6], 2));
     for item in [1, 2, 3] {
         convert(&s, item);
-        first_try(&s, item, FitFormat::Question, 800);
+        first_try(&s, item, FitFormat::Question, true);
     }
-    for item in [4, 5, 6] {
-        first_try(&s, item, FitFormat::Card, 2000);
+    for (item, correct) in [(4, true), (5, false), (6, false)] {
+        first_try(&s, item, FitFormat::Card, correct);
     }
 
     let got = run_suggestion(&s.conn, RUN).unwrap().unwrap();
@@ -85,8 +85,8 @@ fn a_faster_converted_group_is_suggested_when_familiarity_is_level() {
     assert_eq!(got.to, FitFormat::Question);
     assert_eq!(got.suggestion.converted_n, 3);
     assert_eq!(got.suggestion.original_n, 3);
-    assert_eq!(got.suggestion.converted_median_ms, 800.0);
-    assert_eq!(got.suggestion.original_median_ms, 2000.0);
+    assert!((got.suggestion.converted_accuracy - 1.0).abs() < 1e-9);
+    assert!((got.suggestion.original_accuracy - 1.0 / 3.0).abs() < 1e-9);
 }
 
 #[test]
@@ -97,10 +97,10 @@ fn familiarity_that_explains_the_speed_gives_no_suggestion() {
     rate_all(&s, &history(&[4, 5, 6], 1));
     for item in [1, 2, 3] {
         convert(&s, item);
-        first_try(&s, item, FitFormat::Question, 800);
+        first_try(&s, item, FitFormat::Question, true);
     }
     for item in [4, 5, 6] {
-        first_try(&s, item, FitFormat::Card, 2000);
+        first_try(&s, item, FitFormat::Card, false);
     }
 
     assert_eq!(run_suggestion(&s.conn, RUN).unwrap(), None);

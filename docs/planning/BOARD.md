@@ -26,7 +26,7 @@
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (21)
+## In Progress (20)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -40,7 +40,6 @@
 - [TASK-0370](issues/tasks/TASK-0370-add-studyfrog-i18n-crate-with-fluent-catalogue.md) Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback · task · high
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
 - [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) Hint field on cards and questions, shown in a collapsible during rehearsal and recorded · story · medium
-- [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand · story · medium
 - [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) Convert a card into a question and a question into a card during a rehearsal, and report on format fit · story · medium
 - [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) Redesign the StudyFrog icon and favicon as a kawaii desert rain frog · story · medium
 - [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) Homework: the two panels should expand in Y · task · medium
@@ -55,7 +54,7 @@
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
 - [TASK-0388](issues/tasks/TASK-0388-format-suggest-compares-latency-within-one-response-mode.md) format suggestion compares latency only within one response mode · task · medium
 
-## Closed (838)
+## Closed (839)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -560,6 +559,7 @@
 - [STORY-0317](issues/stories/STORY-0317-localize-studyfrog-into-catalan.md) Localize StudyFrog into Catalan · story · medium
 - [STORY-0318](issues/stories/STORY-0318-localize-studyfrog-into-icelandic.md) Localize StudyFrog into Icelandic · story · medium
 - [STORY-0319](issues/stories/STORY-0319-explain-or-rename-the-achievements-filter-tabs.md) Explain or rename the Achievements filter tabs (All, Global, stack tabs) · story · medium
+- [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand · story · medium
 - [STORY-0332](issues/stories/STORY-0332-switch-the-interface-language-through-ctl.md) Switch the interface language through the ctl command protocol · story · medium
 - [TASK-0001](issues/tasks/TASK-0001-convert-to-cargo-workspace.md) Convert to Cargo workspace · task · medium
 - [TASK-0002](issues/tasks/TASK-0002-create-crate-skeletons-with-doc-comments.md) Create crate skeletons with doc comments · task · medium

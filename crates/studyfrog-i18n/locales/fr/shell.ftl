@@ -26,6 +26,6 @@ welcome-recent = Coffres récents
 welcome-recent-hint = Ouvre ce coffre récent.
 create-long-back-hint = Cette réponse est trop longue pour une carte. Une question pourrait mieux convenir.
 create-long-reference-hint = Cette réponse de référence est trop longue pour une question. Une carte pourrait mieux convenir.
-summary-format-suggestion = Les éléments convertis étaient plus rapides en tant que { $to } : médiane de { $converted } s sur { $converted-count } premiers essais, contre une médiane de { $original } s sur { $original-count } en tant que { $from }.
+summary-format-suggestion = Les éléments convertis étaient plus précis comme { $to } : { $converted } % de bonnes réponses au premier essai sur { $converted-count } essais, contre { $original } % sur { $original-count } comme { $from }.
 summary-format-card = carte
 summary-format-question = question

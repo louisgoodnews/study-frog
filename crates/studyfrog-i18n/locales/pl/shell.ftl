@@ -26,6 +26,6 @@ welcome-recent = Ostatnie skarbce
 welcome-recent-hint = Otwiera ten ostatni skarbiec.
 create-long-back-hint = Ta odpowiedź jest za długa na fiszkę. Lepiej może pasować pytanie.
 create-long-reference-hint = Ta odpowiedź wzorcowa jest za długa na pytanie. Lepiej może pasować fiszka.
-summary-format-suggestion = Przekonwertowane elementy szły szybciej jako { $to }: mediana { $converted } s z pierwszych { $converted-count } prób, wobec mediany { $original } s z { $original-count } jako { $from }.
+summary-format-suggestion = Przekonwertowane elementy były dokładniejsze jako { $to }: { $converted } % poprawnych w pierwszej próbie z { $converted-count } prób, wobec { $original } % z { $original-count } jako { $from }.
 summary-format-card = fiszka
 summary-format-question = pytanie

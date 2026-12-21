@@ -89,4 +89,4 @@ Read [WELCOME.md](WELCOME.md) and [CONTRIBUTING.md](CONTRIBUTING.md) first. Rele
 [docs/guides/RELEASING.md](docs/guides/RELEASING.md).
 
 ## License
-Dual-licensed under MIT and Apache-2.0 ([LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE)).
+Licensed under GPL-3.0-or-later ([LICENSE](LICENSE)).

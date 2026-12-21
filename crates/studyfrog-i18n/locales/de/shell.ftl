@@ -26,6 +26,6 @@ welcome-recent = Letzte Tresore
 welcome-recent-hint = Öffnet diesen zuletzt verwendeten Tresor.
 create-long-back-hint = Diese Antwort ist für eine Karte zu lang. Eine Frage passt vielleicht besser.
 create-long-reference-hint = Diese Referenzantwort ist für eine Frage zu lang. Eine Karte passt vielleicht besser.
-summary-format-suggestion = Umgewandelte Elemente waren als { $to } schneller: Median { $converted } s bei { $converted-count } Erstversuchen, gegenüber Median { $original } s bei { $original-count } als { $from }.
+summary-format-suggestion = Umgewandelte Elemente waren als { $to } genauer: { $converted } % richtig beim Erstversuch bei { $converted-count } Versuchen, gegenüber { $original } % bei { $original-count } als { $from }.
 summary-format-card = Karte
 summary-format-question = Frage

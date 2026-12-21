@@ -1,88 +1,98 @@
 use super::*;
 
-/// Builds one recorded try with its conversion outcome, latency and familiarity, for the tests below.
-fn t(converted: bool, latency_ms: f64, familiarity: Option<f64>) -> Try {
+/// Builds one first try, for the tests below.
+fn t(converted: bool, correct: bool, familiarity: Option<f64>) -> Try {
     Try {
         converted,
-        latency_ms,
+        correct,
         familiarity,
     }
 }
 
-/// A converted group that is clearly faster, with equal familiarity, yields a suggestion with both medians.
+/// A converted group that is clearly more accurate, with equal familiarity, yields a suggestion with both accuracies.
 #[test]
-fn a_faster_converted_group_with_similar_familiarity_is_suggested() {
+fn a_more_accurate_converted_group_with_similar_familiarity_is_suggested() {
     let tries = [
-        t(true, 1000.0, Some(0.5)),
-        t(true, 1200.0, Some(0.5)),
-        t(true, 1100.0, Some(0.5)),
-        t(false, 2000.0, Some(0.5)),
-        t(false, 2200.0, Some(0.5)),
-        t(false, 1800.0, Some(0.5)),
+        t(true, true, Some(0.5)),
+        t(true, true, Some(0.5)),
+        t(true, true, Some(0.5)),
+        t(false, false, Some(0.5)),
+        t(false, true, Some(0.5)),
+        t(false, false, Some(0.5)),
     ];
     let s = suggest(&tries).expect("a suggestion");
     assert_eq!((s.converted_n, s.original_n), (3, 3));
-    assert!((s.converted_median_ms - 1100.0).abs() < 1e-9);
-    assert!((s.original_median_ms - 2000.0).abs() < 1e-9);
+    assert!((s.converted_accuracy - 1.0).abs() < 1e-9);
+    assert!((s.original_accuracy - 1.0 / 3.0).abs() < 1e-9);
 }
 
 /// Fewer than the minimum run sample in either group gives no suggestion.
 #[test]
 fn too_few_tries_in_either_group_give_no_suggestion() {
     let tries = [
-        t(true, 100.0, Some(0.1)),
-        t(true, 100.0, Some(0.1)),
-        t(false, 900.0, Some(0.1)),
-        t(false, 900.0, Some(0.1)),
-        t(false, 900.0, Some(0.1)),
+        t(true, true, Some(0.1)),
+        t(true, true, Some(0.1)),
+        t(false, false, Some(0.1)),
+        t(false, false, Some(0.1)),
+        t(false, false, Some(0.1)),
     ];
     assert_eq!(suggest(&tries), None);
 }
 
-/// A speed difference under the twenty percent margin gives no suggestion.
+/// An accuracy difference under the ten-point gain gives no suggestion.
 #[test]
-fn a_margin_below_twenty_percent_is_not_enough() {
+fn an_accuracy_gain_below_ten_points_is_not_enough() {
     let tries = [
-        t(true, 900.0, None),
-        t(true, 900.0, None),
-        t(true, 900.0, None),
-        t(false, 1000.0, None),
-        t(false, 1000.0, None),
-        t(false, 1000.0, None),
+        t(true, true, None),
+        t(true, true, None),
+        t(true, true, None),
+        t(false, true, None),
+        t(false, true, None),
+        t(false, true, None),
     ];
     assert_eq!(suggest(&tries), None);
 }
 
-/// When the converted group is faster only because it is more familiar, no suggestion is made.
+/// When the converted group is more accurate only because it is more familiar, no suggestion is made.
 #[test]
-fn higher_familiarity_in_the_converted_group_explains_the_speed() {
+fn higher_familiarity_in_the_converted_group_explains_the_accuracy() {
     let tries = [
-        t(true, 500.0, Some(0.8)),
-        t(true, 500.0, Some(0.8)),
-        t(true, 500.0, Some(0.8)),
-        t(false, 1000.0, Some(0.5)),
-        t(false, 1000.0, Some(0.5)),
-        t(false, 1000.0, Some(0.5)),
+        t(true, true, Some(0.8)),
+        t(true, true, Some(0.8)),
+        t(true, true, Some(0.8)),
+        t(false, false, Some(0.5)),
+        t(false, false, Some(0.5)),
+        t(false, true, Some(0.5)),
     ];
     assert_eq!(suggest(&tries), None);
 }
 
-/// Without familiarity data on either side, no suggestion is made even if the speed gap is large.
+/// Without familiarity data on either side, no suggestion is made even if the accuracy gap is large.
 #[test]
 fn without_familiarity_on_either_side_no_suggestion_is_made() {
     let tries = [
-        t(true, 500.0, None),
-        t(true, 500.0, None),
-        t(true, 500.0, None),
-        t(false, 1000.0, Some(0.5)),
-        t(false, 1000.0, Some(0.5)),
-        t(false, 1000.0, Some(0.5)),
+        t(true, true, None),
+        t(true, true, None),
+        t(true, true, None),
+        t(false, false, Some(0.5)),
+        t(false, false, Some(0.5)),
+        t(false, false, Some(0.5)),
     ];
     assert_eq!(suggest(&tries), None);
 }
 
-/// The median of an even-length list is the mean of its two middle values.
+/// A wrong try counts against the group: it lowers accuracy, so a converted group with a wrong try can still qualify.
 #[test]
-fn the_median_of_an_even_count_is_the_middle_mean() {
-    assert!((median(vec![4.0, 1.0, 3.0, 2.0]) - 2.5).abs() < 1e-9);
+fn wrong_tries_count_in_the_sample() {
+    let tries = [
+        t(true, true, Some(0.5)),
+        t(true, true, Some(0.5)),
+        t(true, false, Some(0.5)),
+        t(false, false, Some(0.5)),
+        t(false, false, Some(0.5)),
+        t(false, false, Some(0.5)),
+    ];
+    let s = suggest(&tries).expect("a suggestion");
+    assert_eq!((s.converted_n, s.original_n), (3, 3));
+    assert!((s.converted_accuracy - 2.0 / 3.0).abs() < 1e-9);
 }

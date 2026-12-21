@@ -1,13 +1,13 @@
-# `MARGIN`
+# `an_accuracy_gain_below_ten_points_is_not_enough`
 
-- **Kind:** const
+- **Kind:** function
 - **Crate:** `studyfrog_report`
-- **Source:** `src/format_suggest.rs:11`
-- **Visibility:** `pub`
+- **Source:** `src/format_suggest/tests.rs:44`
+- **Visibility:** private
 
 ## Purpose
 
-The converted median must be at most this share of the original median.
+An accuracy difference under the ten-point gain gives no suggestion.
 
 ## Notes
 

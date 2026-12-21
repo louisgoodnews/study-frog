@@ -1,5 +1,5 @@
-//! The end-of-run format suggestion (STORY-0329 criterion 7, DEC-0079). For each conversion made in a run, the converted
-//! items' correct first tries are compared with the run's items that stayed in the original format. Reads only.
+//! The end-of-run format suggestion (STORY-0329 criterion 7, DEC-0079, DEC-0135). For each conversion made in a run, the converted
+//! items' first tries (right or wrong) are compared with the run's items that stayed in the original format. Reads only.
 
 use rusqlite::Connection;
 use studyfrog_core::format_fit::FitFormat;
@@ -54,17 +54,13 @@ pub fn run_suggestion(conn: &Connection, run: Uid) -> Result<Option<RunSuggestio
     Ok(None)
 }
 
-/// The try as one side of the pair: converted from `from` to `to`, or never converted and in `from`. Wrong and
-/// unmeasured tries, and items converted in another pair, are left out.
+/// The try as one side of the pair: converted from `from` to `to`, or never converted and in `from`. Right and wrong
+/// tries both count; items converted in another pair are left out.
 fn try_for(
     r: &RunFirstTry,
     familiarity: Option<f64>,
     (from, to): (FitFormat, FitFormat),
 ) -> Option<Try> {
-    if !r.correct {
-        return None;
-    }
-    let latency_ms = f64::from(r.latency_ms?);
     let converted = match r.conversion {
         Some(pair) if pair == (from, to) && r.item_format == to => true,
         None if r.item_format == from => false,
@@ -72,7 +68,7 @@ fn try_for(
     };
     Some(Try {
         converted,
-        latency_ms,
+        correct: r.correct,
         familiarity,
     })
 }

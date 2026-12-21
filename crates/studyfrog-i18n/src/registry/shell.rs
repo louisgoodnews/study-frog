@@ -31,7 +31,7 @@ pub const SHELL: &[KeyEntry] = &[
     ),
     entry(
         "summary-format-suggestion",
-        "Converted items were faster as a { $to }: median { $converted } s over { $converted-count } first tries, against median { $original } s over { $original-count } as a { $from }.",
+        "Converted items were more accurate as a { $to }: { $converted } % right on the first try over { $converted-count } tries, against { $original } % over { $original-count } as a { $from }.",
         "summary",
     ),
     entry("summary-format-card", "card", "summary"),

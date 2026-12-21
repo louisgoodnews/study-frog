@@ -26,6 +26,6 @@ welcome-recent = Seneste bokse
 welcome-recent-hint = Åbner denne seneste boks.
 create-long-back-hint = Svaret er for langt til et kort. Et spørgsmål passer måske bedre.
 create-long-reference-hint = Referencesvaret er for langt til et spørgsmål. Et kort passer måske bedre.
-summary-format-suggestion = Konverterede elementer var hurtigere som { $to }: median { $converted } s over de første { $converted-count } forsøg, mod median { $original } s over { $original-count } som { $from }.
+summary-format-suggestion = Konverterede elementer var mere præcise som { $to }: { $converted } % rigtige ved første forsøg over { $converted-count } forsøg, mod { $original } % over { $original-count } som { $from }.
 summary-format-card = kort
 summary-format-question = spørgsmål

@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Builds one recorded try with its conversion outcome, latency and familiarity, for the tests below.
+Builds one first try with its conversion outcome, correctness and familiarity, for the tests below.
 
 ## Notes
 

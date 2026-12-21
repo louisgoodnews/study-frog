@@ -27,6 +27,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Added: every prompt graph fault has an English catalogue key (`prompt-graph-*`, `registry/prompt_graph.rs`), with its named arguments from `studyfrog-core` `prompt_graph::fault_key`; other languages fall back to English until translated (`EPIC-095`, slice 2 item R4).
 
 ### Changed
+- Changed: the end-of-run format suggestion compares first-try accuracy and familiarity, not latency; the summary line shows both accuracies (`TASK-0388`, `DEC-0135`).
+- Changed: StudyFrog is licensed under GPL-3.0-or-later (`LICENSE`, `Cargo.toml`, README); the MIT and Apache-2.0 texts are removed (DEC-0133).
+- Changed: the navbar mark is the new kawaii frog at 24 px, replacing the earlier green mark (`STORY-0331`, DEC-0134).
 - Changed: the assistant's `vault_delete_item` tool moves the item's file to the trash, where it can be restored, and no longer deletes it outright (`STORY-0327`, `DEC-0130`).
 - Changed: runtime and model downloads retry up to five times, pausing 5 to 40 seconds, for network errors, HTTP 408, 429 and 5xx and a digest mismatch (once); a 404 is not retried (`STORY-0325`, `DEC-0118`).
 - Changed: a prompt graph error in the run section shows its catalogue text (`prompt_graph::fault_key`) instead of the Debug text (`EPIC-095`, slice 3).

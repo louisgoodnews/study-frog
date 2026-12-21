@@ -1,13 +1,13 @@
-# `median`
+# `wrong_tries_count_in_the_sample`
 
 - **Kind:** function
 - **Crate:** `studyfrog_report`
-- **Source:** `src/format_suggest.rs:75`
+- **Source:** `src/format_suggest/tests.rs:86`
 - **Visibility:** private
 
 ## Purpose
 
-The median of a non-empty list; the mean of the two middle values for an even count.
+A wrong try counts against the group: it lowers accuracy, so a converted group with a wrong try can still qualify.
 
 ## Notes
 

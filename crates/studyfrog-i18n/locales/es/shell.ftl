@@ -26,6 +26,6 @@ welcome-recent = Almacenes recientes
 welcome-recent-hint = Abre este almacén reciente.
 create-long-back-hint = Esta respuesta es demasiado larga para una tarjeta. Quizá le convenga más una pregunta.
 create-long-reference-hint = Esta respuesta de referencia es demasiado larga para una pregunta. Quizá le convenga más una tarjeta.
-summary-format-suggestion = Los elementos convertidos fueron más rápidos como { $to }: mediana de { $converted } s en { $converted-count } primeros intentos, frente a una mediana de { $original } s en { $original-count } como { $from }.
+summary-format-suggestion = Los elementos convertidos fueron más precisos como { $to }: { $converted } % correctos al primer intento en { $converted-count } intentos, frente a { $original } % en { $original-count } como { $from }.
 summary-format-card = tarjeta
 summary-format-question = pregunta

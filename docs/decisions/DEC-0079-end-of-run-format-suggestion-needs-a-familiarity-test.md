@@ -1,6 +1,6 @@
 # DEC-0079: The end-of-run format suggestion: "outperforms" and "familiarity"
 
-- **Status:** accepted (amended 2026-12-21: latency is compared within one response mode)
+- **Status:** amended by DEC-0135 (2026-12-21): latency is dropped; the rule uses first-try accuracy and familiarity
 - **Date:** 2026-12-20
 - **Decided by:** owner ("outperforms" means: within a run, the converted type has better reaction times than the
   original); the familiarity test, the margin and the per-run sample are the agent's choice, for the owner to confirm

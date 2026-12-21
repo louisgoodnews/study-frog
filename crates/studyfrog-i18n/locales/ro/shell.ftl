@@ -26,6 +26,6 @@ welcome-recent = Seifuri recente
 welcome-recent-hint = Deschide acest seif recent.
 create-long-back-hint = Acest răspuns este prea lung pentru un card. Poate o întrebare se potrivește mai bine.
 create-long-reference-hint = Acest răspuns de referință este prea lung pentru o întrebare. Poate un card se potrivește mai bine.
-summary-format-suggestion = Elementele convertite au fost mai rapide ca { $to }: mediana de { $converted } s din { $converted-count } primele încercări, față de mediana de { $original } s din { $original-count } ca { $from }.
+summary-format-suggestion = Elementele convertite au fost mai precise ca { $to }: { $converted } % corecte din prima încercare din { $converted-count } încercări, față de { $original } % din { $original-count } ca { $from }.
 summary-format-card = card
 summary-format-question = întrebare

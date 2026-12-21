@@ -39,7 +39,7 @@ mkdir -p "$STAGE/bin" "$STAGE/share/applications" "$STAGE/share/icons"
 install -m 755 "$APPDIR/usr/bin/studyfrog" "$STAGE/bin/studyfrog"
 install -m 644 packaging/studyfrog.desktop "$STAGE/share/applications/studyfrog.desktop"
 install -m 644 packaging/studyfrog.png "$STAGE/share/icons/studyfrog.png"
-install -m 644 README.md LICENSE-APACHE LICENSE-MIT CHANGELOG.md "$STAGE/"
+install -m 644 README.md LICENSE CHANGELOG.md "$STAGE/"
 install -m 644 "docs/RELEASE_NOTES_$VERSION.md" "$STAGE/RELEASE_NOTES.md" 2>/dev/null || true
 tar --sort=name --owner=0 --group=0 --numeric-owner -C "$OUT" -czf "$TARBALL" "StudyFrog-$VERSION"
 (cd "$OUT" && sha256sum "$(basename "$TARBALL")" > "$(basename "$TARBALL").sha256")

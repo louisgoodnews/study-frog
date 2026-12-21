@@ -1,13 +1,13 @@
-# `the_median_of_an_even_count_is_the_middle_mean`
+# `a_more_accurate_converted_group_with_similar_familiarity_is_suggested`
 
 - **Kind:** function
 - **Crate:** `studyfrog_report`
-- **Source:** `src/format_suggest/tests.rs:86`
+- **Source:** `src/format_suggest/tests.rs:14`
 - **Visibility:** private
 
 ## Purpose
 
-The median of an even-length list is the mean of its two middle values.
+A converted group that is clearly more accurate, with equal familiarity, yields a suggestion with both accuracies.
 
 ## Notes
 

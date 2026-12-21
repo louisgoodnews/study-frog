@@ -31,6 +31,6 @@ create-long-back-hint = This answer is too long for a card. A question may suit 
 create-long-reference-hint = This reference answer is too long for a question. A card may suit it better.
 
 # The end-of-run format suggestion (STORY-0329 criterion 7, DEC-0079).
-summary-format-suggestion = Converted items were faster as a { $to }: median { $converted } s over { $converted-count } first tries, against median { $original } s over { $original-count } as a { $from }.
+summary-format-suggestion = Converted items were more accurate as a { $to }: { $converted } % right on the first try over { $converted-count } tries, against { $original } % over { $original-count } as a { $from }.
 summary-format-card = card
 summary-format-question = question

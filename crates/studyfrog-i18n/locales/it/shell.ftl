@@ -26,6 +26,6 @@ welcome-recent = Archivi recenti
 welcome-recent-hint = Apre questo archivio recente.
 create-long-back-hint = Questa risposta è troppo lunga per una scheda. Potrebbe funzionare meglio una domanda.
 create-long-reference-hint = Questa risposta di riferimento è troppo lunga per una domanda. Potrebbe funzionare meglio una scheda.
-summary-format-suggestion = Gli elementi convertiti andavano più veloci come { $to }: mediana di { $converted } s su { $converted-count } primi tentativi, contro una mediana di { $original } s su { $original-count } come { $from }.
+summary-format-suggestion = Gli elementi convertiti erano più accurati come { $to }: { $converted } % corrette al primo tentativo su { $converted-count } tentativi, contro { $original } % su { $original-count } come { $from }.
 summary-format-card = scheda
 summary-format-question = domanda

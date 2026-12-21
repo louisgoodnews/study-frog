@@ -41,7 +41,7 @@ New-Item -ItemType Directory -Force -Path $stage | Out-Null
 Copy-Item -LiteralPath $Binary -Destination (Join-Path $stage 'studyfrog.exe')
 & $Py scripts/package-icons.py ico packaging (Join-Path $stage 'studyfrog.ico')
 if ($LASTEXITCODE -ne 0) { throw 'package-windows: the icon file could not be written' }
-Copy-Item README.md, LICENSE-APACHE, LICENSE-MIT, CHANGELOG.md -Destination $stage
+Copy-Item README.md, LICENSE, CHANGELOG.md -Destination $stage
 $notes = "docs/RELEASE_NOTES_$Version.md"
 if (Test-Path -LiteralPath $notes) { Copy-Item -LiteralPath $notes -Destination (Join-Path $stage 'RELEASE_NOTES.md') }
 

@@ -2,8 +2,8 @@
 id: STORY-0327
 type: story
 title: "Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: null
 milestone: null
@@ -107,4 +107,4 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
 
 ## Progress (2026-12-21)
 
-Progress (2026-12-21): stays `in-progress`. Done: the MCP `delete_item` now routes through the trash (DEC-0130), with tests in `mcp_structural` and `mcp_staged_ui` passing; `scripts/check.sh` passed on this change. Open: owner decision on closure.
+Progress (2026-12-21): closed as done on owner instruction. Done: the MCP `delete_item` now routes through the trash (DEC-0130), with tests in `mcp_structural` and `mcp_staged_ui` passing; `scripts/check.sh` passed on this change. Open: none.

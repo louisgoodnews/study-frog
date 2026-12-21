@@ -26,6 +26,6 @@ welcome-recent = Nedavni trezorji
 welcome-recent-hint = Odpre ta nedavni trezor.
 create-long-back-hint = Ta odgovor je za kartico predolg. Morda bolje ustreza vprašanje.
 create-long-reference-hint = Ta referenčni odgovor je za vprašanje predolg. Morda bolje ustreza kartica.
-summary-format-suggestion = Pretvorjeni elementi so bili hitrejši kot { $to }: mediana { $converted } s pri prvih { $converted-count } poskusih, v primerjavi z mediano { $original } s pri { $original-count } kot { $from }.
+summary-format-suggestion = Pretvorjeni elementi so bili natančnejši kot { $to }: { $converted } % pravilnih pri prvem poskusu od { $converted-count } poskusov, v primerjavi z { $original } % pri { $original-count } kot { $from }.
 summary-format-card = kartica
 summary-format-question = vprašanje
