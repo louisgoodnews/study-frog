@@ -17,7 +17,7 @@ pull_requests: []
 labels: [m14, docs, slm]
 estimate: 3
 created: 2026-12-02
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # STORY-0270: Spike: German Piper voice through sherpa-onnx
@@ -174,3 +174,6 @@ Option B) and is the first check.
 - **Input shape confirmed.** Sherpa adds the `^`, `_` and `$` markers itself. Pass only the phoneme codepoints, one inner list
   per sentence, as the measurements did.
 
+## Progress (2026-12-21)
+
+Criterion 2 has a result: the eSpeak-ng data is GPL-3.0-or-later (DEC-0126), so the German Piper path is a no-go. The story stays `backlog`.

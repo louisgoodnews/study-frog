@@ -1,6 +1,6 @@
 # DEC-0043: The eSpeak-ng data is accepted as Apache-2.0 for the German Piper spike
 
-- **Status:** accepted
+- **Status:** reversed (2026-12-21, DEC-0126): the eSpeak-ng data is GPL-3.0-or-later, so the German path is a no-go.
 - **Date:** 2026-12-07
 - **Decided by:** the owner, recorded by the coordinator
 - **Research:** the eSpeak NG project's README and COPYING files (https://github.com/espeak-ng/espeak-ng). The project states the program is GPL-3.0 or later. Its component licences include Apache-2.0 (COPYING.APACHE) and BSD-2-Clause (the getopt compatibility code). The search did not find a separate licence for the language data.
