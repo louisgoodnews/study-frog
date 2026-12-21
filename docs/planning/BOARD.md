@@ -49,12 +49,11 @@
 - [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) Help: panels and content should expand in X, with more padding from the scrollbar · task · medium
 - [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) Node-based visual prompt editor built from the prompt library · epic · low
 
-## Blocked (2)
+## Blocked (1)
 
 - [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
-- [TASK-0388](issues/tasks/TASK-0388-format-suggest-compares-latency-within-one-response-mode.md) format suggestion compares latency only within one response mode · task · medium
 
-## Closed (839)
+## Closed (840)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -888,6 +887,7 @@
 - [TASK-0384](issues/tasks/TASK-0384-convert-text-marked-choice-csv-to-import-format.md) Convert text-marked choice question CSVs to the import format · task · medium
 - [TASK-0385](issues/tasks/TASK-0385-graph-layout-step-over-budget-profile-and-fix.md) Graph layout step over its 8 ms budget on the reference machine: profile, then fix · task · medium
 - [TASK-0387](issues/tasks/TASK-0387-ctl-waits-are-frame-counted-and-a-screenshot-can-wait-for-ever.md) ctl waits are counted in frames and a screenshot can wait for ever: count time, bound the screenshot · task · medium
+- [TASK-0388](issues/tasks/TASK-0388-format-suggest-compares-latency-within-one-response-mode.md) format suggestion compares latency only within one response mode · task · medium
 - [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) Hovering the focus timer shows two hints · bug · low
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 - [GAP-005](issues/gaps/GAP-005-timing-as-span.md) Timing emits an event, not a span · gap · low

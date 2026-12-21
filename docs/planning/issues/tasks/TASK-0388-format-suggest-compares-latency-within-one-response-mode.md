@@ -2,8 +2,8 @@
 id: TASK-0388
 type: task
 title: "format suggestion compares latency only within one response mode"
-status: blocked
-resolution: null
+status: done
+resolution: completed
 priority: medium
 story: STORY-0329
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [STORY-0329]
 duplicate_of: null
 references: [docs/decisions/DEC-0079-end-of-run-format-suggestion-needs-a-familiarity-test.md, crates/studyfrog-report/src/format_suggest.rs]
-commits: []
+commits: [5c1a2c14]
 pull_requests: []
 labels: [report, study-format]
 estimate: 2
@@ -39,7 +39,11 @@ the sample rule (`MIN_RUN_SAMPLE = 3`) applied within each mode.
 - [ ] `scripts/check.sh` passes.
 - [ ] CHANGELOG line under Unreleased names this item.
 
-## Blocked (2026-12-21)
+## Resolved (2026-12-21)
+
+Owner chose to drop latency and use first-try accuracy and familiarity (DEC-0135). Done in 5c1a2c14.
+
+## Blocked (2026-12-21, superseded)
 
 Blocked on an owner decision. `FitFormat` has only two variants, `Card` (flip) and `Question` (typed). Every
 conversion between them crosses response modes, so under the amended DEC-0079 no latency comparison can ever qualify
