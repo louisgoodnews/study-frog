@@ -12,7 +12,7 @@ use sha2::{Digest, Sha256};
 mod fetch;
 mod state;
 
-pub use fetch::download_resumable;
+pub use fetch::{download_attempt, download_resumable};
 pub use state::{get_download_progress, init_download_state, update_download_bytes};
 
 /// Progress metrics for an ongoing or completed model download.

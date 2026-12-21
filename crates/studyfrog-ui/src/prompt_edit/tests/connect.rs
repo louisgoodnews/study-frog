@@ -5,6 +5,7 @@ use studyfrog_core::prompt_graph::{Edge, NodeKind};
 
 use super::super::reduce;
 use super::{link, model};
+use crate::prompt_edit::EditMsg;
 
 #[test]
 fn a_valid_edge_is_added() {

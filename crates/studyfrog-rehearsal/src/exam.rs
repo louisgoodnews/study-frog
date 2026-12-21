@@ -22,9 +22,7 @@ pub fn exam_refusal(s: &Session, action: &Action) -> Option<StepError> {
         | Action::Rate(_)
         | Action::Mark(_)
         | Action::Convert(_)
-        | Action::OpenHint => {
-            Some(StepError::NotInExam)
-        }
+        | Action::OpenHint => Some(StepError::NotInExam),
         Action::SubmitAnswer(text) if text.trim().is_empty() => Some(StepError::EmptyAnswer),
         _ => None,
     }

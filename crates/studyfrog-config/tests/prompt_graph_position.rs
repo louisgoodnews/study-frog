@@ -32,7 +32,12 @@ fn an_old_file_loads_without_positions() {
 fn an_old_file_round_trips_without_positions() {
     let graph = parse_prompt_graph(OLD_FILE).expect("parses");
     let text = render_prompt_graph(&graph).expect("renders");
-    assert!(!text.lines().any(|l| l.starts_with("x =") || l.starts_with("y =")), "{text}");
+    assert!(
+        !text
+            .lines()
+            .any(|l| l.starts_with("x =") || l.starts_with("y =")),
+        "{text}"
+    );
     assert_eq!(parse_prompt_graph(&text), Ok(graph));
 }
 

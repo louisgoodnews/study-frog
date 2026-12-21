@@ -14,7 +14,10 @@ fn dialog(kind: NewKind, answer: String) -> studyfrog_ui::model::Model {
     let mut m = open_model();
     apply(&mut m, Msg::Modal(ModalMsg::OpenCreate));
     apply(&mut m, Msg::Modal(ModalMsg::SetKind(kind)));
-    apply(&mut m, Msg::Modal(ModalMsg::Edit(Field::Title, "Topic".into())));
+    apply(
+        &mut m,
+        Msg::Modal(ModalMsg::Edit(Field::Title, "Topic".into())),
+    );
     apply(&mut m, Msg::Modal(ModalMsg::Edit(Field::Answer, answer)));
     m
 }
@@ -35,5 +38,8 @@ fn a_long_card_back_suggests_a_question_and_a_short_one_does_not() {
 fn a_long_question_reference_suggests_a_card() {
     let mut h = harness(dialog(NewKind::Question, "word ".repeat(120)));
     h.run_steps(4);
-    assert!(h.query_by_label_contains("too long for a question").is_some());
+    assert!(
+        h.query_by_label_contains("too long for a question")
+            .is_some()
+    );
 }

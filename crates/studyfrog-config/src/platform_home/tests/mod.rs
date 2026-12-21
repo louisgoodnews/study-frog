@@ -9,7 +9,10 @@ fn unix_rule_is_unchanged() {
     };
     let share = PathBuf::from("/home/u/.local/share/studyfrog");
     assert_eq!(unix(None, None, Some("/home/u")), Some(share));
-    assert_eq!(unix(None, Some("/x"), Some("/home/u")), Some(PathBuf::from("/x/studyfrog")));
+    assert_eq!(
+        unix(None, Some("/x"), Some("/home/u")),
+        Some(PathBuf::from("/x/studyfrog"))
+    );
     assert_eq!(unix(Some("/own"), None, None), Some(PathBuf::from("/own")));
     assert_eq!(unix(None, None, None), None);
 }

@@ -50,6 +50,7 @@ fn home_at(width: f32) -> Harness<'static, App> {
         Msg::Home(HomeMsg::Loaded(Ok(Box::new(empty_summary())))),
     );
     let mut h = Harness::builder()
+        .allow_missing_glyphs()
         .with_size(vec2(width, 900.0))
         .build_ui_state(
             |ui, (model, effects): &mut App| effects.extend(frame(model, ui)),

@@ -10,8 +10,8 @@ pub use file_name::{NAME_MAX, file_name_for, valid_name};
 
 use studyfrog_core::prompt_graph::PromptGraph;
 
-use crate::error::{ConfigError, config_error, from_toml};
 use self::raw::{RawGraph, from_raw, to_raw};
+use crate::error::{ConfigError, config_error, from_toml};
 
 /// The comment written above a saved prompt graph, explaining the two kinds of node and the edge table.
 const HEADER: &str = "# A StudyFrog prompt graph. Each [[node]] names a library prompt (`library`, with `picks` for the\n\

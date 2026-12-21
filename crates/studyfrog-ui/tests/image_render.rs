@@ -59,11 +59,22 @@ fn a_picture_inside_the_vault_loads_and_one_outside_is_only_named() {
         "outside the vault: named, not loaded"
     );
     let uri = studyfrog_ui::images::image_uri(&root, "assets/t.png").unwrap();
-    let loaded = h.ctx.try_load_texture(
-        &uri,
-        eframe::egui::TextureOptions::default(),
-        eframe::egui::SizeHint::default(),
-    );
+    let load = || {
+        h.ctx.try_load_texture(
+            &uri,
+            eframe::egui::TextureOptions::default(),
+            eframe::egui::SizeHint::default(),
+        )
+    };
+    // The file loader reads on a thread, so it reports `Pending` until the read is done; wait for it.
+    let mut loaded = load();
+    for _ in 0..200 {
+        if !matches!(loaded, Ok(eframe::egui::load::TexturePoll::Pending { .. })) {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        loaded = load();
+    }
     assert!(
         matches!(loaded, Ok(eframe::egui::load::TexturePoll::Ready { .. })),
         "the picture did not load: {:?}",
@@ -90,7 +101,15 @@ fn a_missing_or_unreadable_picture_is_named_and_never_crashes_the_window() {
         std::thread::sleep(std::time::Duration::from_millis(30));
     }
     // Both failures show their placeholder from the catalogue, with the picture's name and no crash.
-    assert!(h.query_all_by_label_contains("[picture: gone could not be shown]").count() >= 1);
-    assert!(h.query_all_by_label_contains("[picture: bad could not be shown]").count() >= 1);
+    assert!(
+        h.query_all_by_label_contains("[picture: gone could not be shown]")
+            .count()
+            >= 1
+    );
+    assert!(
+        h.query_all_by_label_contains("[picture: bad could not be shown]")
+            .count()
+            >= 1
+    );
     let _ = std::fs::remove_dir_all(&dir);
 }

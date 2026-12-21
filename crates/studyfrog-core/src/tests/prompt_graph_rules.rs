@@ -2,7 +2,9 @@
 
 use super::prompt_graph::{condition, edge, graph, node};
 use crate::prompt_graph::validate::validate_structure;
-use crate::prompt_graph::{GraphError, Node, NodeKind, NodeSource, PromptGraph, SourceRule, rule_of_file};
+use crate::prompt_graph::{
+    GraphError, Node, NodeKind, NodeSource, PromptGraph, SourceRule, rule_of_file,
+};
 
 #[test]
 fn a_condition_must_hold_a_rule() {
@@ -37,7 +39,10 @@ fn a_rule_on_a_kind_other_than_a_condition_is_refused() {
 fn a_graph_without_a_trigger_is_refused() {
     let g = graph(vec![node("a", NodeKind::Action)], vec![]);
     assert_eq!(validate_structure(&g), Err(GraphError::NoTrigger));
-    assert_eq!(validate_structure(&PromptGraph::default()), Err(GraphError::NoTrigger));
+    assert_eq!(
+        validate_structure(&PromptGraph::default()),
+        Err(GraphError::NoTrigger)
+    );
 }
 
 #[test]
@@ -65,7 +70,11 @@ fn both_branches_of_a_condition_are_reachable_through_it() {
             node("a", NodeKind::Action),
             node("b", NodeKind::Action),
         ],
-        vec![edge("t", 0, "c", 0), edge("c", 0, "a", 0), edge("c", 1, "b", 0)],
+        vec![
+            edge("t", 0, "c", 0),
+            edge("c", 0, "a", 0),
+            edge("c", 1, "b", 0),
+        ],
     );
     assert_eq!(validate_structure(&g), Ok(()));
 }

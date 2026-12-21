@@ -55,6 +55,7 @@ fn a_stack_export_imported_elsewhere_restores_the_picture_and_its_reference() {
     fs::write(&archive, zip).unwrap();
     let (read, _) = read_source(&archive).unwrap();
 
+    fs::create_dir_all(&dst).unwrap();
     let (mut target, _) = open_vault(dst.to_str().unwrap()).unwrap();
     let ids = IdSource {
         now_ms: 1_700_000_000_000,
@@ -67,8 +68,7 @@ fn a_stack_export_imported_elsewhere_restores_the_picture_and_its_reference() {
     assert_eq!(restored, picture, "the picture is restored under assets/");
     let uid = studyfrog_store::item_meta::load_item_meta(&target.conn)
         .unwrap()
-        .into_iter()
-        .map(|(uid, _)| uid)
+        .into_keys()
         .next()
         .expect("the card was imported");
     let content = load_item_content(&target, uid).unwrap();

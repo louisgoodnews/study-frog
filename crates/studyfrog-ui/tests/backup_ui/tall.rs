@@ -2,6 +2,7 @@ use super::*;
 
 pub(super) fn tall(m: Model) -> egui_kittest::Harness<'static, common::views::App> {
     egui_kittest::Harness::builder()
+        .allow_missing_glyphs()
         .with_size(eframe::egui::vec2(1000.0, 1600.0))
         .build_ui_state(
             |ui, (model, effects): &mut common::views::App| {

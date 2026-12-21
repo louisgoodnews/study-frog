@@ -35,7 +35,8 @@ pub fn show(ui: &mut egui::Ui, state: &State, out: &mut Vec<Msg>) {
         }
         if let Some(name) = &file.confirm {
             let discard = label(lang, "prompt-file-discard").into_owned();
-            if ui.button(discard).clicked() {
+            let hint = label(lang, "prompt-file-unsaved").into_owned();
+            if ui.button(discard).on_hover_text(hint).clicked() {
                 out.push(send(FileMsg::Open(name.clone())));
             }
         }
@@ -48,7 +49,7 @@ pub fn show(ui: &mut egui::Ui, state: &State, out: &mut Vec<Msg>) {
 /// The Open list. Opening the list asks for the names again; a name in it opens that prompt.
 fn open_list(ui: &mut egui::Ui, lang: &LangState, names: &[String], out: &mut Vec<Msg>) {
     let title = label(lang, "prompt-file-open").into_owned();
-    let list = egui::ComboBox::from_id_salt(ui.id().with("prompt_file_open"))
+    let list = egui::ComboBox::from_id_salt(ui.scope_id().with("prompt_file_open"))
         .selected_text(title)
         .show_ui(ui, |ui| {
             if names.is_empty() {

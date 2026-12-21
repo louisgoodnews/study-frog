@@ -23,4 +23,14 @@ pub const GRAPH_EDIT: &[KeyEntry] = &[
         "The change was not made. { $why }",
         "common",
     ),
+    entry(
+        "graph-edit-add-hint",
+        "Adds a node of this kind to the graph, from the source chosen beside it.",
+        "common",
+    ),
+    entry(
+        "graph-edit-add-condition-hint",
+        "Adds a condition that checks the file type chosen beside it.",
+        "common",
+    ),
 ];

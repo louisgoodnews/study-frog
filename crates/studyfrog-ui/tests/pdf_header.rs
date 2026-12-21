@@ -39,6 +39,7 @@ fn send(model: &mut Model, worker: &mut Worker, m: PdfMsg) {
 fn viewer_at_1280(model: Model) -> egui_kittest::Harness<'static, (Model, Vec<Effect>)> {
     use eframe::egui;
     egui_kittest::Harness::builder()
+        .allow_missing_glyphs()
         .with_size(egui::vec2(1280.0, 800.0))
         .build_ui_state(
             |ui, (model, effects): &mut (Model, Vec<Effect>)| {

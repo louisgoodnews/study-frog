@@ -29,20 +29,21 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 21 | [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) | Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball | epic | medium | - | backlog | - |
 | 22 | [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) | Inline images in item Markdown | epic | medium | - | backlog | - |
 | 23 | [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) | Image editor inside the application | epic | medium | - | backlog | - |
-| 24 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | backlog | - |
-| 25 | [STORY-0301](issues/stories/STORY-0301-localize-studyfrog-into-chinese-simplified.md) | Localize StudyFrog into Chinese (Simplified) | story | medium | - | backlog | - |
-| 26 | [STORY-0302](issues/stories/STORY-0302-localize-studyfrog-into-chinese-traditional.md) | Localize StudyFrog into Chinese (Traditional) | story | medium | - | backlog | - |
-| 27 | [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) | Localize StudyFrog into Japanese | story | medium | - | backlog | - |
-| 28 | [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) | Localize StudyFrog into Korean | story | medium | - | backlog | - |
-| 29 | [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) | Hint field on cards and questions, shown in a collapsible during rehearsal and recorded | story | medium | - | in-progress | - |
-| 30 | [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) | Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand | story | medium | - | in-progress | - |
-| 31 | [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) | Convert a card into a question and a question into a card during a rehearsal, and report on format fit | story | medium | - | in-progress | - |
-| 32 | [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) | Redesign the StudyFrog icon and favicon as a kawaii desert rain frog | story | medium | - | in-progress | - |
-| 33 | [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) | Rehearse: the setup should use the full width | task | medium | - | in-progress | - |
-| 34 | [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) | Homework: the two panels should expand in Y | task | medium | - | in-progress | - |
-| 35 | [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) | Achievements: tab views should expand in X within the tabs | task | medium | - | in-progress | - |
-| 36 | [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) | Prompts: the panels should expand in X | task | medium | - | in-progress | - |
-| 37 | [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) | Settings: the panels in each tab should expand in X | task | medium | - | in-progress | - |
-| 38 | [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) | Help: panels and content should expand in X, with more padding from the scrollbar | task | medium | - | in-progress | - |
-| 39 | [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) | Measure the binary size and start-up memory with and without the script fonts on the reference machine | task | medium | - | backlog | - |
-| 40 | [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) | Node-based visual prompt editor built from the prompt library | epic | low | - | in-progress | - |
+| 24 | [GAP-014](issues/gaps/GAP-014-top-toolbar-overlaps-at-narrow-widths.md) | The top toolbar overlaps its controls at 800 px wide | gap | medium | - | planned | - |
+| 25 | [STORY-0270](issues/stories/STORY-0270-spike-german-piper-voice-through-sherpa-onnx.md) | Spike: German Piper voice through sherpa-onnx | story | medium | - | backlog | - |
+| 26 | [STORY-0301](issues/stories/STORY-0301-localize-studyfrog-into-chinese-simplified.md) | Localize StudyFrog into Chinese (Simplified) | story | medium | - | backlog | - |
+| 27 | [STORY-0302](issues/stories/STORY-0302-localize-studyfrog-into-chinese-traditional.md) | Localize StudyFrog into Chinese (Traditional) | story | medium | - | backlog | - |
+| 28 | [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) | Localize StudyFrog into Japanese | story | medium | - | backlog | - |
+| 29 | [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) | Localize StudyFrog into Korean | story | medium | - | backlog | - |
+| 30 | [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) | Hint field on cards and questions, shown in a collapsible during rehearsal and recorded | story | medium | - | in-progress | - |
+| 31 | [STORY-0327](issues/stories/STORY-0327-trash-with-restore-and-thirty-day-expiry.md) | Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand | story | medium | - | in-progress | - |
+| 32 | [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) | Convert a card into a question and a question into a card during a rehearsal, and report on format fit | story | medium | - | in-progress | - |
+| 33 | [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) | Redesign the StudyFrog icon and favicon as a kawaii desert rain frog | story | medium | - | in-progress | - |
+| 34 | [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) | Rehearse: the setup should use the full width | task | medium | - | blocked | GAP-014 |
+| 35 | [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) | Homework: the two panels should expand in Y | task | medium | - | blocked | GAP-014 |
+| 36 | [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) | Achievements: tab views should expand in X within the tabs | task | medium | - | in-progress | - |
+| 37 | [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) | Prompts: the panels should expand in X | task | medium | - | in-progress | - |
+| 38 | [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) | Settings: the panels in each tab should expand in X | task | medium | - | in-progress | - |
+| 39 | [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) | Help: panels and content should expand in X, with more padding from the scrollbar | task | medium | - | in-progress | - |
+| 40 | [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) | Measure the binary size and start-up memory with and without the script fonts on the reference machine | task | medium | - | backlog | - |
+| 41 | [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) | Node-based visual prompt editor built from the prompt library | epic | low | - | in-progress | - |

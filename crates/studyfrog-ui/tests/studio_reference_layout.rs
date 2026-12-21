@@ -29,6 +29,7 @@ fn console_with_reference(mut m: Model, w: f32, h: f32) -> Harness<'static, App>
     apply(&mut m, Msg::Console(ConsoleMsg::StudioToggleExpanded));
     apply(&mut m, Msg::Console(ConsoleMsg::Wiki(WikiMsg::Toggle)));
     let mut h = Harness::builder()
+        .allow_missing_glyphs()
         .with_size(egui::vec2(w, h))
         .build_ui_state(
             |ui, (model, effects): &mut App| effects.extend(frame(model, ui)),

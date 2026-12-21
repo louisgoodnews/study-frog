@@ -42,4 +42,15 @@ pub const TRASH: &[KeyEntry] = &[
         "The trash could not be changed: { $error }",
         "trash",
     ),
+    entry("trash-restore-named", "Restore { $item }", "trash"),
+    entry(
+        "trash-delete-now-named",
+        "Delete { $item } for good",
+        "trash",
+    ),
+    entry(
+        "trash-empty-cancel-hint",
+        "Keeps the trash as it is.",
+        "trash",
+    ),
 ];

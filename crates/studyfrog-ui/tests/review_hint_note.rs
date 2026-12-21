@@ -16,7 +16,10 @@ fn an_item_whose_hint_was_opened_says_the_changed_rating_is_saved_as_chosen() {
     let mut h = harness(m);
     h.run();
     assert!(h.query_by_label(NOTE).is_some());
-    assert!(h.query_by_label("Change the rating of Numbers to Hard").is_some());
+    assert!(
+        h.query_by_label("Change the rating of Numbers to Hard")
+            .is_some()
+    );
 }
 
 #[test]
@@ -25,5 +28,8 @@ fn an_item_without_a_hint_shows_no_such_note() {
     let mut h = harness(m);
     h.run();
     assert!(h.query_by_label(NOTE).is_none());
-    assert!(h.query_by_label("Change the rating of Numbers to Hard").is_some());
+    assert!(
+        h.query_by_label("Change the rating of Numbers to Hard")
+            .is_some()
+    );
 }

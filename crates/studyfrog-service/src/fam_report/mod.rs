@@ -9,7 +9,7 @@ mod types;
 
 pub(crate) use explain::{drivers, percent};
 pub(crate) use grouping::group;
-pub(crate) use report::item_percents;
 pub use report::familiarity_report;
+pub(crate) use report::item_percents;
 pub(crate) use scored::{Scored, in_scored, score_all};
 pub use types::{FamGroup, FamReport, FamRow};

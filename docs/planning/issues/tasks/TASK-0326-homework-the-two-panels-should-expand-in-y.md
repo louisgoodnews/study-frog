@@ -2,12 +2,12 @@
 id: TASK-0326
 type: task
 title: "Homework: the two panels should expand in Y"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 story: null
 milestone: null
-blocked_by: []
+blocked_by: [GAP-014]
 blocks: []
 relates_to: []
 duplicate_of: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-10
+updated: 2026-12-21
 ---
 
 # TASK-0326: Homework: the two panels should expand in Y

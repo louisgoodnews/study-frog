@@ -22,6 +22,7 @@ type Measured = [f32; 3];
 /// drawn through its own `draw`, as the other spanning tests draw their screens' frames.
 fn measure(width: f32) -> (f32, Measured) {
     let mut h = Harness::builder()
+        .allow_missing_glyphs()
         .with_size(vec2(width, 720.0))
         .build_ui_state(
             |ui, (model, measured): &mut (Model, Measured)| {

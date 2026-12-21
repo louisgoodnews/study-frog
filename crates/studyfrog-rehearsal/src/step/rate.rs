@@ -23,7 +23,11 @@ pub(super) fn rate(
         .push(event(s, t, item, EventKind::ItemRated(rating)));
     // The event keeps the rating pressed; what is saved and scheduled is one step lower when the hint was
     // opened (DEC-0056), so requeueing and the learn graph see the saved rating too.
-    let saved = if s.hint_open { after_hint(rating) } else { rating };
+    let saved = if s.hint_open {
+        after_hint(rating)
+    } else {
+        rating
+    };
     out.saved_rating = s.hint_open.then_some(saved);
     if let Some(uid) = item {
         use crate::learn_path::Back;

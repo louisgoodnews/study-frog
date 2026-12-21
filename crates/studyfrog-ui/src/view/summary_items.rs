@@ -53,7 +53,7 @@ pub fn card(
             ui.label(
                 RichText::new(format!("Suggested rating: {}", rating_name(s.rating))).strong(),
             );
-            suggestion(run, row, (s, rated), updates, lang, ui, out);
+            suggestion(run, row, (s, rated, updates), lang, ui, out);
         }
     });
 }
@@ -62,8 +62,7 @@ pub fn card(
 fn suggestion(
     run: &RunView,
     row: &ReviewRow,
-    (s, rated): (Suggestion, Rating),
-    updates: bool,
+    (s, rated, updates): (Suggestion, Rating, bool),
     lang: &crate::model::ui_language::LangState,
     ui: &mut egui::Ui,
     out: &mut Vec<Msg>,

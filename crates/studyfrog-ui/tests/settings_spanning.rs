@@ -25,6 +25,7 @@ fn heading_left(tab: SettingsTab, heading: &str, width: f32) -> f32 {
     let mut state = State::default();
     state.app.settings_tab = Some(tab_key(tab).to_owned());
     let mut h = Harness::builder()
+        .allow_missing_glyphs()
         .with_size(vec2(width, 720.0))
         .build_ui_state(
             |ui, state: &mut State| {

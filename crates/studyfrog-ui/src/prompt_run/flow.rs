@@ -3,7 +3,7 @@
 use studyfrog_agent::provider::{Message, Role, may_send};
 use studyfrog_service::prompts::{PROMPTS, prompt_with, run_message};
 
-use super::types::{Attachment, MAX_TURNS, PromptRun};
+use super::types::{Attachment, MAX_TURNS, PromptRun, turns};
 use crate::agent_types::{ChatPurpose, selected_provider};
 use crate::effect::{Effect, EffectAssistant};
 use crate::state::State;
@@ -108,7 +108,7 @@ fn follow_up(state: &mut State, text: String) -> Vec<Effect> {
         failed(state, "Run a prompt first.");
         return Vec::new();
     }
-    if run.turns() >= MAX_TURNS {
+    if turns(run) >= MAX_TURNS {
         failed(state, "The limit of answers is reached: write the file now.");
         return Vec::new();
     }

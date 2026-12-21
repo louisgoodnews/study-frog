@@ -40,7 +40,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let lang = &state.lang;
     let weak = palette_of(ui).text_weak;
     heading(ui, &label(lang, "trash-title"));
-    kit::reading(ui, |ui| {
+    kit::measured(ui, |ui| {
         ui.label(RichText::new(label(lang, "trash-hint").into_owned()).color(weak));
     });
     match &state.trash.rows {
@@ -116,11 +116,14 @@ fn empty_actions(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         let confirm = label(lang, "trash-empty-confirm").into_owned();
         let del = egui::Button::new(RichText::new(confirm).color(ui.visuals().error_fg_color));
-        if ui.add(del).clicked() {
+        let hint = label(lang, "trash-empty-hint").into_owned();
+        if ui.add(del).on_hover_text(hint).clicked() {
             send(out, TrashMsg::Empty);
         }
+        let hint = label(lang, "trash-empty-cancel-hint").into_owned();
         if ui
             .button(label(lang, "common-cancel").into_owned())
+            .on_hover_text(hint)
             .clicked()
         {
             send(out, TrashMsg::AskEmpty(false));

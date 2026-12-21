@@ -3,8 +3,8 @@
 //! empty page is refused before the recogniser runs.
 
 use studyfrog_config::pdf_ink::{InkPoint, Stroke};
-use studyfrog_slm::recogniser::{InputLine, RecogniseError, Recogniser};
 use studyfrog_service::pdf_recognise::{convert_page, convert_selection};
+use studyfrog_slm::recogniser::{InputLine, RecogniseError, Recogniser};
 
 /// Answers each line with the number of its strokes, or blank when it has one stroke.
 struct Fake;

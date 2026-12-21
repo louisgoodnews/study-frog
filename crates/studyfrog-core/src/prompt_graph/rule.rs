@@ -18,13 +18,16 @@ pub enum SourceRule {
 
 /// The extensions, in lower case, that count as source code.
 const CODE_EXTENSIONS: &[&str] = &[
-    "c", "cpp", "cs", "go", "h", "hpp", "java", "js", "jsx", "kt", "php", "py", "rb", "rs", "sh", "sql", "swift", "ts",
-    "tsx",
+    "c", "cpp", "cs", "go", "h", "hpp", "java", "js", "jsx", "kt", "php", "py", "rb", "rs", "sh",
+    "sql", "swift", "ts", "tsx",
 ];
 
 /// The type of a file, from the extension of its name. The extension is matched without regard to case.
 pub fn rule_of_file(name: &str) -> SourceRule {
-    let ext = name.rsplit_once('.').map_or("", |(_, e)| e).to_ascii_lowercase();
+    let ext = name
+        .rsplit_once('.')
+        .map_or("", |(_, e)| e)
+        .to_ascii_lowercase();
     match ext.as_str() {
         "md" | "markdown" => SourceRule::Markdown,
         "pdf" => SourceRule::Pdf,

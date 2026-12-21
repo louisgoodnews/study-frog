@@ -21,8 +21,12 @@ fn crop_key() -> Id {
 /// it is for.
 pub fn set_crop(ctx: &egui::Context, edit: Option<&CropEdit>) {
     ctx.data_mut(|d| match edit {
-        Some(e) => d.insert_temp(crop_key(), e.clone()),
-        None => d.remove::<CropEdit>(crop_key()),
+        Some(e) => {
+            d.insert_temp(crop_key(), e.clone());
+        }
+        None => {
+            d.remove::<CropEdit>(crop_key());
+        }
     });
 }
 
@@ -64,12 +68,12 @@ pub fn drag_area(
     edit: &CropEdit,
     out: &mut Vec<Msg>,
 ) {
-    let id = ui.id().with("studyfrog-crop-drag");
+    let id = ui.scope_id().with("studyfrog-crop-drag");
     let response = ui.interact(shown, id, Sense::drag());
-    if response.drag_started() {
-        if let Some(start) = response.interact_pointer_pos() {
-            ui.data_mut(|d| d.insert_temp::<Pos2>(id, start));
-        }
+    if response.drag_started()
+        && let Some(start) = response.interact_pointer_pos()
+    {
+        ui.data_mut(|d| d.insert_temp::<Pos2>(id, start));
     }
     if response.dragged() {
         let start = ui.data(|d| d.get_temp::<Pos2>(id));
@@ -95,17 +99,19 @@ fn draw_rect(ui: &egui::Ui, shown: Rect, pixels: [u32; 2], rect: Option<CropBox>
 /// has given a rectangle.
 pub fn buttons(ui: &egui::Ui, shown: Rect, edit: &CropEdit, out: &mut Vec<Msg>) {
     let origin = shown.left_bottom() + vec2(0.0, 4.0);
-    egui::Area::new(Id::new("studyfrog-crop-bar"))
+    egui::Area::new(Id::unique("studyfrog-crop-bar"))
         .order(egui::Order::Foreground)
         .fixed_pos(origin)
         .show(ui.ctx(), |ui| {
             ui.weak(placeholder("picture-crop-hint", &[]));
             ui.horizontal(|ui| {
                 let confirm = egui::Button::new(placeholder("picture-crop-confirm", &[]));
-                if ui.add_enabled(edit.rect.is_some(), confirm).clicked() {
+                let hint = placeholder("picture-crop-confirm-hint", &[]);
+                if ui.add_enabled(edit.rect.is_some(), confirm).on_hover_text(hint).clicked() {
                     out.push(Msg::Import(MsgImport::CropConfirm));
                 }
-                if ui.button(placeholder("picture-crop-cancel", &[])).clicked() {
+                let hint = placeholder("picture-crop-cancel-hint", &[]);
+                if ui.button(placeholder("picture-crop-cancel", &[])).on_hover_text(hint).clicked() {
                     out.push(Msg::Import(MsgImport::CropCancel));
                 }
             });

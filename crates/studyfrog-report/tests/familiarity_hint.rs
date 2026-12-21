@@ -18,9 +18,14 @@ fn rating(rating: Rating) -> FamEvent {
 }
 
 fn value(events: &[FamEvent]) -> f32 {
-    familiarity(events, UnixMs(T0), &FamContext::default(), &fam_params_default())
-        .expect("a history gives a value")
-        .value
+    familiarity(
+        events,
+        UnixMs(T0),
+        &FamContext::default(),
+        &fam_params_default(),
+    )
+    .expect("a history gives a value")
+    .value
 }
 
 #[test]
@@ -47,6 +52,13 @@ fn a_hinted_item_ends_below_an_unaided_one_with_the_same_saved_rating() {
         expected_ms: None,
     };
     let unaided = value(&[earlier, rating(Rating::Hard)]);
-    let hinted = value(&[earlier, rating(Rating::Hard), FamEvent::Hint { at: UnixMs(T0) }]);
-    assert!(hinted < unaided, "hinted {hinted} not below unaided {unaided}");
+    let hinted = value(&[
+        earlier,
+        rating(Rating::Hard),
+        FamEvent::Hint { at: UnixMs(T0) },
+    ]);
+    assert!(
+        hinted < unaided,
+        "hinted {hinted} not below unaided {unaided}"
+    );
 }

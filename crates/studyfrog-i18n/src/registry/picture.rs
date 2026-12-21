@@ -36,4 +36,24 @@ pub const PICTURE: &[KeyEntry] = &[
     ),
     entry("picture-crop-confirm", "Save a cropped copy", "picture"),
     entry("picture-crop-cancel", "Cancel", "picture"),
+    entry(
+        "picture-rotate-right-hint",
+        "Saves a copy of the picture turned a quarter turn to the right. The original is kept.",
+        "picture",
+    ),
+    entry(
+        "picture-rotate-left-hint",
+        "Saves a copy of the picture turned a quarter turn to the left. The original is kept.",
+        "picture",
+    ),
+    entry(
+        "picture-crop-confirm-hint",
+        "Saves the chosen part as a new copy. The original is kept.",
+        "picture",
+    ),
+    entry(
+        "picture-crop-cancel-hint",
+        "Ends the crop without saving anything.",
+        "picture",
+    ),
 ];

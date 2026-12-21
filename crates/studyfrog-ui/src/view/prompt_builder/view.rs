@@ -28,7 +28,7 @@ pub fn show(
 ) {
     let (rect, response) = ui.allocate_exact_size(ui.available_size(), Sense::click_and_drag());
     let center = (rect.center().x, rect.center().y);
-    let id = ui.id().with("prompt_builder_transform");
+    let id = ui.scope_id().with("prompt_builder_transform");
     let mut tx = ui
         .data(|d| d.get_temp::<CanvasTransform>(id))
         .unwrap_or_else(|| {
@@ -39,7 +39,7 @@ pub fn show(
                 zoom: 1.0,
             }
         });
-    let drag_id = ui.id().with("prompt_builder_drag");
+    let drag_id = ui.scope_id().with("prompt_builder_drag");
     let mut drag = ui
         .data(|d| d.get_temp::<Drag>(drag_id))
         .unwrap_or(Drag::Idle);
@@ -77,10 +77,9 @@ pub fn show(
         origin,
         delta,
     } = &drag
+        && let Some(i) = graph.nodes.iter().position(|n| &n.id == node_id)
     {
-        if let Some(i) = graph.nodes.iter().position(|n| &n.id == node_id) {
-            at[i] = (origin.0 + delta.0, origin.1 + delta.1);
-        }
+        at[i] = (origin.0 + delta.0, origin.1 + delta.1);
     }
     input(ui, &response, rect, &mut tx);
     ui.data_mut(|d| {

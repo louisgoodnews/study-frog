@@ -32,7 +32,7 @@ fn verdict_text(r: &ReplayReport) -> String {
 /// The section.
 pub fn draw(state: &State, ui: &mut egui::Ui) {
     crate::view::kit::section(ui, "Does familiarity help?");
-    crate::view::kit::reading(ui, |ui| body(state, ui));
+    crate::view::kit::measured(ui, |ui| body(state, ui));
 }
 
 /// The sentences of the section, at the reading measure.

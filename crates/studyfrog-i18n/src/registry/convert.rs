@@ -27,4 +27,39 @@ pub const CONVERT: &[KeyEntry] = &[
         "No scored first tries for this item yet.",
         "convert",
     ),
+    entry(
+        "convert-handwriting-blank",
+        "The model read no text on this page. Type the text instead.",
+        "convert",
+    ),
+    entry(
+        "convert-handwriting-failed",
+        "The model could not read this page. Type the text instead.",
+        "convert",
+    ),
+    entry(
+        "convert-handwriting-kept",
+        "The model read text, but you had typed some already, so your text is kept.",
+        "convert",
+    ),
+    entry(
+        "convert-handwriting-no-model",
+        "The handwriting model is not installed. Type the text instead.",
+        "convert",
+    ),
+    entry(
+        "convert-handwriting-not-approved",
+        "The handwriting model is not approved for use. Type the text instead.",
+        "convert",
+    ),
+    entry(
+        "convert-handwriting-read",
+        "The model read this text. Check it against the handwriting before you press Save.",
+        "convert",
+    ),
+    entry(
+        "convert-handwriting-reading",
+        "The model is reading the handwriting. The text appears here when it is ready.",
+        "convert",
+    ),
 ];

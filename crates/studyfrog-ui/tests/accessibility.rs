@@ -54,3 +54,31 @@ fn every_control_on_every_screen_has_an_accessible_name() {
         );
     }
 }
+
+#[test]
+fn the_trash_section_names_each_row_and_empty_button() {
+    use studyfrog_ui::app_settings_ui::{SettingsTab, SettingsTabMsg};
+    use studyfrog_ui::trash_ui::TrashRow;
+    let mut m = open_model();
+    apply(&mut m, Msg::Vault(MsgVault::Navigate(Screen::Settings)));
+    apply(
+        &mut m,
+        Msg::SettingsTab(SettingsTabMsg::Select(SettingsTab::Data)),
+    );
+    m.state.trash.rows = Some(vec![TrashRow {
+        id: "t1".into(),
+        paths: "Notes/a.md".into(),
+        deleted: "2026-12-01".into(),
+        days_left: 11,
+    }]);
+    let mut h = harness(m);
+    h.run();
+    assert_all_named(&h, "settings data tab with a trashed item");
+    assert!(
+        h.query_all_by_role(Role::Button).any(|n| n
+            .accesskit_node()
+            .label()
+            .is_some_and(|l| l.contains("Notes/a.md"))),
+        "each row's buttons name the item they act on"
+    );
+}

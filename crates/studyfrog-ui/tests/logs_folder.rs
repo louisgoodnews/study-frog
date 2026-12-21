@@ -50,6 +50,7 @@ fn settings_data_has_an_open_logs_folder_button_that_asks_the_worker() {
     // The Data tab is taller than the default test window, and the button is the last section, so
     // give this test a taller window to bring the button into view.
     let mut h = egui_kittest::Harness::builder()
+        .allow_missing_glyphs()
         .with_size(eframe::egui::vec2(1000.0, 2400.0))
         .build_ui_state(
             |ui, (model, effects): &mut common::views::App| {

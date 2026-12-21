@@ -2,18 +2,18 @@
 //! catalogue. The table is joined at compile time from one part per file, so each part stays under the line limit.
 
 mod achievements;
-mod graph_run;
-mod graph_canvas;
-mod graph_edit;
-mod prompt_file;
-mod graph_undo;
-mod hint;
-mod report_hint;
-mod picture;
-mod prompt_graph;
 mod agent;
 mod convert;
+mod graph_canvas;
+mod graph_edit;
+mod graph_run;
+mod graph_undo;
+mod hint;
 mod home;
+mod picture;
+mod prompt_file;
+mod prompt_graph;
+mod report_hint;
 mod setup;
 mod setup_2;
 mod setup_3;
@@ -23,9 +23,9 @@ mod setup_6;
 mod shell;
 mod speech;
 mod trash;
+mod welcome;
 mod wizard;
 mod wizard_2;
-mod welcome;
 mod wizard_3;
 
 /// One translatable message: its key, the English text and the screen area that owns it.

@@ -12,7 +12,11 @@ pub const GRAPH_CANVAS: &[KeyEntry] = &[
         "No prompt graph is loaded. Load a graph file in the Library view, then open the Builder.",
         "common",
     ),
-    entry("graph-canvas-hint", "Drag empty space to pan, scroll to zoom.", "common"),
+    entry(
+        "graph-canvas-hint",
+        "Drag empty space to pan, scroll to zoom.",
+        "common",
+    ),
     entry("graph-canvas-kind-trigger", "Trigger", "common"),
     entry("graph-canvas-kind-action", "Action", "common"),
     entry("graph-canvas-kind-condition", "Condition", "common"),

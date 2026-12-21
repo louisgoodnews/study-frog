@@ -4,7 +4,16 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export RUST_MIN_STACK=${RUST_MIN_STACK:-16777216}
 # python3 is a Store stub on some Windows machines; use the first interpreter that runs.
-PY=${PYTHON:-$(for p in python3 python; do "$p" -c '' 2>/dev/null && { echo "$p"; break; }; done)}
+# Braces inside ${...} do not parse on macOS's bash 3.2, so the lookup is a function.
+find_python() {
+  local p
+  for p in python3 python; do
+    if "$p" -c '' 2>/dev/null; then echo "$p"; return 0; fi
+  done
+  return 1
+}
+PY=${PYTHON:-}
+[ -n "$PY" ] || PY=$(find_python) || PY=python3
 
 step() { printf '\n==> %s\n' "$*"; }
 
@@ -23,6 +32,7 @@ step "repo-lint tests";              cargo test -q --manifest-path $TOOL
 step "cargo clippy -D warnings";     cargo clippy --workspace --all-targets -- -D warnings
 step "cargo test";                   cargo test --workspace
 step "dependency direction";         scripts/check-deps.sh
+step "harness glyph policy";       scripts/check-harness-glyphs.sh
 step "no inherent impl blocks";      scripts/check-impls.sh
 step "planning items + views";       "$PY" scripts/planning/planning.py check
 "$PY" -m unittest discover -s scripts/planning -p 'test_*.py'

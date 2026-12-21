@@ -38,7 +38,8 @@ pub(in super::super) fn controls(state: &State, ui: &mut egui::Ui, out: &mut Vec
         ui.label(label_args(lang, "graph-run-branch-needed", &[("node", node.as_str())]));
         ui.horizontal(|ui| {
             for (port, key) in [(0, "graph-run-branch-first"), (1, "graph-run-branch-second")] {
-                if ui.button(label(lang, key).into_owned()).clicked() {
+                let hint = label(lang, &format!("{key}-hint")).into_owned();
+                if ui.button(label(lang, key).into_owned()).on_hover_text(hint).clicked() {
                     send(out, PromptRunMsg::Branch(port));
                     send(out, PromptRunMsg::Prepare);
                 }

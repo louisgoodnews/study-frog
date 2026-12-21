@@ -27,6 +27,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Added: every prompt graph fault has an English catalogue key (`prompt-graph-*`, `registry/prompt_graph.rs`), with its named arguments from `studyfrog-core` `prompt_graph::fault_key`; other languages fall back to English until translated (`EPIC-095`, slice 2 item R4).
 
 ### Changed
+- Changed: runtime and model downloads retry up to five times, pausing 5 to 40 seconds, for network errors, HTTP 408, 429 and 5xx and a digest mismatch (once); a 404 is not retried (`STORY-0325`, `DEC-0118`).
 - Changed: a prompt graph error in the run section shows its catalogue text (`prompt_graph::fault_key`) instead of the Debug text (`EPIC-095`, slice 3).
 - Changed: CI runs `scripts/check.sh` on Ubuntu, Windows (Git Bash) and macOS on every push to main and every pull request; the AppImage job stays on Linux (`EPIC-089`).
 - Changed: a script over its timeout is killed through one platform boundary (`studyfrog-service` `scripting/exec/tree`): the process group on Unix as before, `taskkill /T` on Windows; the opener is one `open_path` function with a table per operating system (`EPIC-090`).
@@ -64,7 +65,18 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: Linux runs the sherpa-onnx speech runtime, and the Parakeet encoder pin matches the Hugging Face record (653,312,901 bytes) (`STORY-0322` to `STORY-0325`).
 - Changed: the over-limit `.rs` files that blocked the GAP-010 documentation slices are split in the GAP-009 batches, and the baseline entries that no longer match a problem are removed from `scripts/source/baseline.txt`; `planner_exam` moved its form helpers to `planner_exam_form.rs` (GAP-009).
 
+- Changed: the frame allocation budgets for the rehearsal card and reports are re-based to 1130 and 1440 per frame, measured on the integration branch, by DEC-0125 (`studyfrog-ui` tests `alloc_rehearsal_card`, `alloc_reports`; `STORY-0325` test suite).
+
 ### Fixed
+- Fixed: the repo-lint file walk skips git `worktrees/` folders, so the inherent-impl check no longer reports other checkouts' code (developer tooling).
+- Fixed: the source gate passes again: the six missing item pages are written (`docs/src/`), and `prompt_graph::validate` is split so its edge checks live in `prompt_graph::validate_edges`, each file within the 150-line limit (`STORY-0325`).
+- Fixed: the create dialog keeps "More fields" in view by placing the hint editor below it, so the header is reachable at a 720 px window (`STORY-0327`); the settings test pre-loads the empty trash list instead of waiting on a load the harness never runs.
+- Fixed: the trash accessibility audit (`studyfrog-ui` `tests/accessibility.rs`) runs and passes on the merged trash branch; no product change was needed (`STORY-0327`).
+- Fixed: a card or question hint is stored as the parser reads it (ending with its newline), so a hint round-trips through the file unchanged (`studyfrog-md` `hint`; `STORY-0326`, test `a_hint_round_trips_through_the_file`).
+- Fixed: the rehearsal card sizes its item area from the visible card rather than the window, so the speech notice shown above it no longer pushes Show answer, the answer field and the rating buttons out of reach; a short item's area shrinks to its content (`TASK-0370`, run view layout, six UI tests).
+- Fixed: the editor test counts a card's two sides, not its hint area (`TASK-0370`, `STORY-0326`, `DEC-0056`); the picture test waits for the file loader to finish reading (`TASK-0370`, `DEC-0102`).
+- Fixed: the Create dialog's height is capped when it opens, so it no longer keeps growing and moving its controls for several frames; the Dismiss button of the complexity hint and the incomplete-form message are reachable at once (`studyfrog-ui` `modal/width`; `TASK-0370`).
+- Fixed: the workspace builds, passes `cargo clippy --workspace --all-targets -- -D warnings`, and the gate's format check and harness glyph guard pass; `check.sh` finds Python without braces inside `${...}` for macOS bash 3.2 (`DEC-0116`, `DEC-0119`).
 - Fixed: a stack's export (JSON, ZIP or Markdown) carries the pictures its items reference in `assets/`, which were left out because only the stack's own folder was collected (`EPIC-093`).
 - Fixed: a failed speech-to-text transcription shows its message in the interface language from the catalogue (`speech-stt-*` keys), not an English sentence from the adapter (`STORY-0322`).
 - Fixed: `ctl ui scroll` finds the row it names when egui also lists rows scrolled out of view: only widgets inside the window count, so a row matches once (`STORY-0330`).
@@ -76,6 +88,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Fixed: `ctl` waits for the window are counted in time (10 s a phase), not frames, and a screenshot that no frame takes is answered with an error after 10 s; answers over 1 s are logged (`TASK-0387`).
 - Fixed: letters that egui's own fonts lack, such as Vietnamese `ế` and `ệ`, are drawn with a bundled Noto Sans fallback (OFL 1.1, `ATTRIBUTIONS.md`), so the language picker no longer shows tofu for `Tiếng Việt` (`STORY-0332`, DEC-0082).
 - Fixed: a model download no longer fails after 60 seconds on a slow link; the connect, response and read phases each have their own timeout (30 s, 60 s and 120 s) instead of one limit for the whole transfer (`STORY-0324`).
+- Fixed: the type scale and hover explanations of the prompt graph and picture, crop and trash controls (`TASK-0370`: the Builder's node text uses the type-scale tiers, 13 text buttons have a hover explanation, and the help table test counts the trash rows).
+
+- Fixed: prose under the Settings headings (backup and restore, trash, file locations, replay) starts at the heading's edge instead of being centred on the page; `kit::measured` keeps the reading measure (`TASK-0331`).
 
 ### Added
 - Added: a prompt graph model (nodes that name a prompt-library entry or hold blank text, typed ports, edges) with structure, cycle and library-reference checks, and a TOML prompt graph file that round-trips. No canvas yet (`EPIC-095`).

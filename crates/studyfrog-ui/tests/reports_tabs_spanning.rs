@@ -11,6 +11,7 @@ const READING_WIDTH: f32 = 780.0;
 /// in a vertical scroll area, as each report tab does.
 fn measure(window: f32) -> (f32, f32) {
     let mut h = egui_kittest::Harness::builder()
+        .allow_missing_glyphs()
         .with_size(vec2(window, 400.0))
         .build_ui_state(
             |ui, widths: &mut (f32, f32)| {

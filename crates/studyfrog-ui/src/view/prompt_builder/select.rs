@@ -33,12 +33,15 @@ pub fn edge_at(graph: &PromptGraph, points: &[(f64, f64)], at: (f64, f64)) -> Op
         .cloned()
 }
 
+/// Two world points: where an edge leaves and where it enters.
+pub type Span = ((f64, f64), (f64, f64));
+
 /// The world positions of the output port an edge leaves and the input port it enters. None when a node is unknown.
 pub fn ends(
     graph: &PromptGraph,
     points: &[(f64, f64)],
     edge: &Edge,
-) -> Option<((f64, f64), (f64, f64))> {
+) -> Option<Span> {
     let a = index_of(graph, &edge.from)?;
     let b = index_of(graph, &edge.to)?;
     let outputs = ports_of(graph.nodes[a].kind).outputs.len();

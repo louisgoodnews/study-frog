@@ -86,6 +86,7 @@ pub fn chat_harness(mut m: Model) -> Harness<'static, App> {
 
 pub fn sized(m: Model, w: f32, h: f32) -> Harness<'static, App> {
     let mut harness = Harness::builder()
+        .allow_missing_glyphs()
         .with_size(egui::vec2(w, h))
         .build_ui_state(
             |ui, (model, effects): &mut App| effects.extend(frame(model, ui)),

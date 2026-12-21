@@ -38,7 +38,7 @@ pub struct Draft {
 
 /// Shows the palette: the content choice, then one button per kind and the file-type choice of a condition.
 pub fn show(ui: &mut egui::Ui, lang: &LangState, out: &mut Vec<Msg>) {
-    let id = ui.id().with("prompt_builder_draft");
+    let id = ui.scope_id().with("prompt_builder_draft");
     let mut draft = ui.data(|d| d.get_temp::<Draft>(id)).unwrap_or_default();
     ui.horizontal(|ui| {
         ui.label(label(lang, "graph-edit-add").into_owned());
@@ -70,7 +70,8 @@ pub fn show(ui: &mut egui::Ui, lang: &LangState, out: &mut Vec<Msg>) {
     });
     ui.horizontal(|ui| {
         for kind in [NodeKind::Trigger, NodeKind::Action, NodeKind::Task] {
-            if ui.button(kind_text(lang, kind)).clicked() {
+            let hint = label(lang, "graph-edit-add-hint").into_owned();
+            if ui.button(kind_text(lang, kind)).on_hover_text(hint).clicked() {
                 out.push(add(kind, source_of(&draft)));
             }
         }
@@ -84,7 +85,8 @@ pub fn show(ui: &mut egui::Ui, lang: &LangState, out: &mut Vec<Msg>) {
                     ui.selectable_value(&mut draft.rule, i, label(lang, rule_key(*r)).into_owned());
                 }
             });
-        if ui.button(kind_text(lang, NodeKind::Condition)).clicked() {
+        let hint = label(lang, "graph-edit-add-condition-hint").into_owned();
+        if ui.button(kind_text(lang, NodeKind::Condition)).on_hover_text(hint).clicked() {
             out.push(add(NodeKind::Condition, NodeSource::Rule(rule)));
         }
     });

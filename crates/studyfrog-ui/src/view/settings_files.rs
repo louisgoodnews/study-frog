@@ -39,7 +39,7 @@ pub fn draw(_state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if open.clicked() {
         out.push(Msg::Logs(crate::logs_ui::LogsMsg::Open));
     }
-    kit::reading(ui, |ui| {
+    kit::measured(ui, |ui| {
         ui.label(
             RichText::new(
                 "Read the log in a terminal with `studyfrog logs --tail 50 [--follow] [--json]`.",

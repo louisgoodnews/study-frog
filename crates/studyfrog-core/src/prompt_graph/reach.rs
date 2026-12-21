@@ -20,11 +20,14 @@ pub fn check_reachable(graph: &PromptGraph) -> Result<(), GraphError> {
     }
     while let Some(i) = stack.pop() {
         for edge in graph.edges.iter().filter(|e| e.from == graph.nodes[i].id) {
-            if let Some(j) = graph.nodes.iter().position(|n| n.id == edge.to) {
-                if !seen[j] {
-                    seen[j] = true;
-                    stack.push(j);
-                }
+            if let Some(j) = graph
+                .nodes
+                .iter()
+                .position(|n| n.id == edge.to)
+                .filter(|&j| !seen[j])
+            {
+                seen[j] = true;
+                stack.push(j);
             }
         }
     }

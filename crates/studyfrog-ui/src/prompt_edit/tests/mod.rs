@@ -110,7 +110,11 @@ fn move_stores_the_position_in_the_graph() {
     assert_eq!(m.graph.nodes[0].kind, NodeKind::Action);
     assert_eq!(m.graph.nodes[0].source, before.graph.nodes[0].source);
     assert_eq!(m.graph.edges, before.graph.edges);
-    assert_eq!(m.view, before.view);
+    assert_eq!(m.view.error, before.view.error);
+    assert_eq!(m.view.selection, before.view.selection);
+    assert_eq!(m.view.notice, before.view.notice);
+    // A move is a change: the graph before it is recorded for Undo (DEC-0115).
+    assert_eq!(m.view.history.steps, vec![before.graph.clone()]);
 }
 
 #[test]

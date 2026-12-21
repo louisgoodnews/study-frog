@@ -3,8 +3,8 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-/// Folder names that the file walk never enters, such as the build target and version-control folders.
-const SKIPPED_DIRS: [&str; 4] = ["target", ".git", "node_modules", ".claude"];
+/// Folder names that the file walk never enters, such as the build target, version-control and git worktree folders.
+const SKIPPED_DIRS: [&str; 5] = ["target", ".git", "node_modules", ".claude", "worktrees"];
 
 /// All files under `root` with the given extension, skipping build and VCS directories.
 pub fn find_files(root: &Path, extension: &str) -> Vec<PathBuf> {

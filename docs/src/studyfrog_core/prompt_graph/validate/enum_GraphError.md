@@ -2,7 +2,7 @@
 
 - **Kind:** enum
 - **Crate:** `studyfrog-core`
-- **Source:** `src/prompt_graph/validate.rs:9`
+- **Source:** `src/prompt_graph/validate.rs:13`
 - **Visibility:** `pub`
 
 ## Purpose

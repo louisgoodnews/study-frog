@@ -1,13 +1,14 @@
 //! Paints a prompt graph on the Builder canvas (EPIC-095 slice 3, DEC-0111): the edges first, then each node with its
 //! kind, what it holds and its ports. Our own painter; the positions come from the canvas transform.
 
-use eframe::egui::{self, Align2, CornerRadius, FontId, Pos2, Rect, Stroke, StrokeKind, Vec2};
+use eframe::egui::{self, Align2, CornerRadius, Pos2, Rect, Stroke, StrokeKind, Vec2};
 use studyfrog_core::prompt_graph::{Edge, Node, PortType, PromptGraph, ports_of};
 
 use super::labels::{kind_text, source_text};
 use super::layout::{NODE_H, NODE_W, index_of, port_fraction};
 use crate::canvas_types::{CanvasTransform, world_to_screen};
 use crate::model::ui_language::LangState;
+use crate::typo::{self, Tier};
 
 /// Radius of a port's dot, in points.
 const PORT_RADIUS: f32 = 4.5;
@@ -85,14 +86,14 @@ fn node_box_paint(
         top + Vec2::new(10.0, 8.0),
         Align2::LEFT_TOP,
         kind_text(lang, node.kind),
-        FontId::proportional(13.0),
+        typo::painter_font(painter, Tier::Label),
         visuals.strong_text_color(),
     );
     painter.text(
         top + Vec2::new(10.0, 28.0),
         Align2::LEFT_TOP,
         source_text(lang, node),
-        FontId::proportional(12.0),
+        typo::painter_font(painter, Tier::Caption),
         visuals.weak_text_color(),
     );
     let ports = ports_of(node.kind);

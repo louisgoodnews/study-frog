@@ -19,6 +19,9 @@ fn model(tab: Option<&str>) -> Model {
     let mut m = open_model();
     m.state.screen = Screen::Settings;
     m.state.app.settings_tab = tab.map(str::to_owned);
+    // The Data tab's trash section asks for its rows on first draw; the harness never runs that
+    // load, so the list is answered here as already loaded (empty), which is what the test checks.
+    m.state.trash.rows = Some(Vec::new());
     m
 }
 

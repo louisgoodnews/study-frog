@@ -29,7 +29,8 @@ pub fn save_prompt(dir: &Path, graph: &PromptGraph) -> Result<PathBuf, ServiceEr
             *text = normalise_blank(text);
         }
     }
-    let text = render_prompt_graph(&graph).map_err(|e| ServiceError::Invalid(describe_config_error(&e)))?;
+    let text = render_prompt_graph(&graph)
+        .map_err(|e| ServiceError::Invalid(describe_config_error(&e)))?;
     write_new(&path, &text)?;
     Ok(path)
 }
