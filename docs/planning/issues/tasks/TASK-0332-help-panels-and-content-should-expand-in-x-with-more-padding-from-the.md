@@ -46,3 +46,7 @@ When closed: what was delivered, with links to commits or PRs. When dropped: why
 ## Progress (2026-12-21)
 
 Tests `help_spanning` (2) pass on the branch (2026-12-21). Still open: the other help tests, the screenshots, and `scripts/check.sh`.
+
+## Progress (2026-12-21, owner check)
+
+Owner screenshot check accepted (2026-12-21) for the screenshots at 1600x900 and 800x900 posted in chat. The narrow and desktop checks of the help panels are done.

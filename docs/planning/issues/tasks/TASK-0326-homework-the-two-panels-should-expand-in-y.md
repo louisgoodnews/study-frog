@@ -56,3 +56,7 @@ When closed: what was delivered, with links to commits or PRs. When dropped: why
 ## Progress (2026-12-21)
 
 Unblocked: GAP-014 is resolved (2026-12-21). Still open: the owner's 800 px and 1600 px screenshot check.
+
+## Progress (2026-12-21, owner check)
+
+Owner screenshot check accepted (2026-12-21) for the screenshots at 1600x900 and 800x900 posted in chat. The 800 px and 1600 px checks of the homework panels are done.

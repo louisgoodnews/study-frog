@@ -54,3 +54,7 @@ When closed: what was delivered, with links to commits or PRs. When dropped: why
 ## Progress (2026-12-21)
 
 Tests `prompts_spanning` (1) pass on the branch (2026-12-21). Still open: criterion 4 has no test; criterion 6 (1600x900 and 800x900 running-window check) needs a display; `scripts/check.sh` on this change.
+
+## Progress (2026-12-21, owner check)
+
+Owner screenshot check accepted (2026-12-21) for the screenshots at 1600x900 and 800x900 posted in chat. The 800 px and 1600 px checks of the prompts panels are done. Criterion 6's running-window check is covered by these screenshots; criterion 4 still has no test.

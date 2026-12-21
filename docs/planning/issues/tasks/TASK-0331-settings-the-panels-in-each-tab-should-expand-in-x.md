@@ -60,3 +60,7 @@ When closed: what was delivered, with links to commits or PRs. When dropped: why
 ## Progress (2026-12-21)
 
 The familiarity verdict is already left-aligned (confirmed 2026-12-21). Still open: the owner's narrow and desktop screenshot check.
+
+## Progress (2026-12-21, owner check)
+
+Owner screenshot check accepted (2026-12-21) for the screenshots at 1600x900 and 800x900 posted in chat. The check covered the Study tab only (1600 and 800 px). The other settings tabs are not yet checked.
