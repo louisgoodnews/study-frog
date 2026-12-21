@@ -1,6 +1,6 @@
 # DEC-0092: The handwriting recogniser is one line in, text out, and the model runs only behind an approved hash
 
-- **Status:** proposed (2026-12-20, by AGT-214 for the owner's review; the code is not built, DEC-0087)
+- **Status:** accepted with change (2026-12-21): the re-hash consequence is superseded by DEC-0103; the approved hash and UI wiring are on main (DEC-0094, exec_pdf/recognise.rs).
 - **Date:** 2026-12-20
 - **Decided by:** the agent (AGT-214), within DEC-0090 and ADR 0018; the owner confirms
 - **Items affected:** STORY-0267 (step 2 pipeline), STORY-0263 (criterion 2 stays open), DEC-0090, DEC-0049

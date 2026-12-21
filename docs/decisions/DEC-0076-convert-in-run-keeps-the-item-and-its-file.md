@@ -1,6 +1,6 @@
 # DEC-0076: A conversion during a run changes the presentation and is logged; the item file is not rewritten yet
 
-- **Status:** proposed (agent decision, awaiting owner review)
+- **Status:** accepted
 - **Date:** 2026-12-18
 - **Decided by:** agent on STORY-0329 (slice 2, rehearsal conversion), for owner review
 - **Items affected:** STORY-0329, DEC-0073

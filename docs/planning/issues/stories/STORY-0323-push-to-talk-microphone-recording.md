@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, audio]
 estimate: 5
 created: 2026-12-05
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # STORY-0323: Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter
@@ -103,3 +103,7 @@ resampling and WAV writer are ours. Rejected: `rodio` (playback only), `hound` (
   `RecordError`'s `Display` in `record_error.rs`, and the `format!`/`map_err` messages in `ptt_mic.rs`. The speech crate
   has no `studyfrog-i18n` dependency, so moving them needs a design choice (catalogue keys carried as values, or a
   dependency), and it touches the push-to-talk flow of STORY-0324. Raise as a follow-up task.
+
+## Progress (2026-12-21)
+
+Progress (2026-12-21): `cargo test -p studyfrog-speech` passes (control_state 3, lib_path 5, model_state 4, no_network 2, playback 4). Open: the hardware checks.

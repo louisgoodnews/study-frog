@@ -16,7 +16,7 @@ commits: [da34b295]
 pull_requests: []
 labels: [localization]
 created: 2026-12-07
-updated: 2026-12-18
+updated: 2026-12-21
 ---
 
 # TASK-0370: Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback
@@ -85,3 +85,6 @@ When closed: what was delivered and the measured lookup cost. When dropped: why.
 - Open at this point: the reference-machine bench run. Everything else in the Definition of done is met. This item stays
   `in-progress` until that run is recorded on `homebox-ref` (the owner runs it; no code change is needed for it).
 
+## Progress (2026-12-21)
+
+The `studyfrog-i18n` tests pass: errors 4, fallback 6, ftl_parse 1, ftl_resolve 2, locale_choice 3 (2026-12-21). Still open: the benchmark on `homebox-ref`.

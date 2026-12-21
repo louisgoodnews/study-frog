@@ -1,6 +1,6 @@
 # DEC-0077: A conversion keeps a question's own fields on the way back; the file is still not rewritten
 
-- **Status:** proposed (agent decision, awaiting owner review)
+- **Status:** accepted
 - **Date:** 2026-12-18
 - **Decided by:** agent on STORY-0329 (slice 3, criterion 4), for owner review
 - **Items affected:** STORY-0329, DEC-0076

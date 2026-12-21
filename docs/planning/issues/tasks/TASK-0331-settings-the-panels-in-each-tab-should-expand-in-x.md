@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-14
+updated: 2026-12-21
 ---
 
 # TASK-0331: Settings: the panels in each tab should expand in X
@@ -56,3 +56,7 @@ Area: `crates/studyfrog-ui/src/view/settings*`. Use the same full-width layout a
 ## Resolution
 
 When closed: what was delivered, with links to commits or PRs. When dropped: why.
+
+## Progress (2026-12-21)
+
+The familiarity verdict is already left-aligned (confirmed 2026-12-21). Still open: the owner's narrow and desktop screenshot check.

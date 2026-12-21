@@ -52,3 +52,7 @@ Area: `crates/studyfrog-ui/src/view/homework*`. Use the same full-width layout a
 ## Resolution
 
 When closed: what was delivered, with links to commits or PRs. When dropped: why.
+
+## Progress (2026-12-21)
+
+Unblocked: GAP-014 is resolved (2026-12-21). Still open: the owner's 800 px and 1600 px screenshot check.

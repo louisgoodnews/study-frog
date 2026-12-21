@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-10
+updated: 2026-12-21
 ---
 
 # TASK-0329: Achievements: tab views should expand in X within the tabs
@@ -52,3 +52,7 @@ Area: `crates/studyfrog-ui/src/view/achievements.rs`. Use the same full-width la
 ## Resolution
 
 When closed: what was delivered, with links to commits or PRs. When dropped: why.
+
+## Progress (2026-12-21)
+
+Tests `achievements_spanning` (2) pass on the branch (2026-12-21). Still open: `scripts/check.sh` on this change; the owner's narrow and desktop screenshot check.

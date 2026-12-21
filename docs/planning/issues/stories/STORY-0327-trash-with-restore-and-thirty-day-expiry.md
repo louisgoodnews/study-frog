@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [vault, items, ui, store]
 created: 2026-12-10
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # STORY-0327: Trash: delete items into a vault trash folder, restore them, and empty it after 30 days or on demand
@@ -103,3 +103,7 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
 - Tests added in `crates/studyfrog-ui/tests/control_trash/main.rs` (words, class, plan, list answer); not run.
 - Not verified: compilation, clippy, the tests, screen-reader output on a real platform, and the non-English
   catalogues (the trash keys exist in English only).
+
+## Progress (2026-12-21)
+
+Progress (2026-12-21): stays `in-progress`, as recorded in the DEC-0088 review. Open: (1) one `scripts/check.sh` pass on main; (2) the owner's ruling on MCP `delete_item`, which hard-deletes outside the trash.

@@ -1,6 +1,6 @@
 # DEC-0080: Handwriting conversion step 2 waits for a recogniser, samples and a threshold; the review slice is kept
 
-- **Status:** proposed (agent decision, awaiting owner review)
+- **Status:** accepted with change (2026-12-21): the blockers are stale in part. The recogniser is on main (DEC-0092), the error threshold is DEC-0018 T3, the per-page budget is DEC-0099, and the approved hash is DEC-0094. The model files are not downloaded yet; that needs the owner's click (DEC-0090).
 - **Date:** 2026-12-18
 - **Decided by:** agent on STORY-0267 (branch `story-0267`), for owner review
 - **Items affected:** STORY-0267, STORY-0263, DEC-0049, DEC-0012, ADR 0018

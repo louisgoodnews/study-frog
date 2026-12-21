@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-14
+updated: 2026-12-21
 ---
 
 # TASK-0330: Prompts: the panels should expand in X
@@ -50,3 +50,7 @@ Area: `crates/studyfrog-ui/src/view/prompts*`. Use the same full-width layout as
 ## Resolution
 
 When closed: what was delivered, with links to commits or PRs. When dropped: why.
+
+## Progress (2026-12-21)
+
+Tests `prompts_spanning` (1) pass on the branch (2026-12-21). Still open: criterion 4 has no test; criterion 6 (1600x900 and 800x900 running-window check) needs a display; `scripts/check.sh` on this change.

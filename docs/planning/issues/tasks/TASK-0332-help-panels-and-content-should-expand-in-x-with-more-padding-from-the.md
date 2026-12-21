@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-21
 ---
 
 # TASK-0332: Help: panels and content should expand in X, with more padding from the scrollbar
@@ -42,3 +42,7 @@ Area: `crates/studyfrog-ui/src/view/help*`. Use the same full-width layout as TA
 ## Resolution
 
 When closed: what was delivered, with links to commits or PRs. When dropped: why.
+
+## Progress (2026-12-21)
+
+Tests `help_spanning` (2) pass on the branch (2026-12-21). Still open: the other help tests, the screenshots, and `scripts/check.sh`.

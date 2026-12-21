@@ -1,6 +1,6 @@
 # DEC-0073: The format-fit report keys on the item's card or question format
 
-- **Status:** proposed (agent decision, awaiting owner review)
+- **Status:** accepted (amended: Consequences updated for the item format now written at rating, and the response-mode caveat on accuracy).
 - **Date:** 2026-12-16
 - **Decided by:** AGT-206 (STORY-0329 slice 1), for owner review
 - **Items affected:** STORY-0329, STORY-0260

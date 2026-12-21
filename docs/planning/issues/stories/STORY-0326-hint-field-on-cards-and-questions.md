@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [items, rehearsal, ui, store, report, familiarity]
 created: 2026-12-09
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # STORY-0326: Hint field on cards and questions, shown in a collapsible during rehearsal and recorded
@@ -110,3 +110,7 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
   16 (the catalogue strings and the accessibility audit). Open question before criterion 5 reaches exam runs: an exam
   takes only written answers (`exam.rs`), and no decision records whether a hint is offered there; this needs a
   RESEARCH entry first.
+
+## Progress (2026-12-21)
+
+Progress (2026-12-21): `familiarity_validation` (3) passes in `studyfrog-report`. Open: criterion 14 (benchmark reruns), the accessibility audit, and the CHANGELOG entry.

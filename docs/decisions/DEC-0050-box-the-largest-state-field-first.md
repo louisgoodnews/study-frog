@@ -1,6 +1,6 @@
 # DEC-0050: Shrink State by boxing its largest fields, one measured step at a time
 
-- **Status:** proposed
+- **Status:** accepted (owner delegation, 2026-12-21), with the change in Decision: steps 1 and 2 done; the step list ends there; EPIC-086 stays open.
 - **Date:** 2026-12-07
 - **Decided by:** the agent working EPIC-086, for owner review
 - **Research:** BUG-0064 (debug build overflows the 1 MB main-thread stack), TASK-0335 (in-place state updates)

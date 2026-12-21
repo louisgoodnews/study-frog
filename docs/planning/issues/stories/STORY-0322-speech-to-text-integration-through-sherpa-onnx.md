@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, runtime]
 estimate: 8
 created: 2026-12-05
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # STORY-0322: Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx
@@ -121,3 +121,7 @@ the runtime: sherpa-onnx as a child process. The chooser rules (`choice.rs`, STO
   folder could not be made") and "the application folders are not known" (`speech_choice/ptt.rs`) belong to STORY-0323.
 - **Open, owner or hardware:** criterion 7 (latency of a 10-second answer on the reference machine, no budget); the German
   clip through the app; the Parakeet run on Windows. Not decided here.
+
+## Progress (2026-12-21)
+
+Progress (2026-12-21): criteria 1 to 6 are met by code and tests on the branch. Open: criterion 7 (10 s latency on the reference machine), the hardware checks, and a `scripts/check.sh` pass.
