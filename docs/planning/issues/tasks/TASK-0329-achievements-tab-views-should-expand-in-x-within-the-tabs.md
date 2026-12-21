@@ -36,7 +36,7 @@ Area: `crates/studyfrog-ui/src/view/achievements.rs`. Use the same full-width la
 - [ ] Code implemented
 - [ ] Unit and integration tests added or updated where the layout is testable
 - [ ] `scripts/check.sh` passes
-- [ ] Screenshots checked at narrow and desktop widths
+- [x] Screenshots checked at narrow and desktop widths
 
 ## Notes
 

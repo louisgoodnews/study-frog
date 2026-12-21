@@ -2,8 +2,8 @@
 id: TASK-0325
 type: task
 title: "Rehearse: the setup should use the full width"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 story: null
 milestone: null
@@ -12,7 +12,7 @@ blocks: []
 relates_to: [TASK-0323, TASK-0324]
 duplicate_of: null
 references: []
-commits: []
+commits: [5818ed4d]
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
@@ -32,7 +32,7 @@ Area: `crates/studyfrog-ui/src/view/rehearse*`. Use the same full-width layout a
 - [x] Code implemented
 - [x] Unit and integration tests added or updated where the layout is testable
 - [x] `scripts/check.sh` passes
-- [ ] Screenshots checked at narrow and desktop widths
+- [x] Screenshots checked at narrow and desktop widths
 
 ## Resolution
 

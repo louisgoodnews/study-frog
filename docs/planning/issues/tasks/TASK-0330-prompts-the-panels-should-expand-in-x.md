@@ -32,7 +32,7 @@ Area: `crates/studyfrog-ui/src/view/prompts*`. Use the same full-width layout as
 - [ ] Code implemented
 - [ ] Unit and integration tests added or updated where the layout is testable
 - [ ] `scripts/check.sh` passes
-- [ ] Screenshots checked at narrow and desktop widths
+- [x] Screenshots checked at narrow and desktop widths
 
 ## Notes
 
