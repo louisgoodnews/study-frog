@@ -1,16 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <title>StudyFrog favicon (kawaii Breviceps macrops, simplified for 16 and 32 px)</title>
-  <!-- Simplified for small sizes: fewer details, thicker outline, no cheeks or arms. Same palette as studyfrog-brand.svg. -->
-  <g stroke="#1a3520" stroke-width="1.6" stroke-linejoin="round">
-    <ellipse cx="8" cy="27.5" rx="3.6" ry="2.4" fill="#429c5a"/>
-    <ellipse cx="24" cy="27.5" rx="3.6" ry="2.4" fill="#429c5a"/>
-    <ellipse cx="16" cy="20" rx="13" ry="10.8" fill="#429c5a"/>
-    <circle cx="10" cy="14.6" r="4.8" fill="#ffffff"/>
-    <circle cx="22" cy="14.6" r="4.8" fill="#ffffff"/>
-  </g>
-  <circle cx="10.7" cy="15.2" r="3" fill="#101c28"/>
-  <circle cx="21.3" cy="15.2" r="3" fill="#101c28"/>
-  <circle cx="9.3" cy="13.6" r="1.1" fill="#ffffff"/>
-  <circle cx="20" cy="13.6" r="1.1" fill="#ffffff"/>
-  <path d="M12.6 23.4Q16 26 19.4 23.4" fill="none" stroke="#1a3520" stroke-width="1.6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#f3e3c3"/>
+  <ellipse cx="32" cy="34" rx="26" ry="22" fill="#d7b07a" stroke="#6b4a2b" stroke-width="2.5"/>
+  <circle cx="20" cy="28" r="8" fill="#ffffff"/>
+  <circle cx="44" cy="28" r="8" fill="#ffffff"/>
+  <circle cx="21.5" cy="29" r="4" fill="#1b1e22"/>
+  <circle cx="45.5" cy="29" r="4" fill="#1b1e22"/>
+  <circle cx="20" cy="28" r="10" fill="none" stroke="#2b2b2b" stroke-width="3"/>
+  <circle cx="44" cy="28" r="10" fill="none" stroke="#2b2b2b" stroke-width="3"/>
+  <path d="M30 27 Q32 25 34 27" fill="none" stroke="#2b2b2b" stroke-width="2.5"/>
+  <path d="M26 42 Q32 46 38 42" fill="none" stroke="#6b4a2b" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M18 50 Q25 47 32 50 Q39 47 46 50 L46 56 Q39 53 32 56 Q25 53 18 56 Z" fill="#2f6fb3" stroke="#1d4a7a" stroke-width="1.5" stroke-linejoin="round"/>
 </svg>

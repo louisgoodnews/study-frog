@@ -67,6 +67,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 - Changed: the frame allocation budgets for the rehearsal card and reports are re-based to 1130 and 1440 per frame, measured on the integration branch, by DEC-0125 (`studyfrog-ui` tests `alloc_rehearsal_card`, `alloc_reports`; `STORY-0325` test suite).
 
+- Changed: the app icon and favicon are the kawaii frog with round glasses and a study book (`STORY-0331`, DEC-0132).
 ### Fixed
 - Fixed: the top bar no longer overlaps its controls at 800 px: below the room the search, Create and Import need, Import moves to the Profile menu, as in the narrow header (`GAP-014`).
 - Fixed: the repo-lint file walk skips git `worktrees/` folders, so the inherent-impl check no longer reports other checkouts' code (developer tooling).

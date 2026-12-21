@@ -99,3 +99,7 @@ not cover. Style brief from the owner: a kawaii desert rain frog.
 ## Decision (2026-12-21)
 
 The artwork is approved as is (DEC-0131). The owner's visual check of the 16 px favicon and the live navbar is still to be done, and the owner closes this story after it. The project licence is still to be confirmed by the owner (MIT OR Apache-2.0 in `Cargo.toml`; GPL-3.0 or later applies to the eSpeak-ng data).
+
+## Revision (2026-12-21)
+
+The owner asked for a redesign with round glasses and a study book. The packaged icon (`packaging/studyfrog.svg`, `studyfrog.png`) and favicon (`studyfrog-favicon.svg`, `-16`, `-32`, `-48` PNG) are replaced by it (DEC-0132), which supersedes the artwork approved in DEC-0131 for these files. The navbar mascot is unchanged. The 16 px favicon still needs a check in a running browser tab or task switcher.
