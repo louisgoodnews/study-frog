@@ -26,6 +26,9 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Added: a vault picture's right-click menu has "Crop the picture": a drag over the shown picture chooses the part to keep, Save a cropped copy writes it as a new file and keeps the original; the drag geometry is pure and unit-tested (`EPIC-094`, slice 2).
 - Added: every prompt graph fault has an English catalogue key (`prompt-graph-*`, `registry/prompt_graph.rs`), with its named arguments from `studyfrog-core` `prompt_graph::fault_key`; other languages fall back to English until translated (`EPIC-095`, slice 2 item R4).
 
+### Fixed
+- Fixed: the Windows build compiles again; the daemon's SIGINT and SIGTERM handler is Unix-only, and elsewhere the daemon serves until killed (`studyfrog-ui` `control_stop`).
+
 ### Changed
 - Changed: the end-of-run format suggestion compares first-try accuracy and familiarity, not latency; the summary line shows both accuracies (`TASK-0388`, `DEC-0135`).
 - Changed: StudyFrog is licensed under GPL-3.0-or-later (`LICENSE`, `Cargo.toml`, README); the MIT and Apache-2.0 texts are removed (DEC-0133).

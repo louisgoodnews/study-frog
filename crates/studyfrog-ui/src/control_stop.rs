@@ -2,7 +2,9 @@
 
 use std::sync::mpsc::Sender;
 
+#[cfg(unix)]
 use signal_hook::consts::{SIGINT, SIGTERM};
+#[cfg(unix)]
 use signal_hook::iterator::Signals;
 
 use serde_json::json;
@@ -26,6 +28,7 @@ pub fn serve_until_signal(inbox: Sender<Job>) {
 
 /// Sends `Job::Quit` to the engine when SIGINT or SIGTERM arrives, so the daemon ends its loop and
 /// returns instead of being killed mid-write. Returns an error when the signal handlers cannot be set.
+#[cfg(unix)]
 pub fn quit_on_signal(inbox: Sender<Job>) -> std::io::Result<()> {
     let mut signals = Signals::new([SIGINT, SIGTERM])?;
     std::thread::spawn(move || {
@@ -34,6 +37,16 @@ pub fn quit_on_signal(inbox: Sender<Job>) -> std::io::Result<()> {
         }
     });
     Ok(())
+}
+
+/// Off Unix there are no SIGINT or SIGTERM handlers here, so the error tells the caller to serve until killed.
+#[cfg(not(unix))]
+pub fn quit_on_signal(inbox: Sender<Job>) -> std::io::Result<()> {
+    drop(inbox);
+    Err(std::io::Error::new(
+        std::io::ErrorKind::Unsupported,
+        "signal handlers are not available on this platform",
+    ))
 }
 
 /// The answer to `quit` and whether the run loop should now end. A request the policy refuses (for
