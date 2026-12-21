@@ -17,7 +17,7 @@ pull_requests: []
 labels: [m14, docs, pdf, slm, in-review]
 estimate: 3
 created: 2026-12-01
-updated: 2026-12-07
+updated: 2026-12-21
 ---
 
 # STORY-0263: Research: stroke format and handwriting recognition options
@@ -91,7 +91,10 @@ precedent unless the research finds a reason not to.
 
 - Which touch hardware must work first: a Windows touch screen, a Wacom-style pen, or finger only? Options: finger only
   (no pressure); a pen through the OS pointer events (pressure if the device reports it); both. Owner to decide.
-- Does pen pressure change the stroke width, or is it recorded and ignored? Options: ignore it; store it per point for later
-  use; use it for width in the first release. Owner to decide.
-- If no local recogniser is good enough on the reference machine, is the first release shipped with conversion off, or with
-  a manual text entry in the review dialog? Owner to decide.
+- Decided: pen pressure is ignored in v1 (DEC-0128, DEC-0007 Q2 (a)). No pressure field is stored in `pdf_ink.rs`.
+- Decided: the first release ships with manual text entry in the review dialog (DEC-0129, DEC-0007 Q3 (e), DEC-0090 item 3).
+  Conversion stays available when the owner installs the approved model.
+
+## Resolution update (2026-12-21)
+
+Open Questions 2 and 3 are decided (DEC-0128, DEC-0129). Open Question 1 (touch hardware) stays open. Criterion 2 (no CPU or CER measurement exists) stays open, and it still blocks STORY-0267 criteria 1, 3, 4, 5 and 7.

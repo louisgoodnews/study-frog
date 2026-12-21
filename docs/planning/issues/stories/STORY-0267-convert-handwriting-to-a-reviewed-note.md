@@ -102,5 +102,4 @@ The recogniser pipeline is written, not built or run (DEC-0087: no cargo, no gat
 - Should the converted note keep the handwriting image beside the text? Options: text only (first version); an image
   embedded in the note (readable, larger file, must be stored in the vault); an image in a sidecar linked from the note.
   Owner to decide.
-- If the research leaves recognition with a manual fallback, is the review dialog the only entry point for the first
-  release? Owner to decide with STORY-0263's third question.
+- Decided: yes, for v1. The review dialog is the only entry point (DEC-0129, see STORY-0263).

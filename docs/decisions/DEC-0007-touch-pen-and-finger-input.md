@@ -86,7 +86,7 @@ Pressure needs a pen path to produce it. With Question 1 at (a), no device suppl
 values that nothing writes. The research note recommended (b); this proposal differs because the answer depends on
 Question 1.
 
-**Recommendation: (a) for v1, with the point schema reserving an optional pressure field** so that a later choice
+**Recommendation: (a) for v1, with no pressure field reserved in the point schema (revised 2026-12-21, DEC-0128)** so that a later choice
 of (b) or (c) needs no change to existing files. Revisit when the owner names a pen device.
 
 ## Question 3: Local handwriting recognition
@@ -129,7 +129,7 @@ Accepted 2026-12-01 as recommended in this record; see Consequences for what it 
 Proposed for acceptance, one line each:
 
 1. Touch hardware: (a) finger and mouse first; record the pointer type; pen support is a later decision that needs an ADR for any Windows FFI.
-2. Pen pressure: (a) ignore for v1; reserve an optional pressure field in the point schema.
+2. Pen pressure: (a) ignore for v1; no pressure field is reserved in the point schema (DEC-0128).
 3. Recognition: (e) ship v1 with manual text entry; measure TrOCR through candle (a) on owner-supplied German and English samples; no OS or FFI recogniser without an ADR.
 4. Finger in write mode: (a) finger writes; write mode is the guard; revisit when a pen path exists.
 
@@ -139,7 +139,7 @@ If accepted as recommended:
 
 - STORY-0266 can start on the finger path: touch drag strokes in write mode, with pointer type recorded. Its
   open question on finger input is closed.
-- STORY-0264 keeps the point format in the research note, with the pressure field reserved as optional. No change
+- STORY-0264 keeps the point format in the research note, with no pressure field reserved (DEC-0128). No change
   to STORY-0264's schema now.
 - STORY-0267 is reduced for v1 to manual text entry, unless the TrOCR measurement meets the budget. The measurement
   must be recorded under `docs/benchmarks/` with the model's SHA-256 and licence (as STORY-0262 did).

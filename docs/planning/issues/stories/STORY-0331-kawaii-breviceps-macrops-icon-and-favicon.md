@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [brand, ui]
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-21
 ---
 
 # STORY-0331: Redesign the StudyFrog icon and favicon as a kawaii desert rain frog
@@ -33,7 +33,7 @@ app icon.
       limbs, large round eyes with catchlights) in a kawaii style: soft shapes, rounded outlines and a gentle expression.
 - [ ] Given the navbar brand icon, when it renders at 24x24, then it replaces the STORY-0146 mascot and stays legible
       in both the light and the dark theme.
-- [ ] Given the favicon, when it is shown in a browser tab or a task switcher, then it is legible at 16x16 and 32x32
+- [ ] Given the favicon, when it is shown in the title bar or a task switcher, then it is legible at 16x16 and 32x32
       and has a matching 48x48 and larger variant for the app icon.
 - [ ] Given the redesign, when the icon is scaled up, then it stays sharp: the source is a vector, and the rasters are
       generated from it.
@@ -81,10 +81,8 @@ not cover. Style brief from the owner: a kawaii desert rain frog.
   panel: 4.89 in the dark theme (`#1b1e22`), 3.18 in the light theme (`#f7f6fa`), both above the 3:1 non-text minimum.
   The outline is invisible on the dark panel by design (the fill defines the shape there).
 
-**Not wired, owner decision needed**
-- The navbar mascot is not loaded from any file. `crates/studyfrog-ui/src/view/navbar_logo.rs` draws it with epaint
-  shapes, so `studyfrog-brand.svg` is not used by the app yet. Replacing the drawing needs a code change (a loader or a
-  rewrite of `navbar_logo.rs`), which this story did not make. The 24 px raster is a candidate only.
+**Wiring (corrected 2026-12-21)**
+- The navbar draws `studyfrog-brand-24.png`, and the window icon uses `studyfrog-favicon-48.png` (commit a13c934d on main).
 - `studyfrog-favicon-16/32/48.png` are not loaded by any code: no favicon path exists in the app (the only icon load is
   the PNG for the window icon). Wiring them needs a code change.
 
@@ -97,3 +95,7 @@ not cover. Style brief from the owner: a kawaii desert rain frog.
 **Verification**
 - No cargo or build was run (DEC-0087). The SVGs passed `xmllint --noout`; the rasters were produced and their sizes checked
   with `file`.
+
+## Decision (2026-12-21)
+
+The artwork is approved as is (DEC-0131). The owner's visual check of the 16 px favicon and the live navbar is still to be done, and the owner closes this story after it. The project licence is still to be confirmed by the owner (MIT OR Apache-2.0 in `Cargo.toml`; GPL-3.0 or later applies to the eSpeak-ng data).

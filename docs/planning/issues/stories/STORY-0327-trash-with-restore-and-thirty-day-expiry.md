@@ -58,6 +58,7 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
   - "or on clicking the button": is that a button that empties the whole trash, or a per-item delete that skips the 30
     days? The criteria above assume an empty-trash button and a per-item delete that is permanent.
   - Are the 30 days counted from deletion, and does the app check on start-up, on a timer, or both?
+- MCP `vault_delete_item` (STORY-0119): decided, route through the trash (DEC-0130). Criterion 1 holds for MCP once the code change is made.
   - What happens to rehearsal history and the review events of a deleted item: kept in `.trash` with it, or dropped?
   - Does the expiry prompt the user first, or is it silent?
 - Likely touches: `studyfrog-store` (move and restore on disk, expiry), `studyfrog-core` (the deletion date), the
@@ -106,4 +107,4 @@ When closed: what was delivered. When dropped: why the story is no longer wanted
 
 ## Progress (2026-12-21)
 
-Progress (2026-12-21): stays `in-progress`, as recorded in the DEC-0088 review. Open: (1) one `scripts/check.sh` pass on main; (2) the owner's ruling on MCP `delete_item`, which hard-deletes outside the trash.
+Progress (2026-12-21): stays `in-progress`. Open: (1) one `scripts/check.sh` pass on main; (2) the code change for MCP `delete_item` (DEC-0130: route through the trash; it hard-deletes today via `mcp_structural.rs:83`).
