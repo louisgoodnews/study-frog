@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-07
 - **Decided by:** the owner, recorded by the coordinator
-- **Research:** DEC-0014 (Piper engine is GPL-3.0), DEC-0043 (eSpeak-ng data accepted as Apache-2.0), DEC-0046 (GPL phonemiser for measurement only)
+- **Research:** DEC-0014 (Piper engine is GPL-3.0), DEC-0127 (eSpeak-ng data accepted as Apache-2.0), DEC-0046 (GPL phonemiser for measurement only)
 - **Items affected:** STORY-0270, STORY-0271 (ADR on German speech), the German speech path
 - **ADR:** none
 

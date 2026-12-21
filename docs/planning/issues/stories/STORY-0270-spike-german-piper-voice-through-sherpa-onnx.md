@@ -11,7 +11,7 @@ blocked_by: []
 blocks: []
 relates_to: []
 duplicate_of: null
-references: [docs/decisions/DEC-0121-piper-spike-unblocked.md, docs/decisions/DEC-0043-espeak-ng-data-licence-accepted-as-apache.md, docs/decisions/DEC-0101-voice-handling-open-questions-decided.md]
+references: [docs/decisions/DEC-0121-piper-spike-unblocked.md, docs/decisions/DEC-0127-espeak-ng-data-licence-accepted-as-apache.md, docs/decisions/DEC-0101-voice-handling-open-questions-decided.md]
 commits: [aa5c454a, c27ec515, 537ecaf2, 62af1419, a7490941]
 pull_requests: []
 labels: [m14, docs, slm]
@@ -50,7 +50,7 @@ updated: 2026-12-21
 
 ## Resolution
 
-Unblocked 2026-12-20 (DEC-0121): the 2026-12-06 gate was cleared by DEC-0043 on 2026-12-07, and `blocked_by` is empty, so the status is backlog. The earlier gate result was no-go until the owner decided. The eSpeak-ng data licence is unstated
+Unblocked 2026-12-20 (DEC-0121): the 2026-12-06 gate was cleared by DEC-0127 (renumbered from DEC-0043) on 2026-12-07, and `blocked_by` is empty, so the status is backlog. The earlier gate result was no-go until the owner decided. The eSpeak-ng data licence is unstated
 upstream (the program is GPL-3.0 or later), so criterion 2 treats it as unclear. No German voice was downloaded.
 Done: voice metadata and digests from primary sources, the download plan in `crates/studyfrog-net/src/piper_plan.rs`
 (not offered without the credit notice, 5 tests pass), and the results file
@@ -86,7 +86,7 @@ Option B) and is the first check.
   or handle as given). It is not claimed in the story or in a commit message without that file.
 - Model files and WAV output stay outside git, as the spike clips do.
 
-- Owner decision DEC-0043 (2026-12-07) accepts the eSpeak-ng data as Apache-2.0, so the precondition in criterion 2 is met by that decision. The source names GPL-3.0 or later for the program; the reading is the owner's, and DEC-0043 is reversed if the data proves GPL-3.0.
+- Owner decision DEC-0127 (renumbered from DEC-0043, 2026-12-07) accepts the eSpeak-ng data as Apache-2.0, so the precondition in criterion 2 is met by that decision. The source names GPL-3.0 or later for the program; the reading is the owner's, and DEC-0043 is reversed if the data proves GPL-3.0.
 
 ### Dependencies
 

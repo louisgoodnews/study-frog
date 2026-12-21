@@ -16,7 +16,7 @@
 6. **Always-listening:** no. Push-to-talk only, as DEC-0040.
 7. **Consent:** a first-use notice, the opt-in rule for remote services, and no speaker identification or voiceprint. Design as if GDPR applies; the EDPB text was not read, so its paragraph numbers are unverified.
 8. **Windows closed-answer and MSIX:** no spike. sherpa-onnx only.
-9. **eSpeak-ng data licence:** treat as GPL-3.0-or-later for compliance. The accepted DEC-0043 (Apache reading) stays the owner's record. The duplicate DEC-0043 numbering is a separate fix, not done here.
+9. **eSpeak-ng data licence:** treat as GPL-3.0-or-later for compliance. The accepted DEC-0127 (Apache reading, renumbered from DEC-0043) stays the owner's record. The duplicate DEC-0043 numbering is a separate fix, not done here.
 
 ## Consequences
 

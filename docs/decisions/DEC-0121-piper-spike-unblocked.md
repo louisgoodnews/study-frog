@@ -8,7 +8,7 @@
 
 ## Decision
 
-1. STORY-0270 moves from `blocked` to `backlog`. Its `blocked_by` field was empty, and its Resolution text names a gate (the eSpeak-ng data licence) that DEC-0043 cleared on 2026-12-07.
+1. STORY-0270 moves from `blocked` to `backlog`. Its `blocked_by` field was empty, and its Resolution text names a gate (the eSpeak-ng data licence) that DEC-0127 (renumbered from DEC-0043) cleared on 2026-12-07.
 2. GAP-013 stays resolved by DEC-0033, which records the voice licence as unknown per file with a credit notice before download.
 3. Still open for the owner, and not decided here: whether DEC-0033 counts as accepting the voice file's unknown licence for offline product use (STORY-0270 criterion 4); and which governs the eSpeak data licence, DEC-0043 (Apache-2.0) or DEC-0101 item 9 (treat as GPL-3.0-or-later).
 4. Two different files are both numbered DEC-0043. One must be renumbered; that is a separate change.
