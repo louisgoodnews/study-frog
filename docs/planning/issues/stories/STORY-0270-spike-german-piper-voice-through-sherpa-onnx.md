@@ -2,8 +2,8 @@
 id: STORY-0270
 type: story
 title: "Spike: German Piper voice through sherpa-onnx"
-status: backlog
-resolution: null
+status: dropped
+resolution: wont-do
 priority: medium
 epic: EPIC-083
 milestone: null
@@ -177,3 +177,5 @@ Option B) and is the first check.
 ## Progress (2026-12-21)
 
 Criterion 2 has a result: the eSpeak-ng data is GPL-3.0-or-later (DEC-0126), so the German Piper path is a no-go. The story stays `backlog`.
+
+Dropped (2026-12-21). DEC-0126: the eSpeak-ng data is GPL-3.0-or-later, so criterion 2 is a no-go for the German Piper path. No German voice file is downloaded through this path.
