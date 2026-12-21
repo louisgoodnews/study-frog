@@ -68,6 +68,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: the frame allocation budgets for the rehearsal card and reports are re-based to 1130 and 1440 per frame, measured on the integration branch, by DEC-0125 (`studyfrog-ui` tests `alloc_rehearsal_card`, `alloc_reports`; `STORY-0325` test suite).
 
 ### Fixed
+- Fixed: the top bar no longer overlaps its controls at 800 px: below the room the search, Create and Import need, Import moves to the Profile menu, as in the narrow header (`GAP-014`).
 - Fixed: the repo-lint file walk skips git `worktrees/` folders, so the inherent-impl check no longer reports other checkouts' code (developer tooling).
 - Fixed: the source gate passes again: the six missing item pages are written (`docs/src/`), and `prompt_graph::validate` is split so its edge checks live in `prompt_graph::validate_edges`, each file within the 150-line limit (`STORY-0325`).
 - Fixed: the create dialog keeps "More fields" in view by placing the hint editor below it, so the header is reachable at a 720 px window (`STORY-0327`); the settings test pre-loads the empty trash list instead of waiting on a load the harness never runs.

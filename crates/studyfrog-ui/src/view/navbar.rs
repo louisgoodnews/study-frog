@@ -9,6 +9,8 @@ use crate::state::State;
 use crate::theme::palette_of;
 
 mod brand;
+#[cfg(test)]
+mod tests;
 mod right;
 
 use brand::brand_cluster;
@@ -25,6 +27,10 @@ const TRAILING_W: f32 = 176.0;
 const NARROW_ROOM: f32 = 320.0;
 /// The brand's width in the narrow header: the sidebar toggle and the logo.
 const NARROW_LEFT_W: f32 = 72.0;
+/// The room the middle of the header needs for the search at its minimum width, Create and Import, in points.
+/// Below it the header is narrow, so Import moves to the Profile menu instead of overlapping the right-hand buttons
+/// (GAP-014: at 800 by 900 the Import button ran under the Zen button).
+const FULL_MIDDLE_W: f32 = 210.0;
 
 /// Pushes a chrome message onto the output.
 fn chrome(out: &mut Vec<Msg>, m: ChromeMsg) {
@@ -74,11 +80,13 @@ fn left_and_middle(
     anchors: &mut Vec<(Menu, Rect)>,
 ) -> bool {
     let total = ui.available_width();
-    let narrow = total < NARROW_ROOM;
+    let spacing = ui.spacing().item_spacing.x;
+    let full_left = LEFT_WIDTH.min(total * 0.45);
+    let narrow = total < NARROW_ROOM || total - full_left - spacing < FULL_MIDDLE_W;
     let left_w = if narrow {
         NARROW_LEFT_W.min(total)
     } else {
-        LEFT_WIDTH.min(total * 0.45)
+        full_left
     };
     let middle_w = (total - left_w - ui.spacing().item_spacing.x).max(0.0);
     let left_to_right = crate::view::mirror::start(ui, Align::Center);

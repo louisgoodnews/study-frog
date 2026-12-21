@@ -2,12 +2,12 @@
 id: TASK-0325
 type: task
 title: "Rehearse: the setup should use the full width"
-status: blocked
+status: in-progress
 resolution: null
 priority: medium
 story: null
 milestone: null
-blocked_by: [GAP-014]
+blocked_by: []
 blocks: []
 relates_to: [TASK-0323, TASK-0324]
 duplicate_of: null

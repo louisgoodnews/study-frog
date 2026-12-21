@@ -2,12 +2,12 @@
 id: TASK-0326
 type: task
 title: "Homework: the two panels should expand in Y"
-status: blocked
+status: in-progress
 resolution: null
 priority: medium
 story: null
 milestone: null
-blocked_by: [GAP-014]
+blocked_by: []
 blocks: []
 relates_to: []
 duplicate_of: null

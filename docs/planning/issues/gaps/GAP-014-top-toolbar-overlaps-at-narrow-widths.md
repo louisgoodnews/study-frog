@@ -2,8 +2,8 @@
 id: GAP-014
 type: gap
 title: "The top toolbar overlaps its controls at 800 px wide"
-status: planned
-resolution: null
+status: resolved
+resolution: delivered
 priority: medium
 area: ui
 epic: null
@@ -18,7 +18,7 @@ commits: []
 pull_requests: []
 labels: [layout, window-chrome]
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # GAP-014: The top toolbar overlaps its controls at 800 px wide
