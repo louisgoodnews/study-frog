@@ -19,7 +19,7 @@ conversion crosses response modes, so the latency rule can never produce a sugge
 2. "Outperforms" means first-try accuracy: the share of first tries that were right, counting right and wrong tries
    alike, in the converted group and the original group of the same run.
 3. The converted group's accuracy must exceed the original group's by at least `GAIN = 0.10` (ten percentage points).
-   This value is the coordinator's choice; the owner has not set it.
+   The owner confirmed this value on 2026-12-21.
 4. The familiarity rule (DEC-0079) is unchanged: the converted group's mean familiarity may be at most 0.10 above the
    original group's, so familiarity does not explain the accuracy.
 5. The sample rule is unchanged: at least `MIN_RUN_SAMPLE = 3` first tries in each group, right or wrong.
@@ -29,6 +29,6 @@ conversion crosses response modes, so the latency rule can never produce a sugge
 
 - `studyfrog-report/src/format_suggest.rs` and its tests, `studyfrog-service/src/format_suggest_run.rs` and its
   integration test, and the summary line in the UI now follow this rule. Twelve locale strings were rewritten; the
-  non-English wording was drafted without a native-speaker review and needs one.
+  non-English wording was drafted without a native-speaker review and needs one; the owner accepted that review as an open item.
 - Latency is still recorded (`format_outcome.latency_ms`); it is just not used by the suggestion.
 - TASK-0388 is done once the gate passes.
