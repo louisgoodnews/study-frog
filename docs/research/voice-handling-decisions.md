@@ -292,6 +292,8 @@ repository's decisions.
 
 ## 9. eSpeak-ng data licence and the duplicate DEC-0043
 
+**Resolved 2026-12-21:** the owner decided the eSpeak-ng data is GPL-3.0-or-later (DEC-0126), so the German Piper path is a no-go. The 7 December record is renumbered DEC-0127 and reversed. The 6 December record keeps DEC-0043. The research note's proposal to renumber the 6 December record to DEC-0100 was not taken.
+
 **Status:** two records share the number DEC-0043, both with status `accepted`:
 - `DEC-0043-espeak-ng-data-licence-accepted-as-apache.md` (2026-12-07): accepts the data as Apache-2.0, as "the owner's
   reading", and notes that the project's statement names GPL-3.0 or later for the program.

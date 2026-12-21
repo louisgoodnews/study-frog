@@ -21,4 +21,4 @@
 ## Consequences
 
 - The EPIC-083 open questions are closed as decided here. The owner may amend any of them.
-- The duplicate DEC-0043 renumbering and the DEC-0031 cross-reference are not done yet.
+- The duplicate DEC-0043 renumbering is done: the 7 December record is DEC-0127 (2026-12-21). The DEC-0031 cross-reference is recorded in DEC-0031.

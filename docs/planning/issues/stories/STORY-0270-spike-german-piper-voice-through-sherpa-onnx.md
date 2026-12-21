@@ -86,7 +86,7 @@ Option B) and is the first check.
   or handle as given). It is not claimed in the story or in a commit message without that file.
 - Model files and WAV output stay outside git, as the spike clips do.
 
-- Owner decision DEC-0127 (renumbered from DEC-0043, 2026-12-07) accepts the eSpeak-ng data as Apache-2.0, so the precondition in criterion 2 is met by that decision. The source names GPL-3.0 or later for the program; the reading is the owner's, and DEC-0043 is reversed if the data proves GPL-3.0.
+- Owner decision DEC-0127 (renumbered from DEC-0043, 2026-12-07) accepts the eSpeak-ng data as Apache-2.0, so the precondition in criterion 2 was met by that decision. That decision is reversed by DEC-0126 (2026-12-21): the data is GPL-3.0-or-later, so the German path is a no-go.
 
 ### Dependencies
 

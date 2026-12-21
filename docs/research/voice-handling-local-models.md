@@ -167,7 +167,8 @@ does not decide anything: each open question ends with options and a recommendat
 
 - The earlier report's sections 9 to 11 predate DEC-0030 to DEC-0047. Its "open questions" list (section 11) is superseded by
   section 3 of this note. Its recommendation to use Parakeet "after the int8 measurement" is now DEC-0035.
-- **Two records numbered DEC-0043.** `DEC-0043-espeak-ng-data-licence-accepted-as-apache.md` and
+- **Resolved 2026-12-21:** the owner decided the eSpeak-ng data is GPL-3.0-or-later (DEC-0126). The 7 December record is renumbered DEC-0127 and reversed; the 6 December record keeps DEC-0043.
+- **Two records numbered DEC-0043 (superseded by the resolution above).** `DEC-0043-espeak-ng-data-licence-accepted-as-apache.md` and
   `DEC-0043-german-piper-spike-blocked-on-espeak-data-licence.md` share a number. The second (blocked, 2026-12-06) is
   superseded in substance by the first (accepted, 2026-12-07). The coordinator should renumber one of them.
 - **The eSpeak-ng data licence is recorded in conflict.** DEC-0031 (2026-12-05) says the data's licence is "not stated upstream".
