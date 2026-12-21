@@ -1,5 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
-//! The MCP structural tools need both permissions and keep undo entries that restore everything,
+//! The MCP structural tools need both permissions. Moves keep undo entries that restore everything; deletes go to the trash,
 //! and the standard prompts are MCP prompts with their arguments.
 
 mod common;
@@ -7,6 +7,7 @@ mod mcp_common;
 
 use mcp_common::*;
 use studyfrog_service::mcp_undo::{list_undo, undo_recorded};
+use studyfrog_service::trash_restore::restore_entry;
 
 const ALL: McpPolicy = McpPolicy {
     allow_write: true,
@@ -40,16 +41,17 @@ fn deleting_needs_both_permissions_and_is_undone_completely() {
     let done = call(&mut c, ALL, "vault_delete_item", args);
     assert_eq!(done["deleted"], "french/a.md", "{done}");
     assert!(!vault.path.join("french/a.md").exists());
-    let undo = list_undo(&vault.path);
-    assert_eq!(undo.len(), 1);
-    assert!(undo[0].label.contains("Deleted \"A\""));
-    undo_recorded(&mut c.session, &undo[0].id).unwrap();
+    assert!(
+        list_undo(&vault.path).is_empty(),
+        "a delete is kept in the trash, not in the undo list"
+    );
+    let id = done["trashed"].as_str().unwrap().to_owned();
+    restore_entry(&mut c.session, &id).unwrap();
     assert_eq!(
         markdown_files(&vault.path),
         before,
         "the file is back byte for byte"
     );
-    assert!(list_undo(&vault.path).is_empty());
 }
 
 #[test]

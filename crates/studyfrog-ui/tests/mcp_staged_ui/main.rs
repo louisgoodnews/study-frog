@@ -19,9 +19,9 @@ use studyfrog_ui::model::{Model, apply};
 use studyfrog_ui::msg::Msg;
 use studyfrog_ui::state::Screen;
 
-mod a_change_by_an_ai_tool_is_undone_from_the_assistant;
+mod a_delete_by_an_ai_tool_goes_to_the_trash;
 mod opened;
 #[allow(unused_imports)]
-use a_change_by_an_ai_tool_is_undone_from_the_assistant::*;
+use a_delete_by_an_ai_tool_goes_to_the_trash::*;
 
 use opened::*;
