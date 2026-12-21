@@ -2,7 +2,7 @@
 id: TASK-0388
 type: task
 title: "format suggestion compares latency only within one response mode"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 story: STORY-0329
@@ -38,3 +38,11 @@ the sample rule (`MIN_RUN_SAMPLE = 3`) applied within each mode.
 - [ ] Tests cover the same-mode comparison and the mixed-mode case.
 - [ ] `scripts/check.sh` passes.
 - [ ] CHANGELOG line under Unreleased names this item.
+
+## Blocked (2026-12-21)
+
+Blocked on an owner decision. `FitFormat` has only two variants, `Card` (flip) and `Question` (typed). Every
+conversion between them crosses response modes, so under the amended DEC-0079 no latency comparison can ever qualify
+and the suggestion could never appear. Owner must choose: (a) drop latency from the rule and decide on accuracy and
+familiarity only; (b) normalise time within each mode and compare the normalised values; or (c) keep the suggestion
+disabled until a third same-mode format exists. Nothing is implemented.

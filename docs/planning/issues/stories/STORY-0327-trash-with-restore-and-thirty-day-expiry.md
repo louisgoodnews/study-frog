@@ -12,8 +12,8 @@ blocks: []
 relates_to: []
 duplicate_of: null
 references: []
-commits: []
-pull_requests: []
+commits: [c0932cde]
+pull_requests: [46]
 labels: [vault, items, ui, store]
 created: 2026-12-10
 updated: 2026-12-21
