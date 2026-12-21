@@ -1,6 +1,6 @@
 # Status
 
-**Phase:** 1.4.0 released (2026-11-26, tag `v1.4.0`). The `v1.0.0` tag exists (2026-11-25); its benchmark release check (TASK-0282) is done. **Branch:** `main`.
+**Phase:** 1.5.0 released (2026-12-21, tag `v1.5.0`). The `v1.0.0` tag exists (2026-11-25); its benchmark release check (TASK-0282) is done. **Branch:** `main`.
 Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG.md). Release notes: `docs/RELEASE_NOTES_<version>.md`.
 
 ## What exists
@@ -33,6 +33,7 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
 - **Windows-only items deferred:** TASK-0343, EPIC-086's Windows run, EPIC-089 to EPIC-092.
 
 ## Latest
+- **1.5.0 released (2026-12-21):** see `docs/RELEASE_NOTES_1.5.0.md`.
 - **1.4.0 released (2026-11-26):** exam scheduler with an adaptive preparation window (EPIC-076) and WIP complexity warnings in the Create dialog (EPIC-077). See `docs/RELEASE_NOTES_1.4.0.md`.
 - **1.3.0 released (2026-11-26):** vault-sourced Match mode (EPIC-075), full-width text wrapping and the Rehearse preset highlight with item-limit chips (STORY-0250, STORY-0251), question and answer-type import fixes (STORY-0249), and BUG-0058 to BUG-0060. See `docs/RELEASE_NOTES_1.3.0.md`.
 - **1.2.0 released (2026-11-26):** Nautilus-style Folders view (EPIC-074) and the Home three-column overflow fix (BUG-0057). See `docs/RELEASE_NOTES_1.2.0.md`.

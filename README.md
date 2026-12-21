@@ -40,7 +40,7 @@ For a complete guide to everything StudyFrog offers today, see **[FEATURES.md](F
   motion, and built-in Help (`F1`) with how-to guides, FAQ, and an interactive tutorial.
 
 ## Status
-- **Released: 1.4.0** (2026-11-26, tag `v1.4.0`): exam scheduler with an adaptive preparation window, and WIP complexity warnings in the Create dialog. Notes: [docs/RELEASE_NOTES_1.4.0.md](docs/RELEASE_NOTES_1.4.0.md). Earlier releases:
+- **Released: 1.5.0** (2026-12-21, tag `v1.5.0`): prompt graph builder, trash with restore, hint field, a new icon, and GPL-3.0-or-later licence. Notes: [docs/RELEASE_NOTES_1.5.0.md](docs/RELEASE_NOTES_1.5.0.md). Earlier releases: 1.4.0 (2026-11-26, [notes](docs/RELEASE_NOTES_1.4.0.md)),
   [1.3.0](docs/RELEASE_NOTES_1.3.0.md), [1.2.0](docs/RELEASE_NOTES_1.2.0.md), [1.1.1](docs/RELEASE_NOTES_1.1.1.md), [1.1.0](docs/RELEASE_NOTES_1.1.0.md), [1.0.0](docs/RELEASE_NOTES_1.0.0.md), [0.9.0](docs/RELEASE_NOTES_0.9.0.md), [0.8.0](docs/RELEASE_NOTES_0.8.0.md), [0.7.1](docs/RELEASE_NOTES_0.7.1.md), [0.7.0](docs/RELEASE_NOTES_0.7.0.md), [0.6.1](docs/RELEASE_NOTES_0.6.1.md), [0.6.0](docs/RELEASE_NOTES_0.6.0.md), [0.5.0](docs/RELEASE_NOTES_0.5.0.md), [0.4.3](docs/RELEASE_NOTES_0.4.3.md),
   [0.4.2](docs/RELEASE_NOTES_0.4.2.md), [0.4.1](docs/RELEASE_NOTES_0.4.1.md), [0.4.0](docs/RELEASE_NOTES_0.4.0.md),
   [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), and [0.1.0](docs/RELEASE_NOTES_0.1.0.md).
@@ -57,12 +57,12 @@ Linux on x86_64 with OpenGL and X11 or Wayland. Download from the
 
 ```sh
 # AppImage: one file
-sha256sum -c StudyFrog-1.4.0-x86_64.AppImage.sha256
-chmod +x StudyFrog-1.4.0-x86_64.AppImage && ./StudyFrog-1.4.0-x86_64.AppImage
+sha256sum -c StudyFrog-1.5.0-x86_64.AppImage.sha256
+chmod +x StudyFrog-1.5.0-x86_64.AppImage && ./StudyFrog-1.5.0-x86_64.AppImage
 
 # or the tarball
-sha256sum -c StudyFrog-1.4.0-x86_64.tar.gz.sha256
-tar -xzf StudyFrog-1.4.0-x86_64.tar.gz && ./StudyFrog-1.4.0/bin/studyfrog
+sha256sum -c StudyFrog-1.5.0-x86_64.tar.gz.sha256
+tar -xzf StudyFrog-1.5.0-x86_64.tar.gz && ./StudyFrog-1.5.0/bin/studyfrog
 ```
 The release notes have the full steps (menu entry, per-user install, removing it). To build from source:
 ```sh

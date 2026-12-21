@@ -5519,7 +5519,7 @@ checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
 
 [[package]]
 name = "studyfrog-achieve"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "proptest",
  "studyfrog-core",
@@ -5527,7 +5527,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-agent"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -5537,7 +5537,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-app"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "rfd",
  "serde_json",
@@ -5553,7 +5553,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-board"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "proptest",
  "studyfrog-core",
@@ -5561,7 +5561,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-calendar"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "proptest",
  "studyfrog-core",
@@ -5569,7 +5569,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-candle"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "candle-core",
  "candle-nn",
@@ -5583,7 +5583,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-cli"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "clap",
  "clap_complete",
@@ -5595,7 +5595,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-config"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "proptest",
  "serde",
@@ -5605,14 +5605,14 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-core"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "proptest",
 ]
 
 [[package]]
 name = "studyfrog-debugging"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "serde",
  "studyfrog-logging",
@@ -5622,14 +5622,14 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-ext"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "proptest",
 ]
 
 [[package]]
 name = "studyfrog-ext-example"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "proptest",
  "studyfrog-ext",
@@ -5637,7 +5637,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-graph"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "criterion",
  "dhat",
@@ -5648,7 +5648,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-i18n"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "criterion",
  "fluent-bundle",
@@ -5660,7 +5660,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-logging"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -5671,7 +5671,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-md"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "proptest",
  "pulldown-cmark",
@@ -5682,7 +5682,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-net"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "bzip2",
  "getrandom 0.3.4",
@@ -5695,7 +5695,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-pdf"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "criterion",
  "hayro",
@@ -5708,7 +5708,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-rehearsal"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "criterion",
  "proptest",
@@ -5718,7 +5718,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-report"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "criterion",
  "proptest",
@@ -5728,7 +5728,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-script"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -5738,7 +5738,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-service"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "chrono",
  "getrandom 0.3.4",
@@ -5771,7 +5771,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-slm"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "criterion",
  "proptest",
@@ -5781,7 +5781,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-speech"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "cpal",
  "rodio",
@@ -5792,7 +5792,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-srs"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "criterion",
  "proptest",
@@ -5801,7 +5801,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-store"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "criterion",
  "proptest",
@@ -5818,7 +5818,7 @@ dependencies = [
 
 [[package]]
 name = "studyfrog-ui"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "dhat",
  "eframe",

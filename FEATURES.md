@@ -2,7 +2,7 @@
 
 StudyFrog is an offline-first desktop learning environment built in Rust. It stores all of your learning material as plain, human-readable Markdown files inside a folder on disk (your **vault**) while maintaining a fast local SQLite index (`.studyfrog/index.sqlite`) for spaced-repetition scheduling, search, analytics, and graph visualization.
 
-The current release is **1.4.0** (2026-11-26). Linux builds ship as an AppImage and a tarball. Windows builds run from source; a packaged Windows release is planned.
+The current release is **1.5.0** (2026-12-21). Linux builds ship as an AppImage and a tarball. Windows builds run from source; a packaged Windows release is planned.
 
 > Sections 1 to 9 describe the product as a whole. Sections 10 to 13 list what each release added, and section 14 lists changes not yet released. Looking for upcoming roadmap items? See **[PLANNED_FEATURES.md](PLANNED_FEATURES.md)**.
 

@@ -7,6 +7,8 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-21
+
 ### Added
 - Added: the Builder removes a selected node (with its edges and spot) or edge, by the Delete key or button, and undoes the last change (add, move, connect or remove, up to 50) by the Undo button or Ctrl+Z; a removal that leaves no trigger shows a notice (`studyfrog-ui` `prompt_edit`, `studyfrog-core` `prompt_graph::edit`; `EPIC-095`, removal and undo).
 - Added: a prompt graph is saved as `<name>.toml` in the application home's `prompts/` folder, and can be opened, listed, renamed, deleted and exported as a `.md` file on request; saving normalises blank text and refuses built-in prompt names (`studyfrog-service` `prompt_store`, `prompt_export`; `EPIC-095`, slice 6).
