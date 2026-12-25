@@ -109,3 +109,5 @@ games-match-save-failed = A kör nem lett mentve: { $error }
 games-sched-need-title = Adj meg egy vizsgacímet.
 games-sched-bad-date = A dátumnak így kell kinéznie: 2026-12-20.
 games-sched-bad-weeks = A felkészülési hetek száma pozitív egész szám legyen.
+games-case-need-stack = Pipáljon ki egy paklit a Mit lépésben, vagy nyisson meg egyet a könyvtárban, majd annak esettanulmányait.
+games-case-empty = Ebben a pakliban még nincsenek esettanulmányok.

@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Не вдалося створити нотатку
 ui-pdf-link-unsupported = Посилання такого типу не відкривається: { $uri }
 ui-pdf-marks-save-failed = Не вдалося зберегти нотатки: { $error }
 ui-pdf-search-failed = Помилка пошуку: { $error }
+ui-pdf-page-text-failed = Не вдалося прочитати текст сторінки { $page }: { $error }

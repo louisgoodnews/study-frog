@@ -44,3 +44,4 @@ reports-drill-busy = ابتدا اجرای کنونی را تمام یا متو�
 reports-compute-failed = محاسبه گزارش‌ها ممکن نشد: { $error }
 reports-retention-updated = میزان ماندگاری دلخواه تغییر کرد؛ گزارش‌ها دوباره محاسبه می‌شوند.
 reports-retention-update-failed = تغییر میزان ماندگاری دلخواه ممکن نشد: { $error }
+reports-csv-no-folder = پوشه‌ای انتخاب نشد، بنابراین گزارش نوشته نشد.

@@ -9,6 +9,7 @@ use crate::exec::Worker;
 use crate::msg::Msg;
 use crate::pdf_library_types::{LibraryJob, LibraryMsg};
 use crate::pdf_types::PdfMsg;
+use crate::view::help::tr;
 
 /// Wraps a PDF library message as a PDF message.
 fn reply(m: LibraryMsg) -> Msg {
@@ -18,7 +19,7 @@ fn reply(m: LibraryMsg) -> Msg {
 /// Asks for a PDF file, adds it to the folder and re-indexes the vault PDFs, reporting the added path or none when the dialog is cancelled.
 fn add(w: &mut Worker, folder: &str, now_ns: i64) -> LibraryMsg {
     let (Some(pick), Some(session)) = (w.file_picker, w.session.as_mut()) else {
-        return LibraryMsg::Added(Err("this build has no file dialog".to_owned()));
+        return LibraryMsg::Added(Err(tr("ui-exec-no-file-dialog")));
     };
     let Some(source) = pick(&["pdf"]) else {
         return LibraryMsg::Added(Ok(None));
@@ -41,7 +42,7 @@ pub fn run(w: &mut Worker, job: LibraryJob, now_ns: i64) -> Msg {
             Some(s) => rename_pdf(s, &path, &name)
                 .and_then(|r| index_pdfs(s, now_ns).map(|_| r))
                 .map_err(|e| e.to_string()),
-            None => Err("no vault is open".to_owned()),
+            None => Err(tr("ui-exec-no-vault")),
         }),
     })
 }

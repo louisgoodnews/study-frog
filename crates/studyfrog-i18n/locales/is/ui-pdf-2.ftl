@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Ekki tókst að búa til glósuna: { $error }
 ui-pdf-link-unsupported = Tengill af þessari tegund er ekki opnaður: { $uri }
 ui-pdf-marks-save-failed = Ekki tókst að vista glósurnar: { $error }
 ui-pdf-search-failed = Leit mistókst: { $error }
+ui-pdf-page-text-failed = Ekki tókst að lesa texta síðu { $page }: { $error }

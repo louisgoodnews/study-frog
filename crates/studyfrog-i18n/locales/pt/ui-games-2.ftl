@@ -109,3 +109,5 @@ games-match-save-failed = A ronda não foi guardada: { $error }
 games-sched-need-title = Introduz um título para o exame.
 games-sched-bad-date = A data deve parecer-se com 2026-12-20.
 games-sched-bad-weeks = As semanas de preparação devem ser um número inteiro positivo.
+games-case-need-stack = Marque um conjunto no passo O quê, ou abra um na biblioteca, e depois os seus estudos de caso.
+games-case-empty = Este conjunto ainda não tem estudos de caso.

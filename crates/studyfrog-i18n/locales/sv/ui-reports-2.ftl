@@ -44,3 +44,4 @@ reports-drill-busy = Avsluta eller stoppa den aktuella omgången först.
 reports-compute-failed = Kunde inte beräkna rapporterna: { $error }
 reports-retention-updated = Önskad hågkomst ändrades; rapporterna räknas om.
 reports-retention-update-failed = Kunde inte ändra önskad hågkomst: { $error }
+reports-csv-no-folder = Ingen mapp valdes, så rapporten skrevs inte.

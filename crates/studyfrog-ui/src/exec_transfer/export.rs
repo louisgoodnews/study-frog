@@ -8,6 +8,7 @@ use studyfrog_service::xfer_export::{export_bundle, export_json_zip, export_mark
 
 use crate::exec::Worker;
 use crate::transfer_ui::Format;
+use crate::view::help::tr;
 
 /// Write the library to a file in the chosen format, and return the file's path.
 pub(super) fn export(
@@ -16,9 +17,9 @@ pub(super) fn export(
     now_ns: i64,
 ) -> Result<String, String> {
     let (folder, scope, format, scheduling) = job;
-    let session = w.session.as_ref().ok_or("no vault is open")?;
+    let session = w.session.as_ref().ok_or_else(|| tr("ui-exec-no-vault"))?;
     if folder.is_empty() || !Path::new(folder).is_dir() {
-        return Err("choose a folder to write to".to_owned());
+        return Err(tr("ui-exec-export-no-dir"));
     }
     let day = format_date(date_from_days(now_ns / 1_000_000 / 86_400_000));
     let name = scope.map_or("library".to_owned(), |s| s.replace('/', "-"));

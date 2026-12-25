@@ -8,6 +8,7 @@ use studyfrog_service::reports::build_reports_local;
 use studyfrog_service::timezone::local_offset_minutes;
 
 use crate::exec::Worker;
+use crate::view::help::tr;
 
 /// Write the reports as a CSV file, into a folder chosen in the folder dialog when `choose` is set.
 pub fn report_csv_to(w: &Worker, now_ns: i64, choose: bool) -> Result<String, String> {
@@ -16,7 +17,7 @@ pub fn report_csv_to(w: &Worker, now_ns: i64, choose: bool) -> Result<String, St
     }
     match w.folder_picker.and_then(|pick| pick()) {
         Some(dir) => report_csv_file(w, now_ns, Some(dir)),
-        None => Err("No folder was chosen, so the report was not written.".to_owned()),
+        None => Err(tr("reports-csv-no-folder")),
     }
 }
 
@@ -25,7 +26,7 @@ pub fn report_csv_to(w: &Worker, now_ns: i64, choose: bool) -> Result<String, St
 pub fn report_csv_file(w: &Worker, now_ns: i64, folder: Option<PathBuf>) -> Result<String, String> {
     use studyfrog_core::civil::{date_from_days, format_date};
     use studyfrog_service::report_csv::{ReportCsvData, data_of, report_csv, report_csv_name};
-    let session = w.session.as_ref().ok_or("no vault is open")?;
+    let session = w.session.as_ref().ok_or_else(|| tr("ui-exec-no-vault"))?;
     let _timer = studyfrog_debugging::timed("reports", "csv export");
     let now = UnixMs(now_ns / 1_000_000);
     let bundle = build_reports_local(session, now).map_err(|e| e.to_string())?;

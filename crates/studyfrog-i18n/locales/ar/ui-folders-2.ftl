@@ -8,3 +8,6 @@ library-bulk-undo-failed = تعذر التراجع: { $error }
 library-bulk-filter-save-failed = تعذر حفظ المرشح: { $error }
 library-bulk-filter-not-saved = لم يُحفظ: { $error }.
 library-load-failed = تعذرت قراءة المكتبة: { $error }
+library-search-query-too-complex = يتجاوز هذا الاستعلام ما تستطيع الحقول عرضه، لذا تحتفظ بقيمها القديمة.
+folders-kind-folder = مجلد
+folders-kind-image = صورة

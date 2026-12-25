@@ -10,6 +10,7 @@ use crate::diary_msg::DiaryMsg;
 use crate::diary_types::DiaryEffect;
 use crate::exec::Worker;
 use crate::msg::Msg;
+use crate::view::help::tr;
 
 mod draft;
 mod save;
@@ -40,7 +41,7 @@ fn delete_entry(w: &mut Worker, uid: Uid) -> Vec<Msg> {
     let entries = list_all_diary_entries(&session.conn).unwrap_or_default();
     vec![
         Msg::Diary(DiaryMsg::EntriesLoaded(entries)),
-        Msg::Diary(DiaryMsg::Saved(Ok("Diary entry deleted.".to_owned()))),
+        Msg::Diary(DiaryMsg::Saved(Ok(tr("diary-exec-deleted")))),
     ]
 }
 

@@ -109,3 +109,5 @@ games-match-save-failed = Mzunguko haukuweza kuhifadhiwa: { $error }
 games-sched-need-title = Ingiza kichwa cha mtihani.
 games-sched-bad-date = Tarehe lazima ionekane kama 2026-12-20.
 games-sched-bad-weeks = Wiki za maandalizi lazima ziwe namba kamili chanya.
+games-case-need-stack = Weka tiki rundo katika hatua ya Nini, au fungua moja kwenye maktaba, kisha tafiti zake za visa.
+games-case-empty = Rundo hili bado halina tafiti za visa.

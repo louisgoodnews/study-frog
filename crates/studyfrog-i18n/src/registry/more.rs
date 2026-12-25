@@ -42,10 +42,13 @@ pub mod ui_settings;
 /// Registry entries for Repair Wave 2 (EPIC-083, EPIC-084, EPIC-087).
 #[path = "ui_wave2.rs"]
 pub mod ui_wave2;
+/// Registry entries for Repair Wave 3 (EPIC-087 final sweep).
+#[path = "ui_wave3.rs"]
+pub mod ui_wave3;
 
 use super::KeyEntry;
 
-/// The number of entries in the 14 UI area modules.
+/// The number of entries in the 15 UI area modules.
 pub const TOTAL: usize = ui_diary::ENTRIES.len()
     + ui_folders::ENTRIES.len()
     + ui_items::ENTRIES.len()
@@ -59,9 +62,10 @@ pub const TOTAL: usize = ui_diary::ENTRIES.len()
     + ui_settings::ENTRIES.len()
     + ui_misc::ENTRIES.len()
     + ui_indirect::ENTRIES.len()
-    + ui_wave2::ENTRIES.len();
+    + ui_wave2::ENTRIES.len()
+    + ui_wave3::ENTRIES.len();
 
-/// Every entry of the 14 UI area modules, joined at compile time.
+/// Every entry of the 15 UI area modules, joined at compile time.
 pub const ENTRIES: &[KeyEntry] = &crate::registry::join::<TOTAL>(&[
     ui_diary::ENTRIES,
     ui_folders::ENTRIES,
@@ -77,4 +81,5 @@ pub const ENTRIES: &[KeyEntry] = &crate::registry::join::<TOTAL>(&[
     ui_misc::ENTRIES,
     ui_indirect::ENTRIES,
     ui_wave2::ENTRIES,
+    ui_wave3::ENTRIES,
 ]);

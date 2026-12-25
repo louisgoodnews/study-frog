@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Gib zuerst den Namen der Lehrkraft ein.
 ui-modals-subjects-need-subject = Gib zuerst den Namen des Fachs ein.
 ui-modals-transfer-need-stack-name = Benenne zuerst den neuen Stapel.
 ui-modals-transfer-imported = Importiert: { $created } erstellt, { $replaced } ersetzt, { $skipped } ausgelassen.
+ui-modals-backup-saved = { $path } gespeichert ({ $files }, { $kb } KB)

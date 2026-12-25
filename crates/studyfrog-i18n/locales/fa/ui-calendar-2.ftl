@@ -5,3 +5,7 @@ calendar-board-no-column = ستونی با نام { $name } نیست.
 calendar-board-bad-estimate = تخمین باید یک عدد صحیح باشد.
 calendar-reviews-undone = جابه‌جایی واگرد شد.
 calendar-timetable-empty-title = عنوان درس نمی‌تواند خالی باشد
+calendar-mode-month = ماه
+calendar-mode-week = هفته
+calendar-mode-day = روز
+calendar-reviews-past-day = امروز یا روزی پس از آن را انتخاب کنید.

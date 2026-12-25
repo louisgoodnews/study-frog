@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Ketik nama pengajar terlebih dahulu.
 ui-modals-subjects-need-subject = Ketik nama mata pelajaran terlebih dahulu.
 ui-modals-transfer-need-stack-name = Beri nama tumpukan baru terlebih dahulu.
 ui-modals-transfer-imported = Diimpor: { $created } dibuat, { $replaced } diganti, { $skipped } dilewati.
+ui-modals-backup-saved = Tersimpan { $path } ({ $files }, { $kb } KB)

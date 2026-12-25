@@ -109,3 +109,5 @@ games-match-save-failed = Runda nu a fost salvată: { $error }
 games-sched-need-title = Introdu un titlu de examen.
 games-sched-bad-date = Data trebuie să arate ca 2026-12-20.
 games-sched-bad-weeks = Săptămânile de pregătire trebuie să fie un număr întreg pozitiv.
+games-case-need-stack = Bifați un pachet la pasul Ce sau deschideți unul în bibliotecă, apoi studiile sale de caz.
+games-case-empty = Acest pachet nu are încă studii de caz.

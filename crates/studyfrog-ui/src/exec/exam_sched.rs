@@ -15,6 +15,7 @@ use crate::exec::Worker;
 use crate::msg::Msg;
 use crate::planner::PlanMsg;
 use crate::planner::exam_sched::{ExamSchedEffect, ExamSchedMsg};
+use crate::view::help::tr;
 
 /// Wraps an exam scheduling message as a plan message.
 fn wrap(m: ExamSchedMsg) -> Msg {
@@ -46,7 +47,7 @@ pub fn run(w: &mut Worker, effect: ExamSchedEffect, now_ns: i64) -> Msg {
             custom_weeks,
         } => {
             let Some(s) = &w.session else {
-                return wrap(ExamSchedMsg::PreviewReady(Err("no vault is open".into())));
+                return wrap(ExamSchedMsg::PreviewReady(Err(tr("ui-exec-no-vault"))));
             };
             let window = match custom_weeks {
                 Some(w) => PrepWindow::UserWeeks(w),
@@ -57,7 +58,7 @@ pub fn run(w: &mut Worker, effect: ExamSchedEffect, now_ns: i64) -> Msg {
             };
             let dummy = ExamPlan {
                 id: Uid(0),
-                title: "Preview".into(),
+                title: tr("games-sched-preview-btn"),
                 exam_date,
                 window,
                 targets,
@@ -80,7 +81,7 @@ pub fn run(w: &mut Worker, effect: ExamSchedEffect, now_ns: i64) -> Msg {
         }
         ExamSchedEffect::SavePlan(mut plan) => {
             let Some(s) = &mut w.session else {
-                return wrap(ExamSchedMsg::Saved(Err("no vault is open".into())));
+                return wrap(ExamSchedMsg::Saved(Err(tr("ui-exec-no-vault"))));
             };
             if plan.id == Uid(0) {
                 let ids = match fresh_id_source(u64::try_from(now.0).unwrap_or(0)) {
@@ -96,7 +97,7 @@ pub fn run(w: &mut Worker, effect: ExamSchedEffect, now_ns: i64) -> Msg {
         }
         ExamSchedEffect::RebalancePlan(id) => {
             let Some(s) = &mut w.session else {
-                return wrap(ExamSchedMsg::Saved(Err("no vault is open".into())));
+                return wrap(ExamSchedMsg::Saved(Err(tr("ui-exec-no-vault"))));
             };
             let res = rebalance_and_save_exam_plan(s, id, today, cap, now)
                 .and_then(|_| list_vault_exam_plans(s))
@@ -105,7 +106,7 @@ pub fn run(w: &mut Worker, effect: ExamSchedEffect, now_ns: i64) -> Msg {
         }
         ExamSchedEffect::DeletePlan(id) => {
             let Some(s) = &w.session else {
-                return wrap(ExamSchedMsg::Saved(Err("no vault is open".into())));
+                return wrap(ExamSchedMsg::Saved(Err(tr("ui-exec-no-vault"))));
             };
             let res = delete_vault_exam_plan(s, id)
                 .and_then(|_| list_vault_exam_plans(s))
@@ -114,7 +115,7 @@ pub fn run(w: &mut Worker, effect: ExamSchedEffect, now_ns: i64) -> Msg {
         }
         ExamSchedEffect::StartExamRun(uids) => match &w.session {
             Some(s) => crate::exec_run::drill(s, &uids, now_ns),
-            None => wrap(ExamSchedMsg::Saved(Err("no vault is open".into()))),
+            None => wrap(ExamSchedMsg::Saved(Err(tr("ui-exec-no-vault")))),
         },
     }
 }

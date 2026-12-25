@@ -16,6 +16,7 @@ use studyfrog_service::ollama::run::{RunError, run_timeout};
 use crate::agent_types::ollama::{LOCAL_NAME, OllamaMsg, Snapshot, msg};
 use crate::exec::Worker;
 use crate::msg::Msg;
+use crate::view::help::tr;
 
 /// The model the guide uses when nothing fits.
 const FALLBACK_MODEL: &str = "qwen2.5:1.5b";
@@ -90,8 +91,8 @@ pub fn test_model(w: &Worker, model: &str, now_ns: i64) -> Msg {
             };
             test_connection(transport, &provider, ctx)
         }
-        (None, _) => Err("This build cannot reach the network.".to_owned()),
-        (_, None) => Err("there is no config folder".to_owned()),
+        (None, _) => Err(tr("ui-exec-no-network")),
+        (_, None) => Err(tr("ui-exec-no-config-dir")),
     };
     msg(OllamaMsg::Tested(model.to_owned(), result))
 }
@@ -99,9 +100,7 @@ pub fn test_model(w: &Worker, model: &str, now_ns: i64) -> Msg {
 /// Save the tested model as the local connection (replacing an earlier local choice).
 pub fn set_local(w: &Worker, model: &str) -> Msg {
     let Some(dir) = w.config_dir.as_deref() else {
-        return msg(OllamaMsg::LocalSet(Err(
-            "there is no config folder".to_owned()
-        )));
+        return msg(OllamaMsg::LocalSet(Err(tr("ui-exec-no-config-dir"))));
     };
     let mut list: Vec<Provider> = load_connections(dir)
         .providers

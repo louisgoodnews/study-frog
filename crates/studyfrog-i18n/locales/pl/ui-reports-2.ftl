@@ -44,3 +44,4 @@ reports-drill-busy = Najpierw zakończ lub zatrzymaj bieżący przebieg.
 reports-compute-failed = Nie udało się obliczyć raportów: { $error }
 reports-retention-updated = Docelowe zapamiętanie zostało zmienione; raporty są przeliczane ponownie.
 reports-retention-update-failed = Nie udało się zmienić docelowego zapamiętania: { $error }
+reports-csv-no-folder = Nie wybrano folderu, więc raport nie został zapisany.

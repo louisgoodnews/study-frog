@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Tastează mai întâi numele profesorului.
 ui-modals-subjects-need-subject = Tastează mai întâi numele materiei.
 ui-modals-transfer-need-stack-name = Numește mai întâi noul pachet.
 ui-modals-transfer-imported = Importat: { $created } create, { $replaced } înlocuite, { $skipped } omise.
+ui-modals-backup-saved = Salvat { $path } ({ $files }, { $kb } KB)

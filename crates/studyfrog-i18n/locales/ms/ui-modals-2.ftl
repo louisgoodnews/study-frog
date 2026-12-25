@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Taip nama pengajar dahulu.
 ui-modals-subjects-need-subject = Taip nama subjek dahulu.
 ui-modals-transfer-need-stack-name = Namakan tindanan baharu dahulu.
 ui-modals-transfer-imported = Diimport: { $created } dicipta, { $replaced } diganti, { $skipped } ditinggalkan.
+ui-modals-backup-saved = Disimpan { $path } ({ $files }, { $kb } KB)

@@ -8,3 +8,6 @@ library-bulk-undo-failed = No s'ha pogut desfer: { $error }
 library-bulk-filter-save-failed = No s'ha pogut desar el filtre: { $error }
 library-bulk-filter-not-saved = No desat: { $error }.
 library-load-failed = No s'ha pogut llegir la biblioteca: { $error }
+library-search-query-too-complex = Aquesta consulta supera el que els camps poden mostrar, així que mantenen els seus valors anteriors.
+folders-kind-folder = Carpeta
+folders-kind-image = Imatge

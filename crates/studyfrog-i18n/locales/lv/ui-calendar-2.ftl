@@ -5,3 +5,7 @@ calendar-board-no-column = Nav kolonnas ar nosaukumu { $name }.
 calendar-board-bad-estimate = Novērtējumam jābūt veselam skaitlim.
 calendar-reviews-undone = Pārvietošana atsaukta.
 calendar-timetable-empty-title = kursa nosaukums nevar būt tukšs
+calendar-mode-month = Mēnesis
+calendar-mode-week = Nedēļa
+calendar-mode-day = Diena
+calendar-reviews-past-day = Izvēlieties šodienu vai vēlāku dienu.

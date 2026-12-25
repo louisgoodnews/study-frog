@@ -44,3 +44,4 @@ reports-drill-busy = Ολοκληρώστε ή σταματήστε πρώτα �
 reports-compute-failed = Δεν ήταν δυνατός ο υπολογισμός των αναφορών: { $error }
 reports-retention-updated = Η επιθυμητή διατήρηση άλλαξε· οι αναφορές υπολογίζονται ξανά.
 reports-retention-update-failed = Δεν ήταν δυνατή η αλλαγή της επιθυμητής διατήρησης: { $error }
+reports-csv-no-folder = Δεν επιλέχθηκε φάκελος, οπότε η αναφορά δεν γράφτηκε.

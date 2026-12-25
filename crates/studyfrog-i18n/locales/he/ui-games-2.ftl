@@ -111,3 +111,5 @@ games-match-save-failed = הסיבוב לא נשמר: { $error }
 games-sched-need-title = הזינו כותרת בחינה.
 games-sched-bad-date = התאריך חייב להיראות כמו 2026-12-20.
 games-sched-bad-weeks = שבועות ההכנה חייבים להיות מספר שלם חיובי.
+games-case-need-stack = סמנו חפיסה בשלב מה, או פתחו אחת בספרייה, ואז את חקרי המקרה שלה.
+games-case-empty = לחפיסה זו אין עדיין חקרי מקרה.

@@ -14,6 +14,7 @@ use studyfrog_service::session::poll_vault;
 use crate::exec::Worker;
 use crate::msg::Msg;
 use crate::subjects_ui::SubjectsMsg;
+use crate::view::help::{tr, tr_args};
 
 mod rehearsal;
 pub use rehearsal::{append_rehearsal_comment_msg, load_rehearsal_doc_msg, save_rehearsal_doc_msg};
@@ -25,17 +26,14 @@ pub fn load_document_msg(w: &Worker, uid: Uid) -> Msg {
             uid,
             load_document(s, uid).map_err(|e| e.to_string()),
         )),
-        None => Msg::Editor(MsgEditor::DocumentLoaded(
-            uid,
-            Err("no vault is open".to_owned()),
-        )),
+        None => Msg::Editor(MsgEditor::DocumentLoaded(uid, Err(tr("ui-exec-no-vault")))),
     }
 }
 
 /// Write an edited document if the file is unchanged since it was loaded.
 pub fn save_document_msg(w: &mut Worker, path: &str, doc: &Doc, hash: u64, now_ns: i64) -> Msg {
     let Some(s) = &mut w.session else {
-        return Msg::Editor(MsgEditor::Saved(Err("no vault is open".to_owned())));
+        return Msg::Editor(MsgEditor::Saved(Err(tr("ui-exec-no-vault"))));
     };
     Msg::Editor(MsgEditor::Saved(
         save_document(s, path, doc, hash, UnixMs(now_ns / 1_000_000)).map_err(|e| e.to_string()),
@@ -46,7 +44,7 @@ pub fn save_document_msg(w: &mut Worker, path: &str, doc: &Doc, hash: u64, now_n
 pub fn resolve_link_msg(w: &Worker, target: String) -> Msg {
     let result = match &w.session {
         Some(s) => resolve_link(s, &target).map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(tr("ui-exec-no-vault")),
     };
     Msg::Editor(MsgEditor::LinkResolved(target, result))
 }
@@ -57,7 +55,7 @@ pub fn load_graph_msg(w: &Worker) -> Msg {
         Some(s) => Msg::Graph(MsgGraph::GraphLoaded(
             studyfrog_store::overview::load_link_graph(&s.conn).map_err(|e| e.to_string()),
         )),
-        None => Msg::Graph(MsgGraph::GraphLoaded(Err("no vault is open".to_owned()))),
+        None => Msg::Graph(MsgGraph::GraphLoaded(Err(tr("ui-exec-no-vault")))),
     }
 }
 
@@ -78,12 +76,12 @@ pub fn item_extras(w: &Worker, uid: Uid, title: &str, now_ns: i64) -> Vec<Msg> {
         Some(s) => studyfrog_service::fam_curve::item_curve(&s.conn, uid, now)
             .map(Box::new)
             .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(tr("ui-exec-no-vault")),
     };
     let fit = match &w.session {
         Some(s) => studyfrog_service::format_fit_item::item_fit_lines(&s.conn, uid)
             .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(tr("ui-exec-no-vault")),
     };
     vec![
         backlinks(w, uid, title),
@@ -101,7 +99,7 @@ pub fn subjects(w: &Worker, change: Option<studyfrog_config::subjects::SubjectBo
     let result = match change {
         Some(book) => save_subjects(session, book)
             .map(|b| (b, None))
-            .map_err(|e| format!("Could not save the subjects: {e}")),
+            .map_err(|e| tr_args("ui-exec-subjects-save-failed", &[("error", &e.to_string())])),
         None => Ok(load_subjects(session)),
     };
     Msg::Subjects(SubjectsMsg::Loaded(result))

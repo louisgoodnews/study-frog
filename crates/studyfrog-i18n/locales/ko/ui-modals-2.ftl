@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = 먼저 교사 이름을 입력하세요.
 ui-modals-subjects-need-subject = 먼저 과목 이름을 입력하세요.
 ui-modals-transfer-need-stack-name = 먼저 새 덱의 이름을 지정하세요.
 ui-modals-transfer-imported = 가져옴: { $created }개 생성, { $replaced }개 교체, { $skipped }개 제외.
+ui-modals-backup-saved = { $path } 저장됨 ({ $files }, { $kb } KB)

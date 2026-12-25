@@ -8,3 +8,6 @@ library-bulk-undo-failed = Haikuweza kutendua: { $error }
 library-bulk-filter-save-failed = Haikuweza kuhifadhi kichujio: { $error }
 library-bulk-filter-not-saved = Haijahifadhiwa: { $error }.
 library-load-failed = Haikuweza kusoma maktaba: { $error }
+library-search-query-too-complex = Hoja hiyo inazidi kile ambacho sehemu zinaweza kuonyesha, kwa hivyo zinahifadhi thamani zake za zamani.
+folders-kind-folder = Folda
+folders-kind-image = Picha

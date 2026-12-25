@@ -36,21 +36,23 @@ pub(super) fn tab_bar(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut 
     let s = style_of(&palette_of(ui));
     ui.horizontal(|ui| {
         let show_hint = label(lang, "ui-items-tabbar-show-hint");
-        for (tab, _, tab_name) in TABS.iter().filter(|(t, _, _)| shown.contains(t)) {
+        for (tab, _, tab_key) in TABS.iter().filter(|(t, _, _)| shown.contains(t)) {
             let selected = *tab == current;
             let p = palette_of(ui);
             let text = if selected { p.accent } else { p.text };
             let fill = if selected { s.rail_active } else { s.rail };
-            let button = egui::Button::new(RichText::new(*tab_name).color(text)).fill(fill);
+            let tab_name = label(lang, tab_key);
+            let button = egui::Button::new(RichText::new(tab_name.as_ref()).color(text)).fill(fill);
             if ui.add(button).on_hover_text(show_hint.as_ref()).clicked() {
                 send(out, StackViewMsg::Select(*tab));
             }
         }
         if shown.len() < TABS.len() {
             ui.menu_button(label(lang, "ui-items-tabbar-more"), |ui| {
-                for (tab, _, tab_name) in TABS.iter().filter(|(t, _, _)| !shown.contains(t)) {
+                for (tab, _, tab_key) in TABS.iter().filter(|(t, _, _)| !shown.contains(t)) {
+                    let tab_name = label(lang, tab_key);
                     if ui
-                        .button(*tab_name)
+                        .button(tab_name.as_ref())
                         .on_hover_text(show_hint.as_ref())
                         .clicked()
                     {

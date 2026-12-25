@@ -1,0 +1,25 @@
+# English source catalogue, area "ui-agent" (part 3).
+ui-agent-chat-choose-model = No model selected. Choose a model in Connections first.
+ui-agent-chat-error-reply = Error: { $error }
+ui-agent-conn-need-key = A remote connection needs an API key.
+ui-agent-exam-bad-count = The number of questions is between 1 and 50.
+ui-agent-progress-no-model = No model is connected, so the report is not written here. Copy the prompt into any AI chat, or connect a model on the Connections tab.
+ui-agent-progress-not-allowed = Sending text to { $name } is not allowed yet. Allow it on the Connections tab, or copy the prompt into any AI chat.
+ui-agent-no-model-selected = No model selected.
+ui-agent-wiki-accept-one = Accept at least one change first.
+ui-agent-exam-empty-stacks = The chosen stacks have no cards or questions to ask.
+ui-agent-need-connection = Choose a connection first (the Connections tab).
+ui-agent-need-stacks = Tick the stacks the assistant may read.
+ui-agent-need-allow = Allow sending text to { $name } on the Connections tab first.
+ui-agent-classroom-no-user-task = This session has no user to set a task for.
+ui-agent-classroom-need-source = Choose at least one stack or PDF to teach from.
+ui-agent-classroom-only-student = Only a simulated student can ask a question.
+ui-agent-prompt-need-both = Choose a prompt and a file first.
+ui-agent-prompt-need-prompt = Choose a prompt first.
+ui-agent-prompt-need-answer = Write an answer first.
+ui-agent-prompt-need-run = Run a prompt first.
+ui-agent-prompt-turn-limit = The limit of answers is reached: write the file now.
+ui-agent-prompt-reply-error = The assistant could not do it: { $error }
+ui-agent-prompt-no-csv = The answer holds no CSV block to import.
+ui-agent-prompt-nothing-back = There is nothing to send back.
+ui-agent-prompts-save-failed = Could not save the prompts: { $error }

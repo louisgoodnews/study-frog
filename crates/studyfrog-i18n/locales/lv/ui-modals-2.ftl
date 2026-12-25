@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Vispirms ierakstiet skolotāja vārdu.
 ui-modals-subjects-need-subject = Vispirms ierakstiet priekšmeta nosaukumu.
 ui-modals-transfer-need-stack-name = Vispirms nosauciet jauno kavu.
 ui-modals-transfer-imported = Importēts: izveidoti { $created }, aizstāti { $replaced }, izlaisti { $skipped }.
+ui-modals-backup-saved = Saglabāts { $path } ({ $files }, { $kb } KB)

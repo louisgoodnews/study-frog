@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Typ eerst de naam van de docent.
 ui-modals-subjects-need-subject = Typ eerst de naam van het vak.
 ui-modals-transfer-need-stack-name = Geef de nieuwe stapel eerst een naam.
 ui-modals-transfer-imported = Geïmporteerd: { $created } gemaakt, { $replaced } vervangen, { $skipped } weggelaten.
+ui-modals-backup-saved = { $path } opgeslagen ({ $files }, { $kb } KB)

@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Pirmiausia įveskite mokytojo vardą.
 ui-modals-subjects-need-subject = Pirmiausia įveskite dalyko pavadinimą.
 ui-modals-transfer-need-stack-name = Pirmiausia įvardykite naują rinkinį.
 ui-modals-transfer-imported = Importuota: sukurta { $created }, pakeista { $replaced }, praleista { $skipped }.
+ui-modals-backup-saved = Išsaugota { $path } ({ $files }, { $kb } KB)

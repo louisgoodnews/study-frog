@@ -5,3 +5,7 @@ calendar-board-no-column = Žádný sloupec se jménem { $name }.
 calendar-board-bad-estimate = Odhad musí být celé číslo.
 calendar-reviews-undone = Přesun vrácen zpět.
 calendar-timetable-empty-title = název předmětu nesmí být prázdný
+calendar-mode-month = Měsíc
+calendar-mode-week = Týden
+calendar-mode-day = Den
+calendar-reviews-past-day = Vyberte dnešek nebo pozdější den.

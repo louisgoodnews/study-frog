@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Спочатку введіть ім'я вик
 ui-modals-subjects-need-subject = Спочатку введіть назву предмета.
 ui-modals-transfer-need-stack-name = Спочатку назвіть нову колоду.
 ui-modals-transfer-imported = Імпортовано: { $created } створено, { $replaced } замінено, { $skipped } пропущено.
+ui-modals-backup-saved = Збережено { $path } ({ $files }, { $kb } КБ)

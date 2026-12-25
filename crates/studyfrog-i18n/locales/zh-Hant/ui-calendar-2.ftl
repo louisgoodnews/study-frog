@@ -5,3 +5,7 @@ calendar-board-no-column = 沒有名為 { $name } 的欄位。
 calendar-board-bad-estimate = 預估值必須是整數。
 calendar-reviews-undone = 已復原移動。
 calendar-timetable-empty-title = 課程標題不能為空
+calendar-mode-month = 月
+calendar-mode-week = 週
+calendar-mode-day = 日
+calendar-reviews-past-day = 請選擇今天或之後的日期。

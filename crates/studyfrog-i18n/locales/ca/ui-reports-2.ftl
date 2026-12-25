@@ -44,3 +44,4 @@ reports-drill-busy = Acaba o atura primer la sessió actual.
 reports-compute-failed = No s'han pogut calcular els informes: { $error }
 reports-retention-updated = S'ha canviat la retenció desitjada; els informes es tornen a calcular.
 reports-retention-update-failed = No s'ha pogut canviar la retenció desitjada: { $error }
+reports-csv-no-folder = No s'ha triat cap carpeta, així que l'informe no s'ha escrit.

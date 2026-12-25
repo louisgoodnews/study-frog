@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = اكتب اسم المعلم أولاً.
 ui-modals-subjects-need-subject = اكتب اسم المادة أولاً.
 ui-modals-transfer-need-stack-name = سمّ الرزمة الجديدة أولاً.
 ui-modals-transfer-imported = تم الاستيراد: أُنشئ { $created }، استُبدل { $replaced }، تُرك { $skipped }.
+ui-modals-backup-saved = تم حفظ { $path } ({ $files }، { $kb } ك.ب)

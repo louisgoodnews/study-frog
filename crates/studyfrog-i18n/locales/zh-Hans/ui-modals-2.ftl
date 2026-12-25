@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = 请先输入教师姓名。
 ui-modals-subjects-need-subject = 请先输入学科名称。
 ui-modals-transfer-need-stack-name = 请先为新牌组命名。
 ui-modals-transfer-imported = 已导入：创建 { $created } 个，替换 { $replaced } 个，跳过 { $skipped } 个。
+ui-modals-backup-saved = 已保存 { $path }（{ $files }，{ $kb } KB）

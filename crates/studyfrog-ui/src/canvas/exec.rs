@@ -16,6 +16,7 @@ use studyfrog_service::session::ServiceError;
 use crate::canvas_types::{CanvasEffect, CanvasMsg};
 use crate::exec::Worker;
 use crate::msg::Msg;
+use crate::view::help::{tr, tr_args};
 
 /// The file name of a stack's canvas, inside the stack's folder.
 pub const CANVAS_FILE: &str = "_canvas.toml";
@@ -39,10 +40,10 @@ pub fn load_canvas(root: &Path, stack: &str) -> Result<Option<CanvasDoc>, Servic
 /// Parses the canvas file text, turning a parse failure into an error that says the file was left unchanged.
 fn parse(path: &Path, text: &str) -> Result<CanvasDoc, ServiceError> {
     parse_canvas_toml(text).map_err(|e| {
-        ServiceError::Invalid(format!(
-            "{} cannot be read, so it was not changed: {}",
-            path.display(),
-            e
+        let (p, err) = (path.display().to_string(), e.to_string());
+        ServiceError::Invalid(tr_args(
+            "ui-editor-canvas-parse-failed",
+            &[("path", &p), ("error", &err)],
         ))
     })
 }
@@ -60,9 +61,13 @@ pub fn save_canvas(
     let prior = read_prior(&path)?;
     let text = serialize_canvas_toml(doc).map_err(|e| ServiceError::Invalid(e.to_string()))?;
     write_new(&path, &text)?;
+    let rel = Path::new(stack)
+        .join(CANVAS_FILE)
+        .to_string_lossy()
+        .into_owned();
     let snapshot = match prior {
-        Some(old) => FolderSnapshot(vec![UndoAction::WriteFile(rel(stack), old)]),
-        None => FolderSnapshot(vec![UndoAction::DeleteFile(rel(stack))]),
+        Some(old) => FolderSnapshot(vec![UndoAction::WriteFile(rel, old)]),
+        None => FolderSnapshot(vec![UndoAction::DeleteFile(rel)]),
     };
     keep_undo(root, label, now_ms, snapshot)
 }
@@ -75,14 +80,6 @@ fn read_prior(path: &Path) -> Result<Option<String>, ServiceError> {
         Err(e) if e.kind() == ErrorKind::NotFound => Ok(None),
         Err(e) => Err(ServiceError::Io(format!("{}: {e}", path.display()))),
     }
-}
-
-/// Returns the path of a stack's canvas file, relative to the vault root.
-fn rel(stack: &str) -> String {
-    Path::new(stack)
-        .join(CANVAS_FILE)
-        .to_string_lossy()
-        .into_owned()
 }
 
 /// Records an undo entry holding the folder snapshot, with a fresh id and the current time.
@@ -121,9 +118,9 @@ pub fn run(w: &mut Worker, effect: CanvasEffect, now_ns: i64) -> Vec<Msg> {
 /// Returns the undo label for a canvas change, naming the stack when there is one.
 fn label(stack: &str) -> String {
     if stack.is_empty() {
-        "Changed the canvas".to_owned()
+        tr("ui-editor-canvas-undo-plain")
     } else {
-        format!("Changed the canvas of {stack}")
+        tr_args("ui-editor-canvas-undo-stack", &[("stack", stack)])
     }
 }
 

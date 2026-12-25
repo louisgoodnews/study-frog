@@ -15,6 +15,7 @@ use studyfrog_service::session::{ServiceError, VaultSession};
 
 use super::now_ms_u64;
 use crate::exec::Worker;
+use crate::view::help::tr;
 
 /// Stores a turned-in answer. No model is called, so this works in a build without a network.
 pub(super) fn turn_in(
@@ -54,9 +55,15 @@ pub(super) fn turn(
     now_ms: i64,
     act: impl FnOnce(&Lecture<'_>, &mut Model<'_>, UnixMs) -> Result<(), ServiceError>,
 ) -> Result<(), String> {
-    let vault = w.session.as_ref().ok_or("Open a vault first.")?;
-    let transport = w.transport.ok_or("This build cannot reach the network.")?;
-    let config_dir = w.config_dir.clone().ok_or("there is no config folder")?;
+    let vault = w
+        .session
+        .as_ref()
+        .ok_or_else(|| tr("ui-agent-classroom-saved-need-vault"))?;
+    let transport = w.transport.ok_or_else(|| tr("ui-exec-no-network"))?;
+    let config_dir = w
+        .config_dir
+        .clone()
+        .ok_or_else(|| tr("ui-exec-no-config-dir"))?;
     let log_dir = w.state_dir.clone();
     let ctx = Ask {
         config_dir: &config_dir,

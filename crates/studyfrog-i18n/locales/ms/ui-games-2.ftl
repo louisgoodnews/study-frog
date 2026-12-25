@@ -107,3 +107,5 @@ games-match-save-failed = Pusingan tidak disimpan: { $error }
 games-sched-need-title = Masukkan tajuk peperiksaan.
 games-sched-bad-date = Tarikh mesti kelihatan seperti 2026-12-20.
 games-sched-bad-weeks = Minggu persediaan mestilah nombor bulat positif.
+games-case-need-stack = Tandakan tindanan dalam langkah Apa, atau buka satu dalam pustaka, kemudian kajian kesnya.
+games-case-empty = Tindanan ini belum mempunyai kajian kes.

@@ -2,6 +2,8 @@
 use std::fs;
 use std::path::Path;
 
+use crate::view::help::tr;
+
 /// Write a sample file into `folder`, or the user's Documents folder, or the home folder.
 pub(super) fn save_example(folder: &str, file: &str, text: &str) -> Result<String, String> {
     let home = std::env::var_os("HOME").map(std::path::PathBuf::from);
@@ -10,7 +12,7 @@ pub(super) fn save_example(folder: &str, file: &str, text: &str) -> Result<Strin
         .into_iter()
         .flatten()
         .find(|d| !d.as_os_str().is_empty() && d.is_dir())
-        .ok_or("there is no folder to write to; choose one under Export")?;
+        .ok_or_else(|| tr("ui-exec-example-no-dir"))?;
     let target = dir.join(file);
     fs::write(&target, text).map_err(|e| format!("{}: {e}", target.display()))?;
     Ok(target.display().to_string())

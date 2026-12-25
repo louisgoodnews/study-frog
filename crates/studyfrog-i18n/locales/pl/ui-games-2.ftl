@@ -109,3 +109,5 @@ games-match-save-failed = Runda nie została zapisana: { $error }
 games-sched-need-title = Wpisz tytuł egzaminu.
 games-sched-bad-date = Data musi wyglądać jak 2026-12-20.
 games-sched-bad-weeks = Tygodnie przygotowań muszą być dodatnią liczbą całkowitą.
+games-case-need-stack = Zaznacz talię w kroku Co lub otwórz jedną w bibliotece, a następnie jej studia przypadków.
+games-case-empty = Ta talia nie ma jeszcze studiów przypadków.

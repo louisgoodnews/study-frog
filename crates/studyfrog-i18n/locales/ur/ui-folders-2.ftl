@@ -8,3 +8,6 @@ library-bulk-undo-failed = واپس نہیں کیا جا سکا: { $error }
 library-bulk-filter-save-failed = فلٹر محفوظ نہیں ہو سکا: { $error }
 library-bulk-filter-not-saved = محفوظ نہیں ہوا: { $error }۔
 library-load-failed = لائبریری پڑھی نہیں جا سکی: { $error }
+library-search-query-too-complex = یہ استفسار فیلڈز کے دکھانے کی گنجائش سے زیادہ ہے، اس لیے وہ اپنی پرانی قدریں برقرار رکھتی ہیں۔
+folders-kind-folder = فولڈر
+folders-kind-image = تصویر

@@ -18,6 +18,7 @@ use super::draft::{determine_path, parse_stacks, parse_tags};
 use crate::diary_msg::DiaryMsg;
 use crate::diary_types::DiaryEditDraft;
 use crate::exec::Worker;
+use crate::view::help::{tr, tr_args};
 
 /// Write a diary draft to its file, reindex the vault and report the refreshed entries.
 pub(super) fn save_entry(w: &mut Worker, draft: DiaryEditDraft, now_ns: i64) -> Vec<Msg> {
@@ -40,8 +41,9 @@ pub(super) fn save_entry(w: &mut Worker, draft: DiaryEditDraft, now_ns: i64) -> 
     let path = determine_path(&session.root, &draft, uid);
     let diary_dir = session.root.join("diary");
     if let Err(e) = fs::create_dir_all(&diary_dir) {
-        return vec![Msg::Diary(DiaryMsg::Saved(Err(format!(
-            "Could not create diary directory: {e}"
+        return vec![Msg::Diary(DiaryMsg::Saved(Err(tr_args(
+            "diary-exec-mkdir-failed",
+            &[("error", &e.to_string())],
         ))))];
     }
     let title_text = draft.title.trim().to_owned();
@@ -50,9 +52,12 @@ pub(super) fn save_entry(w: &mut Worker, draft: DiaryEditDraft, now_ns: i64) -> 
     } else {
         Some(title_text.clone())
     };
-    let effective_title = custom_title
-        .clone()
-        .unwrap_or_else(|| format!("Diary: {}", format_date(draft.date)));
+    let effective_title = custom_title.clone().unwrap_or_else(|| {
+        tr_args(
+            "diary-default-title-hint",
+            &[("date", &format_date(draft.date))],
+        )
+    });
     let now_unix = UnixMs(now_ms as i64);
     let doc = DiaryDoc {
         meta: Meta {
@@ -77,15 +82,17 @@ pub(super) fn save_entry(w: &mut Worker, draft: DiaryEditDraft, now_ns: i64) -> 
     let rendered = match render_doc(&Doc::Diary(doc)) {
         Ok(t) => t,
         Err(e) => {
-            return vec![Msg::Diary(DiaryMsg::Saved(Err(format!(
-                "Failed to render diary entry: {e}"
+            return vec![Msg::Diary(DiaryMsg::Saved(Err(tr_args(
+                "diary-exec-render-failed",
+                &[("error", &e.to_string())],
             ))))];
         }
     };
     let target = session.root.join(&path);
     if let Err(e) = fs::write(&target, rendered) {
-        return vec![Msg::Diary(DiaryMsg::Saved(Err(format!(
-            "Failed to write diary entry: {e}"
+        return vec![Msg::Diary(DiaryMsg::Saved(Err(tr_args(
+            "diary-exec-write-failed",
+            &[("error", &e.to_string())],
         ))))];
     }
     let _ = reindex(&mut session.conn, &session.root);
@@ -93,6 +100,6 @@ pub(super) fn save_entry(w: &mut Worker, draft: DiaryEditDraft, now_ns: i64) -> 
     let entries = list_all_diary_entries(&session.conn).unwrap_or_default();
     vec![
         Msg::Diary(DiaryMsg::EntriesLoaded(entries)),
-        Msg::Diary(DiaryMsg::Saved(Ok("Diary entry saved.".to_owned()))),
+        Msg::Diary(DiaryMsg::Saved(Ok(tr("diary-exec-saved")))),
     ]
 }

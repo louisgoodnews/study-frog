@@ -6,6 +6,7 @@ use studyfrog_agent::provider::{Message, Role};
 use crate::agent_types::{AgentState, ChatPurpose, selected_provider};
 use crate::agent_ui::{fail_in_place, with_in_place};
 use crate::effect::Effect;
+use crate::model::ui_language::{label, label_args};
 use crate::state::State;
 
 /// The system message that frames every conversation with the study assistant.
@@ -18,10 +19,8 @@ pub fn send_chat_message(state: &mut State) -> Vec<Effect> {
         return Vec::new();
     }
     let Some(provider) = selected_provider(&state.agent) else {
-        return fail_in_place(
-            state,
-            "No model selected. Choose a model in Connections first.".to_owned(),
-        );
+        let msg = label(&state.lang, "ui-agent-chat-choose-model").into_owned();
+        return fail_in_place(state, msg);
     };
     let mut messages = state.agent.chat_messages.clone();
     messages.push(Message {
@@ -63,7 +62,7 @@ pub fn chat_replied(state: &mut State, result: Result<String, String>) -> Vec<Ef
             let mut messages = state.agent.chat_messages.clone();
             messages.push(Message {
                 role: Role::Assistant,
-                content: format!("Error: {e}"),
+                content: label_args(&state.lang, "ui-agent-chat-error-reply", &[("error", &e)]),
             });
             with_in_place(state, |a| AgentState {
                 chat_busy: false,

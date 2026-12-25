@@ -8,3 +8,6 @@ library-bulk-undo-failed = Nem sikerült visszavonni: { $error }
 library-bulk-filter-save-failed = Nem sikerült menteni a szűrőt: { $error }
 library-bulk-filter-not-saved = Nincs mentve: { $error }.
 library-load-failed = Nem sikerült beolvasni a könyvtárat: { $error }
+library-search-query-too-complex = Ez a lekérdezés meghaladja a mezők megjelenítési képességét, ezért megőrzik régi értékeiket.
+folders-kind-folder = Mappa
+folders-kind-image = Kép

@@ -44,3 +44,4 @@ reports-drill-busy = Спочатку завершіть або зупиніть
 reports-compute-failed = Не вдалося обчислити звіти: { $error }
 reports-retention-updated = Бажане запам'ятовування змінено; звіти перераховуються.
 reports-retention-update-failed = Не вдалося змінити бажане запам'ятовування: { $error }
+reports-csv-no-folder = Теку не вибрано, тому звіт не записано.

@@ -5,3 +5,7 @@ calendar-board-no-column = Keine Spalte namens { $name }.
 calendar-board-bad-estimate = Die Schätzung muss eine ganze Zahl sein.
 calendar-reviews-undone = Verschieben rückgängig gemacht.
 calendar-timetable-empty-title = der Kurstitel darf nicht leer sein
+calendar-mode-month = Monat
+calendar-mode-week = Woche
+calendar-mode-day = Tag
+calendar-reviews-past-day = Wählen Sie heute oder einen späteren Tag.

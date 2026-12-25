@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = พิมพ์ชื่อผู้สอน�
 ui-modals-subjects-need-subject = พิมพ์ชื่อวิชาก่อน
 ui-modals-transfer-need-stack-name = ตั้งชื่อชุดบัตรใหม่ก่อน
 ui-modals-transfer-imported = นำเข้าแล้ว: สร้าง { $created }, แทนที่ { $replaced }, ข้าม { $skipped }
+ui-modals-backup-saved = บันทึก { $path } แล้ว ({ $files }, { $kb } KB)

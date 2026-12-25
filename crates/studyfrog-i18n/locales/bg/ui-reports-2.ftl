@@ -44,3 +44,4 @@ reports-drill-busy = Първо завършете или спрете теку�
 reports-compute-failed = Отчетите не можаха да се изчислят: { $error }
 reports-retention-updated = Желаното запомняне беше променено; отчетите се преизчисляват.
 reports-retention-update-failed = Желаното запомняне не можа да се промени: { $error }
+reports-csv-no-folder = Не беше избрана папка, затова отчетът не беше записан.

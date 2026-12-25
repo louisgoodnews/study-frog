@@ -109,3 +109,5 @@ games-match-save-failed = Omgången sparades inte: { $error }
 games-sched-need-title = Ange en provtitel.
 games-sched-bad-date = Datumet måste se ut som 2026-12-20.
 games-sched-bad-weeks = Förberedelseveckor måste vara ett positivt heltal.
+games-case-need-stack = Bocka för en kortbunt i steget Vad, eller öppna en i biblioteket, och sedan dess fallstudier.
+games-case-empty = Den här kortbunten har inga fallstudier ännu.

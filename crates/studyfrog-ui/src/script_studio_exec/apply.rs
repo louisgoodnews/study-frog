@@ -5,6 +5,7 @@ use std::path::Path;
 use studyfrog_script::log_stream::StreamKind;
 
 use crate::console_ui::{ConsoleMsg, EntryKind};
+use crate::model::ui_language::label_args;
 use crate::script_studio::{
     close_tab, discover_scripts, new_tab, open_script, save_active_script, select_tab,
     set_active_code,
@@ -36,17 +37,19 @@ pub fn apply_studio_msg(state: &mut State, msg: ConsoleMsg) {
         ConsoleMsg::StudioOpenScript(path) => match std::fs::read_to_string(&path) {
             Ok(src) => {
                 open_script(&mut state.console.studio, &path, &src);
-                push_entry(
-                    state,
-                    EntryKind::Answer,
-                    format!("Opened {}", path.display()),
-                );
+                let p = path.display().to_string();
+                let msg = label_args(&state.lang, "ui-misc-studio-opened", &[("path", &p)]);
+                push_entry(state, EntryKind::Answer, msg);
             }
-            Err(e) => push_entry(
-                state,
-                EntryKind::Error,
-                format!("Failed to open {}: {e}", path.display()),
-            ),
+            Err(e) => {
+                let (p, err) = (path.display().to_string(), e.to_string());
+                let msg = label_args(
+                    &state.lang,
+                    "ui-misc-studio-open-failed",
+                    &[("path", &p), ("error", &err)],
+                );
+                push_entry(state, EntryKind::Error, msg);
+            }
         },
         ConsoleMsg::StudioSaveScript(name_opt) => {
             if let Some(name) = name_opt
@@ -56,16 +59,20 @@ pub fn apply_studio_msg(state: &mut State, msg: ConsoleMsg) {
             }
             let vault_root = state.vault.as_ref().map(|v| Path::new(&v.root));
             match save_active_script(&mut state.console.studio, vault_root) {
-                Ok(path) => push_entry(
-                    state,
-                    EntryKind::Answer,
-                    format!("Saved script to {}", path.display()),
-                ),
-                Err(e) => push_entry(
-                    state,
-                    EntryKind::Error,
-                    format!("Failed to save script: {e}"),
-                ),
+                Ok(path) => {
+                    let p = path.display().to_string();
+                    let msg = label_args(&state.lang, "ui-misc-studio-saved", &[("path", &p)]);
+                    push_entry(state, EntryKind::Answer, msg);
+                }
+                Err(e) => {
+                    let err = e.to_string();
+                    let msg = label_args(
+                        &state.lang,
+                        "ui-misc-studio-save-failed",
+                        &[("error", &err)],
+                    );
+                    push_entry(state, EntryKind::Error, msg);
+                }
             }
         }
         ConsoleMsg::StudioRunScript => {
@@ -79,7 +86,9 @@ pub fn apply_studio_msg(state: &mut State, msg: ConsoleMsg) {
             }
             match result {
                 Ok(val) => {
-                    push_entry(state, EntryKind::Script, format!("Result: {val}"));
+                    let v = val.to_string();
+                    let msg = label_args(&state.lang, "ui-misc-studio-result", &[("value", &v)]);
+                    push_entry(state, EntryKind::Script, msg);
                     push_entry(
                         state,
                         EntryKind::Event,
@@ -87,7 +96,8 @@ pub fn apply_studio_msg(state: &mut State, msg: ConsoleMsg) {
                     );
                 }
                 Err(err) => {
-                    push_entry(state, EntryKind::Error, format!("Script error: {err}"));
+                    let msg = label_args(&state.lang, "ui-misc-studio-error", &[("error", &err)]);
+                    push_entry(state, EntryKind::Error, msg);
                     push_entry(
                         state,
                         EntryKind::Event,

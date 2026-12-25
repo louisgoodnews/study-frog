@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Escriu primer el nom del professor.
 ui-modals-subjects-need-subject = Escriu primer el nom de l'assignatura.
 ui-modals-transfer-need-stack-name = Posa primer un nom a la nova pila.
 ui-modals-transfer-imported = Importat: { $created } creats, { $replaced } substituïts, { $skipped } omesos.
+ui-modals-backup-saved = Desat { $path } ({ $files }, { $kb } KB)

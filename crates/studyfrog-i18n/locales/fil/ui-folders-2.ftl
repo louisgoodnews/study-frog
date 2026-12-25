@@ -8,3 +8,6 @@ library-bulk-undo-failed = Hindi maibalik sa dati: { $error }
 library-bulk-filter-save-failed = Hindi mai-save ang filter: { $error }
 library-bulk-filter-not-saved = Hindi nai-save: { $error }.
 library-load-failed = Hindi mabasa ang library: { $error }
+library-search-query-too-complex = Lampas ang query na iyon sa maipapakita ng mga field, kaya pinapanatili nila ang kanilang mga lumang value.
+folders-kind-folder = Folder
+folders-kind-image = Larawan

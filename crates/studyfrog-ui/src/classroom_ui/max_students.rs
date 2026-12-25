@@ -1,4 +1,6 @@
 use super::*;
+use crate::model::ui_language::label;
+use crate::view::help::tr;
 
 /// The most simulated students a session takes: the built-in presets.
 pub const MAX_STUDENTS: usize = PRESET_PERSONAS.len();
@@ -49,7 +51,7 @@ pub(in super::super) fn apply(state: &mut State, msg: ClassroomMsg) -> Vec<Effec
         }),
         ClassroomMsg::Say => say(state),
         ClassroomMsg::AssignTask => turn(state, |s, provider| {
-            let user = user_index(s).ok_or("This session has no user to set a task for.")?;
+            let user = user_index(s).ok_or_else(|| tr("ui-agent-classroom-no-user-task"))?;
             Ok(ClassroomEffect::AssignTask {
                 id: s.id,
                 provider,
@@ -102,13 +104,17 @@ pub(in super::super) fn start(state: &mut State) -> Vec<Effect> {
 /// Builds the effect that starts a classroom session from the chosen sources, participants and model, titled Classroom when no title was given; it fails when no source is chosen.
 pub(in super::super) fn start_effect(state: &State) -> Result<ClassroomEffect, String> {
     if state.classroom.sources.is_empty() {
-        return Err("Choose at least one stack or PDF to teach from.".to_owned());
+        return Err(label(&state.lang, "ui-agent-classroom-need-source").into_owned());
     }
     let provider = chosen_provider(state)?;
     let title = state.classroom.title.trim();
-    let title = if title.is_empty() { "Classroom" } else { title };
+    let title = if title.is_empty() {
+        label(&state.lang, "ui-agent-classroom-headline").into_owned()
+    } else {
+        title.to_owned()
+    };
     Ok(ClassroomEffect::Start {
-        title: title.to_owned(),
+        title,
         sources: state.classroom.sources.clone(),
         participants: participants(state.classroom.students),
         provider,
@@ -119,10 +125,10 @@ pub(in super::super) fn start_effect(state: &State) -> Result<ClassroomEffect, S
 pub fn participants(students: usize) -> Vec<Participant> {
     let mut out = vec![
         Participant::Teacher {
-            name: "Teacher".to_owned(),
+            name: tr("ui-agent-classroom-role-teacher"),
         },
         Participant::User {
-            name: "You".to_owned(),
+            name: tr("ui-agent-chat-you"),
         },
     ];
     out.extend(

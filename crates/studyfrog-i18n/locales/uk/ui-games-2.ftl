@@ -109,3 +109,5 @@ games-match-save-failed = Раунд не збережено: { $error }
 games-sched-need-title = Введіть назву іспиту.
 games-sched-bad-date = Дата має бути у форматі 2026-12-20.
 games-sched-bad-weeks = Тижні підготовки мають бути додатним цілим числом.
+games-case-need-stack = Позначте колоду на кроці «Що» або відкрийте її в бібліотеці, а потім її кейси.
+games-case-empty = Ця колода ще не має кейсів.

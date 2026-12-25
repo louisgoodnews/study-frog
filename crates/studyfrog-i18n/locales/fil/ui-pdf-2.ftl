@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Hindi magawa ang tala: { $error }
 ui-pdf-link-unsupported = Hindi binubuksan ang ganitong uri ng link: { $uri }
 ui-pdf-marks-save-failed = Hindi mai-save ang mga tala: { $error }
 ui-pdf-search-failed = Nabigo ang paghahanap: { $error }
+ui-pdf-page-text-failed = Hindi mabasa ang teksto ng pahina { $page }: { $error }

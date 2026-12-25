@@ -1,4 +1,9 @@
 use super::*;
+use crate::view::help::tr;
+
+#[path = "settingstab_keys.rs"]
+mod settingstab_keys;
+use settingstab_keys::{KEYS, intern_static};
 
 /// A tab of the settings screen, one per domain.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -34,20 +39,7 @@ pub const SHOWN: [SettingsTab; 7] = [
     SettingsTab::Subjects,
 ];
 
-/// The settings tabs, each with its tab, its stored key and its label.
-pub(in super::super) const KEYS: [(SettingsTab, &str, &str); 9] = [
-    (SettingsTab::General, "general", "General"),
-    (SettingsTab::Appearance, "appearance", "Appearance"),
-    (SettingsTab::Study, "study", "Study and scheduling"),
-    (SettingsTab::Rehearsal, "rehearsal", "Rehearsal"),
-    (SettingsTab::Answers, "answers", "Answers and AI"),
-    (SettingsTab::Diary, "diary", "Diary and reflections"),
-    (SettingsTab::Notifications, "notifications", "Notifications"),
-    (SettingsTab::Data, "data", "Data"),
-    (SettingsTab::Subjects, "subjects", "Subjects and teachers"),
-];
-
-/// Returns the stored key and the label of a settings tab, or empty strings when the tab is unknown.
+/// Returns the stored key and the Fluent label key of a settings tab, or empty strings when unknown.
 pub(in super::super) fn entry(tab: SettingsTab) -> (&'static str, &'static str) {
     KEYS.iter()
         .find(|(t, _, _)| *t == tab)
@@ -61,7 +53,12 @@ pub fn tab_key(tab: SettingsTab) -> &'static str {
 
 /// The name shown on the tab.
 pub fn tab_label(tab: SettingsTab) -> &'static str {
-    entry(tab).1
+    let key = entry(tab).1;
+    if key.is_empty() {
+        ""
+    } else {
+        intern_static(tr(key))
+    }
 }
 
 /// The tab for a stored key.
@@ -90,7 +87,10 @@ pub enum SettingsTabMsg {
 }
 
 /// `state` with one app setting changed by `edit`, and the app settings saved to `app.toml`.
-pub(in super::super) fn change(state: &mut State, edit: impl FnOnce(&mut AppSettings)) -> Vec<Effect> {
+pub(in super::super) fn change(
+    state: &mut State,
+    edit: impl FnOnce(&mut AppSettings),
+) -> Vec<Effect> {
     edit(&mut state.app);
     vec![Effect::Vault(EffectVault::SaveAppSettings(
         state.app.clone(),

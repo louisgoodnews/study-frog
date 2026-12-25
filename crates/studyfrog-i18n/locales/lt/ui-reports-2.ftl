@@ -44,3 +44,4 @@ reports-drill-busy = Pirmiausia užbaikite arba sustabdykite dabartinį paleidim
 reports-compute-failed = Nepavyko apskaičiuoti ataskaitų: { $error }
 reports-retention-updated = Pageidaujamas išlaikymas pakeistas; ataskaitos skaičiuojamos iš naujo.
 reports-retention-update-failed = Nepavyko pakeisti pageidaujamo išlaikymo: { $error }
+reports-csv-no-folder = Nepasirinktas joks aplankas, todėl ataskaita neįrašyta.

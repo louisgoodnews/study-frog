@@ -5,3 +5,7 @@ calendar-board-no-column = Ei saraketta nimeltä { $name }.
 calendar-board-bad-estimate = Arvion täytyy olla kokonaisluku.
 calendar-reviews-undone = Siirto kumottu.
 calendar-timetable-empty-title = kurssin nimi ei voi olla tyhjä
+calendar-mode-month = Kuukausi
+calendar-mode-week = Viikko
+calendar-mode-day = Päivä
+calendar-reviews-past-day = Valitse tämä päivä tai myöhempi päivä.

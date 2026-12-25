@@ -8,3 +8,6 @@ library-bulk-undo-failed = Ekki tókst að afturkalla: { $error }
 library-bulk-filter-save-failed = Ekki tókst að vista síuna: { $error }
 library-bulk-filter-not-saved = Ekki vistað: { $error }.
 library-load-failed = Ekki tókst að lesa safnið: { $error }
+library-search-query-too-complex = Þessi fyrirspurn er meiri en reitirnir geta sýnt, svo þeir halda gömlu gildunum sínum.
+folders-kind-folder = Mappa
+folders-kind-image = Mynd

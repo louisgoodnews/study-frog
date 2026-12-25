@@ -44,3 +44,4 @@ reports-drill-busy = Termina ou interrompe primeiro a sessão atual.
 reports-compute-failed = Não foi possível calcular os relatórios: { $error }
 reports-retention-updated = A retenção desejada foi alterada; os relatórios estão a ser recalculados.
 reports-retention-update-failed = Não foi possível alterar a retenção desejada: { $error }
+reports-csv-no-folder = Nenhuma pasta foi escolhida, portanto o relatório não foi escrito.

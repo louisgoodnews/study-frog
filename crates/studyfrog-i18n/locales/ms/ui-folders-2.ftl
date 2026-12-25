@@ -8,3 +8,6 @@ library-bulk-undo-failed = Tidak dapat membuat asal: { $error }
 library-bulk-filter-save-failed = Tidak dapat menyimpan penapis: { $error }
 library-bulk-filter-not-saved = Tidak disimpan: { $error }.
 library-load-failed = Tidak dapat membaca pustaka: { $error }
+library-search-query-too-complex = Pertanyaan itu melebihi apa yang dapat ditunjukkan oleh medan, jadi nilai lamanya dikekalkan.
+folders-kind-folder = Folder
+folders-kind-image = Imej

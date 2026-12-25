@@ -26,3 +26,4 @@ ui-pdf-extract-make-failed = Không thể tạo ghi chú: { $error }
 ui-pdf-link-unsupported = Liên kết thuộc loại này không được mở: { $uri }
 ui-pdf-marks-save-failed = Không thể lưu các ghi chú: { $error }
 ui-pdf-search-failed = Tìm kiếm thất bại: { $error }
+ui-pdf-page-text-failed = Không thể đọc văn bản của trang { $page }: { $error }

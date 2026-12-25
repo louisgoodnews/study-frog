@@ -26,3 +26,4 @@ ui-pdf-extract-make-failed = ノートを作成できませんでした: { $erro
 ui-pdf-link-unsupported = この種類のリンクは開けません: { $uri }
 ui-pdf-marks-save-failed = メモを保存できませんでした: { $error }
 ui-pdf-search-failed = 検索に失敗しました: { $error }
+ui-pdf-page-text-failed = ページ { $page } のテキストを読み取れませんでした: { $error }

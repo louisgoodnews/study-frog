@@ -5,7 +5,9 @@ use studyfrog_agent::provider::Provider;
 use studyfrog_core::classroom::{ClassroomSession, Participant, SourceKind, SourceRef};
 use studyfrog_core::uid::Uid;
 
+use crate::model::ui_language::label;
 use crate::state::State;
+use crate::view::help::tr;
 
 /// The model the screen uses: the one chosen here, else the Assistant's selection, else the first.
 pub fn chosen_provider(state: &State) -> Result<Provider, String> {
@@ -22,7 +24,7 @@ pub fn chosen_provider(state: &State) -> Result<Provider, String> {
     found
         .or_else(|| providers.first())
         .cloned()
-        .ok_or_else(|| "Connect a model in Assistant first.".to_owned())
+        .ok_or_else(|| label(&state.lang, "ui-agent-classroom-setup-no-model").into_owned())
 }
 
 /// Accepts the participant at the index only if it is a simulated student, otherwise explains that only one can ask a question.
@@ -32,7 +34,7 @@ pub(in crate::classroom_ui) fn check_student(
 ) -> Result<(), String> {
     match session.participants.get(index) {
         Some(Participant::SimulatedStudent { .. }) => Ok(()),
-        _ => Err("Only a simulated student can ask a question.".to_owned()),
+        _ => Err(tr("ui-agent-classroom-only-student")),
     }
 }
 

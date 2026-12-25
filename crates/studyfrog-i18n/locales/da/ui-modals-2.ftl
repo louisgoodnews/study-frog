@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Skriv underviserens navn først.
 ui-modals-subjects-need-subject = Skriv fagets navn først.
 ui-modals-transfer-need-stack-name = Navngiv den nye stak først.
 ui-modals-transfer-imported = Importeret: { $created } oprettet, { $replaced } erstattet, { $skipped } udeladt.
+ui-modals-backup-saved = Gemte { $path } ({ $files }, { $kb } KB)

@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Kon de notitie niet maken: { $error }
 ui-pdf-link-unsupported = Een link van dit type wordt niet geopend: { $uri }
 ui-pdf-marks-save-failed = Kon de notities niet opslaan: { $error }
 ui-pdf-search-failed = Zoeken mislukt: { $error }
+ui-pdf-page-text-failed = Kon de tekst van pagina { $page } niet lezen: { $error }

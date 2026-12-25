@@ -44,3 +44,4 @@ reports-drill-busy = Viimeistele tai pysäytä nykyinen kierros ensin.
 reports-compute-failed = Raportteja ei voitu laskea: { $error }
 reports-retention-updated = Haluttu muistamistaso vaihdettiin; raportit lasketaan uudelleen.
 reports-retention-update-failed = Haluttua muistamistasoa ei voitu vaihtaa: { $error }
+reports-csv-no-folder = Kansiota ei valittu, joten raporttia ei kirjoitettu.

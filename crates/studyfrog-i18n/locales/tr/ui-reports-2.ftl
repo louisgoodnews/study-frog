@@ -44,3 +44,4 @@ reports-drill-busy = Önce geçerli oturumu bitirin veya durdurun.
 reports-compute-failed = Raporlar hesaplanamadı: { $error }
 reports-retention-updated = İstenen kalıcılık değiştirildi; raporlar yeniden hesaplanıyor.
 reports-retention-update-failed = İstenen kalıcılık değiştirilemedi: { $error }
+reports-csv-no-folder = Hiçbir klasör seçilmediği için rapor yazılmadı.

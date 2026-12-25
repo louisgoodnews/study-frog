@@ -1,5 +1,6 @@
 //! The entries and breadcrumbs the Folders view lists for the folder it shows.
 use crate::folders_types::{FolderEntry, FoldersState};
+use crate::view::help::tr;
 
 use super::sort::compare_with_options;
 
@@ -26,7 +27,7 @@ pub fn visible_dir_entries<'a>(
 
 /// Breadcrumb segments `(label, rel_path)` from vault root to `current_dir`.
 pub fn breadcrumbs(current_dir: &str) -> Vec<(String, String)> {
-    let mut out = vec![("Vault".to_owned(), String::new())];
+    let mut out = vec![(tr("wizard-step-vault"), String::new())];
     if current_dir.is_empty() {
         return out;
     }

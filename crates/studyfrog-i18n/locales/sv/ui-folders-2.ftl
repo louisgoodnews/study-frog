@@ -8,3 +8,6 @@ library-bulk-undo-failed = Kunde inte ångra: { $error }
 library-bulk-filter-save-failed = Kunde inte spara filtret: { $error }
 library-bulk-filter-not-saved = Ej sparad: { $error }.
 library-load-failed = Kunde inte läsa biblioteket: { $error }
+library-search-query-too-complex = Den sökfrågan överstiger vad fälten kan visa, så de behåller sina gamla värden.
+folders-kind-folder = Mapp
+folders-kind-image = Bild

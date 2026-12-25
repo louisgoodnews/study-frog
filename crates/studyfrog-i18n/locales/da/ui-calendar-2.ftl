@@ -5,3 +5,7 @@ calendar-board-no-column = Ingen kolonne ved navn { $name }.
 calendar-board-bad-estimate = Estimatet skal være et heltal.
 calendar-reviews-undone = Flytning fortrudt.
 calendar-timetable-empty-title = fagtitlen må ikke være tom
+calendar-mode-month = Måned
+calendar-mode-week = Uge
+calendar-mode-day = Dag
+calendar-reviews-past-day = Vælg i dag eller en senere dag.

@@ -7,6 +7,7 @@ use studyfrog_ext::types::{Faces, ImportedCard};
 use super::write;
 use crate::exec::Worker;
 use crate::msg::{Msg, MsgImport};
+use crate::view::help::tr_args;
 
 /// Ask for a file an importer can read.
 pub fn pick_file(w: &Worker) -> Msg {
@@ -26,8 +27,9 @@ pub fn import_file(w: &mut Worker, folder: &str, path: &str, now_ns: i64) -> Msg
         .unwrap_or(path);
     let Some(importer) = importer_for_file(&w.registry, name).copied() else {
         let known = importable_extensions(&w.registry).join(", ");
-        return Msg::Import(MsgImport::Imported(Err(format!(
-            "no importer reads that kind of file (known: {known})"
+        return Msg::Import(MsgImport::Imported(Err(tr_args(
+            "ui-exec-import-unknown-ext",
+            &[("known", &known)],
         ))));
     };
     let text = match std::fs::read_to_string(path) {
@@ -49,8 +51,9 @@ pub fn from_card_type(
     now_ns: i64,
 ) -> Msg {
     let Some(card_type) = find_card_type(&w.registry, type_id).copied() else {
-        return Msg::Import(MsgImport::Imported(Err(format!(
-            "card type \"{type_id}\" is not available"
+        return Msg::Import(MsgImport::Imported(Err(tr_args(
+            "ui-exec-import-no-card-type",
+            &[("id", type_id)],
         ))));
     };
     match (card_type.expand)(source) {

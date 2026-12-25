@@ -5,3 +5,7 @@ calendar-board-no-column = Tiada lajur bernama { $name }.
 calendar-board-bad-estimate = Anggaran mestilah nombor bulat.
 calendar-reviews-undone = Pemindahan dibuat asal.
 calendar-timetable-empty-title = tajuk kursus tidak boleh kosong
+calendar-mode-month = Bulan
+calendar-mode-week = Minggu
+calendar-mode-day = Hari
+calendar-reviews-past-day = Pilih hari ini atau hari yang lebih lewat.

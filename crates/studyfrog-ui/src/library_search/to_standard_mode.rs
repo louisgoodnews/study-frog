@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label;
 
 /// Switches the library search back to standard mode, reading the fields from the query and keeping the old values when it cannot be shown.
 pub(in super::super) fn to_standard_mode(state: &mut State) {
@@ -19,8 +20,7 @@ pub(in super::super) fn to_standard_mode(state: &mut State) {
         None => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Info,
-                text: "That query is more than the fields can show, so they keep their old values."
-                    .to_owned(),
+                text: label(&state.lang, "library-search-query-too-complex").into_owned(),
             });
         }
     }

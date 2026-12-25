@@ -11,18 +11,15 @@ use crate::exec::Worker;
 use crate::msg::Msg;
 use crate::pdf_types::PdfMsg;
 use crate::pdf_ui::review_types::ReviewMsg;
+use crate::view::help::tr;
 
 /// Opens the approved model from the models folder, or says why it cannot: no folder is known, or the host has no
 /// recogniser. The opener itself refuses a missing file or an unapproved hash, and keeps the verified record (DEC-0103).
 fn opened_model(w: &mut Worker) -> Result<Box<dyn Recogniser>, RecogniseError> {
     match (w.recogniser, w.models_dir.as_deref()) {
         (Some(open), Some(models)) => open(models, &mut w.verified_model),
-        (Some(_), None) => Err(RecogniseError::ModelMissing(
-            "no data directory is known".to_owned(),
-        )),
-        (None, _) => Err(RecogniseError::ModelMissing(
-            "this build has no handwriting recogniser".to_owned(),
-        )),
+        (Some(_), None) => Err(RecogniseError::ModelMissing(tr("ui-exec-no-data-dir"))),
+        (None, _) => Err(RecogniseError::ModelMissing(tr("ui-exec-no-recogniser"))),
     }
 }
 

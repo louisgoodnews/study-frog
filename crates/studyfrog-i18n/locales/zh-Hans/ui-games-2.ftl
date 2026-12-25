@@ -107,3 +107,5 @@ games-match-save-failed = 本轮未能保存：{ $error }
 games-sched-need-title = 请输入考试标题。
 games-sched-bad-date = 日期格式必须类似 2026-12-20。
 games-sched-bad-weeks = 准备周数必须是正整数。
+games-case-need-stack = 请在“内容”步骤中勾选一个牌组，或在资料库中打开一个牌组，然后再打开其案例分析。
+games-case-empty = 此牌组尚无案例分析。

@@ -1,0 +1,21 @@
+# English source catalogue, area "ui-exec".
+ui-exec-no-vault = no vault is open
+ui-exec-subjects-save-failed = Could not save the subjects: { $error }
+ui-exec-cannot-read-file = cannot read the file: { $error }
+ui-exec-no-config-dir = there is no config folder
+ui-exec-profile-missing = there is no profile called "{ $name }"
+ui-exec-profile-delete-protected = the default profile and the one in use cannot be deleted
+ui-exec-example-no-dir = there is no folder to write to; choose one under Export
+ui-exec-export-no-dir = choose a folder to write to
+ui-exec-import-unknown-ext = no importer reads that kind of file (known: { $known })
+ui-exec-import-no-card-type = card type "{ $id }" is not available
+ui-exec-no-network = This build cannot reach the network.
+ui-exec-no-file-dialog = this build has no file dialog
+ui-exec-no-data-dir = no data directory is known
+ui-exec-no-recogniser = this build has no handwriting recogniser
+ui-exec-no-logs-dir = no logs folder is known
+ui-exec-no-file-manager = this build cannot start a file manager
+ui-exec-no-model-transport = the model cannot be reached from this build
+ui-exec-no-model-download = this build cannot download models
+ui-exec-no-models-dir = no folder for models is known
+ui-exec-csv-tsv-cards = CSV or TSV cards

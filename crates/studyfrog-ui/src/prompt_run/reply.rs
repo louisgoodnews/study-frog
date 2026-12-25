@@ -7,6 +7,7 @@ use studyfrog_service::xfer_csv_map::ai_message;
 
 use super::flow::failed;
 use crate::effect::Effect;
+use crate::model::ui_language::{label, label_args};
 use crate::prompts_ui::PromptsEffect;
 use crate::state::State;
 use crate::transfer_ui::{Tab, TransferMsg};
@@ -22,11 +23,17 @@ pub(super) fn import_reply(state: &mut State) -> Vec<Effect> {
     match (csv_of_reply(&reply), problem_of_reply(&reply)) {
         (Some(csv), _) => vec![Effect::Prompts(PromptsEffect::WriteReply(csv))],
         (None, Some(why)) => {
-            failed(state, format!("The assistant could not do it: {why}"));
+            let msg = label_args(
+                &state.lang,
+                "ui-agent-prompt-reply-error",
+                &[("error", why)],
+            );
+            failed(state, msg);
             Vec::new()
         }
         (None, None) => {
-            failed(state, "The answer holds no CSV block to import.");
+            let msg = label(&state.lang, "ui-agent-prompt-no-csv").into_owned();
+            failed(state, msg);
             Vec::new()
         }
     }
@@ -56,7 +63,8 @@ pub(super) fn ask_to_fix(state: &mut State) -> Vec<Effect> {
         .map(|c| c.problems.clone())
         .unwrap_or_default();
     if problems.is_empty() || state.prompt_run.convo.is_empty() {
-        failed(state, "There is nothing to send back.");
+        let msg = label(&state.lang, "ui-agent-prompt-nothing-back").into_owned();
+        failed(state, msg);
         return Vec::new();
     }
     let mut messages = state.prompt_run.convo.clone();

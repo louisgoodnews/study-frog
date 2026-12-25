@@ -44,3 +44,4 @@ reports-drill-busy = 先に現在の実行を終了または停止してくだ�
 reports-compute-failed = レポートを計算できませんでした: { $error }
 reports-retention-updated = 目標定着率を変更しました。レポートを再計算しています。
 reports-retention-update-failed = 目標定着率を変更できませんでした: { $error }
+reports-csv-no-folder = フォルダーが選択されなかったため、レポートは書き込まれませんでした。

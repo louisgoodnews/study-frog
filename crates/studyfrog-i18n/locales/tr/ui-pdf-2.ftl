@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Not oluşturulamadı: { $error }
 ui-pdf-link-unsupported = Bu tür bir bağlantı açılmaz: { $uri }
 ui-pdf-marks-save-failed = Notlar kaydedilemedi: { $error }
 ui-pdf-search-failed = Arama başarısız oldu: { $error }
+ui-pdf-page-text-failed = { $page }. sayfanın metni okunamadı: { $error }

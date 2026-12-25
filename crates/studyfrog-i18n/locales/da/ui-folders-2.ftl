@@ -8,3 +8,6 @@ library-bulk-undo-failed = Kunne ikke fortryde: { $error }
 library-bulk-filter-save-failed = Kunne ikke gemme filteret: { $error }
 library-bulk-filter-not-saved = Ikke gemt: { $error }.
 library-load-failed = Kunne ikke læse biblioteket: { $error }
+library-search-query-too-complex = Den forespørgsel overstiger, hvad felterne kan vise, så de beholder deres gamle værdier.
+folders-kind-folder = Mappe
+folders-kind-image = Billede

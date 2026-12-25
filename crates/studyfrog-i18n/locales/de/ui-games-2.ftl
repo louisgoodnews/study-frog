@@ -109,3 +109,5 @@ games-match-save-failed = Die Runde wurde nicht gespeichert: { $error }
 games-sched-need-title = Gib einen Prüfungstitel ein.
 games-sched-bad-date = Das Datum muss wie 2026-12-20 aussehen.
 games-sched-bad-weeks = Vorbereitungswochen müssen eine positive ganze Zahl sein.
+games-case-need-stack = Haken Sie im Schritt Was einen Stapel an oder öffnen Sie einen in der Bibliothek, danach seine Fallstudien.
+games-case-empty = Dieser Stapel enthält noch keine Fallstudien.

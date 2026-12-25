@@ -5,3 +5,7 @@ calendar-board-no-column = Hakuna safuwima inayoitwa { $name }.
 calendar-board-bad-estimate = Kadirio lazima liwe namba kamili.
 calendar-reviews-undone = Uhamishaji umetenduliwa.
 calendar-timetable-empty-title = kichwa cha kozi hakiwezi kuwa tupu
+calendar-mode-month = Mwezi
+calendar-mode-week = Wiki
+calendar-mode-day = Siku
+calendar-reviews-past-day = Chagua leo au siku ya baadaye.

@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Първо въведете името на п
 ui-modals-subjects-need-subject = Първо въведете името на предмета.
 ui-modals-transfer-need-stack-name = Първо наименувайте новото тесте.
 ui-modals-transfer-imported = Импортирано: { $created } създадени, { $replaced } заменени, { $skipped } пропуснати.
+ui-modals-backup-saved = Запазено { $path } ({ $files }, { $kb } КБ)

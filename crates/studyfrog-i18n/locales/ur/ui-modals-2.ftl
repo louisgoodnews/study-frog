@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = پہلے استاد کا نام ٹائپ کر�
 ui-modals-subjects-need-subject = پہلے مضمون کا نام ٹائپ کریں۔
 ui-modals-transfer-need-stack-name = پہلے نئے اسٹیک کو نام دیں۔
 ui-modals-transfer-imported = درآمد شدہ: { $created } بنائے گئے، { $replaced } بدلے گئے، { $skipped } چھوڑے گئے۔
+ui-modals-backup-saved = { $path } محفوظ ہوا ({ $files }، { $kb } KB)

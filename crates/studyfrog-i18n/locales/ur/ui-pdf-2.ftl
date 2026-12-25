@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = نوٹ نہیں بنایا جا سکا: { $error }
 ui-pdf-link-unsupported = اس قسم کا لنک نہیں کھولا جاتا: { $uri }
 ui-pdf-marks-save-failed = نوٹس محفوظ نہیں ہو سکے: { $error }
 ui-pdf-search-failed = تلاش ناکام رہی: { $error }
+ui-pdf-page-text-failed = صفحہ { $page } کا متن پڑھا نہیں جا سکا: { $error }

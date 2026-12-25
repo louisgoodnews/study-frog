@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::help::tr_args;
 
 /// The largest absolute canvas coordinate, in canvas units.
 pub(in super::super) const MAX_COORD: f64 = 100_000.0;
@@ -90,14 +91,19 @@ pub fn end_drag(canvas: &mut CanvasState) {
 pub fn open_node_preview(canvas: &mut CanvasState, node_id: &str) {
     if let Some(node) = canvas.doc.nodes.iter().find(|n| n.id == node_id) {
         let item_id = node.item_id.clone().unwrap_or_else(|| node.id.clone());
+        let short_id = &node.id[..node.id.len().min(8)];
         let title = node
             .label
             .clone()
-            .unwrap_or_else(|| format!("Node {}", &node.id[..node.id.len().min(8)]));
-        let content = format!(
-            "**Type**: {:?}\n\n**Item ID**: `{}`\n\n**Position**: ({:.1}, {:.1})",
-            node.kind, item_id, node.x, node.y
-        );
+            .unwrap_or_else(|| tr_args("ui-editor-canvas-node-fallback", &[("id", short_id)]));
+        let kind = format!("{:?}", node.kind);
+        let (x, y) = (format!("{:.1}", node.x), format!("{:.1}", node.y));
+        let content = [
+            tr_args("ui-editor-canvas-preview-type", &[("kind", &kind)]),
+            tr_args("ui-editor-canvas-preview-item-id", &[("item_id", &item_id)]),
+            tr_args("ui-editor-canvas-preview-pos", &[("x", &x), ("y", &y)]),
+        ]
+        .join("\n\n");
         canvas.preview = Some(crate::canvas_types::CardPreviewState {
             node_id: node.id.clone(),
             item_id,

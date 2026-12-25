@@ -28,3 +28,4 @@ ui-pdf-extract-make-failed = לא ניתן היה ליצור את ההערה: { 
 ui-pdf-link-unsupported = קישור מסוג זה אינו נפתח: { $uri }
 ui-pdf-marks-save-failed = לא ניתן היה לשמור את ההערות: { $error }
 ui-pdf-search-failed = החיפוש נכשל: { $error }
+ui-pdf-page-text-failed = לא ניתן היה לקרוא את הטקסט של עמוד { $page }: { $error }

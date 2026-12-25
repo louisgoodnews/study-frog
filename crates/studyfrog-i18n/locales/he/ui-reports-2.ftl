@@ -44,3 +44,4 @@ reports-drill-busy = סיימו או עצרו תחילה את ההרצה הנו�
 reports-compute-failed = לא ניתן היה לחשב את הדוחות: { $error }
 reports-retention-updated = השימור הרצוי שונה; הדוחות מחושבים מחדש.
 reports-retention-update-failed = לא ניתן היה לשנות את השימור הרצוי: { $error }
+reports-csv-no-folder = לא נבחרה תיקייה, ולכן הדוח לא נכתב.

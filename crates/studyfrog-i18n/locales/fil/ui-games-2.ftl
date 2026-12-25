@@ -109,3 +109,5 @@ games-match-save-failed = Hindi nai-save ang round: { $error }
 games-sched-need-title = Maglagay ng pamagat ng pagsusulit.
 games-sched-bad-date = Ang petsa ay dapat kamukha ng 2026-12-20.
 games-sched-bad-weeks = Ang mga linggo ng paghahanda ay dapat na isang positibong buong numero.
+games-case-need-stack = Lagyan ng tsek ang isang stack sa hakbang na Ano, o magbukas ng isa sa library, pagkatapos ay ang mga case study nito.
+games-case-empty = Wala pang mga case study ang stack na ito.

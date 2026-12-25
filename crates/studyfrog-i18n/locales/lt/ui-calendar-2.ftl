@@ -5,3 +5,7 @@ calendar-board-no-column = Nėra stulpelio pavadinimu { $name }.
 calendar-board-bad-estimate = Įvertinimas turi būti sveikasis skaičius.
 calendar-reviews-undone = Perkėlimas atšauktas.
 calendar-timetable-empty-title = kurso pavadinimas negali būti tuščias
+calendar-mode-month = Mėnuo
+calendar-mode-week = Savaitė
+calendar-mode-day = Diena
+calendar-reviews-past-day = Pasirinkite šiandieną arba vėlesnę dieną.

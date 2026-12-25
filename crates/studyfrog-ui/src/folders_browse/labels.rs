@@ -1,5 +1,6 @@
 //! Facts shown for an entry in the Folders view: its child count, display name and kind label.
 use crate::folders_types::{EntryKind, FolderEntry};
+use crate::view::help::tr;
 
 /// Direct child count for a folder path.
 pub fn child_count(entries: &[FolderEntry], folder_path: &str) -> usize {
@@ -22,13 +23,17 @@ pub fn display_name(entry: &FolderEntry) -> String {
 /// Human-readable kind label for the Detailed List view.
 pub fn kind_label(entry: &FolderEntry) -> String {
     if entry.is_folder {
-        return if entry.is_stack { "Stack" } else { "Folder" }.to_owned();
+        return tr(if entry.is_stack {
+            "ui-modals-kind-stack"
+        } else {
+            "folders-kind-folder"
+        });
     }
     match &entry.kind {
-        EntryKind::Folder => "Folder".to_owned(),
-        EntryKind::Markdown => "Markdown".to_owned(),
-        EntryKind::Pdf => "PDF".to_owned(),
-        EntryKind::Image => "Image".to_owned(),
+        EntryKind::Folder => tr("folders-kind-folder"),
+        EntryKind::Markdown => tr("graph-canvas-rule-markdown"),
+        EntryKind::Pdf => tr("shell-burger-pdf-title"),
+        EntryKind::Image => tr("folders-kind-image"),
         EntryKind::Other(ext) => ext.clone(),
     }
 }

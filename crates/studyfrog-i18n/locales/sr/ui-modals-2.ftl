@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Прво упишите име наставн�
 ui-modals-subjects-need-subject = Прво упишите назив предмета.
 ui-modals-transfer-need-stack-name = Прво именујте нови шпил.
 ui-modals-transfer-imported = Увезено: { $created } направљено, { $replaced } замењено, { $skipped } изостављено.
+ui-modals-backup-saved = Сачувано { $path } ({ $files }, { $kb } KB)

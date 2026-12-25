@@ -44,3 +44,4 @@ reports-drill-busy = Lõpetage või peatage esmalt praegune sessioon.
 reports-compute-failed = Aruandeid ei saanud arvutada: { $error }
 reports-retention-updated = Soovitud meelespidamist muudeti; aruanded arvutatakse uuesti.
 reports-retention-update-failed = Soovitud meelespidamist ei saanud muuta: { $error }
+reports-csv-no-folder = Kausta ei valitud, seega aruannet ei kirjutatud.

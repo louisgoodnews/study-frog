@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label;
 
 /// The jobs as the editor holds them.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -100,7 +101,7 @@ pub fn open(state: &mut State) -> Vec<Effect> {
         new_name: String::new(),
         new_script: String::new(),
         dirty: false,
-        notice: Some("Reading the jobs…".into()),
+        notice: Some(label(&state.lang, "ui-misc-jobs-reading").into_owned()),
     })));
     vec![Effect::Console(ConsoleEffect::Jobs(JobsEffect::Load))]
 }

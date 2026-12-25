@@ -44,3 +44,4 @@ reports-drill-busy = Najprej končajte ali ustavite trenutni tek.
 reports-compute-failed = Poročil ni bilo mogoče izračunati: { $error }
 reports-retention-updated = Želena zapomnitev je bila spremenjena; poročila se preračunavajo.
 reports-retention-update-failed = Želene zapomnitve ni bilo mogoče spremeniti: { $error }
+reports-csv-no-folder = Nobena mapa ni bila izbrana, zato poročilo ni bilo zapisano.

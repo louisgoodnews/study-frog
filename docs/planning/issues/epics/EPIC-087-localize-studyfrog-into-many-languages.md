@@ -32,7 +32,7 @@ has its own story, so each can be translated, reviewed and released on its own.
 
 ## Progress
 
-Done (`2026-12-25`). All 45 languages (English plus 44 non-English locales) have full Fluent parity across 31 `.ftl` modules per locale (1,395 `.ftl` files across 45 locales, wired into `crates/studyfrog-i18n/src/embedded.rs`). `STRICT_MISSING = True` in `scripts/i18n/check_catalogue.py` passes with 0 errors and 0 warnings, `scripts/i18n/literal-baseline.txt` is at 0 literals, `check_plurals.py` passes, and `cargo test -p studyfrog-i18n` passes across all 45 locales.
+Done (`2026-12-25`). All 45 languages (English plus 44 non-English locales) have full Fluent parity across 33 `.ftl` modules per locale (1,485 `.ftl` files across 45 locales, wired into `crates/studyfrog-i18n/src/embedded.rs`). `STRICT_MISSING = True` in `scripts/i18n/check_catalogue.py` passes with 0 errors and 0 warnings, `scripts/i18n/literal-baseline.txt` is at 0 literals, `check_plurals.py` passes, and `cargo test -p studyfrog-i18n` passes across all 45 locales.
 
 Closed the four remaining CJK stories (`STORY-0301`–`0304`, `zh-Hans`, `zh-Hant`, `ja`, `ko`) with runtime OS system CJK font loading (`crates/studyfrog-ui/src/fonts_cjk.rs`), native language names (`crates/studyfrog-ui/src/model/native_names.rs`), and verified selection/rendering tests (`crates/studyfrog-ui/tests/script_fonts.rs`, `crates/studyfrog-ui/tests/language_picker.rs`). Native-speaker review is waived as a closing gate per `DEC-0081`; draft-review header comments remain in unreviewed `.ftl` files until community/native review.
 

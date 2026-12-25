@@ -111,3 +111,5 @@ games-match-save-failed = Kārta netika saglabāta: { $error }
 games-sched-need-title = Ievadiet eksāmena nosaukumu.
 games-sched-bad-date = Datumam jāizskatās kā 2026-12-20.
 games-sched-bad-weeks = Sagatavošanās nedēļu skaitam jābūt pozitīvam veselam skaitlim.
+games-case-need-stack = Atzīmējiet kavu solī Ko vai atveriet vienu bibliotēkā, pēc tam tās gadījumu izpētes.
+games-case-empty = Šai kavai vēl nav gadījumu izpēšu.

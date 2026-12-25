@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::help::tr;
 
 /// Every kind of node, in the order the form offers them.
 pub const KINDS: [NodeKind; 8] = [
@@ -62,8 +63,8 @@ pub fn new_editor() -> LearnEditor {
         to: String::new(),
         when: String::new(),
         reasons: vec![
-            "give the mode a name".to_owned(),
-            "the graph has no start node".to_owned(),
+            tr("ui-editor-learn-need-name"),
+            tr("ui-editor-learn-need-start"),
         ],
         notice: None,
         report: None,

@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Muistiinpanoa ei voitu luoda: { $error }
 ui-pdf-link-unsupported = Tämän tyyppistä linkkiä ei avata: { $uri }
 ui-pdf-marks-save-failed = Muistiinpanoja ei voitu tallentaa: { $error }
 ui-pdf-search-failed = Haku epäonnistui: { $error }
+ui-pdf-page-text-failed = Sivun { $page } tekstiä ei voitu lukea: { $error }

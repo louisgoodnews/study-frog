@@ -5,3 +5,7 @@ calendar-board-no-column = Нет столбца с названием { $name }
 calendar-board-bad-estimate = Оценка должна быть целым числом.
 calendar-reviews-undone = Перенос отменён.
 calendar-timetable-empty-title = название курса не может быть пустым
+calendar-mode-month = Месяц
+calendar-mode-week = Неделя
+calendar-mode-day = День
+calendar-reviews-past-day = Выберите сегодняшний или более поздний день.

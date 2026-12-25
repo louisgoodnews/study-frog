@@ -7,6 +7,7 @@ use studyfrog_agent::wiki::parse_proposal;
 
 pub use crate::agent_types::*;
 use crate::effect::Effect;
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::state::{Notice, NoticeKind, State};
 
 mod apply;
@@ -42,15 +43,17 @@ pub(crate) fn notice_in_place(state: &mut State, text: String) -> Vec<Effect> {
 }
 
 /// Returns the selected connection if the assistant may run, or the message that says what to set up first.
-pub(crate) fn need_provider(a: &AgentState) -> Result<Provider, String> {
-    let p = selected_provider(a).ok_or("Choose a connection first (the Connections tab).")?;
+pub(crate) fn need_provider(lang: &LangState, a: &AgentState) -> Result<Provider, String> {
+    let p =
+        selected_provider(a).ok_or_else(|| label(lang, "ui-agent-need-connection").into_owned())?;
     if a.folders.is_empty() {
-        return Err("Tick the stacks the assistant may read.".to_owned());
+        return Err(label(lang, "ui-agent-need-stacks").into_owned());
     }
     if !may_send(&p) {
-        return Err(format!(
-            "Allow sending text to {} on the Connections tab first.",
-            p.name
+        return Err(label_args(
+            lang,
+            "ui-agent-need-allow",
+            &[("name", &p.name)],
         ));
     }
     Ok(p)

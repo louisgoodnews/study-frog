@@ -44,3 +44,4 @@ reports-drill-busy = จบหรือหยุดรอบปัจจุบ�
 reports-compute-failed = ไม่สามารถคำนวณรายงานได้: { $error }
 reports-retention-updated = เปลี่ยนอัตราการคงจำที่ต้องการแล้ว กำลังคำนวณรายงานใหม่
 reports-retention-update-failed = ไม่สามารถเปลี่ยนอัตราการคงจำที่ต้องการได้: { $error }
+reports-csv-no-folder = ไม่ได้เลือกโฟลเดอร์ จึงไม่ได้เขียนรายงาน

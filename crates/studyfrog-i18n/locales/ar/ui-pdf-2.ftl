@@ -31,3 +31,4 @@ ui-pdf-extract-make-failed = تعذر إنشاء الملاحظة: { $error }
 ui-pdf-link-unsupported = لا يُفتح رابط من هذا النوع: { $uri }
 ui-pdf-marks-save-failed = تعذر حفظ الملاحظات: { $error }
 ui-pdf-search-failed = فشل البحث: { $error }
+ui-pdf-page-text-failed = تعذرت قراءة نص الصفحة { $page }: { $error }

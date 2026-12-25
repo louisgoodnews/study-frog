@@ -44,3 +44,4 @@ reports-drill-busy = Maliza au simamisha kipindi cha sasa kwanza.
 reports-compute-failed = Haikuweza kukokotoa ripoti: { $error }
 reports-retention-updated = Uhifadhi unaotakiwa umebadilishwa; ripoti zinakokotolewa tena.
 reports-retention-update-failed = Haikuweza kubadilisha uhifadhi unaotakiwa: { $error }
+reports-csv-no-folder = Hakuna folda iliyochaguliwa, kwa hivyo ripoti haikuandikwa.

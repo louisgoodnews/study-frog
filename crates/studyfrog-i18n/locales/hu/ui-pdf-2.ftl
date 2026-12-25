@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Nem sikerült létrehozni a jegyzetet: { $error }
 ui-pdf-link-unsupported = Az ilyen típusú hivatkozás nem nyitható meg: { $uri }
 ui-pdf-marks-save-failed = Nem sikerült menteni a jegyzeteket: { $error }
 ui-pdf-search-failed = A keresés sikertelen: { $error }
+ui-pdf-page-text-failed = A(z) { $page }. oldal szövege nem olvasható: { $error }

@@ -5,3 +5,7 @@ calendar-board-no-column = Нема колоне под називом { $name }
 calendar-board-bad-estimate = Процена мора бити цео број.
 calendar-reviews-undone = Премештање опозвано.
 calendar-timetable-empty-title = назив предмета не може бити празан
+calendar-mode-month = Месец
+calendar-mode-week = Недеља
+calendar-mode-day = Дан
+calendar-reviews-past-day = Изаберите данашњи или каснији дан.

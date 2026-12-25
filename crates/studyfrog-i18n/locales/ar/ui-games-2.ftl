@@ -117,3 +117,5 @@ games-match-save-failed = لم تُحفظ الجولة: { $error }
 games-sched-need-title = أدخل عنوان الاختبار.
 games-sched-bad-date = يجب أن يبدو التاريخ مثل 2026-12-20.
 games-sched-bad-weeks = يجب أن تكون أسابيع التحضير عددًا صحيحًا موجبًا.
+games-case-need-stack = حدّد رزمة في خطوة ماذا، أو افتح واحدة في المكتبة، ثم افتح دراسات حالتها.
+games-case-empty = لا تحتوي هذه الرزمة على دراسات حالة بعد.

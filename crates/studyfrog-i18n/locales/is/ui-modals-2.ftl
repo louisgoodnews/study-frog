@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Skrifaðu nafn kennarans fyrst.
 ui-modals-subjects-need-subject = Skrifaðu nafn námsgreinarinnar fyrst.
 ui-modals-transfer-need-stack-name = Nefndu nýja bunkann fyrst.
 ui-modals-transfer-imported = Flutt inn: { $created } búin til, { $replaced } skipt út, { $skipped } sleppt.
+ui-modals-backup-saved = Vistaði { $path } ({ $files }, { $kb } KB)

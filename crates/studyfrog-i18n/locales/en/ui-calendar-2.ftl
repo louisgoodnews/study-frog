@@ -5,3 +5,7 @@ calendar-board-no-column = No column named { $name }.
 calendar-board-bad-estimate = The estimate must be a whole number.
 calendar-reviews-undone = Move undone.
 calendar-timetable-empty-title = the course title cannot be empty
+calendar-mode-month = Month
+calendar-mode-week = Week
+calendar-mode-day = Day
+calendar-reviews-past-day = Choose today or a later day.

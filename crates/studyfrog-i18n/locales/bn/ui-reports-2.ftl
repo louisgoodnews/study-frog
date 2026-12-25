@@ -44,3 +44,4 @@ reports-drill-busy = প্রথমে বর্তমান সেশন শ�
 reports-compute-failed = প্রতিবেদন গণনা করা যায়নি: { $error }
 reports-retention-updated = কাঙ্ক্ষিত স্মৃতিধারণ পরিবর্তন করা হয়েছে; প্রতিবেদন পুনরায় গণনা করা হচ্ছে।
 reports-retention-update-failed = কাঙ্ক্ষিত স্মৃতিধারণ পরিবর্তন করা যায়নি: { $error }
+reports-csv-no-folder = কোনো ফোল্ডার নির্বাচন করা হয়নি, তাই প্রতিবেদনটি লেখা হয়নি।

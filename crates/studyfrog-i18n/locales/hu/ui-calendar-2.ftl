@@ -5,3 +5,7 @@ calendar-board-no-column = Nincs { $name } nevű oszlop.
 calendar-board-bad-estimate = A becslésnek egész számnak kell lennie.
 calendar-reviews-undone = Áthelyezés visszavonva.
 calendar-timetable-empty-title = a kurzus címe nem lehet üres
+calendar-mode-month = Hónap
+calendar-mode-week = Hét
+calendar-mode-day = Nap
+calendar-reviews-past-day = Válassza a mai vagy egy későbbi napot.

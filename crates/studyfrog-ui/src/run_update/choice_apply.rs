@@ -9,6 +9,7 @@ use super::awaiting_reveal;
 use super::choice::{ChoiceMsg, pending_block};
 use super::engine::act_in_place;
 use crate::effect::{Effect, EffectRehearsal};
+use crate::model::ui_language::{label, label_args};
 use crate::run_state::AnswerEffect;
 use crate::run_state::choice::{
     ChoiceSelection, can_submit, chosen_count, from_indices, pick, picked_for,
@@ -22,10 +23,10 @@ pub(crate) fn apply(state: &mut State, msg: ChoiceMsg) -> Vec<Effect> {
     };
     let (uid, block) = match pending_block(run) {
         Some((uid, block)) => (uid, block.clone()),
-        None => return reject("a choice message arrived with no choice item"),
+        None => return reject(&label(&state.lang, "ui-misc-choice-no-item")),
     };
     if !awaiting_reveal(run) {
-        return reject("the choice is already answered");
+        return reject(&label(&state.lang, "ui-misc-choice-already-answered"));
     }
     let multiple = is_multiple(&block);
     let len = block.options.len();
@@ -41,13 +42,20 @@ pub(crate) fn apply(state: &mut State, msg: ChoiceMsg) -> Vec<Effect> {
         ChoiceMsg::Set(indices) => {
             let Some(next) = from_indices(len, &indices).filter(|_| multiple || indices.len() <= 1)
             else {
-                return reject("the chosen options do not fit the item");
+                return reject(&label(&state.lang, "ui-misc-choice-bad-options"));
             };
             store(state, uid, next, len);
             Vec::new()
         }
         ChoiceMsg::Submit => submit(state, uid, &block, &current),
-        ChoiceMsg::Pick(n) => reject(&format!("option {} is not on the card", n + 1)),
+        ChoiceMsg::Pick(n) => {
+            let num = (n + 1).to_string();
+            reject(&label_args(
+                &state.lang,
+                "ui-misc-choice-bad-option-num",
+                &[("number", &num)],
+            ))
+        }
     }
 }
 
@@ -61,7 +69,7 @@ fn reject(why: &str) -> Vec<Effect> {
 /// Grade the selection and send it through the typed-answer path; the service then records it.
 fn submit(state: &mut State, uid: Uid, block: &ChoiceBlock, picked: &[bool]) -> Vec<Effect> {
     if !can_submit(picked) {
-        return reject("submit requested with nothing chosen");
+        return reject(&label(&state.lang, "ui-misc-choice-nothing-chosen"));
     }
     let key = ChoiceKey {
         options: block.options.iter().map(|o| o.text.clone()).collect(),

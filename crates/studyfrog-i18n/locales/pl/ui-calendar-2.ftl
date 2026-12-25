@@ -5,3 +5,7 @@ calendar-board-no-column = Brak kolumny o nazwie { $name }.
 calendar-board-bad-estimate = Szacunek musi być liczbą całkowitą.
 calendar-reviews-undone = Cofnięto przeniesienie.
 calendar-timetable-empty-title = tytuł kursu nie może być pusty
+calendar-mode-month = Miesiąc
+calendar-mode-week = Tydzień
+calendar-mode-day = Dzień
+calendar-reviews-past-day = Wybierz dzisiejszy lub późniejszy dzień.

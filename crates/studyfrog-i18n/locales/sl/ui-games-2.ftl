@@ -109,3 +109,5 @@ games-match-save-failed = Krog ni bil shranjen: { $error }
 games-sched-need-title = Vnesite naslov izpita.
 games-sched-bad-date = Datum mora izgledati kot 2026-12-20.
 games-sched-bad-weeks = Tedni priprav morajo biti pozitivno celo število.
+games-case-need-stack = Označite komplet v koraku Kaj ali ga odprite v knjižnici, nato pa njegove študije primerov.
+games-case-empty = Ta komplet še nima študij primerov.

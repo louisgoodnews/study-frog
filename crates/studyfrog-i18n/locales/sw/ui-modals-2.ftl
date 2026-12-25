@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Andika jina la mwalimu kwanza.
 ui-modals-subjects-need-subject = Andika jina la somo kwanza.
 ui-modals-transfer-need-stack-name = Lipe jina rundo jipya kwanza.
 ui-modals-transfer-imported = Imeletwa: { $created } imeundwa, { $replaced } imebadilishwa, { $skipped } imeachwa.
+ui-modals-backup-saved = Imehifadhiwa { $path } ({ $files }, { $kb } KB)

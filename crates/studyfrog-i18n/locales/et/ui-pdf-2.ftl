@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Märget ei saanud luua: { $error }
 ui-pdf-link-unsupported = Seda tüüpi linki ei avata: { $uri }
 ui-pdf-marks-save-failed = Märkmeid ei saanud salvestada: { $error }
 ui-pdf-search-failed = Otsing ebaõnnestus: { $error }
+ui-pdf-page-text-failed = Lehekülje { $page } teksti ei saanud lugeda: { $error }

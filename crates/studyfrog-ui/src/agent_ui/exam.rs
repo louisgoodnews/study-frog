@@ -8,10 +8,11 @@ pub(super) fn apply(state: &mut State, msg: AgentMsg) -> Vec<Effect> {
         AgentMsg::ExamCount(t) => with_in_place(state, |a| AgentState { exam_count: t, ..a }),
         AgentMsg::ExamPrepared(Err(e)) => fail_in_place(state, e),
         // The non-empty lists go to the chat in `update`, so only an empty list reaches this arm.
-        AgentMsg::ExamPrepared(_) => fail_in_place(
-            state,
-            "The chosen stacks have no cards or questions to ask.".to_owned(),
-        ),
+        AgentMsg::ExamPrepared(_) => {
+            let msg = crate::model::ui_language::label(&state.lang, "ui-agent-exam-empty-stacks")
+                .into_owned();
+            fail_in_place(state, msg)
+        }
         AgentMsg::ExamInput(t) => with_in_place(state, |a| AgentState {
             exam: ExamState { input: t, ..a.exam },
             ..a

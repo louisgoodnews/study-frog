@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Белешку није могуће направи
 ui-pdf-link-unsupported = Веза ове врсте се не отвара: { $uri }
 ui-pdf-marks-save-failed = Белешке није могуће сачувати: { $error }
 ui-pdf-search-failed = Претрага није успела: { $error }
+ui-pdf-page-text-failed = Није могуће прочитати текст странице { $page }: { $error }

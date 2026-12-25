@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Type the teacher's name first.
 ui-modals-subjects-need-subject = Type the subject's name first.
 ui-modals-transfer-need-stack-name = Name the new stack first.
 ui-modals-transfer-imported = Imported: { $created } created, { $replaced } replaced, { $skipped } left out.
+ui-modals-backup-saved = Saved { $path } ({ $files }, { $kb } KB)

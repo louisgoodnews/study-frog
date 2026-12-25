@@ -5,3 +5,7 @@ calendar-board-no-column = Geen kolom met de naam { $name }.
 calendar-board-bad-estimate = De schatting moet een geheel getal zijn.
 calendar-reviews-undone = Verplaatsing ongedaan gemaakt.
 calendar-timetable-empty-title = de cursustitel mag niet leeg zijn
+calendar-mode-month = Maand
+calendar-mode-week = Week
+calendar-mode-day = Dag
+calendar-reviews-past-day = Kies vandaag of een latere dag.

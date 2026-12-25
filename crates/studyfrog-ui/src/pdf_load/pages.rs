@@ -5,6 +5,7 @@ use std::sync::Arc;
 use studyfrog_pdf::render::Pixels;
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::pdf_cache::trim;
 use crate::pdf_types::{PageKey, PdfEffect, PdfView, is_thumb};
 use crate::pdf_ui::{fail, set_view};
@@ -82,9 +83,14 @@ pub(crate) fn text_loaded(
             );
             Vec::new()
         }
-        Err(e) => fail(
-            state,
-            format!("Could not read the text of page {}: {e}", page + 1),
-        ),
+        Err(e) => {
+            let page_num = (page + 1).to_string();
+            let msg = label_args(
+                &state.lang,
+                "ui-pdf-page-text-failed",
+                &[("page", &page_num), ("error", &e)],
+            );
+            fail(state, msg)
+        }
     }
 }

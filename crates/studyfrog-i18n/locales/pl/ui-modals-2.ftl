@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Najpierw wpisz imię i nazwisko nauczyciela.
 ui-modals-subjects-need-subject = Najpierw wpisz nazwę przedmiotu.
 ui-modals-transfer-need-stack-name = Najpierw nazwij nową talię.
 ui-modals-transfer-imported = Zaimportowano: { $created } utworzono, { $replaced } zastąpiono, { $skipped } pominięto.
+ui-modals-backup-saved = Zapisano { $path } ({ $files }, { $kb } KB)

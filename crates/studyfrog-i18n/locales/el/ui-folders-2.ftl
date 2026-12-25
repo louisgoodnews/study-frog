@@ -8,3 +8,6 @@ library-bulk-undo-failed = Δεν ήταν δυνατή η αναίρεση: { $
 library-bulk-filter-save-failed = Δεν ήταν δυνατή η αποθήκευση του φίλτρου: { $error }
 library-bulk-filter-not-saved = Δεν αποθηκεύτηκε: { $error }.
 library-load-failed = Δεν ήταν δυνατή η ανάγνωση της βιβλιοθήκης: { $error }
+library-search-query-too-complex = Αυτό το ερώτημα υπερβαίνει όσα μπορούν να δείξουν τα πεδία, οπότε διατηρούν τις παλιές τους τιμές.
+folders-kind-folder = Φάκελος
+folders-kind-image = Εικόνα

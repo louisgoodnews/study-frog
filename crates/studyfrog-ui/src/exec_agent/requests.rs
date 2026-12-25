@@ -7,6 +7,7 @@ use super::{agent, dir};
 use crate::agent_types::{AgentMsg, ChatPurpose};
 use crate::exec::Worker;
 use crate::msg::Msg;
+use crate::view::help::tr;
 
 /// What a wiki request over these stacks would send.
 pub fn prepare_wiki(w: &Worker, folders: &[String], pdf: Option<&(String, usize, usize)>) -> Msg {
@@ -14,7 +15,7 @@ pub fn prepare_wiki(w: &Worker, folders: &[String], pdf: Option<&(String, usize,
         Some(s) => wiki_context_with_pdf(s, folders, pdf.map(|(p, a, b)| (p.as_str(), *a, *b)))
             .map(Box::new)
             .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(tr("ui-exec-no-vault")),
     };
     agent(AgentMsg::WikiPrepared(result))
 }
@@ -36,8 +37,8 @@ pub fn chat(
             };
             ask(transport, &provider, ctx, &system, &messages)
         }
-        (None, _) => Err("This build cannot reach the network.".to_owned()),
-        (_, None) => Err("there is no config folder".to_owned()),
+        (None, _) => Err(tr("ui-exec-no-network")),
+        (_, None) => Err(tr("ui-exec-no-config-dir")),
     };
     if let Some(asked) = tool_request(&reply, (&provider, &system, &messages), &purpose) {
         return asked;

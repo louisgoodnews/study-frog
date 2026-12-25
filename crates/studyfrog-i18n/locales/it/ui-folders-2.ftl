@@ -8,3 +8,6 @@ library-bulk-undo-failed = Impossibile annullare: { $error }
 library-bulk-filter-save-failed = Impossibile salvare il filtro: { $error }
 library-bulk-filter-not-saved = Non salvato: { $error }.
 library-load-failed = Impossibile leggere la libreria: { $error }
+library-search-query-too-complex = La query supera ciò che i campi possono mostrare, quindi mantengono i valori precedenti.
+folders-kind-folder = Cartella
+folders-kind-image = Immagine

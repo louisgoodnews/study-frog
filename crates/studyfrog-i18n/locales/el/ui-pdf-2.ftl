@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Δεν ήταν δυνατή η δημιουργί�
 ui-pdf-link-unsupported = Σύνδεσμος αυτού του είδους δεν ανοίγεται: { $uri }
 ui-pdf-marks-save-failed = Δεν ήταν δυνατή η αποθήκευση των σημειώσεων: { $error }
 ui-pdf-search-failed = Η αναζήτηση απέτυχε: { $error }
+ui-pdf-page-text-failed = Δεν ήταν δυνατή η ανάγνωση του κειμένου της σελίδας { $page }: { $error }

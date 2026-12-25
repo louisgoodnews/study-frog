@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Önce öğretmenin adını yazın.
 ui-modals-subjects-need-subject = Önce dersin adını yazın.
 ui-modals-transfer-need-stack-name = Önce yeni desteye bir ad verin.
 ui-modals-transfer-imported = İçe aktarıldı: { $created } oluşturuldu, { $replaced } değiştirildi, { $skipped } atlandı.
+ui-modals-backup-saved = { $path } kaydedildi ({ $files }, { $kb } KB)

@@ -44,3 +44,4 @@ reports-drill-busy = Ljúktu við eða stöðvaðu núverandi lotu fyrst.
 reports-compute-failed = Ekki tókst að reikna út skýrslurnar: { $error }
 reports-retention-updated = Æskilegu minnishlutfalli var breytt; skýrslurnar eru reiknaðar á ný.
 reports-retention-update-failed = Ekki tókst að breyta æskilegu minnishlutfalli: { $error }
+reports-csv-no-folder = Engin mappa var valin, svo skýrslan var ekki skrifuð.

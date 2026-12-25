@@ -109,3 +109,5 @@ games-match-save-failed = Kolo nebylo uloženo: { $error }
 games-sched-need-title = Zadejte název zkoušky.
 games-sched-bad-date = Datum musí vypadat jako 2026-12-20.
 games-sched-bad-weeks = Týdny přípravy musí být kladné celé číslo.
+games-case-need-stack = Zaškrtněte balíček v kroku Co nebo jeden otevřete v knihovně a pak jeho případové studie.
+games-case-empty = Tento balíček zatím nemá žádné případové studie.

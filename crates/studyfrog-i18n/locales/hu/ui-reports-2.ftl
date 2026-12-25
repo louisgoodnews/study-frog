@@ -44,3 +44,4 @@ reports-drill-busy = Előbb fejezd be vagy állítsd le az aktuális menetet.
 reports-compute-failed = Nem sikerült kiszámítani a jelentéseket: { $error }
 reports-retention-updated = A kívánt megmaradás megváltozott; a jelentések újraszámítása folyamatban.
 reports-retention-update-failed = Nem sikerült módosítani a kívánt megmaradást: { $error }
+reports-csv-no-folder = Nem lett mappa kiválasztva, ezért a jelentés nem íródott ki.

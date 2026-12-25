@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Kirjoita ensin opettajan nimi.
 ui-modals-subjects-need-subject = Kirjoita ensin oppiaineen nimi.
 ui-modals-transfer-need-stack-name = Nimeä uusi pakka ensin.
 ui-modals-transfer-imported = Tuotu: { $created } luotu, { $replaced } korvattu, { $skipped } jätetty pois.
+ui-modals-backup-saved = Tallennettu { $path } ({ $files }, { $kb } kt)

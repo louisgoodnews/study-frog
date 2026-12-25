@@ -13,6 +13,7 @@ use studyfrog_store::app_config::{
 use crate::exec::Worker;
 use crate::msg::Msg;
 use crate::profile_ui::ProfileMsg;
+use crate::view::help::{tr, tr_args};
 
 /// The profiles, then the settings of the one in use: what the application needs at start-up.
 pub fn startup(w: &mut Worker) -> Vec<Msg> {
@@ -56,13 +57,13 @@ fn changed(result: Result<(Profiles, AppSettings), String>) -> Msg {
 /// Use `name`: remember it as the current profile and read its settings.
 pub fn switch(w: &mut Worker, name: &str) -> Msg {
     let Some(root) = w.root_config.clone() else {
-        return changed(Err("there is no config folder".to_owned()));
+        return changed(Err(tr("ui-exec-no-config-dir")));
     };
     let result = read_profiles(&root)
         .map_err(|e| e.to_string())
         .and_then(|p| {
             if !p.names.iter().any(|n| n == name) {
-                return Err(format!("there is no profile called \"{name}\""));
+                return Err(tr_args("ui-exec-profile-missing", &[("name", name)]));
             }
             let next = Profiles {
                 current: name.to_owned(),
@@ -80,7 +81,7 @@ pub fn switch(w: &mut Worker, name: &str) -> Msg {
 /// Add a profile with default settings and switch to it.
 pub fn create(w: &mut Worker, name: &str) -> Msg {
     let Some(root) = w.root_config.clone() else {
-        return changed(Err("there is no config folder".to_owned()));
+        return changed(Err(tr("ui-exec-no-config-dir")));
     };
     let result = read_profiles(&root)
         .map_err(|e| e.to_string())
@@ -114,13 +115,13 @@ pub fn create(w: &mut Worker, name: &str) -> Msg {
 /// Remove a profile (never the default one or the one in use) with its settings and keys.
 pub fn delete(w: &mut Worker, name: &str) -> Msg {
     let Some(root) = w.root_config.clone() else {
-        return changed(Err("there is no config folder".to_owned()));
+        return changed(Err(tr("ui-exec-no-config-dir")));
     };
     let result = read_profiles(&root)
         .map_err(|e| e.to_string())
         .and_then(|mut p| {
             if name == studyfrog_config::profiles::DEFAULT_PROFILE || name == p.current {
-                return Err("the default profile and the one in use cannot be deleted".to_owned());
+                return Err(tr("ui-exec-profile-delete-protected"));
             }
             p.names.retain(|n| n != name);
             let dir = profile_dir(&root, name);

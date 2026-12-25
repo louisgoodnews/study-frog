@@ -3,6 +3,8 @@
 
 use studyfrog_graph::canvas::{CanvasEdge, CanvasEdgeDir, CanvasNode, CanvasNodeKind};
 
+use crate::view::help::tr;
+
 use super::types::{CanvasMsg, CanvasState, CanvasStatus};
 
 /// Width of a note box on the canvas.
@@ -65,7 +67,7 @@ fn add_note(canvas: &mut CanvasState) -> bool {
         width: NOTE_WIDTH,
         height: NOTE_HEIGHT,
         color: None,
-        label: Some("New note".to_owned()),
+        label: Some(tr("ui-editor-canvas-new-note-label")),
     });
     canvas.selected_node = Some(id);
     canvas.dirty = true;

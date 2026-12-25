@@ -44,3 +44,4 @@ reports-drill-busy = Сначала завершите или остановит
 reports-compute-failed = Не удалось рассчитать отчёты: { $error }
 reports-retention-updated = Желаемая запоминаемость изменена; отчёты пересчитываются.
 reports-retention-update-failed = Не удалось изменить желаемую запоминаемость: { $error }
+reports-csv-no-folder = Папка не выбрана, поэтому отчёт не был записан.

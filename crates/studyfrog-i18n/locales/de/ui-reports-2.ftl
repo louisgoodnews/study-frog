@@ -44,3 +44,4 @@ reports-drill-busy = Beende oder stoppe zuerst den aktuellen Durchlauf.
 reports-compute-failed = Berichte konnten nicht berechnet werden: { $error }
 reports-retention-updated = Die gewünschte Behaltensrate wurde geändert; die Berichte werden neu berechnet.
 reports-retention-update-failed = Die gewünschte Behaltensrate konnte nicht geändert werden: { $error }
+reports-csv-no-folder = Es wurde kein Ordner gewählt, daher wurde der Bericht nicht geschrieben.

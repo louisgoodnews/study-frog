@@ -6,10 +6,12 @@ use studyfrog_service::prompts::{PROMPTS, prompt_with, run_message};
 use super::types::{Attachment, MAX_TURNS, PromptRun, turns};
 use crate::agent_types::{ChatPurpose, selected_provider};
 use crate::effect::{Effect, EffectAssistant};
+use crate::model::ui_language::{label, label_args};
 use crate::state::State;
 
 /// The request that asks the assistant to stop asking and write the file.
-pub(super) const WRITE_NOW: &str = "Write the file now with what you have, as the CSV block in one code block.";
+pub(super) const WRITE_NOW: &str =
+    "Write the file now with what you have, as the CSV block in one code block.";
 
 /// The system prompt that every prompt run sends with its messages.
 const SYSTEM: &str = "You are a careful assistant that follows the user's instructions exactly.";
@@ -26,7 +28,8 @@ pub(super) fn prepared(state: &mut State, file: Attachment) -> Vec<Effect> {
         .iter()
         .find(|p| Some(p.id) == state.prompt_run.prompt)
     else {
-        failed(state, "Choose a prompt first.");
+        let msg = label(&state.lang, "ui-agent-prompt-need-prompt").into_owned();
+        failed(state, msg);
         return Vec::new();
     };
     let picks = crate::prompts_ui::pick_refs(&state.prompts_view.picks);
@@ -48,13 +51,15 @@ pub(super) fn send(state: &mut State) -> Vec<Effect> {
         return Vec::new();
     };
     let Some(provider) = selected_provider(&state.agent) else {
-        failed(state, "Choose a connection first (the Connections tab).");
+        let msg = label(&state.lang, "ui-agent-need-connection").into_owned();
+        failed(state, msg);
         return Vec::new();
     };
     if !may_send(&provider) {
-        let why = format!(
-            "Allow sending text to {} on the Connections tab first.",
-            provider.name
+        let why = label_args(
+            &state.lang,
+            "ui-agent-need-allow",
+            &[("name", &provider.name)],
         );
         failed(state, why);
         return Vec::new();
@@ -90,7 +95,8 @@ pub(super) fn replied(state: &mut State, result: Result<String, String>) -> Vec<
 pub(super) fn answer(state: &mut State) -> Vec<Effect> {
     let text = state.prompt_run.draft.trim().to_owned();
     if text.is_empty() {
-        failed(state, "Write an answer first.");
+        let msg = label(&state.lang, "ui-agent-prompt-need-answer").into_owned();
+        failed(state, msg);
         return Vec::new();
     }
     follow_up(state, text)
@@ -103,15 +109,17 @@ pub(super) fn write_now(state: &mut State) -> Vec<Effect> {
 
 /// Append a message to the conversation as it would be sent, if the turn limit allows it.
 fn follow_up(state: &mut State, text: String) -> Vec<Effect> {
+    if state.prompt_run.convo.is_empty() {
+        let msg = label(&state.lang, "ui-agent-prompt-need-run").into_owned();
+        failed(state, msg);
+        return Vec::new();
+    }
+    if turns(&state.prompt_run) >= MAX_TURNS {
+        let msg = label(&state.lang, "ui-agent-prompt-turn-limit").into_owned();
+        failed(state, msg);
+        return Vec::new();
+    }
     let run: &mut PromptRun = &mut state.prompt_run;
-    if run.convo.is_empty() {
-        failed(state, "Run a prompt first.");
-        return Vec::new();
-    }
-    if turns(run) >= MAX_TURNS {
-        failed(state, "The limit of answers is reached: write the file now.");
-        return Vec::new();
-    }
     let mut messages = run.convo.clone();
     messages.push(Message {
         role: Role::User,

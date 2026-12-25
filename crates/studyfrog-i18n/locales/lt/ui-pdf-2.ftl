@@ -28,3 +28,4 @@ ui-pdf-extract-make-failed = Nepavyko sukurti užrašo: { $error }
 ui-pdf-link-unsupported = Tokio tipo nuoroda neatidaroma: { $uri }
 ui-pdf-marks-save-failed = Nepavyko išsaugoti pastabų: { $error }
 ui-pdf-search-failed = Paieška nepavyko: { $error }
+ui-pdf-page-text-failed = Nepavyko nuskaityti { $page } puslapio teksto: { $error }

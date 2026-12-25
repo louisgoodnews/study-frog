@@ -54,6 +54,8 @@ macro_rules! language {
                 "\n",
                 include_str!(concat!("../locales/", $tag, "/ui-agent-2.ftl")),
                 "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-agent-3.ftl")),
+                "\n",
                 include_str!(concat!("../locales/", $tag, "/ui-reports.ftl")),
                 "\n",
                 include_str!(concat!("../locales/", $tag, "/ui-reports-2.ftl")),
@@ -71,6 +73,8 @@ macro_rules! language {
                 include_str!(concat!("../locales/", $tag, "/ui-misc.ftl")),
                 "\n",
                 include_str!(concat!("../locales/", $tag, "/ui-misc-2.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-exec.ftl")),
                 "\n",
             ),
         )

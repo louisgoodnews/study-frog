@@ -44,3 +44,4 @@ reports-drill-busy = پہلے موجودہ دور ختم کریں یا روکی�
 reports-compute-failed = رپورٹس کا حساب نہیں لگایا جا سکا: { $error }
 reports-retention-updated = مطلوبہ برقراری تبدیل کر دی گئی؛ رپورٹس دوبارہ حساب کی جا رہی ہیں۔
 reports-retention-update-failed = مطلوبہ برقراری تبدیل نہیں ہو سکی: { $error }
+reports-csv-no-folder = کوئی فولڈر منتخب نہیں کیا گیا، اس لیے رپورٹ نہیں لکھی گئی۔

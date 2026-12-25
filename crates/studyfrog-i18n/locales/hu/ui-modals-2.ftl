@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Előbb írd be a tanár nevét.
 ui-modals-subjects-need-subject = Előbb írd be a tantárgy nevét.
 ui-modals-transfer-need-stack-name = Előbb nevezd el az új paklit.
 ui-modals-transfer-imported = Importálva: { $created } létrehozva, { $replaced } lecserélve, { $skipped } kihagyva.
+ui-modals-backup-saved = Mentve: { $path } ({ $files }, { $kb } KB)

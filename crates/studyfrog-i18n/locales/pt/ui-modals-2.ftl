@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Escreve primeiro o nome do professor.
 ui-modals-subjects-need-subject = Escreve primeiro o nome da disciplina.
 ui-modals-transfer-need-stack-name = Dá primeiro um nome ao novo baralho.
 ui-modals-transfer-imported = Importado: { $created } criados, { $replaced } substituídos, { $skipped } deixados de fora.
+ui-modals-backup-saved = Guardado { $path } ({ $files }, { $kb } KB)

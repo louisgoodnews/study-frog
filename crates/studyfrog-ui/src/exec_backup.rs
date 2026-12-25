@@ -8,6 +8,7 @@ use studyfrog_service::restore::{read_manifest, restore_backup};
 use crate::backup_ui::{BackupMsg, Chosen};
 use crate::exec::Worker;
 use crate::msg::Msg;
+use crate::view::help::{tr, tr_args, tr_count_args};
 
 /// The application version from the package metadata, recorded in each backup archive.
 const VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -23,7 +24,7 @@ pub fn backup(w: &Worker, include_keys: bool, now_ns: i64) -> Msg {
         return Msg::Backup(BackupMsg::Done(
             w.session
                 .as_ref()
-                .map_or_else(|| Err("no vault is open".to_owned()), |_| Ok(None)),
+                .map_or_else(|| Err(tr("ui-exec-no-vault")), |_| Ok(None)),
         ));
     };
     let opts = BackupOptions {
@@ -34,11 +35,17 @@ pub fn backup(w: &Worker, include_keys: bool, now_ns: i64) -> Msg {
     };
     let result = create_backup(session, &dest, opts)
         .map(|r| {
-            Some(format!(
-                "Saved {} ({} files, {} KB)",
-                r.path.display(),
-                r.manifest.files,
-                r.archive_bytes / 1024
+            let path = r.path.display().to_string();
+            let files = tr_count_args(
+                "folders-count-files",
+                "n",
+                usize::try_from(r.manifest.files).unwrap_or(usize::MAX),
+                &[],
+            );
+            let kb = (r.archive_bytes / 1024).to_string();
+            Some(tr_args(
+                "ui-modals-backup-saved",
+                &[("path", &path), ("files", &files), ("kb", &kb)],
             ))
         })
         .map_err(|e| e.to_string());

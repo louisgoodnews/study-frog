@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Haikuweza kuunda dokezo: { $error }
 ui-pdf-link-unsupported = Kiungo cha aina hii hakifunguliwi: { $uri }
 ui-pdf-marks-save-failed = Haikuweza kuhifadhi madokezo: { $error }
 ui-pdf-search-failed = Utafutaji umeshindikana: { $error }
+ui-pdf-page-text-failed = Haikuweza kusoma maandishi ya ukurasa wa { $page }: { $error }

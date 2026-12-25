@@ -107,3 +107,5 @@ games-match-save-failed = 라운드가 저장되지 않았습니다: { $error }
 games-sched-need-title = 시험 제목을 입력하세요.
 games-sched-bad-date = 날짜는 2026-12-20 형식이어야 합니다.
 games-sched-bad-weeks = 준비 주 수는 양의 정수여야 합니다.
+games-case-need-stack = 무엇 단계에서 덱을 체크하거나 라이브러리에서 연 다음 사례 연구를 여세요.
+games-case-empty = 이 덱에는 아직 사례 연구가 없습니다.

@@ -64,12 +64,12 @@ pub const ENTRIES: &[KeyEntry] = &[
     ),
     entry("ui-pdf-export-default-stem", "PDF Export", "ui-pdf"),
     entry("ui-pdf-export-toast-title", "PDF exported", "ui-pdf"),
+    entry("ui-pdf-export-toast-detail", "Saved to { $path }", "ui-pdf"),
     entry(
-        "ui-pdf-export-toast-detail",
-        "Saved to { $path }",
+        "ui-pdf-export-failed",
+        "Export failed: { $error }",
         "ui-pdf",
     ),
-    entry("ui-pdf-export-failed", "Export failed: { $error }", "ui-pdf"),
     entry(
         "ui-pdf-export-need-dest",
         "Choose a destination file name.",
@@ -105,5 +105,9 @@ pub const ENTRIES: &[KeyEntry] = &[
         "Could not save the notes: { $error }",
         "ui-pdf",
     ),
-    entry("ui-pdf-search-failed", "Search failed: { $error }", "ui-pdf"),
+    entry(
+        "ui-pdf-search-failed",
+        "Search failed: { $error }",
+        "ui-pdf",
+    ),
 ];

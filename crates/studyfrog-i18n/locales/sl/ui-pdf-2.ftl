@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Zapiska ni bilo mogoče ustvariti: { $error }
 ui-pdf-link-unsupported = Povezava te vrste se ne odpre: { $uri }
 ui-pdf-marks-save-failed = Zapiskov ni bilo mogoče shraniti: { $error }
 ui-pdf-search-failed = Iskanje ni uspelo: { $error }
+ui-pdf-page-text-failed = Besedila strani { $page } ni bilo mogoče prebrati: { $error }

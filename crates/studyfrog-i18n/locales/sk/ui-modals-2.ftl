@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Najprv napíšte meno učiteľa.
 ui-modals-subjects-need-subject = Najprv napíšte názov predmetu.
 ui-modals-transfer-need-stack-name = Najprv pomenujte nový balík.
 ui-modals-transfer-imported = Importované: { $created } vytvorených, { $replaced } nahradených, { $skipped } vynechaných.
+ui-modals-backup-saved = Uložené { $path } ({ $files }, { $kb } KB)

@@ -73,7 +73,7 @@ pub(super) fn apply(state: &mut State, msg: AgentMsg) -> Vec<Effect> {
 
 /// Starts a wiki proposal when the connection and the stacks allow it.
 fn prepare_wiki(state: &mut State) -> Vec<Effect> {
-    match need_provider(&state.agent) {
+    match need_provider(&state.lang, &state.agent) {
         Err(e) => fail_in_place(state, e),
         Ok(_) => {
             let folders = state.agent.folders.clone();
@@ -104,6 +104,10 @@ fn apply_proposal(state: &mut State) -> Vec<Effect> {
             with_in_place(state, |a| AgentState { busy: true, ..a });
             vec![Effect::Assistant(EffectAssistant::ApplyChanges(changes))]
         }
-        None => fail_in_place(state, "Accept at least one change first.".to_owned()),
+        None => {
+            let msg = crate::model::ui_language::label(&state.lang, "ui-agent-wiki-accept-one")
+                .into_owned();
+            fail_in_place(state, msg)
+        }
     }
 }

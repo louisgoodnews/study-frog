@@ -3,12 +3,13 @@
 use studyfrog_core::plan::DifficultyRange;
 
 use crate::setup_form::SetupForm;
+use crate::view::help::{tr, tr_args};
 
 /// Parses the trimmed text as a number, or reports that the named value must be a number.
 pub(crate) fn number<T: std::str::FromStr>(text: &str, what: &str) -> Result<T, String> {
     text.trim()
         .parse()
-        .map_err(|_| format!("{what} must be a number"))
+        .map_err(|_| tr_args("setup-val-must-be-number", &[("what", what)]))
 }
 
 /// Reads the optional limit from the form: nothing when blank, an error when it is zero or not a number, otherwise the number.
@@ -16,8 +17,8 @@ pub(crate) fn limit(f: &SetupForm) -> Result<Option<u32>, String> {
     if f.limit.trim().is_empty() {
         return Ok(None);
     }
-    match number::<u32>(&f.limit, "the limit")? {
-        0 => Err("the limit must be at least 1".to_owned()),
+    match number::<u32>(&f.limit, &tr("setup-val-field-limit"))? {
+        0 => Err(tr("setup-val-limit-min")),
         n => Ok(Some(n)),
     }
 }
@@ -27,9 +28,9 @@ pub fn familiarity_bound(f: &SetupForm) -> Result<Option<f32>, String> {
     if !f.fam_on {
         return Ok(None);
     }
-    let percent = number::<f32>(&f.fam_below, "the familiarity")?;
+    let percent = number::<f32>(&f.fam_below, &tr("setup-val-field-familiarity"))?;
     if !(1.0..=100.0).contains(&percent) {
-        return Err("familiarity runs from 1 to 100 percent".to_owned());
+        return Err(tr("setup-val-fam-range"));
     }
     Ok(Some(percent / 100.0))
 }
@@ -40,11 +41,11 @@ pub fn difficulty(f: &SetupForm) -> Result<Option<DifficultyRange>, String> {
         return Ok(None);
     }
     let (min, max): (f32, f32) = (
-        number(&f.diff_min, "the lowest difficulty")?,
-        number(&f.diff_max, "the highest difficulty")?,
+        number(&f.diff_min, &tr("setup-val-field-diff-min"))?,
+        number(&f.diff_max, &tr("setup-val-field-diff-max"))?,
     );
     if !(1.0..=10.0).contains(&min) || !(1.0..=10.0).contains(&max) || min > max {
-        return Err("difficulty runs from 1 to 10, lowest first".to_owned());
+        return Err(tr("setup-val-diff-range"));
     }
     Ok(Some(DifficultyRange { min, max }))
 }

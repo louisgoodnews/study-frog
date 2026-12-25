@@ -109,3 +109,5 @@ games-match-save-failed = La manche n'a pas été enregistrée : { $error }
 games-sched-need-title = Saisissez un titre d'examen.
 games-sched-bad-date = La date doit ressembler à 2026-12-20.
 games-sched-bad-weeks = Les semaines de préparation doivent être un entier positif.
+games-case-need-stack = Cochez une pile à l'étape Quoi, ou ouvrez-en une dans la bibliothèque, puis ses études de cas.
+games-case-empty = Cette pile ne contient pas encore d'études de cas.

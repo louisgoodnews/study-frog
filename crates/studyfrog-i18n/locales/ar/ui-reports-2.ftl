@@ -44,3 +44,4 @@ reports-drill-busy = أنهِ أو أوقف التشغيل الحالي أولا
 reports-compute-failed = تعذر حساب التقارير: { $error }
 reports-retention-updated = تم تغيير الاستبقاء المطلوب؛ تجري إعادة حساب التقارير.
 reports-retention-update-failed = تعذر تغيير الاستبقاء المطلوب: { $error }
+reports-csv-no-folder = لم يُختر أي مجلد، لذا لم يُكتب التقرير.

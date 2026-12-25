@@ -44,3 +44,4 @@ reports-drill-busy = Tapusin o itigil muna ang kasalukuyang pagtakbo.
 reports-compute-failed = Hindi makalkula ang mga ulat: { $error }
 reports-retention-updated = Binago ang ninanais na pagpapanatili; muling kinakalkula ang mga ulat.
 reports-retention-update-failed = Hindi mabago ang ninanais na pagpapanatili: { $error }
+reports-csv-no-folder = Walang napiling folder, kaya hindi naisulat ang ulat.

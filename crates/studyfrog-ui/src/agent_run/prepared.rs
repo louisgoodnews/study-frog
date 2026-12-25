@@ -88,12 +88,11 @@ pub(crate) fn start_exam(state: &mut State) -> Vec<Effect> {
         .ok()
         .filter(|n| (1..=50).contains(n));
     let Some(count) = count else {
-        return fail_in_place(
-            state,
-            "The number of questions is between 1 and 50.".to_owned(),
-        );
+        let msg =
+            crate::model::ui_language::label(&state.lang, "ui-agent-exam-bad-count").into_owned();
+        return fail_in_place(state, msg);
     };
-    match need_provider(&state.agent) {
+    match need_provider(&state.lang, &state.agent) {
         Err(e) => fail_in_place(state, e),
         Ok(_) => {
             let folders = state.agent.folders.clone();

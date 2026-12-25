@@ -44,3 +44,4 @@ reports-drill-busy = Rond eerst de huidige sessie af of stop deze.
 reports-compute-failed = Kon de rapporten niet berekenen: { $error }
 reports-retention-updated = De gewenste retentie is gewijzigd; de rapporten worden opnieuw berekend.
 reports-retention-update-failed = Kon de gewenste retentie niet wijzigen: { $error }
+reports-csv-no-folder = Er is geen map gekozen, dus het rapport is niet geschreven.

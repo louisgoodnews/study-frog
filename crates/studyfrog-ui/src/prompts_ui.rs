@@ -5,6 +5,7 @@ use studyfrog_service::prompts::{PROMPTS, PromptSource, prompt_of};
 use studyfrog_service::prompts_meta::{PromptCategory, category_of};
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::state::{Notice, NoticeKind, State};
 
 /// Which half of the Prompts screen shows: the library of prompts, or the Builder canvas of a prompt graph (DEC-0110 Q6).
@@ -88,9 +89,10 @@ pub enum PromptsEffect {
     ReadGraph(String),
 }
 
-/// Shows a notice of the given kind with the text.
-fn say(state: &mut State, kind: NoticeKind, text: String) {
+/// Shows a notice of the given kind with the text and returns no effects.
+fn say(state: &mut State, kind: NoticeKind, text: String) -> Vec<Effect> {
     state.notice = Some(Notice { kind, text });
+    Vec::new()
 }
 
 /// Handle the Prompts tab. The run steps call the run module; every other message is applied by [`apply`].
@@ -133,18 +135,16 @@ fn apply(state: &mut State, msg: PromptsMsg) -> Vec<Effect> {
             Vec::new()
         }
         PromptsMsg::Run(_) | PromptsMsg::Edit(_) => Vec::new(), // handled by update, which calls the module
-        PromptsMsg::Saved(Ok(Some(text))) => {
-            say(state, NoticeKind::Info, text);
-            Vec::new()
-        }
+        PromptsMsg::Saved(Ok(Some(text))) => say(state, NoticeKind::Info, text),
         PromptsMsg::Saved(Ok(None)) => Vec::new(),
-        PromptsMsg::Saved(Err(e)) => {
-            say(
-                state,
-                NoticeKind::Error,
-                format!("Could not save the prompts: {e}"),
-            );
-            Vec::new()
-        }
+        PromptsMsg::Saved(Err(e)) => say(
+            state,
+            NoticeKind::Error,
+            label_args(
+                &state.lang,
+                "ui-agent-prompts-save-failed",
+                &[("error", &e)],
+            ),
+        ),
     }
 }

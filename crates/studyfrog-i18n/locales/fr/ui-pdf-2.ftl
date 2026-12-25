@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Impossible de créer la note : { $error }
 ui-pdf-link-unsupported = Un lien de ce type n'est pas ouvert : { $uri }
 ui-pdf-marks-save-failed = Impossible d'enregistrer les notes : { $error }
 ui-pdf-search-failed = Échec de la recherche : { $error }
+ui-pdf-page-text-failed = Impossible de lire le texte de la page { $page } : { $error }

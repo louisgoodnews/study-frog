@@ -5,3 +5,7 @@ calendar-board-no-column = { $name }이라는 이름의 열이 없습니다.
 calendar-board-bad-estimate = 예상치는 정수여야 합니다.
 calendar-reviews-undone = 이동을 실행 취소했습니다.
 calendar-timetable-empty-title = 과목 제목은 비워 둘 수 없습니다
+calendar-mode-month = 월
+calendar-mode-week = 주
+calendar-mode-day = 일
+calendar-reviews-past-day = 오늘 또는 그 이후 날짜를 선택하세요.

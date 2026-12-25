@@ -5,3 +5,7 @@ calendar-board-no-column = { $name } نام کا کوئی کالم نہیں ہے
 calendar-board-bad-estimate = تخمینہ ایک پورا عدد ہونا چاہیے۔
 calendar-reviews-undone = منتقلی واپس کر دی گئی۔
 calendar-timetable-empty-title = کورس کا عنوان خالی نہیں ہو سکتا
+calendar-mode-month = مہینہ
+calendar-mode-week = ہفتہ
+calendar-mode-day = دن
+calendar-reviews-past-day = آج یا بعد کا دن منتخب کریں۔

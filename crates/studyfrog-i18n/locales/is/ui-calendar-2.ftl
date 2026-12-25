@@ -5,3 +5,7 @@ calendar-board-no-column = Enginn dálkur sem heitir { $name }.
 calendar-board-bad-estimate = Áætlunin verður að vera heiltala.
 calendar-reviews-undone = Færsla afturkölluð.
 calendar-timetable-empty-title = heiti áfanga má ekki vera tómt
+calendar-mode-month = Mánuður
+calendar-mode-week = Vika
+calendar-mode-day = Dagur
+calendar-reviews-past-day = Veldu daginn í dag eða síðari dag.

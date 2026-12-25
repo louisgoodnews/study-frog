@@ -109,3 +109,5 @@ games-match-save-failed = Vooru ei salvestatud: { $error }
 games-sched-need-title = Sisestage eksami pealkiri.
 games-sched-bad-date = Kuupäev peab välja nägema nagu 2026-12-20.
 games-sched-bad-weeks = Ettevalmistusnädalate arv peab olema positiivne täisarv.
+games-case-need-stack = Märkige pakk sammus Mida või avage üks teegis, seejärel selle juhtumianalüüsid.
+games-case-empty = Selles pakis pole veel juhtumianalüüse.

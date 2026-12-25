@@ -5,8 +5,10 @@ use studyfrog_rehearsal::case_study::CaseStudyItem;
 
 use super::{CaseUi, with_case};
 use crate::effect::{Effect, EffectBrowse};
+use crate::model::ui_language::label;
 use crate::setup::stack_source::{StackSource, stack_source};
 use crate::state::State;
+use crate::view::help::tr;
 
 /// Opens the view for the selected stack and asks for its cases, or says why there are none.
 pub(super) fn open(state: &mut State) -> Vec<Effect> {
@@ -15,10 +17,7 @@ pub(super) fn open(state: &mut State) -> Vec<Effect> {
         StackSource::Inbox => None,
         StackSource::Nothing => {
             let cs = CaseUi {
-                error: Some(
-                    "Tick a stack in the What step, or open one in the library, then its case studies."
-                        .to_owned(),
-                ),
+                error: Some(label(&state.lang, "games-case-need-stack").into_owned()),
                 ..CaseUi::default()
             };
             with_case(state, Some(cs));
@@ -44,7 +43,7 @@ pub(super) fn loaded(cs: CaseUi, result: Result<Vec<(Uid, CaseStudyItem)>, Strin
         },
         Ok(cases) if cases.is_empty() => CaseUi {
             loading: false,
-            error: Some("This stack has no case studies yet.".to_owned()),
+            error: Some(tr("games-case-empty")),
             ..cs
         },
         Ok(cases) => {

@@ -20,12 +20,10 @@ pub(super) fn open_selection(state: &mut State) -> Vec<Effect> {
         .filter(|id| view.ink.iter().any(|s| s.id == *id && s.page == page))
         .collect();
     if ids.is_empty() {
-        let msg = if state.lang.catalogue.is_some() {
-            label(&state.lang, "pdf-ink-no-selection").into_owned()
-        } else {
-            "Select one or more strokes first.".to_owned()
-        };
-        return fail(state, msg);
+        return fail(
+            state,
+            label(&state.lang, "pdf-ink-no-selection").into_owned(),
+        );
     }
     let strokes = view.ink.clone();
     if let Some(v) = state.pdf.as_mut() {

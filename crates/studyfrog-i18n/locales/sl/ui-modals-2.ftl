@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Najprej vpišite ime učitelja.
 ui-modals-subjects-need-subject = Najprej vpišite ime predmeta.
 ui-modals-transfer-need-stack-name = Najprej poimenujte nov komplet.
 ui-modals-transfer-imported = Uvoženo: { $created } ustvarjenih, { $replaced } zamenjanih, { $skipped } izpuščenih.
+ui-modals-backup-saved = Shranjeno { $path } ({ $files }, { $kb } KB)

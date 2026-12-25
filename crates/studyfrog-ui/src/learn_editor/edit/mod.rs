@@ -11,6 +11,7 @@ use studyfrog_rehearsal::learn_graph::{check, reason};
 use studyfrog_service::learn_mode_store::Layout;
 
 use crate::learn_editor::LearnEditor;
+use crate::view::help::tr;
 
 pub(crate) use dispatch::apply;
 pub use nodes::pos_of;
@@ -19,7 +20,7 @@ pub use nodes::pos_of;
 fn refresh(e: &mut LearnEditor) {
     let mut reasons = Vec::new();
     if e.graph.name.trim().is_empty() {
-        reasons.push("give the mode a name".to_owned());
+        reasons.push(tr("ui-editor-learn-need-name"));
     }
     reasons.extend(check(&e.graph).iter().map(reason));
     e.reasons = reasons;

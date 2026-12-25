@@ -44,3 +44,4 @@ reports-drill-busy = Tamatkan atau hentikan larian semasa dahulu.
 reports-compute-failed = Tidak dapat mengira laporan: { $error }
 reports-retention-updated = Pengekalan yang diingini telah ditukar; laporan sedang dikira semula.
 reports-retention-update-failed = Tidak dapat menukar pengekalan yang diingini: { $error }
+reports-csv-no-folder = Tiada folder dipilih, jadi laporan tidak ditulis.

@@ -14,12 +14,12 @@ pub enum Zoom {
     Quarters,
 }
 
-/// The zooms in the order of the buttons, with their names.
+/// The zooms in the order of the buttons, with their Fluent label keys.
 pub const ZOOMS: [(Zoom, &str); 4] = [
-    (Zoom::Today, "Today"),
-    (Zoom::Weeks, "Weeks"),
-    (Zoom::Months, "Months"),
-    (Zoom::Quarters, "Quarters"),
+    (Zoom::Today, "ui-items-roadmap-today"),
+    (Zoom::Weeks, "ui-items-roadmap-zoom-weeks"),
+    (Zoom::Months, "ui-items-roadmap-zoom-months"),
+    (Zoom::Quarters, "ui-items-roadmap-zoom-quarters"),
 ];
 
 /// Pixels per day.

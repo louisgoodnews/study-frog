@@ -5,3 +5,7 @@ calendar-board-no-column = { $name } という名前の列はありません。
 calendar-board-bad-estimate = 見積もりは整数である必要があります。
 calendar-reviews-undone = 移動を元に戻しました。
 calendar-timetable-empty-title = 科目名は空にできません
+calendar-mode-month = 月
+calendar-mode-week = 週
+calendar-mode-day = 日
+calendar-reviews-past-day = 今日以降の日付を選択してください。

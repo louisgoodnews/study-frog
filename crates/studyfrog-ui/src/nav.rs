@@ -8,6 +8,8 @@ use crate::effect::EffectVault;
 use crate::msg::MsgVault;
 
 use crate::effect::Effect;
+use crate::history::localized_screen_title;
+use crate::model::ui_language::label_args;
 use crate::state::{Screen, State};
 
 /// The effects of entering `screen`, applied in place. The effects that read the screen being left are computed
@@ -74,7 +76,10 @@ fn screen_effects(state: &mut State, screen: Screen) -> Vec<Effect> {
 /// Why `screen` cannot be entered now, or `None` when it can. Every screen but Welcome and Help needs an open vault.
 pub fn refusal(state: &State, screen: Screen) -> Option<String> {
     let open = screen == Screen::Welcome || screen == Screen::Help || state.vault.is_some();
-    (!open).then(|| format!("the {screen:?} screen needs an open vault"))
+    (!open).then(|| {
+        let name = localized_screen_title(&state.lang, screen);
+        label_args(&state.lang, "ui-misc-nav-need-vault", &[("screen", &name)])
+    })
 }
 
 /// Go to `screen` if allowed, asking for whatever data it shows, applied in place. Leaving with unsaved

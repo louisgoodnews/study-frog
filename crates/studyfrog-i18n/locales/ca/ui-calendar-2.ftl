@@ -5,3 +5,7 @@ calendar-board-no-column = Cap columna s'anomena { $name }.
 calendar-board-bad-estimate = L'estimació ha de ser un nombre enter.
 calendar-reviews-undone = Moviment desfet.
 calendar-timetable-empty-title = el títol del curs no pot ser buit
+calendar-mode-month = Mes
+calendar-mode-week = Setmana
+calendar-mode-day = Dia
+calendar-reviews-past-day = Trieu avui o un dia posterior.

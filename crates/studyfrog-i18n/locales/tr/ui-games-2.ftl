@@ -109,3 +109,5 @@ games-match-save-failed = Tur kaydedilmedi: { $error }
 games-sched-need-title = Bir sınav başlığı girin.
 games-sched-bad-date = Tarih 2026-12-20 gibi görünmelidir.
 games-sched-bad-weeks = Hazırlık haftaları pozitif bir tam sayı olmalıdır.
+games-case-need-stack = Ne adımında bir deste işaretleyin veya kitaplıkta bir tane açın, ardından vaka çalışmalarını açın.
+games-case-empty = Bu destede henüz vaka çalışması yok.

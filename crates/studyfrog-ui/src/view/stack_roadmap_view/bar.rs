@@ -39,9 +39,10 @@ pub(super) fn describe(lang: &LangState, r: &RoadRow) -> String {
 pub(super) fn zoom_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         ui.label(label(&state.lang, "ui-items-roadmap-zoom"));
-        for (z, label) in ZOOMS {
+        for (z, zoom_key) in ZOOMS {
+            let zoom_label = label(&state.lang, zoom_key);
             if ui
-                .selectable_label(state.library.stack_view.zoom == z, label)
+                .selectable_label(state.library.stack_view.zoom == z, zoom_label.as_ref())
                 .clicked()
             {
                 out.push(Msg::Library(LibraryMsg::Stack(StackViewMsg::Zoom(z))));

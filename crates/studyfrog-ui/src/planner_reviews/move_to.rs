@@ -2,6 +2,7 @@
 
 use super::{ReviewEffect, items_of, notice};
 use crate::effect::Effect;
+use crate::model::ui_language::label;
 use crate::state::{NoticeKind, State};
 use studyfrog_core::civil::date_to_days;
 use studyfrog_core::uid::Uid;
@@ -14,7 +15,7 @@ pub(super) fn move_to(state: &mut State, stack: Option<Uid>, from: i64, to: i64)
         notice(
             state,
             NoticeKind::Error,
-            "Choose today or a later day.".to_owned(),
+            label(&state.lang, "calendar-reviews-past-day").into_owned(),
         );
         return Vec::new();
     }

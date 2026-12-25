@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = নোট তৈরি করা যায়নি
 ui-pdf-link-unsupported = এই ধরনের লিংক খোলা হয় না: { $uri }
 ui-pdf-marks-save-failed = নোটগুলো সংরক্ষণ করা যায়নি: { $error }
 ui-pdf-search-failed = অনুসন্ধান ব্যর্থ হয়েছে: { $error }
+ui-pdf-page-text-failed = পৃষ্ঠা { $page }-এর লেখা পড়া যায়নি: { $error }

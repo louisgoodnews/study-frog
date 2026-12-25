@@ -44,3 +44,4 @@ reports-drill-busy = 请先完成或停止当前练习。
 reports-compute-failed = 无法计算报告：{ $error }
 reports-retention-updated = 目标记忆保留率已更改；正在重新计算报告。
 reports-retention-update-failed = 无法更改目标记忆保留率：{ $error }
+reports-csv-no-folder = 未选择任何文件夹，因此未写入报告。

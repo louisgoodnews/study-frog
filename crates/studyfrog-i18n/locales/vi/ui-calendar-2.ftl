@@ -5,3 +5,7 @@ calendar-board-no-column = Không có cột nào tên là { $name }.
 calendar-board-bad-estimate = Ước tính phải là một số nguyên.
 calendar-reviews-undone = Đã hoàn tác di chuyển.
 calendar-timetable-empty-title = tên môn học không thể để trống
+calendar-mode-month = Tháng
+calendar-mode-week = Tuần
+calendar-mode-day = Ngày
+calendar-reviews-past-day = Hãy chọn hôm nay hoặc một ngày sau đó.

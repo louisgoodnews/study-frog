@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Nu s-a putut crea notița: { $error }
 ui-pdf-link-unsupported = Un link de acest tip nu este deschis: { $uri }
 ui-pdf-marks-save-failed = Nu s-au putut salva notițele: { $error }
 ui-pdf-search-failed = Căutarea a eșuat: { $error }
+ui-pdf-page-text-failed = Nu s-a putut citi textul paginii { $page }: { $error }

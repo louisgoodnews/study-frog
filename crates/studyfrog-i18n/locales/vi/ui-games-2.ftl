@@ -107,3 +107,5 @@ games-match-save-failed = Vòng chơi chưa được lưu: { $error }
 games-sched-need-title = Nhập tiêu đề bài thi.
 games-sched-bad-date = Ngày phải có dạng 2026-12-20.
 games-sched-bad-weeks = Số tuần chuẩn bị phải là một số nguyên dương.
+games-case-need-stack = Đánh dấu một bộ thẻ ở bước Học gì, hoặc mở một bộ trong thư viện rồi mở các nghiên cứu tình huống của nó.
+games-case-empty = Bộ thẻ này chưa có nghiên cứu tình huống nào.

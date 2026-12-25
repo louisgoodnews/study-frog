@@ -26,3 +26,4 @@ ui-pdf-extract-make-failed = 無法建立筆記：{ $error }
 ui-pdf-link-unsupported = 不會開啟此類型的連結：{ $uri }
 ui-pdf-marks-save-failed = 無法儲存註記：{ $error }
 ui-pdf-search-failed = 搜尋失敗：{ $error }
+ui-pdf-page-text-failed = 無法讀取第 { $page } 頁的文字：{ $error }

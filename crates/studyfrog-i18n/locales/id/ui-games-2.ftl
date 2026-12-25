@@ -107,3 +107,5 @@ games-match-save-failed = Ronde tidak tersimpan: { $error }
 games-sched-need-title = Masukkan judul ujian.
 games-sched-bad-date = Tanggal harus terlihat seperti 2026-12-20.
 games-sched-bad-weeks = Minggu persiapan harus berupa bilangan bulat positif.
+games-case-need-stack = Centang tumpukan di langkah Apa, atau buka satu di pustaka, lalu buka studi kasusnya.
+games-case-empty = Tumpukan ini belum memiliki studi kasus.

@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Kunde inte skapa anteckningen: { $error }
 ui-pdf-link-unsupported = En länk av den här typen öppnas inte: { $uri }
 ui-pdf-marks-save-failed = Kunde inte spara anteckningarna: { $error }
 ui-pdf-search-failed = Sökningen misslyckades: { $error }
+ui-pdf-page-text-failed = Kunde inte läsa texten på sida { $page }: { $error }

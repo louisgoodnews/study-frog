@@ -26,3 +26,4 @@ ui-pdf-extract-make-failed = 노트를 만들 수 없습니다: { $error }
 ui-pdf-link-unsupported = 이 종류의 링크는 열리지 않습니다: { $uri }
 ui-pdf-marks-save-failed = 메모를 저장할 수 없습니다: { $error }
 ui-pdf-search-failed = 검색에 실패했습니다: { $error }
+ui-pdf-page-text-failed = { $page }페이지의 텍스트를 읽을 수 없습니다: { $error }

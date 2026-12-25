@@ -5,3 +5,7 @@ calendar-board-no-column = { $name } नाम का कोई कॉलम न
 calendar-board-bad-estimate = अनुमान एक पूर्ण संख्या होनी चाहिए।
 calendar-reviews-undone = स्थानांतरण पूर्ववत किया गया।
 calendar-timetable-empty-title = पाठ्यक्रम का शीर्षक खाली नहीं हो सकता
+calendar-mode-month = महीना
+calendar-mode-week = सप्ताह
+calendar-mode-day = दिन
+calendar-reviews-past-day = आज या कोई बाद का दिन चुनें।

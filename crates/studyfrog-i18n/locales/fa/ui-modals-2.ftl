@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = ابتدا نام معلم را تایپ کن�
 ui-modals-subjects-need-subject = ابتدا نام درس را تایپ کنید.
 ui-modals-transfer-need-stack-name = ابتدا دسته جدید را نام‌گذاری کنید.
 ui-modals-transfer-imported = درون‌برد شد: { $created } ساخته شد، { $replaced } جایگزین شد، { $skipped } کنار گذاشته شد.
+ui-modals-backup-saved = { $path } ذخیره شد ({ $files }، { $kb } کیلوبایت)

@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Nie udało się utworzyć notatki: { $error }
 ui-pdf-link-unsupported = Odnośnik tego typu nie jest otwierany: { $uri }
 ui-pdf-marks-save-failed = Nie udało się zapisać notatek: { $error }
 ui-pdf-search-failed = Wyszukiwanie nie powiodło się: { $error }
+ui-pdf-page-text-failed = Nie udało się odczytać tekstu ze strony { $page }: { $error }

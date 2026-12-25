@@ -44,3 +44,4 @@ reports-drill-busy = Finish or stop the current run first.
 reports-compute-failed = Could not compute the reports: { $error }
 reports-retention-updated = The desired retention was changed; the reports are computed again.
 reports-retention-update-failed = Could not change the desired retention: { $error }
+reports-csv-no-folder = No folder was chosen, so the report was not written.

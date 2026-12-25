@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Бележката не можа да се създ
 ui-pdf-link-unsupported = Връзка от този вид не се отваря: { $uri }
 ui-pdf-marks-save-failed = Бележките не можаха да се запазят: { $error }
 ui-pdf-search-failed = Търсенето не успя: { $error }
+ui-pdf-page-text-failed = Текстът на страница { $page } не можа да се прочете: { $error }

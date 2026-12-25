@@ -109,3 +109,5 @@ games-match-save-failed = دور ذخیره نشد: { $error }
 games-sched-need-title = عنوان آزمون را وارد کنید.
 games-sched-bad-date = تاریخ باید شبیه 2026-12-20 باشد.
 games-sched-bad-weeks = هفته‌های آمادگی باید یک عدد صحیح مثبت باشد.
+games-case-need-stack = یک دسته را در گام «چه» تیک بزنید یا یکی را در کتابخانه باز کنید و سپس مطالعه‌های موردی آن را ببینید.
+games-case-empty = این دسته هنوز مطالعه موردی ندارد.

@@ -5,6 +5,7 @@ use studyfrog_agent::provider::{Message, Provider, Role};
 use studyfrog_service::agent::{Ask, ask};
 
 use crate::exec::Worker;
+use crate::view::help::tr;
 
 /// Sends the system and user text to the provider and returns the reply, or why it failed.
 pub(super) fn model_call(
@@ -15,7 +16,7 @@ pub(super) fn model_call(
     user: &str,
 ) -> Result<String, String> {
     let (Some(transport), Some(config_dir)) = (w.transport, w.config_dir.clone()) else {
-        return Err("the model cannot be reached from this build".to_owned());
+        return Err(tr("ui-exec-no-model-transport"));
     };
     let log = w.state_dir.clone();
     let ctx = Ask {

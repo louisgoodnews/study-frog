@@ -109,3 +109,5 @@ games-match-save-failed = Runden ble ikke lagret: { $error }
 games-sched-need-title = Skriv inn en eksamenstittel.
 games-sched-bad-date = Datoen må se ut som 2026-12-20.
 games-sched-bad-weeks = Forberedelsesuker må være et positivt heltall.
+games-case-need-stack = Kryss av for en bunke i Hva-steget, eller åpne én i biblioteket, og deretter casestudiene.
+games-case-empty = Denne bunken har ingen casestudier ennå.

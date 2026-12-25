@@ -109,3 +109,5 @@ games-match-save-failed = De ronde is niet opgeslagen: { $error }
 games-sched-need-title = Voer een examentitel in.
 games-sched-bad-date = Datum moet eruitzien als 2026-12-20.
 games-sched-bad-weeks = Voorbereidingsweken moet een positief geheel getal zijn.
+games-case-need-stack = Vink in de stap Wat een stapel aan of open er een in de bibliotheek, en open daarna de casussen.
+games-case-empty = Deze stapel heeft nog geen casussen.

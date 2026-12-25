@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = הקלידו תחילה את שם המורה.
 ui-modals-subjects-need-subject = הקלידו תחילה את שם המקצוע.
 ui-modals-transfer-need-stack-name = תנו שם לחפיסה החדשה תחילה.
 ui-modals-transfer-imported = יובאו: { $created } נוצרו, { $replaced } הוחלפו, { $skipped } הושארו בחוץ.
+ui-modals-backup-saved = נשמר { $path } ({ $files }, { $kb } KB)

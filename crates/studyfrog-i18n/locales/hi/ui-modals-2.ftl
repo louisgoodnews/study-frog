@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = पहले शिक्षक का ना�
 ui-modals-subjects-need-subject = पहले विषय का नाम टाइप करें।
 ui-modals-transfer-need-stack-name = पहले नए स्टैक को नाम दें।
 ui-modals-transfer-imported = आयातित: { $created } बनाए गए, { $replaced } बदले गए, { $skipped } छोड़े गए।
+ui-modals-backup-saved = { $path } सहेजा गया ({ $files }, { $kb } KB)

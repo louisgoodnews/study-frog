@@ -1,6 +1,11 @@
 //! The tabs of a stack page and the one remembered for each stack. Pure.
 
+use std::collections::HashSet;
+use std::sync::{Mutex, OnceLock};
+
 use studyfrog_core::settings::{AppSettings, MAX_STACK_TABS};
+
+use crate::view::help::tr;
 
 /// A tab of the stack page.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -25,24 +30,54 @@ pub enum StackTab {
     Goals,
 }
 
-/// The tabs in the order shown, with their stored key and name.
+/// The tabs in the order shown, with their stored key and Fluent label key.
 pub const TABS: [(StackTab, &str, &str); 9] = [
-    (StackTab::Summary, "summary", "Summary"),
-    (StackTab::List, "list", "List"),
-    (StackTab::Backlog, "backlog", "Backlog"),
-    (StackTab::Roadmap, "roadmap", "Roadmap"),
-    (StackTab::Board, "board", "Board"),
-    (StackTab::Calendar, "calendar", "Calendar"),
-    (StackTab::Reports, "reports", "Reports"),
-    (StackTab::Substacks, "substacks", "Sub-stacks"),
-    (StackTab::Goals, "goals", "Goals"),
+    (StackTab::Summary, "summary", "wizard-step-summary"),
+    (StackTab::List, "list", "folders-view-list"),
+    (StackTab::Backlog, "backlog", "ui-items-tab-backlog"),
+    (StackTab::Roadmap, "roadmap", "ui-items-tab-roadmap"),
+    (StackTab::Board, "board", "shell-burger-board-title"),
+    (
+        StackTab::Calendar,
+        "calendar",
+        "shell-burger-calendar-title",
+    ),
+    (StackTab::Reports, "reports", "shell-burger-reports-title"),
+    (
+        StackTab::Substacks,
+        "substacks",
+        "ui-items-summary-substacks",
+    ),
+    (StackTab::Goals, "goals", "ui-items-goals-editor-label"),
 ];
+
+/// Interns a dynamically translated label into a bounded static cache (capped at 256 entries).
+fn intern_static(text: String) -> &'static str {
+    static CACHE: OnceLock<Mutex<HashSet<&'static str>>> = OnceLock::new();
+    let lock = CACHE.get_or_init(|| Mutex::new(HashSet::new()));
+    let mut set = lock.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(&existing) = set.get(text.as_str()) {
+        return existing;
+    }
+    if set.len() < 256 {
+        let leaked: &'static str = Box::leak(text.into_boxed_str());
+        set.insert(leaked);
+        return leaked;
+    }
+    ""
+}
 
 /// The name of a tab.
 pub fn tab_label(t: StackTab) -> &'static str {
-    TABS.iter()
+    let key = TABS
+        .iter()
         .find(|(x, _, _)| *x == t)
-        .map_or("", |(_, _, l)| l)
+        .map_or("", |(_, _, k)| k);
+    if key.is_empty() {
+        ""
+    } else {
+        intern_static(tr(key))
+    }
 }
 
 /// The tab remembered for the stack at `folder`, else Summary.

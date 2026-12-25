@@ -5,3 +5,7 @@ calendar-board-no-column = Veergu nimega { $name } ei ole.
 calendar-board-bad-estimate = Hinnang peab olema täisarv.
 calendar-reviews-undone = Teisaldamine võeti tagasi.
 calendar-timetable-empty-title = kursuse pealkiri ei saa olla tühi
+calendar-mode-month = Kuu
+calendar-mode-week = Nädal
+calendar-mode-day = Päev
+calendar-reviews-past-day = Valige tänane või hilisem päev.

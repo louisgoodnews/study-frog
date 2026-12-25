@@ -44,3 +44,4 @@ reports-drill-busy = Прво довршите или зауставите тр�
 reports-compute-failed = Извештаје није могуће израчунати: { $error }
 reports-retention-updated = Жељено памћење је промењено; извештаји се поново рачунају.
 reports-retention-update-failed = Жељено памћење није могуће променити: { $error }
+reports-csv-no-folder = Није изабрана ниједна фасцикла, па извештај није записан.

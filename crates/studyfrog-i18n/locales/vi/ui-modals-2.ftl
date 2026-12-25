@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Hãy nhập tên giáo viên trước.
 ui-modals-subjects-need-subject = Hãy nhập tên môn học trước.
 ui-modals-transfer-need-stack-name = Hãy đặt tên cho bộ thẻ mới trước.
 ui-modals-transfer-imported = Đã nhập: { $created } được tạo, { $replaced } được thay thế, { $skipped } được bỏ qua.
+ui-modals-backup-saved = Đã lưu { $path } ({ $files }, { $kb } KB)

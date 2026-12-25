@@ -7,6 +7,7 @@ use studyfrog_service::progress_prompt::INSTRUCTIONS;
 use crate::agent_types::{AgentState, ChatPurpose, selected_provider};
 use crate::agent_ui::{fail_in_place, with_in_place};
 use crate::effect::{Effect, EffectAssistant};
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::state::State;
 
 /// The progress analysis: the copyable prompt, the model's report and what went wrong or was left out.
@@ -47,14 +48,13 @@ pub fn request(state: &mut State) -> Vec<Effect> {
 }
 
 /// The reason no model can write the report, if one cannot.
-fn no_model_reason(a: &AgentState) -> Option<String> {
+fn no_model_reason(lang: &LangState, a: &AgentState) -> Option<String> {
     match selected_provider(a) {
-        None => Some(
-            "No model is connected, so the report is not written here. Copy the prompt into any AI chat, or connect a model on the Connections tab.".to_owned(),
-        ),
-        Some(p) if !may_send(&p) => Some(format!(
-            "Sending text to {} is not allowed yet. Allow it on the Connections tab, or copy the prompt into any AI chat.",
-            p.name
+        None => Some(label(lang, "ui-agent-progress-no-model").into_owned()),
+        Some(p) if !may_send(&p) => Some(label_args(
+            lang,
+            "ui-agent-progress-not-allowed",
+            &[("name", &p.name)],
         )),
         Some(_) => None,
     }
@@ -72,7 +72,7 @@ pub fn built(state: &mut State, result: Result<String, String>) -> Vec<Effect> {
             });
         }
     };
-    if let Some(reason) = no_model_reason(&state.agent) {
+    if let Some(reason) = no_model_reason(&state.lang, &state.agent) {
         return set(state, |_| ProgressUi {
             prompt: Some(prompt),
             notice: Some(reason),
@@ -80,7 +80,8 @@ pub fn built(state: &mut State, result: Result<String, String>) -> Vec<Effect> {
         });
     }
     let Some(provider) = selected_provider(&state.agent) else {
-        return fail_in_place(state, "No model selected.".to_owned());
+        let msg = label(&state.lang, "ui-agent-no-model-selected").into_owned();
+        return fail_in_place(state, msg);
     };
     let messages = vec![Message {
         role: Role::User,

@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = ساختن یادداشت ممکن نشد: { $error
 ui-pdf-link-unsupported = پیوندی از این نوع باز نمی‌شود: { $uri }
 ui-pdf-marks-save-failed = ذخیره یادداشت‌ها ممکن نشد: { $error }
 ui-pdf-search-failed = جستجو ناموفق بود: { $error }
+ui-pdf-page-text-failed = خواندن متن صفحه { $page } ممکن نشد: { $error }

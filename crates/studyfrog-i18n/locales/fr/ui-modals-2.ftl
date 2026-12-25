@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Saisissez d'abord le nom de l'enseignant.
 ui-modals-subjects-need-subject = Saisissez d'abord le nom de la matière.
 ui-modals-transfer-need-stack-name = Nommez d'abord la nouvelle pile.
 ui-modals-transfer-imported = Importé : { $created } créés, { $replaced } remplacés, { $skipped } laissés de côté.
+ui-modals-backup-saved = { $path } enregistré ({ $files }, { $kb } Ko)

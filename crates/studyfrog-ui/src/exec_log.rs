@@ -4,6 +4,7 @@ use studyfrog_service::logging::{LogEntry, LogLevel, MAX_LOG_BYTES, log_append};
 
 use crate::exec::Worker;
 use crate::state::NoticeKind;
+use crate::view::help::tr;
 
 /// Add a notice to the application log. A worker without a log directory, or a log that cannot be
 /// written, is ignored: logging must never get in the way of the work.
@@ -45,8 +46,8 @@ pub(crate) fn log_worker(
 /// Show the logs folder in the system's file manager through the host's opener.
 pub(crate) fn open_logs(w: &Worker) -> Vec<crate::msg::Msg> {
     let result = match (&w.state_dir, w.opener) {
-        (None, _) => Err("no logs folder is known".to_owned()),
-        (Some(_), None) => Err("this build cannot start a file manager".to_owned()),
+        (None, _) => Err(tr("ui-exec-no-logs-dir")),
+        (Some(_), None) => Err(tr("ui-exec-no-file-manager")),
         (Some(dir), Some(open)) => std::fs::create_dir_all(dir)
             .map_err(|e| format!("{}: {e}", dir.display()))
             .and_then(|()| open(dir))

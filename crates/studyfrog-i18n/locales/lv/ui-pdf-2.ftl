@@ -28,3 +28,4 @@ ui-pdf-extract-make-failed = Nevarēja izveidot piezīmi: { $error }
 ui-pdf-link-unsupported = Šāda veida saite netiek atvērta: { $uri }
 ui-pdf-marks-save-failed = Nevarēja saglabāt piezīmes: { $error }
 ui-pdf-search-failed = Meklēšana neizdevās: { $error }
+ui-pdf-page-text-failed = Nevarēja nolasīt { $page }. lapas tekstu: { $error }

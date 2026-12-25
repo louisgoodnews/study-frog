@@ -8,3 +8,6 @@ library-bulk-undo-failed = Не можа да се отмени: { $error }
 library-bulk-filter-save-failed = Филтърът не можа да се запази: { $error }
 library-bulk-filter-not-saved = Не е запазено: { $error }.
 library-load-failed = Библиотеката не можа да се прочете: { $error }
+library-search-query-too-complex = Тази заявка надхвърля възможностите на полетата, затова те запазват старите си стойности.
+folders-kind-folder = Папка
+folders-kind-image = Изображение

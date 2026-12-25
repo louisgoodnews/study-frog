@@ -5,3 +5,7 @@ calendar-board-no-column = 没有名为 { $name } 的列。
 calendar-board-bad-estimate = 预估值必须是整数。
 calendar-reviews-undone = 移动已撤销。
 calendar-timetable-empty-title = 课程标题不能为空
+calendar-mode-month = 月
+calendar-mode-week = 周
+calendar-mode-day = 日
+calendar-reviews-past-day = 请选择今天或之后的日期。

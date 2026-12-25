@@ -109,3 +109,5 @@ games-match-save-failed = No s'ha desat la ronda: { $error }
 games-sched-need-title = Introdueix un títol d'examen.
 games-sched-bad-date = La data ha de tenir l'aspecte de 2026-12-20.
 games-sched-bad-weeks = Les setmanes de preparació han de ser un enter positiu.
+games-case-need-stack = Marqueu una pila al pas Què, o obriu-ne una a la biblioteca, i després els seus casos d'estudi.
+games-case-empty = Aquesta pila encara no té casos d'estudi.

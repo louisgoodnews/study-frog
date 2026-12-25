@@ -9,6 +9,7 @@ use studyfrog_service::agent::Connections;
 use crate::agent_types::{AgentState, ConnForm, FormEdit};
 use crate::agent_ui::{fail_in_place, with_in_place};
 use crate::effect::Effect;
+use crate::model::ui_language::label;
 use crate::state::State;
 
 /// Replaces the connection list after a load; keeps the selected connection if it still exists, otherwise picks the first one.
@@ -73,7 +74,8 @@ pub(crate) fn add_connection(state: &mut State) -> Vec<Effect> {
         && f.key.trim().is_empty()
         && p.protocol != studyfrog_agent::provider::Protocol::Ollama
     {
-        return fail_in_place(state, "A remote connection needs an API key.".to_owned());
+        let msg = label(&state.lang, "ui-agent-conn-need-key").into_owned();
+        return fail_in_place(state, msg);
     }
     let key = Some(f.key.trim().to_owned()).filter(|k| !k.is_empty());
     with_in_place(state, |a| AgentState { error: None, ..a });

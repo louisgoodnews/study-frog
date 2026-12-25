@@ -44,3 +44,4 @@ reports-drill-busy = Finalizează sau oprește mai întâi runda curentă.
 reports-compute-failed = Nu s-au putut calcula rapoartele: { $error }
 reports-retention-updated = Retenția dorită a fost modificată; rapoartele se recalculează.
 reports-retention-update-failed = Nu s-a putut modifica retenția dorită: { $error }
+reports-csv-no-folder = Nu a fost ales niciun dosar, așa că raportul nu a fost scris.

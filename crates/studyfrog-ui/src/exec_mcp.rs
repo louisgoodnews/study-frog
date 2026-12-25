@@ -12,6 +12,7 @@ use crate::agent_mcp_types::{AgentEffect, McpMsg, UndoRow};
 use crate::agent_types::AgentMsg;
 use crate::exec::Worker;
 use crate::msg::Msg;
+use crate::view::help::tr;
 
 /// Wraps an MCP message as an agent message.
 fn mcp(m: McpMsg) -> Msg {
@@ -34,7 +35,7 @@ fn load(w: &Worker) -> Msg {
 /// Saves the MCP server list when one is given, then loads and returns the list, or reports that there is no config folder.
 fn servers(w: &Worker, save: Option<&[studyfrog_agent::mcp_client::McpServer]>) -> Msg {
     let Some(dir) = w.config_dir.clone() else {
-        return mcp(McpMsg::Servers(Err("there is no config folder".to_owned())));
+        return mcp(McpMsg::Servers(Err(tr("ui-exec-no-config-dir"))));
     };
     let saved = save.map_or(Ok(()), |list| {
         save_servers(&dir, list).map_err(|e| e.to_string())
@@ -53,8 +54,8 @@ fn test_connection(w: &Worker, p: &studyfrog_agent::provider::Provider, now_ns: 
             };
             studyfrog_service::agent::test_connection(transport, p, ctx)
         }
-        (None, _) => Err("This build cannot reach the network.".to_owned()),
-        (_, None) => Err("there is no config folder".to_owned()),
+        (None, _) => Err(tr("ui-exec-no-network")),
+        (_, None) => Err(tr("ui-exec-no-config-dir")),
     };
     let done = crate::agent_conn_test::TestMsg::Done(p.name.clone(), result);
     Msg::Agent(AgentMsg::Test(done))
@@ -88,7 +89,7 @@ pub fn run(w: &mut Worker, effect: AgentEffect, now_ns: i64) -> Msg {
             Some(s) => undo_recorded(s, &id)
                 .map(Box::new)
                 .map_err(|e| e.to_string()),
-            None => Err("no vault is open".to_owned()),
+            None => Err(tr("ui-exec-no-vault")),
         })),
     }
 }

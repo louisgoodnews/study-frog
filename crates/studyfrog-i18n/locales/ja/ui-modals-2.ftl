@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = 先に先生の名前を入力してくださ�
 ui-modals-subjects-need-subject = 先に科目名を入力してください。
 ui-modals-transfer-need-stack-name = 先に新しいスタックに名前を付けてください。
 ui-modals-transfer-imported = インポート完了: { $created } 件作成、{ $replaced } 件置換、{ $skipped } 件除外。
+ui-modals-backup-saved = { $path } を保存しました（{ $files }、{ $kb } KB）

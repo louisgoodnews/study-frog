@@ -10,6 +10,7 @@ use studyfrog_service::ollama::pull::{pull_outcome, pull_request};
 
 use crate::exec::Worker;
 use crate::msg::Msg;
+use crate::view::help::tr;
 use crate::view::wizard::speech::SpeechMsg;
 use crate::view::wizard::types::{Probe, SpeechItem, WizardEffect, WizardMsg};
 
@@ -78,8 +79,8 @@ fn fetch(w: &Worker) -> WizardMsg {
     let _timer = studyfrog_debugging::timed("ui.wizard", "minilm download");
     let result = match (w.model_host, w.models_dir.as_ref()) {
         (Some(host), Some(dir)) => (host.fetch_minilm)(&dir.join(MODEL_NAME), true),
-        (None, _) => Err("this build cannot download models".to_owned()),
-        (Some(_), None) => Err("no folder for models is known".to_owned()),
+        (None, _) => Err(tr("ui-exec-no-model-download")),
+        (Some(_), None) => Err(tr("ui-exec-no-models-dir")),
     };
     studyfrog_logging::info!("MiniLM download ended, ok={}", result.is_ok());
     WizardMsg::Fetched(result)
@@ -90,8 +91,8 @@ fn fetch_speech(w: &Worker, index: usize) -> WizardMsg {
     let _timer = studyfrog_debugging::timed("ui.wizard", "speech download");
     let result = match (w.model_host, w.models_dir.as_ref()) {
         (Some(host), Some(dir)) => (host.fetch_speech)(index, dir, true),
-        (None, _) => Err("this build cannot download models".to_owned()),
-        (Some(_), None) => Err("no folder for models is known".to_owned()),
+        (None, _) => Err(tr("ui-exec-no-model-download")),
+        (Some(_), None) => Err(tr("ui-exec-no-models-dir")),
     };
     WizardMsg::Speech(SpeechMsg::Fetched(index, result))
 }
@@ -101,7 +102,7 @@ fn pull(w: &Worker, name: &str) -> WizardMsg {
     let _timer = studyfrog_debugging::timed("ui.wizard", "model download");
     let result = match w.transport {
         Some(transport) => transport(&pull_request(name)).and_then(|answer| pull_outcome(&answer)),
-        None => Err("This build cannot reach the network.".to_owned()),
+        None => Err(tr("ui-exec-no-network")),
     };
     studyfrog_logging::info!("model download ended, ok={}", result.is_ok());
     WizardMsg::Pulled(result)

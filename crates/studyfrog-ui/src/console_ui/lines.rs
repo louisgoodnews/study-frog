@@ -4,6 +4,7 @@
 use serde_json::Value;
 
 use crate::console_ui::{ConsoleState, Entry, EntryKind, MAX_TEXT};
+use crate::view::help::{tr, tr_args};
 
 /// Shortens text to the maximum length in characters and marks the cut when it is too long.
 fn cut(text: String) -> String {
@@ -11,21 +12,24 @@ fn cut(text: String) -> String {
         return text;
     }
     let kept: String = text.chars().take(MAX_TEXT).collect();
-    format!("{kept}\n… (cut)")
+    format!("{kept}\n{}", tr("ui-misc-console-cut"))
 }
 
 /// The outcome line of a script run (its error, when it could not start, is added).
 fn script_text(data: &Value) -> String {
     let job = data.get("job").and_then(Value::as_str).unwrap_or("?");
     let how = match (data.get("ok"), data.get("timed_out")) {
-        (Some(Value::Bool(true)), _) => "finished".to_owned(),
-        (_, Some(Value::Bool(true))) => "ran over its timeout".to_owned(),
-        _ => format!(
-            "failed (exit code {})",
-            data.get("code").unwrap_or(&Value::Null)
-        ),
+        (Some(Value::Bool(true)), _) => tr("ui-misc-console-script-finished"),
+        (_, Some(Value::Bool(true))) => tr("ui-misc-console-script-timeout"),
+        _ => {
+            let code = data.get("code").unwrap_or(&Value::Null).to_string();
+            tr_args("ui-misc-console-script-failed", &[("code", &code)])
+        }
     };
-    let mut text = format!("script {job} {how}");
+    let mut text = tr_args(
+        "ui-misc-console-script-line",
+        &[("job", job), ("how", &how)],
+    );
     if let Some(s) = text_of(data, "error") {
         text = format!("{text}\n{s}");
     }

@@ -44,3 +44,4 @@ reports-drill-busy = Terminez ou arrêtez d'abord la session en cours.
 reports-compute-failed = Impossible de calculer les rapports : { $error }
 reports-retention-updated = La rétention souhaitée a été modifiée ; les rapports sont recalculés.
 reports-retention-update-failed = Impossible de modifier la rétention souhaitée : { $error }
+reports-csv-no-folder = Aucun dossier n'a été choisi, le rapport n'a donc pas été écrit.

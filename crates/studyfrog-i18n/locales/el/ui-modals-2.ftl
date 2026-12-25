@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Πληκτρολογήστε πρώτα το �
 ui-modals-subjects-need-subject = Πληκτρολογήστε πρώτα το όνομα του μαθήματος.
 ui-modals-transfer-need-stack-name = Ονομάστε πρώτα τη νέα δέσμη.
 ui-modals-transfer-imported = Εισήχθησαν: { $created } δημιουργήθηκαν, { $replaced } αντικαταστάθηκαν, { $skipped } παραλείφθηκαν.
+ui-modals-backup-saved = Αποθηκεύτηκε το { $path } ({ $files }, { $kb } KB)

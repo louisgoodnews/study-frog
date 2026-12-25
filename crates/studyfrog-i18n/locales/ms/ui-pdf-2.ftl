@@ -26,3 +26,4 @@ ui-pdf-extract-make-failed = Tidak dapat mencipta nota: { $error }
 ui-pdf-link-unsupported = Pautan jenis ini tidak dibuka: { $uri }
 ui-pdf-marks-save-failed = Tidak dapat menyimpan nota: { $error }
 ui-pdf-search-failed = Carian gagal: { $error }
+ui-pdf-page-text-failed = Tidak dapat membaca teks halaman { $page }: { $error }

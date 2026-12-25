@@ -111,3 +111,5 @@ games-match-save-failed = Raundas neišsaugotas: { $error }
 games-sched-need-title = Įveskite egzamino pavadinimą.
 games-sched-bad-date = Data turi atrodyti kaip 2026-12-20.
 games-sched-bad-weeks = Pasiruošimo savaičių skaičius turi būti teigiamas sveikasis skaičius.
+games-case-need-stack = Pažymėkite rinkinį žingsnyje Ką arba atidarykite vieną bibliotekoje, tada jo atvejų analizes.
+games-case-empty = Šiame rinkinyje dar nėra atvejų analizių.

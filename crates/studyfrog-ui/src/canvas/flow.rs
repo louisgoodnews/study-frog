@@ -9,6 +9,7 @@ use crate::canvas_types::{
 use crate::canvas_ui::end_drag;
 use crate::effect::Effect;
 use crate::history::Place;
+use crate::model::ui_language::label_args;
 use crate::notify;
 use crate::notify_types::NotifyTarget;
 use crate::state::{NoticeKind, Screen, State};
@@ -107,8 +108,10 @@ pub fn saved(state: &mut State, stack: &str, result: Result<(), String>) -> Vec<
             Vec::new()
         }
         Err(text) => {
-            let message = format!(
-                "The canvas of {stack} could not be saved: {text}. The layout is kept; the next edit tries again."
+            let message = label_args(
+                &state.lang,
+                "ui-editor-canvas-save-failed",
+                &[("stack", stack), ("error", &text)],
             );
             notify::push_in_place(
                 state,

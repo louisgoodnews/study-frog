@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Poznámku sa nepodarilo vytvoriť: { $error }
 ui-pdf-link-unsupported = Odkaz tohto typu sa neotvára: { $uri }
 ui-pdf-marks-save-failed = Poznámky sa nepodarilo uložiť: { $error }
 ui-pdf-search-failed = Hľadanie zlyhalo: { $error }
+ui-pdf-page-text-failed = Nepodarilo sa prečítať text strany { $page }: { $error }

@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Skriv lärarens namn först.
 ui-modals-subjects-need-subject = Skriv ämnets namn först.
 ui-modals-transfer-need-stack-name = Namnge den nya kortleken först.
 ui-modals-transfer-imported = Importerade: { $created } skapade, { $replaced } ersatta, { $skipped } utelämnade.
+ui-modals-backup-saved = Sparade { $path } ({ $files }, { $kb } KB)

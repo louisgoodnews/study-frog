@@ -109,3 +109,5 @@ games-match-save-failed = Umferðin vistaðist ekki: { $error }
 games-sched-need-title = Sláðu inn heiti prófs.
 games-sched-bad-date = Dagsetningin verður að líta út eins og 2026-12-20.
 games-sched-bad-weeks = Undirbúningsvikur verða að vera jákvæð heiltala.
+games-case-need-stack = Merktu við bunka í skrefinu Hvað, eða opnaðu einn í safninu og síðan tilviksrannsóknir hans.
+games-case-empty = Þessi bunki hefur engar tilviksrannsóknir enn.

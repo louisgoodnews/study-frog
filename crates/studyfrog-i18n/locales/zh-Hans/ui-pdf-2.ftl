@@ -26,3 +26,4 @@ ui-pdf-extract-make-failed = 无法创建笔记：{ $error }
 ui-pdf-link-unsupported = 不会打开此类型的链接：{ $uri }
 ui-pdf-marks-save-failed = 无法保存批注：{ $error }
 ui-pdf-search-failed = 搜索失败：{ $error }
+ui-pdf-page-text-failed = 无法读取第 { $page } 页的文本：{ $error }

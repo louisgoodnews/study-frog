@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = Kunne ikke oprette noten: { $error }
 ui-pdf-link-unsupported = Et link af denne type åbnes ikke: { $uri }
 ui-pdf-marks-save-failed = Kunne ikke gemme noterne: { $error }
 ui-pdf-search-failed = Søgning mislykkedes: { $error }
+ui-pdf-page-text-failed = Kunne ikke læse teksten på side { $page }: { $error }

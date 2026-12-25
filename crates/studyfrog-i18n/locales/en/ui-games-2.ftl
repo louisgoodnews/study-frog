@@ -109,3 +109,5 @@ games-match-save-failed = The round was not saved: { $error }
 games-sched-need-title = Enter an exam title.
 games-sched-bad-date = Date must look like 2026-12-20.
 games-sched-bad-weeks = Preparation weeks must be a positive whole number.
+games-case-need-stack = Tick a stack in the What step, or open one in the library, then its case studies.
+games-case-empty = This stack has no case studies yet.

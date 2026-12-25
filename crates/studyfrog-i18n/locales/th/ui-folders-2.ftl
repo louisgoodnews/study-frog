@@ -8,3 +8,6 @@ library-bulk-undo-failed = ไม่สามารถเลิกทำได�
 library-bulk-filter-save-failed = ไม่สามารถบันทึกตัวกรองได้: { $error }
 library-bulk-filter-not-saved = ยังไม่ได้บันทึก: { $error }
 library-load-failed = ไม่สามารถอ่านคลังได้: { $error }
+library-search-query-too-complex = คำค้นหานี้เกินกว่าที่ช่องจะแสดงได้ ช่องจึงคงค่าเดิมไว้
+folders-kind-folder = โฟลเดอร์
+folders-kind-image = รูปภาพ

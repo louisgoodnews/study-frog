@@ -44,3 +44,4 @@ reports-drill-busy = Afslut eller stop den aktuelle kørsel først.
 reports-compute-failed = Kunne ikke beregne rapporterne: { $error }
 reports-retention-updated = Den ønskede fastholdelse blev ændret; rapporterne beregnes igen.
 reports-retention-update-failed = Kunne ikke ændre den ønskede fastholdelse: { $error }
+reports-csv-no-folder = Der blev ikke valgt nogen mappe, så rapporten blev ikke skrevet.

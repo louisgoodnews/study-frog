@@ -44,3 +44,4 @@ reports-drill-busy = Vispirms pabeidziet vai apturiet pašreizējo sesiju.
 reports-compute-failed = Nevarēja aprēķināt atskaites: { $error }
 reports-retention-updated = Vēlamā iegaumēšana tika mainīta; atskaites tiek aprēķinātas atkārtoti.
 reports-retention-update-failed = Nevarēja mainīt vēlamo iegaumēšanu: { $error }
+reports-csv-no-folder = Netika izvēlēta mape, tāpēc atskaite netika ierakstīta.

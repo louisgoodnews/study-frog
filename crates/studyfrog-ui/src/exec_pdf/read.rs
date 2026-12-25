@@ -10,6 +10,7 @@ use studyfrog_pdf::text::pdf_page_text;
 use crate::exec::Worker;
 use crate::msg::Msg;
 use crate::pdf_types::{PageKey, PdfMsg};
+use crate::view::help::{tr, tr_args};
 
 /// A path inside the vault: relative, no `..`, ends in `.pdf`.
 fn is_vault_pdf(rel: &str) -> bool {
@@ -24,13 +25,14 @@ fn bytes_of(w: &mut Worker, rel: &str) -> Result<PdfBytes, String> {
     {
         return Ok(bytes.clone());
     }
-    let session = w.session.as_ref().ok_or("no vault is open")?;
+    let session = w.session.as_ref().ok_or_else(|| tr("ui-exec-no-vault"))?;
     let path = if is_vault_pdf(rel) {
         session.root.join(rel)
     } else {
         std::path::PathBuf::from(rel)
     };
-    let data = std::fs::read(&path).map_err(|e| format!("cannot read the file: {e}"))?;
+    let data = std::fs::read(&path)
+        .map_err(|e| tr_args("ui-exec-cannot-read-file", &[("error", &e.to_string())]))?;
     let bytes: PdfBytes = Arc::new(data);
     w.pdf_bytes = Some((rel.to_owned(), bytes.clone()));
     Ok(bytes)

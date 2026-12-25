@@ -2,6 +2,8 @@
 
 use studyfrog_core::pacing::{MAX_COUNTDOWN_SECS, MIN_COUNTDOWN_SECS, Pacing};
 
+use crate::view::help::{tr, tr_args};
+
 /// Which pacing is chosen.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PacingKind {
@@ -76,15 +78,16 @@ pub fn pacing_from(f: &PacingForm) -> Result<Pacing, String> {
                 .minutes
                 .trim()
                 .parse()
-                .map_err(|_| "the minutes of a countdown must be a whole number".to_owned())?;
+                .map_err(|_| tr("setup-val-countdown-int"))?;
             let secs = minutes.saturating_mul(60);
             if (MIN_COUNTDOWN_SECS..=MAX_COUNTDOWN_SECS).contains(&secs) {
                 Ok(Pacing::Countdown(secs))
             } else {
-                Err(format!(
-                    "a countdown runs from {} to {} minutes",
-                    MIN_COUNTDOWN_SECS / 60,
-                    MAX_COUNTDOWN_SECS / 60
+                let min = (MIN_COUNTDOWN_SECS / 60).to_string();
+                let max = (MAX_COUNTDOWN_SECS / 60).to_string();
+                Err(tr_args(
+                    "setup-val-countdown-range",
+                    &[("min", &min), ("max", &max)],
                 ))
             }
         }

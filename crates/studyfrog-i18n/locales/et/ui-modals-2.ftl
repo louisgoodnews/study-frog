@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = Sisestage esmalt õpetaja nimi.
 ui-modals-subjects-need-subject = Sisestage esmalt õppeaine nimi.
 ui-modals-transfer-need-stack-name = Andke uuele pakile esmalt nimi.
 ui-modals-transfer-imported = Imporditud: loodud { $created }, asendatud { $replaced }, vahele jäetud { $skipped }.
+ui-modals-backup-saved = Salvestatud { $path } ({ $files }, { $kb } KB)

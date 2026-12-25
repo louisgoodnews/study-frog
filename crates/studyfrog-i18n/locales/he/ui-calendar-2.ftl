@@ -5,3 +5,7 @@ calendar-board-no-column = אין עמודה בשם { $name }.
 calendar-board-bad-estimate = ההערכה חייבת להיות מספר שלם.
 calendar-reviews-undone = ההעברה בוטלה.
 calendar-timetable-empty-title = כותרת הקורס אינה יכולה להיות ריקה
+calendar-mode-month = חודש
+calendar-mode-week = שבוע
+calendar-mode-day = יום
+calendar-reviews-past-day = בחרו היום או יום מאוחר יותר.

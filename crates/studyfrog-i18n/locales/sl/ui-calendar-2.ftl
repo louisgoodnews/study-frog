@@ -5,3 +5,7 @@ calendar-board-no-column = Noben stolpec se ne imenuje { $name }.
 calendar-board-bad-estimate = Ocena mora biti celo število.
 calendar-reviews-undone = Premik razveljavljen.
 calendar-timetable-empty-title = naslov predmeta ne sme biti prazen
+calendar-mode-month = Mesec
+calendar-mode-week = Teden
+calendar-mode-day = Dan
+calendar-reviews-past-day = Izberite današnji ali poznejši dan.

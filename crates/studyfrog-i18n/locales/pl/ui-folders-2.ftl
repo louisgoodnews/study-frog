@@ -8,3 +8,6 @@ library-bulk-undo-failed = Nie udało się cofnąć: { $error }
 library-bulk-filter-save-failed = Nie udało się zapisać filtra: { $error }
 library-bulk-filter-not-saved = Nie zapisano: { $error }.
 library-load-failed = Nie udało się odczytać biblioteki: { $error }
+library-search-query-too-complex = To zapytanie przekracza możliwości pól, więc zachowują one swoje poprzednie wartości.
+folders-kind-folder = Folder
+folders-kind-image = Obraz

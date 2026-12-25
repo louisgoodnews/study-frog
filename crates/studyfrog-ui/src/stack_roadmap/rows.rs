@@ -4,6 +4,7 @@ use studyfrog_core::status::Status;
 use studyfrog_store::overview::StackRow;
 
 use crate::library_ui::LibraryState;
+use crate::view::help::{tr, tr_args};
 
 use super::layout::{RoadRow, span};
 
@@ -48,12 +49,14 @@ pub fn rows(lib: &LibraryState, stacks: &[StackRow], folder: &str, today: i64) -
         .map(|i| {
             let (start, end) = item_span(&i.row, today);
             let title = if !i.row.stacks.iter().step_by(2).any(|s| s == folder) {
+                let inbox = tr("library-table-inbox");
                 let from = i
                     .references
                     .iter()
                     .find(|r| r.primary)
-                    .map_or("Inbox", |r| r.title.as_str());
-                format!("{} (from {from})", i.row.title)
+                    .map_or(inbox.as_str(), |r| r.title.as_str());
+                let suffix = tr_args("library-table-from", &[("from", from)]);
+                format!("{} {suffix}", i.row.title)
             } else {
                 i.row.title.clone()
             };

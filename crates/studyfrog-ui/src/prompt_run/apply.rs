@@ -3,6 +3,7 @@
 use super::graph_run;
 use super::{PromptRunMsg, answer, failed, import_reply, prepared, replied, send, write_now};
 use crate::effect::Effect;
+use crate::model::ui_language::label;
 use crate::prompts_ui::PromptsEffect;
 use crate::state::State;
 
@@ -10,8 +11,11 @@ use crate::state::State;
 pub(super) fn apply(state: &mut State, msg: PromptRunMsg) -> Vec<Effect> {
     match msg {
         PromptRunMsg::Choose(id) => {
-            (state.prompt_run.prompt, state.prompt_run.outgoing, state.prompt_run.graph) =
-                (Some(id), None, None);
+            (
+                state.prompt_run.prompt,
+                state.prompt_run.outgoing,
+                state.prompt_run.graph,
+            ) = (Some(id), None, None);
             Vec::new()
         }
         PromptRunMsg::GraphPath(text) => {
@@ -38,7 +42,8 @@ pub(super) fn apply(state: &mut State, msg: PromptRunMsg) -> Vec<Effect> {
         PromptRunMsg::Prepare => {
             let path = state.prompt_run.path.trim().to_owned();
             if state.prompt_run.prompt.is_none() || path.is_empty() {
-                failed(state, "Choose a prompt and a file first.");
+                let msg = label(&state.lang, "ui-agent-prompt-need-both").into_owned();
+                failed(state, msg);
                 return Vec::new();
             }
             (state.prompt_run.busy, state.prompt_run.error) = (true, None);

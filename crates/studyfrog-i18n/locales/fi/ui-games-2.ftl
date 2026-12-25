@@ -109,3 +109,5 @@ games-match-save-failed = Kierrosta ei tallennettu: { $error }
 games-sched-need-title = Anna kokeen nimi.
 games-sched-bad-date = Päivämäärän täytyy näyttää tältä: 2026-12-20.
 games-sched-bad-weeks = Valmistautumisviikkojen täytyy olla positiivinen kokonaisluku.
+games-case-need-stack = Valitse pino Mitä-vaiheessa tai avaa sellainen kirjastossa ja avaa sitten sen tapaustutkimukset.
+games-case-empty = Tässä pinossa ei ole vielä tapaustutkimuksia.

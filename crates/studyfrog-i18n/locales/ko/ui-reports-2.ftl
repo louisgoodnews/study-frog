@@ -44,3 +44,4 @@ reports-drill-busy = 먼저 현재 실행을 완료하거나 중지하세요.
 reports-compute-failed = 보고서를 계산할 수 없습니다: { $error }
 reports-retention-updated = 목표 기억 유지율이 변경되어 보고서를 다시 계산하고 있습니다.
 reports-retention-update-failed = 목표 기억 유지율을 변경할 수 없습니다: { $error }
+reports-csv-no-folder = 폴더가 선택되지 않아 보고서가 작성되지 않았습니다.

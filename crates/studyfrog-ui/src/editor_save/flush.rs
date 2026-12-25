@@ -3,6 +3,7 @@ use super::notice_in_place;
 use super::save;
 use crate::editor::is_dirty;
 use crate::effect::Effect;
+use crate::model::ui_language::label;
 use crate::msg::Msg;
 use crate::state::{NoticeKind, State};
 
@@ -17,8 +18,8 @@ pub(crate) fn flush_before_in_place(state: &mut State, then: Msg) -> Option<Vec<
         return None;
     }
     if state.editor.as_ref().is_some_and(|e| e.conflict) {
-        let why = "The file changed outside StudyFrog. Use Reload from disk or Keep mine first.";
-        notice_in_place(state, NoticeKind::Error, why);
+        let why = label(&state.lang, "ui-editor-conflict-flush").into_owned();
+        notice_in_place(state, NoticeKind::Error, &why);
         return Some(Vec::new());
     }
     if let Some(e) = &mut state.editor {

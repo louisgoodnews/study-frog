@@ -6,6 +6,7 @@ use studyfrog_service::xfer_csv_map::CsvOptions;
 use studyfrog_service::xfer_model::Bundle;
 
 use crate::transfer_ui::CsvInfo;
+use crate::view::help::tr;
 
 /// A file read: its items, the name of the reader and, for CSV, how it was read.
 pub(super) type Read = (Bundle, String, Option<Box<CsvInfo>>);
@@ -21,9 +22,5 @@ pub(super) fn read(path: &str, csv: &CsvOptions) -> Result<Read, String> {
         sheet: r.sheet,
         problems: r.problems,
     };
-    Ok((
-        r.bundle,
-        "CSV or TSV cards".to_owned(),
-        Some(Box::new(info)),
-    ))
+    Ok((r.bundle, tr("ui-exec-csv-tsv-cards"), Some(Box::new(info))))
 }

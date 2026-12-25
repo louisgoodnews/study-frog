@@ -5,3 +5,7 @@ calendar-board-no-column = Nicio coloană numită { $name }.
 calendar-board-bad-estimate = Estimarea trebuie să fie un număr întreg.
 calendar-reviews-undone = Mutare anulată.
 calendar-timetable-empty-title = titlul cursului nu poate fi gol
+calendar-mode-month = Lună
+calendar-mode-week = Săptămână
+calendar-mode-day = Zi
+calendar-reviews-past-day = Alegeți ziua de azi sau o zi ulterioară.

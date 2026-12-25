@@ -206,3 +206,4 @@ ui-modals-subjects-need-teacher = I-type muna ang pangalan ng guro.
 ui-modals-subjects-need-subject = I-type muna ang pangalan ng asignatura.
 ui-modals-transfer-need-stack-name = Pangalanan muna ang bagong stack.
 ui-modals-transfer-imported = Na-import: { $created } ginawa, { $replaced } pinalitan, { $skipped } iniwan.
+ui-modals-backup-saved = Nai-save ang { $path } ({ $files }, { $kb } KB)

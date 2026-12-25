@@ -8,3 +8,6 @@ library-bulk-undo-failed = Ni bilo mogoče razveljaviti: { $error }
 library-bulk-filter-save-failed = Filtra ni bilo mogoče shraniti: { $error }
 library-bulk-filter-not-saved = Ni shranjeno: { $error }.
 library-load-failed = Knjižnice ni bilo mogoče prebrati: { $error }
+library-search-query-too-complex = Ta poizvedba presega zmožnosti polj, zato ohranijo svoje stare vrednosti.
+folders-kind-folder = Mapa
+folders-kind-image = Slika

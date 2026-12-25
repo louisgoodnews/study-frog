@@ -27,3 +27,4 @@ ui-pdf-extract-make-failed = नोट बनाया नहीं जा स�
 ui-pdf-link-unsupported = इस प्रकार का लिंक नहीं खोला जाता: { $uri }
 ui-pdf-marks-save-failed = नोट्स सहेजे नहीं जा सके: { $error }
 ui-pdf-search-failed = खोज विफल रही: { $error }
+ui-pdf-page-text-failed = पृष्ठ { $page } का पाठ पढ़ा नहीं जा सका: { $error }

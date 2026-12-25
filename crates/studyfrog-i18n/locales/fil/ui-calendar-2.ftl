@@ -5,3 +5,7 @@ calendar-board-no-column = Walang kolum na pinangalanang { $name }.
 calendar-board-bad-estimate = Ang tantya ay dapat na isang buong numero.
 calendar-reviews-undone = Naibalik ang paglipat.
 calendar-timetable-empty-title = hindi maaaring walang laman ang pamagat ng kurso
+calendar-mode-month = Buwan
+calendar-mode-week = Linggo
+calendar-mode-day = Araw
+calendar-reviews-past-day = Piliin ang araw na ito o mas huling araw.

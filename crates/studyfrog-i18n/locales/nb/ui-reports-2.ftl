@@ -44,3 +44,4 @@ reports-drill-busy = Fullfør eller stopp den gjeldende økten først.
 reports-compute-failed = Kunne ikke beregne rapportene: { $error }
 reports-retention-updated = Ønsket gjenkalling ble endret; rapportene beregnes på nytt.
 reports-retention-update-failed = Kunne ikke endre ønsket gjenkalling: { $error }
+reports-csv-no-folder = Ingen mappe ble valgt, så rapporten ble ikke skrevet.

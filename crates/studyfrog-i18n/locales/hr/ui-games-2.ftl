@@ -109,3 +109,5 @@ games-match-save-failed = Runda nije spremljena: { $error }
 games-sched-need-title = Unesite naziv ispita.
 games-sched-bad-date = Datum mora izgledati kao 2026-12-20.
 games-sched-bad-weeks = Tjedni pripreme moraju biti pozitivan cijeli broj.
+games-case-need-stack = Označite špil u koraku Što ili otvorite jedan u zbirci, a zatim njegove studije slučaja.
+games-case-empty = Ovaj špil još nema studija slučaja.

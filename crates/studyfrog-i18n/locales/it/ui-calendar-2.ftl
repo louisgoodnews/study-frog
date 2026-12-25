@@ -5,3 +5,7 @@ calendar-board-no-column = Nessuna colonna chiamata { $name }.
 calendar-board-bad-estimate = La stima deve essere un numero intero.
 calendar-reviews-undone = Spostamento annullato.
 calendar-timetable-empty-title = il titolo del corso non può essere vuoto
+calendar-mode-month = Mese
+calendar-mode-week = Settimana
+calendar-mode-day = Giorno
+calendar-reviews-past-day = Scegli oggi o un giorno successivo.

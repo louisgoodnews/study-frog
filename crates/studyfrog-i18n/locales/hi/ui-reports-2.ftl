@@ -44,3 +44,4 @@ reports-drill-busy = पहले वर्तमान दौर को पू�
 reports-compute-failed = रिपोर्ट की गणना नहीं हो सकी: { $error }
 reports-retention-updated = वांछित स्मृति-स्थिरता बदल दी गई; रिपोर्ट की फिर से गणना की जा रही है।
 reports-retention-update-failed = वांछित स्मृति-स्थिरता बदली नहीं जा सकी: { $error }
+reports-csv-no-folder = कोई फ़ोल्डर नहीं चुना गया, इसलिए रिपोर्ट नहीं लिखी गई।

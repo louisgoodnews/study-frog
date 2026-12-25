@@ -107,3 +107,5 @@ games-match-save-failed = ラウンドは保存されませんでした: { $erro
 games-sched-need-title = 試験タイトルを入力してください。
 games-sched-bad-date = 日付は 2026-12-20 の形式で入力してください。
 games-sched-bad-weeks = 準備週数は正の整数である必要があります。
+games-case-need-stack = 「対象」ステップでスタックにチェックを入れるか、ライブラリで開いてからケーススタディを開いてください。
+games-case-empty = このスタックにはまだケーススタディがありません。

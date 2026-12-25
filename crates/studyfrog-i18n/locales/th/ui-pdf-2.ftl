@@ -26,3 +26,4 @@ ui-pdf-extract-make-failed = ไม่สามารถสร้างบัน
 ui-pdf-link-unsupported = ไม่เปิดลิงก์ประเภทนี้: { $uri }
 ui-pdf-marks-save-failed = ไม่สามารถบันทึกข้อความกำกับได้: { $error }
 ui-pdf-search-failed = การค้นหาล้มเหลว: { $error }
+ui-pdf-page-text-failed = ไม่สามารถอ่านข้อความของหน้า { $page } ได้: { $error }

@@ -218,3 +218,8 @@ reports-forecast-in-days = { $n ->
 }
 diary-scale-level = Level { $level }
 diary-scale-level-tooltip = { $level } – { $label }: { $desc }
+diary-exec-deleted = Diary entry deleted.
+diary-exec-mkdir-failed = Could not create diary directory: { $error }
+diary-exec-render-failed = Failed to render diary entry: { $error }
+diary-exec-write-failed = Failed to write diary entry: { $error }
+diary-exec-saved = Diary entry saved.

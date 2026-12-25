@@ -44,3 +44,4 @@ reports-drill-busy = Hãy hoàn thành hoặc dừng lượt hiện tại trư�
 reports-compute-failed = Không thể tính báo cáo: { $error }
 reports-retention-updated = Mức ghi nhớ mong muốn đã được thay đổi; các báo cáo đang được tính lại.
 reports-retention-update-failed = Không thể thay đổi mức ghi nhớ mong muốn: { $error }
+reports-csv-no-folder = Không có thư mục nào được chọn nên báo cáo chưa được ghi.

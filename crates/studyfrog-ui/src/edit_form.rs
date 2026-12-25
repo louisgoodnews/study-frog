@@ -3,6 +3,7 @@
 //! cloning the original document, so editing can never drop it. Pure.
 
 use crate::view::choice_body::{AnswerType, answer_type_name, body_refusal};
+use crate::view::help::tr;
 use studyfrog_core::event::difficulty_name;
 use studyfrog_core::item_color::{COLOR_FIELD, color_front_matter};
 use studyfrog_core::priority::priority_name;
@@ -33,9 +34,9 @@ fn text(form: &EditForm, i: usize) -> String {
 /// The document with the form's values applied; everything the form does not show is kept.
 pub fn apply_form(doc: &Doc, form: &EditForm) -> Result<Doc, String> {
     if form.title.trim().is_empty() {
-        return Err("the title must not be empty".to_owned());
+        return Err(tr("ui-editor-val-empty-title"));
     }
-    single_line("the title", &form.title)?;
+    single_line(&tr("ui-editor-val-field-title"), &form.title)?;
     let tags = tags_of(&form.tags)?;
     if matches!(doc, Doc::Question(_)) {
         // STORY-0224: a choice question whose options disagree with its answer type is not saved silently.
@@ -58,7 +59,7 @@ pub fn apply_form(doc: &Doc, form: &EditForm) -> Result<Doc, String> {
         }
         Doc::Stack(d) => {
             (d.meta.title, d.meta.tags) = (form.title.clone(), tags);
-            single_line("the description", &text(form, 0))?;
+            single_line(&tr("ui-editor-val-field-desc"), &text(form, 0))?;
             (d.description, d.body) = (text(form, 0), text(form, 1));
         }
         Doc::Diary(d) => {

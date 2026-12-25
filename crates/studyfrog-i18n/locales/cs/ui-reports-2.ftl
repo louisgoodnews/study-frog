@@ -44,3 +44,4 @@ reports-drill-busy = Nejprve dokončete nebo zastavte aktuální běh.
 reports-compute-failed = Přehledy se nepodařilo vypočítat: { $error }
 reports-retention-updated = Požadované zapamatování bylo změněno; přehledy se přepočítávají.
 reports-retention-update-failed = Požadované zapamatování se nepodařilo změnit: { $error }
+reports-csv-no-folder = Nebyla vybrána žádná složka, takže zpráva nebyla zapsána.
