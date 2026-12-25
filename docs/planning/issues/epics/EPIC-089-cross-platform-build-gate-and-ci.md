@@ -2,7 +2,7 @@
 id: EPIC-089
 type: epic
 title: "Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux"
-status: in-progress
+status: blocked
 resolution: null
 updated: 2026-12-25
 priority: medium

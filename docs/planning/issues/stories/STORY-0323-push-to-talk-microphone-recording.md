@@ -2,7 +2,7 @@
 id: STORY-0323
 type: story
 title: "Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 epic: EPIC-083
@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, audio]
 estimate: 5
 created: 2026-12-05
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # STORY-0323: Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter

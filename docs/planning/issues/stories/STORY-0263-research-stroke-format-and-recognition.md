@@ -2,7 +2,7 @@
 id: STORY-0263
 type: story
 title: "Research: stroke format and handwriting recognition options"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 epic: EPIC-084
@@ -17,7 +17,7 @@ pull_requests: []
 labels: [m14, docs, pdf, slm, in-review]
 estimate: 3
 created: 2026-12-01
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # STORY-0263: Research: stroke format and handwriting recognition options

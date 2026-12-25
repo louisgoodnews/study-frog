@@ -2,7 +2,7 @@
 id: STORY-0325
 type: story
 title: "Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 epic: EPIC-083
@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, setup, windows]
 estimate: 5
 created: 2026-12-06
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # STORY-0325: Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows

@@ -2,7 +2,7 @@
 id: EPIC-090
 type: epic
 title: "Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS"
-status: in-progress
+status: blocked
 resolution: null
 updated: 2026-12-25
 priority: medium

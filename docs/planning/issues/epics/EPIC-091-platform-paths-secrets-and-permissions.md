@@ -2,7 +2,7 @@
 id: EPIC-091
 type: epic
 title: "Platform paths, secret files and permissions: the application home, keys and private files on each OS"
-status: in-progress
+status: blocked
 resolution: null
 updated: 2026-12-25
 priority: medium

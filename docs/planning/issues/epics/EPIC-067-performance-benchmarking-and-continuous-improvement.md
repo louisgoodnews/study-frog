@@ -2,7 +2,7 @@
 id: EPIC-067
 type: epic
 title: "Performance benchmarking and continuous improvement"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 milestone: MS-022

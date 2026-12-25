@@ -2,7 +2,7 @@
 id: EPIC-092
 type: epic
 title: "Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball"
-status: in-progress
+status: blocked
 resolution: null
 updated: 2026-12-25
 priority: medium

@@ -2,7 +2,7 @@
 id: STORY-0203
 type: story
 title: "Provisional budgets replaced by measured baselines on the owner's machine"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 epic: EPIC-067

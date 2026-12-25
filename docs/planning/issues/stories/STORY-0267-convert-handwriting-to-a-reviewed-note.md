@@ -2,7 +2,7 @@
 id: STORY-0267
 type: story
 title: "Convert handwriting to a reviewed Markdown note"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 epic: EPIC-084
@@ -17,7 +17,7 @@ pull_requests: []
 labels: [m14, pdf, md, slm, ui, in-review]
 estimate: 8
 created: 2026-12-01
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # STORY-0267: Convert handwriting to a reviewed Markdown note
