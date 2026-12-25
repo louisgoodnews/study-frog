@@ -36,7 +36,7 @@ jobs:
         run: |
           $zip = "target/package/StudyFrog-$env:VERSION-windows-x86_64.zip"
           Expand-Archive -LiteralPath $zip -DestinationPath smoke
-          $exe = "smoke/StudyFrog-$env:VERSION-windows-x86_64/studyfrog.exe"
+          $exe = "smoke/studyfrog.exe"
           & $exe --print-paths
           if ($LASTEXITCODE -ne 0) { throw "--print-paths exited $LASTEXITCODE" }
           & $exe logs

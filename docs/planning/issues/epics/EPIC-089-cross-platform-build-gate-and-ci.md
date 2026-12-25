@@ -123,6 +123,7 @@ Criterion 2 gap review (AGT-265, branch `task/epic-089-cfg-fix`, code and grep o
   - `python scripts/ci/local_ci.py --os all --only deps,harness-glyphs,planning-check,ci-tests`: **PASS** on Windows and WSL 2 `Ubuntu` (`deps`, `harness-glyphs`, `planning-check`, `ci-tests` 6/6); macOS honestly reports `SKIP` (`aarch64-apple-darwin` target not installed).
   - `python scripts/ci/local_ci.py --fast --skip fmt-workspace,repo-lint-fmt`: **13/14 passed** before the `policies.py` regex fix, then `deps` **PASS** on both Windows (`0.03s`) and WSL 2 `Ubuntu` (`0.43s`).
   - `python scripts/ci/local_ci.py --smoke` (Windows release binary): `smoke-print-paths` **PASS** (`1.45s`), `smoke-logs` **PASS** (`0.12s`).
+  - `python scripts/ci/local_ci.py --os windows --only fmt-workspace,repo-lint-fmt`: `fmt-workspace` **PASS** (`19.16s`, no `os error 206`), `repo-lint-fmt` **PASS** (`0.22s`).
 - `studyfrog-store` and `studyfrog-service` compile and pass Unix-only tests cleanly on Linux GNU (`x86_64-unknown-linux-gnu`) with an isolated `CARGO_TARGET_DIR`.
 - `cargo clippy -p studyfrog-ui --lib -- -D warnings`: **0 warnings, 0 errors** in WSL 2 `Ubuntu`.
 - Unix-only `studyfrog-ui` integration tests in WSL 2 `Ubuntu`: `control_socket` **4/4**, `console_script` **1/1**, `script_runner` **4/4**.

@@ -76,4 +76,6 @@ Owner confirmed the first Windows and macOS releases ship unsigned, with that li
 ## Progress (2026-12-25, README)
 
 - Updated `README.md` to list Linux (`AppImage` / `tar.gz`), Windows (`zip` + SHA-256 + SmartScreen note), and macOS (`dmg` + SHA-256 + Finder Open note) install steps, and removed the outdated "non-Linux platforms are not planned for now" statement.
-- Still open: CI release workflow artifact smoke checks on Windows and macOS, and adding the platform list/limits to the next tagged `docs/RELEASE_NOTES_<version>.md`.
+- Verified `scripts/package-windows.ps1 -Binary target\release\studyfrog.exe -Version 1.5.0` end-to-end on Windows `LODEGO_PROPT-IT`: built `target\package\StudyFrog-1.5.0-windows-x86_64.zip` (SHA-256 `dee22d22be0fc82c80d295a95f28887ef7fe5135422f9dd1db28f54cbd1e1130`) containing `studyfrog.exe`, `studyfrog.ico` (`[16, 32, 48, 256]` px), `README.md`, `LICENSE`, `CHANGELOG.md`, and `RELEASE_NOTES.md`. Smoke-tested the extracted `studyfrog.exe` via `python scripts/ci/local_ci.py --smoke`: `smoke-print-paths` **PASS** (`0.47s`), `smoke-logs` **PASS** (`0.08s`).
+- Caught and fixed zip root path in `README.md` and `.github/workflows/release.yml` (`CreateFromDirectory` places `studyfrog.exe` at the zip root, not in a versioned subfolder).
+- Still open: macOS artifact smoke check and adding the platform list/limits to the next tagged `docs/RELEASE_NOTES_<version>.md`.

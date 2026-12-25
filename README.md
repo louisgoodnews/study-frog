@@ -78,7 +78,7 @@ Get-Content StudyFrog-<version>-windows-x86_64.zip.sha256
 
 # Unzip and run
 Expand-Archive StudyFrog-<version>-windows-x86_64.zip -DestinationPath .\StudyFrog
-.\StudyFrog\StudyFrog-<version>-windows-x86_64\studyfrog.exe
+.\StudyFrog\studyfrog.exe
 ```
 
 > **Note:** The first Windows release is **unsigned**. Windows SmartScreen may show a warning on first launch; click **More info → Run anyway** after verifying the SHA-256 checksum.
