@@ -96,3 +96,4 @@ Open for the Windows run: criteria 1 to 3 as above; orphaned detached processes 
 ## Progress (2026-12-25, WSL 2 Ubuntu, `6.18.33.2-microsoft-standard-WSL2`, `rustc 1.99.1`)
 
 - `cargo test -p studyfrog-service --test scripting_exec`: **4 passed, 0 failed** (`1.02s`) — Unix process-group timeout kills the script and its spawned child without holding the run open.
+- `cargo test -p studyfrog-ui --test control_socket`: **4 passed, 0 failed** (`0.27s`) — private Unix domain socket published, refuses a second instance, replaces stale sockets, and drives the instance + follows its log.
