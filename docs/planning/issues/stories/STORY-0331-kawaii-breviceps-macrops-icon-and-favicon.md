@@ -107,3 +107,9 @@ The owner asked for a redesign with round glasses and a study book. The packaged
 ## Progress (2026-12-21, review)
 
 Status stays `in-progress`. The navbar mark now uses the new kawaii frog (DEC-0134). The project licence is GPL-3.0-or-later (DEC-0133), so the licence question in the story is answered. Open: the owner's check of the 16 px favicon in a browser tab or task switcher, and of the new navbar mark in the running app.
+
+## Live-app visual check (2026-12-25, `LODEGO_PROPT-IT`, Windows 11)
+
+- Captured the running Windows release binary (`target\release\studyfrog.exe --screenshot home-win.png --screen home` with scratch `STUDYFROG_HOME`): the kawaii desert rain frog with round glasses and blue study book renders clearly and legibly beside `StudyFrog` in the dark titlebar.
+- Inspected `packaging/studyfrog-brand-24.png` and `packaging/studyfrog-favicon-16.png`: both remain clearly recognisable (stout sandy body, large eyes, round glasses, blue book).
+- Kept `in-progress` pending owner sign-off on the light theme / browser-tab 16 px check (DEC-0065).
