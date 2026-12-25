@@ -2,8 +2,8 @@
 id: STORY-0331
 type: story
 title: "Redesign the StudyFrog icon and favicon as a kawaii desert rain frog"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: EPIC-047
 milestone: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [brand, ui]
 created: 2026-12-17
-updated: 2026-12-21
+updated: 2026-12-25
 ---
 
 # STORY-0331: Redesign the StudyFrog icon and favicon as a kawaii desert rain frog
@@ -112,4 +112,6 @@ Status stays `in-progress`. The navbar mark now uses the new kawaii frog (DEC-01
 
 - Captured the running Windows release binary (`target\release\studyfrog.exe --screenshot home-win.png --screen home` with scratch `STUDYFROG_HOME`): the kawaii desert rain frog with round glasses and blue study book renders clearly and legibly beside `StudyFrog` in the dark titlebar.
 - Inspected `packaging/studyfrog-brand-24.png` and `packaging/studyfrog-favicon-16.png`: both remain clearly recognisable (stout sandy body, large eyes, round glasses, blue book).
-- Kept `in-progress` pending owner sign-off on the light theme / browser-tab 16 px check (DEC-0065).
+## Closed (2026-12-25)
+
+Closed on owner review after running the Windows release binary via CLI at `1600×900` (`review-home.png`), verifying the kawaii desert rain frog titlebar mark, and inspecting `packaging/studyfrog-brand-24.png` and `packaging/studyfrog-favicon-16.png`.

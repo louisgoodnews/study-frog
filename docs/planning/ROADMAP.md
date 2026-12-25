@@ -133,7 +133,7 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 - [EPIC-044](issues/epics/EPIC-044-timetable-schedule-planner-and-daily-weekly-calendar-views.md) Timetable schedule planner and daily/weekly calendar views · done · 2/2 stories closed
 - [EPIC-045](issues/epics/EPIC-045-macro-library-expansion-and-escaping-syntax.md) Macro library expansion and escaping syntax · done · 2/2 stories closed
 - [EPIC-046](issues/epics/EPIC-046-markdown-viewer-list-syntax-enhancements.md) Markdown viewer list syntax enhancements · done · 1/1 stories closed
-- [EPIC-047](issues/epics/EPIC-047-brand-mascot-icon-and-consolidated-navigation-ux.md) Brand mascot icon and consolidated navigation UX · done · 2/3 stories closed
+- [EPIC-047](issues/epics/EPIC-047-brand-mascot-icon-and-consolidated-navigation-ux.md) Brand mascot icon and consolidated navigation UX · done · 3/3 stories closed
 - [EPIC-048](issues/epics/EPIC-048-scriptrunner-environment-and-internal-automation-api.md) Scriptrunner environment and internal application automation API · done · 1/1 stories closed
 
 ## [MS-014](milestones/MS-014-scriptstudio-and-frogscript-dsl.md) ScriptStudio and FrogScript DSL
@@ -215,7 +215,7 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 - [EPIC-079](issues/epics/EPIC-079-game-modes-for-learning-gamified-rehearsal.md) More game modes for learning: make studying and active recall feel like a game · done · 0/0 stories closed
 - [EPIC-080](issues/epics/EPIC-080-rehearsal-modes-new-learning-vs-active-recall-serious-games.md) Rehearsal modes: initial learning (encoding) vs. active recall grounded in serious-games science · done · 0/0 stories closed
 - [EPIC-081](issues/epics/EPIC-081-studyfrog-tamagotchi-companion-skins-and-gamification.md) StudyFrog as Tamagotchi: companion frog, achievement-unlocked skins, and non-punitive gamification · done · 1/1 stories closed
-- [EPIC-082](issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them · done · 4/5 stories closed
+- [EPIC-082](issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them · done · 5/5 stories closed
 
 ## [MS-022](milestones/MS-022-benchmarking-voice-and-touch-pdf-editor.md) Benchmarking, voice and touch PDF editor
 

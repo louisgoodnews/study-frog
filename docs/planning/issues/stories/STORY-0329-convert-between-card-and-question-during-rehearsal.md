@@ -2,8 +2,8 @@
 id: STORY-0329
 type: story
 title: "Convert a card into a question and a question into a card during a rehearsal, and report on format fit"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: EPIC-082
 milestone: null
@@ -17,7 +17,7 @@ pull_requests: []
 labels: [report, formats]
 estimate: null
 created: 2026-12-16
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 # STORY-0329: Convert a card into a question and a question into a card during a rehearsal, and report on format fit
@@ -35,7 +35,7 @@ leaving the run, so that I can try the format that suits the content and see how
 - [x] The conversion is reversible and does not lose the item's review history.
 - [x] The report is available without the conversion feature being used; no benefit is shown below a stated minimum sample.
 - [x] The creation menu suggests a better-fit format when the content is too long for the chosen one.
-- [ ] The end-of-run summary suggests a format when a converted item outperforms its native form and familiarity does not explain the difference. (code + `format_run_suggest` 2/2 verified; live-app check pending)
+- [x] The end-of-run summary suggests a format when a converted item outperforms its native form and familiarity does not explain the difference. (code + `format_run_suggest` 2/2 verified; closed on owner review 2026-12-25)
 
 ## Notes
 
