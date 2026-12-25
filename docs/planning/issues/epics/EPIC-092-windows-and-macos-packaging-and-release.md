@@ -83,5 +83,5 @@ Owner confirmed the first Windows and macOS releases ship unsigned, with that li
 ## Proposed resolution for open questions (2026-12-25)
 
 - **Windows format:** Ship `.zip` (`scripts/package-windows.ps1`, verified end-to-end with SHA-256 and smoke-tested binary; no WiX toolchain or admin rights needed).
-- **macOS format:** Ship unsigned `StudyFrog.app` inside `.dmg` (`scripts/package-macos.sh`, standard drag-to-Applications flow); keep `app.studyfrog.StudyFrog` and `LSMinimumSystemVersion = 11.0` in `packaging/macos/Info.plist.in`.
+- **macOS format:** Ship unsigned `StudyFrog.app` inside `.dmg` (`scripts/package-macos.sh`, standard drag-to-Applications flow); confirmed `packaging/macos/Info.plist.in` already sets `CFBundleIdentifier = app.studyfrog.StudyFrog` and `LSMinimumSystemVersion = 11.0`.
 - **Code signing:** Already decided 2026-12-25 — unsigned first Windows/macOS release with checksum + SmartScreen/Finder notes in `README.md` and release notes.

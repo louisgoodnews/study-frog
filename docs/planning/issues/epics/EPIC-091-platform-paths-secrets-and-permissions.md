@@ -75,4 +75,4 @@ Owner confirmed keeping `%LOCALAPPDATA%`'s user-profile ACL on Windows (`crates/
 ## Proposed resolution for open questions (2026-12-25)
 
 - **Windows ACL:** Decided 2026-12-25 — keep `%LOCALAPPDATA%` user-profile ACL under workspace `unsafe_code = "forbid"`.
-- **macOS config/data location:** Use **`~/Library/Application Support/studyfrog`** (standard Apple platform convention, matching `%LOCALAPPDATA%\studyfrog` on Windows and XDG on Linux), with `STUDYFROG_HOME` overriding on all three.
+- **macOS config/data location:** Use **`~/Library/Application Support/studyfrog`** (standard Apple platform convention, matching `%LOCALAPPDATA%\studyfrog` on Windows and XDG on Linux), with `STUDYFROG_HOME` overriding on all three. (Current `crates/studyfrog-config/src/platform_home.rs` branches only on `windows: bool` and falls through to XDG on macOS; update it once macOS verification is available.)
