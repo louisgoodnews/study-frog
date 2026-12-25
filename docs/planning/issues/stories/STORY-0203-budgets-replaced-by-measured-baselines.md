@@ -17,7 +17,7 @@ pull_requests: []
 labels: [m14, perf, docs]
 estimate: 2
 created: 2026-11-22
-updated: 2026-12-02
+updated: 2026-12-25
 ---
 
 # STORY-0203: Provisional budgets replaced by measured baselines on the owner's machine
@@ -75,3 +75,4 @@ Blocked on the owner's machine hygiene and decisions: `STORY-0201` (`TASK-0278`,
 
 - Whether the owner's machine should be the only reference, or whether a second machine gets its own baseline table.
 - Measured 2026-12-01 on an idle machine (SMT off, governor performance, turbo off): `fsrs_schedule_100k` 10 runs, mean 11.0881 ms, cv 0.52%, spread 1.68% (`docs/benchmarks/spread-fsrs-2026-12-01/result.md`). The other cases still need their own spread runs before their floors change. Awaiting the owner's decision on the provisional budgets.
+- Measured 2026-12-24/25 on the Windows reference machine `LODEGO_PROPT-IT` (`docs/hardware-profile-windows-ref.md`, Balanced power scheme, `rustc 1.99.1`): recorded full baselines for `studyfrog-srs`, `studyfrog-rehearsal`, `studyfrog-graph`, `studyfrog-i18n`, and `studyfrog-report` in `docs/guides/BENCHMARKING.md` ("Windows reference machine baseline"). Still open: Linux `homebox-ref` 10-run idle-spread runs for the remaining 27 cases under controlled hygiene.

@@ -77,6 +77,37 @@ the 5.04% is provisional until the case is re-measured in the baseline regime. T
 their floor is the 5% default and is **unmeasured**. Their 10-run spreads, in the baseline regime, are still open
 (STORY-0203, criterion 3).
 
+## Windows reference machine baseline (`LODEGO_PROPT-IT`, 2026-12-24/25)
+
+Machine identity: `LODEGO_PROPT-IT` ([hardware-profile-windows-ref.md](../hardware-profile-windows-ref.md)), Intel Core Ultra 7 255U (12 cores / 14 logical), 15.51 GiB RAM, Windows 11 Pro Build 26300, Balanced power scheme, `rustc 1.99.1`. Criterion medians recorded beside the UX thresholds (not pooled with Linux `homebox-ref`):
+
+| Case | Budget (UX threshold) | `LODEGO_PROPT-IT` median | 95% CI | Verdict |
+|---|---|---|---|---|
+| `fsrs_schedule_100k` | < 10 ms | **17.03 ms** | `[16.56, 17.54]` ms | over (Balanced) |
+| `sm2_schedule_100k` | n/a | **2.48 ms** | `[2.41, 2.55]` ms | — |
+| `rehearsal/run_through_1000_items_2001_steps` | < 10 us/step | **192.15 µs** (~96 ns/step) | `[183.61, 200.14]` µs | within |
+| `rehearsal/build_queue_10k_spaced` | n/a | **1.21 ms** | `[1.12, 1.29]` ms | — |
+| `rehearsal/build_queue_10k_shuffled` | n/a | **201.22 µs** | `[168.76, 233.38]` µs | — |
+| `rehearsal/build_queue_10k_hardest_first` | n/a | **2.46 ms** | `[2.43, 2.49]` ms | — |
+| `rehearsal/build_queue_10k_lowest_retrievability` | n/a | **2.22 ms** | `[2.19, 2.25]` ms | — |
+| `graph_5k/layout_step` | < 8 ms | **15.28 ms** | `[14.34, 16.26]` ms | over (Balanced) |
+| `graph_5k/project` | n/a | **4.10 µs** | `[3.93, 4.31]` µs | — |
+| `i18n/lookup_per_frame/1_keys` | n/a | **42.24 ns** | `[39.43, 44.93]` ns | — |
+| `i18n/lookup_per_frame/100_keys` | n/a | **6.41 µs** | `[6.07, 6.75]` µs | — |
+| `i18n/lookup_per_frame/450_keys` | n/a | **26.43 µs** | `[25.19, 27.83]` µs | — |
+| `analytics_survival` (103,596 reviews) | < 50 ms | **7.51 ms** | `[7.46, 7.56]` ms | within |
+| `analytics_chronotype` | < 50 ms | **6.98 ms** | `[6.27, 7.71]` ms | within |
+| `analytics_fatigue` | < 50 ms | **5.71 ms** | `[5.16, 6.30]` ms | within |
+| `analytics_leeches` (16,000 items) | < 50 ms | **842.04 µs** | `[828.82, 858.35]` µs | within |
+| `analytics_confusion` (400 lapsing items) | < 50 ms | **3.19 ms** | `[3.17, 3.20]` ms | within |
+| `analytics_forecast_90` (5k, 90d, 16 futures) | n/a | **9.40 ms** | `[9.35, 9.45]` ms | — |
+| `analytics_forecast_365` (5k, 365d, 16 futures) | < 50 ms | **25.01 ms** | `[24.93, 25.10]` ms | within |
+| `analytics_cmrr` (5k, 12 targets, 180d, 4 futures) | < 50 ms | **54.94 ms** | `[54.71, 55.17]` ms | over (~10%) |
+| `report_retention` (103,596 reviews) | < 50 ms | **390.17 µs** | `[387.87, 392.59]` µs | within |
+| `report_latency` | < 50 ms | **1.28 ms** | `[1.28, 1.29]` ms | within |
+| `report_backtest` | < 50 ms | **6.47 ms** | `[6.43, 6.50]` ms | within |
+| `report_familiarity` (10k items × 25 events) | < 20 ms | **5.19 ms** | `[5.17, 5.22]` ms | within |
+
 ## Reference run on the 1.0.0 reference machine, run 1 (2026-11-24, TASK-0278, STORY-0201, STORY-0203)
 Run 1 only, superseded for verdicts by the baseline above (runs 2 to 4). Kept as recorded.
 Machine (ADR 0014 names it the reference machine; identity in `docs/benchmarks/reference-1.0.0/machine.txt`): Intel Core
