@@ -98,3 +98,4 @@ Open for the Windows run: criteria 1 to 3 as above; orphaned detached processes 
 - `cargo test -p studyfrog-service --test scripting_exec`: **4 passed, 0 failed** (`1.02s`) — Unix process-group timeout kills the script and its spawned child without holding the run open.
 - `cargo test -p studyfrog-ui --test control_socket`: **4 passed, 0 failed** (`0.27s`) — private Unix domain socket published, refuses a second instance, replaces stale sockets, and drives the instance + follows its log.
 - `cargo test -p studyfrog-ui --test console_script --test script_runner`: **5 passed, 0 failed** (`console_script` 1/1, `script_runner` 4/4) — runner socket, environment variables, scheduled jobs, and event bindings all pass on Linux.
+- `cargo test -p studyfrog-app --test script_run_binary`: **2 passed, 0 failed** (`5.44s`) — both headless-served run and running-instance proxy access enforcement pass on Linux.
