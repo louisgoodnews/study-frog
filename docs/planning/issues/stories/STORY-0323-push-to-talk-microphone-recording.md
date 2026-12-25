@@ -2,7 +2,7 @@
 id: STORY-0323
 type: story
 title: "Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter"
-status: blocked
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-083

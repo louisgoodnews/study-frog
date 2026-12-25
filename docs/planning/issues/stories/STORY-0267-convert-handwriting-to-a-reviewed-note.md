@@ -2,7 +2,7 @@
 id: STORY-0267
 type: story
 title: "Convert handwriting to a reviewed Markdown note"
-status: blocked
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-084
@@ -98,6 +98,10 @@ The recogniser pipeline is written, not built or run (DEC-0087: no cargo, no gat
 
 - Should the converted note keep the handwriting image beside the text? Options: text only (first version); an image
   embedded in the note (readable, larger file, must be stored in the vault); an image in a sidecar linked from the note.
+
+## Proposed resolution for Open Question (2026-12-25)
+
+- **Text only in v1:** Keep the converted note as Markdown text with `source: "path.pdf#page=N"` pointing back to the PDF page and its strokes in `name.pdf.ink.toml`. This avoids duplicating raster images inside the vault and keeps backups small.
   Owner to decide.
 - Decided: yes, for v1. The review dialog is the only entry point (DEC-0129, see STORY-0263).
 

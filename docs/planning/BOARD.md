@@ -12,11 +12,7 @@ _None._
 
 _None._
 
-## In Progress (0)
-
-_None._
-
-## Blocked (13)
+## In Progress (13)
 
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
 - [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options · story · high
@@ -31,6 +27,10 @@ _None._
 - [EPIC-090](issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md) Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS · epic · medium
 - [EPIC-091](issues/epics/EPIC-091-platform-paths-secrets-and-permissions.md) Platform paths, secret files and permissions: the application home, keys and private files on each OS · epic · medium
 - [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball · epic · medium
+
+## Blocked (0)
+
+_None._
 
 ## Closed (866)
 

@@ -2,7 +2,7 @@
 id: STORY-0203
 type: story
 title: "Provisional budgets replaced by measured baselines on the owner's machine"
-status: blocked
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-067
@@ -77,3 +77,7 @@ Blocked on the owner's machine hygiene and decisions: `STORY-0201` (`TASK-0278`,
 - Measured 2026-12-01 on an idle machine (SMT off, governor performance, turbo off): `fsrs_schedule_100k` 10 runs, mean 11.0881 ms, cv 0.52%, spread 1.68% (`docs/benchmarks/spread-fsrs-2026-12-01/result.md`). The other cases still need their own spread runs before their floors change. Awaiting the owner's decision on the provisional budgets.
 - Measured 2026-12-24/25 on the Windows reference machine `LODEGO_PROPT-IT` (`docs/hardware-profile-windows-ref.md`, Balanced power scheme, `rustc 1.99.1`): recorded full baselines for `studyfrog-srs`, `studyfrog-rehearsal`, `studyfrog-graph`, `studyfrog-i18n`, and `studyfrog-report` in `docs/guides/BENCHMARKING.md` ("Windows reference machine baseline"). Still open: Linux `homebox-ref` 10-run idle-spread runs for the remaining 27 cases under controlled hygiene.
 - Measured 2026-12-25 in WSL 2 `Ubuntu` (`6.18.33.2-microsoft-standard-WSL2`, `no-cpufreq`): `fsrs_schedule_100k` (10 runs, mean `6.9729 ms`, cv `8.59%`, spread `29.29%`) and `sm2_schedule_100k` (10 runs, mean `1.7242 ms`, cv `11.72%`, spread `41.39%`). Confirms bare-metal `homebox-ref` hygiene is still required for setting regression floors.
+
+### Proposed resolution for open question (2026-12-25)
+
+- **Per-machine baselines:** Keep separate baseline tables per machine (`homebox-ref` Linux and `LODEGO_PROPT-IT` Windows in `docs/guides/BENCHMARKING.md`); never compare numbers across machines. Keep the 5% default floor for the 27 unmeasured cases until controlled-hygiene `homebox-ref` spread runs are added.

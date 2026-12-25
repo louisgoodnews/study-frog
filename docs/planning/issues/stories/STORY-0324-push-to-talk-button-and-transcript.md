@@ -2,7 +2,7 @@
 id: STORY-0324
 type: story
 title: "Push-to-talk button: record while held, transcribe with the chosen model, show the transcript"
-status: blocked
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-083

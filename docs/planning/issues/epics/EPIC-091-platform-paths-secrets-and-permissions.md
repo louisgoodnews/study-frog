@@ -2,7 +2,7 @@
 id: EPIC-091
 type: epic
 title: "Platform paths, secret files and permissions: the application home, keys and private files on each OS"
-status: blocked
+status: in-progress
 resolution: null
 updated: 2026-12-25
 priority: medium
@@ -71,3 +71,8 @@ Owner confirmed keeping `%LOCALAPPDATA%`'s user-profile ACL on Windows (`crates/
 - `cargo test -p studyfrog-store --lib private_file`: **2 passed, 0 failed** (`0.00s`) — Unix `0600` owner-only permissions verified (`secure_file_sets_owner_only_mode`, `secure_file_reports_a_missing_file`).
 - `cargo test -p studyfrog-store --test app_migrate`: **4 passed, 0 failed** (`0.00s`) on WSL 2 `Ubuntu` (including `the_keys_end_up_readable_by_the_owner_only`) and **3 passed, 0 failed** (`0.07s`) on Windows `LODEGO_PROPT-IT` (`a_missing_old_directory_is_not_an_error`, `a_file_that_is_already_there_is_never_overwritten`, `old_files_are_copied_and_the_old_ones_stay`).
 - `cargo test -p studyfrog-store --test scan --test reindex`: **10 passed, 0 failed** on both WSL 2 `Ubuntu` (`reindex` 7/7 in `1.13s`, `scan` 3/3 in `0.00s`) and Windows `LODEGO_PROPT-IT` (`reindex` 7/7 in `1.82s`, `scan` 3/3 in `0.08s`).
+
+## Proposed resolution for open questions (2026-12-25)
+
+- **Windows ACL:** Decided 2026-12-25 — keep `%LOCALAPPDATA%` user-profile ACL under workspace `unsafe_code = "forbid"`.
+- **macOS config/data location:** Use **`~/Library/Application Support/studyfrog`** (standard Apple platform convention, matching `%LOCALAPPDATA%\studyfrog` on Windows and XDG on Linux), with `STUDYFROG_HOME` overriding on all three.

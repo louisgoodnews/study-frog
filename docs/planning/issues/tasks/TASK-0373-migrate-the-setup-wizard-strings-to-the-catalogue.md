@@ -2,7 +2,7 @@
 id: TASK-0373
 type: task
 title: "Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical"
-status: blocked
+status: in-progress
 resolution: null
 priority: high
 story: null

@@ -2,7 +2,7 @@
 id: EPIC-067
 type: epic
 title: "Performance benchmarking and continuous improvement"
-status: blocked
+status: in-progress
 resolution: null
 priority: medium
 milestone: MS-022
@@ -76,3 +76,7 @@ The existing benchmarks in the eight crates that have them (`studyfrog-srs`, `st
 - Measure the i9-11900K's own idle run-to-run spread (10 back-to-back runs). That sets the noise floor in rule (b); until then the 5% floor is provisional.
 - Confirm the noise threshold of the criterion version in use; the sources gave different defaults (1% and 2%).
 - Sources consulted: criterion.rs user guide; Georges et al. (OOPSLA 2007 and 2008) on confidence intervals and paired comparison; Kalibera and Jones (ISMM 2013) on repetitions; Daly et al. (MongoDB, E-divisive change points); Hunter (DataStax, ICPE 2023); Chromium and LLVM regression policies (thresholds of 0.3% to 2%, for competitive benchmarks, not a general default).
+
+### Proposed resolution for open question (2026-12-25)
+
+- **`criterion` noise threshold:** Confirmed `criterion 0.8.2` (`Cargo.lock`) uses `noise_threshold = 0.01` (**1%**) in `Criterion::default()` (older prose docs sometimes mention ±2%). Keep StudyFrog's stricter paired regression rule (`max(5%, 3 × baseline spread)`) as the release gate.

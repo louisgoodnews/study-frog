@@ -2,7 +2,7 @@
 id: EPIC-090
 type: epic
 title: "Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS"
-status: blocked
+status: in-progress
 resolution: null
 updated: 2026-12-25
 priority: medium
@@ -100,3 +100,8 @@ Open for the Windows run: criteria 1 to 3 as above; orphaned detached processes 
 - `cargo test -p studyfrog-ui --test console_script --test script_runner`: **5 passed, 0 failed** (`console_script` 1/1, `script_runner` 4/4) — runner socket, environment variables, scheduled jobs, and event bindings all pass on Linux.
 - `cargo test -p studyfrog-app --test script_run_binary`: **2 passed, 0 failed** (`5.44s`) — both headless-served run and running-instance proxy access enforcement pass on Linux.
 - `python scripts/ci/control_parity.py --linux-bin /home/louisgoodnews/.cache/studyfrog-wsl-target/debug/studyfrog`: **PASS** — both Windows (`target/release/studyfrog.exe`) and WSL 2 Linux (`debug/studyfrog`) return `ok=[True, True]`, 19 identical `state` keys, and 90 identical `(name, class)` `help` command entries.
+
+## Proposed resolution for open questions (2026-12-25)
+
+- **Windows IPC:** Already decided in ADR 0017 (loopback TCP + token) and verified across Windows & WSL Linux with `scripts/ci/control_parity.py`.
+- **Detached child processes on Windows:** Keep `taskkill /T /F` in v1 (preserves workspace `unsafe_code = "forbid"` with zero Win32 FFI dependency). Only revisit a safe job-object wrapper crate if real scripts leave orphaned detached processes after timeout.

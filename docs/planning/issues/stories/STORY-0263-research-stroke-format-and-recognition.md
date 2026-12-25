@@ -2,7 +2,7 @@
 id: STORY-0263
 type: story
 title: "Research: stroke format and handwriting recognition options"
-status: blocked
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-084
@@ -98,6 +98,10 @@ precedent unless the research finds a reason not to.
 ## Resolution update (2026-12-21)
 
 Open Questions 2 and 3 are decided (DEC-0128, DEC-0129). Open Question 1 (touch hardware) stays open. Criterion 2 (no CPU or CER measurement exists) stays open, and it still blocks STORY-0267 criteria 1, 3, 4, 5 and 7.
+
+## Proposed resolution for Open Question 1 (2026-12-25)
+
+- **Touch hardware target for v1:** Use standard OS pointer events via `egui` (finger, passive/active pen, mouse, and trackpad) without pressure (`DEC-0128`). This avoids any vendor-specific pen SDK while covering Windows touch screens and Wacom-style pens uniformly.
 
 ## Progress (2026-12-24, `LODEGO_PROPT-IT`)
 

@@ -2,7 +2,7 @@
 id: EPIC-092
 type: epic
 title: "Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball"
-status: blocked
+status: in-progress
 resolution: null
 updated: 2026-12-25
 priority: medium
@@ -79,3 +79,9 @@ Owner confirmed the first Windows and macOS releases ship unsigned, with that li
 - Verified `scripts/package-windows.ps1 -Binary target\release\studyfrog.exe -Version 1.5.0` end-to-end on Windows `LODEGO_PROPT-IT`: built `target\package\StudyFrog-1.5.0-windows-x86_64.zip` (SHA-256 `dee22d22be0fc82c80d295a95f28887ef7fe5135422f9dd1db28f54cbd1e1130`) containing `studyfrog.exe`, `studyfrog.ico` (`[16, 32, 48, 256]` px), `README.md`, `LICENSE`, `CHANGELOG.md`, and `RELEASE_NOTES.md`. Smoke-tested the extracted `studyfrog.exe` via `python scripts/ci/local_ci.py --smoke`: `smoke-print-paths` **PASS** (`0.47s`), `smoke-logs` **PASS** (`0.08s`).
 - Caught and fixed zip root path in `README.md` and `.github/workflows/release.yml` (`CreateFromDirectory` places `studyfrog.exe` at the zip root, not in a versioned subfolder).
 - Still open: macOS artifact smoke check and adding the platform list/limits to the next tagged `docs/RELEASE_NOTES_<version>.md`.
+
+## Proposed resolution for open questions (2026-12-25)
+
+- **Windows format:** Ship `.zip` (`scripts/package-windows.ps1`, verified end-to-end with SHA-256 and smoke-tested binary; no WiX toolchain or admin rights needed).
+- **macOS format:** Ship unsigned `StudyFrog.app` inside `.dmg` (`scripts/package-macos.sh`, standard drag-to-Applications flow); keep `app.studyfrog.StudyFrog` and `LSMinimumSystemVersion = 11.0` in `packaging/macos/Info.plist.in`.
+- **Code signing:** Already decided 2026-12-25 — unsigned first Windows/macOS release with checksum + SmartScreen/Finder notes in `README.md` and release notes.
