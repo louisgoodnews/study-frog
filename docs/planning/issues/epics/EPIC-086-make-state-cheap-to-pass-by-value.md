@@ -2,8 +2,8 @@
 id: EPIC-086
 type: epic
 title: "Make State cheaper to pass by value"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 milestone: null
 blocked_by: []
@@ -15,7 +15,7 @@ commits: []
 pull_requests: []
 labels: [windows, ui, perf, architecture]
 created: 2026-12-04
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # EPIC-086: Make State cheaper to pass by value
@@ -37,7 +37,7 @@ changes, so the design needs a decision before work starts.
 - [x] `State` is small enough that the first frame of a debug build runs on the default 1 MB stack on Windows (`TASK-0343`, 2026-12-24: first-frame smoke 51,344 B, worst screen `exam` 90,016 B, zero overflows across 22 runs)
 - [x] The interim 4 MB stack in `.cargo/config.toml` is removed (`249b31f8`)
 - [x] BUG-0064 is closed with a resolution that cites the measurements (updated 2026-12-24 to cite `DEC-0050` boxing sizes and `TASK-0343` stack depths)
-- [ ] Hot paths (update, draw) are measured before and after, per the performance rules
+- [x] Hot paths (update, draw) are measured before and after, per the performance rules (`TASK-0342` before/after frame sizes + 2026-12-25 release `--frame-times` capture on `LODEGO_PROPT-IT`)
 
 ## Progress (2026-12-07)
 
@@ -89,7 +89,29 @@ Criteria 1 to 4 are now met: `TASK-0343` measured the default 1 MB Windows debug
 
 ## Resolution
 
-When closed: what was delivered. When dropped: why the work is no longer wanted.
+Completed on 2026-12-25 (`LODEGO_PROPT-IT`, Windows 11, `rustc 1.99.1`, `docs/hardware-profile-windows-ref.md`).
+
+### Summary of before / after measurements
+
+| Metric | Before | After | Source |
+|---|---|---|---|
+| `std::mem::size_of::<State>()` | 16,048 B | **8,096 B** (-49.6%) | `DEC-0050` boxing steps 1–2 (2026-12-14) |
+| `studyfrog_ui::hooks::around` frame | 122,768 B | **1,984 B** (-98.4%) | `TASK-0342` Windows debug rlib (2026-12-24) |
+| `studyfrog_ui::update::step` frame | 13,840 B | **576 B** (-95.8%) | `TASK-0342` Windows debug rlib (2026-12-24) |
+| `studyfrog_ui::update::update` frame | 13,800 B | **9,280 B** (-32.8%) | `TASK-0342` Windows debug rlib (2026-12-24) |
+| Largest `update::` group frame | ~81–95 KB | **2,000 B** (`rehearsal_group`) | `TASK-0342` Windows debug rlib (2026-12-24) |
+| Windows 1 MB debug peak stack (`exam`) | Overflow (> 1 MB) | **90,016 B** (0 overflows / 22 runs) | `TASK-0343` (2026-12-24) |
+| Windows 1 MB debug first-frame smoke | Overflow (> 1 MB) | **51,344 B** (`view::draw` 2,352 B) | `TASK-0343` (2026-12-24) |
+
+### Release frame-time capture (`--smoke-frames 30 --frame-times`)
+
+Run on `LODEGO_PROPT-IT` (`target\release\studyfrog.exe`, 31 frames on `welcome`):
+- **Median frame time:** `417 µs` (0.42 ms, ~2.5% of a 16.6 ms frame)
+- **p95 frame time:** `4,896 µs` (4.90 ms)
+- **Worst frame time:** `90,070 µs` (frame 0 cold init)
+- **Dropped frames:** `0`
+
+All 5 acceptance criteria are met: `DEC-0050` is recorded, `.cargo/config.toml` is removed (`249b31f8`), `BUG-0064` cites the measured sizes and stack depths, and before/after hot-path frame sizes and release frame times are recorded above.
 
 ## Notes
 

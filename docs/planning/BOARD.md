@@ -12,9 +12,8 @@ _None._
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (18)
+## In Progress (17)
 
-- [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
 - [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options · story · high
 - [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) Convert handwriting to a reviewed Markdown note · story · high
@@ -37,7 +36,7 @@ _None._
 
 _None._
 
-## Closed (858)
+## Closed (859)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -46,6 +45,7 @@ _None._
 - [BUG-0069](issues/bugs/BUG-0069-six-ui-tests-fail-on-windows-paths-and-picture-uris.md) Six studyfrog-ui tests fail on Windows: backslash paths in control lines and picture URIs · bug · high
 - [BUG-0070](issues/bugs/BUG-0070-windows-backup-writes-invalid-settings-and-four-tests-fail.md) On Windows, backup writes settings with unescaped backslashes, and four service tests fail · bug · high
 - [EPIC-085](issues/epics/EPIC-085-adopt-the-agentic-starter-structure.md) Adopt the agentic starter structure · epic · high
+- [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [GAP-013](issues/gaps/GAP-013-piper-voice-licence-conflict.md) The Piper German voice has conflicting licence statements (CC0 model card, MIT repository tag) · gap · high
 - [STORY-0272](issues/stories/STORY-0272-feature-read-cards-aloud-in-english.md) Feature: read cards aloud in English (TTS only) · story · high
 - [STORY-0320](issues/stories/STORY-0320-speech-model-chooser-in-the-gui.md) Let the user choose the speech-to-text model in the GUI, Parakeet recommended, Whisper as alternative and fallback · story · high

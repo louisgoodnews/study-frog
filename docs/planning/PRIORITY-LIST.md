@@ -6,22 +6,21 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 
 | # | ID | Title | Type | Priority | Severity | Status | Blocked by |
 |---|----|-------|------|----------|----------|--------|------------|
-| 1 | [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) | Make State cheaper to pass by value | epic | high | - | in-progress | - |
-| 2 | [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) | Provisional budgets replaced by measured baselines on the owner's machine | story | high | - | in-progress | - |
-| 3 | [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) | Research: stroke format and handwriting recognition options | story | high | - | in-progress | - |
-| 4 | [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) | Convert handwriting to a reviewed Markdown note | story | high | - | in-progress | - |
-| 5 | [STORY-0322](issues/stories/STORY-0322-speech-to-text-integration-through-sherpa-onnx.md) | Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx | story | high | - | in-progress | - |
-| 6 | [STORY-0323](issues/stories/STORY-0323-push-to-talk-microphone-recording.md) | Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter | story | high | - | in-progress | - |
-| 7 | [STORY-0324](issues/stories/STORY-0324-push-to-talk-button-and-transcript.md) | Push-to-talk button: record while held, transcribe with the chosen model, show the transcript | story | high | - | in-progress | - |
-| 8 | [STORY-0325](issues/stories/STORY-0325-sherpa-onnx-runtime-download-and-windows-loading.md) | Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows | story | high | - | in-progress | - |
-| 9 | [STORY-0330](issues/stories/STORY-0330-pointer-scroll-and-window-resize-in-ctl.md) | ctl can scroll a widget with the pointer and resize the window while it runs | story | high | - | in-progress | - |
-| 10 | [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) | Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical | task | high | - | in-progress | TASK-0370, TASK-0371, TASK-0372 |
-| 11 | [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) | Performance benchmarking and continuous improvement | epic | medium | - | ready | - |
-| 12 | [EPIC-089](issues/epics/EPIC-089-cross-platform-build-gate-and-ci.md) | Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux | epic | medium | - | in-progress | - |
-| 13 | [EPIC-090](issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md) | Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS | epic | medium | - | in-progress | - |
-| 14 | [EPIC-091](issues/epics/EPIC-091-platform-paths-secrets-and-permissions.md) | Platform paths, secret files and permissions: the application home, keys and private files on each OS | epic | medium | - | in-progress | - |
-| 15 | [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) | Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball | epic | medium | - | in-progress | - |
-| 16 | [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) | Hint field on cards and questions, shown in a collapsible during rehearsal and recorded | story | medium | - | in-progress | - |
-| 17 | [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) | Convert a card into a question and a question into a card during a rehearsal, and report on format fit | story | medium | - | in-progress | - |
-| 18 | [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) | Redesign the StudyFrog icon and favicon as a kawaii desert rain frog | story | medium | - | in-progress | - |
-| 19 | [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) | Node-based visual prompt editor built from the prompt library | epic | low | - | in-progress | - |
+| 1 | [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) | Provisional budgets replaced by measured baselines on the owner's machine | story | high | - | in-progress | - |
+| 2 | [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) | Research: stroke format and handwriting recognition options | story | high | - | in-progress | - |
+| 3 | [STORY-0267](issues/stories/STORY-0267-convert-handwriting-to-a-reviewed-note.md) | Convert handwriting to a reviewed Markdown note | story | high | - | in-progress | - |
+| 4 | [STORY-0322](issues/stories/STORY-0322-speech-to-text-integration-through-sherpa-onnx.md) | Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx | story | high | - | in-progress | - |
+| 5 | [STORY-0323](issues/stories/STORY-0323-push-to-talk-microphone-recording.md) | Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter | story | high | - | in-progress | - |
+| 6 | [STORY-0324](issues/stories/STORY-0324-push-to-talk-button-and-transcript.md) | Push-to-talk button: record while held, transcribe with the chosen model, show the transcript | story | high | - | in-progress | - |
+| 7 | [STORY-0325](issues/stories/STORY-0325-sherpa-onnx-runtime-download-and-windows-loading.md) | Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows | story | high | - | in-progress | - |
+| 8 | [STORY-0330](issues/stories/STORY-0330-pointer-scroll-and-window-resize-in-ctl.md) | ctl can scroll a widget with the pointer and resize the window while it runs | story | high | - | in-progress | - |
+| 9 | [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) | Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical | task | high | - | in-progress | TASK-0370, TASK-0371, TASK-0372 |
+| 10 | [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) | Performance benchmarking and continuous improvement | epic | medium | - | ready | - |
+| 11 | [EPIC-089](issues/epics/EPIC-089-cross-platform-build-gate-and-ci.md) | Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux | epic | medium | - | in-progress | - |
+| 12 | [EPIC-090](issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md) | Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS | epic | medium | - | in-progress | - |
+| 13 | [EPIC-091](issues/epics/EPIC-091-platform-paths-secrets-and-permissions.md) | Platform paths, secret files and permissions: the application home, keys and private files on each OS | epic | medium | - | in-progress | - |
+| 14 | [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) | Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball | epic | medium | - | in-progress | - |
+| 15 | [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) | Hint field on cards and questions, shown in a collapsible during rehearsal and recorded | story | medium | - | in-progress | - |
+| 16 | [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) | Convert a card into a question and a question into a card during a rehearsal, and report on format fit | story | medium | - | in-progress | - |
+| 17 | [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) | Redesign the StudyFrog icon and favicon as a kawaii desert rain frog | story | medium | - | in-progress | - |
+| 18 | [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) | Node-based visual prompt editor built from the prompt library | epic | low | - | in-progress | - |
