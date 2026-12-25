@@ -2,11 +2,12 @@
 
 # Board
 
-877 work items. Closed items stay in the Closed column so their resolution is visible.
+879 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (0)
+## Backlog (2)
 
-_None._
+- [BUG-0077](issues/bugs/BUG-0077-welcome-toast-shows-english-on-localized-startup.md) The welcome toast shows English on a localized startup · bug · medium
+- [BUG-0078](issues/bugs/BUG-0078-floating-menu-button-overlaps-no-vault-status-text.md) Floating menu button overlaps the status bar text on the Welcome screen · bug · low
 
 ## Ready (0)
 
