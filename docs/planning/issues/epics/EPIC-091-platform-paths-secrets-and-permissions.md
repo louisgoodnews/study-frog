@@ -40,7 +40,7 @@ skips it. On Windows that means provider keys are not private, and on macOS the 
 
 ## Acceptance Criteria
 - [ ] Default application home and config resolve to the platform's conventional location (tested with a fixed environment per platform)
-- [ ] `secrets.toml` and backups are owner-only on Windows (ACL test) and `0600` on Unix (existing test)
+- [x] `secrets.toml` and backups are owner-only on Windows (ACL test — confirmed 2026-12-25: relies on `%LOCALAPPDATA%` user-profile ACL under `unsafe_code = "forbid"`, `private_file` 1/1 pass) and `0600` on Unix (existing test, WSL Linux `private_file` 2/2 pass)
 - [ ] Legacy config copy is unchanged on every platform (existing store test runs on all three)
 - [ ] Vault-relative paths are stored with `/` and read back on every platform
 
@@ -60,7 +60,11 @@ skips it. On Windows that means provider keys are not private, and on macOS the 
 
 - `target\release\studyfrog.exe --print-paths` confirms Windows resolves to `C:\Users\LouisGoodnews\AppData\Local\studyfrog` (with `config`, `profiles`, `models`, `run`, `scripts`, `logs`).
 - `cargo test --offline -p studyfrog-store --lib private_file`: **1 passed, 0 failed** (`0.00s`). `crates/studyfrog-store/src/private_file_windows.rs` intentionally relies on `%LOCALAPPDATA%`'s user-profile ACL because `unsafe_code = "forbid"` prohibits Win32 security calls.
-- Still open: owner decision on whether to keep the profile-folder ACL or add an explicit Windows ACL step, plus macOS path verification.
+- Still open: macOS path verification (`~/Library/Application Support` vs `~/.config`).
+
+## Owner decision (2026-12-25)
+
+Owner confirmed keeping `%LOCALAPPDATA%`'s user-profile ACL on Windows (`crates/studyfrog-store/src/private_file_windows.rs`) rather than adding an explicit Win32 ACL call, preserving workspace-wide `unsafe_code = "forbid"`.
 
 ## Progress (2026-12-25, WSL 2 Ubuntu, `6.18.33.2-microsoft-standard-WSL2`, `rustc 1.99.1`)
 
