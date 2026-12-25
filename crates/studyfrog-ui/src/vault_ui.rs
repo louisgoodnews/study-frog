@@ -34,17 +34,18 @@ pub(crate) fn started(
     error: Option<String>,
 ) -> Vec<Effect> {
     let last = app.vault.clone();
+    if let Some(text) = &app.library_columns {
+        state.library.columns = crate::library_ui::columns_from_text(text);
+    }
+    state.path_input = last.clone().unwrap_or_default();
+    state.app = app;
+    crate::model::ui_language::sync(&mut state.lang, state.app.language.as_deref());
     state.notice = error.and_then(|e| {
         notice(
             NoticeKind::Error,
             label_args(&state.lang, "welcome-settings-error", &[("error", &e)]),
         )
     });
-    if let Some(text) = &app.library_columns {
-        state.library.columns = crate::library_ui::columns_from_text(text);
-    }
-    state.path_input = last.clone().unwrap_or_default();
-    state.app = app;
     crate::appearance_ui::on_start(state);
     let mut effects = match last {
         Some(path) => open(state, path),

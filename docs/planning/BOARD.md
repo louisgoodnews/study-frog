@@ -4,10 +4,9 @@
 
 879 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (2)
+## Backlog (0)
 
-- [BUG-0077](issues/bugs/BUG-0077-welcome-toast-shows-english-on-localized-startup.md) The welcome toast shows English on a localized startup · bug · medium
-- [BUG-0078](issues/bugs/BUG-0078-floating-menu-button-overlaps-no-vault-status-text.md) Floating menu button overlaps the status bar text on the Welcome screen · bug · low
+_None._
 
 ## Ready (0)
 
@@ -35,7 +34,7 @@ _None._
 
 _None._
 
-## Closed (862)
+## Closed (864)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -145,6 +144,7 @@ _None._
 - [BUG-0075](issues/bugs/BUG-0075-welcome-page-text-is-hard-coded-english.md) The welcome page shows English whatever language is chosen · bug · medium
 - [BUG-0076](issues/bugs/BUG-0076-rtl-setup-action-rows-cut-off-by-the-status-bar.md) In a right-to-left language the setup's bottom action rows are cut off · bug · medium
 - [BUG-0073](issues/bugs/BUG-0073-ctl-nav-to-a-vault-screen-answers-ok-when-refused.md) ctl nav to a vault screen answers ok when no vault is open · bug · medium
+- [BUG-0077](issues/bugs/BUG-0077-welcome-toast-shows-english-on-localized-startup.md) The welcome toast shows English on a localized startup · bug · medium
 - [EPIC-001](issues/epics/EPIC-001-workspace-and-guardrails.md) Workspace and guardrails · epic · medium
 - [EPIC-002](issues/epics/EPIC-002-documentation-library.md) Documentation library · epic · medium
 - [EPIC-003](issues/epics/EPIC-003-core-domain-types.md) Core domain types · epic · medium
@@ -892,6 +892,7 @@ _None._
 - [TASK-0387](issues/tasks/TASK-0387-ctl-waits-are-frame-counted-and-a-screenshot-can-wait-for-ever.md) ctl waits are counted in frames and a screenshot can wait for ever: count time, bound the screenshot · task · medium
 - [TASK-0388](issues/tasks/TASK-0388-format-suggest-compares-latency-within-one-response-mode.md) format suggestion compares latency only within one response mode · task · medium
 - [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) Hovering the focus timer shows two hints · bug · low
+- [BUG-0078](issues/bugs/BUG-0078-floating-menu-button-overlaps-no-vault-status-text.md) Floating menu button overlaps the status bar text on the Welcome screen · bug · low
 - [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) Node-based visual prompt editor built from the prompt library · epic · low
 - [GAP-001](issues/gaps/GAP-001-size-based-log-rotation.md) Log files roll by time only, not by size · gap · low
 - [GAP-005](issues/gaps/GAP-005-timing-as-span.md) Timing emits an event, not a span · gap · low

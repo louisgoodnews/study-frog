@@ -2,8 +2,8 @@
 id: BUG-0077
 type: bug
 title: "The welcome toast shows English on a localized startup"
-status: open
-resolution: null
+status: fixed
+resolution: fixed
 priority: medium
 severity: minor
 story: null
@@ -34,6 +34,6 @@ On Windows 11 (`LODEGO_PROPT-IT`, German OS locale) running the rebuilt release 
 
 The toast displays the localized catalogue values from `locales/de/shell.ftl` (`welcome-toast-title` = `Tresor einrichten`, `welcome-toast-detail` = `Wähle den Ordner aus, in dem StudyFrog deine Notizen speichert.`).
 
-## Likely cause
+## Resolution
 
-`crates/studyfrog-ui/src/vault_ui.rs` constructs the toast title and detail strings once during startup using `label(lang, "welcome-toast-title")` / `label(lang, "welcome-toast-detail")`, likely before the OS locale bundle is loaded into `LangState`.
+Fixed in `crates/studyfrog-ui/src/vault_ui.rs`: moved `state.app = app;` before building the startup settings error notice and called `crate::model::ui_language::sync(&mut state.lang, state.app.language.as_deref());` before `vault_toast(&state.lang)` so the Welcome toast and settings error notice render in the OS/configured locale instead of falling back to English. Verified with `cargo check --offline -j 1 -p studyfrog-ui` (exit `0`).
