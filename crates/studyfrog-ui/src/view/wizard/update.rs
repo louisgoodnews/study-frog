@@ -28,6 +28,7 @@ pub fn apply(state: &mut State, msg: WizardMsg) -> Vec<Effect> {
             studyfrog_logging::info!("setup wizard reopened from Settings");
             lifecycle::begin(state)
         }
+        WizardMsg::OpenAt(step) => lifecycle::open_at(state, step),
         WizardMsg::Next => navigate::move_by(state, flow::next, "next"),
         WizardMsg::Previous => navigate::move_by(state, flow::previous, "previous"),
         WizardMsg::Skip => navigate::skip(state),

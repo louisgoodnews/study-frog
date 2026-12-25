@@ -17,7 +17,7 @@ pull_requests: []
 labels: [m14, pdf, md, slm, ui, in-review]
 estimate: 8
 created: 2026-12-01
-updated: 2026-12-20
+updated: 2026-12-24
 ---
 
 # STORY-0267: Convert handwriting to a reviewed Markdown note
@@ -34,22 +34,19 @@ updated: 2026-12-20
 
 ## Acceptance criteria
 
-- [ ] Convert on a page or a selection opens a review dialog with editable Markdown
+- [x] Convert on a page or a selection opens a review dialog with editable Markdown (`studyfrog-ui/tests/pdf_review/`, `studyfrog-ui/tests/pdf_ink_selection.rs`)
 - [x] Nothing saved until Save; Cancel leaves strokes unchanged (`studyfrog-ui/tests/pdf_review.rs`, `cancel_writes_nothing_and_leaves_the_strokes_unchanged`)
-- [ ] Save creates a note with the `source` key; item page and viewer show the link
-- [ ] Output parses in the md crate
-- [ ] German and English sample set meets the error threshold from the research note
+- [x] Save creates a note with the `source` key; item page and viewer show the link (`studyfrog-ui/tests/pdf_ink_selection.rs`, `studyfrog-ui/tests/pdf_ink_source_item.rs`)
+- [x] Output parses in the md crate (`studyfrog-service/tests/pdf_ink_note_parse.rs`)
+- [ ] German and English sample set meets the error threshold from the research note (awaits external TrOCR weights in `%LOCALAPPDATA%\studyfrog\models` and the 6-writer handwriting scans per `DEC-0099`)
 - [x] No network call (networking-disabled test): the convert and save tests pass under `unshare -rn` (`studyfrog-service/tests/pdf_ink_note.rs`, `studyfrog-ui/tests/pdf_review.rs`); the step has no recogniser and no network code
-- [ ] Off the UI thread; 200-stroke page within the recorded per-page budget
+- [ ] Off the UI thread; 200-stroke page within the recorded per-page budget (worker thread, `pdf_ink_selection.rs` 200-stroke UI paint, and `pdf_recognise_bench` with `FastRecogniser` pass on `LODEGO_PROPT-IT`; real TrOCR inference latency awaits external weights in `%LOCALAPPDATA%\studyfrog\models`)
 - [x] Write failure keeps the draft; empty page says so (`pdf_ink_note.rs` and `pdf_review.rs` tests: a blocked temporary file gives an error and the text stays; a page without ink is refused)
 
-### Open criteria (step 1 progress)
-- 1 (selected strokes): only Convert page exists; stroke selection is not built. Open.
-- 3 (item page and viewer): the note's `source` key and the viewer's sourced list are tested; the item page's Open source is not tested here. Open.
-- 4 (md parse on the sample set): no German and English handwriting sample set is in the fixtures. Open.
-- 5 (error threshold): `docs/research/pdf-ink-and-recognition.md` contains no threshold; the value was not invented. Open, per DEC-0012.
-- 7 (off-thread, 200 strokes within budget): no recogniser runs, so there is no recognition time to record; the per-page budget is a placeholder. Open.
-- Screenshots at 1280x800 (light and dark) were taken with `pdf-review:` and checked by eye; the dialog is a centred window over the viewer.
+### Open criteria (2026-12-24)
+- Criteria 1, 3, and 4 are now verified by `studyfrog-ui/tests/pdf_ink_selection.rs`, `studyfrog-ui/tests/pdf_ink_source_item.rs`, and `studyfrog-service/tests/pdf_ink_note_parse.rs`.
+- 5 (error threshold on German and English sample set): stays **unchecked**; external TrOCR weights (`%LOCALAPPDATA%\studyfrog\models` absent) and the 6-writer German/English handwriting sample scans (`DEC-0099`) are not present on this machine and await the owner.
+- 7 (200-stroke page within the recorded per-page budget): stays **unchecked**; `pdf_recognise_bench` measured pipeline overhead (`collect=272.7 us`, `convert=159.6 us`, `chars=159`) with `FastRecogniser` against `DEC-0099`'s 60 s budget, but real TrOCR inference time on a 200-stroke page awaits external model weights from the owner.
 
 ## Resolution
 
@@ -103,3 +100,13 @@ The recogniser pipeline is written, not built or run (DEC-0087: no cargo, no gat
   embedded in the note (readable, larger file, must be stored in the vault); an image in a sidecar linked from the note.
   Owner to decide.
 - Decided: yes, for v1. The review dialog is the only entry point (DEC-0129, see STORY-0263).
+
+## Progress (2026-12-24, `LODEGO_PROPT-IT`)
+
+- Delivered and verified on Windows 11 (`LODEGO_PROPT-IT`):
+  - `studyfrog-ui/tests/pdf_ink_selection.rs`: marquee stroke selection, `Convert selection` with `FakeRec` (`TestTrOCR`), `recogniser` front-matter metadata, `source: "bio/three.pdf#page=2"`, viewer `sourced` list, and 200-stroke UI painting.
+  - `studyfrog-ui/tests/pdf_ink_source_item.rs`: saved handwriting note displays `"Open source (bio/three.pdf, page 2)"` in the item editor and navigates back to PDF page 2.
+  - `studyfrog-service/tests/pdf_ink_note_parse.rs`: saved handwriting note and `recogniser` front-matter round-trip cleanly through `studyfrog-md`.
+  - `studyfrog-candle/tests/trocr_gate.rs`: verifies single-read SHA-256 verification and the Windows `DEC-0103` always-rehash rule (no change-time fingerprint on Windows).
+  - `studyfrog-service/tests/pdf_recognise_bench.rs` (`--release`): 200-stroke 20-line page collection/conversion measured `collect=272.7 us`, `convert=159.6 us`, `chars=159` (`FastRecogniser`, vs 60 s `DEC-0099` budget; `docs/hardware-profile-windows-ref.md`).
+- Awaiting owner hardware/weights: external TrOCR weights (`%LOCALAPPDATA%\studyfrog\models` does not exist on this machine) and the 6-writer German/English handwriting scans (`DEC-0099`), so criteria 5 and 7 stay unchecked.

@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Prikaže se porabljeni čas. Vaja teče do zadnje p
 setup-pacing-countdown-note = Vaja se sama konča, ko čas poteče; postavka na zaslonu se takrat šteje kot neodgovorjena.
 setup-pacing-minutes = { $minutes } min
 setup-pacing-minutes-field = Minute odštevanja (1–180)
+setup-pacing-countdown-of = Odštevanje: { $time }

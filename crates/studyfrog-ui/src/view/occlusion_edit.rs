@@ -10,6 +10,7 @@ use studyfrog_md::occlusion::{Occlusion, OcclusionMode, images_in};
 use crate::editor::Editor;
 use crate::msg::{EditAction, Msg};
 use crate::occlusion_ui::{relabel, remove};
+use crate::view::games::{ui_text, ui_text_args};
 
 /// Pushes an edit that sets the occlusion of the item, or clears it when none is given.
 fn set(out: &mut Vec<Msg>, o: Option<Occlusion>) {
@@ -35,10 +36,10 @@ pub fn section(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let front = e.form.fields.first().map_or("", |f| f.text.as_str());
     let Some(o) = &e.form.occlusion else {
         if let Some(image) = images_in(front).into_iter().next() {
-            let make = "Make this an image occlusion card";
+            let make = ui_text("ui-editor-occlusion-make");
             if ui
                 .button(make)
-                .on_hover_text("Hide parts of the picture and ask for them one by one")
+                .on_hover_text(ui_text("ui-editor-occlusion-make-hint"))
                 .clicked()
             {
                 set(
@@ -53,20 +54,20 @@ pub fn section(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         }
         return;
     };
-    ui.label(RichText::new("Image occlusion").strong());
-    ui.weak("Drag on the picture to hide a part; drag a box to move it, its lower right corner to resize it.");
+    ui.label(RichText::new(ui_text("ui-editor-occlusion-heading")).strong());
+    ui.weak(ui_text("ui-editor-occlusion-intro"));
     ui.horizontal_wrapped(|ui| {
-        for (mode, name) in [
-            (OcclusionMode::HideAll, "Hide all, guess one"),
-            (OcclusionMode::HideOne, "Hide one, guess one"),
+        for (mode, key) in [
+            (OcclusionMode::HideAll, "ui-editor-occlusion-mode-hide-all"),
+            (OcclusionMode::HideOne, "ui-editor-occlusion-mode-hide-one"),
         ] {
-            if ui.radio(o.mode == mode, name).clicked() && o.mode != mode {
+            if ui.radio(o.mode == mode, ui_text(key)).clicked() && o.mode != mode {
                 set(out, Some(Occlusion { mode, ..o.clone() }));
             }
         }
         if ui
-            .button("Stop using occlusion")
-            .on_hover_text("Stops using the picture mask for this card.")
+            .button(ui_text("ui-editor-occlusion-stop"))
+            .on_hover_text(ui_text("ui-editor-occlusion-stop-hint"))
             .clicked()
         {
             set(out, None);
@@ -79,9 +80,10 @@ pub fn section(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// Draws the row for the selected mask: how many masks there are, a label field and a button that deletes the selected mask.
 fn selected_row(o: &Occlusion, id: Id, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.weak(format!(
-        "{} mask(s). Click one to label or delete it.",
-        o.masks.len()
+    let count = o.masks.len().to_string();
+    ui.weak(ui_text_args(
+        "ui-editor-occlusion-count",
+        &[("count", &count)],
     ));
     let Some(i) = ui
         .data(|d| d.get_temp::<usize>(id.with("selected")))
@@ -89,16 +91,24 @@ fn selected_row(o: &Occlusion, id: Id, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     else {
         return;
     };
+    let num = (i + 1).to_string();
     ui.horizontal(|ui| {
-        let label = ui.label(format!("Label of mask {}", i + 1));
+        let label = ui.label(ui_text_args(
+            "ui-editor-occlusion-mask-label",
+            &[("number", &num)],
+        ));
         let mut text = o.masks[i].label.clone();
-        let edit = egui::TextEdit::singleline(&mut text).hint_text("what it hides");
+        let edit = egui::TextEdit::singleline(&mut text)
+            .hint_text(ui_text("ui-editor-occlusion-mask-hint"));
         if ui.add(edit).labelled_by(label.id).changed() {
             set(out, Some(relabel(o, i, &text)));
         }
         if ui
-            .button(format!("Delete mask {}", i + 1))
-            .on_hover_text("Deletes this picture mask.")
+            .button(ui_text_args(
+                "ui-editor-occlusion-mask-delete",
+                &[("number", &num)],
+            ))
+            .on_hover_text(ui_text("ui-editor-occlusion-mask-delete-hint"))
             .clicked()
         {
             ui.data_mut(|d| d.remove::<usize>(id.with("selected")));

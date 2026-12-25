@@ -1,44 +1,52 @@
 //! The Start-up and window group of the appearance settings.
 
 use super::*;
+use crate::model::ui_language::label;
 
 /// The Start-up and window group: the start screen, the sidebar, zen mode and remembering the window.
 pub(crate) fn startup_section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let a = &state.app.appearance;
-    group(ui, "Start-up and window", |ui| {
-        ui.label("Open this screen first");
+    let lang = &state.lang;
+    let title = label(lang, "ui-settings-app-startup-title");
+    group(ui, &title, |ui| {
+        ui.label(label(lang, "ui-settings-app-startup-first"));
+        let home = label(lang, "ui-settings-app-startup-home");
+        let library = label(lang, "ui-settings-app-startup-library");
+        let last = label(lang, "ui-settings-app-startup-last");
         let options = [
-            (StartScreen::Home, "Home"),
-            (StartScreen::Library, "Library"),
-            (StartScreen::Last, "The screen I used last"),
+            (StartScreen::Home, home.as_ref()),
+            (StartScreen::Library, library.as_ref()),
+            (StartScreen::Last, last.as_ref()),
         ];
-        if let Some(s) = choice(ui, "Start screen", a.start, &options) {
+        let name = label(lang, "ui-settings-app-startup-screen-a11y");
+        if let Some(s) = choice(ui, &name, a.start, &options) {
             send(out, AppearanceMsg::Start(s));
         }
         ui.add_space(6.0);
         let mut folded = a.sidebar_folded;
         if ui
-            .checkbox(&mut folded, "Start with the sidebar folded away")
+            .checkbox(&mut folded, label(lang, "ui-settings-app-startup-sidebar"))
             .changed()
         {
             send(out, AppearanceMsg::SidebarFolded(folded));
         }
         let mut zen = a.zen_in_runs;
         if ui
-            .checkbox(&mut zen, "Zen mode during rehearsal and exam runs")
+            .checkbox(&mut zen, label(lang, "ui-settings-app-startup-zen"))
             .changed()
         {
             send(out, AppearanceMsg::ZenInRuns(zen));
         }
         let mut remember = a.remember_window;
         if ui
-            .checkbox(&mut remember, "Remember the window's size and place")
+            .checkbox(
+                &mut remember,
+                label(lang, "ui-settings-app-startup-remember"),
+            )
             .changed()
         {
             send(out, AppearanceMsg::RememberWindow(remember));
         }
-        ui.weak(
-            "Some desktops do not tell the place of a window; then only its size is remembered.",
-        );
+        ui.weak(label(lang, "ui-settings-app-startup-remember-note"));
     });
 }

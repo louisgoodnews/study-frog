@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::help::{tr, tr_args};
 
 /// Pushes a jobs message, wrapped as a console message, onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: JobsMsg) {
@@ -26,58 +27,62 @@ pub fn draw(e: &JobsEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 pub(in super::super) fn body(e: &JobsEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
     ui.horizontal(|ui| {
-        ui.heading("Scheduled jobs");
+        ui.heading(tr("ui-misc-jobs-title"));
         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if ui
-                .button("Close")
-                .on_hover_text("Closes the job editor. Saved changes stay saved.")
+                .button(tr("ui-misc-close"))
+                .on_hover_text(tr("ui-misc-jobs-close-hint"))
                 .clicked()
             {
                 out.push(Msg::Modal(ModalMsg::Close));
             }
         });
     });
-    ui.weak("Jobs run on their schedule or when their event happens, from the app's scripts folder. They run only while StudyFrog runs.");
+    ui.weak(tr("ui-misc-jobs-subtitle"));
     for err in &e.errors {
-        ui.label(RichText::new(format!("Not used: {err}")).color(p.danger));
+        let msg = tr_args("ui-misc-jobs-not-used", &[("error", err)]);
+        ui.label(RichText::new(msg).color(p.danger));
     }
     ui.add_space(4.0);
     if e.rows.is_empty() {
-        ui.weak("No jobs yet. Add them to scripts.toml in the scripts folder.");
+        ui.weak(tr("ui-misc-jobs-empty"));
     }
     for (i, r) in e.rows.iter().enumerate() {
         ui.horizontal(|ui| {
-            let (status, color) = if !r.enabled {
-                ("off", p.text_weak)
+            let (status_key, color) = if !r.enabled {
+                ("ui-misc-jobs-status-off", p.text_weak)
             } else if !r.on.is_empty() {
-                ("on event", p.accent)
+                ("ui-misc-jobs-status-event", p.accent)
             } else if !r.schedule.is_empty() {
-                ("on schedule", p.success)
+                ("ui-misc-jobs-status-schedule", p.success)
             } else {
-                ("by hand", p.text_weak)
+                ("ui-misc-jobs-status-manual", p.text_weak)
             };
-            ui.label(RichText::new(status).color(color).strong());
+            ui.label(RichText::new(tr(status_key)).color(color).strong());
             let selected = e.selected == Some(i);
             if ui
                 .selectable_label(selected, &r.name)
-                .on_hover_text("Shows this job's details.")
+                .on_hover_text(tr("ui-misc-jobs-select-hint"))
                 .clicked()
             {
                 send(out, JobsMsg::Select(i));
             }
-            let next = r.next_run.as_deref().unwrap_or("no next run");
-            ui.weak(format!("next: {next}"));
+            let next = r
+                .next_run
+                .clone()
+                .unwrap_or_else(|| tr("ui-misc-jobs-no-next"));
+            ui.weak(tr_args("ui-misc-jobs-next", &[("next", &next)]));
             if ui
-                .button("Run now")
-                .on_hover_text("Runs this job now, as a typed script run in the Console.")
+                .button(tr("ui-misc-jobs-run-now"))
+                .on_hover_text(tr("ui-misc-jobs-run-now-hint"))
                 .clicked()
             {
                 run_by_hand(out, &r.name);
             }
             let mut on = r.enabled;
             if ui
-                .checkbox(&mut on, "enabled")
-                .on_hover_text("A job that is off never runs by its schedule or event.")
+                .checkbox(&mut on, tr("ui-misc-jobs-enabled"))
+                .on_hover_text(tr("ui-misc-jobs-enabled-hint"))
                 .changed()
             {
                 send(out, JobsMsg::Enabled(i, on));
@@ -94,10 +99,8 @@ pub(in super::super) fn body(e: &JobsEditor, ui: &mut egui::Ui, out: &mut Vec<Ms
     ui.separator();
     ui.horizontal(|ui| {
         if ui
-            .add_enabled(e.dirty, egui::Button::new("Save jobs"))
-            .on_hover_text(
-                "Writes the jobs to scripts.toml, if the file reads back with no errors.",
-            )
+            .add_enabled(e.dirty, egui::Button::new(tr("ui-misc-jobs-save")))
+            .on_hover_text(tr("ui-misc-jobs-save-hint"))
             .clicked()
         {
             send(out, JobsMsg::Save);

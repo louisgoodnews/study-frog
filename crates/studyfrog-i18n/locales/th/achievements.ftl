@@ -8,3 +8,7 @@ achievements-filter-vault = ทั้งคลัง
 achievements-filter-vault-hint = แสดงความสำเร็จของคลังทั้งหมด
 achievements-filter-stack-hint = แสดงความสำเร็จของ { $stack }
 achievements-filter-explain = "ทั้งหมด" แสดงความสำเร็จทุกรายการ "ทั้งคลัง" แสดงรายการที่ไม่อยู่ในสแต็กใดเลย แท็บของสแต็กแสดงความสำเร็จของสแต็กนั้น
+achievements-cat-streaks = สถิติต่อเนื่อง
+achievements-cat-ratings = การให้คะแนน
+achievements-cat-mastery = ความเชี่ยวชาญ
+achievements-check-failed = ไม่สามารถตรวจสอบความสำเร็จได้: { $error }

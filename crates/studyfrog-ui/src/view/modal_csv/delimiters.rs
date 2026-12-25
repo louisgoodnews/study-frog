@@ -1,11 +1,12 @@
 use super::*;
+use crate::model::ui_language::{LangState, label};
 
-/// The field delimiters offered in the CSV import dialog, with their labels.
+/// The field delimiters offered in the CSV import dialog, with their catalogue keys.
 pub(in super::super) const DELIMITERS: [(char, &str); 4] = [
-    (',', "Comma"),
-    (';', "Semicolon"),
-    ('\t', "Tab"),
-    ('|', "Bar"),
+    (',', "ui-modals-csv-delim-comma"),
+    (';', "ui-modals-csv-delim-semicolon"),
+    ('\t', "ui-modals-csv-delim-tab"),
+    ('|', "ui-modals-csv-delim-bar"),
 ];
 
 /// The most CSV import problems the dialog lists before it only counts the rest.
@@ -16,16 +17,22 @@ pub(in super::super) fn send(out: &mut Vec<Msg>, c: CsvChange) {
     out.push(Msg::Library(LibraryMsg::Transfer(TransferMsg::Csv(c))));
 }
 
-/// Returns the label of a delimiter character, or the character itself when it has no label.
-pub(in super::super) fn delimiter_name(d: char) -> &'static str {
+/// Returns the catalogue key of a delimiter character, or `"ui-modals-csv-delim-other"` when it has none.
+pub(in super::super) fn delimiter_key(d: char) -> &'static str {
     DELIMITERS
         .iter()
         .find(|(c, _)| *c == d)
-        .map_or("Other", |(_, n)| n)
+        .map_or("ui-modals-csv-delim-other", |(_, k)| *k)
 }
 
 /// Draws the combo box that picks which CSV column fills a field, and sends the choice.
-pub(in super::super) fn column_menu(info: &CsvInfo, ui: &mut egui::Ui, (role, label): (Role, &str), out: &mut Vec<Msg>) {
+pub(in super::super) fn column_menu(
+    info: &CsvInfo,
+    lang: &LangState,
+    ui: &mut egui::Ui,
+    (role, label_key): (Role, &str),
+    out: &mut Vec<Msg>,
+) {
     let m = &info.sheet.map;
     let current = match role {
         Role::Front => Some(m.front),
@@ -37,13 +44,18 @@ pub(in super::super) fn column_menu(info: &CsvInfo, ui: &mut egui::Ui, (role, la
         Role::AlsoIn => m.also_in,
     };
     let optional = !matches!(role, Role::Front | Role::Back);
+    let none = label(lang, "ui-modals-csv-col-none");
     let shown = current
         .and_then(|i| info.sheet.names.get(i))
-        .map_or("(none)", String::as_str);
-    ComboBox::from_label(label)
+        .map_or(none.as_ref(), String::as_str);
+    ComboBox::from_label(label(lang, label_key))
         .selected_text(shown)
         .show_ui(ui, |ui| {
-            if optional && ui.selectable_label(current.is_none(), "(none)").clicked() {
+            if optional
+                && ui
+                    .selectable_label(current.is_none(), none.as_ref())
+                    .clicked()
+            {
                 send(out, CsvChange::Column(role, None));
             }
             for (i, name) in info.sheet.names.iter().enumerate() {
@@ -55,22 +67,27 @@ pub(in super::super) fn column_menu(info: &CsvInfo, ui: &mut egui::Ui, (role, la
 }
 
 /// The settings in rows that wrap, so the panel stays low and the buttons under it stay in reach.
-pub(in super::super) fn choices(info: &CsvInfo, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn choices(
+    info: &CsvInfo,
+    lang: &LangState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     ui.add_space(4.0);
-    ui.horizontal_wrapped(|ui| format_choices(info, ui, out));
+    ui.horizontal_wrapped(|ui| format_choices(info, lang, ui, out));
     ui.add_space(8.0);
-    ui.label(RichText::new("Column Mapping:").strong());
+    ui.label(RichText::new(label(lang, "ui-modals-csv-col-mapping")).strong());
     ui.horizontal_wrapped(|ui| {
         for pair in [
-            (Role::Front, "Front"),
-            (Role::Back, "Back"),
-            (Role::Title, "Title"),
-            (Role::Tags, "Tags"),
-            (Role::Stack, "Stack"),
-            (Role::Kind, "Kind"),
-            (Role::AlsoIn, "Also in"),
+            (Role::Front, "ui-modals-front"),
+            (Role::Back, "ui-modals-back"),
+            (Role::Title, "ui-modals-title"),
+            (Role::Tags, "ui-modals-tags"),
+            (Role::Stack, "ui-modals-kind-stack"),
+            (Role::Kind, "ui-modals-csv-col-kind"),
+            (Role::AlsoIn, "ui-modals-csv-col-also-in"),
         ] {
-            column_menu(info, ui, pair, out);
+            column_menu(info, lang, ui, pair, out);
             ui.add_space(6.0);
         }
     });
@@ -78,24 +95,37 @@ pub(in super::super) fn choices(info: &CsvInfo, ui: &mut egui::Ui, out: &mut Vec
 }
 
 /// Draws the delimiter, encoding and header choices of the CSV import.
-pub(in super::super) fn format_choices(info: &CsvInfo, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn format_choices(
+    info: &CsvInfo,
+    lang: &LangState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let s = &info.sheet;
-    ComboBox::from_label("Delimiter")
-        .selected_text(delimiter_name(s.delimiter))
+    let l = |k| label(lang, k);
+    ComboBox::from_label(l("ui-modals-csv-delimiter"))
+        .selected_text(l(delimiter_key(s.delimiter)))
         .show_ui(ui, |ui| {
-            for (c, name) in DELIMITERS {
-                if ui.selectable_label(s.delimiter == c, name).clicked() {
+            for (c, key) in DELIMITERS {
+                if ui.selectable_label(s.delimiter == c, l(key)).clicked() {
                     send(out, CsvChange::Delimiter(Some(c)));
                 }
             }
         });
     ui.add_space(8.0);
-    let encoding = if s.latin1 { "Latin-1" } else { "UTF-8" };
-    ComboBox::from_label("Text encoding")
-        .selected_text(encoding)
+    let enc_key = if s.latin1 {
+        "ui-modals-csv-enc-latin1"
+    } else {
+        "ui-modals-csv-enc-utf8"
+    };
+    ComboBox::from_label(l("ui-modals-csv-encoding"))
+        .selected_text(l(enc_key))
         .show_ui(ui, |ui| {
-            for (latin1, name) in [(false, "UTF-8"), (true, "Latin-1")] {
-                if ui.selectable_label(s.latin1 == latin1, name).clicked() {
+            for (latin1, key) in [
+                (false, "ui-modals-csv-enc-utf8"),
+                (true, "ui-modals-csv-enc-latin1"),
+            ] {
+                if ui.selectable_label(s.latin1 == latin1, l(key)).clicked() {
                     send(out, CsvChange::Latin1(Some(latin1)));
                 }
             }
@@ -103,36 +133,9 @@ pub(in super::super) fn format_choices(info: &CsvInfo, ui: &mut egui::Ui, out: &
     ui.add_space(8.0);
     let mut header = s.header;
     if ui
-        .checkbox(&mut header, "The first row names the columns")
+        .checkbox(&mut header, l("ui-modals-csv-header"))
         .changed()
     {
         send(out, CsvChange::Header(Some(header)));
     }
-}
-
-/// Draws the first sample rows of the CSV file as a grid.
-pub(in super::super) fn rows(info: &CsvInfo, ui: &mut egui::Ui) {
-    ui.add_space(6.0);
-    ui.label(RichText::new("Sample Rows:").strong());
-    egui::ScrollArea::both()
-        .id_salt("csv-rows")
-        .max_height(140.0)
-        .show(ui, |ui| {
-            egui::Grid::new("csv-first-rows")
-                .striped(true)
-                .spacing(eframe::egui::vec2(12.0, 6.0))
-                .show(ui, |ui| {
-                    for name in &info.sheet.names {
-                        ui.strong(name);
-                    }
-                    ui.end_row();
-                    for row in &info.sheet.first_rows {
-                        for i in 0..info.sheet.names.len() {
-                            let cell = row.get(i).map_or("", String::as_str);
-                            ui.label(if cell.is_empty() { "–" } else { cell });
-                        }
-                        ui.end_row();
-                    }
-                });
-        });
 }

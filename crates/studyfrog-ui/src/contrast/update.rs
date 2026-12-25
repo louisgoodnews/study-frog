@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label_args;
 
 /// Handle one message.
 pub fn update(state: &mut State, m: ContrastMsg) -> Vec<Effect> {
@@ -46,7 +47,12 @@ pub fn update(state: &mut State, m: ContrastMsg) -> Vec<Effect> {
 pub(in super::super) fn open(state: &mut State, uids: Vec<Uid>) -> Vec<Effect> {
     let (lo, hi) = CONTRAST_SIZE;
     if !(lo..=hi).contains(&uids.len()) {
-        let text = format!("Choose {lo} to {hi} items for a contrastive drill.");
+        let (lo_s, hi_s) = (lo.to_string(), hi.to_string());
+        let text = label_args(
+            &state.lang,
+            "ui-misc-contrast-range-error",
+            &[("lo", &lo_s), ("hi", &hi_s)],
+        );
         notice(state, NoticeKind::Error, text);
         return Vec::new();
     }
@@ -60,7 +66,12 @@ pub(in super::super) fn open(state: &mut State, uids: Vec<Uid>) -> Vec<Effect> {
 
 /// Records the kept distinction, refreshes the vault and library, and reloads the browser selection.
 pub(in super::super) fn saved(state: &mut State, done: ContrastSaved) -> Vec<Effect> {
-    let text = format!("Kept the distinction in {}.", done.written.join(", "));
+    let targets = done.written.join(", ");
+    let text = label_args(
+        &state.lang,
+        "ui-misc-contrast-saved",
+        &[("targets", &targets)],
+    );
     if let Some(c) = state.recall.contrast.as_mut() {
         c.busy = false;
         c.saved = Some(text.clone());

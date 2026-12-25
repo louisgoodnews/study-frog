@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Harcanan süre gösterilir. Oturum son öğeye kada
 setup-pacing-countdown-note = Süre dolunca oturum kendiliğinden biter; o anda ekranda olan öğe yanıtsız sayılır.
 setup-pacing-minutes = { $minutes } dakika
 setup-pacing-minutes-field = Geri sayım dakikası (1-180)
+setup-pacing-countdown-of = { $time } geri sayımı

@@ -4,6 +4,7 @@ use eframe::egui::{self, RichText, Role, WidgetInfo};
 use studyfrog_core::query::Order;
 
 use crate::library_ui::{Column, LibraryMsg, column_field, column_label};
+use crate::model::ui_language::{label, label_args};
 use crate::msg::Msg;
 use crate::state::State;
 
@@ -30,20 +31,23 @@ fn arrow(sort: &[Order], c: Column) -> &'static str {
 
 /// The heading of one column: a sort button for a sortable column, a plain label otherwise.
 pub(super) fn heading(state: &State, ui: &mut egui::Ui, c: Column, out: &mut Vec<Msg>) {
-    let label = format!("{}{}", column_label(c), arrow(&state.library.sort, c));
+    let lang = &state.lang;
+    let dir = arrow(&state.library.sort, c);
+    let col_name = label(lang, column_label(c));
+    let heading_label = format!("{col_name}{dir}");
     if column_field(c).is_none() {
-        ui.label(RichText::new(label).strong());
+        ui.label(RichText::new(heading_label).strong());
         return;
     }
     let r = ui
-        .add(egui::Button::new(RichText::new(label).strong()).frame(false))
-        .on_hover_text("Sorts the list by this column.");
-    let state_word = match arrow(&state.library.sort, c) {
-        " ^" => ", sorted ascending",
-        " v" => ", sorted descending",
-        _ => "",
+        .add(egui::Button::new(RichText::new(heading_label).strong()).frame(false))
+        .on_hover_text(label(lang, "library-table-sort-hint").into_owned());
+    let a11y_key = match dir {
+        " ^" => "library-table-sort-asc-a11y",
+        " v" => "library-table-sort-desc-a11y",
+        _ => "library-table-sort-a11y",
     };
-    let name = format!("Sort by {}{state_word}", column_label(c));
+    let name = label_args(lang, a11y_key, &[("column", col_name.as_ref())]);
     r.widget_info(|| WidgetInfo::labeled(Role::Button, true, name.clone()));
     if r.clicked() {
         send(out, LibraryMsg::Sort(c, ui.input(|i| i.modifiers.shift)));

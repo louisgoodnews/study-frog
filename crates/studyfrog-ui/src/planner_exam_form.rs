@@ -2,6 +2,7 @@
 
 use super::{ExamSchedEffect, ExamSchedForm};
 use crate::effect::{Effect, EffectPlanner};
+use crate::view::help::tr;
 use studyfrog_calendar::exam_plan::{ExamPlan, ExamTarget, PrepWindow};
 use studyfrog_calendar::exam_schedule::ExamScheduleOutput;
 use studyfrog_calendar::exam_window::ProposedWindow;
@@ -88,10 +89,9 @@ pub(super) fn toggle_target(targets: &mut Vec<ExamTarget>, target: ExamTarget) {
 /// Validate the form and build the exam plan it describes, or say what is wrong with it.
 pub(super) fn build_plan_from_form(f: &ExamSchedForm, today: Date) -> Result<ExamPlan, String> {
     if f.title.trim().is_empty() {
-        return Err("Enter an exam title.".to_owned());
+        return Err(tr("games-sched-need-title"));
     }
-    let exam_date = parse_date(f.exam_date.trim())
-        .ok_or_else(|| "Date must look like 2026-12-20.".to_owned())?;
+    let exam_date = parse_date(f.exam_date.trim()).ok_or_else(|| tr("games-sched-bad-date"))?;
     let window = if f.use_proposed {
         let prop = f.proposed.clone().unwrap_or(ProposedWindow {
             weeks: 2,
@@ -108,7 +108,7 @@ pub(super) fn build_plan_from_form(f: &ExamSchedForm, today: Date) -> Result<Exa
             .parse::<u16>()
             .ok()
             .filter(|&w| w > 0)
-            .ok_or_else(|| "Preparation weeks must be a positive whole number.".to_owned())?;
+            .ok_or_else(|| tr("games-sched-bad-weeks"))?;
         PrepWindow::UserWeeks(w)
     };
     let plan = ExamPlan {

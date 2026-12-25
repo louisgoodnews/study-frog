@@ -9,10 +9,22 @@ use studyfrog_service::prompts::{PROMPTS, clip, file_name, file_text, prompt_wit
 use studyfrog_service::session::{ServiceError, describe_service_error};
 
 use crate::exec::Worker;
+use crate::model::ui_language::with_english;
 use crate::msg::Msg;
 use crate::prompt_file::{FileEffect, FileFault, FileMsg};
 use crate::prompt_run::{Attachment, PromptRunMsg};
 use crate::prompts_ui::{PromptsEffect, PromptsMsg, pick_refs};
+use crate::view::help::tr_args;
+use crate::view::image::with_catalogue;
+
+/// Formats a pluralized catalogue message from the active frame catalogue or English fallback.
+fn tr_count_args(key: &str, count_name: &str, count: usize, pairs: &[(&str, &str)]) -> String {
+    with_catalogue(|c| studyfrog_i18n::t_count_args(c, key, count_name, count, pairs))
+        .or_else(|| {
+            with_english(|c| studyfrog_i18n::t_count_args(c, key, count_name, count, pairs))
+        })
+        .unwrap_or_else(|| key.to_owned())
+}
 
 /// Writes the chosen prompts into a folder the user picks, and returns a summary of how many were saved, or none when cancelled.
 fn write(w: &Worker, ids: &[&str], picks: &[(String, usize)]) -> Result<Option<String>, String> {
@@ -26,10 +38,12 @@ fn write(w: &Worker, ids: &[&str], picks: &[(String, usize)]) -> Result<Option<S
         fs::write(&target, file_text(&prompt)).map_err(|e| format!("{}: {e}", target.display()))?;
         written += 1;
     }
-    let noun = if written == 1 { "prompt" } else { "prompts" };
-    Ok(Some(format!(
-        "Saved {written} {noun} to {}.",
-        folder.display()
+    let folder_str = folder.display().to_string();
+    Ok(Some(tr_count_args(
+        "ui-misc-prompts-exported",
+        "n",
+        written,
+        &[("folder", &folder_str)],
     )))
 }
 
@@ -52,13 +66,11 @@ fn read_attachment(path: &str) -> Result<Attachment, String> {
         .map_or_else(|| path.to_owned(), |n| n.to_string_lossy().into_owned());
     let bytes = fs::read(path).map_err(|e| format!("{name}: {e}"))?;
     if bytes.contains(&0) {
-        return Err(format!(
-            "{name} is not a text file. For a PDF, copy its text into a .txt file first."
-        ));
+        return Err(tr_args("ui-misc-prompts-not-text", &[("name", &name)]));
     }
     let (text, cut) = clip(&String::from_utf8_lossy(&bytes));
     if text.trim().is_empty() {
-        return Err(format!("{name} is empty."));
+        return Err(tr_args("ui-misc-prompts-file-empty", &[("name", &name)]));
     }
     Ok((name, text, cut))
 }
@@ -95,8 +107,13 @@ pub fn run(w: &Worker, effect: PromptsEffect) -> Msg {
 }
 
 /// Runs one job in the prompts folder. A service failure keeps its kind, and the name it was about for a taken name.
-fn in_dir<T>(name: &str, job: impl FnOnce(&Path) -> Result<T, ServiceError>) -> Result<T, FileFault> {
-    let dir = crate::runtime::paths().map(|p| p.prompts).ok_or(FileFault::NoHome)?;
+fn in_dir<T>(
+    name: &str,
+    job: impl FnOnce(&Path) -> Result<T, ServiceError>,
+) -> Result<T, FileFault> {
+    let dir = crate::runtime::paths()
+        .map(|p| p.prompts)
+        .ok_or(FileFault::NoHome)?;
     job(dir.as_path()).map_err(|e| fault(&e, name))
 }
 
@@ -115,7 +132,9 @@ pub fn run_file(effect: FileEffect) -> Msg {
         FileEffect::List => FileMsg::Listed(in_dir("", list_prompts)),
         FileEffect::Save(graph) => {
             let name = graph.name.clone();
-            FileMsg::Saved(in_dir(&name, |dir| save_prompt(dir, &graph).map(|_| graph.clone())))
+            FileMsg::Saved(in_dir(&name, |dir| {
+                save_prompt(dir, &graph).map(|_| graph.clone())
+            }))
         }
         FileEffect::Open(name) => {
             FileMsg::Opened(name.clone(), in_dir(&name, |dir| open_prompt(dir, &name)))

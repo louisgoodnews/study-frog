@@ -1,19 +1,22 @@
 //! The Scheduling group of the settings: the read-only scheduler values and the calibration choice.
 
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// The scheduler settings the vault uses (read-only) and where to change them.
 pub(super) fn scheduling(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    card_section(ui, "Scheduling", |ui| scheduling_body(state, ui, out));
+    let title = label(&state.lang, "ui-settings-sched-title");
+    card_section(ui, &title, |ui| scheduling_body(state, ui, out));
 }
 
 /// The read-only scheduler values of the vault, a calibration checkbox, and where to change them.
 fn scheduling_body(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some(vault) = &state.vault else { return };
+    let lang = &state.lang;
     if let Some(e) = &vault.settings_error {
         ui.colored_label(
             ui.visuals().error_fg_color,
-            format!("studyfrog.toml is not used: {e}"),
+            label_args(lang, "ui-settings-sched-toml-error", &[("error", e)]),
         );
     }
     let s = &vault.settings;
@@ -21,51 +24,61 @@ fn scheduling_body(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .num_columns(2)
         .spacing([32.0, 10.0])
         .show(ui, |ui| {
-            ui.label("Default scheduler");
+            ui.label(label(lang, "ui-settings-sched-default-scheduler"));
             ui.label(scheduler_name(s.scheduler));
             ui.end_row();
-            ui.label("Target retention (FSRS)");
+            ui.label(label(lang, "ui-settings-sched-target-retention"));
             ui.label(format!("{}", s.request_retention));
             ui.end_row();
-            ui.label("Maximum interval (days)");
+            ui.label(label(lang, "ui-settings-sched-max-interval"));
             ui.label(s.maximum_interval_days.to_string());
             ui.end_row();
-            ui.label("Familiarity strength");
+            ui.label(label(lang, "ui-settings-sched-fam-strength"));
             ui.label(if s.familiarity_strength > 0.0 {
-                format!("{} (0 switches it off)", s.familiarity_strength)
-            } else {
-                "off".to_owned()
-            });
-            ui.end_row();
-            ui.label("Familiarity threshold");
-            ui.label(if s.familiarity_threshold < 1.0 {
-                format!(
-                    "{} % (due items above it are left out)",
-                    (s.familiarity_threshold * 100.0).round()
+                let val = s.familiarity_strength.to_string();
+                label_args(
+                    lang,
+                    "ui-settings-sched-fam-strength-val",
+                    &[("value", &val)],
                 )
             } else {
-                "off".to_owned()
+                label(lang, "ui-settings-sched-off").into_owned()
             });
             ui.end_row();
-            ui.label("FSRS weights");
-            ui.label(if s.weights.is_some() {
-                "custom"
+            ui.label(label(lang, "ui-settings-sched-fam-threshold"));
+            ui.label(if s.familiarity_threshold < 1.0 {
+                let pct = (s.familiarity_threshold * 100.0).round().to_string();
+                label_args(
+                    lang,
+                    "ui-settings-sched-fam-threshold-val",
+                    &[("percent", &pct)],
+                )
             } else {
-                "published defaults"
+                label(lang, "ui-settings-sched-off").into_owned()
             });
+            ui.end_row();
+            ui.label(label(lang, "ui-settings-sched-fsrs-weights"));
+            let weights_key = if s.weights.is_some() {
+                "ui-settings-sched-weights-custom"
+            } else {
+                "ui-settings-sched-weights-default"
+            };
+            ui.label(label(lang, weights_key));
             ui.end_row();
         });
     let mut calibrated = s.calibrated_start;
     if ui
         .checkbox(
             &mut calibrated,
-            "Calibrate a new card's starting difficulty from my earlier answers",
+            label(lang, "ui-settings-sched-calibrated-start"),
         )
-        .on_hover_text("On: the first rating of a new card starts from your own answer times, once you have timed answers. Off: the scheduler's standard starting difficulty.")
+        .on_hover_text(label(lang, "ui-settings-sched-calibrated-start-hint"))
         .changed()
     {
-        out.push(Msg::Srs(crate::app_settings_ui::SrsMsg::CalibratedStart(calibrated)));
+        out.push(Msg::Srs(crate::app_settings_ui::SrsMsg::CalibratedStart(
+            calibrated,
+        )));
     }
     ui.add_space(8.0);
-    ui.weak("Edit studyfrog.toml in the vault folder, and _stack.toml next to a stack, to change these (familiarity_strength, familiarity_threshold, and familiarity = false to switch it off for one stack).");
+    home_hero::prose(ui, label(lang, "ui-settings-sched-toml-note"));
 }

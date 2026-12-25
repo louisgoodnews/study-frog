@@ -2,6 +2,7 @@
 //! runtime, no audio device, no file. `next` says what the control shows and which command the executor runs.
 
 use crate::model::ModelState;
+use crate::read_fault::{ReadFault, fault_of, no_voice_fault};
 use crate::runner::SpeechError;
 use crate::wav::Clip;
 
@@ -26,6 +27,8 @@ pub enum ReadState {
 pub enum ReadFailure {
     /// The voice model is not installed. Not an error: the control shows its no-voice state.
     NoVoice,
+    /// A failure with its catalogue key, arguments, and English fallback.
+    Fault(ReadFault),
     /// Anything else, with the message to show.
     Other(String),
 }
@@ -70,16 +73,19 @@ pub fn disabled_reason(voice: &ModelState) -> Option<&'static str> {
     }
 }
 
+/// The fault disabling the control when the voice is missing, or `None` when it can be used.
+pub fn disabled_fault(voice: &ModelState) -> Option<ReadFault> {
+    match voice {
+        ModelState::Installed => None,
+        ModelState::Missing(_) => Some(no_voice_fault()),
+    }
+}
+
 /// Maps a speech error to the control's failure. A missing model is the no-voice state, never an error.
 pub fn failure_of(err: &SpeechError) -> ReadFailure {
     match err {
         SpeechError::ModelMissing(_) => ReadFailure::NoVoice,
-        SpeechError::BadText => ReadFailure::Other("There is no English text to read.".to_owned()),
-        SpeechError::Runtime(m) => ReadFailure::Other(format!("Read aloud failed: {m}")),
-        SpeechError::Wav(_) => ReadFailure::Other(
-            "Read aloud failed: the runtime wrote an unreadable file.".to_owned(),
-        ),
-        SpeechError::Io(e) => ReadFailure::Other(format!("Read aloud failed: {e}")),
+        other => ReadFailure::Fault(fault_of(other)),
     }
 }
 
@@ -120,6 +126,7 @@ fn synthesised(
     match result {
         Ok(clip) => (ReadState::Playing, Some(ReadCommand::Play(clip))),
         Err(ReadFailure::NoVoice) => (ReadState::NoVoice, None),
+        Err(ReadFailure::Fault(fault)) => (ReadState::Failed(fault.english), None),
         Err(ReadFailure::Other(message)) => (ReadState::Failed(message), None),
     }
 }

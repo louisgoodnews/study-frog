@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{LangState, label, label_args};
 
 /// Pushes a prompt run message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: PromptRunMsg) {
@@ -6,43 +7,57 @@ pub(in super::super) fn send(out: &mut Vec<Msg>, m: PromptRunMsg) {
 }
 
 /// Returns the name of the prompt chosen for the run.
-pub(in super::super) fn chosen(run: &PromptRun) -> String {
+pub(in super::super) fn chosen(lang: &LangState, run: &PromptRun) -> String {
     PROMPTS
         .iter()
         .find(|p| Some(p.id) == run.prompt)
-        .map_or_else(|| "Choose a prompt".to_owned(), |p| prompt_of(p).title)
+        .map_or_else(
+            || label(lang, "ui-agent-prompt-choose").into_owned(),
+            |p| prompt_of(p).title,
+        )
 }
 
 /// Draws the prompt and model pickers of the prompt run.
-pub(in super::super) fn pickers(run: &PromptRun, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ComboBox::from_label("Prompt")
-        .selected_text(chosen(run))
+pub(in super::super) fn pickers(
+    lang: &LangState,
+    run: &PromptRun,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
+    ComboBox::from_label(label(lang, "ui-agent-prompt-label").into_owned())
+        .selected_text(chosen(lang, run))
         .show_ui(ui, |ui| {
+            let hint = label(lang, "ui-agent-prompt-choose-hint");
             for source in PROMPTS {
                 let p = prompt_of(source);
                 if ui
                     .selectable_label(run.prompt == Some(source.id), p.title)
-                    .on_hover_text("Chooses this prompt to run with the assistant.")
+                    .on_hover_text(hint.as_ref())
                     .clicked()
                 {
                     send(out, PromptRunMsg::Choose(source.id));
                 }
             }
         });
-    if let Some(text) = text_field(ui, "File to attach", &run.path, "/path/to/notes.txt", 1) {
+    let file_lbl = label(lang, "ui-agent-prompt-file-label");
+    let file_hint = label(lang, "ui-agent-prompt-file-hint");
+    if let Some(text) = text_field(ui, &file_lbl, &run.path, &file_hint, 1) {
         send(out, PromptRunMsg::Path(text));
     }
     ui.horizontal(|ui| {
         if ui
-            .button("Choose file…")
-            .on_hover_text("Opens a dialog to pick a file.")
+            .button(label(lang, "ui-agent-prompt-browse").into_owned())
+            .on_hover_text(label(lang, "ui-agent-prompt-browse-hint").into_owned())
             .clicked()
         {
             send(out, PromptRunMsg::Browse);
         }
         if ui
-            .add_enabled(!run.busy, egui::Button::new("Show what will be sent"))
-            .on_hover_text("Shows the text that would be sent before you send it.")
+            .add_enabled(
+                !run.busy,
+                egui::Button::new(label(lang, "ui-agent-prompt-prepare").into_owned()),
+            )
+            .on_hover_text(label(lang, "ui-agent-prompt-prepare-hint").into_owned())
             .clicked()
         {
             send(out, PromptRunMsg::Prepare);
@@ -57,23 +72,35 @@ pub(in super::super) fn review(
     ui: &mut egui::Ui,
     out: &mut Vec<Msg>,
 ) {
+    let lang = &state.lang;
     let name = state
         .agent
         .selected
         .clone()
-        .unwrap_or_else(|| "no connection".to_owned());
+        .unwrap_or_else(|| label(lang, "ui-agent-prompt-no-connection").into_owned());
     let chars: usize = messages.iter().map(|m| m.content.chars().count()).sum();
-    let place = if local(state) {
-        "on this computer"
+    let place_key = if local(state) {
+        "ui-agent-prompt-place-local"
     } else {
-        "to a provider over the network"
+        "ui-agent-prompt-place-remote"
     };
+    let place = label(lang, place_key);
     let cut = state.prompt_run.file.as_ref().is_some_and(|f| f.2);
-    ui.label(format!(
-        "This will be sent to {name} ({place}): {chars} characters{}.",
-        if cut { ", the file cut to fit" } else { "" }
+    let summary_key = if cut {
+        "ui-agent-prompt-send-summary-cut"
+    } else {
+        "ui-agent-prompt-send-summary"
+    };
+    ui.label(label_args(
+        lang,
+        summary_key,
+        &[
+            ("name", &name),
+            ("place", place.as_ref()),
+            ("chars", &chars.to_string()),
+        ],
     ));
-    egui::CollapsingHeader::new("Show the text that will be sent")
+    egui::CollapsingHeader::new(label(lang, "ui-agent-prompt-show-outgoing").into_owned())
         .id_salt("prompt-outgoing")
         .show(ui, |ui| {
             egui::ScrollArea::vertical()
@@ -93,15 +120,15 @@ pub(in super::super) fn review(
         });
     ui.horizontal(|ui| {
         if ui
-            .button("Send")
-            .on_hover_text("Sends the message to the assistant.")
+            .button(label(lang, "ui-agent-chat-send").into_owned())
+            .on_hover_text(label(lang, "ui-agent-chat-send-hint").into_owned())
             .clicked()
         {
             send(out, PromptRunMsg::Send);
         }
         if ui
-            .button("Don't send")
-            .on_hover_text("Keeps the message here without sending it.")
+            .button(label(lang, "ui-agent-prompt-dont-send").into_owned())
+            .on_hover_text(label(lang, "ui-agent-prompt-dont-send-hint").into_owned())
             .clicked()
         {
             send(out, PromptRunMsg::Cancel);

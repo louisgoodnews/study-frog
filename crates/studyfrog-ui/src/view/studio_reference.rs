@@ -7,6 +7,7 @@ use studyfrog_script::cookbook::RECIPES;
 use studyfrog_script::wiki::{CATEGORIES, Topic, label, search, topics};
 
 use crate::console_ui::ConsoleMsg;
+use crate::model::ui_language::{label as tr, label_args as tr_args};
 use crate::msg::Msg;
 use crate::script_studio::active_tab;
 use crate::script_studio::wiki_panel::{WikiMsg, append_code, run_in_console};
@@ -40,25 +41,22 @@ fn insert_code(state: &State, code: &str, out: &mut Vec<Msg>) {
 
 /// The cookbook: each recipe, with "Insert into editor" and, for read-only ones, "Run in console".
 fn cookbook(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.label(RichText::new("Cookbook").strong());
+    let lang = &state.lang;
+    ui.label(RichText::new(tr(lang, "ui-agent-studio-cookbook")).strong());
+    let btn = |ui: &mut egui::Ui, k, h| {
+        kit::quiet_button(ui, &tr(lang, k))
+            .on_hover_text(tr(lang, h).into_owned())
+            .clicked()
+    };
     for r in RECIPES {
         ui.label(RichText::new(r.name).strong());
         ui.label(r.summary);
         ui.horizontal_wrapped(|ui| {
-            let insert = kit::quiet_button(ui, "Insert into editor")
-                .on_hover_text("Adds this recipe to the end of the script in the active tab.");
-            if insert.clicked() {
+            if btn(ui, "ui-agent-studio-insert", "ui-agent-studio-insert-hint") {
                 insert_code(state, r.code, out);
             }
-            if r.read_only {
-                let run = kit::quiet_button(ui, "Run in console").on_hover_text(
-                    "Runs this read-only recipe in a new tab; your current tab is kept.",
-                );
-                if run.clicked() {
-                    for m in run_in_console(r.code) {
-                        out.push(Msg::Console(m));
-                    }
-                }
+            if r.read_only && btn(ui, "ui-agent-studio-run", "ui-agent-studio-run-hint") {
+                out.extend(run_in_console(r.code).into_iter().map(Msg::Console));
             }
         });
         ui.add_space(6.0);
@@ -67,11 +65,11 @@ fn cookbook(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// Draw the reference panel.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let w = &state.console.studio.wiki;
-    ui.heading("FrogScript reference");
+    let (w, lang) = (&state.console.studio.wiki, &state.lang);
+    ui.heading(tr(lang, "ui-agent-studio-heading"));
     let mut query = w.query.clone();
     let field = egui::TextEdit::singleline(&mut query)
-        .hint_text("Search name, type or category")
+        .hint_text(tr(lang, "ui-agent-studio-search-hint").into_owned())
         .desired_width(f32::INFINITY);
     if ui.add(field).changed() {
         send(out, WikiMsg::Query(query.clone()));
@@ -118,7 +116,7 @@ fn list(query: &str, picked_key: Option<&str>, ui: &mut egui::Ui, out: &mut Vec<
 
 /// Draws the details of a reference topic: its name, signature, return value, summary and example, with a button that adds the example to the script.
 fn details(state: &State, t: &Topic, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let p = palette_of(ui);
+    let (p, lang) = (palette_of(ui), &state.lang);
     ui.label(
         RichText::new(t.name)
             .strong()
@@ -129,14 +127,17 @@ fn details(state: &State, t: &Topic, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             .text_style(TextStyle::Monospace)
             .color(p.text_weak),
     );
-    ui.label(format!("Returns: {}", t.returns));
+    ui.label(tr_args(
+        lang,
+        "ui-agent-studio-returns",
+        &[("returns", t.returns)],
+    ));
     ui.label(t.summary);
     kit::card(ui, |ui| {
         ui.label(RichText::new(t.example).text_style(TextStyle::Monospace));
     });
-    let add = kit::quiet_button(ui, "Add example to the script").on_hover_text(
-        "Adds the example to the end of the script, where it can be run and changed.",
-    );
+    let add = kit::quiet_button(ui, &tr(lang, "ui-agent-studio-add-example"))
+        .on_hover_text(tr(lang, "ui-agent-studio-add-example-hint").into_owned());
     if add.clicked() {
         insert_code(state, t.example, out);
     }

@@ -1,43 +1,52 @@
 use super::*;
+use crate::model::ui_language::label_args;
+use crate::view::help::{tr, tr_args};
 
-/// The heading for what a rule measures.
-pub fn category(metric: Metric) -> &'static str {
+/// Returns the catalogue key and display rank for a metric's category.
+fn category_meta(metric: Metric) -> (usize, &'static str) {
     match metric {
-        Metric::StreakDays => "Streaks",
-        Metric::RunsFinished => "Runs",
-        Metric::ItemsRated | Metric::EasyRatings => "Ratings",
-        Metric::ItemsLearned => "Cards",
-        Metric::ItemsMastered => "Mastery",
+        Metric::StreakDays => (0, "achievements-cat-streaks"),
+        Metric::RunsFinished => (1, "reports-tab-runs"),
+        Metric::ItemsRated | Metric::EasyRatings => (2, "achievements-cat-ratings"),
+        Metric::ItemsLearned => (3, "ui-items-summary-cards"),
+        Metric::ItemsMastered => (4, "achievements-cat-mastery"),
     }
 }
 
-/// The order in which the achievement categories are listed.
-pub(in super::super) const CATEGORY_ORDER: [&str; 5] = ["Streaks", "Runs", "Ratings", "Cards", "Mastery"];
+/// The heading for what a rule measures.
+pub fn category(metric: Metric) -> String {
+    tr(category_meta(metric).1)
+}
 
 /// The entries under their headings: the vault's categories first, then one group per stack. The
 /// unlocked ones come first within a group.
 pub fn groups<'a>(entries: &[&'a Entry]) -> Vec<(String, Vec<&'a Entry>)> {
-    let mut groups: Vec<(String, Vec<&'a Entry>)> = Vec::new();
+    let mut ranked: Vec<(usize, String, Vec<&'a Entry>)> = Vec::new();
     for e in entries {
-        let label = match &e.stack {
-            Some(title) => title.clone(),
-            None => category(e.metric).to_owned(),
+        let (rank, label) = match &e.stack {
+            Some(title) => (5, title.clone()),
+            None => (category_meta(e.metric).0, category(e.metric)),
         };
-        match groups.iter_mut().find(|(l, _)| *l == label) {
-            Some((_, list)) => list.push(e),
-            None => groups.push((label, vec![e])),
+        match ranked
+            .iter_mut()
+            .find(|(r, l, _)| *r == rank && *l == label)
+        {
+            Some((_, _, list)) => list.push(e),
+            None => ranked.push((rank, label, vec![e])),
         }
     }
-    let rank = |label: &str| CATEGORY_ORDER.iter().position(|c| *c == label);
-    groups.sort_by_key(|(label, _)| rank(label).unwrap_or(CATEGORY_ORDER.len()));
-    for (_, list) in &mut groups {
-        list.sort_by_key(|e| e.unlocked.is_none());
-    }
-    groups
+    ranked.sort_by_key(|(rank, _, _)| *rank);
+    ranked
+        .into_iter()
+        .map(|(_, label, mut list)| {
+            list.sort_by_key(|e| e.unlocked.is_none());
+            (label, list)
+        })
+        .collect()
 }
 
-/// A message announcing what just unlocked, if anything.
-pub fn unlock_text(report: &AchievementReport) -> Option<String> {
+/// Formats the unlocked names list from a report, if any.
+fn unlocked_names(report: &AchievementReport) -> Option<String> {
     if report.new.is_empty() {
         return None;
     }
@@ -49,7 +58,13 @@ pub fn unlock_text(report: &AchievementReport) -> Option<String> {
             None => e.title.clone(),
         })
         .collect();
-    Some(format!("Achievement unlocked: {}", names.join(", ")))
+    Some(names.join(", "))
+}
+
+/// A message announcing what just unlocked, if anything.
+pub fn unlock_text(report: &AchievementReport) -> Option<String> {
+    let title = unlocked_names(report)?;
+    Some(tr_args("games-companion-unlocked", &[("title", &title)]))
 }
 
 /// Keep the report; announce new unlocks. A failed check is reported but never interrupts anything.
@@ -59,7 +74,10 @@ pub fn checked(state: &mut State, result: Result<AchievementReport, String>) -> 
 
 /// Applies an achievement check to the state: queues an unlock reveal per new entry, shows the unlock text
 /// as info, and stores the report. An error becomes an error notice.
-pub(in super::super) fn checked_apply(state: &mut State, result: Result<AchievementReport, String>) -> Vec<Effect> {
+pub(in super::super) fn checked_apply(
+    state: &mut State,
+    result: Result<AchievementReport, String>,
+) -> Vec<Effect> {
     match result {
         Ok(report) => {
             for entry in &report.new {
@@ -81,10 +99,14 @@ pub(in super::super) fn checked_apply(state: &mut State, result: Result<Achievem
                     state.unlock_queue.pending.push(reveal);
                 }
             }
-            if let Some(text) = unlock_text(&report) {
+            if let Some(title) = unlocked_names(&report) {
                 state.notice = Some(Notice {
                     kind: NoticeKind::Info,
-                    text,
+                    text: label_args(
+                        &state.lang,
+                        "games-companion-unlocked",
+                        &[("title", &title)],
+                    ),
                 });
             }
             state.achievements = Some(report);
@@ -92,7 +114,7 @@ pub(in super::super) fn checked_apply(state: &mut State, result: Result<Achievem
         Err(e) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Could not check achievements: {e}"),
+                text: label_args(&state.lang, "achievements-check-failed", &[("error", &e)]),
             });
         }
     }

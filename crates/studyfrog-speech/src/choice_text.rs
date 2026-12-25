@@ -76,3 +76,75 @@ pub fn in_use_message(model: SpeechModel, fallback: bool) -> String {
 pub fn no_model_message() -> &'static str {
     "No speech model is downloaded yet. Download one in the setup, then it is used here."
 }
+
+/// Catalogue keys of one model option in the chooser.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ChoiceKeys {
+    /// The model this key set describes.
+    pub model: SpeechModel,
+    /// The plain model name key (`speech-choice-*-name`).
+    pub name: &'static str,
+    /// The option heading key (`speech-choice-*-title`).
+    pub title: &'static str,
+    /// The 10-second answer time key (`speech-choice-*-answer-time`).
+    pub answer_time: &'static str,
+    /// The download size key (`speech-choice-*-download`).
+    pub download: &'static str,
+    /// The accuracy summary key (`speech-choice-*-accuracy`).
+    pub accuracy: &'static str,
+    /// The memory use key (`speech-choice-*-memory`).
+    pub memory: &'static str,
+    /// The licence duty key (`speech-choice-*-licence`).
+    pub licence: &'static str,
+}
+
+/// The catalogue key sets for both options, recommended first.
+pub const CHOOSER_KEYS: [ChoiceKeys; 2] = [
+    ChoiceKeys {
+        model: SpeechModel::Parakeet,
+        name: "speech-choice-parakeet-name",
+        title: "speech-choice-parakeet-title",
+        answer_time: "speech-choice-parakeet-answer-time",
+        download: "speech-choice-parakeet-download",
+        accuracy: "speech-choice-parakeet-accuracy",
+        memory: "speech-choice-parakeet-memory",
+        licence: "speech-choice-parakeet-licence",
+    },
+    ChoiceKeys {
+        model: SpeechModel::Whisper,
+        name: "speech-choice-whisper-name",
+        title: "speech-choice-whisper-title",
+        answer_time: "speech-choice-whisper-answer-time",
+        download: "speech-choice-whisper-download",
+        accuracy: "speech-choice-whisper-accuracy",
+        memory: "speech-choice-whisper-memory",
+        licence: "speech-choice-whisper-licence",
+    },
+];
+
+/// The catalogue key set for a model.
+pub fn keys_for(model: SpeechModel) -> &'static ChoiceKeys {
+    match model {
+        SpeechModel::Parakeet => &CHOOSER_KEYS[0],
+        SpeechModel::Whisper => &CHOOSER_KEYS[1],
+    }
+}
+
+/// The catalogue key of the plain name of `model`.
+pub fn name_key(model: SpeechModel) -> &'static str {
+    keys_for(model).name
+}
+
+/// The catalogue key for the status line naming the model in use.
+pub fn in_use_key(fallback: bool) -> &'static str {
+    if fallback {
+        "speech-in-use-fallback"
+    } else {
+        "speech-in-use"
+    }
+}
+
+/// The catalogue key shown when neither model's files are present.
+pub fn no_model_key() -> &'static str {
+    "speech-no-model"
+}

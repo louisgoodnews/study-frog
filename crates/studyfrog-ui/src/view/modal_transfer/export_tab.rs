@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label;
 
 /// Draws the export tab: the mode question while the mode is being chosen, otherwise the scope, the format and the export options.
 pub(in super::super) fn export_tab(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
@@ -7,52 +8,61 @@ pub(in super::super) fn export_tab(state: &State, ui: &mut egui::Ui, out: &mut V
         mode_question(state, ui, out);
         return;
     }
+    let lang = &state.lang;
     ui.add_space(6.0);
     home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.label(
-            RichText::new("Export Library or Stack")
+            RichText::new(label(lang, "ui-modals-export-title"))
                 .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                 .strong(),
         );
         ui.add_space(8.0);
-        scope_menu(state, ui, out, "Export");
+        scope_menu(state, ui, out, true);
         ui.add_space(8.0);
-        ui.label(RichText::new("Choose export format:").strong());
+        ui.label(RichText::new(label(lang, "ui-modals-export-choose-format")).strong());
         ui.horizontal_wrapped(|ui| {
-            for (f, label) in [
-                (Format::Json, "JSON with pictures (zip)"),
-                (Format::Toml, "TOML"),
-                (Format::Ron, "RON"),
-                (Format::Csv, "CSV (cards and questions)"),
-                (Format::Markdown, "Markdown files (zip)"),
+            for (f, key) in [
+                (Format::Json, "ui-modals-export-fmt-json"),
+                (Format::Toml, "ui-modals-export-fmt-toml"),
+                (Format::Ron, "ui-modals-export-fmt-ron"),
+                (Format::Csv, "ui-modals-export-fmt-csv"),
+                (Format::Markdown, "ui-modals-export-fmt-md"),
             ] {
-                if ui.selectable_label(t.format == f, label).clicked() {
+                if ui
+                    .selectable_label(t.format == f, label(lang, key))
+                    .clicked()
+                {
                     send(out, TransferMsg::Format(f));
                 }
             }
         });
         ui.add_space(4.0);
-        let note = match t.format {
-            Format::Markdown => "Markdown files (import as an Obsidian vault or open directly).",
-            _ => "Can be imported back into StudyFrog.",
+        let note_key = match t.format {
+            Format::Markdown => "ui-modals-export-note-md",
+            _ => "ui-modals-export-note-other",
         };
-        ui.label(RichText::new(note).small().color(palette_of(ui).text_weak));
+        ui.label(
+            RichText::new(label(lang, note_key))
+                .small()
+                .color(palette_of(ui).text_weak),
+        );
         ui.add_space(8.0);
-        if let Some(text) = text_field(
-            ui,
-            "Write to folder",
-            &t.destination,
-            "/path/to/a/folder",
-            1,
-        ) {
+        let (dest_lbl, dest_hint) = (
+            label(lang, "ui-modals-export-dest"),
+            label(lang, "ui-modals-export-dest-hint"),
+        );
+        if let Some(text) = text_field(ui, &dest_lbl, &t.destination, &dest_hint, 1) {
             send(out, TransferMsg::Destination(text));
         }
         ui.add_space(8.0);
         ui.horizontal(|ui| {
             if ui
-                .add(egui::Button::new("Choose folder…").min_size(vec2(120.0, 32.0)))
-                .on_hover_text("Opens a dialog to pick a folder.")
+                .add(
+                    egui::Button::new(label(lang, "ui-modals-choose-folder"))
+                        .min_size(vec2(120.0, 32.0)),
+                )
+                .on_hover_text(label(lang, "ui-modals-choose-folder-hint"))
                 .clicked()
             {
                 send(out, TransferMsg::Browse(false, true));
@@ -61,19 +71,21 @@ pub(in super::super) fn export_tab(state: &State, ui: &mut egui::Ui, out: &mut V
             if ui
                 .add_enabled(
                     !t.busy,
-                    egui::Button::new("Export…").min_size(vec2(100.0, 32.0)),
+                    egui::Button::new(label(lang, "ui-modals-export-btn"))
+                        .min_size(vec2(100.0, 32.0)),
                 )
-                .on_hover_text(
-                    "Opens the export dialog: choose a format and where to write the file.",
-                )
+                .on_hover_text(label(lang, "ui-modals-export-btn-hint"))
                 .clicked()
             {
                 send(out, TransferMsg::AskMode);
             }
             ui.add_space(6.0);
             if ui
-                .add(egui::Button::new("Export to PDF…").min_size(vec2(120.0, 32.0)))
-                .on_hover_text("Writes this as a PDF file you choose.")
+                .add(
+                    egui::Button::new(label(lang, "ui-modals-export-pdf-btn"))
+                        .min_size(vec2(120.0, 32.0)),
+                )
+                .on_hover_text(label(lang, "ui-modals-export-pdf-btn-hint"))
                 .clicked()
             {
                 let target = studyfrog_service::pdf_export::ExportTarget::Stack(

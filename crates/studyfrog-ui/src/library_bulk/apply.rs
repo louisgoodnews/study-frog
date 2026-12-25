@@ -2,6 +2,7 @@
 
 use super::{BulkMsg, LibraryEffect, done, notice, open_filter, save_current, selected};
 use crate::effect::Effect;
+use crate::model::ui_language::{label, label_args};
 use crate::state::{NoticeKind, State};
 use studyfrog_service::bulk::BulkEdit;
 
@@ -56,11 +57,13 @@ pub(crate) fn apply(state: &mut State, msg: BulkMsg) -> Vec<Effect> {
         BulkMsg::Undone(Ok(info)) => {
             state.vault = Some(*info);
             state.library.stale = true;
-            notice(state, NoticeKind::Info, "Undone.".to_owned());
+            let text = label(&state.lang, "library-bulk-undone").into_owned();
+            notice(state, NoticeKind::Info, text);
             crate::browse::reload(&state.browser.selection)
         }
         BulkMsg::Undone(Err(e)) => {
-            notice(state, NoticeKind::Error, format!("Could not undo: {e}"));
+            let text = label_args(&state.lang, "library-bulk-undo-failed", &[("error", &e)]);
+            notice(state, NoticeKind::Error, text);
             Vec::new()
         }
         BulkMsg::FiltersLoaded(Ok((list, why))) => {
@@ -94,11 +97,12 @@ pub(crate) fn apply(state: &mut State, msg: BulkMsg) -> Vec<Effect> {
             Vec::new()
         }
         BulkMsg::FiltersSaved(Err(e)) => {
-            notice(
-                state,
-                NoticeKind::Error,
-                format!("Could not save the filter: {e}"),
+            let text = label_args(
+                &state.lang,
+                "library-bulk-filter-save-failed",
+                &[("error", &e)],
             );
+            notice(state, NoticeKind::Error, text);
             Vec::new()
         }
     }

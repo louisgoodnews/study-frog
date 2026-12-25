@@ -5,3 +5,4 @@ home-tour-start-button = Inizia il percorso
 home-tour-start-hint = Avvia il percorso del primo avvio, un passo alla volta.
 home-tour-decline-button = Non ora
 home-tour-decline-hint = Nasconde questa scheda. Il percorso resta disponibile in Aiuto.
+home-load-failed = Impossibile leggere la schermata iniziale: { $error }

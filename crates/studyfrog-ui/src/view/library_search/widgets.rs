@@ -3,6 +3,7 @@
 use eframe::egui;
 
 use crate::msg::Msg;
+use crate::view::help::{tr, tr_args};
 
 /// A drop-down of "Any" and the options; the new choice when it changed.
 pub(super) fn choice<T: Copy + PartialEq>(
@@ -11,16 +12,24 @@ pub(super) fn choice<T: Copy + PartialEq>(
     current: Option<T>,
     options: &[(T, &str)],
 ) -> Option<Option<T>> {
+    let any = tr("setup-state-any");
     let shown = options
         .iter()
         .find(|(v, _)| Some(*v) == current)
-        .map_or("Any", |(_, name)| *name);
+        .map_or(any.as_str(), |(_, name)| *name);
     let mut picked = None;
+    let selected_text = tr_args(
+        "library-search-choice-selected",
+        &[("label", label), ("value", shown)],
+    );
     let r = egui::ComboBox::from_id_salt(label)
-        .selected_text(format!("{label}: {shown}"))
+        .selected_text(selected_text)
         .width(132.0)
         .show_ui(ui, |ui| {
-            if ui.selectable_label(current.is_none(), "Any").clicked() {
+            if ui
+                .selectable_label(current.is_none(), any.as_str())
+                .clicked()
+            {
                 picked = Some(None);
             }
             for (v, name) in options {

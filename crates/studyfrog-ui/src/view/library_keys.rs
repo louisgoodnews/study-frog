@@ -6,6 +6,7 @@ use eframe::egui;
 use crate::item_look::keyless_count;
 use crate::library_bulk::BulkMsg;
 use crate::library_ui::LibraryMsg;
+use crate::model::ui_language::{label, label_args};
 use crate::msg::Msg;
 use crate::state::State;
 use crate::view::kit;
@@ -21,8 +22,17 @@ pub fn button(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if n == 0 || state.library.confirm_keys {
         return;
     }
-    let hint = format!("{n} stacks and items have no key (such as FLASHCARD_12) yet");
-    if ui.button("Assign keys…").on_hover_text(hint).clicked() {
+    let count = n.to_string();
+    let hint = label_args(
+        &state.lang,
+        "library-keys-missing-hint",
+        &[("count", &count)],
+    );
+    if ui
+        .button(label(&state.lang, "library-keys-assign-ellipsis").as_ref())
+        .on_hover_text(hint)
+        .clicked()
+    {
         send(out, BulkMsg::AskAssignKeys(true));
     }
 }
@@ -32,21 +42,23 @@ pub fn confirm_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if !state.library.confirm_keys {
         return;
     }
-    let n = keyless_count(state);
+    let lang = &state.lang;
+    let count = keyless_count(state).to_string();
     ui.horizontal_wrapped(|ui| {
-        ui.label(format!(
-            "Give the {n} stacks and items without a key their key (STACK_1, FLASHCARD_1, NOTE_1, \
-             QUESTION_1, ...)? A `key:` line is added to each file; Undo takes it back."
+        ui.label(label_args(
+            lang,
+            "library-keys-confirm-ask",
+            &[("count", &count)],
         ));
-        if kit::primary_button(ui, "Assign keys")
-            .on_hover_text("Gives every item without a key a key.")
+        if kit::primary_button(ui, label(lang, "library-keys-assign").as_ref())
+            .on_hover_text(label(lang, "library-keys-assign-hint").into_owned())
             .clicked()
         {
             send(out, BulkMsg::AssignKeys);
         }
         if ui
-            .button("Cancel")
-            .on_hover_text("Closes this without making the change.")
+            .button(label(lang, "common-cancel").as_ref())
+            .on_hover_text(label(lang, "folders-dialog-cancel-hint").into_owned())
             .clicked()
         {
             send(out, BulkMsg::AskAssignKeys(false));

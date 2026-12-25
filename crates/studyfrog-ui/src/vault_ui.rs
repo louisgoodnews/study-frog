@@ -5,6 +5,7 @@ use crate::effect::EffectVault;
 use studyfrog_core::settings::{AppSettings, with_opened_vault};
 
 use crate::effect::Effect;
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::state::{Notice, NoticeKind, Screen, State, VaultInfo};
 use crate::view::wizard::types::WizardEffect;
 
@@ -17,10 +18,10 @@ pub(crate) fn notice(kind: NoticeKind, text: impl Into<String>) -> Option<Notice
 }
 
 /// The in-app invitation to choose a vault, shown instead of asking for a path up front.
-fn vault_toast() -> crate::modal::Toast {
+fn vault_toast(lang: &LangState) -> crate::modal::Toast {
     crate::modal::Toast {
-        title: "Set up your vault".to_owned(),
-        detail: "Choose the folder StudyFrog keeps your notes in.".to_owned(),
+        title: label(lang, "welcome-toast-title").into_owned(),
+        detail: label(lang, "welcome-toast-detail").into_owned(),
         action: crate::modal::ToastAction::OpenVaultDialog,
         expires_ms: None,
     }
@@ -33,8 +34,12 @@ pub(crate) fn started(
     error: Option<String>,
 ) -> Vec<Effect> {
     let last = app.vault.clone();
-    state.notice =
-        error.and_then(|e| notice(NoticeKind::Error, format!("App settings not used: {e}")));
+    state.notice = error.and_then(|e| {
+        notice(
+            NoticeKind::Error,
+            label_args(&state.lang, "welcome-settings-error", &[("error", &e)]),
+        )
+    });
     if let Some(text) = &app.library_columns {
         state.library.columns = crate::library_ui::columns_from_text(text);
     }
@@ -44,7 +49,7 @@ pub(crate) fn started(
     let mut effects = match last {
         Some(path) => open(state, path),
         None => {
-            state.toasts = vec![vault_toast()];
+            state.toasts = vec![vault_toast(&state.lang)];
             Vec::new()
         }
     };
@@ -57,7 +62,8 @@ pub(crate) fn started(
 pub(crate) fn open_typed_path(state: &mut State) -> Vec<Effect> {
     let path = state.path_input.trim().to_owned();
     if path.is_empty() {
-        state.notice = notice(NoticeKind::Error, "Enter the path of a vault folder first.");
+        let msg = label(&state.lang, "welcome-need-vault-path").into_owned();
+        state.notice = notice(NoticeKind::Error, msg);
         return Vec::new();
     }
     open(state, path)
@@ -78,7 +84,8 @@ pub(crate) fn vault_opened(state: &mut State, result: Result<VaultInfo, String>)
     match result {
         Ok(info) => opened(state, info),
         Err(e) => {
-            state.notice = notice(NoticeKind::Error, format!("Could not open the vault: {e}"));
+            let msg = label_args(&state.lang, "welcome-open-failed", &[("error", &e)]);
+            state.notice = notice(NoticeKind::Error, msg);
             state.opening = false;
             state.screen = Screen::Welcome;
             state.vault = None;

@@ -5,6 +5,7 @@ use eframe::egui::{self, RichText};
 use studyfrog_core::civil::format_date;
 
 use crate::calendar_mode::{CALENDAR_VIEW_MODES, CalendarViewMode, calendar_view_mode_name};
+use crate::model::ui_language::{label, label_args};
 use crate::msg::Msg;
 use crate::planner::PlanMsg;
 use crate::state::State;
@@ -12,6 +13,12 @@ use crate::view::{calendar_grid, gradient_panel};
 
 /// The height of the calendar headline, in points.
 const HEADLINE_HEIGHT: f32 = 64.0;
+
+/// Navigation symbol for the previous period button.
+const PREV_SYMBOL: &str = "<";
+
+/// Navigation symbol for the next period button.
+const NEXT_SYMBOL: &str = ">";
 
 /// Pushes a plan message onto the output.
 fn plan(out: &mut Vec<Msg>, m: PlanMsg) {
@@ -24,7 +31,7 @@ pub(super) fn period(state: &State) -> String {
     match p.view_mode {
         CalendarViewMode::Month => calendar_grid::month_label(state),
         CalendarViewMode::Week | CalendarViewMode::Day => format_date(p.selected),
-        CalendarViewMode::Timetable => "Weekly timetable".to_owned(),
+        CalendarViewMode::Timetable => label(&state.lang, "calendar-header-timetable").into_owned(),
     }
 }
 
@@ -35,7 +42,7 @@ pub(super) fn headline(state: &State, ui: &mut egui::Ui) {
     gradient_panel::panel(ui, HEADLINE_HEIGHT, |ui, s| {
         ui.horizontal(|ui| {
             ui.label(
-                RichText::new("Calendar")
+                RichText::new(label(&state.lang, "calendar-heading"))
                     .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                     .strong()
                     .color(s.gradient_text),
@@ -48,11 +55,12 @@ pub(super) fn headline(state: &State, ui: &mut egui::Ui) {
 /// The view modes, then the period buttons when the view is not the month (the month has its own in its grid).
 pub(super) fn switcher(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = &state.planner;
+    let lang = &state.lang;
     ui.horizontal(|ui| {
         for mode in CALENDAR_VIEW_MODES {
             let active = p.view_mode == mode;
             let name = calendar_view_mode_name(mode);
-            let tip = format!("Shows the calendar as {name}.");
+            let tip = label_args(lang, "calendar-header-mode-hint", &[("mode", name)]);
             if ui
                 .selectable_label(active, name)
                 .on_hover_text(tip)
@@ -65,18 +73,22 @@ pub(super) fn switcher(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         if p.view_mode != CalendarViewMode::Month {
             ui.add_space(12.0);
             if ui
-                .button("<")
-                .on_hover_text("Goes to the period before this one.")
+                .button(PREV_SYMBOL)
+                .on_hover_text(label(lang, "calendar-header-prev-hint"))
                 .clicked()
             {
                 plan(out, PlanMsg::ShiftPeriod(-1));
             }
-            if ui.button("Today").on_hover_text("Goes to today.").clicked() {
+            if ui
+                .button(label(lang, "calendar-grid-today"))
+                .on_hover_text(label(lang, "calendar-grid-today-hint"))
+                .clicked()
+            {
                 plan(out, PlanMsg::Today);
             }
             if ui
-                .button(">")
-                .on_hover_text("Goes to the period after this one.")
+                .button(NEXT_SYMBOL)
+                .on_hover_text(label(lang, "calendar-header-next-hint"))
                 .clicked()
             {
                 plan(out, PlanMsg::ShiftPeriod(1));

@@ -1,5 +1,7 @@
 //! The parts of a board card: its buttons, its editor and the stack picker.
 use super::*;
+use crate::model::ui_language::label;
+use crate::view::image::placeholder;
 
 /// Draws the buttons of a board card that move it between columns or up and down, and open it for editing.
 pub(in crate::view::board) fn card_buttons(card: &Card, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
@@ -7,38 +9,40 @@ pub(in crate::view::board) fn card_buttons(card: &Card, ui: &mut egui::Ui, out: 
     let id = card.id;
     let buttons = [
         (
-            format!("Pull {t}"),
+            "calendar-board-pull",
+            "calendar-board-pull-hint",
             BoardMsg::Pull(id),
-            "Moves the card to the previous column.",
         ),
         (
-            format!("Push {t}"),
+            "calendar-board-push",
+            "calendar-board-push-hint",
             BoardMsg::Push(id),
-            "Moves the card to the next column.",
         ),
         (
-            format!("Move {t} up"),
+            "calendar-board-move-up",
+            "calendar-board-move-up-hint",
             BoardMsg::Shift(id, -1),
-            "Moves the card one place up.",
         ),
         (
-            format!("Move {t} down"),
+            "calendar-board-move-down",
+            "calendar-board-move-down-hint",
             BoardMsg::Shift(id, 1),
-            "Moves the card one place down.",
         ),
         (
-            format!("Edit {t}"),
+            "calendar-board-edit",
+            "calendar-board-edit-hint",
             BoardMsg::Open(id),
-            "Opens this card for editing.",
         ),
         (
-            format!("Delete {t}"),
+            "calendar-board-delete",
+            "calendar-board-delete-hint",
             BoardMsg::Remove(id),
-            "Deletes this card from the board.",
         ),
     ];
-    for (label, msg, tip) in buttons {
-        if ui.small_button(label).on_hover_text(tip).clicked() {
+    for (key, tip_key, msg) in buttons {
+        let text = placeholder(key, &[("title", t)]);
+        let tip = placeholder(tip_key, &[]);
+        if ui.small_button(text).on_hover_text(tip).clicked() {
             send(out, msg);
         }
     }
@@ -51,27 +55,46 @@ pub(in crate::view::board) fn card_editor(
     ui: &mut egui::Ui,
     out: &mut Vec<Msg>,
 ) {
-    kit::group(ui, "Edit card", |ui| {
-        if let Some(t) = text_field(ui, "Card title", &e.title, "", 1) {
+    let lang = &state.lang;
+    kit::group(ui, &label(lang, "calendar-board-edit-card"), |ui| {
+        if let Some(t) = text_field(
+            ui,
+            &label(lang, "calendar-board-card-title"),
+            &e.title,
+            "",
+            1,
+        ) {
             send(out, BoardMsg::EditTitle(t));
         }
-        if let Some(t) = text_field(ui, "Card notes", &e.notes, "", 3) {
+        if let Some(t) = text_field(
+            ui,
+            &label(lang, "calendar-board-card-notes"),
+            &e.notes,
+            "",
+            3,
+        ) {
             send(out, BoardMsg::EditNotes(t));
         }
-        if let Some(t) = text_field(ui, "Estimate (points)", &e.points, "", 1) {
+        if let Some(t) = text_field(
+            ui,
+            &label(lang, "calendar-board-estimate-points"),
+            &e.points,
+            "",
+            1,
+        ) {
             send(out, BoardMsg::EditPoints(t));
         }
         stack_picker(state, e.stack, ui, out);
         ui.horizontal(|ui| {
-            if kit::primary_button(ui, "Save card")
-                .on_hover_text("Saves this card.")
+            if kit::primary_button(ui, &label(lang, "calendar-board-save-card"))
+                .on_hover_text(label(lang, "calendar-board-save-card-hint"))
                 .clicked()
             {
                 send(out, BoardMsg::SaveCard);
             }
             if ui
-                .button("Close card")
-                .on_hover_text("Closes this card.")
+                .button(label(lang, "calendar-board-close-card"))
+                .on_hover_text(label(lang, "calendar-board-close-card-hint"))
                 .clicked()
             {
                 send(out, BoardMsg::CloseCard);
@@ -92,11 +115,12 @@ pub(in crate::view::board) fn stack_picker(
         .as_ref()
         .map(|v| v.overview.stacks.as_slice())
         .unwrap_or_default();
-    let name = stack_name(state, current).unwrap_or_else(|| "No stack".to_owned());
-    egui::ComboBox::from_label("Linked stack")
+    let no_stack = label(&state.lang, "calendar-board-no-stack");
+    let name = stack_name(state, current).unwrap_or_else(|| no_stack.as_ref().to_owned());
+    egui::ComboBox::from_label(label(&state.lang, "calendar-board-linked-stack"))
         .selected_text(name)
         .show_ui(ui, |ui| {
-            if ui.selectable_label(current.is_none(), "No stack").clicked() {
+            if ui.selectable_label(current.is_none(), no_stack).clicked() {
                 send(out, BoardMsg::EditStack(None));
             }
             for s in stacks {

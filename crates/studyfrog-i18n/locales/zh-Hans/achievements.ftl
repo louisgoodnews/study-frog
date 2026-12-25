@@ -8,3 +8,7 @@ achievements-filter-vault = 全知识库
 achievements-filter-vault-hint = 显示整个知识库的成就。
 achievements-filter-stack-hint = 显示 { $stack } 的成就。
 achievements-filter-explain = “全部”显示所有成就。“全知识库”显示不属于任何卡组的成就。卡组标签显示该卡组的成就。
+achievements-cat-streaks = 连续天数
+achievements-cat-ratings = 评分
+achievements-cat-mastery = 精通
+achievements-check-failed = 无法检查成就：{ $error }

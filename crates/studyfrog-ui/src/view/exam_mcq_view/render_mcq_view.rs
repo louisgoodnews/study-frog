@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::games::{ui_text, ui_text_args};
 
 /// Render the MCQ view into an `egui::Ui` using the context's palette.
 pub fn render_mcq_view(ui: &mut egui::Ui, state: &mut McqState) {
@@ -34,12 +35,13 @@ pub(in super::super) fn render_question(
     kit::card(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.horizontal(|ui| {
-            ui.label(RichText::new("Distractor Exam").color(p.text_weak));
+            ui.label(RichText::new(ui_text("games-mcq-title")).color(p.text_weak));
             if state.total_answered > 0 {
                 ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
+                    let score_val = format!("{}/{}", state.score, state.total_answered);
                     kit::pill(
                         ui,
-                        &format!("Score: {}/{}", state.score, state.total_answered),
+                        &ui_text_args("games-score-colon", &[("value", &score_val)]),
                         p.accent,
                     );
                 });
@@ -108,7 +110,11 @@ pub(in super::super) fn render_choices(
             .min_size(Vec2::new(ui.available_width(), 36.0));
 
         if !state.is_revealed {
-            if ui.add(btn).on_hover_text("Chooses this answer.").clicked() {
+            if ui
+                .add(btn)
+                .on_hover_text(ui_text("games-mcq-choose-hint"))
+                .clicked()
+            {
                 mcq_select_choice(state, idx);
             }
         } else {

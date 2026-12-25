@@ -5,3 +5,4 @@ home-tour-start-button = 开始导览
 home-tour-start-hint = 开始首次使用导览，每次一步。
 home-tour-decline-button = 暂不
 home-tour-decline-hint = 隐藏此卡片。导览仍可在帮助中找到。
+home-load-failed = 无法读取主界面：{ $error }

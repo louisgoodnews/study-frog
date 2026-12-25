@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, ui]
 estimate: 5
 created: 2026-12-06
-updated: 2026-12-21
+updated: 2026-12-24
 ---
 
 # STORY-0324: Push-to-talk button: record while held, transcribe with the chosen model, show the transcript
@@ -68,3 +68,10 @@ As a learner answering a card aloud, I want to hold a button to speak my answer 
 ## Progress (2026-12-21)
 
 Progress (2026-12-21): the speech crate's tests pass (see STORY-0323). Open: the hardware checks.
+
+## Progress (2026-12-24, `LODEGO_PROPT-IT`)
+
+- `LangState` is threaded through `crates/studyfrog-ui/src/view/run_card/parts/answer.rs` and `crates/studyfrog-ui/src/speech_choice/ptt.rs`, and `record_fault` / `stt_fault` localise all push-to-talk UI strings and fault messages via the Fluent catalogue (`speech-answer-*`, `speech-ptt-*`, `speech-mic-*`, `speech-stt-*`).
+- `crates/studyfrog-ui/src/speech_chooser.rs` dispatches `WizardMsg::OpenAt(Step::Minilm)` to open setup directly at the speech/MiniLM download step when models are missing.
+- `studyfrog-speech/tests/stt_bench.rs` (`--release` on `LODEGO_PROPT-IT`, `docs/hardware-profile-windows-ref.md`) measured `ptt_fake_dispatch=1.527 ms` (`skipped real runtime: weights not installed`).
+- Criterion 7 remains **unchecked**: live spoken microphone testing with real external `sherpa-onnx` model weights (`%LOCALAPPDATA%\studyfrog\models` absent on this machine) awaits owner hardware and weights.

@@ -1,0 +1,7 @@
+# Draft translation (et), not yet reviewed by a native speaker. Source: locales/en/ui-calendar-2.ftl.
+calendar-homework-bad-due-date = tähtpäev peab välja nägema nagu 2026-11-30
+calendar-homework-bad-due-time = tähtaeg peab välja nägema nagu 18:30
+calendar-board-no-column = Veergu nimega { $name } ei ole.
+calendar-board-bad-estimate = Hinnang peab olema täisarv.
+calendar-reviews-undone = Teisaldamine võeti tagasi.
+calendar-timetable-empty-title = kursuse pealkiri ei saa olla tühi

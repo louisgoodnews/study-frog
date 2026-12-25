@@ -48,3 +48,20 @@ pub fn encode(image: &DynamicImage, format: ImageFormat) -> Result<Vec<u8>, Serv
         .map_err(|e| ServiceError::Io(format!("the edited picture could not be encoded: {e}")))?;
     Ok(out.into_inner())
 }
+
+/// Encodes the picture in `format`, using `jpeg_quality` (1..=100) when `format` is JPEG.
+pub fn encode_with_jpeg_quality(
+    image: &DynamicImage,
+    format: ImageFormat,
+    jpeg_quality: u8,
+) -> Result<Vec<u8>, ServiceError> {
+    if format != ImageFormat::Jpeg {
+        return encode(image, format);
+    }
+    let mut out = Cursor::new(Vec::new());
+    let rgb = image.to_rgb8();
+    let encoder = image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, jpeg_quality);
+    rgb.write_with_encoder(encoder)
+        .map_err(|e| ServiceError::Io(format!("the edited picture could not be encoded: {e}")))?;
+    Ok(out.into_inner())
+}

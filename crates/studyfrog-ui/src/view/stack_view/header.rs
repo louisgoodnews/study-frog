@@ -1,6 +1,8 @@
 //! The top of a stack's page: the breadcrumb, the headline and the secondary actions.
 
 use super::*;
+use crate::model::ui_language::label;
+use crate::view::image::placeholder;
 
 /// The stacks above `stack`, outermost first.
 fn ancestors<'a>(stacks: &'a [StackRow], stack: &StackRow) -> Vec<&'a StackRow> {
@@ -26,19 +28,17 @@ pub(super) fn breadcrumb(
 ) {
     ui.horizontal_wrapped(|ui| {
         if ui
-            .link("All items")
-            .on_hover_text("Shows the items of every stack.")
+            .link(placeholder("ui-items-heading-all", &[]))
+            .on_hover_text(placeholder("ui-items-header-all-hint", &[]))
             .clicked()
         {
             out.push(Msg::Browse(MsgBrowse::Select(Selection::Nothing)));
         }
+        let stack_hint = placeholder("ui-items-header-open-stack-hint", &[]);
+        let sep = "/";
         for a in ancestors(stacks, stack) {
-            ui.label("/");
-            if ui
-                .link(&a.title)
-                .on_hover_text("Opens this stack.")
-                .clicked()
-            {
+            ui.label(sep);
+            if ui.link(&a.title).on_hover_text(&stack_hint).clicked() {
                 out.push(Msg::Browse(MsgBrowse::Select(Selection::Stack(
                     a.folder.clone(),
                 ))));
@@ -60,12 +60,14 @@ pub(super) fn headline(stack: &StackRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
                 .color(s.gradient_text),
         );
         ui.add_space(10.0);
-        let start = egui::Button::new(RichText::new("Start rehearsal").color(s.gradient[0]))
-            .fill(s.gradient_text)
-            .min_size(egui::vec2(0.0, crate::theme::MIN_TARGET));
+        let start = egui::Button::new(
+            RichText::new(placeholder("ui-items-header-start-rehearsal", &[])).color(s.gradient[0]),
+        )
+        .fill(s.gradient_text)
+        .min_size(egui::vec2(0.0, crate::theme::MIN_TARGET));
         if ui
             .add(start)
-            .on_hover_text("Starts a rehearsal with the current settings.")
+            .on_hover_text(placeholder("ui-items-header-start-rehearsal-hint", &[]))
             .clicked()
         {
             out.push(Msg::Home(HomeMsg::RehearseStack(stack.folder.clone())));
@@ -77,8 +79,8 @@ pub(super) fn headline(stack: &StackRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
 pub(super) fn actions(state: &State, stack: &StackRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal_wrapped(|ui| {
         if ui
-            .button("New item")
-            .on_hover_text("Starts a new item in this stack.")
+            .button(label(&state.lang, "ui-items-header-new-item"))
+            .on_hover_text(label(&state.lang, "ui-items-header-new-item-hint"))
             .clicked()
         {
             out.push(Msg::Modal(ModalMsg::OpenCreate));

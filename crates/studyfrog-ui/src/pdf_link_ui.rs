@@ -4,6 +4,7 @@
 use studyfrog_pdf::links::LinkTarget;
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::pdf_link_types::LinkMsg;
 use crate::pdf_ui::{fail, go_to};
 use crate::state::State;
@@ -36,7 +37,8 @@ pub(crate) fn apply(state: &mut State, msg: LinkMsg) -> Vec<Effect> {
         LinkMsg::Click(LinkTarget::Uri(uri)) => {
             let shown: String = uri.chars().take(60).collect();
             set_pending(state, None);
-            fail(state, format!("A link of this kind is not opened: {shown}"))
+            let msg = label_args(&state.lang, "ui-pdf-link-unsupported", &[("uri", &shown)]);
+            fail(state, msg)
         }
         LinkMsg::Approve | LinkMsg::Dismiss => {
             set_pending(state, None);

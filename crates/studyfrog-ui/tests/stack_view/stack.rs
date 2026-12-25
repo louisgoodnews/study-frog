@@ -113,7 +113,7 @@ pub(super) fn the_header_names_its_actions_and_the_summary_shows_every_number_as
         assert!(h.query_all_by_label(text).count() >= 1, "missing {text}");
     }
     for text in [
-        "10 item(s) in all",
+        "10 items in all",
         "Learning: 4 (40 %)",
         "completed in the last 7 days",
         "Bonjour",

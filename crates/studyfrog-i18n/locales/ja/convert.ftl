@@ -15,3 +15,9 @@ convert-handwriting-blank = このページからテキストは読み取れま�
 convert-handwriting-no-model = 手書き認識モデルがインストールされていません。代わりに入力してください。
 convert-handwriting-not-approved = 手書き認識モデルは使用が承認されていません。代わりに入力してください。
 convert-handwriting-failed = モデルがこのページを読み取れませんでした。代わりに入力してください。
+
+pdf-ink-select = 選択
+pdf-ink-select-hint = このページのストローク上をドラッグして四角で囲み、変換対象として選択します。
+pdf-ink-convert-selection = 選択範囲を変換
+pdf-ink-convert-selection-hint = このページで選択したストロークの確認画面を開き、「保存」でノートを作成します。
+pdf-ink-no-selection = 先に 1 つ以上のストロークを選択してください。

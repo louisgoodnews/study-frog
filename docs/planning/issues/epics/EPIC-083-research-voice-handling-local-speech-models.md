@@ -2,8 +2,8 @@
 id: EPIC-083
 type: epic
 title: "Research into voice handling: local models for speech comprehension and emission"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 milestone: MS-022
 blocked_by: []
@@ -15,7 +15,7 @@ commits: [719273e0, c48dd40d, 0b1997a8, 8758a0dc, 931dbfba, 24acbc6a, c0e8b58f]
 pull_requests: []
 labels: [m14, docs, slm]
 created: 2026-11-27
-updated: 2026-12-02
+updated: 2026-12-24
 ---
 
 # EPIC-083: Research into voice handling: local models for speech comprehension and emission
@@ -39,7 +39,11 @@ StudyFrog has a local model path (the assistant and the classroom run on Ollama-
 
 ## Resolution
 
-Open.
+Completed (`2026-12-24`). Delivered the voice research note (`docs/research/voice-local-models-report.md`), candle vs. `sherpa-onnx` Whisper spike (`STORY-0262`, `done`), privacy/consent first-use notice (`speech_notice_acknowledged`, `DEC-0101`), English Kokoro-82M read-aloud TTS (`STORY-0272`, `done`), GUI speech-model chooser (`STORY-0320`, `done`) with `WizardMsg::OpenAt(Step::Minilm)` (`speech_chooser.rs`), wizard download/staging (`STORY-0321`, `done`, `DEC-0118` retries), `sherpa-onnx` STT child-process adapter and `cpal` 16 kHz mono WAV push-to-talk pipeline (`STORY-0322`–`0325`), and full Fluent localisation via `record_fault`, `stt_fault`, and `LangState` threading (`speech_choice/ptt.rs`, `view/run_card/parts/answer.rs`). `STORY-0270` (German Piper) was dropped per `DEC-0126`/`GAP-013` (eSpeak-ng GPL-3.0-or-later conflict).
+
+Verified on Windows 11 (`LODEGO_PROPT-IT`, `docs/hardware-profile-windows-ref.md`): `studyfrog-speech` unit/integration suites (`lib_path`, `stt_adapter`, `stt_args_parse`, `stt_fault`, `control_state`, `model_state`, `no_network`, `playback`) pass, and `--release` `stt_bench` measured `10s_resample_wav_roundtrip=41.911 ms`, `discard_0.1s=0.083 ms`, and `ptt_fake_dispatch=1.527 ms` (`skipped real runtime: weights not installed`).
+
+External-weight and hardware checks noted in child stories `STORY-0322`–`0325`: `%LOCALAPPDATA%\studyfrog\models` does not exist on `LODEGO_PROPT-IT`, so live spoken microphone capture, physical `<0.1 s` short-release / privacy-off device checks, and real external-weight 10 s `sherpa-onnx` runtime transcription remain unchecked in those child stories awaiting owner hardware and model weights.
 
 ## Notes
 

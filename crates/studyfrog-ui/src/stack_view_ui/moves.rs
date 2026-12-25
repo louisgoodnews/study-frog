@@ -1,6 +1,7 @@
 //! Moving a stack: applying the result of the move to the state, the open stack and the editor with it.
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::state::{NoticeKind, Selection, State, VaultInfo};
 
 use super::notice;
@@ -30,11 +31,8 @@ pub(super) fn stack_moved(
             crate::browse::reload(&state.browser.selection)
         }
         Err(e) => {
-            notice(
-                state,
-                NoticeKind::Error,
-                format!("Could not move the stack: {e}"),
-            );
+            let text = label_args(&state.lang, "ui-items-stack-move-failed", &[("error", &e)]);
+            notice(state, NoticeKind::Error, text);
             Vec::new()
         }
     }

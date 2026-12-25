@@ -1,16 +1,23 @@
 use super::*;
+use crate::view::games::{ui_text, ui_text_args};
 
 /// Draws the time left for the exam, with a warning line when two or ten minutes are left.
 pub(in super::super) fn timer_line(ui: &mut egui::Ui, limit_sec: u32, elapsed_sec: u32) {
     let pal = palette_of(ui);
     let left = limit_sec.saturating_sub(elapsed_sec);
-    ui.label(RichText::new(format!("Time left {}", mmss(left * 1000))).strong());
+    ui.label(
+        RichText::new(ui_text_args(
+            "games-mock-time-left",
+            &[("time", &mmss(left * 1000))],
+        ))
+        .strong(),
+    );
     match timer_status(limit_sec, elapsed_sec) {
         TimerStatus::TwoMinutesLeft => {
-            ui.colored_label(pal.danger, "Two minutes left");
+            ui.colored_label(pal.danger, ui_text("games-mock-two-min"));
         }
         TimerStatus::TenMinutesLeft => {
-            ui.colored_label(pal.danger, "Ten minutes left");
+            ui.colored_label(pal.danger, ui_text("games-mock-ten-min"));
         }
         TimerStatus::Running { .. } | TimerStatus::Expired => {}
     }
@@ -27,7 +34,7 @@ pub fn draw(
     // scrolling past every question (the redesign cards made the form taller than a 1000 by 720 window).
     ui.horizontal_wrapped(|ui| {
         if m.locked {
-            ui.weak("Submitted. Your answers are locked until the result is shown.");
+            ui.weak(ui_text("games-mock-locked"));
         } else {
             timer_line(ui, g.exam.time_limit_min * 60, m.elapsed_sec);
             finish_button(ui, out);
@@ -46,10 +53,8 @@ pub fn draw(
 
 /// Draws the Finish and grade button, which sends the finish message.
 pub(in super::super) fn finish_button(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    if kit::primary_button(ui, "Finish and grade")
-        .on_hover_text(
-            "Grades every answer and shows the grade with the review. The exam also ends when the time runs out.",
-        )
+    if kit::primary_button(ui, &ui_text("games-mock-finish"))
+        .on_hover_text(ui_text("games-mock-finish-hint"))
         .clicked()
     {
         out.push(Msg::MockExam(MockExamMsg::Finish));
@@ -65,9 +70,14 @@ pub(in super::super) fn question(
     out: &mut Vec<Msg>,
 ) {
     let pal = palette_of(ui);
+    let num = (i + 1).to_string();
+    let pts = q.points.0.to_string();
     ui.horizontal_wrapped(|ui| {
         kit::pill(ui, format_label(q.format), pal.accent);
-        ui.label(format!("{}. ({} points, {})", i + 1, q.points.0, q.topic));
+        ui.label(ui_text_args(
+            "games-mock-q-meta",
+            &[("num", &num), ("points", &pts), ("topic", &q.topic)],
+        ));
     });
     match q.format {
         ExamItemFormat::OpenQuestion
@@ -97,7 +107,11 @@ pub(in super::super) fn draw_text(
             .desired_rows(3)
             .desired_width(f32::INFINITY),
     );
-    let label = format!("Answer {}: {}", q_idx + 1, format_label(q.format));
+    let q_s = (q_idx + 1).to_string();
+    let label = ui_text_args(
+        "games-mock-answer-aria",
+        &[("q", &q_s), ("format", format_label(q.format))],
+    );
     field.widget_info(|| WidgetInfo::labeled(Role::TextInput, true, &label));
     if field.changed() {
         out.push(Msg::MockExam(MockExamMsg::AnswerText(q_idx, text)));

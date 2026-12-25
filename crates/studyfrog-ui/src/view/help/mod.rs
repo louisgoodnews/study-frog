@@ -17,6 +17,26 @@ mod page;
 use self::hits::hits;
 use self::page::page;
 
+pub(crate) use self::page::{tr, tr_args, tr_lang, tr_lang_args, tr_lang_count};
+
+/// Looks up a pluralized key using the active frame catalogue, falling back to English.
+pub(crate) fn tr_count_args(
+    key: &str,
+    count_name: &str,
+    count: usize,
+    pairs: &[(&str, &str)],
+) -> String {
+    crate::view::image::with_catalogue(|c| {
+        studyfrog_i18n::t_count_args(c, key, count_name, count, pairs)
+    })
+    .or_else(|| {
+        crate::model::ui_language::with_english(|c| {
+            studyfrog_i18n::t_count_args(c, key, count_name, count, pairs)
+        })
+    })
+    .unwrap_or_else(|| key.to_owned())
+}
+
 /// The width of the page tree on the left, in points.
 const TREE_WIDTH: f32 = 230.0;
 
@@ -26,12 +46,12 @@ fn send(out: &mut Vec<Msg>, m: HelpMsg) {
 }
 
 /// The name of a screen for "Back to ...": the sidebar's, with an article for the two without one.
-pub fn screen_name(screen: Screen) -> &'static str {
+pub fn screen_name(screen: Screen) -> String {
     match screen {
-        Screen::Welcome => "the vault chooser",
-        Screen::Editor => "the item",
-        Screen::Pdf => "the PDF",
-        other => crate::history::screen_title(other),
+        Screen::Welcome => tr("ui-misc-help-screen-welcome"),
+        Screen::Editor => tr("ui-misc-help-screen-editor"),
+        Screen::Pdf => tr("ui-misc-help-screen-pdf"),
+        other => tr(crate::history::screen_title_key(other)),
     }
 }
 
@@ -78,15 +98,18 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 /// The left side: the search field, then the page tree, or the hits while a search is typed.
 fn side(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let help = &state.help;
-    screen_title::headline(ui, "Help");
+    let search_hint = tr_lang(&state.lang, "ui-misc-help-search-hint");
+    screen_title::headline(ui, &tr_lang(&state.lang, "ui-misc-help-title"));
     ui.add_space(6.0);
     let mut text = help.search.clone();
     let field = ui.add(
         TextEdit::singleline(&mut text)
-            .hint_text("Search help")
+            .hint_text(search_hint.as_ref().to_owned())
             .desired_width(f32::INFINITY),
     );
-    field.widget_info(|| egui::WidgetInfo::labeled(egui::Role::TextInput, true, "Search help"));
+    field.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::Role::TextInput, true, search_hint.as_ref())
+    });
     if text != help.search {
         send(out, HelpMsg::Search(text));
     }
@@ -94,6 +117,6 @@ fn side(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if help.search.trim().is_empty() {
         help_tree::tree(state, ui, out);
     } else {
-        hits(&help.hits, &help.search, ui, out);
+        hits(&state.lang, &help.hits, &help.search, ui, out);
     }
 }

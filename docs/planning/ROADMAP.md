@@ -223,8 +223,8 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 - Target: not set
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · ready · 4/5 stories closed
-- [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · backlog · 7/11 stories closed
-- [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · backlog · 4/6 stories closed
+- [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · done · 7/11 stories closed
+- [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · done · 4/6 stories closed
 
 ## [MS-023](milestones/MS-023-agentic-starter-structure.md) Agentic starter structure
 
@@ -236,11 +236,11 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 ## Unscheduled epics
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · in-progress · 0/0 stories closed
-- [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · backlog · 43/47 stories closed
-- [EPIC-089](issues/epics/EPIC-089-cross-platform-build-gate-and-ci.md) Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux · backlog · 0/0 stories closed
-- [EPIC-090](issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md) Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS · backlog · 0/0 stories closed
-- [EPIC-091](issues/epics/EPIC-091-platform-paths-secrets-and-permissions.md) Platform paths, secret files and permissions: the application home, keys and private files on each OS · backlog · 0/0 stories closed
-- [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball · backlog · 0/0 stories closed
-- [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) Inline images in item Markdown · backlog · 0/0 stories closed
-- [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) Image editor inside the application · backlog · 0/0 stories closed
+- [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · done · 47/47 stories closed
+- [EPIC-089](issues/epics/EPIC-089-cross-platform-build-gate-and-ci.md) Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux · in-progress · 0/0 stories closed
+- [EPIC-090](issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md) Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS · in-progress · 0/0 stories closed
+- [EPIC-091](issues/epics/EPIC-091-platform-paths-secrets-and-permissions.md) Platform paths, secret files and permissions: the application home, keys and private files on each OS · in-progress · 0/0 stories closed
+- [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball · in-progress · 0/0 stories closed
+- [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) Inline images in item Markdown · done · 0/0 stories closed
+- [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) Image editor inside the application · done · 0/0 stories closed
 - [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) Node-based visual prompt editor built from the prompt library · in-progress · 0/0 stories closed

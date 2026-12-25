@@ -5,6 +5,7 @@ use crate::effect::EffectVault;
 use studyfrog_config::backup::Manifest;
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::state::{Notice, NoticeKind, State};
 
 /// A backup picked for restoring.
@@ -55,11 +56,11 @@ pub enum BackupMsg {
 }
 
 /// Shows the failure as an error notice and clears the busy flag.
-fn failed(state: &mut State, what: &str, e: String) -> Vec<Effect> {
+fn failed(state: &mut State, key: &str, e: String) -> Vec<Effect> {
     state.backup.busy = false;
     state.notice = Some(Notice {
         kind: NoticeKind::Error,
-        text: format!("{what}: {e}"),
+        text: label_args(&state.lang, key, &[("error", &e)]),
     });
     Vec::new()
 }
@@ -83,14 +84,14 @@ pub fn apply(state: &mut State, msg: BackupMsg) -> Vec<Effect> {
                 state.backup.last = last;
             }
         }
-        BackupMsg::Done(Err(e)) => return failed(state, "The backup failed", e),
+        BackupMsg::Done(Err(e)) => return failed(state, "ui-modals-backup-failed", e),
         BackupMsg::Choose => return vec![Effect::Backup(EffectBackup::ChooseBackup)],
         BackupMsg::Chosen(Ok(chosen)) => {
             if chosen.is_some() {
                 state.backup.chosen = chosen;
             }
         }
-        BackupMsg::Chosen(Err(e)) => return failed(state, "That is not a usable backup", e),
+        BackupMsg::Chosen(Err(e)) => return failed(state, "ui-modals-backup-unusable", e),
         BackupMsg::Restore => {
             let effect = match (&state.backup.chosen, state.backup.busy) {
                 (Some(c), false) => Some(Effect::Backup(EffectBackup::Restore {
@@ -108,10 +109,14 @@ pub fn apply(state: &mut State, msg: BackupMsg) -> Vec<Effect> {
         BackupMsg::Restored(Ok(Some(folder))) => {
             state.backup.busy = false;
             state.backup.chosen = None;
-            state.backup.last = Some(format!("Restored into {folder}"));
+            state.backup.last = Some(label_args(
+                &state.lang,
+                "ui-modals-backup-restored",
+                &[("folder", &folder)],
+            ));
             return vec![Effect::Vault(EffectVault::OpenVault(folder))];
         }
-        BackupMsg::Restored(Err(e)) => return failed(state, "The restore failed", e),
+        BackupMsg::Restored(Err(e)) => return failed(state, "ui-modals-backup-restore-failed", e),
     }
     Vec::new()
 }

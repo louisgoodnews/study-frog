@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// A chip let go of: which entry, and where.
 pub struct Dropped {
@@ -18,7 +19,7 @@ pub fn title_of(state: &State, stack: Option<Uid>) -> String {
         let stacks = &state.vault.as_ref()?.overview.stacks;
         stacks.iter().find(|s| s.uid == u).map(|s| s.title.clone())
     });
-    found.unwrap_or_else(|| "Inbox".to_owned())
+    found.unwrap_or_else(|| label(&state.lang, "calendar-reviews-inbox").into_owned())
 }
 
 /// Returns the planned review entries falling on the day, limited to the scope stack when one is given.
@@ -34,16 +35,24 @@ pub(in super::super) fn on_day(state: &State, day: Date, scope: Option<Uid>) -> 
 
 /// Describes a planned review in one line: the stack's title and how many of its items are due out of the stack's size.
 pub(in super::super) fn line(state: &State, e: &PlanEntry) -> String {
-    format!(
-        "{}: {} of {} due",
-        title_of(state, e.stack),
-        e.items.len(),
-        e.stack_size
+    label_args(
+        &state.lang,
+        "calendar-reviews-line",
+        &[
+            ("title", &title_of(state, e.stack)),
+            ("due", &e.items.len().to_string()),
+            ("total", &e.stack_size.to_string()),
+        ],
     )
 }
 
 /// Draws the clickable chip of a planned review in its cell, named by its description, and returns its response.
-pub(in super::super) fn chip(state: &State, e: &PlanEntry, rect: Rect, ui: &mut egui::Ui) -> egui::Response {
+pub(in super::super) fn chip(
+    state: &State,
+    e: &PlanEntry,
+    rect: Rect,
+    ui: &mut egui::Ui,
+) -> egui::Response {
     let pal = palette_of(ui);
     let id = ui.scope_id().with(("review-chip", e.stack, e.day));
     let r = ui.interact(rect, id, Sense::click_and_drag());
@@ -59,14 +68,19 @@ pub(in super::super) fn chip(state: &State, e: &PlanEntry, rect: Rect, ui: &mut 
         Stroke::new(1.0, pal.accent),
         egui::StrokeKind::Inside,
     );
+    let line_text = line(state, e);
     ui.painter().with_clip_rect(rect).text(
         rect.left_center() + vec2(4.0, 0.0),
         Align2::LEFT_CENTER,
-        line(state, e),
+        &line_text,
         crate::typo::font(ui, crate::typo::Tier::Caption),
         pal.text,
     );
-    let name = format!("Planned reviews, {}", line(state, e));
+    let name = label_args(
+        &state.lang,
+        "calendar-reviews-chip-name",
+        &[("line", &line_text)],
+    );
     r.widget_info(|| WidgetInfo::labeled(Role::Button, true, name.clone()));
     r
 }
@@ -103,22 +117,26 @@ pub fn day_chips(
             });
         }
         if r.dragged() {
-            r.clone()
-                .on_hover_text(format!("Drop on a day to move {}", line(state, e)));
+            r.clone().on_hover_text(label_args(
+                &state.lang,
+                "calendar-reviews-drop-hint",
+                &[("line", &line(state, e))],
+            ));
         }
         r.context_menu(|ui| {
+            let lang = &state.lang;
             if let Some(stack_uid) = e.stack
                 && ui
-                    .button("Rehearse stack")
-                    .on_hover_text("Starts a rehearsal of this stack.")
+                    .button(label(lang, "calendar-reviews-rehearse-stack"))
+                    .on_hover_text(label(lang, "calendar-reviews-rehearse-stack-hint"))
                     .clicked()
             {
                 out.push(Msg::Plan(PlanMsg::Rehearse(stack_uid)));
                 ui.close();
             }
             if ui
-                .button("Move to another day…")
-                .on_hover_text("Moves these reviews to another day you choose.")
+                .button(label(lang, "calendar-reviews-move-other"))
+                .on_hover_text(label(lang, "calendar-reviews-move-other-hint"))
                 .clicked()
             {
                 out.push(Msg::Plan(PlanMsg::Select(day)));

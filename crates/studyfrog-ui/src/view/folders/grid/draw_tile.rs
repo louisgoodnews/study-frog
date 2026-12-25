@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label_args, label_count_args};
 
 /// Draws one folder tile with its icon and name, highlighted when selected, with the rename box while it is being renamed.
 pub(in super::super) fn draw_tile(
@@ -53,11 +54,7 @@ pub(in super::super) fn draw_tile(
             }
             if entry.is_folder {
                 let n = child_count(all, &entry.rel_path);
-                let sub = if n == 1 {
-                    "1 item".to_owned()
-                } else {
-                    format!("{n} items")
-                };
+                let sub = label_count_args(&state.lang, "folders-item-count", "n", n, &[]);
                 ui.label(RichText::new(sub).small().color(pal.text_weak));
             }
         });
@@ -109,8 +106,10 @@ pub(in super::super) fn draw_rename_box(state: &State, label: &str, ui: &mut egu
         .as_ref()
         .map_or(String::new(), |(_, t)| t.clone());
     let r = ui.add(TextEdit::singleline(&mut text).desired_width(TILE_W - 24.0));
-    r.clone()
-        .widget_info(|| WidgetInfo::labeled(Role::TextInput, true, format!("Rename {label}")));
+    r.clone().widget_info(|| {
+        let a11y = label_args(&state.lang, "folders-tree-rename-a11y", &[("name", label)]);
+        WidgetInfo::labeled(Role::TextInput, true, a11y)
+    });
     if r.changed() {
         out.push(Msg::Folders(FoldersMsg::EditRename(text)));
     }

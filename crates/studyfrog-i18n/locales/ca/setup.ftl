@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Es mostra el temps emprat. La sessió continua fins
 setup-pacing-countdown-note = La sessió acaba sola quan s'acaba el temps; l'element que hi ha a la pantalla es compta aleshores com a no respost.
 setup-pacing-minutes = { $minutes } minuts
 setup-pacing-minutes-field = Minuts del compte enrere (1-180)
+setup-pacing-countdown-of = Compte enrere de { $time }

@@ -1,7 +1,13 @@
 use super::*;
+use crate::model::ui_language::{LangState, label_args};
 
 /// Draws one hour row of the week grid: its time label and a clickable slot for each day.
-pub(in super::super) fn draw_hour_row(params: &WeekRowParams<'_>, hour: u16, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn draw_hour_row(
+    params: &WeekRowParams<'_>,
+    hour: u16,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let pal = palette_of(ui);
     let row_min = hour * 60;
     let row_max = row_min + 60;
@@ -56,7 +62,7 @@ pub(in super::super) fn draw_hour_row(params: &WeekRowParams<'_>, hour: u16, ui:
                     .iter()
                     .find(|s| s.id == occ.session)
                 {
-                    draw_event_chip(rect, idx, session, occ, ui, out);
+                    draw_event_chip(&params.state.lang, rect, idx, session, occ, (ui, out));
                 }
             }
         }
@@ -65,12 +71,12 @@ pub(in super::super) fn draw_hour_row(params: &WeekRowParams<'_>, hour: u16, ui:
 
 /// Draws the chip of one event in its cell at the given stacking index, coloured by its kind and labelled with its time and title.
 pub(in super::super) fn draw_event_chip(
+    lang: &LangState,
     cell: egui::Rect,
     idx: usize,
     s: &Session,
     occ: &Occurrence,
-    ui: &mut egui::Ui,
-    out: &mut Vec<Msg>,
+    (ui, out): (&mut egui::Ui, &mut Vec<Msg>),
 ) {
     let pal = palette_of(ui);
     let offset_y = (idx as f32) * 20.0;
@@ -102,10 +108,12 @@ pub(in super::super) fn draw_event_chip(
     resp.on_hover_ui(|ui| {
         kit::pill(ui, event_kind_name(s.kind), base_color);
         ui.label(RichText::new(&s.title).strong());
-        ui.label(format!(
-            "{} · {} min",
-            format_date(occ.date),
-            occ.duration_min
+        let date = format_date(occ.date);
+        let minutes = occ.duration_min.to_string();
+        ui.label(label_args(
+            lang,
+            "calendar-week-duration-row",
+            &[("date", &date), ("minutes", &minutes)],
         ));
         if !s.notes.is_empty() {
             ui.label(&s.notes);

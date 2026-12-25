@@ -5,25 +5,28 @@ use super::StandardScaleInfo;
 /// The standard scale for how much mental exertion the session took.
 pub(super) const EFFORT: StandardScaleInfo = StandardScaleInfo {
     id: "effort",
-    name: "Mental effort",
-    question: "How much mental exertion was required?",
-    levels: [
-        ("Minimal effort", "Breezed through without active strain."),
+    name_key: "diary-scale-effort-name",
+    question_key: "diary-scale-effort-question",
+    level_keys: [
         (
-            "Light effort",
-            "Modest concentration required; smooth pacing.",
+            "diary-scale-effort-level-1-label",
+            "diary-scale-effort-level-1-desc",
         ),
         (
-            "Moderate effort",
-            "Balanced mental exertion; healthy working engagement.",
+            "diary-scale-effort-level-2-label",
+            "diary-scale-effort-level-2-desc",
         ),
         (
-            "High effort",
-            "Intensive cognitive strain; sustained hard concentration.",
+            "diary-scale-effort-level-3-label",
+            "diary-scale-effort-level-3-desc",
         ),
         (
-            "Exhausting effort",
-            "Maximum cognitive exertion; pushed mental capacity to the limit.",
+            "diary-scale-effort-level-4-label",
+            "diary-scale-effort-level-4-desc",
+        ),
+        (
+            "diary-scale-effort-level-5-label",
+            "diary-scale-effort-level-5-desc",
         ),
     ],
 };
@@ -31,28 +34,28 @@ pub(super) const EFFORT: StandardScaleInfo = StandardScaleInfo {
 /// The standard scale for how well the learner kept concentration and resisted distractions.
 pub(super) const FOCUS: StandardScaleInfo = StandardScaleInfo {
     id: "focus",
-    name: "Focus & Attention",
-    question: "How well did you maintain concentration and resist distractions?",
-    levels: [
+    name_key: "diary-scale-focus-name",
+    question_key: "diary-scale-focus-question",
+    level_keys: [
         (
-            "Highly distracted",
-            "Constant interruptions, daydreaming, or multitasking.",
+            "diary-scale-focus-level-1-label",
+            "diary-scale-focus-level-1-desc",
         ),
         (
-            "Wandering",
-            "Frequent lapses in focus; difficult to stay on track.",
+            "diary-scale-focus-level-2-label",
+            "diary-scale-focus-level-2-desc",
         ),
         (
-            "Moderate focus",
-            "Mostly on task with periodic brief distractions.",
+            "diary-scale-focus-level-3-label",
+            "diary-scale-focus-level-3-desc",
         ),
         (
-            "Sharp focus",
-            "Sustained attention; easily ignored minor distractions.",
+            "diary-scale-focus-level-4-label",
+            "diary-scale-focus-level-4-desc",
         ),
         (
-            "Deep immersion",
-            "Total immersion / flow state; completely undivided attention.",
+            "diary-scale-focus-level-5-label",
+            "diary-scale-focus-level-5-desc",
         ),
     ],
 };
@@ -60,25 +63,28 @@ pub(super) const FOCUS: StandardScaleInfo = StandardScaleInfo {
 /// The standard scale for the learner's energy and vitality during the session.
 pub(super) const ENERGY: StandardScaleInfo = StandardScaleInfo {
     id: "energy",
-    name: "Energy level",
-    question: "What was your energy and vitality level during the session?",
-    levels: [
+    name_key: "diary-scale-energy-name",
+    question_key: "diary-scale-energy-question",
+    level_keys: [
         (
-            "Drained",
-            "Exhausted and fatigued; struggling to stay awake.",
+            "diary-scale-energy-level-1-label",
+            "diary-scale-energy-level-1-desc",
         ),
         (
-            "Low",
-            "Sluggish and lethargic; low physical/mental stamina.",
+            "diary-scale-energy-level-2-label",
+            "diary-scale-energy-level-2-desc",
         ),
         (
-            "Steady",
-            "Normal baseline energy; sufficient to study comfortably.",
+            "diary-scale-energy-level-3-label",
+            "diary-scale-energy-level-3-desc",
         ),
-        ("Energetic", "Lively and alert; active mental presence."),
         (
-            "Peaked",
-            "High vigor and peak alertness; brimming with vitality.",
+            "diary-scale-energy-level-4-label",
+            "diary-scale-energy-level-4-desc",
+        ),
+        (
+            "diary-scale-energy-level-5-label",
+            "diary-scale-energy-level-5-desc",
         ),
     ],
 };
@@ -86,28 +92,28 @@ pub(super) const ENERGY: StandardScaleInfo = StandardScaleInfo {
 /// The standard scale for how challenging the session content felt.
 pub(super) const DIFFICULTY: StandardScaleInfo = StandardScaleInfo {
     id: "difficulty",
-    name: "Perceived difficulty",
-    question: "How challenging did the session content feel?",
-    levels: [
+    name_key: "diary-scale-difficulty-name",
+    question_key: "diary-scale-difficulty-question",
+    level_keys: [
         (
-            "Very easy",
-            "Trivial; basic recall requiring no problem-solving.",
+            "diary-scale-difficulty-level-1-label",
+            "diary-scale-difficulty-level-1-desc",
         ),
         (
-            "Easy",
-            "Straightforward; comfortable material with few obstacles.",
+            "diary-scale-difficulty-level-2-label",
+            "diary-scale-difficulty-level-2-desc",
         ),
         (
-            "Moderate",
-            "Balanced; appropriate level of challenge and friction.",
+            "diary-scale-difficulty-level-3-label",
+            "diary-scale-difficulty-level-3-desc",
         ),
         (
-            "Hard",
-            "Demanding; complex concepts requiring deliberate analysis.",
+            "diary-scale-difficulty-level-4-label",
+            "diary-scale-difficulty-level-4-desc",
         ),
         (
-            "Very hard",
-            "Extremely difficult; conceptually dense or unfamiliar obstacles.",
+            "diary-scale-difficulty-level-5-label",
+            "diary-scale-difficulty-level-5-desc",
         ),
     ],
 };

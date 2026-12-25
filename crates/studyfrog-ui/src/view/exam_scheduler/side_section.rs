@@ -1,12 +1,14 @@
 use super::*;
+use crate::view::games::{lang_text, lang_text_args};
 
 /// Side-panel section in Calendar showing scheduled exam blocks for `selected` and active exam plans.
 pub(in super::super) fn side_section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = &state.planner;
     let pal = palette_of(ui);
+    let lang = &state.lang;
     if ui
-        .button("+ Schedule exam")
-        .on_hover_text("Creates an exam and schedules its items across a preparation window.")
+        .button(lang_text(lang, "games-sched-side-add"))
+        .on_hover_text(lang_text(lang, "games-sched-side-add-hint"))
         .clicked()
     {
         send(out, ExamSchedMsg::OpenNew);
@@ -18,49 +20,64 @@ pub(in super::super) fn side_section(state: &State, ui: &mut egui::Ui, out: &mut
         home_hero::card(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.horizontal_wrapped(|ui| {
-                kit::pill(ui, "exam", pal.accent);
+                kit::pill(ui, &lang_text(lang, "games-sched-pill"), pal.accent);
                 ui.label(RichText::new(&exam.title).strong());
             });
+            let date = format_date(exam.exam_date);
+            let weeks = studyfrog_calendar::exam_plan::prep_window_weeks(&exam.window).to_string();
             ui.label(
-                RichText::new(format!(
-                    "Exam: {} · {} week(s)",
-                    format_date(exam.exam_date),
-                    studyfrog_calendar::exam_plan::prep_window_weeks(&exam.window)
+                RichText::new(lang_text_args(
+                    lang,
+                    "games-sched-side-meta",
+                    &[("date", &date), ("weeks", &weeks)],
                 ))
                 .color(pal.text_weak),
             );
             if let Some(block) = on_day {
-                ui.label(format!(
-                    "Scheduled today: {} item(s) ({} new, {} review)",
-                    block.item_uids.len(),
-                    block.new_count,
-                    block.review_count
+                let items = block.item_uids.len().to_string();
+                let new_c = block.new_count.to_string();
+                let rev_c = block.review_count.to_string();
+                ui.label(lang_text_args(
+                    lang,
+                    "games-sched-side-today",
+                    &[("items", &items), ("new", &new_c), ("review", &rev_c)],
                 ));
-                if kit::primary_button(ui, &format!("Rehearse {} items", exam.title))
-                    .on_hover_text("Starts a rehearsal run for today's scheduled exam items.")
+                let rehearse_lbl =
+                    lang_text_args(lang, "games-sched-side-rehearse", &[("title", &exam.title)]);
+                if kit::primary_button(ui, &rehearse_lbl)
+                    .on_hover_text(lang_text(lang, "games-sched-side-rehearse-hint"))
                     .clicked()
                 {
                     send(out, ExamSchedMsg::RehearseBlock(block.item_uids.clone()));
                 }
             }
             ui.horizontal_wrapped(|ui| {
+                let edit_lbl =
+                    lang_text_args(lang, "games-sched-side-edit", &[("title", &exam.title)]);
                 if ui
-                    .small_button(format!("Edit {}", exam.title))
-                    .on_hover_text("Edits this exam's targets and preparation window.")
+                    .small_button(edit_lbl)
+                    .on_hover_text(lang_text(lang, "games-sched-side-edit-hint"))
                     .clicked()
                 {
                     send(out, ExamSchedMsg::OpenEdit(exam.id));
                 }
+                let reb_lbl = lang_text_args(
+                    lang,
+                    "games-sched-side-rebalance",
+                    &[("title", &exam.title)],
+                );
                 if ui
-                    .small_button(format!("Rebalance {}", exam.title))
-                    .on_hover_text("Re-balances remaining exam study blocks from today.")
+                    .small_button(reb_lbl)
+                    .on_hover_text(lang_text(lang, "games-sched-side-rebalance-hint"))
                     .clicked()
                 {
                     send(out, ExamSchedMsg::Rebalance(exam.id));
                 }
+                let del_lbl =
+                    lang_text_args(lang, "games-sched-side-delete", &[("title", &exam.title)]);
                 if ui
-                    .small_button(format!("Delete {}", exam.title))
-                    .on_hover_text("Deletes this exam schedule.")
+                    .small_button(del_lbl)
+                    .on_hover_text(lang_text(lang, "games-sched-side-delete-hint"))
                     .clicked()
                 {
                     send(out, ExamSchedMsg::Delete(exam.id));

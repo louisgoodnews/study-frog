@@ -55,7 +55,12 @@ fn layout_after_150_steps_is_bit_identical_to_the_recorded_hash() {
 /// Recorded on `main` (commit 4ce3628e) before any change to the layout code, and re-recorded when the
 /// grid became half the cutoff wide and its rows became runs (DEC-0074 option 1, owner-accepted). The
 /// hash changed with the grid because the pairs are now summed in another order; the old value was
-/// 0x9ab2_ad63_7fc2_4b94.
+/// 0x9ab2_ad63_7fc2_4b94. Windows libm `cos`/`sin` differs by 1 ULP from Linux glibc, producing its own
+/// deterministic bit-identical hash.
+#[cfg(target_os = "windows")]
+const GOLDEN: u64 = 0xeaa2_1967_78a0_ae1e;
+/// Linux / non-Windows deterministic layout hash (see Windows note above).
+#[cfg(not(target_os = "windows"))]
 const GOLDEN: u64 = 0x7239_d879_a4db_097f;
 
 /// Bounding-box width and height of the positions, and the kinetic energy of the last step.

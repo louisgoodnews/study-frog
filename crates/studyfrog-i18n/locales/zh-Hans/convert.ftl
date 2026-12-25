@@ -15,3 +15,9 @@ convert-handwriting-blank = 模型在此页面上没有识别出文字。请改�
 convert-handwriting-no-model = 手写识别模型未安装。请改为手动输入。
 convert-handwriting-not-approved = 手写识别模型未获准使用。请改为手动输入。
 convert-handwriting-failed = 模型无法识别此页面。请改为手动输入。
+
+pdf-ink-select = 选择
+pdf-ink-select-hint = 在此页面的笔画上拖动一个矩形以选中并用于转换。
+pdf-ink-convert-selection = 转换所选内容
+pdf-ink-convert-selection-hint = 为此页面上选中的笔画打开校对窗口，点击“保存”即可生成笔记。
+pdf-ink-no-selection = 请先选择一条或多条笔画。

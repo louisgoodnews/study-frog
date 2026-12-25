@@ -1,6 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
 //! The agent's connections, one question to a model, and what the agent reads and writes.
-#![cfg_attr(not(unix), allow(dead_code, unused_imports))]
 // Off Unix only the file-permission test is compiled out, so its helpers and imports go unused.
 #![cfg_attr(not(unix), allow(dead_code, unused_imports))]
 

@@ -9,6 +9,7 @@ use crate::editor::Editor;
 use crate::item_look::swatch;
 use crate::msg::{EditAction, Msg};
 use crate::theme::palette_of;
+use crate::view::image::placeholder;
 
 /// Pushes an edit that sets the item colour, or clears it when no colour is given.
 fn set(out: &mut Vec<Msg>, color: Option<String>) {
@@ -27,7 +28,8 @@ fn chip(ui: &mut egui::Ui, (word, label): (&str, &str), chosen: bool) -> bool {
         .corner_radius(11)
         .min_size(vec2(22.0, 22.0));
     let r = ui.add(button).on_hover_text(label);
-    r.widget_info(|| WidgetInfo::selected(Role::Button, true, chosen, format!("Color: {label}")));
+    let a11y = placeholder("ui-items-color-swatch-a11y", &[("color", label)]);
+    r.widget_info(|| WidgetInfo::selected(Role::Button, true, chosen, a11y.clone()));
     r.clicked()
 }
 
@@ -43,10 +45,11 @@ fn hex_field(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let width = ui.available_width().clamp(108.0, 140.0);
     let r = ui.add(
         egui::TextEdit::singleline(&mut text)
-            .hint_text("#RRGGBB")
+            .hint_text(placeholder("ui-items-color-hex-hint", &[]))
             .desired_width(width),
     );
-    r.widget_info(|| WidgetInfo::labeled(Role::TextInput, true, "Custom color (#RRGGBB)"));
+    let a11y = placeholder("ui-items-color-hex-a11y", &[]);
+    r.widget_info(|| WidgetInfo::labeled(Role::TextInput, true, a11y.clone()));
     let valid = normalize_color(&text).filter(|v| v.starts_with('#'));
     if r.changed()
         && let Some(v) = valid.clone()
@@ -63,11 +66,12 @@ fn hex_field(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// The row.
 pub fn draw(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.label("Color");
+    ui.label(placeholder("ui-items-color-label", &[]));
     let chosen = e.form.color.as_deref();
     ui.horizontal_wrapped(|ui| {
-        let none = ui.selectable_label(chosen.is_none(), "None");
-        none.widget_info(|| WidgetInfo::labeled(Role::Button, true, "Color: none"));
+        let none = ui.selectable_label(chosen.is_none(), placeholder("ui-items-color-none", &[]));
+        let none_a11y = placeholder("ui-items-color-none-a11y", &[]);
+        none.widget_info(|| WidgetInfo::labeled(Role::Button, true, none_a11y.clone()));
         if none.clicked() {
             set(out, None);
         }
@@ -80,7 +84,8 @@ pub fn draw(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
         let mut rgb = chosen.and_then(color_rgb).unwrap_or([0x80, 0x80, 0x80]);
         let picker = egui::color_picker::color_edit_button_srgb(ui, &mut rgb);
-        picker.widget_info(|| WidgetInfo::labeled(Role::Button, true, "Pick a color"));
+        let pick_a11y = placeholder("ui-items-color-pick-a11y", &[]);
+        picker.widget_info(|| WidgetInfo::labeled(Role::Button, true, pick_a11y.clone()));
         if picker.changed() {
             set(out, Some(color_hex(rgb)));
         }

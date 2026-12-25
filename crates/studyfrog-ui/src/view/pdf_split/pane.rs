@@ -3,6 +3,7 @@
 use eframe::egui;
 
 use super::header::draw_split_header;
+use crate::model::ui_language::{label, label_args};
 use crate::msg::Msg;
 use crate::pdf_types::{PageKey, PdfMsg, PdfView};
 use crate::state::State;
@@ -10,18 +11,19 @@ use crate::view::{pdf_page, pdf_paint};
 
 /// Draw the embedded pane: the load error with a close button, else the header and the page.
 pub(super) fn draw_embedded_pdf_pane(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let lang = &state.lang;
     let Some(view) = &state.pdf else {
-        ui.weak("Opening PDF viewer…");
+        ui.weak(label(lang, "ui-pdf-split-opening"));
         return;
     };
     if let Some(err) = &view.error {
         ui.colored_label(
             ui.visuals().error_fg_color,
-            format!("Unable to load PDF: {err}"),
+            label_args(lang, "ui-pdf-split-load-error", &[("error", err)]),
         );
         if ui
-            .button("Close split")
-            .on_hover_text("Closes the split view.")
+            .button(label(lang, "ui-pdf-split-close"))
+            .on_hover_text(label(lang, "ui-pdf-split-close-btn-hint"))
             .clicked()
         {
             out.push(Msg::Pdf(PdfMsg::CloseSplit));
@@ -41,7 +43,7 @@ fn draw_embedded_page(state: &State, view: &PdfView, ui: &mut egui::Ui, out: &mu
         .and_then(|i| i.pages.get(view.page))
         .copied()
     else {
-        ui.weak("Loading page…");
+        ui.weak(label(&state.lang, "ui-pdf-split-loading-page"));
         return;
     };
     pdf_page::prune(ui.ctx(), view);

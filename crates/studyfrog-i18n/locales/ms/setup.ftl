@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Masa yang digunakan dipaparkan. Larian diteruskan s
 setup-pacing-countdown-note = Larian tamat sendiri apabila masa habis; item di skrin kemudian dikira sebagai tidak dijawab.
 setup-pacing-minutes = { $minutes } minit
 setup-pacing-minutes-field = Minit kiraan detik turun (1-180)
+setup-pacing-countdown-of = Kira detik { $time }

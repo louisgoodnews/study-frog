@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [items, rehearsal, ui, store, report, familiarity]
 created: 2026-12-09
-updated: 2026-12-21
+updated: 2026-12-24
 ---
 
 # STORY-0326: Hint field on cards and questions, shown in a collapsible during rehearsal and recorded
@@ -118,3 +118,26 @@ Progress (2026-12-21): `familiarity_validation` (3) passes in `studyfrog-report`
 ## Progress (2026-12-21, review)
 
 Status stays `in-progress`. Read-only review: criteria 1 to 13 are implemented (CHANGELOG lines 103 to 114). Open: criterion 14 (benchmark reruns; no hint-specific result exists under `docs/benchmarks/`), the accessibility audit (`tests/accessibility.rs` has no hint-specific case), and the closing CHANGELOG entry. Owner: run the benchmarks and the audit.
+
+## Progress (2026-12-24, Windows reference machine `LODEGO_PROPT-IT`)
+
+Ran `cargo bench --offline -p studyfrog-report` and `cargo test --offline -p studyfrog-ui --test accessibility` on `LODEGO_PROPT-IT` (`docs/hardware-profile-windows-ref.md`: Intel Core Ultra 7 255U, 12 cores / 14 logical, 15.51 GiB RAM, Windows 11 Pro Build 26300, Balanced, `rustc 1.99.1`):
+
+| Benchmark | Budget | `LODEGO_PROPT-IT` median | 95% CI | `homebox-ref` baseline |
+|---|---|---|---|---|
+| `analytics_survival` (103,596 reviews) | < 50 ms | **7.51 ms** | `[7.46, 7.56]` ms | 15.6 ms |
+| `analytics_chronotype` | < 50 ms | **6.98 ms** | `[6.27, 7.71]` ms | 7.8 ms |
+| `analytics_fatigue` | < 50 ms | **5.71 ms** | `[5.16, 6.30]` ms | 8.2 ms |
+| `analytics_leeches` (16,000 items) | < 50 ms | **842.04 µs** | `[828.82, 858.35]` µs | 1.74 ms |
+| `analytics_confusion` (400 lapsing items) | < 50 ms | **3.19 ms** | `[3.17, 3.20]` ms | 6.75 ms |
+| `analytics_forecast_90` (5k, 90d, 16 futures) | n/a | **9.40 ms** | `[9.35, 9.45]` ms | — |
+| `analytics_forecast_365` (5k, 365d, 16 futures) | < 50 ms | **25.01 ms** | `[24.93, 25.10]` ms | 48.35 ms |
+| `analytics_cmrr` (5k, 12 targets, 180d, 4 futures) | < 50 ms | **54.94 ms** | `[54.71, 55.17]` ms | 103.0 ms |
+| `report_retention` (103,596 reviews) | < 50 ms | **390.17 µs** | `[387.87, 392.59]` µs | 0.84 ms |
+| `report_latency` | < 50 ms | **1.28 ms** | `[1.28, 1.29]` ms | 2.65 ms |
+| `report_backtest` | < 50 ms | **6.47 ms** | `[6.43, 6.50]` ms | 14.3 ms |
+| `report_familiarity` (10k items × 25 events) | < 20 ms | **5.19 ms** | `[5.17, 5.22]` ms | 11.1 ms |
+
+- `cargo test --offline -p studyfrog-ui --test accessibility`: 3 passed, 0 failed (includes `the_rehearsal_hint_collapsible_and_review_note_have_accessible_names`, added 2026-12-24, verifying closed hint collapsible `"Hint"`, opened hint with lowered rating buttons, and post-hint run review).
+- All report benchmarks except `analytics_cmrr` (54.94 ms vs 50 ms budget) are well within budget on `LODEGO_PROPT-IT` and faster than the `homebox-ref` baselines.
+- Status stays `in-progress`: criterion 14 asks for a before/after benchmark comparison (only the after run is recorded here).

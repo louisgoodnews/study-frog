@@ -10,6 +10,7 @@ use eframe::egui::{self, RichText};
 use crate::msg::Msg;
 use crate::setup::mock_exam::{MockExamMsg, MockExamUi, SlideChoice};
 use crate::theme::palette_of;
+use crate::view::games::{ui_text, ui_text_args};
 use crate::view::{gradient_panel, kit};
 
 /// The height of the title's gradient panel, in points.
@@ -20,10 +21,10 @@ pub fn draw(ui: &mut egui::Ui, m: &MockExamUi, out: &mut Vec<Msg>) {
     let pal = palette_of(ui);
     headline(ui, &m.title);
     if m.loading {
-        ui.label("Writing the exam. This can take a while with a local model.");
+        ui.label(ui_text("games-mock-loading"));
     }
     if m.judging {
-        ui.label("Grading your answers with the local model. This can take a while.");
+        ui.label(ui_text("games-mock-judging"));
     }
     if let Some(note) = &m.note {
         ui.weak(note);
@@ -47,8 +48,8 @@ pub fn draw(ui: &mut egui::Ui, m: &MockExamUi, out: &mut Vec<Msg>) {
     } else if let Some(slides) = &m.slides {
         choose_slides(ui, slides, out);
     }
-    if kit::quiet_button(ui, "Close exam")
-        .on_hover_text("Closes the exam and returns to the setup.")
+    if kit::quiet_button(ui, &ui_text("games-mock-close"))
+        .on_hover_text(ui_text("games-mock-close-hint"))
         .clicked()
     {
         out.push(Msg::MockExam(MockExamMsg::Close));
@@ -70,17 +71,15 @@ fn headline(ui: &mut egui::Ui, title: &str) {
 /// Lists the readable lecture PDFs to make a mock exam from, or says that none is in the vault.
 fn choose_slides(ui: &mut egui::Ui, slides: &[SlideChoice], out: &mut Vec<Msg>) {
     if slides.is_empty() {
-        ui.weak(
-            "No readable PDF is in the vault. Add the lecture slides as PDF files, then try again.",
-        );
+        ui.weak(ui_text("games-mock-no-pdfs"));
         return;
     }
-    ui.label("Choose the lecture PDF to make the exam from.");
+    ui.label(ui_text("games-mock-choose-pdf"));
     for slide in slides {
         if kit::quiet_button(ui, &slide.title)
-            .on_hover_text(format!(
-                "Configure formats and make an exam from {}.",
-                slide.path
+            .on_hover_text(ui_text_args(
+                "games-mock-from-slide-hint",
+                &[("path", &slide.path)],
             ))
             .clicked()
         {

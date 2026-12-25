@@ -8,6 +8,7 @@ use crate::msg::Msg;
 use crate::theme::MIN_TARGET;
 use crate::theme::style::Style;
 use crate::view::gradient_panel;
+use crate::view::help::tr;
 
 /// The height of the headline panel, in points.
 const HEADLINE_HEIGHT: f32 = 64.0;
@@ -17,22 +18,27 @@ pub fn draw(expanded: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     gradient_panel::panel(ui, HEADLINE_HEIGHT, |ui, s| {
         ui.horizontal(|ui| {
             ui.label(
-                RichText::new("Console")
+                RichText::new(tr("ui-misc-console-title"))
                     .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                     .strong()
                     .color(s.gradient_text),
             );
             ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-                if action(ui, s, "Run Command", "Runs the command you typed.") {
+                if action(
+                    ui,
+                    s,
+                    &tr("ui-misc-console-run"),
+                    &tr("ui-misc-console-run-hint"),
+                ) {
                     out.push(Msg::Console(ConsoleMsg::Submit));
                 }
                 let label = if expanded {
-                    "Hide ScriptStudio"
+                    tr("ui-misc-console-hide-studio")
                 } else {
-                    "ScriptStudio Editor"
+                    tr("ui-misc-console-show-studio")
                 };
-                let tip = "Shows or hides the ScriptStudio editor.";
-                if action(ui, s, label, tip) {
+                let tip = tr("ui-misc-console-studio-hint");
+                if action(ui, s, &label, &tip) {
                     out.push(Msg::Console(ConsoleMsg::StudioToggleExpanded));
                 }
             });

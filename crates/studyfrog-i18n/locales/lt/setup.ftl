@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Rodomas sunaudotas laikas. Sesija tęsiasi iki pask
 setup-pacing-countdown-note = Sesija baigiasi pati, kai laikas pasibaigia; ekrane esantis elementas tada laikomas neatsakytu.
 setup-pacing-minutes = { $minutes } min.
 setup-pacing-minutes-field = Atgalinės skaitos minutės (1–180)
+setup-pacing-countdown-of = { $time } atgalinis skaičiavimas

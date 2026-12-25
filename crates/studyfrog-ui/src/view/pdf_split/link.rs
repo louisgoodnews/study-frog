@@ -4,6 +4,7 @@ use eframe::egui;
 
 use crate::msg::Msg;
 use crate::pdf_types::PdfMsg;
+use crate::view::image::placeholder;
 
 /// Render contextual PDF jump button if `source` is a valid PDF crop anchor URI.
 pub fn jump_button(source: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) -> bool {
@@ -11,12 +12,13 @@ pub fn jump_button(source: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) -> bool 
         return false;
     };
     let p = crate::theme::palette_of(ui);
-    let label = format!("📖 Jump to PDF (p. {})", anchor.page);
-    let btn = egui::Button::new(egui::RichText::new(label).color(p.accent).strong())
+    let page = anchor.page.to_string();
+    let label_text = placeholder("ui-pdf-split-jump-btn", &[("page", &page)]);
+    let btn = egui::Button::new(egui::RichText::new(label_text).color(p.accent).strong())
         .stroke(egui::Stroke::new(1.0, p.accent));
     if ui
         .add(btn)
-        .on_hover_text("Shows the source of this card in the PDF beside it.")
+        .on_hover_text(placeholder("ui-pdf-split-jump-btn-hint", &[]))
         .clicked()
     {
         out.push(Msg::Pdf(PdfMsg::OpenCrop(anchor)));
@@ -31,13 +33,22 @@ pub fn source_link(source: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
     let (path, page) = studyfrog_store::pdf_notes::split_source(source);
     if !path.to_lowercase().ends_with(".pdf") {
-        ui.label(format!("Source: {source}"));
+        ui.label(placeholder(
+            "ui-pdf-split-source-other",
+            &[("source", source)],
+        ));
         return;
     }
-    let label = page.map_or("Source".to_owned(), |p| format!("Source, page {}", p + 1));
+    let label_text = page.map_or_else(
+        || placeholder("ui-pdf-split-source", &[]),
+        |p| {
+            let page_num = (p + 1).to_string();
+            placeholder("ui-pdf-split-source-page", &[("page", &page_num)])
+        },
+    );
     if ui
-        .small_button(label)
-        .on_hover_text("Opens the source of this card in the PDF.")
+        .small_button(label_text)
+        .on_hover_text(placeholder("ui-pdf-split-source-hint", &[]))
         .clicked()
     {
         out.push(Msg::Pdf(PdfMsg::Open(path.to_owned(), page.unwrap_or(0))));

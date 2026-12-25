@@ -1,5 +1,16 @@
 use super::*;
 
+/// The catalogue keys for the weekday abbreviations, starting with Monday.
+const WEEKDAY_KEYS: [&str; 7] = [
+    "calendar-weekday-short-mon",
+    "calendar-weekday-short-tue",
+    "calendar-weekday-short-wed",
+    "calendar-weekday-short-thu",
+    "calendar-weekday-short-fri",
+    "calendar-weekday-short-sat",
+    "calendar-weekday-short-sun",
+];
+
 /// The first hour shown in the week grid.
 pub(in super::super) const START_HOUR: u16 = 6;
 
@@ -22,26 +33,18 @@ pub(in super::super) fn week_days(selected: Date) -> [Date; 7] {
     std::array::from_fn(|i| add_days(monday, i as i64))
 }
 
-/// Returns the three-letter name of a weekday index, where Monday is zero.
-pub(in super::super) fn weekday_name(idx: usize) -> &'static str {
-    match idx {
-        0 => "Mon",
-        1 => "Tue",
-        2 => "Wed",
-        3 => "Thu",
-        4 => "Fri",
-        5 => "Sat",
-        _ => "Sun",
-    }
-}
-
 /// Draw the 7-day hourly grid, framed as a redesign card.
 pub fn draw(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     home_hero::card(ui, |ui| grid(state, scope, ui, out));
 }
 
 /// Draws the week grid: the header row with the day names, then the hour rows with their events.
-pub(in super::super) fn grid(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn grid(
+    state: &State,
+    scope: Option<Uid>,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let p = &state.planner;
     let pal = palette_of(ui);
     let days = week_days(p.selected);
@@ -59,7 +62,8 @@ pub(in super::super) fn grid(state: &State, scope: Option<Uid>, ui: &mut egui::U
             let is_today = day == p.today;
             let is_selected = day == p.selected;
             let (rect, resp) = ui.allocate_exact_size(vec2(col_width, 28.0), Sense::click());
-            let label = format!("{} {}", weekday_name(i), day.day);
+            let day_name = crate::model::ui_language::label(&state.lang, WEEKDAY_KEYS[i]);
+            let label = format!("{day_name} {}", day.day);
             resp.widget_info(|| WidgetInfo::labeled(Role::Button, true, label.clone()));
             if resp.clicked() {
                 out.push(Msg::Plan(PlanMsg::Select(day)));

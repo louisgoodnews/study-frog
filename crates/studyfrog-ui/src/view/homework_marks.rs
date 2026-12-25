@@ -10,6 +10,7 @@ use studyfrog_core::uid::Uid;
 use crate::planner::Planner;
 use crate::theme::Palette;
 use crate::typo;
+use crate::view::image::placeholder;
 use crate::view::kit;
 
 /// Most dots drawn in one day cell; the rest are counted.
@@ -35,15 +36,20 @@ pub fn urgency_colour(pal: &Palette, u: Urgency) -> Color32 {
     }
 }
 
-/// The urgency as a word, for text and tooltips.
-pub fn urgency_name(u: Urgency) -> &'static str {
+/// The catalogue key of an urgency level, for text and tooltips.
+pub fn urgency_key(u: Urgency) -> &'static str {
     match u {
-        Urgency::Overdue => "Overdue",
-        Urgency::DueToday => "Due today",
-        Urgency::Upcoming => "Due soon",
-        Urgency::Later => "Later",
-        Urgency::Completed => "Done",
+        Urgency::Overdue => "calendar-urgency-overdue",
+        Urgency::DueToday => "calendar-urgency-due-today",
+        Urgency::Upcoming => "calendar-urgency-upcoming",
+        Urgency::Later => "calendar-urgency-later",
+        Urgency::Completed => "calendar-urgency-completed",
     }
+}
+
+/// The urgency as a localized word, for text and tooltips.
+pub fn urgency_name(u: Urgency) -> String {
+    placeholder(urgency_key(u), &[])
 }
 
 /// Dots along the bottom-right of a cell, one per item up to `MAX_DOTS`, then a "+n" count.
@@ -78,11 +84,13 @@ pub fn tooltip(items: &[&HomeworkItem], now: LocalTime) -> String {
     items
         .iter()
         .map(|i| {
-            format!(
-                "{} · due {} · {}",
-                i.title,
-                format_minute(i.due.minute),
-                urgency_name(urgency(i, now))
+            placeholder(
+                "calendar-marks-item-line",
+                &[
+                    ("title", &i.title),
+                    ("time", &format_minute(i.due.minute)),
+                    ("urgency", &urgency_name(urgency(i, now))),
+                ],
             )
         })
         .collect::<Vec<_>>()
@@ -95,18 +103,20 @@ pub fn day_card(ui: &mut egui::Ui, items: &[&HomeworkItem], now: LocalTime, pal:
         return;
     }
     kit::card(ui, |ui| {
-        ui.label(RichText::new("Homework due:").strong());
+        ui.label(RichText::new(placeholder("calendar-marks-homework-due", &[])).strong());
         for item in items {
             let u = urgency(item, now);
             ui.horizontal(|ui| {
                 let (rect, _) = ui.allocate_exact_size(vec2(10.0, 10.0), Sense::hover());
                 ui.painter()
                     .circle_filled(rect.center(), 4.0, urgency_colour(pal, u));
-                ui.label(format!(
-                    "{} · due {} · {}",
-                    item.title,
-                    format_minute(item.due.minute),
-                    urgency_name(u)
+                ui.label(placeholder(
+                    "calendar-marks-item-line",
+                    &[
+                        ("title", &item.title),
+                        ("time", &format_minute(item.due.minute)),
+                        ("urgency", &urgency_name(u)),
+                    ],
                 ));
             });
         }

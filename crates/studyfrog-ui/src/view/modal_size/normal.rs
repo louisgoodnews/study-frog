@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{LangState, label};
 
 /// Standard width of the create dialog.
 pub const NORMAL: f32 = 620.0;
@@ -46,22 +47,36 @@ pub fn set_width(ctx: &Context, kind: NewKind, w: f32) {
 }
 
 /// Draws the Cancel and Create buttons of the create dialog and sends the choice.
-pub(in super::super) fn window_buttons(ctx: &Context, f: &CreateForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn window_buttons(
+    ctx: &Context,
+    f: &CreateForm,
+    lang: &LangState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-        if icon_button(ui, Glyph::Close, "Close", false).clicked() {
+        if icon_button(ui, Glyph::Close, &label(lang, "ui-modals-close"), false).clicked() {
             out.push(Msg::Modal(ModalMsg::Close));
         }
         let wide = width(ctx, f.kind) > NORMAL + 50.0;
-        let name = if wide {
-            "Shrink the dialog"
+        let name_key = if wide {
+            "ui-modals-size-shrink"
         } else {
-            "Enlarge the dialog"
+            "ui-modals-size-enlarge"
         };
-        if ui.button(name).on_hover_text("Makes the dialog wider, or back to its normal width.").clicked() {
+        if ui
+            .button(label(lang, name_key))
+            .on_hover_text(label(lang, "ui-modals-size-toggle-hint"))
+            .clicked()
+        {
             set_width(ctx, f.kind, if wide { NORMAL } else { widest(ctx) });
         }
-        ui.menu_button("More", |ui| {
-            if ui.button("Import…").on_hover_text("Opens the import dialog: pick a file or folder and see what it holds before importing.").clicked() {
+        ui.menu_button(label(lang, "ui-modals-size-more"), |ui| {
+            if ui
+                .button(label(lang, "ui-modals-size-import"))
+                .on_hover_text(label(lang, "ui-modals-size-import-hint"))
+                .clicked()
+            {
                 let open = crate::transfer_ui::TransferMsg::Open(
                     crate::transfer_ui::Tab::Import,
                     f.parent.clone(),
@@ -69,19 +84,25 @@ pub(in super::super) fn window_buttons(ctx: &Context, f: &CreateForm, ui: &mut e
                 out.push(Msg::Library(crate::library_ui::LibraryMsg::Transfer(open)));
                 ui.close();
             }
-            if ui.button("Add PDF ...").on_hover_text("Adds a PDF file to this stack.").clicked() {
+            if ui
+                .button(label(lang, "ui-modals-size-add-pdf"))
+                .on_hover_text(label(lang, "ui-modals-size-add-pdf-hint"))
+                .clicked()
+            {
                 let folder = f.parent.clone().unwrap_or_default();
                 let add = crate::pdf_library_types::LibraryMsg::AddTo(folder);
                 out.push(Msg::Pdf(crate::pdf_types::PdfMsg::Library(add)));
                 out.push(Msg::Modal(ModalMsg::Close));
                 ui.close();
             }
-        }).response.on_hover_text("Shows more options.");
+        })
+        .response
+        .on_hover_text(label(lang, "ui-modals-size-more-hint"));
     });
 }
 
 /// A grip at the lower left that widens the dialog when dragged, or with the arrow keys when focused.
-pub(in super::super) fn grip(kind: NewKind, ui: &mut egui::Ui) {
+pub(in super::super) fn grip(kind: NewKind, lang: &LangState, ui: &mut egui::Ui) {
     let (rect, r) = ui.allocate_exact_size(vec2(20.0, 20.0), Sense::click_and_drag());
     ui.painter().text(
         rect.center(),
@@ -90,7 +111,8 @@ pub(in super::super) fn grip(kind: NewKind, ui: &mut egui::Ui) {
         egui::FontId::monospace(14.0),
         ui.visuals().weak_text_color(),
     );
-    r.widget_info(|| WidgetInfo::labeled(Role::Button, true, "Resize the dialog"));
+    let a11y = label(lang, "ui-modals-size-resize-a11y");
+    r.widget_info(move || WidgetInfo::labeled(Role::Button, true, a11y.as_ref()));
     let key = ui.input(|i| {
         i.key_pressed(egui::Key::ArrowRight) as i8 - i.key_pressed(egui::Key::ArrowLeft) as i8
     });
@@ -111,7 +133,10 @@ pub(in super::super) fn grip(kind: NewKind, ui: &mut egui::Ui) {
 }
 
 /// Compact redesign card frame for modal sections without vertical bloat.
-pub(in super::super) fn modal_card<R>(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+pub(in super::super) fn modal_card<R>(
+    ui: &mut egui::Ui,
+    add: impl FnOnce(&mut egui::Ui) -> R,
+) -> R {
     let s = crate::theme::style::style_of(&crate::theme::palette_of(ui));
     egui::Frame::new()
         .fill(s.card)

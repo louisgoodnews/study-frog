@@ -14,14 +14,16 @@ use studyfrog_store::classroom_store::{
 use crate::classroom_types::{ClassroomMsg, SavedEffect, SavedMsg, SavedSession};
 use crate::exec::Worker;
 use crate::msg::Msg;
-
-/// The message shown when a saved classroom session can no longer be found.
-const NOT_SAVED: &str = "That session is no longer saved.";
+use crate::view::help::{tr, tr_args};
 
 /// Runs one saved-session effect with the open vault.
 pub fn run(w: &Worker, effect: SavedEffect) -> Msg {
     let Some(vault) = w.session.as_ref() else {
-        return listed(Vec::new(), None, Some("Open a vault first.".to_owned()));
+        return listed(
+            Vec::new(),
+            None,
+            Some(tr("ui-agent-classroom-saved-need-vault")),
+        );
     };
     match effect {
         SavedEffect::Load { id } => load(vault, id),
@@ -35,7 +37,7 @@ pub fn run(w: &Worker, effect: SavedEffect) -> Msg {
 fn load(vault: &VaultSession, id: Uid) -> Msg {
     let (session, error) = match load_session(&vault.conn, id) {
         Ok(Some(s)) => (Some(s), None),
-        Ok(None) => (None, Some(NOT_SAVED.to_owned())),
+        Ok(None) => (None, Some(tr("ui-agent-classroom-saved-missing"))),
         Err(e) => (None, Some(e.to_string())),
     };
     Msg::Classroom(ClassroomMsg::Done { session, error })
@@ -84,19 +86,23 @@ pub fn saved_of(s: &ClassroomSession) -> SavedSession {
 fn export(vault: &VaultSession, id: Uid) -> Result<Option<String>, String> {
     let text = export_session_markdown(&vault.conn, id)
         .map_err(|e| e.to_string())?
-        .ok_or(NOT_SAVED)?;
+        .ok_or_else(|| tr("ui-agent-classroom-saved-missing"))?;
     let dir = vault.root.join("exports");
     fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     let target = dir.join(format!("classroom-{}.md", format_ulid(id)));
     fs::write(&target, text).map_err(|e| format!("{}: {e}", target.display()))?;
-    Ok(Some(format!("Exported to {}", target.display())))
+    let path = target.display().to_string();
+    Ok(Some(tr_args(
+        "ui-agent-classroom-saved-exported",
+        &[("path", &path)],
+    )))
 }
 
 /// Deletes the session and its rows. A session that is already gone is reported, not ignored.
 fn delete(vault: &VaultSession, id: Uid) -> Result<Option<String>, String> {
     if delete_session(&vault.conn, id).map_err(|e| e.to_string())? {
-        Ok(Some("Session deleted.".to_owned()))
+        Ok(Some(tr("ui-agent-classroom-saved-deleted")))
     } else {
-        Err(NOT_SAVED.to_owned())
+        Err(tr("ui-agent-classroom-saved-missing"))
     }
 }

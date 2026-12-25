@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::help::{tr, tr_args};
 
 /// Radio buttons for single choice, checkboxes for multiple select, then the Submit button (its label and
 /// hover text given by the caller).
@@ -14,6 +15,7 @@ pub(in super::super) fn answering(
     let p = crate::theme::palette_of(ui);
     ui.visuals_mut().widgets.inactive.bg_stroke = egui::Stroke::new(1.5, p.text_weak);
     ui.visuals_mut().widgets.hovered.bg_stroke = egui::Stroke::new(1.5, p.accent);
+    let hint = tr("ui-misc-choice-pick-hint");
     for (i, option) in block.options.iter().enumerate() {
         let response = if multiple {
             let mut on = picked[i];
@@ -29,7 +31,7 @@ pub(in super::super) fn answering(
             }
             response
         };
-        response.on_hover_text("Picks this option (1 to 9 on the keyboard).");
+        response.on_hover_text(&hint);
     }
     ui.add_space(6.0);
     let clicked = ui
@@ -50,31 +52,41 @@ pub(in super::super) fn answering(
 pub(in super::super) fn answered(block: &ChoiceBlock, picked: &[bool], ui: &mut egui::Ui) {
     let p = palette_of(ui);
     for (i, option) in block.options.iter().enumerate() {
-        let (fill, stroke, color, mark, note) = match (option.correct, picked[i]) {
+        let (fill, stroke, color, label) = match (option.correct, picked[i]) {
             (true, true) => (
                 tint(p.success, 40),
                 Stroke::new(2.0, p.success),
                 p.success,
-                "+ ",
-                " (correct, and you chose it)",
+                tr_args(
+                    "ui-misc-choice-correct-picked",
+                    &[("mark", "+ "), ("text", &option.text)],
+                ),
             ),
             (true, false) => (
                 tint(p.success, 40),
                 Stroke::new(2.0, p.success),
                 p.success,
-                "+ ",
-                " (correct)",
+                tr_args(
+                    "ui-misc-choice-correct",
+                    &[("mark", "+ "), ("text", &option.text)],
+                ),
             ),
             (false, true) => (
                 tint(p.danger, 40),
                 Stroke::new(2.0, p.danger),
                 p.danger,
-                "x ",
-                " (wrong, and you chose it)",
+                tr_args(
+                    "ui-misc-choice-wrong-picked",
+                    &[("mark", "x "), ("text", &option.text)],
+                ),
             ),
-            (false, false) => (p.surface, Stroke::new(1.0, p.border), p.text_weak, "  ", ""),
+            (false, false) => (
+                p.surface,
+                Stroke::new(1.0, p.border),
+                p.text_weak,
+                format!("  {}", option.text),
+            ),
         };
-        let label = format!("{mark}{}{note}", option.text);
         // A framed row, not a button: the result is read, not clicked.
         egui::Frame::new()
             .fill(fill)

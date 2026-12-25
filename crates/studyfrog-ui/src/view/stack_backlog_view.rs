@@ -8,13 +8,14 @@ use studyfrog_core::uid::Uid;
 use studyfrog_service::bulk::BulkEdit;
 
 use crate::library_ui::LibraryMsg;
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::msg::Msg;
 use crate::stack_backlog::{backlog, counts, status_for};
 use crate::state::State;
 use crate::theme::palette_of;
 
 /// Summarises the status counts of a backlog column, such as "3 next, 2 done", or says it is empty.
-fn counts_line(n: [usize; 5]) -> String {
+fn counts_line(lang: &LangState, n: [usize; 5]) -> String {
     let parts: Vec<String> = STATUSES
         .iter()
         .zip(n)
@@ -22,7 +23,7 @@ fn counts_line(n: [usize; 5]) -> String {
         .map(|(s, n)| format!("{n} {}", status_label(*s)))
         .collect();
     if parts.is_empty() {
-        "empty".to_owned()
+        label(lang, "ui-items-backlog-counts-empty").into_owned()
     } else {
         parts.join(", ")
     }
@@ -45,9 +46,10 @@ fn column(
     out: &mut Vec<Msg>,
 ) {
     let lib = &state.library;
+    let lang = &state.lang;
     let pal = palette_of(ui);
     ui.label(egui::RichText::new(format!("{title} ({})", items.len())).strong());
-    ui.weak(counts_line(counts(lib, items)));
+    ui.weak(counts_line(lang, counts(lib, items)));
     let zone = Frame::new()
         .stroke(Stroke::new(1.0, pal.border))
         .corner_radius(CornerRadius::same(8))
@@ -56,7 +58,7 @@ fn column(
         ui.set_min_height(80.0);
         ui.set_width(ui.available_width());
         if items.is_empty() {
-            ui.weak("Nothing here.");
+            ui.weak(label(lang, "ui-items-backlog-column-empty"));
         }
         for i in items {
             let item = &lib.items[*i];
@@ -66,28 +68,30 @@ fn column(
                     ui.label(&name);
                 });
                 if !item.row.stacks.iter().step_by(2).any(|s| s == folder) {
+                    let inbox = label(lang, "ui-items-inbox");
                     let from = item
                         .references
                         .iter()
                         .find(|r| r.primary)
-                        .map_or("Inbox", |r| r.title.as_str());
-                    ui.weak(format!("(from {from})"));
+                        .map_or(inbox.as_ref(), |r| r.title.as_str());
+                    ui.weak(label_args(lang, "ui-items-from-stack", &[("stack", from)]));
                 }
                 if ui
-                    .link(format!("Open {name}"))
-                    .on_hover_text("Opens this item.")
+                    .link(label_args(lang, "ui-items-open-item", &[("title", &name)]))
+                    .on_hover_text(label(lang, "ui-items-open-item-hint"))
                     .clicked()
                 {
                     out.push(Msg::Browse(MsgBrowse::OpenItem(item.uid)));
                 }
-                let (label, target) = if up_next {
-                    (format!("Move {name} to Not yet planned"), false)
+                let (key, target) = if up_next {
+                    ("ui-items-backlog-move-not-planned", false)
                 } else {
-                    (format!("Move {name} to Up next"), true)
+                    ("ui-items-backlog-move-up-next", true)
                 };
+                let btn = label_args(lang, key, &[("title", &name)]);
                 if ui
-                    .small_button(label)
-                    .on_hover_text("Moves this item in the study queue.")
+                    .small_button(btn)
+                    .on_hover_text(label(lang, "ui-items-backlog-move-hint"))
                     .clicked()
                 {
                     move_to(out, item.uid, target);
@@ -104,11 +108,14 @@ fn column(
 pub fn draw(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let today = state.wall_ms.div_euclid(86_400_000);
     let b = backlog(&state.library, folder, today);
-    ui.weak("Drag an item between the lists, or use its button. Up next makes an item Learning; Not yet planned puts it on hold.");
+    let lang = &state.lang;
+    ui.weak(label(lang, "ui-items-backlog-intro"));
+    let up_next = label(lang, "ui-items-backlog-up-next");
+    let not_planned = label(lang, "ui-items-backlog-not-planned");
     ui.columns(2, |cols| {
         column(
             state,
-            (folder, "Up next"),
+            (folder, &up_next),
             &b.up_next,
             true,
             &mut cols[0],
@@ -116,7 +123,7 @@ pub fn draw(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
         );
         column(
             state,
-            (folder, "Not yet planned"),
+            (folder, &not_planned),
             &b.not_planned,
             false,
             &mut cols[1],

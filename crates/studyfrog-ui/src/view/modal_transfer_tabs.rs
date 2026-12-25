@@ -2,6 +2,8 @@
 
 use eframe::egui;
 
+use crate::view::help::tr;
+
 /// The pane of the import dialog that is shown.
 #[derive(Clone, Copy, PartialEq)]
 pub enum Pane {
@@ -32,19 +34,27 @@ pub fn tabs(ui: &mut egui::Ui, has_preview: bool) -> Pane {
         (true, None) => Pane::Preview,
     };
     ui.horizontal(|ui| {
-        for (p, label) in [(Pane::Source, "Source"), (Pane::Preview, "Preview")] {
+        let preview_a11y = tr("ui-modals-transfer-tab-preview-a11y");
+        for (p, label_key, hint_key) in [
+            (
+                Pane::Source,
+                "ui-modals-transfer-tab-source",
+                "ui-modals-transfer-tab-source-hint",
+            ),
+            (
+                Pane::Preview,
+                "ui-modals-preview",
+                "ui-modals-transfer-tab-preview-hint",
+            ),
+        ] {
             let enabled = has_preview || p == Pane::Source;
-            let hint = match p {
-                Pane::Source => "Pick the file or folder to import.",
-                Pane::Preview => "Review the items found before importing.",
-            };
-            let button = egui::Button::selectable(pane == p, label);
-            let response = ui.add_enabled(enabled, button).on_hover_text(hint);
+            let button = egui::Button::selectable(pane == p, tr(label_key));
+            let response = ui.add_enabled(enabled, button).on_hover_text(tr(hint_key));
             if p == Pane::Preview {
                 // The visible text stays "Preview"; the tab's accessible name differs so that
                 // `studyfrog ctl ui click Preview` reaches the Preview button alone.
                 response.widget_info(|| {
-                    egui::WidgetInfo::labeled(egui::Role::Button, enabled, "Preview pane")
+                    egui::WidgetInfo::labeled(egui::Role::Button, enabled, &preview_a11y)
                 });
             }
             if response.clicked() {

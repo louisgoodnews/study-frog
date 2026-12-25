@@ -6,5 +6,5 @@ mod checks;
 mod item;
 mod types;
 
-pub use item::create_item;
+pub use item::{create_item, create_item_with_extra};
 pub use types::{Created, NewItem, NewKind};

@@ -7,6 +7,7 @@ use studyfrog_rehearsal::input::Action;
 use studyfrog_rehearsal::pacing::{active_ms, remaining_ms};
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::run_state::{RunView, engine_ms};
 use crate::state::State;
 
@@ -35,10 +36,10 @@ pub fn mmss(ms: u32) -> String {
 }
 
 /// The words of a warning, for the screen and for screen readers.
-pub fn warning_text(w: Warning) -> &'static str {
+pub fn warning_text(w: Warning) -> String {
     match w {
-        Warning::OneMinute => "One minute left",
-        Warning::TenSeconds => "Ten seconds left",
+        Warning::OneMinute => crate::view::help::tr("ui-misc-clock-one-min"),
+        Warning::TenSeconds => crate::view::help::tr("ui-misc-clock-ten-sec"),
     }
 }
 
@@ -57,7 +58,11 @@ pub fn clock_of(state: &State, run: &RunView) -> Option<Clock> {
     match s.run.plan.pacing {
         Pacing::Free => None,
         Pacing::CountUp => Some(Clock {
-            text: format!("Time used {}", mmss(active_ms(s, t))),
+            text: label_args(
+                &state.lang,
+                "ui-misc-clock-time-used",
+                &[("time", &mmss(active_ms(s, t)))],
+            ),
             warning: None,
         }),
         Pacing::Countdown(_) => {
@@ -69,7 +74,11 @@ pub fn clock_of(state: &State, run: &RunView) -> Option<Clock> {
                 _ => None,
             };
             Some(Clock {
-                text: format!("Time left {}", mmss(left.div_ceil(1000) * 1000)),
+                text: label_args(
+                    &state.lang,
+                    "games-mock-time-left",
+                    &[("time", &mmss(left.div_ceil(1000) * 1000))],
+                ),
                 warning,
             })
         }

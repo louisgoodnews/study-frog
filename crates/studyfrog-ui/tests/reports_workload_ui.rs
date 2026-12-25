@@ -28,10 +28,11 @@ fn on_workload() -> studyfrog_ui::model::Model {
     with_reports(m)
 }
 
+/// Expected exam-pacer card lines for the French stack fixture.
 const PACER: [&str; 4] = [
-    "French: exam on 2027-01-31, in 20 day(s).",
-    "Start 2 new card(s) a day for 17 day(s) (34 never seen), then keep the last 3 day(s) for consolidation.",
-    "About 12 review(s) and 6.2 minute(s) a day; 5 card(s) would fall under 90 % without another review, about 4 consolidation review(s) at the end.",
+    "French: exam on 2027-01-31, in 20 days.",
+    "Start 2 new cards a day for 17 days (34 never seen), then keep the last 3 days for consolidation.",
+    "About 12 reviews and 6.2 minutes a day; 5 cards would fall under 90 % without another review, about 4 consolidation reviews at the end.",
     "On track: 93 % of the cards would be at 90 % recall on the day.",
 ];
 

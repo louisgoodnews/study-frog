@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label;
 
 /// Sends the composer text as the user. Blank text is refused before anything is queued.
 pub(in super::super) fn say(state: &mut State) -> Vec<Effect> {
@@ -7,11 +8,13 @@ pub(in super::super) fn say(state: &mut State) -> Vec<Effect> {
     }
     let text = state.classroom.input.trim().to_owned();
     if is_blank(&text) {
-        state.classroom.error = Some("Type a question or comment first.".to_owned());
+        state.classroom.error =
+            Some(label(&state.lang, "ui-agent-classroom-need-say").into_owned());
         return Vec::new();
     }
     let outcome = turn_effect(state, |s, provider| {
-        let user = user_index(s).ok_or("This session has no user to speak for.")?;
+        let user = user_index(s)
+            .ok_or_else(|| label(&state.lang, "ui-agent-classroom-no-user-speak").into_owned())?;
         Ok(ClassroomEffect::Say {
             id: s.id,
             provider,
@@ -46,7 +49,7 @@ pub(crate) fn turn_effect(
         .classroom
         .session
         .as_ref()
-        .ok_or("Start a session first.")?;
+        .ok_or_else(|| label(&state.lang, "ui-agent-classroom-need-session").into_owned())?;
     build(session, chosen_provider(state)?)
 }
 

@@ -1,12 +1,12 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // tests may panic on failure
-//! Cropping and turning pictures: the pure edit, and the vault copy that keeps the original.
+//! Cropping, turning, and resizing pictures: the pure edit and the vault copy keeping the original.
 
 use std::fs;
 use std::io::Cursor;
 
 use image::{DynamicImage, ImageFormat, RgbaImage};
-use studyfrog_service::image_edit::{CropBox, EditOp, Turn, apply};
-use studyfrog_service::image_edit_vault::edit_picture;
+use studyfrog_service::image_edit::{CropBox, EditOp, MAX_PIXELS, Resample, Turn, apply};
+use studyfrog_service::image_edit_vault::{annotate_picture, edit_picture};
 use studyfrog_service::images::add_image;
 use studyfrog_service::session::open_vault;
 
@@ -26,6 +26,21 @@ fn size(bytes: &[u8]) -> (u32, u32) {
     (img.width(), img.height())
 }
 
+/// Shorthand `CropBox` constructor.
+fn crop(x: u32, y: u32, w: u32, h: u32) -> EditOp {
+    EditOp::Crop(CropBox { x, y, w, h })
+}
+
+/// Shorthand `Resize` constructor.
+fn resize(width: u32, height: u32, keep_aspect: bool, filter: Resample) -> EditOp {
+    EditOp::Resize {
+        width,
+        height,
+        keep_aspect,
+        filter,
+    }
+}
+
 #[test]
 fn rotation_swaps_the_sides_and_keeps_the_format() {
     let src = png(4, 2);
@@ -41,37 +56,12 @@ fn rotation_swaps_the_sides_and_keeps_the_format() {
 #[test]
 fn crop_keeps_the_rectangle_and_refuses_bad_ones() {
     let src = png(4, 3);
-    let rect = CropBox {
-        x: 1,
-        y: 1,
-        w: 2,
-        h: 2,
-    };
-    let cut = image::load_from_memory(&apply(&src, "png", EditOp::Crop(rect)).unwrap()).unwrap();
+    let cut = image::load_from_memory(&apply(&src, "png", crop(1, 1, 2, 2)).unwrap()).unwrap();
     assert_eq!((cut.width(), cut.height()), (2, 2));
     assert_eq!(cut.to_rgba8().get_pixel(0, 0).0, [1, 1, 0, 255]);
-
-    let past_edge = CropBox {
-        x: 3,
-        y: 0,
-        w: 2,
-        h: 1,
-    };
-    assert!(apply(&src, "png", EditOp::Crop(past_edge)).is_err());
-    let empty = CropBox {
-        x: 0,
-        y: 0,
-        w: 0,
-        h: 1,
-    };
-    assert!(apply(&src, "png", EditOp::Crop(empty)).is_err());
-    let wrapping = CropBox {
-        x: u32::MAX,
-        y: 0,
-        w: 2,
-        h: 1,
-    };
-    assert!(apply(&src, "png", EditOp::Crop(wrapping)).is_err());
+    assert!(apply(&src, "png", crop(3, 0, 2, 1)).is_err());
+    assert!(apply(&src, "png", crop(0, 0, 0, 1)).is_err());
+    assert!(apply(&src, "png", crop(u32::MAX, 0, 2, 1)).is_err());
 }
 
 #[test]
@@ -102,5 +92,37 @@ fn an_edit_is_saved_as_a_new_file_and_the_original_stays() {
 
     assert!(edit_picture(&session, "notes/map.png", EditOp::Rotate(Turn::Left)).is_err());
     assert!(edit_picture(&session, "assets/../secret.png", EditOp::Rotate(Turn::Left)).is_err());
+    assert!(
+        edit_picture(
+            &session,
+            "assets/..\\secret.png",
+            EditOp::Rotate(Turn::Left)
+        )
+        .is_err()
+    );
+    assert!(edit_picture(&session, "assets/C:secret.png", EditOp::Rotate(Turn::Left)).is_err());
+
+    let re_edited = edit_picture(&session, &edited, EditOp::Rotate(Turn::Half)).unwrap();
+    assert!(re_edited.starts_with("assets/map-edited-") && !re_edited.contains("-edited-edited-"));
+    let marked = annotate_picture(&session, &re_edited, &[]).unwrap();
+    let edited_marked = edit_picture(&session, &marked, EditOp::Rotate(Turn::Left)).unwrap();
+    assert!(edited_marked.starts_with("assets/map-edited-") && !edited_marked.contains("-marked-"));
     let _ = fs::remove_dir_all(&base);
+}
+
+#[test]
+fn resize_scales_exact_or_keeps_aspect_and_rejects_invalid_sizes() {
+    let exact = apply(&png(8, 4), "png", resize(4, 6, false, Resample::Lanczos3)).unwrap();
+    assert_eq!(size(&exact), (4, 6));
+
+    let fitted = apply(&png(8, 4), "png", resize(4, 4, true, Resample::Nearest)).unwrap();
+    assert_eq!(size(&fitted), (4, 2));
+
+    let thin = apply(&png(100, 1), "png", resize(10, 10, true, Resample::Nearest)).unwrap();
+    assert_eq!(size(&thin), (10, 1));
+
+    for (w, h) in [(0, 4), (4, 0), (5000, 5000)] {
+        assert!(u64::from(w) * u64::from(h) == 0 || u64::from(w) * u64::from(h) > MAX_PIXELS);
+        assert!(apply(&png(4, 4), "png", resize(w, h, false, Resample::Lanczos3)).is_err());
+    }
 }

@@ -3,6 +3,7 @@ use studyfrog_core::uid::Uid;
 use studyfrog_rehearsal::session::current_item;
 
 use crate::effect::{Effect, EffectReports};
+use crate::model::ui_language::label_args;
 use crate::run_state::{RunView, Scored};
 use crate::state::{Notice, NoticeKind, State};
 
@@ -47,7 +48,8 @@ pub fn answer_scored(state: &mut State, uid: Uid, result: Result<Scored, String>
             Vec::new()
         }
         Err(e) => {
-            set_error(state, format!("Could not compare your answer: {e}"));
+            let text = label_args(&state.lang, "ui-misc-run-compare-failed", &[("error", &e)]);
+            set_error(state, text);
             Vec::new()
         }
     }
@@ -57,10 +59,12 @@ pub fn answer_scored(state: &mut State, uid: Uid, result: Result<Scored, String>
 fn score_arrived(state: &mut State, uid: Uid, result: Result<Scored, String>) -> Vec<Effect> {
     let mut effects = Vec::new();
     if let Err(e) = &result {
-        set_error(
-            state,
-            format!("Could not compare an answer; it counts 0: {e}"),
+        let text = label_args(
+            &state.lang,
+            "ui-misc-run-exam-compare-failed",
+            &[("error", e)],
         );
+        set_error(state, text);
     }
     if let Some(run) = &mut state.rehearse.run {
         match result {
@@ -87,7 +91,8 @@ pub fn rerated(state: &mut State, uid: Uid, result: Result<(), String>) -> Vec<E
             vec![Effect::Reports(EffectReports::CheckAchievements)]
         }
         Err(e) => {
-            set_error(state, format!("Could not change the rating: {e}"));
+            let text = label_args(&state.lang, "ui-misc-run-rerate-failed", &[("error", &e)]);
+            set_error(state, text);
             Vec::new()
         }
     }
@@ -112,7 +117,14 @@ pub fn suggestion_arrived(
             r.format_suggestion = suggestion;
             r
         }),
-        Err(e) => set_error(state, format!("Could not read the format comparison: {e}")),
+        Err(e) => {
+            let text = label_args(
+                &state.lang,
+                "ui-misc-run-format-fit-failed",
+                &[("error", &e)],
+            );
+            set_error(state, text);
+        }
     }
     Vec::new()
 }

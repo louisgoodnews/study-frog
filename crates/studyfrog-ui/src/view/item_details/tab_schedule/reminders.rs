@@ -5,6 +5,7 @@ use crate::editor::Editor;
 use crate::msg::Msg;
 use crate::plan_msg::PlanMsg;
 use crate::session_form::REMINDER_CHOICES;
+use crate::view::image::placeholder;
 
 /// The Remind me choices for a due date: each one toggles its reminder time on or off.
 pub(super) fn reminders_section(
@@ -13,7 +14,7 @@ pub(super) fn reminders_section(
     session: &studyfrog_calendar::session::Session,
     out: &mut Vec<Msg>,
 ) {
-    ui.label("Remind me:");
+    ui.label(placeholder("ui-items-schedule-remind-me", &[]));
     ui.horizontal_wrapped(|ui| {
         for (mins, label) in REMINDER_CHOICES {
             let active = session.reminders.contains(&mins);

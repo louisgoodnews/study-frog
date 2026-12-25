@@ -5,6 +5,7 @@ use studyfrog_pdf::edit::{Properties, parse_page_ranges};
 use studyfrog_service::pdf_ops::SaveRequest;
 
 use crate::effect::Effect;
+use crate::model::ui_language::{label_args, label_count_args};
 use crate::pdf_arrange_edit::edit;
 use crate::pdf_arrange_plan::{added, start};
 use crate::pdf_arrange_run::{finished, saved_text};
@@ -116,18 +117,22 @@ pub(crate) fn apply(state: &mut State, msg: ArrangeMsg) -> Vec<Effect> {
         }
         ArrangeMsg::FileAdded(Ok(None)) => Vec::new(),
         ArrangeMsg::FileAdded(Err(e)) => {
-            finished(state, Err(format!("Could not use that file: {e}")))
+            let msg = label_args(&state.lang, "ui-pdf-arrange-file-failed", &[("error", &e)]);
+            finished(state, Err(msg))
         }
         ArrangeMsg::Saved(Ok(s)) => finished(state, Ok(saved_text(&s))),
         ArrangeMsg::Saved(Err(e)) => finished(state, Err(e)),
-        ArrangeMsg::Splitted(Ok(names)) => finished(
-            state,
-            Ok(format!(
-                "Wrote {} files: {}.",
+        ArrangeMsg::Splitted(Ok(names)) => {
+            let joined = names.join(", ");
+            let msg = label_count_args(
+                &state.lang,
+                "ui-pdf-arrange-splitted",
+                "n",
                 names.len(),
-                names.join(", ")
-            )),
-        ),
+                &[("names", &joined)],
+            );
+            finished(state, Ok(msg))
+        }
         ArrangeMsg::Splitted(Err(e)) => finished(state, Err(e)),
         other => {
             let next = edit(current.clone(), &other, view).or(Some(current));

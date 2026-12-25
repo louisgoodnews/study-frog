@@ -4,6 +4,7 @@ use crate::msg::MsgBrowse;
 
 use crate::effect::Effect;
 use crate::library_bulk::LibraryEffect;
+use crate::model::ui_language::{label, label_args};
 use crate::recall_types::{RecallEffect, RecallMsg};
 use crate::state::{Notice, NoticeKind, State};
 
@@ -15,6 +16,12 @@ pub fn effect(e: RecallEffect) -> Effect {
 /// Shows a notice of the given kind with the text.
 pub(crate) fn notice(state: &mut State, kind: NoticeKind, text: String) {
     state.notice = Some(Notice { kind, text });
+}
+
+/// Shows an error notice formatted from a catalogue key with an `error` argument.
+fn fail_err(state: &mut State, key: &str, e: &str) {
+    let msg = label_args(&state.lang, key, &[("error", e)]);
+    notice(state, NoticeKind::Error, msg);
 }
 
 /// Handle one message.
@@ -85,16 +92,18 @@ fn synced(
             state.vault = Some(done.info);
             state.library.undo = Some(done.undo);
             state.library.stale = true;
-            let text = format!(
-                "Synced the inline cards: {} new, {} updated. Undo is in the Library.",
-                done.created, done.updated
+            let (created, updated) = (done.created.to_string(), done.updated.to_string());
+            let text = label_args(
+                &state.lang,
+                "ui-editor-extract-synced-undo",
+                &[("created", &created), ("updated", &updated)],
             );
             notice(state, NoticeKind::Info, text);
             crate::browse::reload(&state.browser.selection)
         }
         Err(e) => {
             state.recall.extract.error = Some(e.clone());
-            notice(state, NoticeKind::Error, format!("Could not sync: {e}"));
+            fail_err(state, "ui-editor-extract-sync-failed", &e);
             Vec::new()
         }
     }
@@ -103,7 +112,7 @@ fn synced(
 /// Starts creating an image-occlusion card in the folder for the image, or shows an error when no stack is chosen.
 fn occlusion_card(state: &mut State, folder: String, image: String) -> Vec<Effect> {
     if folder.is_empty() {
-        let text = "Choose the stack for it first (Stack, above).".to_owned();
+        let text = label(&state.lang, "ui-editor-occlusion-need-stack").into_owned();
         notice(state, NoticeKind::Error, text);
         return Vec::new();
     }
@@ -125,17 +134,17 @@ fn occlusion_made(state: &mut State, r: Made) -> Vec<Effect> {
         Ok(made) => {
             let (info, created) = *made;
             state.vault = Some(info);
-            let text = format!("Made {}: draw its masks on the picture.", created.title);
+            let text = label_args(
+                &state.lang,
+                "ui-editor-occlusion-made",
+                &[("title", &created.title)],
+            );
             notice(state, NoticeKind::Info, text);
             if let Some(uid) = created.uid {
                 state.replay = Some(Box::new(crate::msg::Msg::Browse(MsgBrowse::OpenItem(uid))));
             }
         }
-        Err(e) => notice(
-            state,
-            NoticeKind::Error,
-            format!("Could not make the card: {e}"),
-        ),
+        Err(e) => fail_err(state, "ui-editor-occlusion-make-failed", &e),
     }
     Vec::new()
 }

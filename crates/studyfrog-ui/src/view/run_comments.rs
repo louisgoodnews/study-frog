@@ -4,19 +4,22 @@ use eframe::egui::{self, RichText};
 use studyfrog_core::comment::ItemComment;
 use studyfrog_rehearsal::session::current_item;
 
+use crate::model::ui_language::LangState;
 use crate::msg::Msg;
 use crate::rehearsal_edit::RehearsalEditMsg;
 use crate::run_state::RunView;
 use crate::state::State;
 use crate::theme::palette_of;
+use crate::view::help::tr_lang;
 use crate::view::kit;
 
 /// Draw the expandable comments drawer below the active card.
-pub fn draw(_state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub fn draw(state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some(uid) = current_item(&run.session) else {
         return;
     };
     let pal = palette_of(ui);
+    let lang = &state.lang;
     let comments: &[ItemComment] = run
         .content
         .get(&uid)
@@ -25,12 +28,12 @@ pub fn draw(_state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>
 
     kit::card(ui, |ui| {
         ui.horizontal(|ui| {
-            ui.label(RichText::new("Card Comments").strong());
+            ui.label(RichText::new(tr_lang(lang, "ui-misc-comments-title")).strong());
             kit::pill(ui, &format!("{}", comments.len()), pal.accent);
             ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                 if ui
-                    .small_button("Close (C)")
-                    .on_hover_text("Closes this (C).")
+                    .small_button(tr_lang(lang, "ui-misc-comments-close"))
+                    .on_hover_text(tr_lang(lang, "ui-misc-comments-close-hint"))
                     .clicked()
                 {
                     out.push(Msg::RehearsalEdit(RehearsalEditMsg::ToggleComments));
@@ -43,7 +46,7 @@ pub fn draw(_state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>
         ui.add_space(4.0);
 
         if comments.is_empty() {
-            ui.weak("No comments on this card yet.");
+            ui.weak(tr_lang(lang, "ui-misc-comments-empty"));
         } else {
             for c in comments {
                 comment_row(c, ui);
@@ -52,7 +55,7 @@ pub fn draw(_state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>
         }
 
         ui.add_space(6.0);
-        new_comment_box(run, uid, ui, out);
+        new_comment_box(run, lang, uid, ui, out);
     });
 }
 
@@ -82,6 +85,7 @@ fn format_time(ts: i64) -> String {
 /// Draws the field for a reflection on the item, submitting it on Enter or with the Add button.
 fn new_comment_box(
     run: &RunView,
+    lang: &LangState,
     uid: studyfrog_core::uid::Uid,
     ui: &mut egui::Ui,
     out: &mut Vec<Msg>,
@@ -89,7 +93,7 @@ fn new_comment_box(
     let mut draft = run.comment_draft.clone();
     ui.horizontal(|ui| {
         let field = egui::TextEdit::singleline(&mut draft)
-            .hint_text("Add reflection or note… (Enter)")
+            .hint_text(tr_lang(lang, "ui-misc-comments-hint"))
             .desired_width(ui.available_width() - 65.0);
         let resp = ui.add(field);
         if resp.changed() {
@@ -100,8 +104,11 @@ fn new_comment_box(
         let can_submit = !draft.trim().is_empty();
         let enter_pressed = resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
         let add_clicked = ui
-            .add_enabled(can_submit, egui::Button::new("Add"))
-            .on_hover_text("Adds this comment.")
+            .add_enabled(
+                can_submit,
+                egui::Button::new(tr_lang(lang, "ui-misc-comments-add")),
+            )
+            .on_hover_text(tr_lang(lang, "ui-misc-comments-add-hint"))
             .clicked();
 
         if can_submit && (enter_pressed || add_clicked) {

@@ -5,16 +5,16 @@ use std::path::Path;
 use std::rc::Rc;
 
 use eframe::egui::{self, Id, load::SizedTexture};
-use studyfrog_i18n::{Catalogue, t_args};
-
-use studyfrog_service::image_edit::{EditOp, Turn};
+use studyfrog_i18n::{Catalogue, t, t_args};
 
 use crate::images::image_uri;
 use crate::model::ui_language::LangState;
-use crate::msg::{Msg, MsgImport};
 use crate::picture_budget::texture_bytes;
 use crate::picture_card;
 use crate::picture_load::{self, Picture};
+
+mod menu;
+pub use menu::{picture_menu, picture_pixels, rotate_keys};
 
 thread_local! {
     /// The catalogue of the frame being drawn, for the placeholder texts; `None` until one is built.
@@ -42,14 +42,29 @@ pub fn set_catalogue(lang: &LangState) {
     CATALOGUE.with(|c| *c.borrow_mut() = built);
 }
 
-/// The placeholder text `key` with its named arguments, from the catalogue of the frame; the key itself
-/// before a catalogue is built.
+/// Identity of the active frame catalogue (`0` when none is set).
+pub(crate) fn catalogue_id() -> usize {
+    CATALOGUE.with(|c| c.borrow().as_ref().map_or(0, |rc| Rc::as_ptr(rc) as usize))
+}
+
+/// Runs `f` with the active frame catalogue if set.
+pub(crate) fn with_catalogue<R>(f: impl FnOnce(&Catalogue) -> R) -> Option<R> {
+    CATALOGUE.with(|c| c.borrow().as_ref().map(|rc| f(rc)))
+}
+
+/// The placeholder text `key` with its named arguments, from the catalogue of the frame; English fallback before sync.
 pub fn placeholder(key: &str, pairs: &[(&str, &str)]) -> String {
-    let catalogue = CATALOGUE.with(|c| c.borrow().clone());
-    match catalogue {
-        Some(catalogue) => t_args(&catalogue, key, pairs),
-        None => key.to_owned(),
+    if let Some(s) = with_catalogue(|c| {
+        if pairs.is_empty() {
+            t(c, key).into_owned()
+        } else {
+            t_args(c, key, pairs)
+        }
+    }) {
+        return s;
     }
+    crate::model::ui_language::with_english(|c| t_args(c, key, pairs))
+        .unwrap_or_else(|| key.to_owned())
 }
 
 /// The picture at `file` under `uri` as the card shows it: a texture that is ready and fits the budget of the
@@ -75,10 +90,13 @@ pub(crate) fn root_and_uri(root: Option<&str>, path: &str) -> Option<(String, St
     Some((root.to_owned(), uri))
 }
 
-/// The picture at `path` (relative to the vault), or its description when it cannot be shown. egui's
-/// own image widget prints a warning sign when loading fails, and the bundled fonts have no glyph for
-/// it, so the loading is handled here.
-///
+/// Returns `true` when `path` is a valid vault picture under the open vault root.
+pub fn is_vault_picture(ui: &egui::Ui, path: &str) -> bool {
+    let root = ui.ctx().data(|d| d.get_temp::<String>(root_key()));
+    root_and_uri(root.as_deref(), path).is_some()
+}
+
+/// The picture at `path` (relative to the vault), or its description when it cannot be shown.
 /// The response is returned so that the caller can attach a menu; a shown picture senses clicks for that.
 pub fn draw_image(ui: &mut egui::Ui, alt: &str, path: &str) -> egui::Response {
     let root = ui.ctx().data(|d| d.get_temp::<String>(root_key()));
@@ -98,29 +116,6 @@ pub fn draw_image(ui: &mut egui::Ui, alt: &str, path: &str) -> egui::Response {
         }
         Picture::Loading => ui.weak(placeholder("picture-loading", &[("name", name)])),
         Picture::Failed => ui.weak(placeholder("picture-failed", &[("name", name)])),
-    }
-}
-
-/// The right-click menu of a vault picture: each turn queues a turned copy of it (EPIC-094 slice 1), and
-/// crop starts the crop mode on it (slice 2).
-pub fn picture_menu(ui: &mut egui::Ui, path: &str, out: &mut Vec<Msg>) {
-    for (turn, key) in [
-        (Turn::Right, "picture-rotate-right"),
-        (Turn::Left, "picture-rotate-left"),
-    ] {
-        let hint = placeholder(&format!("{key}-hint"), &[]);
-        if ui.button(placeholder(key, &[])).on_hover_text(hint).clicked() {
-            out.push(Msg::Import(MsgImport::EditPicture(
-                path.to_owned(),
-                EditOp::Rotate(turn),
-            )));
-            ui.close();
-        }
-    }
-    let hint = placeholder("picture-crop-hint", &[]);
-    if ui.button(placeholder("picture-crop", &[])).on_hover_text(hint).clicked() {
-        out.push(Msg::Import(MsgImport::CropStart(path.to_owned())));
-        ui.close();
     }
 }
 

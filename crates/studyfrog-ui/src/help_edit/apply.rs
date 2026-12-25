@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// Applies a message about writing pages to the state and returns its effects.
 pub(crate) fn apply(state: &mut State, msg: HelpMsg) -> Vec<Effect> {
@@ -35,7 +36,7 @@ pub(in super::super) fn start(state: &mut State, edit: PageEdit) {
     if state.vault.is_none() {
         state.notice = Some(Notice {
             kind: NoticeKind::Error,
-            text: "Open a vault first: your own help pages are kept in it.".to_owned(),
+            text: label(&state.lang, "ui-misc-help-need-vault").into_owned(),
         });
         return;
     }
@@ -45,7 +46,8 @@ pub(in super::super) fn start(state: &mut State, edit: PageEdit) {
 
 /// Creates a new user help page with a free name and starts editing it.
 pub(in super::super) fn new_page(state: &mut State) -> Vec<Effect> {
-    let name = free_name("My page", &state.help.user);
+    let default_name = label(&state.lang, "ui-misc-help-default-page-name");
+    let name = free_name(default_name.as_ref(), &state.help.user);
     let text = format!(
         "# {name}
 
@@ -66,8 +68,10 @@ pub(in super::super) fn copy_page(state: &mut State) -> Vec<Effect> {
     let Some(text) = text_of(&state.help, &page).map(str::to_owned) else {
         return Vec::new();
     };
-    let title = title_of(&text, "Page").to_owned();
-    let name = free_name(&format!("{title} (my copy)"), &state.help.user);
+    let fallback = label(&state.lang, "ui-misc-help-fallback-title");
+    let title = title_of(&text, fallback.as_ref()).to_owned();
+    let copy_label = label_args(&state.lang, "ui-misc-help-copy-name", &[("title", &title)]);
+    let name = free_name(&copy_label, &state.help.user);
     let edit = PageEdit {
         name,
         text,

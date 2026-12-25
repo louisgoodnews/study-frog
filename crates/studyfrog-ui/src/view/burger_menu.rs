@@ -6,6 +6,7 @@ use eframe::egui::{self, Pos2, RichText, Sense, vec2};
 use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
+use crate::view::help::tr_lang;
 use crate::view::kit;
 
 mod screens;
@@ -62,7 +63,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 is_open = !is_open;
                 ui.data_mut(|d| d.insert_temp(popup_id, is_open));
             }
-            resp.on_hover_text("Navigation menu (Alt+M)");
+            resp.on_hover_text(tr_lang(&state.lang, "ui-misc-burger-hint"));
         });
 
     if !is_open {
@@ -82,10 +83,12 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 .show(ui, |ui| {
                     ui.set_width(280.0);
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new("Quick Navigation").strong());
+                        ui.label(
+                            RichText::new(tr_lang(&state.lang, "ui-misc-burger-title")).strong(),
+                        );
                         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-                            if kit::quiet_button(ui, "×")
-                                .on_hover_text("Closes this.")
+                            if kit::quiet_button(ui, &tr_lang(&state.lang, "ui-misc-close-glyph"))
+                                .on_hover_text(tr_lang(&state.lang, "ui-misc-close-hint"))
                                 .clicked()
                             {
                                 is_open = false;
@@ -98,8 +101,10 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                     egui::ScrollArea::vertical()
                         .max_height(340.0)
                         .show(ui, |ui| {
-                            for &(screen, title, desc) in SCREENS {
+                            for &(screen, title_key, desc_key) in SCREENS {
                                 let active = state.screen == screen;
+                                let title = tr_lang(&state.lang, title_key);
+                                let desc = tr_lang(&state.lang, desc_key);
                                 let mut text = RichText::new(title).strong();
                                 if active {
                                     text = text.color(pal.accent);

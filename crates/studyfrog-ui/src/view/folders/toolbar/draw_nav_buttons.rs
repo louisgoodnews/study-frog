@@ -1,21 +1,40 @@
 use super::*;
+use crate::model::ui_language::{LangState, label, label_args};
+
+#[path = "draw_view_sort.rs"]
+mod draw_view_sort;
+pub(in super::super) use draw_view_sort::{draw_sort_combo, draw_view_switcher};
 
 /// Draws the back, forward and up buttons of the folder navigation, each enabled only when it has somewhere to go.
-pub(in super::super) fn draw_nav_buttons(f: &crate::folders_types::FoldersState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn draw_nav_buttons(
+    lang: &LangState,
+    f: &crate::folders_types::FoldersState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let back = ui
         .add_enabled(!f.nav_back.is_empty(), egui::Button::new("<"))
-        .on_hover_text("Go back to previous folder.");
-    back.clone()
-        .widget_info(|| WidgetInfo::labeled(Role::Button, !f.nav_back.is_empty(), "Folder back"));
+        .on_hover_text(label(lang, "folders-nav-back-hint").into_owned());
+    back.clone().widget_info(|| {
+        WidgetInfo::labeled(
+            Role::Button,
+            !f.nav_back.is_empty(),
+            label(lang, "folders-nav-back-a11y").into_owned(),
+        )
+    });
     if back.clicked() {
         out.push(Msg::Folders(FoldersMsg::Browse(BrowseMsg::NavBack)));
     }
 
     let fwd = ui
         .add_enabled(!f.nav_forward.is_empty(), egui::Button::new(">"))
-        .on_hover_text("Go forward to next folder.");
+        .on_hover_text(label(lang, "folders-nav-forward-hint").into_owned());
     fwd.clone().widget_info(|| {
-        WidgetInfo::labeled(Role::Button, !f.nav_forward.is_empty(), "Folder forward")
+        WidgetInfo::labeled(
+            Role::Button,
+            !f.nav_forward.is_empty(),
+            label(lang, "folders-nav-forward-a11y").into_owned(),
+        )
     });
     if fwd.clicked() {
         out.push(Msg::Folders(FoldersMsg::Browse(BrowseMsg::NavForward)));
@@ -23,81 +42,51 @@ pub(in super::super) fn draw_nav_buttons(f: &crate::folders_types::FoldersState,
 
     let up = ui
         .add_enabled(!f.current_dir.is_empty(), egui::Button::new("^"))
-        .on_hover_text("Go up to parent folder.");
-    up.clone()
-        .widget_info(|| WidgetInfo::labeled(Role::Button, !f.current_dir.is_empty(), "Folder up"));
+        .on_hover_text(label(lang, "folders-nav-up-hint").into_owned());
+    up.clone().widget_info(|| {
+        WidgetInfo::labeled(
+            Role::Button,
+            !f.current_dir.is_empty(),
+            label(lang, "folders-nav-up-a11y").into_owned(),
+        )
+    });
     if up.clicked() {
         out.push(Msg::Folders(FoldersMsg::Browse(BrowseMsg::NavUp)));
     }
 }
 
 /// Draws the breadcrumb buttons of the current folder path, each opening its folder.
-pub(in super::super) fn draw_breadcrumbs(current_dir: &str, weak: egui::Color32, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn draw_breadcrumbs(
+    lang: &LangState,
+    current_dir: &str,
+    weak: egui::Color32,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let crumbs = breadcrumbs(current_dir);
-    for (idx, (label, path)) in crumbs.iter().enumerate() {
+    let sep = "/";
+    for (idx, (crumb_label, path)) in crumbs.iter().enumerate() {
         if idx > 0 {
-            ui.label(RichText::new("/").color(weak));
+            ui.label(RichText::new(sep).color(weak));
         }
         let active = idx + 1 == crumbs.len();
-        let btn = ui
-            .selectable_label(active, label)
-            .on_hover_text(if path.is_empty() {
-                "Go to vault root."
-            } else {
-                path.as_str()
-            });
-        btn.clone()
-            .widget_info(|| WidgetInfo::labeled(Role::Button, true, format!("Path {label}")));
+        let hint = if path.is_empty() {
+            label(lang, "folders-breadcrumb-root-hint").into_owned()
+        } else {
+            path.clone()
+        };
+        let btn = ui.selectable_label(active, crumb_label).on_hover_text(hint);
+        btn.clone().widget_info(|| {
+            WidgetInfo::labeled(
+                Role::Button,
+                true,
+                label_args(lang, "folders-breadcrumb-a11y", &[("name", crumb_label)]),
+            )
+        });
         if btn.clicked() {
             out.push(Msg::Folders(FoldersMsg::Browse(BrowseMsg::OpenDir(
                 path.clone(),
             ))));
         }
     }
-}
-
-/// Draws the buttons that switch the folder view between grid, list and tree.
-pub(in super::super) fn draw_view_switcher(mode: FoldersViewMode, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    for (m, label, name) in [
-        (FoldersViewMode::Grid, "Grid", "Grid view"),
-        (FoldersViewMode::List, "List", "List view"),
-        (FoldersViewMode::Tree, "Tree", "Tree view"),
-    ] {
-        let btn = ui
-            .selectable_label(mode == m, label)
-            .on_hover_text(format!("Switch to {name}."));
-        btn.clone()
-            .widget_info(|| WidgetInfo::labeled(Role::Button, true, name));
-        if btn.clicked() {
-            out.push(Msg::Folders(FoldersMsg::Browse(BrowseMsg::SetViewMode(m))));
-        }
-    }
-}
-
-/// Draws the drop-down that picks the folder sort order.
-pub(in super::super) fn draw_sort_combo(sort: SortOrder, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let combo = ComboBox::from_id_salt("folders-sort")
-        .selected_text(sort_label(sort))
-        .show_ui(ui, |ui| {
-            for order in [
-                SortOrder::NameAsc,
-                SortOrder::NameDesc,
-                SortOrder::MtimeDesc,
-                SortOrder::MtimeAsc,
-                SortOrder::KindAsc,
-                SortOrder::KindDesc,
-                SortOrder::SizeDesc,
-                SortOrder::SizeAsc,
-            ] {
-                if ui
-                    .selectable_label(sort == order, sort_label(order))
-                    .clicked()
-                {
-                    out.push(Msg::Folders(FoldersMsg::SetSort(order)));
-                }
-            }
-        });
-    combo
-        .response
-        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Sort order"));
 }

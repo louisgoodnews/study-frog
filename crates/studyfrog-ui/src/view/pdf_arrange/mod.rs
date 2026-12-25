@@ -6,6 +6,7 @@ mod form;
 
 use eframe::egui::{self, ScrollArea};
 
+use crate::model::ui_language::{LangState, label};
 use crate::msg::Msg;
 use crate::pdf_arrange_types::{Arrange, ArrangeMsg};
 use crate::pdf_types::{PdfMsg, PdfView};
@@ -20,10 +21,10 @@ fn send(out: &mut Vec<Msg>, m: ArrangeMsg) {
 }
 
 /// Draw the rearranging page of the PDF screen.
-pub fn draw(view: &PdfView, a: &Arrange, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.heading("Arrange pages into a new file");
-    ui.weak("The original is never changed. Turn, move or drop pages, add another PDF, then save under a new name.");
-    actions(a, ui, out);
+pub fn draw(view: &PdfView, a: &Arrange, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    ui.heading(label(lang, "ui-pdf-arrange-heading"));
+    ui.weak(label(lang, "ui-pdf-arrange-intro"));
+    actions(a, lang, ui, out);
     ScrollArea::vertical()
         .id_salt("pdf-arrange-scroll")
         .show(ui, |ui| {
@@ -33,6 +34,6 @@ pub fn draw(view: &PdfView, a: &Arrange, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
                 }
             });
             ui.separator();
-            form(a, ui, out);
+            form(a, lang, ui, out);
         });
 }

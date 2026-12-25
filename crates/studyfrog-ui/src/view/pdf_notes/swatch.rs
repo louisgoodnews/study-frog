@@ -18,7 +18,12 @@ pub(super) fn swatch(ui: &mut egui::Ui, name: &str, selected: bool) -> egui::Res
     ui.painter()
         .rect_stroke(rect.shrink(1.0), 5.0, stroke, egui::StrokeKind::Inside);
     response.widget_info(|| {
-        egui::WidgetInfo::selected(egui::Role::Button, true, selected, format!("Colour {name}"))
+        egui::WidgetInfo::selected(
+            egui::Role::Button,
+            true,
+            selected,
+            crate::view::help::tr_args("ui-pdf-notes-colour-a11y", &[("name", name)]),
+        )
     });
     response.on_hover_text(name)
 }

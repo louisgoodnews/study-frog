@@ -1,9 +1,13 @@
 //! The review of converted handwriting: open, edit, save, cancel. Pure; the write happens on the worker. Works on the
 //! state in place.
 
+#[path = "review_select.rs"]
+mod review_select;
+
 use studyfrog_slm::recogniser::RecogniseError;
 
 use crate::effect::Effect;
+use crate::model::ui_language::{label, label_args};
 use crate::pdf_types::PdfEffect;
 use crate::pdf_ui::fail;
 use crate::pdf_ui::review_types::{Reading, Review, ReviewJob, ReviewMade, ReviewMsg, reading_of};
@@ -17,7 +21,8 @@ fn open(state: &mut State) -> Vec<Effect> {
     };
     let page = view.page;
     if !view.ink.iter().any(|s| s.page == page) {
-        return fail(state, "This page has no handwriting to convert.".to_owned());
+        let msg = label(&state.lang, "ui-pdf-review-no-ink").into_owned();
+        return fail(state, msg);
     }
     let strokes = view.ink.clone();
     if let Some(v) = state.pdf.as_mut() {
@@ -26,22 +31,24 @@ fn open(state: &mut State) -> Vec<Effect> {
             text: String::new(),
             busy: false,
             reading: Reading::Busy,
+            recogniser: None,
         });
     }
     vec![Effect::Pdf(PdfEffect::Recognise { page, strokes })]
 }
 
-/// Shows the outcome of reading the page. The read text fills the review only when nothing is typed yet, so the
-/// person's text is never replaced. A missing or unapproved model is said, and the text is typed by hand (DEC-0090).
-fn recognised(state: &mut State, result: Result<String, RecogniseError>) -> Vec<Effect> {
+/// Shows the outcome of reading the page or selection. The read text fills the review only when nothing is typed yet,
+/// so the person's text is never replaced. A missing or unapproved model is said, and the text is typed by hand (DEC-0090).
+fn recognised(state: &mut State, result: Result<(String, String), RecogniseError>) -> Vec<Effect> {
     let Some(r) = state.pdf.as_mut().and_then(|v| v.review.as_mut()) else {
         return Vec::new();
     };
     r.reading = match result {
-        Ok(text) if text.trim().is_empty() => Reading::Blank,
+        Ok((text, _)) if text.trim().is_empty() => Reading::Blank,
         Ok(_) if !r.text.trim().is_empty() => Reading::Kept,
-        Ok(text) => {
+        Ok((text, name)) => {
             r.text = text;
+            r.recogniser = Some(name);
             Reading::Read
         }
         Err(e) => reading_of(&e),
@@ -66,16 +73,19 @@ fn save(state: &mut State) -> Vec<Effect> {
         return Vec::new();
     };
     if view.extract.folder.is_empty() {
-        return fail(state, "Choose the stack it goes into.".to_owned());
+        let msg = label(&state.lang, "ui-pdf-review-need-stack").into_owned();
+        return fail(state, msg);
     }
     if review.text.trim().is_empty() {
-        return fail(state, "Type the text of the handwriting first.".to_owned());
+        let msg = label(&state.lang, "ui-pdf-review-need-text").into_owned();
+        return fail(state, msg);
     }
     let job = ReviewJob {
         path: view.path.clone(),
         page: review.page,
         text: review.text,
         folder: view.extract.folder.clone(),
+        recogniser: review.recogniser,
     };
     if let Some(r) = state.pdf.as_mut().and_then(|v| v.review.as_mut()) {
         r.busy = true;
@@ -97,7 +107,7 @@ fn saved(state: &mut State, result: ReviewMade) -> Vec<Effect> {
             state.vault = Some(info);
             state.notice = Some(Notice {
                 kind: NoticeKind::Info,
-                text: format!("Made {made}."),
+                text: label_args(&state.lang, "ui-pdf-made-item", &[("title", &made)]),
             });
             vec![crate::pdf_extract_ui::ask_sourced(&path)]
         }
@@ -105,12 +115,8 @@ fn saved(state: &mut State, result: ReviewMade) -> Vec<Effect> {
             if let Some(r) = state.pdf.as_mut().and_then(|v| v.review.as_mut()) {
                 r.busy = false;
             }
-            fail(
-                state,
-                format!(
-                    "The note could not be saved: {e}. Your text is kept; press Save to try again."
-                ),
-            )
+            let msg = label_args(&state.lang, "ui-pdf-review-save-failed", &[("error", &e)]);
+            fail(state, msg)
         }
     }
 }
@@ -127,6 +133,7 @@ fn cancel(state: &mut State) -> Vec<Effect> {
 pub(crate) fn apply(state: &mut State, msg: ReviewMsg) -> Vec<Effect> {
     match msg {
         ReviewMsg::Open => open(state),
+        ReviewMsg::OpenSelection => review_select::open_selection(state),
         ReviewMsg::Text(t) => text(state, t),
         ReviewMsg::Save => save(state),
         ReviewMsg::Cancel => cancel(state),

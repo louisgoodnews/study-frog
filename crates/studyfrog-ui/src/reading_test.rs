@@ -7,6 +7,7 @@ use studyfrog_core::settings::{AnswerEngine, AppSettings};
 use studyfrog_rehearsal::reading::{DEFAULT_WPM, measured_wpm, word_count};
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::state::{Notice, NoticeKind, State};
 
 /// The text to read: standard placeholder text, so nothing in it has to be understood or recalled.
@@ -93,16 +94,22 @@ pub fn update(state: &mut State, msg: ReadingTestMsg) -> Vec<Effect> {
             let wpm = measured_wpm(word_count(TEXT), ms);
             phase(state, TestPhase::Result(wpm))
         }
-        (ReadingTestMsg::Save, TestPhase::Result(Some(w))) => store(
-            state,
-            Some(w),
-            format!("Reading speed saved: {w} words per minute."),
-        ),
-        (ReadingTestMsg::Reset, _) => store(
-            state,
-            None,
-            format!("Reading speed reset to the default of {DEFAULT_WPM} words per minute."),
-        ),
+        (ReadingTestMsg::Save, TestPhase::Result(Some(w))) => {
+            let text = label_args(
+                &state.lang,
+                "ui-settings-reading-saved",
+                &[("wpm", &w.to_string())],
+            );
+            store(state, Some(w), text)
+        }
+        (ReadingTestMsg::Reset, _) => {
+            let text = label_args(
+                &state.lang,
+                "ui-settings-reading-reset-done",
+                &[("wpm", &DEFAULT_WPM.to_string())],
+            );
+            store(state, None, text)
+        }
         (ReadingTestMsg::Discard, _) => phase(state, TestPhase::Idle),
         _ => Vec::new(),
     }

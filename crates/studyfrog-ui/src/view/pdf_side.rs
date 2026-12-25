@@ -4,6 +4,7 @@ use eframe::egui::{self, ScrollArea, Sense, Vec2};
 
 use studyfrog_store::overview::StackRow;
 
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::msg::Msg;
 use crate::pdf_types::{PageKey, PdfMsg, PdfView, Side, THUMB_SCALE_MILLI};
 use crate::view::pdf_page::{mark_used, picture_for, texture};
@@ -13,10 +14,10 @@ use crate::view::{home_hero, pdf_extract, pdf_notes};
 const THUMB_WIDTH: f32 = 120.0;
 
 /// Draws the document outline, indenting each entry by its level, and goes to the page of the entry that is clicked.
-fn outline(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+fn outline(view: &PdfView, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some(info) = &view.info else { return };
     if info.outline.is_empty() {
-        ui.weak("This PDF has no outline.");
+        ui.weak(label(lang, "ui-pdf-side-no-outline"));
         return;
     }
     for entry in &info.outline {
@@ -26,7 +27,7 @@ fn outline(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             let button = egui::Button::selectable(here, &entry.title);
             if ui
                 .add(button)
-                .on_hover_text("Goes to this part of the document.")
+                .on_hover_text(label(lang, "ui-pdf-side-outline-hint"))
                 .clicked()
                 && let Some(page) = entry.page
             {
@@ -37,7 +38,7 @@ fn outline(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 }
 
 /// Draws the thumbnail of one page, requesting its picture when it is missing, and outlines the current page.
-fn thumbnail(view: &PdfView, page: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+fn thumbnail(view: &PdfView, page: usize, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let size = view
         .info
         .as_ref()
@@ -71,9 +72,14 @@ fn thumbnail(view: &PdfView, page: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>)
             egui::StrokeKind::Outside,
         );
     }
-    ui.label(format!("{}", page + 1));
+    let page_num = (page + 1).to_string();
+    ui.label(&page_num);
     if response
-        .on_hover_text(format!("Page {}", page + 1))
+        .on_hover_text(label_args(
+            lang,
+            "ui-pdf-preview-page-num",
+            &[("page", &page_num)],
+        ))
         .clicked()
     {
         out.push(Msg::Pdf(PdfMsg::GoTo(page)));
@@ -81,20 +87,26 @@ fn thumbnail(view: &PdfView, page: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>)
 }
 
 /// Draw the panel that `view.side` names, inside a redesign card (EPIC-073, STORY-0235).
-pub fn draw(view: &PdfView, stacks: &[StackRow], ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub fn draw(
+    view: &PdfView,
+    stacks: &[StackRow],
+    lang: &LangState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     ScrollArea::vertical()
         .id_salt("pdf-side-scroll")
         .show(ui, |ui| {
             home_hero::card(ui, |ui| match view.side {
-                Side::Outline => outline(view, ui, out),
+                Side::Outline => outline(view, lang, ui, out),
                 Side::Pages => {
                     let pages = view.info.as_ref().map_or(0, |i| i.page_count);
                     for page in 0..pages {
-                        thumbnail(view, page, ui, out);
+                        thumbnail(view, page, lang, ui, out);
                     }
                 }
-                Side::Notes => pdf_notes::list(view, ui, out),
-                Side::Extract => pdf_extract::draw(view, stacks, ui, out),
+                Side::Notes => pdf_notes::list(view, lang, ui, out),
+                Side::Extract => pdf_extract::draw(view, stacks, lang, ui, out),
                 Side::Closed => {}
             });
         });

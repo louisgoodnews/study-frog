@@ -24,7 +24,7 @@ import sys
 from catalogue import ftl_files, message_keys, rel, sources
 
 MAX_FTL_LINES = 300
-STRICT_MISSING = False  # Becomes True when the localization stories close (EPIC-087).
+STRICT_MISSING = True  # Becomes True when the localization stories close (EPIC-087).
 
 
 def check(langs: list, files: list | None = None) -> tuple:

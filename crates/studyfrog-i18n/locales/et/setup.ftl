@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Näidatakse kulunud aega. Sessioon jätkub kuni vii
 setup-pacing-countdown-note = Sessioon lõpeb ise, kui aeg on täis; ekraanil olev üksus loetakse siis vastamata jäetuks.
 setup-pacing-minutes = { $minutes } min
 setup-pacing-minutes-field = Loendamise minutid (1–180)
+setup-pacing-countdown-of = { $time } loendus

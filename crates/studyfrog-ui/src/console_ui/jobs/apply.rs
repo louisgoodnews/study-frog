@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::help::{tr, tr_args};
 
 /// Applies one message to the jobs editor's state and returns the effects the executor must run next.
 pub(in super::super) fn apply(e: &mut JobsEditor, m: JobsMsg) -> Vec<JobsEffect> {
@@ -16,7 +17,9 @@ pub(in super::super) fn apply(e: &mut JobsEditor, m: JobsMsg) -> Vec<JobsEffect>
                 return vec![JobsEffect::History(e.rows[i].name.clone())];
             }
         }
-        JobsMsg::Loaded(Err(why)) => e.notice = Some(format!("Could not read the jobs: {why}")),
+        JobsMsg::Loaded(Err(why)) => {
+            e.notice = Some(tr_args("ui-misc-jobs-load-failed", &[("error", &why)]))
+        }
         JobsMsg::Select(i) => {
             if i < e.rows.len() {
                 e.selected = Some(i);
@@ -49,10 +52,12 @@ pub(in super::super) fn apply(e: &mut JobsEditor, m: JobsMsg) -> Vec<JobsEffect>
         }
         JobsMsg::Saved(Ok(())) => {
             e.dirty = false;
-            e.notice = Some("Saved. The new settings apply from the next run.".into());
+            e.notice = Some(tr("ui-misc-jobs-saved"));
             return vec![JobsEffect::Load];
         }
-        JobsMsg::Saved(Err(why)) => e.notice = Some(format!("Not saved: {why}")),
+        JobsMsg::Saved(Err(why)) => {
+            e.notice = Some(tr_args("ui-editor-status-not-saved", &[("error", &why)]))
+        }
         JobsMsg::HistoryLoaded(lines) => e.history = lines,
         JobsMsg::AdhocScript(s) => e.adhoc_script = s,
         JobsMsg::AdhocArgs(a) => e.adhoc_args = a,
@@ -61,9 +66,9 @@ pub(in super::super) fn apply(e: &mut JobsEditor, m: JobsMsg) -> Vec<JobsEffect>
         JobsMsg::AddJob => {
             let name = e.new_name.trim().to_owned();
             if name.is_empty() || e.new_script.is_empty() {
-                e.notice = Some("A new job needs a name and a script.".into());
+                e.notice = Some(tr("ui-misc-jobs-need-name-script"));
             } else if e.rows.iter().any(|r| r.name == name) {
-                e.notice = Some(format!("A job called {name} already exists."));
+                e.notice = Some(tr_args("ui-misc-jobs-duplicate", &[("name", &name)]));
             } else {
                 e.rows.push(JobRow {
                     name,
@@ -79,7 +84,7 @@ pub(in super::super) fn apply(e: &mut JobsEditor, m: JobsMsg) -> Vec<JobsEffect>
                 e.selected = Some(e.rows.len() - 1);
                 e.new_name.clear();
                 e.dirty = true;
-                e.notice = Some("Added. Set its schedule or events, then save.".into());
+                e.notice = Some(tr("ui-misc-jobs-added"));
             }
         }
     }

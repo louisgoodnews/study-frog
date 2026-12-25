@@ -1,6 +1,7 @@
 //! Applies one learn-editor message to the editor and says what effect, if any, it asks for. Pure.
 
 use crate::learn_editor::{LearnEditor, LearnEffect, LearnMsg, new_editor};
+use crate::view::help::{tr, tr_args};
 
 use super::nodes::{add_node, pos_of, remove_node};
 use super::wires::{add_wire, remove_wire};
@@ -16,14 +17,16 @@ pub(crate) fn apply(e: &mut LearnEditor, msg: LearnMsg) -> Vec<LearnEffect> {
                     file.trim_end_matches(".toml").to_owned(),
                 )];
             }
-            None => e.notice = Some("Save the mode before its report can be read.".to_owned()),
+            None => e.notice = Some(tr("ui-editor-learn-need-save-report")),
         },
         LearnMsg::Reported(Ok(report)) => e.report = Some(report),
         LearnMsg::Reported(Err(why)) => {
-            e.notice = Some(format!("Could not read the report: {why}"))
+            e.notice = Some(tr_args("ui-editor-learn-report-failed", &[("error", &why)]))
         }
         LearnMsg::Listed(Ok(names)) => e.modes = names,
-        LearnMsg::Listed(Err(why)) => e.notice = Some(format!("Could not list the modes: {why}")),
+        LearnMsg::Listed(Err(why)) => {
+            e.notice = Some(tr_args("ui-editor-learn-list-failed", &[("error", &why)]))
+        }
         LearnMsg::Pick(file) => return vec![LearnEffect::Load(file)],
         LearnMsg::Loaded(Ok((file, graph, layout))) => {
             e.file = Some(file);
@@ -36,7 +39,9 @@ pub(crate) fn apply(e: &mut LearnEditor, msg: LearnMsg) -> Vec<LearnEffect> {
             e.notice = None;
             refresh(e);
         }
-        LearnMsg::Loaded(Err(why)) => e.notice = Some(format!("Could not open the mode: {why}")),
+        LearnMsg::Loaded(Err(why)) => {
+            e.notice = Some(tr_args("ui-editor-learn-open-failed", &[("error", &why)]))
+        }
         LearnMsg::NewMode => {
             let modes = std::mem::take(&mut e.modes);
             *e = LearnEditor {
@@ -105,14 +110,16 @@ pub(crate) fn apply(e: &mut LearnEditor, msg: LearnMsg) -> Vec<LearnEffect> {
             if e.reasons.is_empty() {
                 return vec![LearnEffect::Save(Box::new(e.graph.clone()), layout_of(e))];
             }
-            e.notice = Some("Not saved: fix the points listed below first.".to_owned());
+            e.notice = Some(tr("ui-editor-learn-fix-first"));
         }
         LearnMsg::Saved(Ok(name)) => {
-            e.notice = Some(format!("Saved as {name}."));
+            e.notice = Some(tr_args("prompt-file-saved", &[("name", &name)]));
             e.file = Some(name);
             return vec![LearnEffect::List];
         }
-        LearnMsg::Saved(Err(why)) => e.notice = Some(format!("Not saved: {why}")),
+        LearnMsg::Saved(Err(why)) => {
+            e.notice = Some(tr_args("ui-editor-status-not-saved", &[("error", &why)]))
+        }
     }
     Vec::new()
 }

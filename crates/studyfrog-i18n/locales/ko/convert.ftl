@@ -15,3 +15,9 @@ convert-handwriting-blank = 이 페이지에서 읽은 텍스트가 없습니다
 convert-handwriting-no-model = 손글씨 모델이 설치되어 있지 않습니다. 대신 직접 입력하세요.
 convert-handwriting-not-approved = 손글씨 모델은 사용이 승인되지 않았습니다. 대신 직접 입력하세요.
 convert-handwriting-failed = 모델이 이 페이지를 읽지 못했습니다. 대신 직접 입력하세요.
+
+pdf-ink-select = 선택
+pdf-ink-select-hint = 이 페이지의 획 위를 드래그하여 사각형으로 변환할 획을 선택합니다.
+pdf-ink-convert-selection = 선택 영역 변환
+pdf-ink-convert-selection-hint = 이 페이지에서 선택한 획의 검토 창을 열고, 저장을 누르면 노트가 만들어집니다.
+pdf-ink-no-selection = 먼저 하나 이상의 획을 선택하세요.

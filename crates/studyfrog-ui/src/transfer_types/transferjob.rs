@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label_args;
 
 impl Default for TransferState {
     fn default() -> Self {
@@ -96,9 +97,14 @@ pub fn import_summary(done: &Imported, preview: Option<&Preview>) -> ImportSumma
 
 /// What a finished import leaves in the state: the vault refreshed, the summary kept, the notice.
 pub fn finish_import(state: &mut State, done: Imported) {
-    let text = format!(
-        "Imported: {} created, {} replaced, {} left out.",
-        done.created, done.replaced, done.skipped
+    let text = label_args(
+        &state.lang,
+        "ui-modals-transfer-imported",
+        &[
+            ("created", &done.created.to_string()),
+            ("replaced", &done.replaced.to_string()),
+            ("skipped", &done.skipped.to_string()),
+        ],
     );
     state.transfer.imported = Some(import_summary(&done, state.transfer.preview.as_deref()));
     state.transfer.preview = None;

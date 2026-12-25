@@ -6,6 +6,7 @@ use studyfrog_core::civil::date_from_days;
 
 use crate::diary_filter::has_entry_for_date;
 use crate::diary_msg::DiaryMsg;
+use crate::model::ui_language::label;
 use crate::msg::Msg;
 use crate::state::{Screen, State};
 use crate::theme::palette_of;
@@ -23,23 +24,30 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
 
     let p = palette_of(ui);
+    let lang = &state.lang;
     home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.horizontal(|ui| {
-            ui.label(RichText::new("No diary entry yet today").color(p.text_weak));
+            ui.label(RichText::new(label(lang, "diary-home-hint-text")).color(p.text_weak));
             ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-                let dismiss_btn = ui.button("Dismiss").on_hover_text("Hides this message.");
+                let dismiss_btn = ui
+                    .button(label(lang, "diary-dismiss"))
+                    .on_hover_text(label(lang, "diary-dismiss-hint"));
+                let dismiss_a11y = label(lang, "diary-home-hint-dismiss-a11y");
                 dismiss_btn
-                    .widget_info(|| WidgetInfo::labeled(Role::Button, true, "Dismiss diary hint"));
+                    .widget_info(|| WidgetInfo::labeled(Role::Button, true, dismiss_a11y.as_ref()));
                 if dismiss_btn.clicked() {
                     out.push(Msg::Diary(DiaryMsg::DismissHomeHint));
                 }
 
-                let write_btn = crate::view::kit::quiet_button(ui, "Write entry")
-                    .on_hover_text("Starts a diary entry for this day.");
-                write_btn.widget_info(|| {
-                    WidgetInfo::labeled(Role::Button, true, "Write diary entry for today")
-                });
+                let write_btn = crate::view::kit::quiet_button(
+                    ui,
+                    label(lang, "diary-home-hint-write").as_ref(),
+                )
+                .on_hover_text(label(lang, "diary-day-write-hint"));
+                let write_a11y = label(lang, "diary-home-hint-write-a11y");
+                write_btn
+                    .widget_info(|| WidgetInfo::labeled(Role::Button, true, write_a11y.as_ref()));
                 if write_btn.clicked() {
                     out.push(Msg::Diary(DiaryMsg::NewEntry(today)));
                     out.push(Msg::Vault(MsgVault::Navigate(Screen::Diary)));

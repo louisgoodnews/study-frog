@@ -1,12 +1,13 @@
 use super::*;
+use crate::view::games::ui_text;
 
 /// Draws the editor toolbar: Back, the key, the path, the save status, the source jump, the extract button and the More actions menu.
 pub(in super::super) fn toolbar(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let dirty = is_dirty(e);
     ui.horizontal(|ui| {
         if ui
-            .button("Back")
-            .on_hover_text("Closes the editor and goes back to the list.")
+            .button(ui_text("ui-editor-toolbar-back"))
+            .on_hover_text(ui_text("ui-editor-toolbar-back-hint"))
             .clicked()
         {
             out.push(Msg::Editor(MsgEditor::CloseEditor));
@@ -28,35 +29,38 @@ pub(in super::super) fn toolbar(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg
         }
         crate::view::extract_panel::button(e, ui, out);
         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-            ui.menu_button("More actions", |ui| {
+            ui.menu_button(ui_text("ui-editor-toolbar-more"), |ui| {
                 if let Some(key) = key_of(e)
                     && ui
-                        .button("Copy key")
-                        .on_hover_text("Copies the item's key to the clipboard.")
+                        .button(ui_text("ui-editor-copy-key"))
+                        .on_hover_text(ui_text("ui-editor-copy-key-clipboard-hint"))
                         .clicked()
                 {
                     ui.ctx().copy_text(key);
                     ui.close();
                 }
                 if ui
-                    .add_enabled(dirty, egui::Button::new("Revert"))
-                    .on_hover_text("Discards the unsaved changes and returns to the saved text.")
+                    .add_enabled(
+                        dirty,
+                        egui::Button::new(ui_text("ui-editor-toolbar-revert")),
+                    )
+                    .on_hover_text(ui_text("ui-editor-toolbar-revert-hint"))
                     .clicked()
                 {
                     out.push(Msg::Editor(MsgEditor::RevertClicked));
                     ui.close();
                 }
                 if ui
-                    .button("Reload from disk")
-                    .on_hover_text("Replaces the text with the file as it is on disk.")
+                    .button(ui_text("ui-editor-toolbar-reload"))
+                    .on_hover_text(ui_text("ui-editor-toolbar-reload-hint"))
                     .clicked()
                 {
                     out.push(Msg::Editor(MsgEditor::ReloadClicked));
                     ui.close();
                 }
                 if ui
-                    .button("Export to PDF…")
-                    .on_hover_text("Writes this as a PDF file you choose.")
+                    .button(ui_text("ui-editor-toolbar-export-pdf"))
+                    .on_hover_text(ui_text("ui-editor-toolbar-export-pdf-hint"))
                     .clicked()
                 {
                     out.push(Msg::Pdf(crate::pdf_types::PdfMsg::Export(
@@ -68,8 +72,8 @@ pub(in super::super) fn toolbar(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg
                 }
                 if !matches!(e.doc, studyfrog_md::doc::Doc::Stack(_))
                     && ui
-                        .button("Delete item…")
-                        .on_hover_text("Deletes this item after you confirm.")
+                        .button(ui_text("ui-editor-toolbar-delete"))
+                        .on_hover_text(ui_text("ui-editor-toolbar-delete-hint"))
                         .clicked()
                 {
                     out.push(Msg::Editor(MsgEditor::Edit(EditAction::AskDelete(true))));
@@ -77,11 +81,11 @@ pub(in super::super) fn toolbar(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg
                 }
             })
             .response
-            .on_hover_text("Shows the less common actions.");
+            .on_hover_text(ui_text("ui-editor-toolbar-more-hint"));
             if e.conflict
                 && ui
-                    .button("Keep mine")
-                    .on_hover_text("Keeps your version and drops the one on disk.")
+                    .button(ui_text("ui-editor-toolbar-keep-mine"))
+                    .on_hover_text(ui_text("ui-editor-toolbar-keep-mine-hint"))
                     .clicked()
             {
                 out.push(Msg::Editor(MsgEditor::KeepMineClicked));
@@ -93,8 +97,10 @@ pub(in super::super) fn toolbar(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg
 /// The item's title on the gradient panel (EPIC-073, STORY-0234; full column width per BUG-0059).
 pub(in super::super) fn headline(e: &Editor, ui: &mut egui::Ui) {
     gradient_panel::panel(ui, HEADER_HEIGHT, |ui, s| {
+        let untitled;
         let shown = if e.form.title.trim().is_empty() {
-            "Untitled item"
+            untitled = ui_text("ui-editor-untitled-item");
+            untitled.as_str()
         } else {
             e.form.title.as_str()
         };

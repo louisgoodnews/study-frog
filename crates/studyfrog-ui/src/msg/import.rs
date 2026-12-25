@@ -31,6 +31,40 @@ pub enum MsgImport {
     CropConfirm,
     /// The user cancelled the crop: nothing is made.
     CropCancel,
-    /// The rotated copy was made: its new vault path, or the error text.
-    PictureEdited(Result<String, String>),
+    /// Starts resize mode for a vault picture and its optional `[width, height]` pixel size.
+    ResizeStart(String, Option<[u32; 2]>),
+    /// Updates the resize width text input.
+    ResizeWidth(String),
+    /// Updates the resize height text input.
+    ResizeHeight(String),
+    /// Toggles aspect-ratio preservation in resize mode.
+    ResizeKeepAspect(bool),
+    /// Chooses the resampling filter in resize mode.
+    ResizeFilter(studyfrog_service::image_edit::Resample),
+    /// Confirms resize and queues an edited copy.
+    ResizeConfirm,
+    /// Cancels resize mode.
+    ResizeCancel,
+    /// Starts annotation mode for a vault picture.
+    AnnotateStart(String),
+    /// Selects the annotation tool.
+    AnnotateTool(crate::image_marks_ui::MarkTool),
+    /// Updates the text label used by the annotation text tool.
+    AnnotateLabel(String),
+    /// Updates the normalized start point of an in-progress box/arrow drag.
+    AnnotateDraft(Option<studyfrog_service::image_marks::Point>),
+    /// Appends a completed annotation mark.
+    AnnotateAdd(studyfrog_service::image_marks::Mark),
+    /// Undoes the last annotation mark.
+    AnnotateUndo,
+    /// Clears all annotation marks.
+    AnnotateClear,
+    /// Saves the annotated copy and exits annotation mode.
+    AnnotateConfirm,
+    /// Cancels annotation mode.
+    AnnotateCancel,
+    /// Replaces the source picture path in the open item with the newly saved edited copy.
+    UseEditedCopy,
+    /// An edited or annotated copy finished: `(source_rel, Result<new_rel, error>)`.
+    PictureEdited(String, Result<String, String>),
 }

@@ -6,16 +6,24 @@ use eframe::egui::{self, Color32, Pos2, Rect, Stroke, StrokeKind, Vec2};
 use studyfrog_rehearsal::memory_deck::{FlipState, MemoryTile};
 
 use crate::theme::palette_of;
+use crate::view::help::tr_args;
 
 /// Corner radius of a card, in points.
 pub(super) const RADIUS: u8 = 10;
 
 /// What a screen reader is told about a card.
 pub(super) fn card_label(i: usize, tile: &MemoryTile) -> String {
+    let n = (i + 1).to_string();
     match tile.state {
-        FlipState::FaceDown => format!("Card {}, face down", i + 1),
-        FlipState::Matched => format!("Card {}, matched: {}", i + 1, tile.text),
-        FlipState::FaceUp | FlipState::MismatchWait => format!("Card {}: {}", i + 1, tile.text),
+        FlipState::FaceDown => tr_args("games-memory-card-face-down", &[("n", &n)]),
+        FlipState::Matched => tr_args(
+            "games-memory-card-matched",
+            &[("n", &n), ("text", &tile.text)],
+        ),
+        FlipState::FaceUp | FlipState::MismatchWait => tr_args(
+            "games-memory-card-face-up",
+            &[("n", &n), ("text", &tile.text)],
+        ),
     }
 }
 

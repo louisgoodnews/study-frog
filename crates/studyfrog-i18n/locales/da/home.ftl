@@ -5,3 +5,4 @@ home-tour-start-button = Start rundvisningen
 home-tour-start-hint = Starter den første rundvisning, ét trin ad gangen.
 home-tour-decline-button = Ikke nu
 home-tour-decline-hint = Skjuler dette kort. Rundvisningen findes stadig under Hjælp.
+home-load-failed = Kunne ikke læse startskærmen: { $error }

@@ -1,5 +1,6 @@
 //! The move submenu of the stack overflow menu: moves a stack under another one, or to the top level.
 use super::super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// The Move stack submenu: makes the stack standalone, or moves it under another stack.
 pub(super) fn move_stack_menu(
@@ -9,6 +10,7 @@ pub(super) fn move_stack_menu(
     out: &mut Vec<Msg>,
 ) {
     let Some(vault) = &state.vault else { return };
+    let lang = &state.lang;
     let targets: Vec<_> = vault
         .overview
         .stacks
@@ -22,11 +24,11 @@ pub(super) fn move_stack_menu(
     if stack.parent.is_none() && targets.is_empty() {
         return;
     }
-    ui.menu_button("Move stack…", |ui| {
+    ui.menu_button(label(lang, "ui-items-more-move"), |ui| {
         if stack.parent.is_some()
             && ui
-                .button("Make standalone (top-level)")
-                .on_hover_text("Moves this stack to the top level.")
+                .button(label(lang, "ui-items-more-move-standalone"))
+                .on_hover_text(label(lang, "ui-items-more-move-standalone-hint"))
                 .clicked()
         {
             send(
@@ -36,9 +38,10 @@ pub(super) fn move_stack_menu(
             ui.close();
         }
         for s in targets {
+            let text = label_args(lang, "ui-items-more-move-under", &[("title", &s.title)]);
             if ui
-                .button(format!("Move under {}", s.title))
-                .on_hover_text("Moves this under the chosen stack.")
+                .button(text)
+                .on_hover_text(label(lang, "ui-items-more-move-under-hint"))
                 .clicked()
             {
                 send(
@@ -50,5 +53,5 @@ pub(super) fn move_stack_menu(
         }
     })
     .response
-    .on_hover_text("Moves this stack under another one.");
+    .on_hover_text(label(lang, "ui-items-more-move-hint"));
 }

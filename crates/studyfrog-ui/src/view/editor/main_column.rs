@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::games::lang_text;
 
 /// Draws the main column of the editor: the headline, the title field, and one Markdown editor card for each field.
 pub(in super::super) fn main_column(
@@ -8,7 +9,10 @@ pub(in super::super) fn main_column(
     out: &mut Vec<Msg>,
 ) {
     headline(e, ui);
-    let title = ui.label(RichText::new("Title").color(palette_of(ui).text_weak));
+    let title = ui.label(
+        RichText::new(lang_text(&state.lang, "ui-editor-title-label"))
+            .color(palette_of(ui).text_weak),
+    );
     let mut text = e.form.title.clone();
     let edit = TextEdit::singleline(&mut text)
         .font(crate::typo::font(ui, crate::typo::Tier::Heading))

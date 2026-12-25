@@ -7,3 +7,7 @@ achievements-filter-vault = Vault-wide
 achievements-filter-vault-hint = Shows the achievements of the vault as a whole.
 achievements-filter-stack-hint = Shows the achievements of { $stack }.
 achievements-filter-explain = All shows every achievement. Vault-wide shows those outside any stack. A stack tab shows that stack's achievements.
+achievements-cat-streaks = Streaks
+achievements-cat-ratings = Ratings
+achievements-cat-mastery = Mastery
+achievements-check-failed = Could not check achievements: { $error }

@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Ipinapakita ang ginamit na oras. Magpapatuloy ang r
 setup-pacing-countdown-note = Kusang magtatapos ang run kapag naubos ang oras; ang item sa screen ay mabibilang na hindi nasagot.
 setup-pacing-minutes = { $minutes } (na) minuto
 setup-pacing-minutes-field = Minuto ng countdown (1-180)
+setup-pacing-countdown-of = Countdown na { $time }

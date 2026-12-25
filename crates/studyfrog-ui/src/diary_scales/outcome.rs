@@ -5,28 +5,28 @@ use super::StandardScaleInfo;
 /// The standard scale for how well the learner performed overall in the session.
 pub(super) const PERFORMANCE: StandardScaleInfo = StandardScaleInfo {
     id: "performance",
-    name: "Performance",
-    question: "How well did you perform overall during this session?",
-    levels: [
+    name_key: "diary-scale-performance-name",
+    question_key: "diary-scale-performance-question",
+    level_keys: [
         (
-            "Poor",
-            "Struggled significantly; remembered very little and made frequent errors.",
+            "diary-scale-performance-level-1-label",
+            "diary-scale-performance-level-1-desc",
         ),
         (
-            "Below average",
-            "Below expectations; hesitant recall with notable gaps.",
+            "diary-scale-performance-level-2-label",
+            "diary-scale-performance-level-2-desc",
         ),
         (
-            "Average",
-            "Acceptable performance; remembered core material with expected slip-ups.",
+            "diary-scale-performance-level-3-label",
+            "diary-scale-performance-level-3-desc",
         ),
         (
-            "Good",
-            "Strong performance; prompt and accurate responses across most material.",
+            "diary-scale-performance-level-4-label",
+            "diary-scale-performance-level-4-desc",
         ),
         (
-            "Outstanding",
-            "Flawless recall; effortless mastery and immediate recall throughout.",
+            "diary-scale-performance-level-5-label",
+            "diary-scale-performance-level-5-desc",
         ),
     ],
 };
@@ -34,28 +34,28 @@ pub(super) const PERFORMANCE: StandardScaleInfo = StandardScaleInfo {
 /// The standard scale for whether the session met the learner's study goal.
 pub(super) const SUCCESS: StandardScaleInfo = StandardScaleInfo {
     id: "success",
-    name: "Goal success",
-    question: "Did you achieve your intended study goal for this session?",
-    levels: [
+    name_key: "diary-scale-success-name",
+    question_key: "diary-scale-success-question",
+    level_keys: [
         (
-            "Not achieved",
-            "Abandoned early or failed to complete intended targets.",
+            "diary-scale-success-level-1-label",
+            "diary-scale-success-level-1-desc",
         ),
         (
-            "Partially achieved",
-            "Completed less than half of what was planned.",
+            "diary-scale-success-level-2-label",
+            "diary-scale-success-level-2-desc",
         ),
         (
-            "Mostly achieved",
-            "Finished the core task, leaving minor items unfinished.",
+            "diary-scale-success-level-3-label",
+            "diary-scale-success-level-3-desc",
         ),
         (
-            "Fully achieved",
-            "Completed all planned items and reviews as intended.",
+            "diary-scale-success-level-4-label",
+            "diary-scale-success-level-4-desc",
         ),
         (
-            "Exceeded",
-            "Surpassed the study goal, completing extra material or deep reviews.",
+            "diary-scale-success-level-5-label",
+            "diary-scale-success-level-5-desc",
         ),
     ],
 };
@@ -63,25 +63,28 @@ pub(super) const SUCCESS: StandardScaleInfo = StandardScaleInfo {
 /// The standard scale for how sure the learner is of the material.
 pub(super) const CONFIDENCE: StandardScaleInfo = StandardScaleInfo {
     id: "confidence",
-    name: "Confidence",
-    question: "How certain and confident are you in your grasp of the material?",
-    levels: [
+    name_key: "diary-scale-confidence-name",
+    question_key: "diary-scale-confidence-question",
+    level_keys: [
         (
-            "Very doubtful",
-            "Constantly guessing; low belief in retention.",
-        ),
-        ("Insecure", "Unsteady grasp; frequent second-guessing."),
-        (
-            "Moderately confident",
-            "Reasonable confidence in familiar areas, uncertain on edges.",
+            "diary-scale-confidence-level-1-label",
+            "diary-scale-confidence-level-1-desc",
         ),
         (
-            "Confident",
-            "Solid assurance; sure of answers without hesitation.",
+            "diary-scale-confidence-level-2-label",
+            "diary-scale-confidence-level-2-desc",
         ),
         (
-            "Fully confident",
-            "Complete conviction; total trust in retention and mastery.",
+            "diary-scale-confidence-level-3-label",
+            "diary-scale-confidence-level-3-desc",
+        ),
+        (
+            "diary-scale-confidence-level-4-label",
+            "diary-scale-confidence-level-4-desc",
+        ),
+        (
+            "diary-scale-confidence-level-5-label",
+            "diary-scale-confidence-level-5-desc",
         ),
     ],
 };

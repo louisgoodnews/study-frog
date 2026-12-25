@@ -3,18 +3,18 @@
 use crate::msg::MsgBrowse;
 
 use eframe::egui::{self, Align2, Rect, Role, Sense, Stroke, WidgetInfo, pos2, vec2};
-use studyfrog_core::civil::{date_from_days, format_date};
 use studyfrog_core::status::status_label;
 
-use crate::library_ui::LibraryMsg;
+use crate::model::ui_language::label;
 use crate::msg::Msg;
-use crate::stack_roadmap::{RoadRow, ZOOMS, axis, bar, px_per_day, rows, tick_days, visible};
-use crate::stack_view_ui::StackViewMsg;
+use crate::stack_roadmap::{axis, bar, px_per_day, rows, tick_days, visible};
 use crate::state::{Selection, State};
 use crate::theme::{palette_of, tint};
 
 mod axis;
+mod bar;
 use axis::axis_ticks;
+use bar::{describe, zoom_bar};
 
 /// The height of one row of the stack roadmap, in points.
 const ROW_H: f32 = 38.0;
@@ -23,39 +23,15 @@ const HEAD_H: f32 = 28.0;
 /// The height of a bar in the stack roadmap, in points.
 const BAR_H: f32 = 18.0;
 
-/// Describes one roadmap row in words: whether it is a stack or an item, its title, its status and its start and end dates.
-fn describe(r: &RoadRow) -> String {
-    let kind = if r.folder.is_some() { "Stack" } else { "Item" };
-    let (a, b) = (
-        format_date(date_from_days(r.start)),
-        format_date(date_from_days(r.end)),
-    );
-    format!("{kind} {}, {}, {a} to {b}", r.title, status_label(r.status))
-}
-
-/// Draws the zoom buttons of the stack roadmap and sends the chosen zoom.
-fn zoom_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.horizontal(|ui| {
-        ui.label("Zoom");
-        for (z, label) in ZOOMS {
-            if ui
-                .selectable_label(state.library.stack_view.zoom == z, label)
-                .clicked()
-            {
-                out.push(Msg::Library(LibraryMsg::Stack(StackViewMsg::Zoom(z))));
-            }
-        }
-    });
-}
-
 /// The tab.
 pub fn draw(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some(vault) = &state.vault else { return };
+    let lang = &state.lang;
     let today = state.wall_ms.div_euclid(86_400_000);
     let list = rows(&state.library, &vault.overview.stacks, folder, today);
     zoom_bar(state, ui, out);
     if list.is_empty() {
-        ui.weak("Nothing to show yet: the roadmap lists the stacks inside this one and its items.");
+        ui.weak(label(lang, "ui-items-roadmap-empty"));
         return;
     }
     let z = state.library.stack_view.zoom;
@@ -112,7 +88,7 @@ pub fn draw(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
                     crate::typo::font(ui, crate::typo::Tier::Label),
                     pal.text,
                 );
-                let name = describe(r);
+                let name = describe(lang, r);
                 hit.widget_info(|| WidgetInfo::labeled(Role::Button, true, name.clone()));
                 if hit.clicked() {
                     match (&r.folder, r.uid) {
@@ -132,7 +108,7 @@ pub fn draw(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
             ui.painter().text(
                 pos2(x + 3.0, canvas.top() + 12.0),
                 Align2::LEFT_TOP,
-                "Today",
+                label(lang, "ui-items-roadmap-today"),
                 crate::typo::font(ui, crate::typo::Tier::Caption),
                 pal.danger,
             );

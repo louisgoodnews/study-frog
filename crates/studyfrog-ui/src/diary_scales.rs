@@ -13,12 +13,12 @@ use outcome::{CONFIDENCE, PERFORMANCE, SUCCESS};
 pub struct StandardScaleInfo {
     /// Scale key matching front-matter (e.g. "performance").
     pub id: &'static str,
-    /// Display name (e.g. "Performance").
-    pub name: &'static str,
-    /// Explanatory question prompt.
-    pub question: &'static str,
-    /// Exact level wording (label, description) for levels 1 to 5.
-    pub levels: [(&'static str, &'static str); 5],
+    /// Fluent key for the display name (e.g. "diary-scale-performance-name").
+    pub name_key: &'static str,
+    /// Fluent key for the explanatory question prompt.
+    pub question_key: &'static str,
+    /// Fluent keys `(label_key, desc_key)` for levels 1 to 5.
+    pub level_keys: [(&'static str, &'static str); 5],
 }
 
 /// The thirteen standard scales, in the order the diary lists them.
@@ -48,19 +48,29 @@ pub fn all_standard_scale_infos() -> &'static [StandardScaleInfo] {
     &SCALES
 }
 
-/// Retrieve the label and description for a given scale and 1-based level.
-pub fn scale_level_label(id: &str, level: u8) -> Option<(&'static str, &'static str)> {
+/// Retrieve the localized label and description for a given scale and 1-based level.
+pub fn scale_level_label(id: &str, level: u8) -> Option<(String, String)> {
     if !(1..=5).contains(&level) {
         return None;
     }
     let info = standard_scale_info(id)?;
-    Some(info.levels[usize::from(level - 1)])
+    let (label_key, desc_key) = info.level_keys[usize::from(level - 1)];
+    Some((
+        crate::view::help::tr(label_key),
+        crate::view::help::tr(desc_key),
+    ))
 }
 
 /// Descriptive tooltip for a scale button.
 pub fn scale_level_tooltip(id: &str, level: u8) -> String {
+    let lvl = level.to_string();
     scale_level_label(id, level).map_or_else(
-        || format!("Level {level}"),
-        |(label, desc)| format!("{level} – {label}: {desc}"),
+        || crate::view::help::tr_args("diary-scale-level", &[("level", &lvl)]),
+        |(label, desc)| {
+            crate::view::help::tr_args(
+                "diary-scale-level-tooltip",
+                &[("level", &lvl), ("label", &label), ("desc", &desc)],
+            )
+        },
     )
 }

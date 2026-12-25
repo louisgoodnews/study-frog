@@ -97,3 +97,4 @@ setup-pacing-count-up-note = De gebruikte tijd wordt getoond. De run gaat door t
 setup-pacing-countdown-note = De run eindigt vanzelf wanneer de tijd om is; het item op het scherm telt dan als niet beantwoord.
 setup-pacing-minutes = { $minutes } minuten
 setup-pacing-minutes-field = Minuten aftellen (1-180)
+setup-pacing-countdown-of = Aftellen van { $time }

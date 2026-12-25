@@ -3,7 +3,7 @@
 use studyfrog_config::pdf_ink::Stroke;
 use studyfrog_config::pdf_ink_pointer::PointerKind;
 
-/// How a drag on the page is read: not at all (words are selected), as a stroke, or as an eraser.
+/// How a drag on the page is read: not at all (words are selected), as a stroke, as an eraser, or as a stroke selection marquee.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum InkMode {
     /// Off: a drag selects words, as before.
@@ -13,6 +13,8 @@ pub enum InkMode {
     Write,
     /// A click erases the stroke under the pointer.
     Erase,
+    /// A drag draws a marquee rectangle to select strokes on the page.
+    Select,
 }
 
 /// A change to the strokes of the open PDF.
@@ -32,6 +34,10 @@ pub enum InkMsg {
     FinishBy(PointerKind),
     /// Erase the stroke under this point of the shown page, in points.
     Erase(f32, f32),
+    /// Live marquee selection preview rectangle `[x0, y0, x1, y1]` in page points.
+    SelectPreview(Option<[f32; 4]>),
+    /// Commit marquee selection over `[x0, y0, x1, y1]` in page points on the current page.
+    SelectRect(f32, f32, f32, f32),
     /// Remove the last stroke written on the shown page.
     Undo,
     /// Remove every stroke on the shown page.

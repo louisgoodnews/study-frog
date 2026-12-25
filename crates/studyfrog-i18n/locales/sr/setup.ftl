@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Приказује се утрошено време
 setup-pacing-countdown-note = Вежба се завршава сама кад истекне време; ставка на екрану тада се броји као неодговорена.
 setup-pacing-minutes = { $minutes } мин
 setup-pacing-minutes-field = Минути одбројавања (1–180)
+setup-pacing-countdown-of = Одбројавање од { $time }

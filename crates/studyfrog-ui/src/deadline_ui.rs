@@ -7,6 +7,7 @@ use studyfrog_core::civil::{Date, add_days};
 use studyfrog_core::uid::Uid;
 
 use crate::effect::Effect;
+use crate::model::ui_language::{label, label_args};
 use crate::nav::navigate_in_place;
 use crate::planner::Planner;
 use crate::session_form::{SessionForm, form_from, form_new};
@@ -22,14 +23,28 @@ pub fn deadline_of(sessions: &[Session], stack: Uid) -> Option<&Session> {
         .find(|s| s.kind == EventKind::Deadline && s.stack == Some(stack))
 }
 
-/// Builds the default deadline form for a stack: titled after it, a 15-minute deadline with a one-day reminder, due a set number of days from today.
-fn blank(state: &State, stack: Uid, today: Date) -> SessionForm {
-    let title = state
+/// Builds the default title for a stack's deadline entry.
+fn deadline_title(state: &State, stack: Uid) -> String {
+    state
         .vault
         .iter()
         .flat_map(|v| v.overview.stacks.iter())
         .find(|s| s.uid == stack)
-        .map_or_else(|| "Due".to_owned(), |s| format!("Due: {}", s.title));
+        .map_or_else(
+            || label(&state.lang, "calendar-homework-form-due").into_owned(),
+            |s| {
+                label_args(
+                    &state.lang,
+                    "calendar-deadline-titled",
+                    &[("title", &s.title)],
+                )
+            },
+        )
+}
+
+/// Builds the default deadline form for a stack: titled after it, a 15-minute deadline with a one-day reminder, due a set number of days from today.
+fn blank(state: &State, stack: Uid, today: Date) -> SessionForm {
+    let title = deadline_title(state, stack);
     SessionForm {
         title,
         stack: Some(stack),
@@ -77,12 +92,7 @@ pub fn set_due_date(
             }
             reminders.sort_unstable();
             reminders.dedup();
-            let title = state
-                .vault
-                .iter()
-                .flat_map(|v| v.overview.stacks.iter())
-                .find(|s| s.uid == stack)
-                .map_or_else(|| "Due".to_owned(), |s| format!("Due: {}", s.title));
+            let title = deadline_title(state, stack);
             let session = Session {
                 id: Uid(0),
                 title,

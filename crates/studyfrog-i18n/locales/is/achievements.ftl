@@ -7,3 +7,7 @@ achievements-filter-vault = Fyrir hvelfinguna í heild
 achievements-filter-vault-hint = Sýnir afrek hvelfingarinnar í heild.
 achievements-filter-stack-hint = Sýnir afrek { $stack }.
 achievements-filter-explain = Allt sýnir öll afrek. Fyrir hvelfinguna í heild sýnir þau afrek sem eru utan allra stafla. Flipi fyrir stafla sýnir afrek þess staflar.
+achievements-cat-streaks = Raðir
+achievements-cat-ratings = Einkunnir
+achievements-cat-mastery = Leikni
+achievements-check-failed = Ekki tókst að athuga afrek: { $error }

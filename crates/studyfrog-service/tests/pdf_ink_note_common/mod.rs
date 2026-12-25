@@ -73,6 +73,7 @@ pub fn req(page: usize, text: &str) -> InkNoteRequest<'_> {
         page,
         text,
         folder: "bio",
+        recogniser: None,
     }
 }
 

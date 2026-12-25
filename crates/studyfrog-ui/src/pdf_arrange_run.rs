@@ -33,12 +33,30 @@ pub(crate) fn finished(state: &mut State, text: Result<String, String>) -> Vec<E
     Vec::new()
 }
 
+/// Formats a pluralized catalogue message from the active frame catalogue or English fallback.
+fn tr_count_args(key: &str, count_name: &str, count: usize, pairs: &[(&str, &str)]) -> String {
+    crate::view::image::with_catalogue(|c| {
+        studyfrog_i18n::t_count_args(c, key, count_name, count, pairs)
+    })
+    .or_else(|| {
+        crate::model::ui_language::with_english(|c| {
+            studyfrog_i18n::t_count_args(c, key, count_name, count, pairs)
+        })
+    })
+    .unwrap_or_else(|| key.to_owned())
+}
+
 /// One sentence describing a saved copy: its page count and path, and how many marks on turned pages were left out.
 pub(crate) fn saved_text(s: &studyfrog_service::pdf_ops::SavedCopy) -> String {
-    let skipped = if s.skipped_marks > 0 {
-        format!(" {} marks on turned pages were left out.", s.skipped_marks)
+    let base = tr_count_args("ui-pdf-arrange-saved", "n", s.pages, &[("path", &s.path)]);
+    if s.skipped_marks > 0 {
+        tr_count_args(
+            "ui-pdf-arrange-saved-skipped",
+            "n",
+            s.skipped_marks,
+            &[("base", &base)],
+        )
     } else {
-        String::new()
-    };
-    format!("Saved {} pages to {}.{skipped}", s.pages, s.path)
+        base
+    }
 }

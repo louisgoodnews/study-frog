@@ -35,12 +35,34 @@ pub fn fraction(p: Progress) -> f32 {
     }
 }
 
+/// Formats a pluralized catalogue message from the active frame catalogue or English fallback.
+fn tr_count_args(key: &str, count_name: &str, count: usize, pairs: &[(&str, &str)]) -> String {
+    crate::view::image::with_catalogue(|c| {
+        studyfrog_i18n::t_count_args(c, key, count_name, count, pairs)
+    })
+    .or_else(|| {
+        crate::model::ui_language::with_english(|c| {
+            studyfrog_i18n::t_count_args(c, key, count_name, count, pairs)
+        })
+    })
+    .unwrap_or_else(|| key.to_owned())
+}
+
 /// The text on the bar: `3 done · 5 left`, with the repeats named when there are any.
 pub fn text(p: Progress) -> String {
-    let base = format!("{} done · {} left", p.done, p.open);
-    match p.repeats {
-        0 => base,
-        1 => format!("{base} (1 repeat)"),
-        n => format!("{base} ({n} repeats)"),
+    let (done, open) = (p.done.to_string(), p.open.to_string());
+    let base = crate::view::help::tr_args(
+        "ui-misc-run-progress-base",
+        &[("done", &done), ("open", &open)],
+    );
+    if p.repeats == 0 {
+        base
+    } else {
+        tr_count_args(
+            "ui-misc-run-progress-repeats",
+            "n",
+            p.repeats,
+            &[("base", &base)],
+        )
     }
 }

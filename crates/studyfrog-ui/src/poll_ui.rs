@@ -3,6 +3,7 @@ use crate::effect::EffectEditor;
 use crate::effect::EffectVault;
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::state::{Notice, NoticeKind, Screen, State, VaultInfo};
 
 /// Builds a notice of the given kind carrying the text.
@@ -41,7 +42,8 @@ pub fn vault_polled(state: &mut State, result: Result<Option<VaultInfo>, String>
         }
         Ok(_) => Vec::new(),
         Err(e) => {
-            state.notice = notice(NoticeKind::Error, format!("Checking the vault failed: {e}"));
+            let text = label_args(&state.lang, "ui-misc-poll-failed", &[("error", &e)]);
+            state.notice = notice(NoticeKind::Error, text);
             Vec::new()
         }
     }

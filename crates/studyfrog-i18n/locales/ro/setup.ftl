@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Timpul folosit este afișat. Rularea continuă pân
 setup-pacing-countdown-note = Rularea se încheie singură când expiră timpul; elementul de pe ecran se consideră atunci fără răspuns.
 setup-pacing-minutes = { $minutes } min
 setup-pacing-minutes-field = Minute pentru numărătoarea inversă (1–180)
+setup-pacing-countdown-of = Numărătoare inversă de { $time }

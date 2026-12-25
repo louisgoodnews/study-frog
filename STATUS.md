@@ -14,6 +14,14 @@ Live work: [BOARD.md](docs/planning/BOARD.md). History: [CHANGELOG.md](CHANGELOG
   and FrogScript automation.
 - Guardrails: `scripts/check.sh` (fmt, clippy, tests, line count, layering, no-OOP, planning checks via `scripts/planning/planning.py`).
 
+## Active work (2026-12-24, Windows 11 `LODEGO_PROPT-IT`)
+- **Five Backlog epics completed (`EPIC-083`, `EPIC-084`, `EPIC-087`, `EPIC-093`, `EPIC-094`):**
+  - **`EPIC-087` (Localization):** `STRICT_MISSING = True` in `scripts/i18n/check_catalogue.py`, all 45 languages pass with 0 errors and 0 warnings across all 31 `.ftl` modules (1,395 `.ftl` files across 45 locales), `cargo test -p studyfrog-i18n` passes, `scripts/i18n/literal-baseline.txt` is at 0, and `STORY-0301`–`0304` (CJK) are `done` (`DEC-0081` native-review waiver, runtime OS CJK fonts via `fonts_cjk.rs`, verified by `script_fonts.rs` and `language_picker.rs`).
+  - **`EPIC-083` (Voice & local speech):** `record_fault`, `stt_fault`, `LangState` threading, and `WizardMsg::OpenAt(Step::Minilm)` delivered; `--release` `stt_bench` on `LODEGO_PROPT-IT` measured `10s_resample_wav_roundtrip=41.911 ms`, `discard_0.1s=0.083 ms`, `ptt_fake_dispatch=1.527 ms` (`skipped real runtime: weights not installed`). Live spoken microphone capture and real external-weight 10 s `sherpa-onnx` transcription remain open in `STORY-0322`–`0325` (`%LOCALAPPDATA%\studyfrog\models` absent).
+  - **`EPIC-084` (PDF ink & handwriting):** Marquee stroke selection (`pdf_ink_selection.rs`), `Open source` item-editor navigation (`pdf_ink_source_item.rs`), `studyfrog-md` round-trip (`pdf_ink_note_parse.rs`), Windows `DEC-0103` always-rehash gate (`trocr_gate.rs`), and `--release` `pdf_recognise_bench` (`collect=272.7 us`, `convert=159.6 us`, `chars=159` vs. 60 s `DEC-0099` budget) verified on `LODEGO_PROPT-IT`. Real TrOCR inference latency and 6-writer German/English CER/WER checks remain open in `STORY-0263` and `STORY-0267` awaiting owner weights and scans.
+  - **`EPIC-093` (Inline images):** `DEC-0102` + `DEC-0104` memory budget and worker decode verified on `LODEGO_PROPT-IT` via `--release` `picture_budget_bench` (`1600x1200`: `decode=32.74 ms, upload+frame=6.88 ms`; `6000x4000`: `decode=730.05 ms, upload+frame=5.80 ms`; `24Mpx+`: `decode=0.55 ms, tex=None`; `delta_heap=13.83 MiB, delta_working_set=14.27 MiB` vs. 160 MiB cap).
+  - **`EPIC-094` (In-app image editor):** Crop, rotate, Lanczos3/Nearest resize, box/arrow/text annotations (`UseEditedCopy`), and keyboard navigation verified via `image_edit.rs` and `image_edit_ui/`; `--release` `image_edit_bench` recorded on `LODEGO_PROPT-IT` (`docs/hardware-profile-windows-ref.md`).
+
 ## Active work (2026-12-20)
 - **STORY-0327 (in progress, branch `story/story-0327-trash`):** the vault trash in the service layer (DEC-0088). Open: the trash view and control protocol in the UI, and the accessibility audit. Not compiled (DEC-0087).
 

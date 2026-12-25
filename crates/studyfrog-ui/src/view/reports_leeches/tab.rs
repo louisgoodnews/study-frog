@@ -1,11 +1,13 @@
 //! The Leeches tab of the reports: draws the lists inside a scrolling card.
 
 use super::*;
+use crate::view::reports::i18n::{set_lang, text};
 
 /// The tab.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    set_lang(&state.lang);
     let Some(r) = &state.reports else {
-        ui.label("Computing the reports…");
+        ui.label(text(&state.lang, "reports-computing"));
         return;
     };
     let leeches: Vec<&LeechRow> = r.analytics.leeches.iter().collect();

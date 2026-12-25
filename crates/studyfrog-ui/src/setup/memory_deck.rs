@@ -3,6 +3,7 @@
 use studyfrog_rehearsal::memory::new_memory_session;
 
 use super::memory::{MAX_PAIRS, MISMATCH_MS, MemoryUi, limit_ms};
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::state::State;
 
 /// Stores the read cards as the open game's session, or the reason the game cannot start.
@@ -25,7 +26,7 @@ pub(super) fn loaded(state: &mut State, result: Result<Vec<(String, String)>, St
             if usable < 2 {
                 MemoryUi {
                     loading: false,
-                    error: Some(too_few_cards(&memory.stack)),
+                    error: Some(too_few_cards(&state.lang, &memory.stack)),
                     ..memory
                 }
             } else {
@@ -49,10 +50,10 @@ pub(super) fn loaded(state: &mut State, result: Result<Vec<(String, String)>, St
 }
 
 /// The message when a stack has fewer than two usable cards; it names the stack.
-fn too_few_cards(stack: &str) -> String {
+fn too_few_cards(lang: &LangState, stack: &str) -> String {
     if stack.is_empty() {
-        "The inbox needs at least two cards to play.".to_owned()
+        label(lang, "games-memory-need-cards-inbox").into_owned()
     } else {
-        format!("The stack {stack} needs at least two cards to play.")
+        label_args(lang, "games-memory-need-cards-stack", &[("stack", stack)])
     }
 }

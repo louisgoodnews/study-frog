@@ -11,8 +11,8 @@ use crate::console_ui::ConsoleMsg;
 use crate::msg::Msg;
 use crate::theme::palette_of;
 
-mod cursorat;
 mod completion_row;
+mod cursorat;
 
-pub use cursorat::*;
 pub(super) use completion_row::*;
+pub use cursorat::*;

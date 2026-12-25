@@ -2,7 +2,7 @@
 use crate::msg::MsgRehearsal;
 
 use eframe::egui::{self, RichText};
-use studyfrog_core::event::{Difficulty, difficulty_name};
+use studyfrog_core::event::Difficulty;
 use studyfrog_core::plan::ScheduleEffect;
 use studyfrog_core::review::Rating;
 use studyfrog_core::run::RunState;
@@ -16,8 +16,8 @@ use crate::summary::summarize;
 use crate::theme::palette_of;
 use crate::view::{gradient_panel, kit, summary_items};
 
-mod keys;
 mod format_line;
+mod keys;
 mod names;
 mod tab;
 mod totals;

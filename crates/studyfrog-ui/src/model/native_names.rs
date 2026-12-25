@@ -3,6 +3,14 @@
 /// The name of each catalogue language, by tag. A tag not listed here is shown as its tag.
 const NAMES: &[(&str, &str)] = &[
     ("en", "English"),
+    ("el", "Ελληνικά"),
+    ("hi", "हिन्दी"),
+    ("bn", "বাংলা"),
+    ("th", "ไทย"),
+    ("ar", "العربية"),
+    ("he", "עברית"),
+    ("fa", "فارسی"),
+    ("ur", "اردو"),
     ("de", "Deutsch"),
     ("fr", "Français"),
     ("es", "Español"),
@@ -35,6 +43,10 @@ const NAMES: &[(&str, &str)] = &[
     ("et", "Eesti"),
     ("ca", "Català"),
     ("is", "Íslenska"),
+    ("zh-Hans", "简体中文"),
+    ("zh-Hant", "繁體中文"),
+    ("ja", "日本語"),
+    ("ko", "한국어"),
 ];
 
 /// The name of a language for the picker, as its speakers write it; a tag without a name is shown as it is.

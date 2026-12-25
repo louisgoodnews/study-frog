@@ -4,7 +4,7 @@
 use eframe::egui::{self, Align2, ComboBox, TextEdit};
 use studyfrog_store::overview::StackRow;
 
-use crate::model::ui_language::{LangState, label};
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::msg::Msg;
 use crate::pdf_extract_types::ExtractMsg;
 use crate::pdf_types::{PdfMsg, PdfView};
@@ -16,11 +16,18 @@ fn send(out: &mut Vec<Msg>, m: ReviewMsg) {
 }
 
 /// Draws the drop-down that picks the stack the note from the PDF goes into.
-fn stack_choice(view: &PdfView, stacks: &[StackRow], ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+fn stack_choice(
+    view: &PdfView,
+    stacks: &[StackRow],
+    lang: &LangState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let chosen = stacks.iter().find(|s| s.folder == view.extract.folder);
-    let label = chosen.map_or("Choose a stack", |s| s.title.as_str());
-    ComboBox::from_label("Stack for the note")
-        .selected_text(label)
+    let fallback = label(lang, "ui-pdf-choose-stack");
+    let chosen_label = chosen.map_or(fallback.as_ref(), |s| s.title.as_str());
+    ComboBox::from_label(label(lang, "ui-pdf-stack-for-note"))
+        .selected_text(chosen_label)
         .show_ui(ui, |ui| {
             for s in stacks.iter().filter(|s| !s.folder.is_empty()) {
                 let picked = ui.selectable_label(s.folder == view.extract.folder, &s.title);
@@ -58,40 +65,49 @@ pub fn show(
         return;
     };
     let mut text = review.text.clone();
-    let title = format!("Convert handwriting, page {}", review.page + 1);
+    let page = (review.page + 1).to_string();
+    let title = label_args(lang, "ui-pdf-review-title", &[("page", &page)]);
     egui::Window::new(title)
         .anchor(Align2::CENTER_CENTER, [0.0, 0.0])
         .collapsible(false)
         .resizable(false)
         .show(ui.ctx(), |ui| {
-            ui.label("Type the text of the handwriting as Markdown. Nothing is saved until you press Save.");
+            ui.label(label(lang, "ui-pdf-review-instructions"));
             if let Some(key) = reading_key(review.reading) {
                 ui.weak(label(lang, key).into_owned());
             }
+            let hint = label(lang, "ui-pdf-review-hint");
             let field = ui.add(
                 TextEdit::multiline(&mut text)
-                    .hint_text("Text of the handwriting")
+                    .hint_text(hint.as_ref())
                     .desired_rows(8)
                     .desired_width(460.0),
             );
-            field.widget_info(|| {
-                egui::WidgetInfo::labeled(egui::Role::TextInput, true, "Text of the handwriting")
+            let field_a11y = hint.into_owned();
+            field.widget_info(move || {
+                egui::WidgetInfo::labeled(egui::Role::TextInput, true, field_a11y.clone())
             });
             if text != review.text {
                 send(out, ReviewMsg::Text(text.clone()));
             }
-            stack_choice(view, stacks, ui, out);
+            stack_choice(view, stacks, lang, ui, out);
             ui.horizontal(|ui| {
                 if ui
-                    .add_enabled(!review.busy, egui::Button::new("Save"))
-                    .on_hover_text("Writes the note in the chosen stack, linked to this page.")
+                    .add_enabled(
+                        !review.busy,
+                        egui::Button::new(label(lang, "ui-pdf-review-save")),
+                    )
+                    .on_hover_text(label(lang, "ui-pdf-review-save-hint"))
                     .clicked()
                 {
                     send(out, ReviewMsg::Save);
                 }
                 if ui
-                    .add_enabled(!review.busy, egui::Button::new("Cancel"))
-                    .on_hover_text("Closes this review. Nothing is written and the handwriting stays.")
+                    .add_enabled(
+                        !review.busy,
+                        egui::Button::new(label(lang, "ui-pdf-cancel")),
+                    )
+                    .on_hover_text(label(lang, "ui-pdf-review-cancel-hint"))
                     .clicked()
                 {
                     send(out, ReviewMsg::Cancel);

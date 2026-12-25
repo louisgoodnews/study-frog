@@ -42,7 +42,8 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let _timer = studyfrog_debugging::timed("ui", "settings draw");
     let tab = current_tab(&state.app);
     log_tab_change(&format!("{tab:?}"));
-    screen_title::headline(ui, "Settings");
+    let title = crate::model::ui_language::label(&state.lang, "shell-burger-settings-title");
+    screen_title::headline(ui, title.as_ref());
     ui.add_space(6.0);
     tab_bar(ui, tab, out);
     ui.separator();

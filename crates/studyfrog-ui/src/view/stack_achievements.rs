@@ -6,6 +6,7 @@ use studyfrog_core::uid::Uid;
 use studyfrog_md::ulid::format_ulid;
 
 use crate::achievements::{AchievementsMsg, Filter, stack_counts};
+use crate::model::ui_language::{label, label_args};
 use crate::msg::Msg;
 use crate::state::{Screen, State};
 
@@ -23,10 +24,14 @@ pub fn badge(state: &State, stack: Uid, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if total == 0 {
         return;
     }
-    let text = format!("{done} / {total} achievements unlocked");
+    let text = label_args(
+        &state.lang,
+        "ui-items-achievements-badge",
+        &[("done", &done.to_string()), ("total", &total.to_string())],
+    );
     if ui
         .link(text)
-        .on_hover_text("Show this stack's achievements")
+        .on_hover_text(label(&state.lang, "ui-items-achievements-badge-hint"))
         .clicked()
     {
         out.push(Msg::Achievements(AchievementsMsg::Filter(Filter::Stack(

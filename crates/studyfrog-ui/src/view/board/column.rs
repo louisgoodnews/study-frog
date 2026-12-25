@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// One column in a redesign card. The card is the drop zone; while a card is dragged, the zone gets the accent outline.
 pub(in super::super) fn column(state: &State, col: &Column, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
@@ -17,7 +18,10 @@ pub(in super::super) fn column(state: &State, col: &Column, ui: &mut egui::Ui, o
         }
         ui.label(title);
         if over {
-            ui.colored_label(ui.visuals().error_fg_color, "Over the WIP limit");
+            ui.colored_label(
+                ui.visuals().error_fg_color,
+                label(&state.lang, "calendar-board-over-wip"),
+            );
         }
         let mut rects = Vec::new();
         let (zone, dropped) = ui.dnd_drop_zone::<Uid, ()>(Frame::new(), |ui| {
@@ -65,7 +69,12 @@ pub(in super::super) fn stack_name(state: &State, uid: Option<Uid>) -> Option<St
 }
 
 /// Draws one board card with its title, stack and points and its buttons, shows a grab cursor over it, and returns its response.
-pub(in super::super) fn card_view(state: &State, card: &Card, ui: &mut egui::Ui, out: &mut Vec<Msg>) -> egui::Response {
+pub(in super::super) fn card_view(
+    state: &State,
+    card: &Card,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) -> egui::Response {
     let pal = palette_of(ui);
     Frame::new()
         .fill(pal.surface)
@@ -79,7 +88,13 @@ pub(in super::super) fn card_view(state: &State, card: &Card, ui: &mut egui::Ui,
                 ui.label(RichText::new(&card.title).strong());
                 let extra = [
                     stack_name(state, card.stack),
-                    card.points.map(|p| format!("{p} pts")),
+                    card.points.map(|p| {
+                        label_args(
+                            &state.lang,
+                            "calendar-board-points",
+                            &[("points", &p.to_string())],
+                        )
+                    }),
                 ];
                 let line: Vec<String> = extra.into_iter().flatten().collect();
                 if !line.is_empty() {

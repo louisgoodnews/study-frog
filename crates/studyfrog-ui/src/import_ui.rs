@@ -1,14 +1,12 @@
 //! Importing cards and making them from a registered card type: update logic. Pure.
-use crate::effect::EffectImport;
-use crate::msg::MsgImport;
-use crate::msg::MsgVault;
 
 use studyfrog_service::import::ImportReport;
 
 use crate::browse::reload;
-use crate::effect::Effect;
-use crate::msg::Msg;
-use crate::state::{Browser, CardDraft, Notice, NoticeKind, Selection, State, VaultInfo};
+use crate::effect::{Effect, EffectImport};
+use crate::model::ui_language::{label, label_args, label_count_args};
+use crate::msg::{Msg, MsgImport, MsgVault};
+use crate::state::{Notice, NoticeKind, Selection, State, VaultInfo};
 
 /// What an import or a card type produced.
 #[derive(Debug, Clone, PartialEq)]
@@ -27,9 +25,9 @@ fn notice(kind: NoticeKind, text: impl Into<String>) -> Option<Notice> {
     })
 }
 
-/// Sets the error notice and returns no effects.
-fn failed(state: &mut State, text: &str) -> Vec<Effect> {
-    state.notice = notice(NoticeKind::Error, text);
+/// Sets the error notice from a catalogue key and returns no effects.
+fn fail_key(state: &mut State, key: &str) -> Vec<Effect> {
+    state.notice = notice(NoticeKind::Error, label(&state.lang, key));
     Vec::new()
 }
 
@@ -46,11 +44,11 @@ fn stack_of(state: &State) -> Option<String> {
 /// a notice when no stack or type is open, or the text is blank.
 pub fn add_from_type(state: &mut State) -> Vec<Effect> {
     let (Some(folder), Some(type_id)) = (stack_of(state), state.browser.card_type.clone()) else {
-        return failed(state, "Open a stack first.");
+        return fail_key(state, "library-import-need-stack");
     };
     let source = state.browser.draft.front.clone();
     if source.trim().is_empty() {
-        return failed(state, "Write the text to make cards from first.");
+        return fail_key(state, "library-import-need-text");
     }
     state.notice = None;
     vec![Effect::Import(EffectImport::CreateFromType {
@@ -63,11 +61,11 @@ pub fn add_from_type(state: &mut State) -> Vec<Effect> {
 /// Checks that a stack is open and a file is chosen, then returns the effect that imports the file into the stack.
 fn import_clicked(state: &mut State) -> Vec<Effect> {
     let Some(folder) = stack_of(state) else {
-        return failed(state, "Open a stack first.");
+        return fail_key(state, "library-import-need-stack");
     };
     let path = state.browser.import_path.trim().to_owned();
     if path.is_empty() {
-        return failed(state, "Choose the file to import first.");
+        return fail_key(state, "library-import-need-file");
     }
     state.notice = None;
     vec![Effect::Import(EffectImport::ImportFile { folder, path })]
@@ -75,40 +73,46 @@ fn import_clicked(state: &mut State) -> Vec<Effect> {
 
 /// Handles an import result: it reports the cards created and skipped, clears the import fields, reloads and closes the import dialog once cards were created.
 fn imported(state: &mut State, result: Result<ImportOutcome, String>) -> Vec<Effect> {
-    match result {
-        Ok(ImportOutcome { info, report }) => {
-            let mut text = format!("Created {} card(s).", report.created);
-            if !report.skipped.is_empty() {
-                text.push_str(&format!(
-                    " Skipped {}: {}",
-                    report.skipped.len(),
-                    report.skipped.join("; ")
-                ));
-            }
-            let browser = Browser {
-                draft: CardDraft::default(),
-                import_path: String::new(),
-                ..state.browser.clone()
-            };
-            let effects = reload(&browser.selection);
-            let kind = if report.created == 0 {
-                NoticeKind::Error
-            } else {
-                NoticeKind::Info
-            };
-            let modal = if report.created > 0 && state.modal == Some(crate::modal::Modal::Import) {
-                None
-            } else {
-                state.modal.clone()
-            };
-            state.vault = Some(info);
-            state.browser = browser;
-            state.modal = modal;
-            state.notice = notice(kind, text);
-            effects
+    let (info, report) = match result {
+        Ok(ImportOutcome { info, report }) => (info, report),
+        Err(e) => {
+            let msg = label_args(
+                &state.lang,
+                "library-import-create-failed",
+                &[("error", &e)],
+            );
+            state.notice = notice(NoticeKind::Error, msg);
+            return Vec::new();
         }
-        Err(e) => failed(state, &format!("Could not create the cards: {e}")),
+    };
+    let base = label_count_args(
+        &state.lang,
+        "library-import-created",
+        "n",
+        report.created,
+        &[],
+    );
+    let text = if report.skipped.is_empty() {
+        base
+    } else {
+        let (count, list) = (report.skipped.len().to_string(), report.skipped.join("; "));
+        let pairs = [("base", base.as_str()), ("count", &count), ("list", &list)];
+        label_args(&state.lang, "library-import-created-skipped", &pairs)
+    };
+    state.browser.draft = Default::default();
+    state.browser.import_path.clear();
+    let effects = reload(&state.browser.selection);
+    let kind = if report.created == 0 {
+        NoticeKind::Error
+    } else {
+        NoticeKind::Info
+    };
+    if report.created > 0 && state.modal == Some(crate::modal::Modal::Import) {
+        state.modal = None;
     }
+    state.vault = Some(info);
+    state.notice = notice(kind, text);
+    effects
 }
 
 /// Handle the import and card-type messages; anything else is returned unchanged.

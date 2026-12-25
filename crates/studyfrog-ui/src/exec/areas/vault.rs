@@ -58,6 +58,9 @@ pub fn import(w: &mut Worker, e: EffectImport, now_ns: i64) -> Vec<Msg> {
         } => exec_import::from_card_type(w, &folder, &type_id, &source, now_ns),
         EffectImport::AddImage(target) => exec_import::add_image(w, target),
         EffectImport::EditPicture(path, op) => exec_import::edit_picture(w, &path, op),
+        EffectImport::AnnotatePicture(path, marks) => {
+            exec_import::annotate_picture(w, &path, &marks)
+        }
         EffectImport::CreateItem {
             kind,
             title,
@@ -110,7 +113,9 @@ pub fn browse(w: &mut Worker, e: EffectBrowse, now_ns: i64) -> Vec<Msg> {
         EffectBrowse::LoadCases(folder) => crate::exec_library::load_cases(w, folder),
         EffectBrowse::MemoryDeck(folder) => crate::exec_items::memory_deck(w, folder),
         EffectBrowse::SearchItems(query) => search(w, query),
-        EffectBrowse::LoadPhase2(kind, stack) => super::super::games::load_phase2(w, kind, stack, now_ns),
+        EffectBrowse::LoadPhase2(kind, stack) => {
+            super::super::games::load_phase2(w, kind, stack, now_ns)
+        }
         EffectBrowse::CheckBlitz(stack) => super::super::games::check_blitz(w, stack, now_ns),
         EffectBrowse::LoadBio => super::super::bio::load(w, now_ns),
         EffectBrowse::LogBio {

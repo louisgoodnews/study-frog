@@ -5,3 +5,4 @@ home-tour-start-button = ツアーを始める
 home-tour-start-hint = 初回ツアーを始めます。一度に一つのステップずつ進みます。
 home-tour-decline-button = 今はしない
 home-tour-decline-hint = このカードを非表示にします。ツアーはヘルプに残ります。
+home-load-failed = ホーム画面を読み込めませんでした: { $error }

@@ -5,3 +5,4 @@ home-tour-start-button = Spustiť prehliadku
 home-tour-start-hint = Spustí úvodnú prehliadku po jednom kroku.
 home-tour-decline-button = Teraz nie
 home-tour-decline-hint = Skryje túto kartu. Prehliadka zostáva v Pomocníkovi.
+home-load-failed = Domovskú obrazovku sa nepodarilo načítať: { $error }

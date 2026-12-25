@@ -46,6 +46,7 @@ pub fn save_review(
                     page: job.page,
                     text: &job.text,
                     folder: &job.folder,
+                    recogniser: job.recogniser.as_deref(),
                 };
                 note_from_ink(s, &req, ids)
             })

@@ -5,28 +5,28 @@ use crate::diary_scales::StandardScaleInfo;
 /// Satisfaction & Retention scale.
 pub const SATISFACTION: StandardScaleInfo = StandardScaleInfo {
     id: "satisfaction",
-    name: "Satisfaction & Retention",
-    question: "How satisfied are you with your session and how well it will stick?",
-    levels: [
+    name_key: "diary-scale-satisfaction-name",
+    question_key: "diary-scale-satisfaction-question",
+    level_keys: [
         (
-            "Disappointed",
-            "Frustrated; feeling that time was largely wasted.",
+            "diary-scale-satisfaction-level-1-label",
+            "diary-scale-satisfaction-level-1-desc",
         ),
         (
-            "Unsatisfied",
-            "Discontented; doubt that the material will stick.",
+            "diary-scale-satisfaction-level-2-label",
+            "diary-scale-satisfaction-level-2-desc",
         ),
         (
-            "Content",
-            "Reasonable progress; adequately satisfied with the outcome.",
+            "diary-scale-satisfaction-level-3-label",
+            "diary-scale-satisfaction-level-3-desc",
         ),
         (
-            "Satisfied",
-            "Solid accomplishment; confident the knowledge will stick.",
+            "diary-scale-satisfaction-level-4-label",
+            "diary-scale-satisfaction-level-4-desc",
         ),
         (
-            "Delighted",
-            "Thrilled with progress; deep sense of fulfillment and durable memory.",
+            "diary-scale-satisfaction-level-5-label",
+            "diary-scale-satisfaction-level-5-desc",
         ),
     ],
 };
@@ -34,28 +34,28 @@ pub const SATISFACTION: StandardScaleInfo = StandardScaleInfo {
 /// Conceptual understanding scale.
 pub const UNDERSTANDING: StandardScaleInfo = StandardScaleInfo {
     id: "understanding",
-    name: "Conceptual understanding",
-    question: "How deeply did you comprehend the underlying concepts?",
-    levels: [
+    name_key: "diary-scale-understanding-name",
+    question_key: "diary-scale-understanding-question",
+    level_keys: [
         (
-            "Surface rote",
-            "Pure surface memorization without grasping the underlying logic.",
+            "diary-scale-understanding-level-1-label",
+            "diary-scale-understanding-level-1-desc",
         ),
         (
-            "Vague grasp",
-            "Foggy comprehension; can recognize patterns but cannot explain why.",
+            "diary-scale-understanding-level-2-label",
+            "diary-scale-understanding-level-2-desc",
         ),
         (
-            "Working understanding",
-            "Understand the main mechanisms and standard cases.",
+            "diary-scale-understanding-level-3-label",
+            "diary-scale-understanding-level-3-desc",
         ),
         (
-            "Thorough comprehension",
-            "Clear understanding of concepts and their relations.",
+            "diary-scale-understanding-level-4-label",
+            "diary-scale-understanding-level-4-desc",
         ),
         (
-            "Deep insight",
-            "Comprehensive mastery; can explain, synthesize, and transfer easily.",
+            "diary-scale-understanding-level-5-label",
+            "diary-scale-understanding-level-5-desc",
         ),
     ],
 };
@@ -63,25 +63,28 @@ pub const UNDERSTANDING: StandardScaleInfo = StandardScaleInfo {
 /// Mood scale.
 pub const MOOD: StandardScaleInfo = StandardScaleInfo {
     id: "mood",
-    name: "Mood",
-    question: "What was your emotional disposition while studying?",
-    levels: [
+    name_key: "diary-scale-mood-name",
+    question_key: "diary-scale-mood-question",
+    level_keys: [
         (
-            "Frustrated / Negative",
-            "Irritable, bored, or resentful toward studying.",
+            "diary-scale-mood-level-1-label",
+            "diary-scale-mood-level-1-desc",
         ),
         (
-            "Subdued",
-            "Unenthusiastic or flat; treating study as a chore.",
+            "diary-scale-mood-level-2-label",
+            "diary-scale-mood-level-2-desc",
         ),
         (
-            "Neutral",
-            "Calm and even-keeled; steady emotional baseline.",
+            "diary-scale-mood-level-3-label",
+            "diary-scale-mood-level-3-desc",
         ),
-        ("Positive", "Cheerful and receptive; enjoying the process."),
         (
-            "Joyful / Inspired",
-            "Enthusiastic, curious, and excited by learning.",
+            "diary-scale-mood-level-4-label",
+            "diary-scale-mood-level-4-desc",
+        ),
+        (
+            "diary-scale-mood-level-5-label",
+            "diary-scale-mood-level-5-desc",
         ),
     ],
 };

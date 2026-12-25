@@ -22,10 +22,10 @@ class CoverageTests(unittest.TestCase):
         langs = [("en", self.ftl("en.ftl", english)), ("de", self.ftl("de.ftl", other))]
         return check(langs, files=[])
 
-    def test_missing_key_is_a_warning_while_stories_are_open(self):
+    def test_missing_key_is_an_error_when_strict_missing_is_enabled(self):
         errors, warnings = self.run_check("a = A\nb = B\n", "a = A\n")
-        self.assertEqual(errors, [])
-        self.assertEqual(warnings, ["de: key `b` is missing"])
+        self.assertEqual(errors, ["de: key `b` is missing"])
+        self.assertEqual(warnings, [])
 
     def test_language_key_missing_from_english_is_an_error(self):
         errors, _ = self.run_check("a = A\n", "a = A\nextra = X\n")

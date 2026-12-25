@@ -3,6 +3,7 @@
 use eframe::egui;
 
 use crate::library_ui::LibraryMsg;
+use crate::model::ui_language::label;
 use crate::msg::Msg;
 use crate::stack_view_ui::StackViewMsg;
 use crate::state::State;
@@ -15,6 +16,7 @@ fn send(out: &mut Vec<Msg>, m: StackViewMsg) {
 
 /// The tab.
 pub fn draw(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let lang = &state.lang;
     let Some(g) = state
         .library
         .stack_view
@@ -22,32 +24,36 @@ pub fn draw(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
         .as_ref()
         .filter(|g| g.folder == folder)
     else {
-        ui.label("Reading the goals…");
+        ui.label(label(lang, "ui-items-goals-loading"));
         return;
     };
-    ui.weak("What do you want to reach with this stack? Write a bullet list; check boxes (- [ ]) are fine. It is saved under a Goals heading in the stack's file.");
-    if let Some(text) = md_editor(ui, "Goals", &g.draft, (8, Mode::Write), None, out) {
+    ui.weak(label(lang, "ui-items-goals-prompt"));
+    let editor_label = label(lang, "ui-items-goals-editor-label");
+    if let Some(text) = md_editor(ui, &editor_label, &g.draft, (8, Mode::Write), None, out) {
         send(out, StackViewMsg::GoalsEdited(text));
     }
     let dirty = g.draft != g.saved;
     ui.horizontal(|ui| {
         if ui
-            .add_enabled(dirty && !g.saving, egui::Button::new("Save goals"))
-            .on_hover_text("Saves the goals of this stack.")
+            .add_enabled(
+                dirty && !g.saving,
+                egui::Button::new(label(lang, "ui-items-goals-save")),
+            )
+            .on_hover_text(label(lang, "ui-items-goals-save-hint"))
             .clicked()
         {
             send(out, StackViewMsg::GoalsSave);
         }
         if dirty
             && ui
-                .button("Discard changes")
-                .on_hover_text("Throws away the unsaved changes.")
+                .button(label(lang, "ui-items-goals-discard"))
+                .on_hover_text(label(lang, "ui-items-goals-discard-hint"))
                 .clicked()
         {
             send(out, StackViewMsg::GoalsEdited(g.saved.clone()));
         }
         if dirty {
-            ui.weak("Unsaved changes");
+            ui.weak(label(lang, "ui-items-goals-unsaved"));
         }
     });
 }

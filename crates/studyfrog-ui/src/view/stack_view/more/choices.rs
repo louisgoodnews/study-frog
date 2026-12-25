@@ -1,19 +1,23 @@
 //! The format and presentation choices of the stack overflow menu.
 use super::super::*;
+use crate::model::ui_language::{LangState, label};
 
 /// The format-comparison switch of this deck (STORY-0260). Off by default; the switch is the user's own choice.
-pub(super) fn format_switch_item(stack: &StackRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(super) fn format_switch_item(
+    lang: &LangState,
+    stack: &StackRow,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let on = stack.format_comparison;
-    let label = if on {
-        "Format comparison: on"
+    let key = if on {
+        "ui-items-more-format-on"
     } else {
-        "Format comparison: off"
+        "ui-items-more-format-off"
     };
     if ui
-        .selectable_label(on, label)
-        .on_hover_text(
-            "Presents each item of this deck in one of the formats and compares them. Off by default.",
-        )
+        .selectable_label(on, label(lang, key))
+        .on_hover_text(label(lang, "ui-items-more-format-hint"))
         .clicked()
     {
         let msg = crate::stack_view_ui::format_switch::FormatMsg::Set(stack.folder.clone(), !on);
@@ -23,25 +27,30 @@ pub(super) fn format_switch_item(stack: &StackRow, ui: &mut egui::Ui, out: &mut 
 }
 
 /// The presentation choice of this deck. Text first is the default; the cards show no diagram yet.
-pub(super) fn presentation_menu(stack: &StackRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(super) fn presentation_menu(
+    lang: &LangState,
+    stack: &StackRow,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     use studyfrog_core::presentation::{Presentation, presentation_or_default};
     let current = presentation_or_default(stack.presentation);
-    ui.menu_button("Presentation", |ui| {
-        for (p, label, hover) in [
+    ui.menu_button(label(lang, "ui-items-more-presentation"), |ui| {
+        for (p, label_key, hover_key) in [
             (
                 Presentation::TextFirst,
-                "Text first",
-                "Cards show their text (the default).",
+                "ui-items-more-pres-text-first",
+                "ui-items-more-pres-text-first-hint",
             ),
             (
                 Presentation::TextDiagram,
-                "Text with a diagram",
-                "Saved for this deck. The cards do not show a diagram yet.",
+                "ui-items-more-pres-text-diagram",
+                "ui-items-more-pres-text-diagram-hint",
             ),
         ] {
             if ui
-                .selectable_label(current == p, label)
-                .on_hover_text(hover)
+                .selectable_label(current == p, label(lang, label_key))
+                .on_hover_text(label(lang, hover_key))
                 .clicked()
             {
                 let msg = crate::stack_view_ui::presentation::PresentationMsg::Set(
@@ -54,5 +63,5 @@ pub(super) fn presentation_menu(stack: &StackRow, ui: &mut egui::Ui, out: &mut V
         }
     })
     .response
-    .on_hover_text("How this deck is presented. You choose it; the app does not.");
+    .on_hover_text(label(lang, "ui-items-more-pres-hint"));
 }

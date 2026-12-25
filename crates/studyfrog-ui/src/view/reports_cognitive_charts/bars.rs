@@ -4,6 +4,7 @@ use eframe::egui::{self, Align2, Pos2, Rect, Vec2};
 
 use super::frame::{area, axes, label};
 use crate::theme::palette_of;
+use crate::view::help::{tr_args, tr_count_args};
 
 /// Counts per bin as bars from zero. Bin `i` starts at `i * bin_s` seconds; the last bin holds
 /// everything longer, and its label ends in `+`.
@@ -21,7 +22,7 @@ pub fn bars(ui: &mut egui::Ui, counts: &[u32], bin_s: u32) {
         painter.rect_filled(bar, 2.0, pal.accent.gamma_multiply(0.7));
         let start = i as u32 * bin_s;
         let text = if i + 1 == counts.len() {
-            format!("{start}+ s")
+            tr_args("reports-cog-bin-plus", &[("start", &start.to_string())])
         } else {
             format!("{start}")
         };
@@ -33,11 +34,12 @@ pub fn bars(ui: &mut egui::Ui, counts: &[u32], bin_s: u32) {
             pal.text_weak,
         );
     }
+    let top_count = counts.iter().copied().max().unwrap_or(0).max(1) as usize;
     label(
         &painter,
         r.left_top() - Vec2::new(4.0, 0.0),
         Align2::RIGHT_TOP,
-        &format!("{top:.0} answers"),
+        &tr_count_args("reports-cog-answers-count", "n", top_count, &[]),
         pal.text_weak,
     );
 }

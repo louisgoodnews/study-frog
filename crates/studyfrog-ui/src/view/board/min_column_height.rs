@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label;
 
 /// The smallest height of a board column, in points.
 pub(in super::super) const MIN_COLUMN_HEIGHT: f32 = 320.0;
@@ -17,7 +18,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     studyfrog_logging::debug!(view = %"board", "board view shown");
     gradient_panel::panel(ui, HEADER_HEIGHT, |ui, s| {
         ui.label(
-            RichText::new("Board")
+            RichText::new(label(&state.lang, "calendar-board-heading"))
                 .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                 .strong()
                 .color(s.gradient_text),
@@ -26,32 +27,32 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(4.0);
     let k = &state.kanban;
     let Some(board) = &k.board else {
-        ui.label("Loading the board…");
+        ui.label(label(&state.lang, "calendar-board-loading"));
         return;
     };
     ui.horizontal(|ui| {
         let mut force = k.force;
         if ui
-            .checkbox(&mut force, "Allow exceeding WIP limits")
+            .checkbox(&mut force, label(&state.lang, "calendar-board-allow-wip"))
             .changed()
         {
             send(out, BoardMsg::Force(force));
         }
     });
     ui.horizontal(|ui| {
-        let label = ui.label("New card title");
+        let field_label = ui.label(label(&state.lang, "calendar-board-new-title"));
         let mut title = k.new_title.clone();
         // The button must stay on screen: the field takes what is left of the row.
         let room = (ui.available_width() - 110.0).max(120.0);
         let field = egui::TextEdit::singleline(&mut title)
-            .hint_text("added to the first column")
+            .hint_text(label(&state.lang, "calendar-board-new-title-hint"))
             .desired_width(room);
-        ui.add(field).labelled_by(label.id);
+        ui.add(field).labelled_by(field_label.id);
         if title != k.new_title {
             send(out, BoardMsg::NewTitle(title));
         }
-        if kit::primary_button(ui, "Add card")
-            .on_hover_text("Adds a card.")
+        if kit::primary_button(ui, &label(&state.lang, "calendar-board-add-card"))
+            .on_hover_text(label(&state.lang, "calendar-board-add-card-hint"))
             .clicked()
         {
             send(out, BoardMsg::Add);

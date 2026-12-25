@@ -7,6 +7,7 @@ use super::load::reload;
 use super::move_to::move_to;
 use super::types::{MoveForm, ReviewEffect, ReviewMsg};
 use crate::effect::{Effect, EffectVault};
+use crate::model::ui_language::{label, label_args};
 use crate::state::{NoticeKind, State};
 
 /// Handle a message about the planned reviews. Every change is applied in place by [`apply`].
@@ -48,12 +49,14 @@ fn apply(state: &mut State, msg: ReviewMsg) -> Vec<Effect> {
             None => Vec::new(),
         },
         ReviewMsg::Undone(Ok(())) => {
-            notice(state, NoticeKind::Info, "Move undone.".to_owned());
+            let text = label(&state.lang, "calendar-reviews-undone").into_owned();
+            notice(state, NoticeKind::Info, text);
             state.library.stale = true;
             reload(state)
         }
         ReviewMsg::Undone(Err(e)) => {
-            notice(state, NoticeKind::Error, format!("Could not undo: {e}"));
+            let text = label_args(&state.lang, "library-bulk-undo-failed", &[("error", &e)]);
+            notice(state, NoticeKind::Error, text);
             Vec::new()
         }
         ReviewMsg::OpenStack(stack) => open_stack(state, stack),

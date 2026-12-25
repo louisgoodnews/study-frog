@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::image::placeholder;
 
 /// Renders the real-time chat stream, handling pulsing prefill feedback and live tokens.
 pub fn render_chat_stream(ui: &mut egui::Ui, state: &ChatStreamState, p: &Palette) {
@@ -14,7 +15,7 @@ pub fn render_chat_stream(ui: &mut egui::Ui, state: &ChatStreamState, p: &Palett
             .show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 ui.label(
-                    RichText::new("Assistant")
+                    RichText::new(placeholder("ui-agent-chat-assistant", &[]))
                         .small()
                         .strong()
                         .color(p.text_weak),
@@ -47,7 +48,7 @@ pub fn render_chat_stream(ui: &mut egui::Ui, state: &ChatStreamState, p: &Palett
         ui.horizontal(|ui| {
             ui.spinner();
             ui.label(
-                RichText::new("Thinking / Analyzing vault...")
+                RichText::new(placeholder("ui-agent-stream-thinking", &[]))
                     .italics()
                     .color(pulse_color),
             );
@@ -71,7 +72,11 @@ pub fn render_chat_stream(ui: &mut egui::Ui, state: &ChatStreamState, p: &Palett
             .show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("Error:").strong().color(p.danger));
+                    ui.label(
+                        RichText::new(placeholder("ui-agent-stream-error", &[]))
+                            .strong()
+                            .color(p.danger),
+                    );
                     ui.label(RichText::new(err).color(p.danger));
                 });
             });

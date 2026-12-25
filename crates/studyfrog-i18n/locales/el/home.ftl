@@ -5,3 +5,4 @@ home-tour-start-button = Έναρξη ξενάγησης
 home-tour-start-hint = Ξεκινά την ξενάγηση πρώτης εκτέλεσης, ένα βήμα τη φορά.
 home-tour-decline-button = Όχι τώρα
 home-tour-decline-hint = Κρύβει αυτή την κάρτα. Η ξενάγηση παραμένει στη Βοήθεια.
+home-load-failed = Δεν ήταν δυνατή η ανάγνωση της αρχικής οθόνης: { $error }

@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label;
 
 /// The width of a folder tile in the grid, in points.
 pub(in super::super) const TILE_W: f32 = 128.0;
@@ -28,11 +29,11 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         ui.vertical_centered(|ui| {
             ui.add_space(48.0);
             let msg = if state.folders.show_starred_only {
-                "No starred items yet."
+                label(&state.lang, "folders-grid-empty-starred")
             } else if !state.folders.filter.trim().is_empty() {
-                "No items match this filter."
+                label(&state.lang, "folders-grid-empty-filter")
             } else {
-                "This folder is empty. Use + Folder or + Note to add something."
+                label(&state.lang, "folders-grid-empty")
             };
             ui.weak(msg);
         });

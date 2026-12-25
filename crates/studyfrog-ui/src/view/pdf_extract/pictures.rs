@@ -1,22 +1,26 @@
 //! The pictures section of the PDF extract panel: choose the pictures of the PDF to keep.
 use super::*;
+use crate::model::ui_language::{LangState, label, label_args};
 
 /// Draws the Pictures section of the PDF extract panel: buttons to save the page pictures and to take a region snapshot, and one occlusion card button per picture.
-pub(super) fn pictures(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(super) fn pictures(view: &PdfView, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.separator();
-    ui.strong("Pictures");
+    ui.strong(label(lang, "ui-pdf-pictures-heading"));
     ui.horizontal_wrapped(|ui| {
         if ui
-            .button("Save the pictures of this page")
-            .on_hover_text("Saves the pictures on this page to files.")
+            .button(label(lang, "ui-pdf-pictures-save"))
+            .on_hover_text(label(lang, "ui-pdf-pictures-save-hint"))
             .clicked()
         {
             send(out, ExtractMsg::SavePictures);
         }
-        let snap = egui::Button::selectable(view.extract.snapshot_mode, "Snapshot of a region");
+        let snap = egui::Button::selectable(
+            view.extract.snapshot_mode,
+            label(lang, "ui-pdf-pictures-snapshot"),
+        );
         if ui
             .add(snap)
-            .on_hover_text("Then drag a rectangle on the page")
+            .on_hover_text(label(lang, "ui-pdf-pictures-snapshot-hint"))
             .clicked()
         {
             send(out, ExtractMsg::ToggleSnapshot);
@@ -30,15 +34,19 @@ pub(super) fn pictures(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 p.clone(),
             );
             if ui
-                .small_button(format!("Occlusion card from {p}"))
-                .on_hover_text("Makes a picture-mask card from this part of the page.")
+                .small_button(label_args(
+                    lang,
+                    "ui-pdf-pictures-occlusion",
+                    &[("path", p)],
+                ))
+                .on_hover_text(label(lang, "ui-pdf-pictures-occlusion-hint"))
                 .clicked()
             {
                 out.push(Msg::Recall(make));
             }
             if ui
-                .small_button("Copy Markdown")
-                .on_hover_text("Copies this as Markdown text.")
+                .small_button(label(lang, "ui-pdf-pictures-copy-md"))
+                .on_hover_text(label(lang, "ui-pdf-pictures-copy-md-hint"))
                 .clicked()
             {
                 let name = p.rsplit('/').next().unwrap_or(p);
@@ -53,7 +61,7 @@ pub(super) fn pictures(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let none = view.extract.pictures.is_empty();
     ui.add_enabled(
         !none,
-        egui::Checkbox::new(&mut include, "Put these pictures at the end of the note"),
+        egui::Checkbox::new(&mut include, label(lang, "ui-pdf-pictures-include")),
     );
     if include != view.extract.include_pictures {
         send(out, ExtractMsg::IncludePictures(include));

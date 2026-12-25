@@ -1,16 +1,20 @@
-use super::*;
+use std::borrow::Cow;
 
-/// Returns the English name of a weekday index, where zero is Monday and any value above six is Sunday.
-pub(in super::super) fn weekday_name(idx: u8) -> &'static str {
-    match idx {
-        0 => "Monday",
-        1 => "Tuesday",
-        2 => "Wednesday",
-        3 => "Thursday",
-        4 => "Friday",
-        5 => "Saturday",
-        _ => "Sunday",
-    }
+use super::*;
+use crate::model::ui_language::{LangState, label};
+
+/// Returns the localized name of a weekday index, where zero is Monday and any value above six is Sunday.
+pub(in super::super) fn weekday_name<'a>(lang: &'a LangState, idx: u8) -> Cow<'a, str> {
+    let key = match idx {
+        0 => "calendar-weekday-mon",
+        1 => "calendar-weekday-tue",
+        2 => "calendar-weekday-wed",
+        3 => "calendar-weekday-thu",
+        4 => "calendar-weekday-fri",
+        5 => "calendar-weekday-sat",
+        _ => "calendar-weekday-sun",
+    };
+    label(lang, key)
 }
 
 /// Returns the title of the stack with the given id, when the vault has it.
@@ -27,6 +31,7 @@ pub(in super::super) fn stack_title(state: &State, uid: Option<Uid>) -> Option<S
 /// Draw the weekly academic timetable.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = &state.planner;
+    let lang = &state.lang;
 
     if let Some(form) = &p.timetable_form {
         draw_form(state, form, ui, out);
@@ -35,13 +40,13 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
     ui.horizontal(|ui| {
         ui.label(
-            RichText::new("Weekly Academic Timetable")
+            RichText::new(label(lang, "calendar-timetable-heading"))
                 .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                 .strong(),
         );
         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-            if kit::primary_button(ui, "+ Add lecture / class")
-                .on_hover_text("Adds a lecture or class to the timetable.")
+            if kit::primary_button(ui, &label(lang, "calendar-timetable-add"))
+                .on_hover_text(label(lang, "calendar-timetable-add-hint"))
                 .clicked()
             {
                 out.push(Msg::Plan(PlanMsg::OpenTimetableForm(None)));
@@ -79,9 +84,11 @@ pub(in super::super) fn draw_day_group(
     out: &mut Vec<Msg>,
 ) {
     let pal = palette_of(ui);
-    kit::section(ui, weekday_name(day));
+    kit::section(ui, &weekday_name(&state.lang, day));
     if entries.is_empty() {
-        ui.label(RichText::new("No scheduled lectures or lessons").color(pal.text_weak));
+        ui.label(
+            RichText::new(label(&state.lang, "calendar-timetable-day-empty")).color(pal.text_weak),
+        );
         ui.add_space(6.0);
         return;
     }

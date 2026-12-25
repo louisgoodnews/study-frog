@@ -2,6 +2,7 @@
 //! writes the deck's `_stack.toml`. Only the user's own choice reaches here. Pure.
 
 use crate::effect::{Effect, EffectVault};
+use crate::model::ui_language::label_args;
 use crate::state::{Notice, NoticeKind, State, VaultInfo};
 
 /// Messages of the format-comparison switch on a stack page.
@@ -28,7 +29,7 @@ pub fn update(state: &mut State, msg: FormatMsg) -> Vec<Effect> {
         FormatMsg::Applied(Err(e)) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Could not change the format comparison: {e}"),
+                text: label_args(&state.lang, "ui-items-format-set-failed", &[("error", &e)]),
             });
             Vec::new()
         }

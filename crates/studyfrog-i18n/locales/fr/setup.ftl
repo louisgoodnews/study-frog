@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Le temps utilisé s'affiche. La session continue ju
 setup-pacing-countdown-note = La session se termine d'elle-même quand le temps est écoulé ; l'élément affiché à ce moment compte comme non répondu.
 setup-pacing-minutes = { $minutes } minutes
 setup-pacing-minutes-field = Minutes du compte à rebours (1 à 180)
+setup-pacing-countdown-of = Compte à rebours de { $time }

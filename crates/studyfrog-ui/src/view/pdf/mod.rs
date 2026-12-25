@@ -13,6 +13,7 @@ use self::search_bar::search;
 use self::toolbar_nav::navigation;
 use eframe::egui::{self, RichText};
 
+use crate::model::ui_language::{LangState, label, label_args, label_count_args};
 use crate::msg::Msg;
 use crate::pdf_types::{PdfMsg, PdfView, Side};
 use crate::state::State;
@@ -29,7 +30,7 @@ fn msg(out: &mut Vec<Msg>, m: PdfMsg) {
 }
 
 /// The document's title and page counter on the gradient panel (EPIC-073, STORY-0235).
-fn headline(view: &PdfView, ui: &mut egui::Ui) {
+fn headline(view: &PdfView, lang: &LangState, ui: &mut egui::Ui) {
     gradient_panel::panel(ui, HEADER_HEIGHT, |ui, s| {
         ui.horizontal_wrapped(|ui| {
             ui.label(
@@ -39,9 +40,15 @@ fn headline(view: &PdfView, ui: &mut egui::Ui) {
                     .color(s.gradient_text),
             );
             if let Some(info) = &view.info {
+                let page = (view.page + 1).to_string();
+                let total = info.page_count.to_string();
                 ui.label(
-                    RichText::new(format!("Page {} of {}", view.page + 1, info.page_count))
-                        .color(s.gradient_text),
+                    RichText::new(label_args(
+                        lang,
+                        "ui-pdf-page-of",
+                        &[("page", &page), ("total", &total)],
+                    ))
+                    .color(s.gradient_text),
                 );
             }
         });
@@ -50,14 +57,14 @@ fn headline(view: &PdfView, ui: &mut egui::Ui) {
 
 /// The header shows three buttons: Previous, Next and More. Back to library, zoom, search hits, copy,
 /// arrange and the side panels are in More. The row sits in a redesign card.
-fn toolbar(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>, requested: bool) {
+fn toolbar(view: &PdfView, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>, req: bool) {
     home_hero::card(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
-            navigation(view, ui, out);
+            navigation(view, lang, ui, out);
             ui.separator();
-            search(view, ui, out, requested);
+            search(view, ui, out, req);
             ui.separator();
-            more(view, ui, out);
+            more(view, lang, ui, out);
         });
     });
 }
@@ -74,42 +81,38 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .vault
         .as_ref()
         .map_or(&[][..], |v| v.overview.stacks.as_slice());
+    let lang = &state.lang;
     let Some(view) = &state.pdf else {
-        ui.weak("No PDF is open. Choose one from the search or the library.");
+        ui.weak(label(lang, "ui-pdf-none-open"));
         return;
     };
     if let Some(error) = &view.error {
         ui.colored_label(
             ui.visuals().error_fg_color,
-            format!("This PDF cannot be shown: {error}"),
+            label_args(lang, "ui-pdf-show-error", &[("error", error)]),
         );
     }
-    review::show(view, stacks, &state.lang, ui, out);
-    headline(view, ui);
+    review::show(view, stacks, lang, ui, out);
+    headline(view, lang, ui);
     ui.add_space(8.0);
     pdf_touch::scope(ui, |ui| {
-        toolbar(view, ui, out, state.chrome.search_focus);
+        toolbar(view, lang, ui, out, state.chrome.search_focus);
         home_hero::card(ui, |ui| {
-            pdf_notes::bar(view, ui, out);
-            ink::bar(view, ui, out);
+            pdf_notes::bar(view, lang, ui, out);
+            ink::bar(view, lang, ui, out);
         });
-        link_question(view, ui, out);
+        link_question(view, lang, ui, out);
     });
     ui.separator();
     if view.info.is_none() {
         if view.error.is_none() {
-            ui.weak("Opening the file ...");
+            ui.weak(label(lang, "ui-pdf-opening"));
         }
         return;
     }
     if !view.scanned.is_empty() {
         let n = view.scanned.len();
-        ui.weak(format!(
-            "{n} {} of this PDF only {} pictures, without text. {} cannot be searched, selected or turned into notes (reading text from pictures is not part of StudyFrog yet).",
-            if n == 1 { "page" } else { "pages" },
-            if n == 1 { "holds" } else { "hold" },
-            if n == 1 { "It" } else { "They" },
-        ));
+        ui.weak(label_count_args(lang, "ui-pdf-scanned-notice", "n", n, &[]));
     }
     let rtl = crate::view::mirror::on(state);
     if view.side != Side::Closed {
@@ -118,11 +121,11 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             .show(ui, |ui| {
                 let mut mirrored = crate::view::mirror::child(ui, rtl);
                 let ui = mirrored.as_mut().unwrap_or(ui);
-                pdf_side::draw(view, stacks, ui, out)
+                pdf_side::draw(view, stacks, lang, ui, out)
             });
     }
     egui::CentralPanel::default().show(ui, |ui| match &view.arrange {
-        Some(a) => pdf_arrange::draw(view, a, ui, out),
-        None => pdf_page::draw(view, ui, out),
+        Some(a) => pdf_arrange::draw(view, a, lang, ui, out),
+        None => pdf_page::draw(view, lang, ui, out),
     });
 }

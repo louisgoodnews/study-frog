@@ -2,17 +2,20 @@
 //! and ink over it, and the input that selects, places or follows them.
 use eframe::egui::{self, Color32, ScrollArea, Sense, Vec2};
 
+#[path = "ink_select.rs"]
+mod ink_select;
+
 use super::input::{place, select, snapshot};
 use super::scale::{layout, layout_at};
 use super::{mark_used, picture_for, prune, texture};
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::msg::Msg;
 use crate::pdf_types::{PageKey, PdfMsg, PdfView};
 use crate::pdf_ui::ink_types::InkMode;
-use crate::view::pdf::ink;
 use crate::view::{pdf_paint, pdf_touch};
 
 /// Draw the shown page, scrollable, and ask for its picture when it is missing.
-pub fn draw(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub fn draw(view: &PdfView, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let Some(size) = view
         .info
         .as_ref()
@@ -59,8 +62,10 @@ pub fn draw(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             Sense::click_and_drag(),
         );
         let touching = pdf_touch::touch_latched(ui, &response, gesture.is_some());
-        response.widget_info(|| {
-            egui::WidgetInfo::labeled(egui::Role::Image, true, format!("Page {}", view.page + 1))
+        let page_num = (view.page + 1).to_string();
+        let page_a11y = label_args(lang, "ui-pdf-preview-page-num", &[("page", &page_num)]);
+        response.widget_info(move || {
+            egui::WidgetInfo::labeled(egui::Role::Image, true, page_a11y.clone())
         });
         match picture_for(view, key) {
             Some(px) => {
@@ -83,7 +88,7 @@ pub fn draw(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         pdf_paint::paint_links(view, ui, rect, logical);
         pdf_paint::paint_ink(view, ui, rect, logical);
         if view.ink_mode != InkMode::Off {
-            ink::input(view, &response, rect, logical, out);
+            ink_select::handle_ink_input(view, ui, &response, rect, logical, out);
         } else if !pdf_paint::click_link(view, &response, rect, logical, out)
             // A finger drag pans the page, so it never selects words or draws a snapshot.
             && !touching
@@ -92,7 +97,7 @@ pub fn draw(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         {
             select(view, &response, rect, logical, out);
         }
-        page_text(view, ui);
+        page_text(view, lang, ui);
     });
     // A pinned page keeps the offset it was given, so a drag that scrolls anyway does not carry over.
     let kept = if pinned {
@@ -105,21 +110,21 @@ pub fn draw(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 }
 
 /// The page's text as plain, selectable text, for screen readers and for copying.
-fn page_text(view: &PdfView, ui: &mut egui::Ui) {
-    egui::CollapsingHeader::new("Text of this page")
+fn page_text(view: &PdfView, lang: &LangState, ui: &mut egui::Ui) {
+    egui::CollapsingHeader::new(label(lang, "ui-pdf-page-text-heading"))
         .id_salt("pdf-page-text")
         .show(ui, |ui| match view.text.as_ref() {
             Some(t) if t.image_only => {
-                ui.weak("This page is a picture and has no text.");
+                ui.weak(label(lang, "ui-pdf-page-text-image"));
             }
             Some(t) if t.text.trim().is_empty() => {
-                ui.weak("This page has no text.");
+                ui.weak(label(lang, "ui-pdf-page-text-empty"));
             }
             Some(t) => {
                 ui.add(egui::Label::new(t.text.trim()).selectable(true));
             }
             None => {
-                ui.weak("Reading the page ...");
+                ui.weak(label(lang, "ui-pdf-page-text-reading"));
             }
         });
 }

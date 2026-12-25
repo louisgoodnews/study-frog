@@ -1,40 +1,66 @@
+#[path = "draw_form_preview.rs"]
+mod preview;
+
 use super::*;
+use crate::view::games::{lang_text as lt, lang_text_args as lta};
+use preview::{draw_actions, draw_preview};
 
 /// Draw the Exam Scheduler creation/editing panel with target picker, window mode, and live preview.
-pub(in super::super) fn draw_form(state: &State, f: &ExamSchedForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn draw_form(
+    state: &State,
+    f: &ExamSchedForm,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let p = palette_of(ui);
+    let lang = &state.lang;
     home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.label(
-            RichText::new(if f.editing.is_some() {
-                "Edit exam schedule"
+        let heading = lt(
+            lang,
+            if f.editing.is_some() {
+                "games-sched-edit-title"
             } else {
-                "Schedule an exam"
-            })
-            .size(crate::typo::size(ui, crate::typo::Tier::Heading))
-            .strong(),
+                "games-sched-new-title"
+            },
+        );
+        ui.label(
+            RichText::new(heading)
+                .size(crate::typo::size(ui, crate::typo::Tier::Heading))
+                .strong(),
         );
         ui.add_space(6.0);
-        if let Some(t) = text_field(ui, "Exam title", &f.title, "e.g. Diagnostik Klausur", 1) {
+        if let Some(t) = text_field(
+            ui,
+            &lt(lang, "games-sched-title-label"),
+            &f.title,
+            &lt(lang, "games-sched-title-hint"),
+            1,
+        ) {
             send(out, ExamSchedMsg::SetTitle(t));
         }
-        if let Some(d) = date_field(ui, "Exam date (YYYY-MM-DD)", &f.exam_date, today_of(state)) {
+        if let Some(d) = date_field(
+            ui,
+            &lt(lang, "games-sched-date-label"),
+            &f.exam_date,
+            today_of(state),
+        ) {
             send(out, ExamSchedMsg::SetDate(d));
         }
 
         ui.add_space(6.0);
-        ui.label(RichText::new("Preparation window").strong());
+        ui.label(RichText::new(lt(lang, "games-sched-window-label")).strong());
         ui.horizontal_wrapped(|ui| {
             if ui
-                .selectable_label(f.use_proposed, "StudyFrog proposed")
-                .on_hover_text("Calculates weeks automatically from your vault stats.")
+                .selectable_label(f.use_proposed, lt(lang, "games-sched-proposed"))
+                .on_hover_text(lt(lang, "games-sched-proposed-hint"))
                 .clicked()
             {
                 send(out, ExamSchedMsg::SetUseProposed(true));
             }
             if ui
-                .selectable_label(!f.use_proposed, "Custom weeks")
-                .on_hover_text("Sets the preparation interval in weeks yourself.")
+                .selectable_label(!f.use_proposed, lt(lang, "games-sched-custom"))
+                .on_hover_text(lt(lang, "games-sched-custom-hint"))
                 .clicked()
             {
                 send(out, ExamSchedMsg::SetUseProposed(false));
@@ -42,24 +68,32 @@ pub(in super::super) fn draw_form(state: &State, f: &ExamSchedForm, ui: &mut egu
         });
         if f.use_proposed {
             if let Some(prop) = &f.proposed {
+                let weeks = prop.weeks.to_string();
                 kit::pill(
                     ui,
-                    &format!("Recommended: {} week(s)", prop.weeks),
+                    &lta(lang, "games-sched-recommended", &[("weeks", &weeks)]),
                     p.accent,
                 );
                 for reason in &prop.reasons {
                     ui.label(RichText::new(format!("- {reason}")).color(p.text_weak));
                 }
             } else {
-                ui.weak("Attach stacks or items to calculate a recommended week window.");
+                ui.weak(lt(lang, "games-sched-attach-hint"));
             }
-        } else if let Some(w) = text_field(ui, "Weeks before exam", &f.custom_weeks, "3", 1) {
+        } else if let Some(w) = text_field(
+            ui,
+            &lt(lang, "games-sched-weeks-label"),
+            &f.custom_weeks,
+            "3",
+            1,
+        ) {
             send(out, ExamSchedMsg::SetCustomWeeks(w));
         }
 
         ui.add_space(6.0);
-        ui.label(RichText::new("Linked study material").strong());
+        ui.label(RichText::new(lt(lang, "games-sched-material-label")).strong());
         if let Some(vault) = &state.vault {
+            let stack_hint = lt(lang, "games-sched-stack-hint");
             ui.horizontal_wrapped(|ui| {
                 for stack in &vault.overview.stacks {
                     let target = ExamTarget::Stack(stack.folder.clone());
@@ -68,7 +102,7 @@ pub(in super::super) fn draw_form(state: &State, f: &ExamSchedForm, ui: &mut egu
                     let label = format!("{} ({count})", stack.title);
                     if ui
                         .selectable_label(active, label)
-                        .on_hover_text("Attaches or removes this stack from the exam schedule.")
+                        .on_hover_text(&stack_hint)
                         .clicked()
                     {
                         send(out, ExamSchedMsg::ToggleStack(stack.folder.clone()));
@@ -77,63 +111,13 @@ pub(in super::super) fn draw_form(state: &State, f: &ExamSchedForm, ui: &mut egu
             });
         }
 
-        if let Some(preview) = &f.preview {
-            ui.add_space(6.0);
-            ui.label(RichText::new("Schedule preview").strong());
-            if preview.blocks.is_empty() {
-                ui.weak("No study blocks generated yet.");
-            } else {
-                let total_slots: usize = preview.blocks.iter().map(|b| b.item_uids.len()).sum();
-                ui.label(format!(
-                    "{} study day(s), {} scheduled item slots",
-                    preview.blocks.len(),
-                    total_slots
-                ));
-                for block in preview.blocks.iter().take(5) {
-                    ui.label(
-                        RichText::new(format!(
-                            "  {} - {} item(s) ({} new, {} review)",
-                            format_date(block.date),
-                            block.item_uids.len(),
-                            block.new_count,
-                            block.review_count
-                        ))
-                        .color(p.text_weak),
-                    );
-                }
-            }
-            for warn in &preview.warnings {
-                ui.colored_label(p.warning, warn);
-            }
-        }
+        draw_preview(lang, f, &p, ui);
 
         if let Some(err) = &f.error {
             ui.add_space(4.0);
             ui.colored_label(p.danger, err);
         }
 
-        ui.add_space(8.0);
-        ui.horizontal_wrapped(|ui| {
-            if kit::primary_button(ui, "Apply schedule")
-                .on_hover_text("Saves the exam and schedules its items across the window.")
-                .clicked()
-            {
-                send(out, ExamSchedMsg::Apply);
-            }
-            if ui
-                .button("Preview")
-                .on_hover_text("Recalculates the recommended window and daily blocks.")
-                .clicked()
-            {
-                send(out, ExamSchedMsg::RefreshPreview);
-            }
-            if ui
-                .button("Cancel")
-                .on_hover_text("Closes the exam scheduler without saving.")
-                .clicked()
-            {
-                send(out, ExamSchedMsg::Close);
-            }
-        });
+        draw_actions(lang, ui, out);
     });
 }

@@ -4,29 +4,15 @@
 
 877 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (15)
+## Backlog (0)
 
-- [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
-- [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
-- [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
-- [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · epic · medium
-- [EPIC-089](issues/epics/EPIC-089-cross-platform-build-gate-and-ci.md) Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux · epic · medium
-- [EPIC-090](issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md) Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS · epic · medium
-- [EPIC-091](issues/epics/EPIC-091-platform-paths-secrets-and-permissions.md) Platform paths, secret files and permissions: the application home, keys and private files on each OS · epic · medium
-- [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball · epic · medium
-- [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) Inline images in item Markdown · epic · medium
-- [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) Image editor inside the application · epic · medium
-- [STORY-0301](issues/stories/STORY-0301-localize-studyfrog-into-chinese-simplified.md) Localize StudyFrog into Chinese (Simplified) · story · medium
-- [STORY-0302](issues/stories/STORY-0302-localize-studyfrog-into-chinese-traditional.md) Localize StudyFrog into Chinese (Traditional) · story · medium
-- [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) Localize StudyFrog into Japanese · story · medium
-- [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) Localize StudyFrog into Korean · story · medium
-- [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) Measure the binary size and start-up memory with and without the script fonts on the reference machine · task · medium
+_None._
 
 ## Ready (1)
 
 - [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 
-## In Progress (20)
+## In Progress (18)
 
 - [EPIC-086](issues/epics/EPIC-086-make-state-cheap-to-pass-by-value.md) Make State cheaper to pass by value · epic · high
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
@@ -37,23 +23,21 @@
 - [STORY-0324](issues/stories/STORY-0324-push-to-talk-button-and-transcript.md) Push-to-talk button: record while held, transcribe with the chosen model, show the transcript · story · high
 - [STORY-0325](issues/stories/STORY-0325-sherpa-onnx-runtime-download-and-windows-loading.md) Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows · story · high
 - [STORY-0330](issues/stories/STORY-0330-pointer-scroll-and-window-resize-in-ctl.md) ctl can scroll a widget with the pointer and resize the window while it runs · story · high
-- [TASK-0370](issues/tasks/TASK-0370-add-studyfrog-i18n-crate-with-fluent-catalogue.md) Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback · task · high
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
+- [EPIC-089](issues/epics/EPIC-089-cross-platform-build-gate-and-ci.md) Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux · epic · medium
+- [EPIC-090](issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md) Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS · epic · medium
+- [EPIC-091](issues/epics/EPIC-091-platform-paths-secrets-and-permissions.md) Platform paths, secret files and permissions: the application home, keys and private files on each OS · epic · medium
+- [EPIC-092](issues/epics/EPIC-092-windows-and-macos-packaging-and-release.md) Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball · epic · medium
 - [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) Hint field on cards and questions, shown in a collapsible during rehearsal and recorded · story · medium
 - [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) Convert a card into a question and a question into a card during a rehearsal, and report on format fit · story · medium
 - [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) Redesign the StudyFrog icon and favicon as a kawaii desert rain frog · story · medium
-- [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) Homework: the two panels should expand in Y · task · medium
-- [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) Achievements: tab views should expand in X within the tabs · task · medium
-- [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) Prompts: the panels should expand in X · task · medium
-- [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) Settings: the panels in each tab should expand in X · task · medium
-- [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) Help: panels and content should expand in X, with more padding from the scrollbar · task · medium
 - [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) Node-based visual prompt editor built from the prompt library · epic · low
 
-## Blocked (1)
+## Blocked (0)
 
-- [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
+_None._
 
-## Closed (840)
+## Closed (858)
 
 - [BUG-0066](issues/bugs/BUG-0066-creating-an-item-fails-with-no-randomness-available.md) Creating an item fails with 'no randomness available' · bug · high
 - [BUG-0064](issues/bugs/BUG-0064-windows-debug-build-overflows-the-stack-in-the-first-frame.md) Windows debug builds overflow the 1 MB main-thread stack in the first UI frame · bug · high
@@ -77,8 +61,11 @@
 - [TASK-0337](issues/tasks/TASK-0337-add-the-kokoro-voice-file-to-the-setup-download-list.md) Add the Kokoro voice file to the setup download list, alongside the other models · task · high
 - [TASK-0338](issues/tasks/TASK-0338-decide-whisper-small-int8-or-fp32-for-first-release.md) Decide Whisper small int8 or fp32 for the first release, from the int8 quality measurement · task · high
 - [TASK-0340](issues/tasks/TASK-0340-load-downloaded-speech-models-from-the-wizard-folder.md) Make the speech-to-text adapter read the folders the wizard downloads speech models into · task · high
+- [TASK-0342](issues/tasks/TASK-0342-repeatable-frame-size-script.md) Add a repeatable frame-size script for the studyfrog_ui debug rlib · task · high
+- [TASK-0343](issues/tasks/TASK-0343-peak-main-thread-stack-on-the-windows-1-mb-run.md) Measure the peak main-thread stack on a Windows 1 MB debug run, draw path included · task · high
 - [TASK-0344](issues/tasks/TASK-0344-convert-the-largest-frames-on-the-worst-chains-in-place.md) Convert the four largest frames on the worst update chains to in-place updates · task · high
 - [TASK-0345](issues/tasks/TASK-0345-convert-the-dispatch-spine-to-mut-state.md) Convert the dispatch spine (hooks::around, update::step, Group) to &mut State · task · high
+- [TASK-0370](issues/tasks/TASK-0370-add-studyfrog-i18n-crate-with-fluent-catalogue.md) Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback · task · high
 - [TASK-0371](issues/tasks/TASK-0371-choose-the-ui-language-in-app-toml.md) Choose the UI language in app.toml, with an OS-locale default and a Settings picker · task · high · blocked by TASK-0370
 - [TASK-0372](issues/tasks/TASK-0372-check-catalogue-keys-plurals-and-literals.md) Check the catalogue: key coverage, Fluent parse and resolver errors, plurals and a hard-coded string ratchet · task · high · blocked by TASK-0370
 - [TASK-0374](issues/tasks/TASK-0374-prove-bidi-and-script-fonts-in-an-egui-window.md) Prove right-to-left and complex-script rendering in an egui window, and measure font size before any RTL or CJK story · task · high · blocked by TASK-0370
@@ -239,6 +226,11 @@
 - [EPIC-080](issues/epics/EPIC-080-rehearsal-modes-new-learning-vs-active-recall-serious-games.md) Rehearsal modes: initial learning (encoding) vs. active recall grounded in serious-games science · epic · medium
 - [EPIC-081](issues/epics/EPIC-081-studyfrog-tamagotchi-companion-skins-and-gamification.md) StudyFrog as Tamagotchi: companion frog, achievement-unlocked skins, and non-punitive gamification · epic · medium
 - [EPIC-082](issues/epics/EPIC-082-research-learner-types-and-modality-support.md) Research into learner types (auditory, visual and others) and how StudyFrog could support them · epic · medium
+- [EPIC-083](issues/epics/EPIC-083-research-voice-handling-local-speech-models.md) Research into voice handling: local models for speech comprehension and emission · epic · medium
+- [EPIC-084](issues/epics/EPIC-084-pdf-editor-touch-and-handwritten-notes.md) PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes · epic · medium
+- [EPIC-087](issues/epics/EPIC-087-localize-studyfrog-into-many-languages.md) Localize StudyFrog into many languages · epic · medium
+- [EPIC-093](issues/epics/EPIC-093-inline-images-in-item-markdown.md) Inline images in item Markdown · epic · medium
+- [EPIC-094](issues/epics/EPIC-094-image-editor-inside-the-application.md) Image editor inside the application · epic · medium
 - [GAP-002](issues/gaps/GAP-002-runtime-log-level-changes.md) Log levels cannot be changed in a running process · gap · medium
 - [GAP-003](issues/gaps/GAP-003-config-from-file-and-flags.md) Logging configuration cannot be loaded from a file or from cli flags · gap · medium
 - [GAP-004](issues/gaps/GAP-004-spans-and-context.md) Spans and context are not re-exported by the logging crate · gap · medium
@@ -543,6 +535,10 @@
 - [STORY-0298](issues/stories/STORY-0298-localize-studyfrog-into-hindi.md) Localize StudyFrog into Hindi · story · medium
 - [STORY-0299](issues/stories/STORY-0299-localize-studyfrog-into-bengali.md) Localize StudyFrog into Bengali · story · medium
 - [STORY-0300](issues/stories/STORY-0300-localize-studyfrog-into-urdu.md) Localize StudyFrog into Urdu · story · medium
+- [STORY-0301](issues/stories/STORY-0301-localize-studyfrog-into-chinese-simplified.md) Localize StudyFrog into Chinese (Simplified) · story · medium
+- [STORY-0302](issues/stories/STORY-0302-localize-studyfrog-into-chinese-traditional.md) Localize StudyFrog into Chinese (Traditional) · story · medium
+- [STORY-0303](issues/stories/STORY-0303-localize-studyfrog-into-japanese.md) Localize StudyFrog into Japanese · story · medium
+- [STORY-0304](issues/stories/STORY-0304-localize-studyfrog-into-korean.md) Localize StudyFrog into Korean · story · medium
 - [STORY-0305](issues/stories/STORY-0305-localize-studyfrog-into-vietnamese.md) Localize StudyFrog into Vietnamese · story · medium
 - [STORY-0306](issues/stories/STORY-0306-localize-studyfrog-into-thai.md) Localize StudyFrog into Thai · story · medium
 - [STORY-0307](issues/stories/STORY-0307-localize-studyfrog-into-indonesian.md) Localize StudyFrog into Indonesian · story · medium
@@ -875,8 +871,13 @@
 - [TASK-0317](issues/tasks/TASK-0317-reconcile-status-records-and-fix-the-line-count-gate.md) Reconcile the status records with the issue files and stop the line-count gate scanning linked worktrees · task · medium
 - [TASK-0318](issues/tasks/TASK-0318-epics-do-not-count-against-the-wip-limit.md) Epics do not count against the WIP limit · task · medium
 - [TASK-0325](issues/tasks/TASK-0325-rehearse-the-setup-should-use-the-full-width.md) Rehearse: the setup should use the full width · task · medium
+- [TASK-0326](issues/tasks/TASK-0326-homework-the-two-panels-should-expand-in-y.md) Homework: the two panels should expand in Y · task · medium
 - [TASK-0327](issues/tasks/TASK-0327-errors-should-show-an-error-toast-notification.md) Errors should show an error toast notification · task · medium
 - [TASK-0328](issues/tasks/TASK-0328-reports-tab-views-should-expand-in-x-within-the-tabs.md) Reports: tab views should expand in X within the tabs · task · medium
+- [TASK-0329](issues/tasks/TASK-0329-achievements-tab-views-should-expand-in-x-within-the-tabs.md) Achievements: tab views should expand in X within the tabs · task · medium
+- [TASK-0330](issues/tasks/TASK-0330-prompts-the-panels-should-expand-in-x.md) Prompts: the panels should expand in X · task · medium
+- [TASK-0331](issues/tasks/TASK-0331-settings-the-panels-in-each-tab-should-expand-in-x.md) Settings: the panels in each tab should expand in X · task · medium
+- [TASK-0332](issues/tasks/TASK-0332-help-panels-and-content-should-expand-in-x-with-more-padding-from-the.md) Help: panels and content should expand in X, with more padding from the scrollbar · task · medium
 - [TASK-0333](issues/tasks/TASK-0333-home-the-first-steps-panel-should-expand-in-x.md) Home: the 'first steps' panel should expand in X · task · medium
 - [TASK-0336](issues/tasks/TASK-0336-record-the-sherpa-onnx-windows-size-in-attributions.md) Record the sherpa-onnx Windows size and the extracted-size gap in ATTRIBUTIONS.md · task · medium
 - [TASK-0339](issues/tasks/TASK-0339-split-the-wizard-update-module-under-150-lines.md) Split the wizard update module under 150 lines, with no behaviour change · task · medium
@@ -886,6 +887,7 @@
 - [TASK-0383](issues/tasks/TASK-0383-world-capitals-debugging-vault.md) Add a world-capitals debugging vault: cards, questions, notes, aliases and references · task · medium
 - [TASK-0384](issues/tasks/TASK-0384-convert-text-marked-choice-csv-to-import-format.md) Convert text-marked choice question CSVs to the import format · task · medium
 - [TASK-0385](issues/tasks/TASK-0385-graph-layout-step-over-budget-profile-and-fix.md) Graph layout step over its 8 ms budget on the reference machine: profile, then fix · task · medium
+- [TASK-0386](issues/tasks/TASK-0386-measure-script-font-binary-size-and-start-up-memory-on-the-reference-machine.md) Measure the binary size and start-up memory with and without the script fonts on the reference machine · task · medium
 - [TASK-0387](issues/tasks/TASK-0387-ctl-waits-are-frame-counted-and-a-screenshot-can-wait-for-ever.md) ctl waits are counted in frames and a screenshot can wait for ever: count time, bound the screenshot · task · medium
 - [TASK-0388](issues/tasks/TASK-0388-format-suggest-compares-latency-within-one-response-mode.md) format suggestion compares latency only within one response mode · task · medium
 - [BUG-0067](issues/bugs/BUG-0067-hovering-the-focus-timer-shows-two-hints.md) Hovering the focus timer shows two hints · bug · low

@@ -3,6 +3,7 @@ use eframe::egui;
 use studyfrog_core::civil::{add_days, format_date, parse_date};
 
 use crate::editor::Editor;
+use crate::model::ui_language::label;
 use crate::msg::Msg;
 use crate::plan_msg::PlanMsg;
 use crate::state::State;
@@ -17,8 +18,10 @@ pub(super) fn edit_section(
     today: studyfrog_core::civil::Date,
     out: &mut Vec<Msg>,
 ) {
+    let lang = &state.lang;
     let cur_str = dl.map_or(String::new(), |s| format_date(s.start.date));
-    if let Some(new_text) = date_field(ui, "Due date", &cur_str, today_of(state)) {
+    let field_label = label(lang, "ui-items-schedule-due-date");
+    if let Some(new_text) = date_field(ui, &field_label, &cur_str, today_of(state)) {
         let trimmed = new_text.trim();
         if trimmed.is_empty() {
             if dl.is_some() {
@@ -41,8 +44,8 @@ pub(super) fn edit_section(
     ui.horizontal(|ui| {
         if dl.is_none()
             && ui
-                .button("Set due in 1 week")
-                .on_hover_text("Sets the due date to one week from today.")
+                .button(label(lang, "ui-items-schedule-set-week"))
+                .on_hover_text(label(lang, "ui-items-schedule-set-week-hint"))
                 .clicked()
         {
             out.push(Msg::Plan(PlanMsg::SetStackDueDate {
@@ -53,8 +56,8 @@ pub(super) fn edit_section(
         }
         if dl.is_some()
             && ui
-                .button("Clear due date")
-                .on_hover_text("Removes the due date.")
+                .button(label(lang, "ui-items-schedule-clear"))
+                .on_hover_text(label(lang, "ui-items-schedule-clear-hint"))
                 .clicked()
         {
             out.push(Msg::Plan(PlanMsg::SetStackDueDate {

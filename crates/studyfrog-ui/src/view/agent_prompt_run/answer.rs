@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{LangState, label};
 use crate::prompt_run::is_question;
 
 /// Draws the text of an answer as selectable monospace text, in a box that scrolls.
@@ -19,20 +20,25 @@ pub(in super::super) fn text_box(text: &str, ui: &mut egui::Ui) {
 }
 
 /// Draws the assistant's answer to the prompt run as selectable text.
-pub(in super::super) fn answer(text: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.label(RichText::new("The assistant's answer").strong());
+pub(in super::super) fn answer(
+    lang: &LangState,
+    text: &str,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
+    ui.label(RichText::new(label(lang, "ui-agent-prompt-answer-heading")).strong());
     text_box(text, ui);
     ui.horizontal(|ui| {
         if ui
-            .button("Copy the answer")
-            .on_hover_text("Copies the answer to the clipboard.")
+            .button(label(lang, "ui-agent-prompt-copy-answer").into_owned())
+            .on_hover_text(label(lang, "ui-agent-prompt-copy-answer-hint").into_owned())
             .clicked()
         {
             ui.ctx().copy_text(text.to_owned());
         }
         if ui
-            .button("Import this answer…")
-            .on_hover_text("Shows a preview first; nothing is written yet.")
+            .button(label(lang, "ui-agent-prompt-import-answer").into_owned())
+            .on_hover_text(label(lang, "ui-agent-prompt-import-answer-hint").into_owned())
             .clicked()
         {
             send(out, PromptRunMsg::ImportReply);
@@ -50,14 +56,16 @@ pub fn run(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// Draws the prompt run section of the agent view.
 pub(in super::super) fn section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let run = &state.prompt_run;
+    let (run, lang) = (&state.prompt_run, &state.lang);
     ui.label(
-        RichText::new("Run a prompt with the assistant")
+        RichText::new(label(lang, "ui-agent-prompt-run-heading"))
             .size(crate::typo::size(ui, crate::typo::Tier::Heading))
             .strong(),
     );
-    ui.label(RichText::new("Uses the connection chosen on the Connections tab. The file is read here; you see exactly what would be sent and nothing is sent until you press Send.").color(palette_of(ui).text_weak));
-    pickers(run, ui, out);
+    ui.label(
+        RichText::new(label(lang, "ui-agent-prompt-run-intro")).color(palette_of(ui).text_weak),
+    );
+    pickers(lang, run, ui, out);
     super::graph::controls(state, ui, out);
     if let Some(e) = &run.error {
         ui.colored_label(ui.visuals().error_fg_color, e);
@@ -65,7 +73,7 @@ pub(in super::super) fn section(state: &State, ui: &mut egui::Ui, out: &mut Vec<
     if run.busy {
         ui.horizontal(|ui| {
             ui.spinner();
-            ui.label("Working…");
+            ui.label(label(lang, "ui-agent-prompt-working"));
         });
     }
     if let Some(messages) = &run.outgoing {
@@ -74,7 +82,7 @@ pub(in super::super) fn section(state: &State, ui: &mut egui::Ui, out: &mut Vec<
         if is_question(text) {
             questions(state, text, ui, out);
         } else {
-            answer(text, ui, out);
+            answer(lang, text, ui, out);
         }
     }
 }

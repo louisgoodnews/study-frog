@@ -1,28 +1,39 @@
 //! The plain-language reasons and facts of a leech row.
 
 use super::*;
+use crate::view::reports::i18n::{ui_text, ui_text_args};
 
 /// The plain words for one leech reason.
-pub(super) fn reason(r: LeechReason) -> &'static str {
-    match r {
-        LeechReason::RepeatedLapses => "forgotten again and again",
-        LeechReason::StruggleStreak => "hard or forgotten several times in a row",
-        LeechReason::HighLatencyBurden => "takes far longer than the stack's other items",
-        LeechReason::StagnantStability => "many reviews, still a short memory",
-    }
+pub(super) fn reason(r: LeechReason) -> String {
+    ui_text(match r {
+        LeechReason::RepeatedLapses => "reports-leech-reason-lapses",
+        LeechReason::StruggleStreak => "reports-leech-reason-streak",
+        LeechReason::HighLatencyBurden => "reports-leech-reason-latency",
+        LeechReason::StagnantStability => "reports-leech-reason-stability",
+    })
 }
 
 /// The line of figures under a leech: lapses, reviews, streak, and the time and stability figures when known.
 pub(super) fn facts(r: &LeechRow) -> String {
     let l = &r.leech;
-    let burden = l.time_burden.map_or(String::new(), |b| {
-        format!(", {b:.1} times the stack's usual time")
-    });
-    let stability = l.efficiency.map_or(String::new(), |e| {
-        format!(", {:.1} days of stability per review", e)
-    });
-    format!(
-        "{} lapse(s), {} review(s), {} hard or forgotten in a row{burden}{stability}",
-        l.lapses, l.reviews, l.streak
-    )
+    let lapses = l.lapses.to_string();
+    let reviews = l.reviews.to_string();
+    let streak = l.streak.to_string();
+    let mut parts = vec![ui_text_args(
+        "reports-leech-facts",
+        &[
+            ("lapses", &lapses),
+            ("reviews", &reviews),
+            ("streak", &streak),
+        ],
+    )];
+    if let Some(b) = l.time_burden {
+        let factor = format!("{b:.1}");
+        parts.push(ui_text_args("reports-leech-burden", &[("factor", &factor)]));
+    }
+    if let Some(e) = l.efficiency {
+        let days = format!("{e:.1}");
+        parts.push(ui_text_args("reports-leech-stability", &[("days", &days)]));
+    }
+    parts.join(", ")
 }

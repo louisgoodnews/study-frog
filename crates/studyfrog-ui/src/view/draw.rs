@@ -7,7 +7,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui) -> Vec<Msg> {
     crate::view::mirror::remember(ui.ctx(), rtl);
     image::set_vault_root(ui.ctx(), state.vault.as_ref().map(|v| v.root.as_str()));
     image::set_catalogue(&state.lang);
-    crate::view::crop_view::set_crop(ui.ctx(), state.crop.as_ref());
+    crate::view::crop_view::set_crop(ui.ctx(), state.picture_edit.crop.as_ref());
     window_frame::frame(ui);
     navbar::draw(state, ui, &mut out);
     zen::keys(ui, &mut out);
@@ -17,13 +17,11 @@ pub fn draw(state: &State, ui: &mut egui::Ui) -> Vec<Msg> {
         bars::status(state, ui, &mut out);
     }
     let page = egui::Frame::central_panel(ui.style()).inner_margin(egui::Margin::symmetric(20, 14));
-    egui::CentralPanel::default()
-        .frame(page)
-        .show(ui, |ui| {
-            let mut mirrored = crate::view::mirror::child(ui, rtl);
-            let ui = mirrored.as_mut().unwrap_or(ui);
-            screens::draw_screen(state, ui, &mut out)
-        });
+    egui::CentralPanel::default().frame(page).show(ui, |ui| {
+        let mut mirrored = crate::view::mirror::child(ui, rtl);
+        let ui = mirrored.as_mut().unwrap_or(ui);
+        screens::draw_screen(state, ui, &mut out)
+    });
     if ui.input(|i| i.key_pressed(egui::Key::F1)) {
         out.push(Msg::Help(crate::help_types::HelpMsg::ForScreen));
     }
@@ -52,6 +50,8 @@ pub fn draw(state: &State, ui: &mut egui::Ui) -> Vec<Msg> {
     focus_bar::done_card(state, ui, &mut out);
     contrast::window(state, ui, &mut out);
     modal::draw(state, ui, &mut out);
+    resize_view::draw(state, ui, &mut out);
+    image_marks_view::draw(state, ui, &mut out);
     burger_menu::draw(state, ui, &mut out);
     out
 }

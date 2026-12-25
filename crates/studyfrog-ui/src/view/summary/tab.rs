@@ -1,12 +1,14 @@
 //! The end-of-run screen: draws the header, the counts, the review list and the extra cards.
 
 use super::*;
+use crate::view::reports::i18n::text;
 
 /// The result's gradient header: the outcome and the way back.
 const SUMMARY_HEADER_HEIGHT: f32 = 72.0;
 
 /// Heading and the way back on top, the counts, then one card per item in a scrolling list.
 pub fn draw(state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let lang = &state.lang;
     shortcuts(run, ui, out);
     let outer_h = ui.available_height();
     egui::ScrollArea::vertical()
@@ -14,28 +16,32 @@ pub fn draw(state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>)
         .auto_shrink([false, false])
         .show(ui, |ui| {
             let stopped = run.session.run.state == RunState::Aborted;
-            let title = if stopped {
-                "Run stopped"
-            } else {
-                "Run finished"
-            };
+            let title = text(
+                lang,
+                if stopped {
+                    "summary-run-stopped"
+                } else {
+                    "summary-run-finished"
+                },
+            );
             gradient_panel::panel(ui, SUMMARY_HEADER_HEIGHT, |ui, s| {
                 ui.horizontal(|ui| {
                     ui.label(
-                        RichText::new(title)
+                        RichText::new(title.as_ref())
                             .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                             .strong()
                             .color(s.gradient_text),
                     );
                     ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                         let button = egui::Button::new(
-                            RichText::new("Back to setup").color(s.gradient_text),
+                            RichText::new(text(lang, "summary-back-to-setup"))
+                                .color(s.gradient_text),
                         )
                         .fill(s.gradient[0])
                         .min_size(egui::vec2(0.0, crate::theme::MIN_TARGET));
                         if ui
                             .add(button)
-                            .on_hover_text("Goes back to the setup of the run.")
+                            .on_hover_text(text(lang, "summary-back-to-setup-hint"))
                             .clicked()
                         {
                             out.push(Msg::Rehearsal(MsgRehearsal::LeaveRun));
@@ -43,7 +49,7 @@ pub fn draw(state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>)
                     });
                 });
             });
-            counts(run, ui);
+            counts(run, lang, ui);
             format_line::line(state, run, ui);
             ui.weak(crate::run_time::run_line(
                 run.session.run.plan.pacing,
@@ -55,12 +61,12 @@ pub fn draw(state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>)
             ));
             let updates = run.session.run.plan.effect == ScheduleEffect::UpdateSchedule;
             if !updates {
-                ui.weak("Practice only: your schedule was not changed.");
+                ui.weak(text(lang, "summary-practice-only"));
             }
             let rows = review_rows(run);
             if !rows.is_empty() {
                 ui.add_space(4.0);
-                kit::section(ui, "Review");
+                kit::section(ui, &text(lang, "summary-review-heading"));
                 let diary_active = run
                     .diary_prompt
                     .as_ref()

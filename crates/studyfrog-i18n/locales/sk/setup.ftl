@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Zobrazí sa použitý čas. Precvičovanie pokraču
 setup-pacing-countdown-note = Precvičovanie sa skončí samo, keď čas uplynie; položka na obrazovke sa vtedy počíta ako nezodpovedaná.
 setup-pacing-minutes = { $minutes } min
 setup-pacing-minutes-field = Minúty odpočítavania (1–180)
+setup-pacing-countdown-of = Odpočet { $time }

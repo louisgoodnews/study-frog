@@ -3,6 +3,7 @@
 use studyfrog_rehearsal::formula_trace::{Diagnosis, diagnose_se, se_trace};
 
 use super::{ANSWER_TOL, Feedback, MathDrill};
+use crate::view::help::tr;
 
 /// Check the working rows typed so far (in order) and the final answer.
 pub(super) fn check(d: MathDrill) -> MathDrill {
@@ -15,7 +16,7 @@ pub(super) fn check(d: MathDrill) -> MathDrill {
         Diagnosis {
             deviates_at: None,
             mistake: None,
-            message: "Work a row, or type the answer, first.".to_owned(),
+            message: tr("games-math-need-work"),
         }
     } else {
         diagnose_se(d.exercise.s_x, d.exercise.r_xx, &submitted)

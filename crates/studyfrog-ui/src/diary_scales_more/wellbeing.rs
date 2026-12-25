@@ -5,51 +5,57 @@ use crate::diary_scales::StandardScaleInfo;
 /// Stress & Pressure scale.
 pub const STRESS: StandardScaleInfo = StandardScaleInfo {
     id: "stress",
-    name: "Stress & Pressure",
-    question: "What degree of stress, pressure, or anxiety did you feel?",
-    levels: [
+    name_key: "diary-scale-stress-name",
+    question_key: "diary-scale-stress-question",
+    level_keys: [
         (
-            "Completely serene",
-            "Total peace and relaxation; zero tension.",
+            "diary-scale-stress-level-1-label",
+            "diary-scale-stress-level-1-desc",
         ),
         (
-            "Low stress",
-            "Mild awareness of deadlines, but comfortably calm.",
+            "diary-scale-stress-level-2-label",
+            "diary-scale-stress-level-2-desc",
         ),
         (
-            "Moderate pressure",
-            "Noticeable deadline or test pressure; manageable arousal.",
+            "diary-scale-stress-level-3-label",
+            "diary-scale-stress-level-3-desc",
         ),
         (
-            "High stress",
-            "Pronounced anxiety or worry; uneasy tension.",
+            "diary-scale-stress-level-4-label",
+            "diary-scale-stress-level-4-desc",
         ),
-        ("Overwhelmed", "Acute anxiety or panic; paralyzing stress."),
+        (
+            "diary-scale-stress-level-5-label",
+            "diary-scale-stress-level-5-desc",
+        ),
     ],
 };
 
 /// Motivation scale.
 pub const MOTIVATION: StandardScaleInfo = StandardScaleInfo {
     id: "motivation",
-    name: "Motivation",
-    question: "How strong was your drive and desire to study?",
-    levels: [
+    name_key: "diary-scale-motivation-name",
+    question_key: "diary-scale-motivation-question",
+    level_keys: [
         (
-            "Resistant",
-            "Severe procrastination; had to force every minute.",
+            "diary-scale-motivation-level-1-label",
+            "diary-scale-motivation-level-1-desc",
         ),
         (
-            "Reluctant",
-            "Low inclination; studied purely out of obligation.",
+            "diary-scale-motivation-level-2-label",
+            "diary-scale-motivation-level-2-desc",
         ),
         (
-            "Willing",
-            "Neutral willingness; ready to get the work done.",
+            "diary-scale-motivation-level-3-label",
+            "diary-scale-motivation-level-3-desc",
         ),
-        ("Motivated", "Keen interest and proactive engagement."),
         (
-            "Passionate",
-            "Intense drive and curiosity; eager to explore and learn.",
+            "diary-scale-motivation-level-4-label",
+            "diary-scale-motivation-level-4-desc",
+        ),
+        (
+            "diary-scale-motivation-level-5-label",
+            "diary-scale-motivation-level-5-desc",
         ),
     ],
 };
@@ -57,22 +63,28 @@ pub const MOTIVATION: StandardScaleInfo = StandardScaleInfo {
 /// Restedness & Sleep scale.
 pub const SLEEP: StandardScaleInfo = StandardScaleInfo {
     id: "sleep",
-    name: "Restedness & Sleep",
-    question: "How rested and refreshed did you feel from your prior sleep?",
-    levels: [
+    name_key: "diary-scale-sleep-name",
+    question_key: "diary-scale-sleep-question",
+    level_keys: [
         (
-            "Severely sleep-deprived",
-            "Barely slept or heavy insomnia; cognitive fog.",
+            "diary-scale-sleep-level-1-label",
+            "diary-scale-sleep-level-1-desc",
         ),
-        ("Poorly rested", "Fragmented or brief sleep; woke up tired."),
         (
-            "Adequately rested",
-            "Sufficient rest; functioning normally.",
+            "diary-scale-sleep-level-2-label",
+            "diary-scale-sleep-level-2-desc",
         ),
-        ("Well-rested", "Good night's sleep; alert and refreshed."),
         (
-            "Fully rejuvenated",
-            "Ideal, uninterrupted deep sleep; peak physical readiness.",
+            "diary-scale-sleep-level-3-label",
+            "diary-scale-sleep-level-3-desc",
+        ),
+        (
+            "diary-scale-sleep-level-4-label",
+            "diary-scale-sleep-level-4-desc",
+        ),
+        (
+            "diary-scale-sleep-level-5-label",
+            "diary-scale-sleep-level-5-desc",
         ),
     ],
 };

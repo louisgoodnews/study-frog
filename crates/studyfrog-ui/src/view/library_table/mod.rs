@@ -8,6 +8,7 @@ use eframe::egui::{self, Align, Layout};
 use egui_extras::{Column as Col, TableBuilder};
 
 use crate::library_ui::{COLUMNS, Column, LibraryMsg};
+use crate::model::ui_language::{label, label_args};
 use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
@@ -24,25 +25,49 @@ fn send(out: &mut Vec<Msg>, m: LibraryMsg) {
     out.push(Msg::Library(m));
 }
 
+/// Resolves `key` from `state.lang`, falling back to the embedded English catalogue when a test draws the table without `model::frame`.
+fn text_or_en(state: &State, key: &str) -> String {
+    if state.lang.catalogue.is_some() {
+        return label(&state.lang, key).into_owned();
+    }
+    thread_local! {
+        static EN: Option<studyfrog_i18n::Catalogue> = studyfrog_i18n::load_embedded("en").ok();
+    }
+    EN.with(|en| match en {
+        Some(cat) => studyfrog_i18n::t(cat, key).into_owned(),
+        None => key.to_owned(),
+    })
+}
+
 /// The "N of M items" line.
 pub fn count_line(state: &State) -> String {
     let lib = &state.library;
-    format!("{} of {} items", lib.shown.len(), lib.scope_total)
+    let shown = lib.shown.len().to_string();
+    let total = lib.scope_total.to_string();
+    label_args(
+        &state.lang,
+        "library-table-count-line",
+        &[("shown", &shown), ("total", &total)],
+    )
 }
 
 /// The column menu: which columns are shown.
 pub fn column_menu(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.menu_button("Columns", |ui| {
-        for (c, _, label) in COLUMNS {
+    let lang = &state.lang;
+    ui.menu_button(label(lang, "library-table-columns").as_ref(), |ui| {
+        for (c, _, col_key) in COLUMNS {
             let mut on = state.library.columns.contains(&c);
-            let r = ui.add_enabled(c != Column::Title, egui::Checkbox::new(&mut on, label));
+            let r = ui.add_enabled(
+                c != Column::Title,
+                egui::Checkbox::new(&mut on, label(lang, col_key).as_ref()),
+            );
             if r.changed() {
                 send(out, LibraryMsg::ToggleColumn(c));
             }
         }
     })
     .response
-    .on_hover_text("Shows or hides the columns of the list.");
+    .on_hover_text(label(lang, "library-table-columns-hint").into_owned());
 }
 
 /// The table.
@@ -50,9 +75,9 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let lib = &state.library;
     if lib.shown.is_empty() {
         let text = if lib.scope_total == 0 {
-            "No items here yet."
+            text_or_en(state, "library-table-empty")
         } else {
-            "No items match. Clear the search?"
+            text_or_en(state, "library-table-no-match")
         };
         ui.centered_and_justified(|ui| ui.label(text));
         return;

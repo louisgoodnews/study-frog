@@ -8,3 +8,7 @@ achievements-filter-vault = على مستوى الخزينة
 achievements-filter-vault-hint = يعرض إنجازات الخزينة ككل.
 achievements-filter-stack-hint = يعرض إنجازات { $stack }.
 achievements-filter-explain = «الكل» يعرض كل الإنجازات. «على مستوى الخزينة» يعرض الإنجازات الخارجة عن أي مجموعة. علامة تبويب المجموعة تعرض إنجازات تلك المجموعة.
+achievements-cat-streaks = السلاسل
+achievements-cat-ratings = التقييمات
+achievements-cat-mastery = الإتقان
+achievements-check-failed = تعذّر التحقق من الإنجازات: { $error }

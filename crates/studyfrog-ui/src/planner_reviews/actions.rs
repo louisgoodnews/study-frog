@@ -7,6 +7,7 @@ use studyfrog_service::review_plan::Moved;
 use super::load::reload;
 use super::move_to::move_to;
 use crate::effect::Effect;
+use crate::model::ui_language::{label, label_args, label_count_args};
 use crate::msg::MsgBrowse;
 use crate::state::{Notice, NoticeKind, Screen, Selection, State};
 
@@ -23,11 +24,8 @@ pub(super) fn confirm(state: &mut State) -> Vec<Effect> {
     match parse_date(&form.text) {
         Some(date) => move_to(state, form.stack, form.day, date_to_days(date)),
         None => {
-            notice(
-                state,
-                NoticeKind::Error,
-                "Type the date as 2026-11-20.".to_owned(),
-            );
+            let msg = label(&state.lang, "calendar-reviews-bad-date").into_owned();
+            notice(state, NoticeKind::Error, msg);
             Vec::new()
         }
     }
@@ -38,22 +36,27 @@ pub(super) fn moved(state: &mut State, result: Result<Box<Moved>, String>) -> Ve
     state.planner.moving = None;
     match result {
         Ok(m) => {
-            let warn = m
-                .warning
-                .as_ref()
-                .map_or(String::new(), |w| format!(" {w}"));
-            let text = format!("Moved the reviews of {} item(s).{warn}", m.moved);
+            let base = label_count_args(&state.lang, "calendar-reviews-moved", "n", m.moved, &[]);
+            let text = match m.warning.as_deref() {
+                Some(warning) => label_args(
+                    &state.lang,
+                    "calendar-reviews-moved-warn",
+                    &[("base", &base), ("warning", warning)],
+                ),
+                None => base,
+            };
             notice(state, NoticeKind::Info, text);
             state.planner.undo = (!m.undo.is_empty()).then_some(m.undo);
             state.library.stale = true;
             reload(state)
         }
         Err(e) => {
-            notice(
-                state,
-                NoticeKind::Error,
-                format!("Could not move the reviews: {e}"),
+            let msg = label_args(
+                &state.lang,
+                "calendar-reviews-move-failed",
+                &[("error", &e)],
             );
+            notice(state, NoticeKind::Error, msg);
             Vec::new()
         }
     }

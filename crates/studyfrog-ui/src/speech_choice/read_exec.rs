@@ -3,15 +3,17 @@
 //! the runner removes its file, and the work folder is under the application's cache.
 
 use studyfrog_speech::model::ModelState;
+use studyfrog_speech::read_fault::no_folders_fault;
 use studyfrog_speech::read_paths::{read_paths, voice_state};
 use studyfrog_speech::read_state::{ReadEvent, ReadFailure, failure_of};
 use studyfrog_speech::runner::synthesise;
 
+use crate::view::help::tr;
+
 /// Synthesises `text` and returns the event the control receives.
 pub fn run(text: &str) -> ReadEvent {
     let Some(app) = crate::runtime::paths() else {
-        let message = "The application folders are not known.".to_owned();
-        return ReadEvent::Synthesised(Err(ReadFailure::Other(message)));
+        return ReadEvent::Synthesised(Err(ReadFailure::Fault(no_folders_fault())));
     };
     let work = app.root.join("cache").join("read-aloud");
     let paths = read_paths(&app.models, work, cfg!(windows));
@@ -22,6 +24,6 @@ pub fn run(text: &str) -> ReadEvent {
 pub fn voice() -> ModelState {
     match crate::runtime::paths() {
         Some(app) => voice_state(&app.models),
-        None => ModelState::Missing("the models folder".to_owned()),
+        None => ModelState::Missing(tr("speech-read-models-folder")),
     }
 }

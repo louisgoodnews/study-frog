@@ -3,6 +3,7 @@
 use super::{StackViewMsg, notice, open_folder, select, stack_moved};
 use crate::effect::Effect;
 use crate::library_bulk::LibraryEffect;
+use crate::model::ui_language::label_args;
 use crate::stack_goals::Goals;
 use crate::stack_tabs::{TABS, tab_of};
 use crate::state::{NoticeKind, State};
@@ -27,11 +28,12 @@ pub(super) fn apply(state: &mut State, msg: StackViewMsg) -> Vec<Effect> {
         }
         StackViewMsg::Loaded(_, _, Err(e)) => {
             state.library.stack_view.loading = None;
-            notice(
-                state,
-                NoticeKind::Error,
-                format!("Could not read the summary: {e}"),
+            let text = label_args(
+                &state.lang,
+                "ui-items-summary-load-failed",
+                &[("error", &e)],
             );
+            notice(state, NoticeKind::Error, text);
             Vec::new()
         }
         StackViewMsg::GoalsLoaded(folder, Ok(text)) => {
@@ -45,11 +47,8 @@ pub(super) fn apply(state: &mut State, msg: StackViewMsg) -> Vec<Effect> {
             Vec::new()
         }
         StackViewMsg::GoalsLoaded(_, Err(e)) => {
-            notice(
-                state,
-                NoticeKind::Error,
-                format!("Could not read the goals: {e}"),
-            );
+            let text = label_args(&state.lang, "ui-items-goals-load-failed", &[("error", &e)]);
+            notice(state, NoticeKind::Error, text);
             Vec::new()
         }
         StackViewMsg::GoalsEdited(text) => {
@@ -71,11 +70,8 @@ pub(super) fn apply(state: &mut State, msg: StackViewMsg) -> Vec<Effect> {
             crate::browse::reload(&state.browser.selection)
         }
         StackViewMsg::StatusSet(Err(e)) => {
-            notice(
-                state,
-                NoticeKind::Error,
-                format!("Could not set the status: {e}"),
-            );
+            let text = label_args(&state.lang, "ui-items-status-set-failed", &[("error", &e)]);
+            notice(state, NoticeKind::Error, text);
             Vec::new()
         }
         StackViewMsg::MoveStack(src, dst) => {

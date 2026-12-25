@@ -5,20 +5,21 @@ use studyfrog_service::learn_mode_store::kind_name;
 
 use crate::learn_editor::{KINDS, LearnEditor, LearnMsg};
 use crate::msg::Msg;
+use crate::view::games::ui_text;
 
 use super::send;
 
 /// The nodes of the open mode, each with a Remove button, and the form that adds one.
 pub(super) fn nodes(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(4.0);
-    ui.label(RichText::new("Nodes").strong());
+    ui.label(RichText::new(ui_text("ui-editor-learn-nodes")).strong());
     for n in &e.graph.nodes {
         ui.horizontal(|ui| {
             ui.monospace(&n.id);
             ui.label(format!("{} · {}", kind_name(n.kind), n.label));
             if ui
-                .small_button("Remove")
-                .on_hover_text("Removes this step, or this wire, from the mode.")
+                .small_button(ui_text("ui-editor-learn-remove"))
+                .on_hover_text(ui_text("ui-editor-learn-remove-hint"))
                 .clicked()
             {
                 send(out, LearnMsg::RemoveNode(n.id.clone()));
@@ -41,7 +42,7 @@ pub(super) fn nodes(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         if ui
             .add(
                 egui::TextEdit::singleline(&mut label)
-                    .hint_text("label")
+                    .hint_text(ui_text("ui-editor-learn-node-label-hint"))
                     .desired_width(180.0),
             )
             .changed()
@@ -49,10 +50,8 @@ pub(super) fn nodes(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             send(out, LearnMsg::Label(label));
         }
         if ui
-            .button("Add node")
-            .on_hover_text(
-                "Adds a step of the chosen kind, labelled with the text typed (or its kind).",
-            )
+            .button(ui_text("ui-editor-learn-add-node"))
+            .on_hover_text(ui_text("ui-editor-learn-add-node-hint"))
             .clicked()
         {
             send(out, LearnMsg::AddNode);

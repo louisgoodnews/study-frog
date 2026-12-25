@@ -1,10 +1,13 @@
 //! The exam part of the assistant screen: choose stacks and a length, answer, record the verdicts.
 
+use std::borrow::Cow;
+
 use eframe::egui::{self, RichText};
 use studyfrog_agent::exam::Verdict;
 use studyfrog_agent::provider::Role;
 
 use crate::agent_types::AgentMsg;
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
@@ -13,58 +16,68 @@ use crate::view::widgets::text_field;
 use crate::view::{home_hero, kit};
 
 /// Returns the plain-words label of an exam verdict: correct, partly right or not right.
-fn verdict_word(v: Verdict) -> &'static str {
-    match v {
-        Verdict::Correct => "correct",
-        Verdict::Partial => "partly right",
-        Verdict::Incorrect => "not right",
-    }
+fn verdict_word(lang: &LangState, v: Verdict) -> Cow<'_, str> {
+    let key = match v {
+        Verdict::Correct => "ui-agent-exam-verdict-correct",
+        Verdict::Partial => "ui-agent-exam-verdict-partial",
+        Verdict::Incorrect => "ui-agent-exam-verdict-incorrect",
+    };
+    label(lang, key)
 }
 
 /// Be examined: choose stacks and a length, answer, then record the verdicts.
 pub fn exam(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let a = &state.agent;
+    let (a, lang) = (&state.agent, &state.lang);
     let weak = palette_of(ui).text_weak;
     scope(state, ui, out);
-    if let Some(t) = text_field(ui, "Number of questions", &a.exam_count, "5", 1) {
+    let count_lbl = label(lang, "ui-agent-exam-count-label");
+    let count_hint = label(lang, "ui-agent-exam-count-hint");
+    if let Some(t) = text_field(ui, &count_lbl, &a.exam_count, &count_hint, 1) {
         send(out, AgentMsg::ExamCount(t));
     }
     ui.horizontal(|ui| {
         if ui
-            .add_enabled(!a.busy, egui::Button::new("Start exam"))
-            .on_hover_text("Starts the exam now.")
+            .add_enabled(
+                !a.busy,
+                egui::Button::new(label(lang, "ui-agent-exam-start").into_owned()),
+            )
+            .on_hover_text(label(lang, "ui-agent-exam-start-hint").into_owned())
             .clicked()
         {
             send(out, AgentMsg::StartExam);
         }
-        busy(a, ui);
+        busy(lang, a, ui);
     });
     for m in a.exam.chat.iter().skip(1) {
         home_hero::card(ui, |ui| {
             ui.set_width(ui.available_width());
-            let who = if m.role == Role::User {
-                "You"
+            let key = if m.role == Role::User {
+                "ui-agent-chat-you"
             } else {
-                "Examiner"
+                "ui-agent-exam-examiner"
             };
-            ui.label(RichText::new(who).small().color(weak));
+            ui.label(RichText::new(label(lang, key)).small().color(weak));
             ui.add(egui::Label::new(&m.content).wrap());
         });
     }
     if !a.exam.items.is_empty() && a.exam.results.is_none() {
-        if let Some(t) = text_field(ui, "Your answer", &a.exam.input, "", 3) {
+        let ans_lbl = label(lang, "ui-agent-exam-your-answer");
+        if let Some(t) = text_field(ui, &ans_lbl, &a.exam.input, "", 3) {
             send(out, AgentMsg::ExamInput(t));
         }
         if ui
-            .add_enabled(!a.busy, egui::Button::new("Send answer"))
-            .on_hover_text("Sends your answer.")
+            .add_enabled(
+                !a.busy,
+                egui::Button::new(label(lang, "ui-agent-exam-send-answer").into_owned()),
+            )
+            .on_hover_text(label(lang, "ui-agent-exam-send-answer-hint").into_owned())
             .clicked()
         {
             send(out, AgentMsg::ExamSend);
         }
     }
     if let Some(results) = &a.exam.results {
-        kit::section(ui, "Result");
+        kit::section(ui, &label(lang, "ui-agent-exam-result"));
         for r in results {
             let title = a
                 .exam
@@ -72,24 +85,28 @@ pub fn exam(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 .iter()
                 .find(|i| i.uid == r.uid)
                 .map_or(r.uid.as_str(), |i| i.prompt.as_str());
-            ui.label(format!("{title}: {}", verdict_word(r.verdict)));
+            let verdict = verdict_word(lang, r.verdict);
+            ui.label(label_args(
+                lang,
+                "ui-agent-exam-result-line",
+                &[("title", title), ("verdict", verdict.as_ref())],
+            ));
         }
         match a.exam.recorded {
-            Some(n) => ui.label(format!("Recorded {n} reviews.")),
+            Some(n) => ui.label(label_args(
+                lang,
+                "ui-agent-exam-recorded",
+                &[("n", &n.to_string())],
+            )),
             None => {
-                ui.label(
-                    RichText::new("Recording counts these as reviews and updates your schedule.")
-                        .color(weak),
-                );
-                if kit::primary_button(ui, "Record as reviews")
-                    .on_hover_text(
-                        "Records these answers as reviews, so they count for scheduling.",
-                    )
+                ui.label(RichText::new(label(lang, "ui-agent-exam-record-note")).color(weak));
+                if kit::primary_button(ui, &label(lang, "ui-agent-exam-record"))
+                    .on_hover_text(label(lang, "ui-agent-exam-record-hint").into_owned())
                     .clicked()
                 {
                     send(out, AgentMsg::RecordExam);
                 }
-                ui.label("")
+                ui.label(String::new())
             }
         };
     }

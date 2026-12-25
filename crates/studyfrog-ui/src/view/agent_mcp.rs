@@ -4,6 +4,7 @@
 use eframe::egui::{self, RichText};
 
 use crate::mcp_stdio::mcp_config_snippet;
+use crate::model::ui_language::label;
 use crate::state::State;
 use crate::theme::palette_of;
 
@@ -18,16 +19,12 @@ fn program() -> String {
 /// A button that copies the settings block for the open vault; nothing without a vault.
 pub fn snippet(state: &State, ui: &mut egui::Ui) {
     let Some(vault) = &state.vault else { return };
+    let lang = &state.lang;
     ui.add_space(8.0);
-    ui.label(
-        RichText::new(
-            "Other AI tools can read this vault through the Model Context Protocol and propose changes, which wait for you under \"Work the vault\". Paste this block into their settings.",
-        )
-        .color(palette_of(ui).text_weak),
-    );
+    ui.label(RichText::new(label(lang, "ui-agent-mcp-intro")).color(palette_of(ui).text_weak));
     if ui
-        .button("Copy MCP server config")
-        .on_hover_text("Copies the configuration for this server.")
+        .button(label(lang, "ui-agent-mcp-copy").into_owned())
+        .on_hover_text(label(lang, "ui-agent-mcp-copy-hint").into_owned())
         .clicked()
     {
         ui.ctx()

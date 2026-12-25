@@ -97,3 +97,4 @@ setup-pacing-count-up-note = The time used is shown. The run goes on until the l
 setup-pacing-countdown-note = The run ends by itself when the time is up; the item on screen then counts as not answered.
 setup-pacing-minutes = { $minutes } minutes
 setup-pacing-minutes-field = Countdown minutes (1-180)
+setup-pacing-countdown-of = Countdown of { $time }

@@ -3,6 +3,7 @@
 use super::LearnEffect;
 use crate::effect::Effect;
 use crate::modal::Modal;
+use crate::model::ui_language::{label, label_args};
 use crate::state::State;
 use studyfrog_rehearsal::learn_graph::LearnGraph;
 
@@ -19,8 +20,9 @@ pub(super) fn start(state: &mut State) -> Vec<Effect> {
             vec![Effect::Learn(LearnEffect::Start(file))]
         }
         None => {
+            let msg = label(&state.lang, "ui-editor-learn-need-save-run").into_owned();
             if let Some(Modal::LearnEditor(e)) = state.modal.as_mut() {
-                e.notice = Some("Save the mode before it can run.".to_owned());
+                e.notice = Some(msg);
             }
             Vec::new()
         }
@@ -42,7 +44,8 @@ pub(super) fn started(
         }
         Err(why) => {
             state.rehearse.starting = false;
-            crate::run_update::error(state, format!("Could not start the run: {why}"))
+            let text = label_args(&state.lang, "ui-misc-run-start-failed", &[("error", &why)]);
+            crate::run_update::error(state, text)
         }
     }
 }

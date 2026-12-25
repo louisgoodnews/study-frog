@@ -5,3 +5,4 @@ home-tour-start-button = Start de rondleiding
 home-tour-start-hint = Start de rondleiding van de eerste keer, stap voor stap.
 home-tour-decline-button = Niet nu
 home-tour-decline-hint = Verbergt deze kaart. De rondleiding blijft beschikbaar in Help.
+home-load-failed = Kon het startscherm niet lezen: { $error }

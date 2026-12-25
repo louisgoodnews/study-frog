@@ -98,3 +98,4 @@ setup-pacing-count-up-note = يُعرض الوقت المستغرق. تستمر 
 setup-pacing-countdown-note = تنتهي الجلسة تلقائيًا عند انتهاء الوقت؛ ويُعد العنصر المعروض حينها غير مُجاب.
 setup-pacing-minutes = { $minutes } دقيقة
 setup-pacing-minutes-field = دقائق العدّ التنازلي (1-180)
+setup-pacing-countdown-of = عدّ تنازلي لـ { $time }

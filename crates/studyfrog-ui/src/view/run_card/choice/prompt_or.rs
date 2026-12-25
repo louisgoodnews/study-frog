@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::help::tr;
 
 /// The prompt to draw: a pending choice item's prompt without its option list, else the item's own prompt.
 pub(crate) fn prompt_or(
@@ -73,26 +74,12 @@ pub(crate) fn options(
     if awaiting_rating(run) {
         answered(block, &picked, ui);
     } else if crate::exam_ui::is_exam(run) {
-        answering(
-            block,
-            &picked,
-            (
-                "Submit and lock answer",
-                "Submits your choice and locks it.",
-            ),
-            ui,
-            out,
-        );
+        let lbl = tr("games-exam-submit");
+        let tip = tr("ui-misc-choice-submit-exam-hint");
+        answering(block, &picked, (&lbl, &tip), ui, out);
     } else {
-        answering(
-            block,
-            &picked,
-            (
-                "Submit answer",
-                "Checks the chosen options against the card (Enter).",
-            ),
-            ui,
-            out,
-        );
+        let lbl = tr("ui-misc-choice-submit");
+        let tip = tr("ui-misc-choice-submit-hint");
+        answering(block, &picked, (&lbl, &tip), ui, out);
     }
 }

@@ -3,6 +3,7 @@
 use studyfrog_pdf::render::PageRect;
 
 use crate::effect::Effect;
+use crate::model::ui_language::{label, label_args, label_count_args};
 use crate::pdf_types::PdfEffect;
 use crate::pdf_ui::fail;
 use crate::state::{Notice, NoticeKind, State};
@@ -42,16 +43,23 @@ pub(crate) fn pictures_saved(
 ) -> Vec<Effect> {
     match result {
         Ok(paths) if paths.is_empty() => {
-            info(state, "This page has no pictures to save.".to_owned());
+            info(
+                state,
+                label(&state.lang, "ui-pdf-pictures-none").into_owned(),
+            );
             Vec::new()
         }
         Ok(paths) => {
-            let text = format!("Saved {} pictures into assets.", paths.len());
+            let text =
+                label_count_args(&state.lang, "ui-pdf-pictures-saved", "n", paths.len(), &[]);
             add_pictures(state, paths);
             info(state, text);
             Vec::new()
         }
-        Err(e) => fail(state, format!("Could not save the pictures: {e}")),
+        Err(e) => fail(
+            state,
+            label_args(&state.lang, "ui-pdf-pictures-save-failed", &[("error", &e)]),
+        ),
     }
 }
 
@@ -73,9 +81,13 @@ pub(crate) fn snapshot_saved(state: &mut State, result: Result<String, String>) 
     match result {
         Ok(path) => {
             add_pictures(state, vec![path.clone()]);
-            info(state, format!("Saved the snapshot as {path}."));
+            let msg = label_args(&state.lang, "ui-pdf-snapshot-saved", &[("path", &path)]);
+            info(state, msg);
             Vec::new()
         }
-        Err(e) => fail(state, format!("Could not save the snapshot: {e}")),
+        Err(e) => fail(
+            state,
+            label_args(&state.lang, "ui-pdf-snapshot-save-failed", &[("error", &e)]),
+        ),
     }
 }

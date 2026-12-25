@@ -74,15 +74,17 @@ pub fn run_picture(
         };
         paint_mask(ui, frame, m, (hide, asked));
     }
-    let what = if revealed {
-        "uncovered"
+    let what = crate::view::help::tr(if revealed {
+        "ui-editor-occlusion-state-uncovered"
     } else {
-        "hidden and marked"
-    };
-    let name = format!(
-        "Picture with {} masks, mask {} {what}",
+        "ui-editor-occlusion-state-hidden"
+    });
+    let active = (v.active + 1).to_string();
+    let name = crate::view::help::tr_count_args(
+        "ui-editor-occlusion-run-a11y",
+        "n",
         v.masks.len(),
-        v.active + 1
+        &[("active", &active), ("state", &what)],
     );
     response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, name.clone()));
 }

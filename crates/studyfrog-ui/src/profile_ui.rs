@@ -6,6 +6,7 @@ use studyfrog_config::profiles::{Profiles, name_problem};
 use studyfrog_core::settings::AppSettings;
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::state::{Notice, NoticeKind, Screen, State};
 
 /// The profile menu's state.
@@ -85,7 +86,12 @@ pub fn apply(state: &mut State, msg: ProfileMsg) -> Vec<Effect> {
             }
         }
         ProfileMsg::Changed(Err(e)) => {
-            return failed(state, format!("The profile change failed: {e}"));
+            let text = label_args(
+                &state.lang,
+                "ui-modals-profile-change-failed",
+                &[("error", &e)],
+            );
+            return failed(state, text);
         }
         ProfileMsg::Changed(Ok(_)) => {}
     }

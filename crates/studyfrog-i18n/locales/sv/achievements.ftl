@@ -7,3 +7,7 @@ achievements-filter-vault = För hela valvet
 achievements-filter-vault-hint = Visar prestationerna för valvet som helhet.
 achievements-filter-stack-hint = Visar prestationerna för { $stack }.
 achievements-filter-explain = Alla visar alla prestationer. För hela valvet visar de som ligger utanför alla stackar. En stackflik visar den stackens prestationer.
+achievements-cat-streaks = Sviter
+achievements-cat-ratings = Bedömningar
+achievements-cat-mastery = Behärskning
+achievements-check-failed = Kunde inte kontrollera prestationer: { $error }

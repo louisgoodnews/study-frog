@@ -2,11 +2,12 @@
 //! operating system's locale changed, and the message of the picker. The catalogue is built from sources passed in.
 
 use std::borrow::Cow;
+use std::cell::OnceCell;
 use std::fmt;
 use std::rc::Rc;
 
-use studyfrog_i18n::embedded::SOURCES;
-use studyfrog_i18n::{AUTO, Catalogue, load_catalogue, requested_tag, t, t_args};
+use studyfrog_i18n::embedded::{SOURCES, load_embedded};
+use studyfrog_i18n::{AUTO, Catalogue, load_catalogue, requested_tag, t, t_args, t_count_args};
 
 use crate::effect::{Effect, EffectVault};
 use crate::state::State;
@@ -70,45 +71,65 @@ pub fn rtl(lang: &LangState) -> bool {
         .is_some_and(|built| studyfrog_i18n::is_selected_rtl(&built.0))
 }
 
-/// The text of `key` in the language in use; the key itself when no catalogue is built.
+/// Runs `f` with the cached English embedded catalogue on the UI thread when available.
+pub(crate) fn with_english<R>(f: impl FnOnce(&Catalogue) -> R) -> Option<R> {
+    thread_local! {
+        static EN: OnceCell<Option<Catalogue>> = const { OnceCell::new() };
+    }
+    EN.with(|c| c.get_or_init(|| load_embedded("en").ok()).as_ref().map(f))
+}
+
+/// Resolves with the English fallback when `lang` still uses the embedded `SOURCES`.
+fn fallback(lang: &LangState, f: impl FnOnce(&Catalogue) -> String) -> Option<String> {
+    (std::ptr::eq(lang.sources, SOURCES) || lang.sources.len() == SOURCES.len())
+        .then(|| with_english(f))
+        .flatten()
+}
+
+/// The text of `key` in the language in use; English fallback or key before sync.
 pub fn label<'a>(lang: &'a LangState, key: &'a str) -> Cow<'a, str> {
     match &lang.catalogue {
-        Some(built) => t(&built.0, key),
-        None => Cow::Borrowed(key),
+        Some(b) => t(&b.0, key),
+        None => fallback(lang, |c| t(c, key).into_owned()).map_or(Cow::Borrowed(key), Cow::Owned),
     }
 }
 
-/// The text of `key` with named string arguments (`(name, value)` pairs); the key itself when no catalogue is built.
+/// The text of `key` with named string arguments (`(name, value)` pairs); English fallback or key before sync.
 pub fn label_args(lang: &LangState, key: &str, pairs: &[(&str, &str)]) -> String {
     match &lang.catalogue {
-        Some(built) => t_args(&built.0, key, pairs),
-        None => key.to_owned(),
+        Some(b) => t_args(&b.0, key, pairs),
+        None => fallback(lang, |c| t_args(c, key, pairs)).unwrap_or_else(|| key.to_owned()),
+    }
+}
+
+/// The text of `key` with a numeric count argument and extra string arguments; English fallback or key before sync.
+pub fn label_count_args(
+    lang: &LangState,
+    key: &str,
+    count_name: &str,
+    count: usize,
+    pairs: &[(&str, &str)],
+) -> String {
+    match &lang.catalogue {
+        Some(b) => t_count_args(&b.0, key, count_name, count, pairs),
+        None => fallback(lang, |c| t_count_args(c, key, count_name, count, pairs))
+            .unwrap_or_else(|| key.to_owned()),
     }
 }
 
 /// Bring the catalogue up to date with the setting and the OS locale. It builds only when one of them changed.
 pub fn sync(lang: &mut LangState, setting: Option<&str>) {
-    if is_built_for(lang, setting) {
+    if lang.built_for.as_ref().is_some_and(|(s, os)| {
+        s.as_deref() == setting && os.as_deref() == lang.os_locale.as_deref()
+    }) {
         return;
     }
     let tag = requested_tag(setting.unwrap_or(AUTO), lang.os_locale.as_deref());
-    lang.catalogue = build(&tag, lang.sources);
-    lang.built_for = Some((setting.map(str::to_owned), lang.os_locale.clone()));
-}
-
-/// True when the catalogue in `lang` was built for this setting and this OS locale.
-fn is_built_for(lang: &LangState, setting: Option<&str>) -> bool {
-    lang.built_for.as_ref().is_some_and(|(s, os)| {
-        s.as_deref() == setting && os.as_deref() == lang.os_locale.as_deref()
-    })
-}
-
-/// The catalogue for `tag`, or English when it cannot be built (the built-in English always can).
-fn build(tag: &str, sources: &[(&str, &str)]) -> Option<Built> {
-    load_catalogue(tag, sources)
-        .or_else(|_| load_catalogue("en", sources))
+    lang.catalogue = load_catalogue(&tag, lang.sources)
+        .or_else(|_| load_catalogue("en", lang.sources))
         .ok()
-        .map(|catalogue| Built(Rc::new(catalogue)))
+        .map(|catalogue| Built(Rc::new(catalogue)));
+    lang.built_for = Some((setting.map(str::to_owned), lang.os_locale.clone()));
 }
 
 /// Use other catalogue sources from the next frame on (tests add a second language this way).
@@ -119,8 +140,7 @@ pub fn use_sources(lang: &mut LangState, sources: &'static [(&'static str, &'sta
 }
 
 /// Store the language chosen and save the app settings; the labels change on the next frame.
-pub fn update(state: &mut State, msg: LanguageMsg) -> Vec<Effect> {
-    let LanguageMsg::Choose(tag) = msg;
+pub fn update(state: &mut State, LanguageMsg::Choose(tag): LanguageMsg) -> Vec<Effect> {
     if state.app.language == tag {
         return Vec::new();
     }

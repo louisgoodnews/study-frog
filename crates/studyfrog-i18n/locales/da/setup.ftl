@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Den brugte tid vises. Kørslen fortsætter til det 
 setup-pacing-countdown-note = Kørslen slutter af sig selv, når tiden er gået; emnet på skærmen tæller da som ubesvaret.
 setup-pacing-minutes = { $minutes } minutter
 setup-pacing-minutes-field = Minutter til nedtælling (1-180)
+setup-pacing-countdown-of = Nedtælling på { $time }

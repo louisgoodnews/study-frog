@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Käytetty aika näytetään. Harjoitus jatkuu viime
 setup-pacing-countdown-note = Harjoitus päättyy itsestään, kun aika loppuu; ruudulla oleva kohde lasketaan silloin vastaamattomaksi.
 setup-pacing-minutes = { $minutes } minuuttia
 setup-pacing-minutes-field = Lähtölaskennan minuutit (1–180)
+setup-pacing-countdown-of = Lähtölaskenta: { $time }

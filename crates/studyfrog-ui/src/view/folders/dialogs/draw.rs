@@ -1,4 +1,9 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
+
+#[path = "draw_confirm.rs"]
+mod draw_confirm;
+pub(in super::super) use draw_confirm::{draw_confirm_delete, draw_confirm_move};
 
 /// Draw popovers and confirmation dialogs.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
@@ -13,121 +18,64 @@ pub(in super::super) fn draw_new_folder(state: &State, ui: &mut egui::Ui, out: &
     let Some(form) = &state.folders.new_folder else {
         return;
     };
-    Window::new("New Folder")
+    let lang = &state.lang;
+    Window::new(label(lang, "folders-dialog-new-title").into_owned())
         .collapsible(false)
         .resizable(false)
         .show(ui.ctx(), |ui| {
-            ui.label(format!("Create in: /{}", form.parent));
+            ui.label(label_args(
+                lang,
+                "folders-dialog-create-in",
+                &[("parent", &form.parent)],
+            ));
             let mut name = form.name.clone();
             let mut is_stack = form.is_stack;
 
             let field = ui.add(TextEdit::singleline(&mut name));
-            field
-                .clone()
-                .widget_info(|| WidgetInfo::labeled(Role::TextInput, true, "Folder name"));
-            let chk = ui.checkbox(&mut is_stack, "Mark as stack");
-            chk.clone()
-                .widget_info(|| WidgetInfo::labeled(Role::CheckBox, true, "Mark as stack"));
+            field.clone().widget_info(|| {
+                WidgetInfo::labeled(
+                    Role::TextInput,
+                    true,
+                    label(lang, "folders-dialog-folder-name-a11y").into_owned(),
+                )
+            });
+            let mark_label = label(lang, "folders-dialog-mark-stack");
+            let chk = ui.checkbox(&mut is_stack, mark_label.as_ref());
+            chk.clone().widget_info(|| {
+                WidgetInfo::labeled(Role::CheckBox, true, mark_label.as_ref().to_owned())
+            });
 
             if field.changed() || chk.changed() {
                 out.push(Msg::Folders(FoldersMsg::EditNewFolder(name, is_stack)));
             }
 
             ui.horizontal(|ui| {
-                let create_btn = ui.button("Create").on_hover_text("Creates it.");
-                create_btn
-                    .clone()
-                    .widget_info(|| WidgetInfo::labeled(Role::Button, true, "Create folder"));
+                let create_btn = ui
+                    .button(label(lang, "folders-dialog-create").as_ref())
+                    .on_hover_text(label(lang, "folders-dialog-create-hint").into_owned());
+                create_btn.clone().widget_info(|| {
+                    WidgetInfo::labeled(
+                        Role::Button,
+                        true,
+                        label(lang, "folders-dialog-create-a11y").into_owned(),
+                    )
+                });
                 if create_btn.clicked() || ui.input(|i| i.key_pressed(Key::Enter)) {
                     out.push(Msg::Folders(FoldersMsg::CommitNewFolder));
                 }
 
                 let cancel_btn = ui
-                    .button("Cancel")
-                    .on_hover_text("Closes this without making the change.");
+                    .button(label(lang, "common-cancel").as_ref())
+                    .on_hover_text(label(lang, "folders-dialog-cancel-hint").into_owned());
                 cancel_btn.clone().widget_info(|| {
-                    WidgetInfo::labeled(Role::Button, true, "Cancel folder creation")
+                    WidgetInfo::labeled(
+                        Role::Button,
+                        true,
+                        label(lang, "folders-dialog-cancel-new-a11y").into_owned(),
+                    )
                 });
                 if cancel_btn.clicked() || ui.input(|i| i.key_pressed(Key::Escape)) {
                     out.push(Msg::Folders(FoldersMsg::CancelNewFolder));
-                }
-            });
-        });
-}
-
-/// Draws the window that asks the user to confirm a move that changes primary stacks, with confirm and cancel buttons.
-pub(in super::super) fn draw_confirm_move(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let Some(plan) = &state.folders.confirm_move else {
-        return;
-    };
-    Window::new("Confirm Move Across Stacks")
-        .collapsible(false)
-        .resizable(false)
-        .show(ui.ctx(), |ui| {
-            let msg = format!(
-                "Moving {} items to '{}'. This will change their primary stack.",
-                plan.items_changing_primary_stack, plan.destination_stack_title
-            );
-            ui.label(msg);
-
-            ui.horizontal(|ui| {
-                let confirm_btn = ui
-                    .button("Confirm Move")
-                    .on_hover_text("Moves the reviews as shown.");
-                confirm_btn
-                    .clone()
-                    .widget_info(|| WidgetInfo::labeled(Role::Button, true, "Confirm move"));
-                if confirm_btn.clicked() || ui.input(|i| i.key_pressed(Key::Enter)) {
-                    out.push(Msg::Folders(FoldersMsg::ConfirmMove));
-                }
-
-                let cancel_btn = ui
-                    .button("Cancel")
-                    .on_hover_text("Closes this without making the change.");
-                cancel_btn
-                    .clone()
-                    .widget_info(|| WidgetInfo::labeled(Role::Button, true, "Cancel move"));
-                if cancel_btn.clicked() || ui.input(|i| i.key_pressed(Key::Escape)) {
-                    out.push(Msg::Folders(FoldersMsg::CancelMove));
-                }
-            });
-        });
-}
-
-/// Draws the window that asks the user to confirm deleting a folder and the files in it.
-pub(in super::super) fn draw_confirm_delete(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let Some(plan) = &state.folders.confirm_delete else {
-        return;
-    };
-    Window::new("Confirm Deletion")
-        .collapsible(false)
-        .resizable(false)
-        .show(ui.ctx(), |ui| {
-            let msg = format!(
-                "Delete '{}'? This will delete {} files.",
-                plan.target, plan.files_count
-            );
-            ui.label(msg);
-
-            ui.horizontal(|ui| {
-                let delete_btn = ui
-                    .button("Delete")
-                    .on_hover_text("Deletes it for good, after you confirm.");
-                delete_btn
-                    .clone()
-                    .widget_info(|| WidgetInfo::labeled(Role::Button, true, "Confirm delete"));
-                if delete_btn.clicked() || ui.input(|i| i.key_pressed(Key::Enter)) {
-                    out.push(Msg::Folders(FoldersMsg::ConfirmDelete));
-                }
-
-                let cancel_btn = ui
-                    .button("Cancel")
-                    .on_hover_text("Closes this without making the change.");
-                cancel_btn
-                    .clone()
-                    .widget_info(|| WidgetInfo::labeled(Role::Button, true, "Cancel delete"));
-                if cancel_btn.clicked() || ui.input(|i| i.key_pressed(Key::Escape)) {
-                    out.push(Msg::Folders(FoldersMsg::CancelDelete));
                 }
             });
         });

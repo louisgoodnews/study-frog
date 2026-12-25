@@ -7,3 +7,7 @@ achievements-filter-vault = Dla całego skarbca
 achievements-filter-vault-hint = Pokazuje osiągnięcia skarbca jako całości.
 achievements-filter-stack-hint = Pokazuje osiągnięcia stosu: { $stack }.
 achievements-filter-explain = Wszystkie pokazuje każde osiągnięcie. Dla całego skarbca pokazuje te spoza jakiegokolwiek stosu. Karta stosu pokazuje osiągnięcia tego stosu.
+achievements-cat-streaks = Serie
+achievements-cat-ratings = Oceny
+achievements-cat-mastery = Mistrzostwo
+achievements-check-failed = Nie udało się sprawdzić osiągnięć: { $error }

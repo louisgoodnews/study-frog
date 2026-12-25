@@ -2,6 +2,7 @@ use eframe::egui::{self, Align2, FontId, RichText, Sense, Stroke};
 use studyfrog_service::home::HomeSummary;
 
 use super::card;
+use crate::model::ui_language::{LangState, label};
 use crate::theme::palette_of;
 use crate::theme::style::style_of;
 use crate::theme_space::rhythm_of;
@@ -13,7 +14,7 @@ const RING_SIZE: f32 = 150.0;
 const RING_WIDTH: f32 = 10.0;
 
 /// The statistic ring card: the reviews done today against those still ready, with its label.
-pub(super) fn ring_card(h: &HomeSummary, width: f32, ui: &mut egui::Ui) {
+pub(super) fn ring_card(h: &HomeSummary, lang: &LangState, width: f32, ui: &mut egui::Ui) {
     let p = palette_of(ui);
     let s = style_of(&p);
     card(ui, |ui| {
@@ -41,7 +42,9 @@ pub(super) fn ring_card(h: &HomeSummary, width: f32, ui: &mut egui::Ui) {
                 FontId::proportional(number_size),
                 p.text,
             );
-            ui.label(RichText::new("Reviews today").color(p.text_weak));
+            ui.label(
+                RichText::new(label(lang, "ui-settings-home-reviews-today")).color(p.text_weak),
+            );
         });
     });
 }

@@ -4,6 +4,7 @@
 use studyfrog_store::pdf_notes::SourcedItem;
 
 use crate::effect::Effect;
+use crate::model::ui_language::{label, label_args};
 use crate::pdf_extract_pictures::{ask_pictures, pictures_saved, snapshot, snapshot_saved};
 use crate::pdf_extract_types::{ExtractForm, ExtractMsg, Made};
 use crate::pdf_select::selected_text;
@@ -32,7 +33,8 @@ fn make(state: &mut State) -> Vec<Effect> {
     };
     let form = view.extract.clone();
     if form.folder.is_empty() {
-        return fail(state, "Choose the stack the note goes into.".to_owned());
+        let msg = label(&state.lang, "ui-pdf-extract-need-stack").into_owned();
+        return fail(state, msg);
     }
     let selection = view
         .text
@@ -40,7 +42,8 @@ fn make(state: &mut State) -> Vec<Effect> {
         .filter(|_| form.use_selection && !view.selection.is_empty())
         .map(|t| selected_text(&t.words, &view.selection));
     if form.use_selection && selection.is_none() {
-        return fail(state, "Select some words on the page first.".to_owned());
+        let msg = label(&state.lang, "ui-pdf-extract-need-selection").into_owned();
+        return fail(state, msg);
     }
     let ask = Effect::Pdf(PdfEffect::MakeNote {
         path: view.path.clone(),
@@ -75,7 +78,7 @@ fn made(state: &mut State, result: Made) -> Vec<Effect> {
             state.vault = Some(info);
             state.notice = Some(Notice {
                 kind: NoticeKind::Info,
-                text: format!("Made the note {made}."),
+                text: label_args(&state.lang, "ui-pdf-extract-made-note", &[("title", &made)]),
             });
             if let Some(v) = state.pdf.as_mut() {
                 v.mark_to_delete = None;
@@ -83,7 +86,10 @@ fn made(state: &mut State, result: Made) -> Vec<Effect> {
             }
             vec![ask_sourced(&path)]
         }
-        Err(e) => fail(state, format!("Could not make the note: {e}")),
+        Err(e) => {
+            let msg = label_args(&state.lang, "ui-pdf-extract-make-failed", &[("error", &e)]);
+            fail(state, msg)
+        }
     }
 }
 

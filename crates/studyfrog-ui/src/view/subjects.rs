@@ -2,6 +2,7 @@
 
 use eframe::egui::{self, ComboBox, RichText, Role, WidgetInfo};
 
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::msg::Msg;
 use crate::state::State;
 use crate::subjects_ui::SubjectsMsg;
@@ -16,16 +17,18 @@ fn send(out: &mut Vec<Msg>, m: SubjectsMsg) {
 
 /// A drop-down of the teachers (and "No teacher"), named for assistive technology.
 fn teacher_picker(
+    lang: &LangState,
     ui: &mut egui::Ui,
     (name, teachers): (&str, &[String]),
     current: Option<&str>,
 ) -> Option<Option<String>> {
     let mut picked = None;
+    let no_teacher = label(lang, "ui-modals-subjects-no-teacher");
     let r = ComboBox::from_id_salt(("teacher-of", name))
-        .selected_text(current.unwrap_or("No teacher"))
+        .selected_text(current.unwrap_or(no_teacher.as_ref()))
         .show_ui(ui, |ui| {
             if ui
-                .selectable_label(current.is_none(), "No teacher")
+                .selectable_label(current.is_none(), no_teacher.as_ref())
                 .clicked()
             {
                 picked = Some(None);
@@ -39,84 +42,98 @@ fn teacher_picker(
                 }
             }
         });
+    let a11y = label_args(
+        lang,
+        "ui-modals-subjects-teacher-of-a11y",
+        &[("subject", name)],
+    );
     r.response
-        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, format!("Teacher of {name}")));
+        .widget_info(move || WidgetInfo::labeled(Role::ComboBox, true, &a11y));
     picked
 }
 
 /// The section: teachers, then subjects with their teacher.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let s = &state.subjects;
+    let lang = &state.lang;
+    let l = |k| label(lang, k);
     let weak = palette_of(ui).text_weak;
-    kit::section(ui, "Subjects and teachers");
+    kit::section(ui, &l("ui-modals-subjects-heading"));
     if let Some(e) = &s.error {
         ui.colored_label(ui.visuals().error_fg_color, e);
     }
-    ui.label(RichText::new("A subject has one teacher. A stack can have several subjects, and what is inside a stack takes its subjects.").color(weak));
+    ui.label(RichText::new(l("ui-modals-subjects-intro")).color(weak));
     ui.add_space(4.0);
-    ui.label(RichText::new("Teachers").strong());
+    ui.label(RichText::new(l("ui-modals-subjects-teachers")).strong());
     for t in &s.book.teachers {
         ui.horizontal(|ui| {
             ui.label(t);
-            if ui
-                .small_button(format!("Remove teacher {t}"))
-                .on_hover_text("Removes this teacher from the timetable entry.")
-                .clicked()
-            {
+            let rm = label_args(lang, "ui-modals-subjects-remove-teacher", &[("teacher", t)]);
+            let hint = l("ui-modals-subjects-remove-teacher-hint");
+            if ui.small_button(rm).on_hover_text(hint).clicked() {
                 send(out, SubjectsMsg::RemoveTeacher(t.clone()));
             }
         });
     }
-    if let Some(t) = text_field(ui, "New teacher", &s.teacher_draft, "name", 1) {
+    let name_hint = l("ui-modals-subjects-name-hint");
+    let new_t = l("ui-modals-subjects-new-teacher");
+    if let Some(t) = text_field(ui, &new_t, &s.teacher_draft, &name_hint, 1) {
         send(out, SubjectsMsg::TeacherDraft(t));
     }
     if let Some(e) = &s.teacher_error {
         ui.colored_label(ui.visuals().error_fg_color, e);
     }
     if ui
-        .button("Add teacher")
-        .on_hover_text("Adds a teacher to the timetable entry.")
+        .button(l("ui-modals-subjects-add-teacher"))
+        .on_hover_text(l("ui-modals-subjects-add-teacher-hint"))
         .clicked()
     {
         send(out, SubjectsMsg::AddTeacher);
     }
     ui.add_space(8.0);
-    ui.label(RichText::new("Subjects").strong());
+    ui.label(RichText::new(l("ui-modals-subjects-subjects")).strong());
     for sub in &s.book.subjects {
         ui.horizontal(|ui| {
             ui.label(&sub.name);
+            let teachers = &s.book.teachers;
             if let Some(new) =
-                teacher_picker(ui, (&sub.name, &s.book.teachers), sub.teacher.as_deref())
+                teacher_picker(lang, ui, (&sub.name, teachers), sub.teacher.as_deref())
             {
                 send(out, SubjectsMsg::SetTeacher(sub.name.clone(), new));
             }
-            if ui
-                .small_button(format!("Remove subject {}", sub.name))
-                .on_hover_text("Removes this subject from the stack.")
-                .clicked()
-            {
+            let rm = label_args(
+                lang,
+                "ui-modals-subjects-remove-subject",
+                &[("subject", &sub.name)],
+            );
+            let hint = l("ui-modals-subjects-remove-subject-hint");
+            if ui.small_button(rm).on_hover_text(hint).clicked() {
                 send(out, SubjectsMsg::RemoveSubject(sub.name.clone()));
             }
         });
     }
-    if let Some(t) = text_field(ui, "New subject", &s.subject_draft, "name", 1) {
+    let new_s = l("ui-modals-subjects-new-subject");
+    if let Some(t) = text_field(ui, &new_s, &s.subject_draft, &name_hint, 1) {
         send(out, SubjectsMsg::SubjectDraft(t));
     }
     if let Some(e) = &s.subject_error {
         ui.colored_label(ui.visuals().error_fg_color, e);
     }
     ui.horizontal(|ui| {
-        ui.label("Taught by");
+        ui.label(l("ui-modals-subjects-taught-by"));
+        let new_sub = l("ui-modals-subjects-the-new");
+        let teachers = &s.book.teachers;
         if let Some(new) = teacher_picker(
+            lang,
             ui,
-            ("the new subject", &s.book.teachers),
+            (new_sub.as_ref(), teachers),
             s.subject_teacher.as_deref(),
         ) {
             send(out, SubjectsMsg::SubjectTeacher(new));
         }
         if ui
-            .button("Add subject")
-            .on_hover_text("Adds a subject to the stack.")
+            .button(l("ui-modals-subjects-add-subject"))
+            .on_hover_text(l("ui-modals-subjects-add-subject-hint"))
             .clicked()
         {
             send(out, SubjectsMsg::AddSubject);

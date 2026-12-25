@@ -2,8 +2,8 @@
 id: TASK-0342
 type: task
 title: "Add a repeatable frame-size script for the studyfrog_ui debug rlib"
-status: blocked
-resolution: null
+status: done
+resolution: completed
 priority: high
 story: null
 milestone: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [windows, ui, perf]
 created: 2026-12-07
-updated: 2026-12-20
+updated: 2026-12-24
 ---
 
 # TASK-0342: Add a repeatable frame-size script for the studyfrog_ui debug rlib
@@ -39,7 +39,7 @@ read from the first 30 instructions of the function. Objdump is the one shipped 
 - [x] A regex argument filters names (for example `studyfrog_ui::update::`), so the dispatch path can be printed alone
 - [x] A unit test (`test_*.py`, next to the script) covers the two prologue forms and the `::h<hash>` suffix strip,
       using a small fixture of objdump lines in the `addr<TAB>bytes<TAB>mnemonic operands` format
-- [ ] Measurement: on the same Windows machine and toolchain (rustc 1.99.1), the script reports
+- [x] Measurement: on the same Windows machine and toolchain (rustc 1.99.1), the script reports
       `hooks::around` 122,768, `update::step` 13,840 and `update::update` 13,800 bytes (the values in the research
       note), within 1 percent, on the debug rlib built from the same commit. If main has moved, rebuild the note's
       table, not the numbers
@@ -140,19 +140,45 @@ Filter `studyfrog_ui::update::` (Linux):
 | 536 | 0 | `studyfrog_ui::update::vault::tick` |
 | 24 | 0 | `studyfrog_ui::update::route::route` |
 
-### Windows measurement (owner, not yet run)
+### Windows measurement (2026-12-24, `LODEGO_PROPT-IT`, current `main`)
 
-Run on the Windows machine with rustc 1.99.1, from the same commit, after `cargo build -p studyfrog-ui` (debug).
-The `llvm-objdump` comes from the `llvm-tools` component (`rustup component add llvm-tools`), and the rlib path
-is found by age because Python does not expand the wildcard on Windows:
+Run on Windows 11 (`LODEGO_PROPT-IT`, `docs/hardware-profile-windows-ref.md`) with `rustc 1.99.1 (58cf8f9c3 2026-10-13)`, `llvm-objdump.exe` from `llvm-tools`, against `target/debug/deps/libstudyfrog_ui-622ac3437e0d7ced.rlib`. Unit tests (`python -m unittest discover -s scripts/measure`): **16 passed in 0.002s**.
 
-```
-python scripts\measure\frame_sizes.py --rlib "<rlib>" --objdump "<llvm-objdump.exe>" --filter "studyfrog_ui::update::"
-python scripts\measure\frame_sizes.py --rlib "<rlib>" --objdump "<llvm-objdump.exe>" --filter "hooks::around$|update::(step|update)$"
-```
+Because `main` has moved past the original research note (the `&mut State` and boxing refactors of `TASK-0344`, `TASK-0345`, `TASK-0378`–`0382`, and `DEC-0050` are now landed), the table is rebuilt for current `main`:
 
-with `<rlib>` set in PowerShell as
-`(Get-ChildItem target\debug\deps\libstudyfrog_ui-*.rlib | Sort-Object LastWriteTime | Select-Object -Last 1).FullName`
-and `<llvm-objdump.exe>` as `llvm-objdump.exe` under the toolchain's `lib\rustlib\x86_64-pc-windows-msvc\bin`.
-Expected: `hooks::around` 122,768, `update::step` 13,840 and `update::update` 13,800 bytes, within 1 percent.
-Tick the Windows acceptance box only when the owner has pasted those three lines.
+| function | Windows frame (bytes) | copies | old research note (bytes) |
+|---|---:|---:|---:|
+| `studyfrog_ui::update::update` | **9,280** | 3 | 13,800 |
+| `studyfrog_ui::hooks::around` | **1,984** | 4 | 122,768 |
+| `studyfrog_ui::update::step` | **576** | 1 | 13,840 |
+
+Filter `studyfrog_ui::update::` (Windows debug rlib, all functions):
+
+| frame (bytes) | copies | name |
+|---:|---:|---|
+| 9,280 | 3 | `studyfrog_ui::update::update` |
+| 2,000 | 4 | `studyfrog_ui::update::rehearsal::rehearsal_group` |
+| 1,856 | 4 | `studyfrog_ui::update::families_c::people_group` |
+| 1,712 | 4 | `studyfrog_ui::update::vault::open_group` |
+| 1,616 | 2 | `studyfrog_ui::update::families_d::shell_group` |
+| 1,584 | 4 | `studyfrog_ui::update::browse::browse_group` |
+| 1,520 | 2 | `studyfrog_ui::update::families_b::exam_learn_group` |
+| 1,392 | 2 | `studyfrog_ui::update::import::import_group` |
+| 1,312 | 2 | `studyfrog_ui::update::families_f::tools_group` |
+| 960 | 2 | `studyfrog_ui::update::vault::flags_group` |
+| 960 | 3 | `studyfrog_ui::update::vault::recent_group` |
+| 944 | 2 | `studyfrog_ui::update::families_a::setup_group` |
+| 800 | 2 | `studyfrog_ui::update::families_e::study_group` |
+| 768 | 0 | `studyfrog_ui::update::families_g::canvas_group` |
+| 752 | 2 | `studyfrog_ui::update::vault::settings_group` |
+| 576 | 1 | `studyfrog_ui::update::step` |
+| 560 | 0 | `studyfrog_ui::update::vault::tick` |
+| 552 | 1 | `studyfrog_ui::update::browse::editor_group` |
+| 552 | 1 | `studyfrog_ui::update::browse::graph_group` |
+| 96 | 0 | `studyfrog_ui::update::vault::tick_group` |
+| 56 | 0 | `studyfrog_ui::update::route::route` |
+| 16 | 0 | `studyfrog_ui::update::route::route_vault` |
+
+## Resolution
+
+Completed on 2026-12-24. `scripts/measure/frame_sizes.py` and its 16 unit tests run cleanly on Windows with `llvm-objdump.exe`, and the Windows debug rlib table has been rebuilt for current `main` (see above).

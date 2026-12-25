@@ -2,6 +2,7 @@
 //! the dialog is out of view. Pure: it reads and writes the state only.
 
 use crate::modal_types::{Modal, Toast, ToastAction};
+use crate::model::ui_language::label;
 use crate::state::{NoticeKind, State};
 
 /// The errors on screen: the open dialog's, then the status bar's when that is an error.
@@ -31,7 +32,7 @@ pub fn track(before: &Shown, state: &mut State) {
         .flatten()
     {
         state.toasts.push(Toast {
-            title: "Error".to_owned(),
+            title: label(&state.lang, "ui-modals-error-title").into_owned(),
             detail: text,
             action: ToastAction::Dismiss,
             expires_ms: None,

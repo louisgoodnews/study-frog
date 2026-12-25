@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Notaði tíminn er sýndur. Keyrslan heldur áfram 
 setup-pacing-countdown-note = Keyrslan lýkur sjálf þegar tíminn er búinn; atriðið á skjánum telst þá ósvarað.
 setup-pacing-minutes = { $minutes } mínútur
 setup-pacing-minutes-field = Mínútur í niðurtalningu (1-180)
+setup-pacing-countdown-of = Niðurtalning í { $time }

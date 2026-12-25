@@ -98,3 +98,4 @@ setup-pacing-count-up-note = 사용한 시간이 표시됩니다. 마지막 항�
 setup-pacing-countdown-note = 시간이 다 되면 실행이 자동으로 끝납니다. 그때 화면에 있던 항목은 답하지 않은 것으로 처리됩니다.
 setup-pacing-minutes = { $minutes }분
 setup-pacing-minutes-field = 카운트다운 분(1-180)
+setup-pacing-countdown-of = { $time } 카운트다운

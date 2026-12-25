@@ -1,16 +1,31 @@
 //! Item status on screen: the menu on the item page, the label on list rows and a stack's roll-up.
 
 use eframe::egui::{self, ComboBox, RichText, Role, WidgetInfo};
-use studyfrog_core::status::{STATUSES, Status, status_label};
+use studyfrog_core::status::{STATUSES, Status};
 
 use crate::theme::palette_of;
+use crate::view::help::{tr, tr_args};
+
+/// Localised name of an item status.
+fn status_text(s: Status) -> String {
+    tr(match s {
+        Status::New => "ui-items-status-new",
+        Status::Learning => "ui-items-status-learning",
+        Status::Reviewing => "ui-items-status-reviewing",
+        Status::Done => "ui-items-status-done",
+        Status::Paused => "ui-items-status-paused",
+    })
+}
 
 /// The text on the status menu: the status the item states, else "Automatic" and what the history makes of it.
 pub fn menu_text(stored: Option<Status>, derived: Option<Status>) -> String {
     match (stored, derived) {
-        (Some(s), _) => status_label(s).to_owned(),
-        (None, Some(d)) => format!("Automatic ({})", status_label(d)),
-        (None, None) => "Automatic".to_owned(),
+        (Some(s), _) => status_text(s),
+        (None, Some(d)) => tr_args(
+            "ui-items-status-automatic-derived",
+            &[("status", &status_text(d))],
+        ),
+        (None, None) => tr("ui-items-status-automatic"),
     }
 }
 
@@ -22,23 +37,25 @@ pub fn status_menu(
     derived: Option<Status>,
 ) -> Option<Option<Status>> {
     let mut picked = None;
+    let auto_lbl = tr("ui-items-status-automatic");
     let r = ComboBox::from_id_salt("item-status")
         .selected_text(menu_text(stored, derived))
         .show_ui(ui, |ui| {
-            if ui.selectable_label(stored.is_none(), "Automatic").clicked() {
+            if ui.selectable_label(stored.is_none(), &auto_lbl).clicked() {
                 picked = Some(None);
             }
             for s in STATUSES {
                 if ui
-                    .selectable_label(stored == Some(s), status_label(s))
+                    .selectable_label(stored == Some(s), status_text(s))
                     .clicked()
                 {
                     picked = Some(Some(s));
                 }
             }
         });
+    let a11y = tr("ui-items-status-menu-a11y");
     r.response
-        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Item status"));
+        .widget_info(move || WidgetInfo::labeled(Role::ComboBox, true, &a11y));
     picked
 }
 
@@ -47,7 +64,12 @@ pub fn summary_text(counts: &[(Status, u32)]) -> Option<String> {
     let parts: Vec<String> = counts
         .iter()
         .filter(|(_, n)| *n > 0)
-        .map(|(s, n)| format!("{n} {}", status_label(*s)))
+        .map(|(s, n)| {
+            tr_args(
+                "ui-items-status-count-part",
+                &[("count", &n.to_string()), ("status", &status_text(*s))],
+            )
+        })
         .collect();
     (!parts.is_empty()).then(|| parts.join(", "))
 }
@@ -56,6 +78,7 @@ pub fn summary_text(counts: &[(Status, u32)]) -> Option<String> {
 pub fn summary(ui: &mut egui::Ui, counts: &[(Status, u32)]) {
     if let Some(text) = summary_text(counts) {
         let weak = palette_of(ui).text_weak;
-        ui.label(RichText::new(format!("Status of its items: {text}")).color(weak));
+        let line = tr_args("ui-items-status-summary", &[("items", &text)]);
+        ui.label(RichText::new(line).color(weak));
     }
 }

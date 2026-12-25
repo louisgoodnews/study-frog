@@ -7,6 +7,7 @@ use studyfrog_service::classroom_material::pdf_source_uid;
 use super::send;
 use crate::classroom_types::ClassroomMsg;
 use crate::classroom_ui::is_chosen;
+use crate::model::ui_language::label;
 use crate::msg::Msg;
 use crate::state::State;
 
@@ -42,7 +43,7 @@ pub(super) fn sources(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             let none_yet = state.pdf_library.rows.is_empty()
                 && state.vault.iter().all(|v| v.overview.stacks.is_empty());
             if none_yet {
-                ui.weak("Add a stack or a PDF to the vault first.");
+                ui.weak(label(&state.lang, "ui-agent-classroom-setup-no-sources"));
             }
         });
 }

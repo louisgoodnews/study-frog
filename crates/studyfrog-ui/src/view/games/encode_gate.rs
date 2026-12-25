@@ -11,6 +11,7 @@ use crate::msg::Msg;
 use crate::setup::games::Phase2Msg;
 use crate::theme::palette_of;
 use crate::typo::{Tier, text};
+use crate::view::games::{ui_text, ui_text_args};
 use crate::view::kit;
 
 /// Pushes a phase two message onto the output.
@@ -19,22 +20,22 @@ fn send(out: &mut Vec<Msg>, m: Phase2Msg) {
 }
 
 /// Returns the label of a scaffold kind.
-fn scaffold_label(kind: ScaffoldKind) -> &'static str {
-    match kind {
-        ScaffoldKind::WorkedCue => "Worked cue",
-        ScaffoldKind::ElaborativePrompt => "Self-explanation prompt",
-        ScaffoldKind::ConceptChunk => "Concept chunk",
-    }
+fn scaffold_label(kind: ScaffoldKind) -> String {
+    ui_text(match kind {
+        ScaffoldKind::WorkedCue => "games-encode-worked-cue",
+        ScaffoldKind::ElaborativePrompt => "games-encode-self-explain",
+        ScaffoldKind::ConceptChunk => "games-encode-concept-chunk",
+    })
 }
 
 /// Draw the Initial Learning (`Encode`) flow and debrief.
 pub(super) fn draw(s: &EncodeGateSession, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
     ui.horizontal(|ui| {
-        ui.label(text(ui, "Initial Learning (PracticeOnly)", Tier::Heading).strong());
+        ui.label(text(ui, ui_text("games-encode-title"), Tier::Heading).strong());
         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-            if kit::quiet_button(ui, "Skip to Active Recall")
-                .on_hover_text("Closes Initial Learning immediately so you stay in control.")
+            if kit::quiet_button(ui, &ui_text("games-encode-skip"))
+                .on_hover_text(ui_text("games-encode-skip-hint"))
                 .clicked()
             {
                 send(out, Phase2Msg::EncodeSkip);
@@ -48,12 +49,13 @@ pub(super) fn draw(s: &EncodeGateSession, ui: &mut egui::Ui, out: &mut Vec<Msg>)
         return;
     };
 
+    let cur = (s.index + 1).to_string();
+    let tot = s.items.len().to_string();
+    let scaffold = scaffold_label(item.scaffold);
     ui.label(
-        RichText::new(format!(
-            "Item {} of {} - {}",
-            s.index + 1,
-            s.items.len(),
-            scaffold_label(item.scaffold)
+        RichText::new(ui_text_args(
+            "games-encode-progress",
+            &[("current", &cur), ("total", &tot), ("scaffold", &scaffold)],
         ))
         .color(p.text_weak),
     );
@@ -72,46 +74,43 @@ pub(super) fn draw(s: &EncodeGateSession, ui: &mut egui::Ui, out: &mut Vec<Msg>)
                 if s.revealed {
                     ui.separator();
                     ui.label(&item.answer);
-                } else if kit::quiet_button(ui, "Preview full answer")
-                    .on_hover_text("Shows the full reference explanation before testing recall.")
+                } else if kit::quiet_button(ui, &ui_text("games-encode-preview"))
+                    .on_hover_text(ui_text("games-encode-preview-hint"))
                     .clicked()
                 {
                     send(out, Phase2Msg::EncodeReveal);
                 }
                 ui.add_space(8.0);
-                if kit::primary_button(ui, "Test recall at gate")
-                    .on_hover_text("Hides the scaffold and checks unassisted recall.")
+                if kit::primary_button(ui, &ui_text("games-encode-test-gate"))
+                    .on_hover_text(ui_text("games-encode-test-gate-hint"))
                     .clicked()
                 {
                     send(out, Phase2Msg::EncodeProceed);
                 }
             }
             EncodePhase::RetrievalGate => {
-                ui.label(
-                    RichText::new("Retrieval gate: recall the answer without the scaffold.")
-                        .color(p.text_weak),
-                );
+                ui.label(RichText::new(ui_text("games-encode-gate-prompt")).color(p.text_weak));
                 ui.add_space(6.0);
                 if s.revealed {
                     ui.separator();
                     ui.label(&item.answer);
                     ui.add_space(8.0);
                     ui.horizontal(|ui| {
-                        if kit::primary_button(ui, "Recalled")
-                            .on_hover_text("Marks this item as recalled at the gate.")
+                        if kit::primary_button(ui, &ui_text("games-encode-recalled"))
+                            .on_hover_text(ui_text("games-encode-recalled-hint"))
                             .clicked()
                         {
                             send(out, Phase2Msg::EncodeSubmit(true));
                         }
-                        if kit::quiet_button(ui, "Missed")
-                            .on_hover_text("Queues this item for targeted follow-up drill.")
+                        if kit::quiet_button(ui, &ui_text("games-missed"))
+                            .on_hover_text(ui_text("games-encode-missed-hint"))
                             .clicked()
                         {
                             send(out, Phase2Msg::EncodeSubmit(false));
                         }
                     });
-                } else if kit::primary_button(ui, "Reveal answer")
-                    .on_hover_text("Checks your recalled answer against the reference.")
+                } else if kit::primary_button(ui, &ui_text("games-encode-reveal"))
+                    .on_hover_text(ui_text("games-encode-reveal-hint"))
                     .clicked()
                 {
                     send(out, Phase2Msg::EncodeReveal);

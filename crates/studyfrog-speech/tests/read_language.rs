@@ -2,7 +2,9 @@
 //! disabled with the English-only message, and the voice check comes after it.
 
 use studyfrog_speech::ModelState;
-use studyfrog_speech::read_language::{MESSAGE_ENGLISH_ONLY, is_english, read_aloud_reason};
+use studyfrog_speech::read_language::{
+    MESSAGE_ENGLISH_ONLY, is_english, read_aloud_fault, read_aloud_reason,
+};
 use studyfrog_speech::read_state::NO_VOICE_MESSAGE;
 
 fn installed() -> ModelState {
@@ -63,4 +65,15 @@ fn language_is_checked_before_the_voice() {
         read_aloud_reason(None, &missing()),
         Some(MESSAGE_ENGLISH_ONLY)
     );
+}
+
+#[test]
+fn read_aloud_fault_returns_expected_keys() {
+    assert_eq!(read_aloud_fault(Some("en"), &installed()), None);
+    let english_only = read_aloud_fault(Some("de"), &missing()).unwrap();
+    assert_eq!(english_only.key, "speech-read-english-only");
+    assert!(english_only.args.is_empty());
+    let no_voice = read_aloud_fault(Some("en"), &missing()).unwrap();
+    assert_eq!(no_voice.key, "speech-read-no-voice");
+    assert!(no_voice.args.is_empty());
 }

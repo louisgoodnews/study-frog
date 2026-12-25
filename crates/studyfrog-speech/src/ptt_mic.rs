@@ -8,6 +8,7 @@ use std::thread::JoinHandle;
 
 use crate::ptt_perform::Recorder;
 use crate::record_background::record_in_background;
+use crate::record_fault::{MicFailure, mic_fault, record_fault};
 use crate::record_outcome::{RecordOutcome, RecordResult};
 
 /// A recording in progress: dropping `stop` ends it, `results` carries its outcome, `thread` is joined after.
@@ -33,14 +34,14 @@ impl Recorder for MicRecorder {
     fn start(&mut self) -> Result<(), String> {
         if let Some(dir) = self.wav.parent() {
             std::fs::create_dir_all(dir)
-                .map_err(|e| format!("the recording folder could not be made: {e}"))?;
+                .map_err(|e| mic_fault(&MicFailure::Dir(e.to_string())).english)?;
         }
         let (stop, stop_rx) = channel();
         let (results, results_rx) = channel();
         let thread = record_in_background(self.wav.clone(), stop_rx, results);
         let mut slot = CAPTURE
             .lock()
-            .map_err(|_| "the recorder is unavailable".to_owned())?;
+            .map_err(|_| mic_fault(&MicFailure::Unavailable).english)?;
         *slot = Some(Capture {
             stop,
             results: results_rx,
@@ -52,22 +53,22 @@ impl Recorder for MicRecorder {
     fn stop(&mut self) -> Result<Option<PathBuf>, String> {
         let taken = CAPTURE
             .lock()
-            .map_err(|_| "the recorder is unavailable".to_owned())?
+            .map_err(|_| mic_fault(&MicFailure::Unavailable).english)?
             .take();
         let Capture {
             stop,
             results,
             thread,
-        } = taken.ok_or_else(|| "no recording was started".to_owned())?;
+        } = taken.ok_or_else(|| mic_fault(&MicFailure::NotStarted).english)?;
         drop(stop);
         let outcome = results
             .recv()
-            .map_err(|_| "the recording stopped unexpectedly".to_owned())?;
+            .map_err(|_| mic_fault(&MicFailure::Stopped).english)?;
         let _ = thread.join();
         match outcome {
             Ok(RecordOutcome::Saved { path, .. }) => Ok(Some(path)),
             Ok(_) => Ok(None),
-            Err(e) => Err(e.to_string()),
+            Err(e) => Err(record_fault(&e).english),
         }
     }
 }

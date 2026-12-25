@@ -6,6 +6,7 @@ use studyfrog_config::pdf_ink::{InkPoint, MAX_POINTS, Stroke};
 
 use super::{ERASE_REACH, near};
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::pdf_types::{PdfEffect, PdfView};
 use crate::pdf_ui::fail;
 use crate::pdf_ui::ink_types::{InkMode, InkMsg};
@@ -13,6 +14,8 @@ use crate::state::State;
 
 /// Finishes a drawn stroke and stores it on the page.
 mod finish;
+#[path = "select.rs"]
+mod select;
 use finish::finish;
 
 /// Applies one stroke message to the state in place and returns its effects.
@@ -20,12 +23,17 @@ pub(crate) fn apply(state: &mut State, msg: InkMsg) -> Vec<Effect> {
     match msg {
         InkMsg::Loaded(path, result) => loaded(state, path, result),
         InkMsg::Saved(Ok(())) => Vec::new(),
-        InkMsg::Saved(Err(e)) => fail(state, format!("Could not save the ink: {e}")),
+        InkMsg::Saved(Err(e)) => {
+            let msg = label_args(&state.lang, "ui-pdf-ink-save-failed", &[("error", &e)]);
+            fail(state, msg)
+        }
         InkMsg::SetMode(mode) => set_mode(state, mode),
         InkMsg::Point(x, y) => point(state, x, y),
         InkMsg::Finish => finish(state, None),
         InkMsg::FinishBy(pointer) => finish(state, Some(pointer)),
         InkMsg::Erase(x, y) => erase(state, x, y),
+        InkMsg::SelectPreview(rect) => select::preview(state, rect),
+        InkMsg::SelectRect(x0, y0, x1, y1) => select::rect(state, x0, y0, x1, y1),
         InkMsg::Undo => undo(state),
         InkMsg::ClearPage => clear_page(state),
     }
@@ -53,13 +61,14 @@ fn loaded(state: &mut State, path: String, result: Result<Vec<Stroke>, String>) 
     match result {
         Ok(strokes) => {
             view.ink = Arc::new(strokes);
+            select::prune(view);
             Vec::new()
         }
         Err(e) => fail(state, e),
     }
 }
 
-/// Switches to `mode`, or turns ink off when `mode` is already active. Clears the unfinished stroke.
+/// Switches to `mode`, or turns ink off when `mode` is already active. Clears the unfinished stroke and marquee.
 fn set_mode(state: &mut State, mode: InkMode) -> Vec<Effect> {
     if let Some(v) = state.pdf.as_mut() {
         v.ink_mode = if v.ink_mode == mode {
@@ -68,6 +77,7 @@ fn set_mode(state: &mut State, mode: InkMode) -> Vec<Effect> {
             mode
         };
         v.ink_draft.clear();
+        v.ink_select_rect = None;
     }
     Vec::new()
 }
@@ -97,6 +107,7 @@ fn erase(state: &mut State, x: f32, y: f32) -> Vec<Effect> {
         return Vec::new();
     };
     Arc::make_mut(&mut view.ink).remove(at);
+    select::prune(view);
     save(view)
 }
 
@@ -109,6 +120,7 @@ fn undo(state: &mut State) -> Vec<Effect> {
         return Vec::new();
     };
     Arc::make_mut(&mut view.ink).remove(at);
+    select::prune(view);
     save(view)
 }
 
@@ -123,5 +135,6 @@ fn clear_page(state: &mut State) -> Vec<Effect> {
     if view.ink.len() == before {
         return Vec::new();
     }
+    select::prune(view);
     save(view)
 }

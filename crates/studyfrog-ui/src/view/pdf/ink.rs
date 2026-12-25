@@ -3,6 +3,7 @@
 
 use eframe::egui::{self, Rect, Response};
 
+use crate::model::ui_language::{LangState, label};
 use crate::msg::Msg;
 use crate::pdf_types::{PdfMsg, PdfView};
 use crate::pdf_ui::ink;
@@ -15,51 +16,81 @@ fn send(out: &mut Vec<Msg>, m: InkMsg) {
     out.push(Msg::Pdf(PdfMsg::Ink(m)));
 }
 
-/// The buttons of the write mode: Write, Erase, Undo and Clear page.
-pub fn bar(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+/// The buttons of the write mode: Write, Erase, Select, Undo, Clear page, Convert page, and Convert selection.
+pub fn bar(view: &PdfView, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal_wrapped(|ui| {
-        ui.label("Ink");
-        let write = egui::Button::selectable(view.ink_mode == InkMode::Write, "Write");
+        ui.label(label(lang, "ui-pdf-ink-label"));
+        let write = egui::Button::selectable(
+            view.ink_mode == InkMode::Write,
+            label(lang, "ui-pdf-ink-write"),
+        );
         if ui
             .add(write)
-            .on_hover_text(
-                "Then drag with a mouse or pen on the page. Word selection is off while writing.",
-            )
+            .on_hover_text(label(lang, "ui-pdf-ink-write-hint"))
             .clicked()
         {
             send(out, InkMsg::SetMode(InkMode::Write));
         }
-        let erase = egui::Button::selectable(view.ink_mode == InkMode::Erase, "Erase");
+        let erase = egui::Button::selectable(
+            view.ink_mode == InkMode::Erase,
+            label(lang, "ui-pdf-ink-erase"),
+        );
         if ui
             .add(erase)
-            .on_hover_text("Then click a stroke to remove it.")
+            .on_hover_text(label(lang, "ui-pdf-ink-erase-hint"))
             .clicked()
         {
             send(out, InkMsg::SetMode(InkMode::Erase));
         }
-        let here = view.ink.iter().any(|s| s.page == view.page);
+        let select = egui::Button::selectable(
+            view.ink_mode == InkMode::Select,
+            label(lang, "pdf-ink-select"),
+        );
         if ui
-            .add_enabled(here, egui::Button::new("Undo"))
-            .on_hover_text("Removes the last stroke on this page.")
+            .add(select)
+            .on_hover_text(label(lang, "pdf-ink-select-hint"))
+            .clicked()
+        {
+            send(out, InkMsg::SetMode(InkMode::Select));
+        }
+        let here = view.ink.iter().any(|s| s.page == view.page);
+        let has_selected = view
+            .selected_strokes
+            .iter()
+            .any(|id| view.ink.iter().any(|s| s.id == *id && s.page == view.page));
+        if ui
+            .add_enabled(here, egui::Button::new(label(lang, "ui-pdf-ink-undo")))
+            .on_hover_text(label(lang, "ui-pdf-ink-undo-hint"))
             .clicked()
         {
             send(out, InkMsg::Undo);
         }
         if ui
-            .add_enabled(here, egui::Button::new("Clear page"))
-            .on_hover_text("Removes every stroke on this page.")
+            .add_enabled(here, egui::Button::new(label(lang, "ui-pdf-ink-clear")))
+            .on_hover_text(label(lang, "ui-pdf-ink-clear-hint"))
             .clicked()
         {
             send(out, InkMsg::ClearPage);
         }
         if ui
-            .add_enabled(here, egui::Button::new("Convert page"))
-            .on_hover_text(
-                "Opens a review: type the text of this page's handwriting, then Save makes a note.",
+            .add_enabled(
+                here,
+                egui::Button::new(label(lang, "ui-pdf-ink-convert-page")),
             )
+            .on_hover_text(label(lang, "ui-pdf-ink-convert-page-hint"))
             .clicked()
         {
             out.push(Msg::Pdf(PdfMsg::Review(ReviewMsg::Open)));
+        }
+        if ui
+            .add_enabled(
+                has_selected,
+                egui::Button::new(label(lang, "pdf-ink-convert-selection")),
+            )
+            .on_hover_text(label(lang, "pdf-ink-convert-selection-hint"))
+            .clicked()
+        {
+            out.push(Msg::Pdf(PdfMsg::Review(ReviewMsg::OpenSelection)));
         }
     });
 }
@@ -99,5 +130,6 @@ pub fn input(view: &PdfView, response: &Response, rect: Rect, logical: f32, out:
                 send(out, InkMsg::Erase(x, y));
             }
         }
+        InkMode::Select => {}
     }
 }

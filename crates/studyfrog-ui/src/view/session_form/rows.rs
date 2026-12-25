@@ -1,6 +1,8 @@
 //! The choice rows of the session form: the kind, the reminders and the stack picker.
 
 use super::*;
+use crate::model::ui_language::label;
+use crate::view::image::placeholder;
 
 /// The row of event kinds, one selected, that queues a kind change.
 pub(super) fn kind_row(f: &SessionForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
@@ -16,7 +18,7 @@ pub(super) fn kind_row(f: &SessionForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// The row of reminder choices, each toggling one reminder time.
 pub(super) fn reminder_row(f: &SessionForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.label("Remind me");
+    ui.label(placeholder("calendar-session-remind-me", &[]));
     ui.horizontal_wrapped(|ui| {
         for (minutes, label) in REMINDER_CHOICES {
             if ui
@@ -41,13 +43,14 @@ pub(super) fn stack_picker(
         .as_ref()
         .map(|v| v.overview.stacks.as_slice())
         .unwrap_or_default();
+    let no_stack = label(&state.lang, "calendar-board-no-stack");
     let name = current
         .and_then(|u| stacks.iter().find(|s| s.uid == u))
-        .map_or("No stack", |s| s.title.as_str());
-    ComboBox::from_label("Stack")
+        .map_or(no_stack.as_ref(), |s| s.title.as_str());
+    ComboBox::from_label(label(&state.lang, "calendar-session-stack"))
         .selected_text(name)
         .show_ui(ui, |ui| {
-            if ui.selectable_label(current.is_none(), "No stack").clicked() {
+            if ui.selectable_label(current.is_none(), no_stack).clicked() {
                 edit(out, FormEdit::Stack(None));
             }
             for s in stacks {

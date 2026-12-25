@@ -43,8 +43,8 @@ pub fn by_day<'a>(
         .into_iter()
         .map(|(d, list)| {
             let label = match days_between(d, today) {
-                0 => "Today".to_owned(),
-                1 => "Yesterday".to_owned(),
+                0 => crate::view::help::tr("calendar-grid-today"),
+                1 => crate::view::help::tr("folders-modified-yesterday"),
                 _ => format_date(d),
             };
             (label, list)

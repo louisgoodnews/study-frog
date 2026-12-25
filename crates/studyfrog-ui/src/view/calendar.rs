@@ -5,6 +5,7 @@ use eframe::egui::{self, vec2};
 use studyfrog_core::uid::Uid;
 
 use crate::calendar_mode::{CalendarViewMode, calendar_view_mode_name};
+use crate::model::ui_language::label;
 use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::PAD_CARD;
@@ -24,8 +25,8 @@ pub fn draw_scoped(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &m
     let _timer = studyfrog_debugging::timed("ui", "calendar draw");
     let p = &state.planner;
     if !p.loaded {
-        ui.heading("Calendar");
-        ui.label("Loading sessions…");
+        ui.heading(label(&state.lang, "calendar-heading"));
+        ui.label(label(&state.lang, "calendar-loading"));
         return;
     }
     let name = calendar_view_mode_name(p.view_mode);

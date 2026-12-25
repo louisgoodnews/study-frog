@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::games::{ui_text, ui_text_args};
 
 /// The width of the side column of the editor, in points.
 pub(in super::super) const SIDE_WIDTH: f32 = 300.0;
@@ -50,11 +51,12 @@ pub(in super::super) fn page(state: &State, e: &Editor, ui: &mut egui::Ui, out: 
 pub(in super::super) fn status(e: &Editor, dirty: bool, ui: &mut egui::Ui) {
     if let Some(why) = &e.fail {
         let color = ui.visuals().error_fg_color;
-        ui.label(RichText::new(format!("Not saved: {why}")).color(color));
+        let msg = ui_text_args("ui-editor-status-not-saved", &[("error", why)]);
+        ui.label(RichText::new(msg).color(color));
     } else if e.saving.is_some() {
-        ui.weak("saving…");
+        ui.weak(ui_text("ui-editor-status-saving"));
     } else if dirty {
-        ui.weak("unsaved changes");
+        ui.weak(ui_text("ui-editor-status-unsaved"));
     }
 }
 
@@ -78,8 +80,8 @@ pub(crate) fn key_badge(e: &Editor, ui: &mut egui::Ui) {
     };
     crate::view::kit::pill(ui, &key, palette_of(ui).accent);
     let copy = ui
-        .small_button("Copy key")
-        .on_hover_text(format!("Copy {key}"));
+        .small_button(ui_text("ui-editor-copy-key"))
+        .on_hover_text(ui_text_args("ui-editor-copy-key-hint", &[("key", &key)]));
     if copy.clicked() {
         ui.ctx().copy_text(key);
     }

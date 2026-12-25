@@ -37,6 +37,7 @@ ron.workspace = true
 zip.workspace = true
 sha2.workspace = true
 image.workspace = true
+ttf-parser.workspace = true
 
 [dev-dependencies]
 lopdf.workspace = true

@@ -4,6 +4,7 @@
 use super::apply::edit;
 use super::{MockExamEffect, MockExamUi};
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::state::{Notice, NoticeKind, State};
 
 /// The request that saves the open exam as a note. Nothing happens when no exam is open.
@@ -32,12 +33,12 @@ pub(super) fn saved(state: &mut State, result: Result<String, String>) -> Vec<Ef
             });
             Notice {
                 kind: NoticeKind::Info,
-                text: format!("The exam was saved as a note: {path}"),
+                text: label_args(&state.lang, "games-mock-saved-note", &[("path", &path)]),
             }
         }
         Err(e) => Notice {
             kind: NoticeKind::Error,
-            text: format!("The exam could not be saved: {e}"),
+            text: label_args(&state.lang, "games-mock-save-failed", &[("error", &e)]),
         },
     };
     state.notice = Some(notice);

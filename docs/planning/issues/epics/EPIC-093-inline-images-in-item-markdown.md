@@ -2,8 +2,8 @@
 id: EPIC-093
 type: epic
 title: "Inline images in item Markdown"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 milestone: null
 blocked_by: []
@@ -15,7 +15,7 @@ commits: []
 pull_requests: []
 labels: [markdown, images]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-24
 ---
 
 # EPIC-093: Inline images in item Markdown
@@ -28,15 +28,21 @@ that may move or disappear.
 
 ## Acceptance criteria
 
-- [ ] An item's Markdown can reference an image stored in the vault, and the image renders inline
-- [ ] Images are stored in the vault with a stable reference, and survive export and import
-- [ ] A missing or unreadable image shows a visible placeholder, not a crash or a blank gap
-- [ ] Image size stays within a measured memory budget on the reference machine
-- [ ] Image references survive a vault backup and restore
+- [x] An item's Markdown can reference an image stored in the vault, and the image renders inline
+- [x] Images are stored in the vault with a stable reference, and survive export and import
+- [x] A missing or unreadable image shows a visible placeholder, not a crash or a blank gap
+- [x] Image size stays within a measured memory budget on the reference machine
+- [x] Image references survive a vault backup and restore
 
 ## Resolution
 
-When closed: what was delivered. When dropped: why.
+Completed (`2026-12-24`). Delivered content-hashed vault image storage under `assets/` (`studyfrog-service/src/images.rs`), inline rendering via `studyfrog-ui/src/view/image.rs` (`preview::draw_blocks`), localized placeholders for missing/loading/outside/unreadable images (`picture-*` keys, `tests/image_render.rs`), scoped export and round-trip import (`xfer_export/referenced_images.rs`, `tests/xfer_scoped_pictures.rs`, `tests/xfer_pictures_round_trip.rs`), backup and restore (`tests/backup_pictures.rs`), and the `DEC-0102` + `DEC-0104` memory budget and background worker decode (`picture_budget.rs`, `picture_cache.rs`, `picture_card.rs`, `picture_load.rs`, `picture_worker.rs`: max 1600 px on long side, 24 Mpx header refusal, 64 MiB LRU cache, 32 MiB/card cap, CPU copy dropped after upload).
+
+Measured in `--release` on Windows 11 (`LODEGO_PROPT-IT`, `docs/hardware-profile-windows-ref.md`) via `picture_budget_bench`:
+- `1600x1200`: `decode=32.74 ms`, `upload+frame=6.88 ms`
+- `6000x4000`: `decode=730.05 ms`, `upload+frame=5.80 ms` (scaled to `1600x1066`)
+- `24Mpx+`: `decode=0.55 ms`, `tex=None`
+- Memory delta: `delta_heap=13.83 MiB`, `delta_working_set=14.27 MiB` (well within the 160 MiB `DEC-0102` cap).
 
 ## Notes
 

@@ -5,3 +5,4 @@ home-tour-start-button = Aloita kierros
 home-tour-start-hint = Aloittaa ensimmäisen kierroksen, yksi askel kerrallaan.
 home-tour-decline-button = Ei nyt
 home-tour-decline-hint = Piilottaa tämän kortin. Kierros pysyy Ohjeessa.
+home-load-failed = Aloitusnäkymää ei voitu lukea: { $error }

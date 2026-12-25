@@ -5,3 +5,4 @@ home-tour-start-button = Hefja ferðina
 home-tour-start-hint = Hefur fyrstu ferðina, eitt skref í einu.
 home-tour-decline-button = Ekki núna
 home-tour-decline-hint = Felur þetta spjald. Ferðin verður áfram í Hjálp.
+home-load-failed = Ekki tókst að lesa heimaskjáinn: { $error }

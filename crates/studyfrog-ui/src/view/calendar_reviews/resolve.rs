@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// Turn the chips let go of into moves, by the day cell under the pointer.
 pub fn resolve(dropped: &[Dropped], cells: &[(Date, Rect)], out: &mut Vec<Msg>) {
@@ -18,7 +19,13 @@ pub fn resolve(dropped: &[Dropped], cells: &[(Date, Rect)], out: &mut Vec<Msg>) 
 }
 
 /// Draws the card for a planned review with buttons to rehearse it, open it or move its reviews to another day.
-pub(in super::super) fn entry_card(state: &State, e: &PlanEntry, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn entry_card(
+    state: &State,
+    e: &PlanEntry,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
+    let lang = &state.lang;
     let title = title_of(state, e.stack);
     home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
@@ -26,23 +33,35 @@ pub(in super::super) fn entry_card(state: &State, e: &PlanEntry, ui: &mut egui::
         ui.horizontal_wrapped(|ui| {
             if let Some(stack_uid) = e.stack
                 && ui
-                    .button(format!("Rehearse {title}"))
-                    .on_hover_text("Starts a rehearsal of this item.")
+                    .button(label_args(
+                        lang,
+                        "calendar-reviews-rehearse",
+                        &[("title", &title)],
+                    ))
+                    .on_hover_text(label(lang, "calendar-reviews-rehearse-hint"))
                     .clicked()
             {
                 out.push(Msg::Plan(PlanMsg::Rehearse(stack_uid)));
             }
             super::super::memory::entry::offer(ui, e.stack, &title, out);
             if ui
-                .button(format!("Open {title}"))
-                .on_hover_text("Opens the item this review is for.")
+                .button(label_args(
+                    lang,
+                    "calendar-reviews-open",
+                    &[("title", &title)],
+                ))
+                .on_hover_text(label(lang, "calendar-reviews-open-hint"))
                 .clicked()
             {
                 send(out, ReviewMsg::OpenStack(e.stack));
             }
             if ui
-                .button(format!("Move {title} reviews…"))
-                .on_hover_text("Moves the reviews of this item to another day.")
+                .button(label_args(
+                    lang,
+                    "calendar-reviews-move-item",
+                    &[("title", &title)],
+                ))
+                .on_hover_text(label(lang, "calendar-reviews-move-item-hint"))
                 .clicked()
             {
                 send(out, ReviewMsg::OpenMove(e.stack, e.day));
@@ -57,20 +76,25 @@ pub(in super::super) fn entry_card(state: &State, e: &PlanEntry, ui: &mut egui::
             return;
         };
         let today = date_picker::today_of(state);
-        if let Some(text) = date_picker::date_field(ui, "Move reviews to", &form.text, today) {
+        if let Some(text) = date_picker::date_field(
+            ui,
+            &label(lang, "calendar-reviews-move-to"),
+            &form.text,
+            today,
+        ) {
             send(out, ReviewMsg::MoveText(text));
         }
         ui.horizontal(|ui| {
             if ui
-                .button("Move")
-                .on_hover_text("Moves this to another place.")
+                .button(label(lang, "calendar-reviews-move"))
+                .on_hover_text(label(lang, "calendar-reviews-move-hint"))
                 .clicked()
             {
                 send(out, ReviewMsg::Confirm);
             }
             if ui
-                .button("Cancel move")
-                .on_hover_text("Cancels the move.")
+                .button(label(lang, "calendar-reviews-cancel-move"))
+                .on_hover_text(label(lang, "calendar-reviews-cancel-move-hint"))
                 .clicked()
             {
                 send(out, ReviewMsg::Cancel);
@@ -81,17 +105,18 @@ pub(in super::super) fn entry_card(state: &State, e: &PlanEntry, ui: &mut egui::
 
 /// The section under the chosen day: the planned reviews of that day, the setting and the undo.
 pub fn side_section(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let lang = &state.lang;
     let mut on = crate::planner_reviews::shown(state);
     if ui
-        .checkbox(&mut on, "Show the reviews the schedule plans")
+        .checkbox(&mut on, label(lang, "calendar-reviews-show"))
         .changed()
     {
         send(out, ReviewMsg::Show(on));
     }
     if state.planner.undo.is_some()
         && ui
-            .button("Undo last move")
-            .on_hover_text("Moves the reviews back to where they were.")
+            .button(label(lang, "calendar-reviews-undo"))
+            .on_hover_text(label(lang, "calendar-reviews-undo-hint"))
             .clicked()
     {
         send(out, ReviewMsg::Undo);
@@ -101,7 +126,7 @@ pub fn side_section(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &
     }
     let entries = on_day(state, state.planner.selected, scope);
     if entries.is_empty() {
-        ui.weak("No reviews planned for this day.");
+        ui.weak(label(lang, "calendar-reviews-none"));
     }
     for e in entries {
         entry_card(state, e, ui, out);

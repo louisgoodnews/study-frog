@@ -13,8 +13,8 @@ pub struct State {
     pub vault: Option<VaultInfo>,
     /// Status-bar message.
     pub notice: Option<Notice>,
-    /// The crop being made on a shown picture, if the crop mode is on (EPIC-094 slice 2).
-    pub crop: Option<crate::crop_geometry::CropEdit>,
+    /// Active picture edit state (crop, resize, annotate) and pending edited copy (EPIC-094).
+    pub picture_edit: crate::image_ui::PictureEditState,
     /// The item the notice with this text opens (the notice shows an Open button while it is the one showing).
     pub notice_link: Option<(String, studyfrog_core::uid::Uid)>,
     /// A vault is being opened.

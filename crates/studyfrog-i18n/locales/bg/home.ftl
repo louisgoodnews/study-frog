@@ -5,3 +5,4 @@ home-tour-start-button = Започване на обиколката
 home-tour-start-hint = Стартира обиколката при първо използване, стъпка по стъпка.
 home-tour-decline-button = Не сега
 home-tour-decline-hint = Скрива тази карта. Обиколката остава в Помощ.
+home-load-failed = Началният екран не можа да се прочете: { $error }

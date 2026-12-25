@@ -3,6 +3,7 @@
 use studyfrog_core::run::RunMode;
 
 use crate::effect::{Effect, EffectRehearsal};
+use crate::model::ui_language::label_args;
 use crate::msg::Msg;
 use crate::msg::MsgRehearsal;
 use crate::msg::rehearsal::StartedRun;
@@ -44,7 +45,12 @@ pub(crate) fn apply(state: &mut State, msg: Msg) -> Vec<Effect> {
         }
         Msg::Rehearsal(MsgRehearsal::Rerated(uid, result)) => rerated(state, uid, result),
         Msg::Rehearsal(MsgRehearsal::StepRecorded(Err(e))) => {
-            set_error(state, format!("Could not save your progress: {e}"));
+            let text = label_args(
+                &state.lang,
+                "ui-misc-run-save-step-failed",
+                &[("error", &e)],
+            );
+            set_error(state, text);
             Vec::new()
         }
         Msg::Rehearsal(MsgRehearsal::LeaveRun) => leave(state),
@@ -90,7 +96,8 @@ fn run_ready(state: &mut State, result: Result<StartedRun, String>) -> Vec<Effec
     match result {
         Ok(started) => begin_run_in_place(state, started, None),
         Err(e) => {
-            set_error(state, format!("Could not start the run: {e}"));
+            let text = label_args(&state.lang, "ui-misc-run-start-failed", &[("error", &e)]);
+            set_error(state, text);
             Vec::new()
         }
     }
@@ -105,10 +112,16 @@ fn item_loaded(
     let content = match result {
         Ok(c) => c,
         Err(e) => {
-            set_error(state, format!("Could not load an item: {e}"));
+            let text = label_args(
+                &state.lang,
+                "ui-misc-run-load-item-failed",
+                &[("error", &e)],
+            );
+            let prompt = label_args(&state.lang, "ui-misc-run-item-unloaded", &[("error", &e)]);
+            set_error(state, text);
             ItemContent {
                 title: String::new(),
-                prompt: format!("(this item could not be loaded: {e})"),
+                prompt,
                 ..Default::default()
             }
         }

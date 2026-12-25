@@ -3,6 +3,7 @@ use eframe::egui::{self, RichText, Sense, TextEdit, Vec2};
 use studyfrog_config::pdf_marks::{MarkKind, PdfMark};
 
 use super::{color_of, send};
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::msg::Msg;
 use crate::pdf_draft_types::{DraftKind, DraftMsg};
 use crate::pdf_mark_types::MarkMsg;
@@ -23,31 +24,35 @@ pub(super) fn entry(
     view: &PdfView,
     at: usize,
     mark: &PdfMark,
+    lang: &LangState,
     ui: &mut egui::Ui,
     out: &mut Vec<Msg>,
 ) {
     ui.push_id(mark.id, |ui| {
+        let page = (mark.page + 1).to_string();
         ui.horizontal(|ui| {
             let (rect, _) = ui.allocate_exact_size(Vec2::splat(14.0), Sense::hover());
             ui.painter().rect_filled(rect, 3.0, color_of(&mark.color));
-            let kind = if mark.kind == MarkKind::Note {
-                "Note"
+            let kind_key = if mark.kind == MarkKind::Note {
+                "ui-pdf-notes-kind-note"
             } else {
-                "Highlight"
+                "ui-pdf-notes-kind-highlight"
             };
             if ui
-                .link(format!("{kind}, page {}", mark.page + 1))
-                .on_hover_text("Jumps to this mark on the page.")
+                .link(label_args(lang, kind_key, &[("page", &page)]))
+                .on_hover_text(label(lang, "ui-pdf-notes-jump-hint"))
                 .clicked()
             {
                 send(out, MarkMsg::Jump(mark.id));
             }
             if mark.kind == MarkKind::Highlight {
-                for (kind, label) in [(DraftKind::Card, "Card"), (DraftKind::Question, "Question")]
-                {
+                for (kind, key) in [
+                    (DraftKind::Card, "ui-pdf-notes-card"),
+                    (DraftKind::Question, "ui-pdf-notes-question"),
+                ] {
                     if ui
-                        .small_button(label)
-                        .on_hover_text("Starts a new draft of this kind from the selected text.")
+                        .small_button(label(lang, key))
+                        .on_hover_text(label(lang, "ui-pdf-notes-draft-hint"))
                         .clicked()
                     {
                         out.push(Msg::Pdf(PdfMsg::Draft(DraftMsg::Start(
@@ -58,24 +63,24 @@ pub(super) fn entry(
                 }
             }
             if view.mark_to_delete == Some(mark.id) {
-                ui.label(RichText::new("Delete this note? It cannot be undone.").strong());
+                ui.label(RichText::new(label(lang, "ui-pdf-notes-delete-ask")).strong());
                 if ui
-                    .small_button("Delete it")
-                    .on_hover_text("Deletes this note from the PDF for good.")
+                    .small_button(label(lang, "ui-pdf-notes-delete-confirm"))
+                    .on_hover_text(label(lang, "ui-pdf-notes-delete-confirm-hint"))
                     .clicked()
                 {
                     send(out, MarkMsg::Delete(mark.id));
                 }
                 if ui
-                    .small_button("Keep it")
-                    .on_hover_text("Keeps this note.")
+                    .small_button(label(lang, "ui-pdf-notes-keep"))
+                    .on_hover_text(label(lang, "ui-pdf-notes-keep-hint"))
                     .clicked()
                 {
                     send(out, MarkMsg::KeepMark);
                 }
             } else if ui
-                .small_button("Delete")
-                .on_hover_text("Asks you to confirm before this note is deleted.")
+                .small_button(label(lang, "ui-pdf-notes-delete"))
+                .on_hover_text(label(lang, "ui-pdf-notes-delete-hint"))
                 .clicked()
             {
                 send(out, MarkMsg::AskDelete(mark.id));
@@ -83,10 +88,11 @@ pub(super) fn entry(
         });
         match view.marks_now.get(at).copied().flatten() {
             Some(p) if p != mark.page => {
-                ui.weak(format!("The text is now on page {}.", p + 1));
+                let moved = (p + 1).to_string();
+                ui.weak(label_args(lang, "ui-pdf-notes-moved", &[("page", &moved)]));
             }
             None if !mark.covered.is_empty() => {
-                ui.weak("The text is no longer in this PDF.");
+                ui.weak(label(lang, "ui-pdf-notes-missing"));
             }
             _ => {}
         }
@@ -96,16 +102,13 @@ pub(super) fn entry(
         let mut note = mark.note.clone();
         let field = ui.add(
             TextEdit::multiline(&mut note)
-                .hint_text("Add a note")
+                .hint_text(label(lang, "ui-pdf-notes-placeholder").as_ref())
                 .desired_rows(2)
                 .desired_width(f32::INFINITY),
         );
-        field.widget_info(|| {
-            egui::WidgetInfo::labeled(
-                egui::Role::TextInput,
-                true,
-                format!("Note for page {}", mark.page + 1),
-            )
+        let field_a11y = label_args(lang, "ui-pdf-notes-field-a11y", &[("page", &page)]);
+        field.widget_info(move || {
+            egui::WidgetInfo::labeled(egui::Role::TextInput, true, field_a11y.clone())
         });
         if note != mark.note {
             send(out, MarkMsg::EditNote(mark.id, note));

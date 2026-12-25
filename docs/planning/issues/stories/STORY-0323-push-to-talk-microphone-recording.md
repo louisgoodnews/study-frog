@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, audio]
 estimate: 5
 created: 2026-12-05
-updated: 2026-12-21
+updated: 2026-12-24
 ---
 
 # STORY-0323: Push-to-talk recording: capture the microphone to a WAV file for the speech-to-text adapter
@@ -107,3 +107,9 @@ resampling and WAV writer are ours. Rejected: `rodio` (playback only), `hound` (
 ## Progress (2026-12-21)
 
 Progress (2026-12-21): `cargo test -p studyfrog-speech` passes (control_state 3, lib_path 5, model_state 4, no_network 2, playback 4). Open: the hardware checks.
+
+## Progress (2026-12-24, `LODEGO_PROPT-IT`)
+
+- `crates/studyfrog-speech/src/record_fault.rs` (`record_fault`, `mic_fault`, `fault_from_message`) maps all eight microphone/recorder failure shapes to `speech-mic-*` Fluent catalogue keys, localised in the UI via `LangState` in `crates/studyfrog-ui/src/speech_choice/ptt.rs`.
+- `studyfrog-speech/tests/stt_bench.rs` (`--release` on `LODEGO_PROPT-IT`, `docs/hardware-profile-windows-ref.md`) measured synthetic 10 s 48 kHz->16 kHz WAV roundtrip (`41.911 ms`) and 0.1 s discard (`0.083 ms`).
+- Criterion 5 remains **unchecked**: live spoken microphone capture, physical <0.1 s short-release verification, and disabled-microphone Windows privacy checks require physical microphone hardware interaction and await the owner.

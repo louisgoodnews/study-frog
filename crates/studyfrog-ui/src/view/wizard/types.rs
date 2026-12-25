@@ -50,6 +50,8 @@ pub struct SpeechItem {
 pub enum WizardMsg {
     /// Open the wizard at its first optional step (first boot, and Settings).
     Start,
+    /// Open the wizard directly at `step` (for example from Settings speech setup).
+    OpenAt(Step),
     /// Go to the next step.
     Next,
     /// Go to the step before.

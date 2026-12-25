@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// Draws one planned occurrence as a row with its time and its stack.
 pub(in super::super) fn occurrence_row(
@@ -7,6 +8,7 @@ pub(in super::super) fn occurrence_row(
     ui: &mut egui::Ui,
     out: &mut Vec<Msg>,
 ) {
+    let lang = &state.lang;
     let end = o.start_minute + o.duration_min;
     let when = format!(
         "{}–{}",
@@ -26,8 +28,12 @@ pub(in super::super) fn occurrence_row(
         ui.horizontal_wrapped(|ui| {
             if s.kind == EventKind::Study
                 && ui
-                    .button(format!("Start rehearsal for {}", s.title))
-                    .on_hover_text("Starts a rehearsal of this stack now.")
+                    .button(label_args(
+                        lang,
+                        "calendar-day-rehearse",
+                        &[("title", &s.title)],
+                    ))
+                    .on_hover_text(label(lang, "calendar-day-rehearse-hint"))
                     .clicked()
             {
                 plan(out, PlanMsg::Rehearse(s.id));
@@ -35,23 +41,35 @@ pub(in super::super) fn occurrence_row(
             let memory = s.stack.filter(|_| s.kind == EventKind::Study);
             super::super::memory::entry::offer(ui, memory, &s.title, out);
             if ui
-                .small_button(format!("Edit {}", s.title))
-                .on_hover_text("Opens this for editing.")
+                .small_button(label_args(
+                    lang,
+                    "calendar-side-edit",
+                    &[("title", &s.title)],
+                ))
+                .on_hover_text(label(lang, "calendar-day-edit-hint"))
                 .clicked()
             {
                 plan(out, PlanMsg::Edit(s.id));
             }
             if s.repeat != Repeat::Never
                 && ui
-                    .small_button(format!("Skip {} today", s.title))
-                    .on_hover_text("Skips this occurrence of the session.")
+                    .small_button(label_args(
+                        lang,
+                        "calendar-side-skip",
+                        &[("title", &s.title)],
+                    ))
+                    .on_hover_text(label(lang, "calendar-side-skip-hint"))
                     .clicked()
             {
                 plan(out, PlanMsg::Skip(s.id, o.date));
             }
             if ui
-                .small_button(format!("Delete {}", s.title))
-                .on_hover_text("Deletes this after you confirm.")
+                .small_button(label_args(
+                    lang,
+                    "calendar-side-delete",
+                    &[("title", &s.title)],
+                ))
+                .on_hover_text(label(lang, "calendar-side-delete-hint"))
                 .clicked()
             {
                 plan(out, PlanMsg::Delete(s.id));

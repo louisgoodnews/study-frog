@@ -3,6 +3,7 @@
 use crate::effect::Effect;
 use crate::folders_nav::selected_parent;
 use crate::folders_types::{FolderEffect, FoldersMsg, NewFolderForm};
+use crate::model::ui_language::label;
 use crate::state::State;
 
 /// Applies one create or rename message to the state in place and returns its effects.
@@ -12,14 +13,14 @@ pub(super) fn apply(state: &mut State, msg: FoldersMsg) -> Vec<Effect> {
             let parent = selected_parent(&state.folders);
             vec![Effect::Folders(FolderEffect::CreateNote {
                 folder: parent,
-                title: "Untitled".to_owned(),
+                title: label(&state.lang, "folders-default-note-title").into_owned(),
             })]
         }
         FoldersMsg::StartNewFolder => {
             let parent = selected_parent(&state.folders);
             state.folders.new_folder = Some(NewFolderForm {
                 parent,
-                name: "New Folder".to_owned(),
+                name: label(&state.lang, "folders-dialog-new-title").into_owned(),
                 is_stack: false,
             });
             Vec::new()

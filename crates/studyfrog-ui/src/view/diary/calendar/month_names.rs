@@ -1,23 +1,32 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
-/// The English month names, from January to December.
+/// The Fluent keys for month names, from January to December.
 pub(in super::super) const MONTH_NAMES: [&str; 12] = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
+    "diary-month-january",
+    "diary-month-february",
+    "diary-month-march",
+    "diary-month-april",
+    "diary-month-may",
+    "diary-month-june",
+    "diary-month-july",
+    "diary-month-august",
+    "diary-month-september",
+    "diary-month-october",
+    "diary-month-november",
+    "diary-month-december",
 ];
 
-/// The weekday abbreviations, starting with Monday.
-pub(in super::super) const WEEKDAY_NAMES: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+/// The Fluent keys for weekday abbreviations, starting with Monday.
+pub(in super::super) const WEEKDAY_NAMES: [&str; 7] = [
+    "diary-weekday-mon",
+    "diary-weekday-tue",
+    "diary-weekday-wed",
+    "diary-weekday-thu",
+    "diary-weekday-fri",
+    "diary-weekday-sat",
+    "diary-weekday-sun",
+];
 
 /// Pushes a diary message onto the output.
 pub(in super::super) fn diary_msg(out: &mut Vec<Msg>, m: DiaryMsg) {
@@ -27,25 +36,36 @@ pub(in super::super) fn diary_msg(out: &mut Vec<Msg>, m: DiaryMsg) {
 /// Draw month calendar grid and the day entry pane.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
+    let lang = &state.lang;
     let selected = state.diary.selected_date;
 
     ui.horizontal(|ui| {
+        let prev_glyph = "<";
         let prev = ui
-            .button("<")
-            .on_hover_text("Goes to the month before this one.");
-        prev.widget_info(|| WidgetInfo::labeled(Role::Button, true, "Previous month"));
+            .button(prev_glyph)
+            .on_hover_text(label(lang, "diary-cal-prev-hint"));
+        let prev_a11y = label(lang, "diary-cal-prev-a11y");
+        prev.widget_info(|| WidgetInfo::labeled(Role::Button, true, prev_a11y.as_ref()));
         if prev.clicked() {
             diary_msg(out, DiaryMsg::StepMonth(-1));
         }
 
         let m_idx = (selected.month.clamp(1, 12) - 1) as usize;
-        let month_label = format!("{} {}", MONTH_NAMES[m_idx], selected.year);
+        let month_name = label(lang, MONTH_NAMES[m_idx]);
+        let year_str = selected.year.to_string();
+        let month_label = label_args(
+            lang,
+            "diary-month-year",
+            &[("month", month_name.as_ref()), ("year", &year_str)],
+        );
         ui.heading(month_label);
 
+        let next_glyph = ">";
         let next = ui
-            .button(">")
-            .on_hover_text("Goes to the month after this one.");
-        next.widget_info(|| WidgetInfo::labeled(Role::Button, true, "Next month"));
+            .button(next_glyph)
+            .on_hover_text(label(lang, "diary-cal-next-hint"));
+        let next_a11y = label(lang, "diary-cal-next-a11y");
+        next.widget_info(|| WidgetInfo::labeled(Role::Button, true, next_a11y.as_ref()));
         if next.clicked() {
             diary_msg(out, DiaryMsg::StepMonth(1));
         }
@@ -56,7 +76,11 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     // Weekday headers
     ui.columns(7, |cols| {
         for (i, col) in cols.iter_mut().enumerate() {
-            col.label(RichText::new(WEEKDAY_NAMES[i]).strong().color(p.text_weak));
+            col.label(
+                RichText::new(label(lang, WEEKDAY_NAMES[i]))
+                    .strong()
+                    .color(p.text_weak),
+            );
         }
     });
 
@@ -86,10 +110,12 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                     RichText::new(btn_text).color(p.text_weak)
                 };
 
-                let a11y_name = format!(
-                    "Select date {} with {} entries",
-                    format_date(cell_date),
-                    day_entries.len()
+                let date_str = format_date(cell_date);
+                let count_str = day_entries.len().to_string();
+                let a11y_name = label_args(
+                    lang,
+                    "diary-cal-day-a11y",
+                    &[("date", &date_str), ("count", &count_str)],
                 );
 
                 let resp = col
@@ -103,7 +129,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                         }
                         .min_size(vec2(col.available_width(), 28.0)),
                     )
-                    .on_hover_text("Opens this day, to read or write its diary entry.");
+                    .on_hover_text(label(lang, "diary-cal-day-hint"));
                 resp.widget_info(|| WidgetInfo::labeled(Role::Button, true, &a11y_name));
                 if resp.clicked() {
                     diary_msg(out, DiaryMsg::SelectDate(cell_date));

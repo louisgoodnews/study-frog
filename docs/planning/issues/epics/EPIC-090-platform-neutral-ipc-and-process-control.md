@@ -2,8 +2,9 @@
 id: EPIC-090
 type: epic
 title: "Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS"
-status: backlog
+status: in-progress
 resolution: null
+updated: 2026-12-24
 priority: medium
 milestone: null
 blocked_by: []
@@ -15,7 +16,6 @@ commits: []
 pull_requests: []
 labels: [platform, windows, m15]
 created: 2026-12-03
-updated: 2026-12-06
 ---
 
 ## Acceptance criteria
@@ -40,7 +40,7 @@ script, the `ctl` client or the MCP server cannot be used there.
 - [ ] Control protocol answers match on Windows and Linux for the same requests (test with the same request fixture)
 - [ ] A script that starts a child and never ends is killed with its child on each platform (test per platform)
 - [ ] "Open logs folder" and "Open exported file" work on Windows, macOS and Linux (checked by hand and by a unit test of the command chosen)
-- [ ] ADR records the Windows IPC choice (named pipe or loopback TCP) and its security model
+- [x] ADR records the Windows IPC choice (named pipe or loopback TCP) and its security model
 
 ## Design Notes
 - Keep the protocol identical; only the transport changes. Requests and answers stay as they are today.
@@ -85,3 +85,10 @@ Build versus buy (P10): no dependency added.
 - Opener: standard library `Command`, as before.
 
 Open for the Windows run: criteria 1 to 3 as above; orphaned detached processes after `taskkill`.
+
+## Progress (2026-12-24, `LODEGO_PROPT-IT`, Windows 11, `rustc 1.99.1`)
+
+- `cargo test --offline -p studyfrog-service --test scripting_tree_windows`: **1 passed, 0 failed** (`1.30s`) — script timeout kills its child tree via `taskkill /T /F`.
+- `cargo test --offline -p studyfrog-app --test picker_opener`: **2 passed, 0 failed** (`0.00s`) — OS opener table matches Windows (`explorer`), macOS (`open`), and Linux (`xdg-open`).
+- `target\release\studyfrog.exe --control-stdio` (with scratch `STUDYFROG_HOME`): bound loopback TCP control socket cleanly and returned `{"id":1,"ok":true,"result":{...}}` for `{"id":1,"cmd":"state"}`.
+- Still open: automated cross-platform fixture test, hand check of "Open logs folder", and macOS/Linux CI verification.

@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label_args;
 
 /// Applies one explorer message to the state in place and returns its effects.
 pub fn apply(state: &mut State, msg: ExplorerMsg) -> Vec<Effect> {
@@ -35,7 +36,7 @@ pub fn apply(state: &mut State, msg: ExplorerMsg) -> Vec<Effect> {
         ExplorerMsg::Loaded(Err(e)) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Could not compute the performance: {e}"),
+                text: label_args(&state.lang, "reports-exp-compute-failed", &[("error", &e)]),
             });
         }
         ExplorerMsg::Drill(_) | ExplorerMsg::RetentionApplied(_) => {}

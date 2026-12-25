@@ -98,3 +98,4 @@ setup-pacing-count-up-note = מוצג הזמן שחלף. הסשן נמשך עד 
 setup-pacing-countdown-note = הסשן מסתיים מאליו כשהזמן נגמר; הפריט שעל המסך נספר אז כלא נענה.
 setup-pacing-minutes = { $minutes } דקות
 setup-pacing-minutes-field = דקות לספירה לאחור (1-180)
+setup-pacing-countdown-of = ספירה לאחור של { $time }

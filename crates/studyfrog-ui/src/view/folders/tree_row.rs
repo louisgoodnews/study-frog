@@ -1,28 +1,33 @@
 //! Individual tree row rendering for Folders view.
 
-use eframe::egui::{self, Key, Role, Stroke, TextEdit, WidgetInfo};
+use eframe::egui::{self, Key, Role, TextEdit, WidgetInfo};
 
-use crate::folders_types::{EntryKind, FoldersMsg, VisibleRow};
+use crate::folders_types::{FoldersMsg, VisibleRow};
+use crate::model::ui_language::label_args;
 use crate::msg::Msg;
 use crate::state::State;
-use crate::theme::palette_of;
+
+#[path = "tree_row_parts.rs"]
+mod tree_row_parts;
+use self::tree_row_parts::{draw_badge, draw_chevron, draw_indents};
 
 /// Draw one row of the tree.
 pub fn draw_row(state: &State, row: &VisibleRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let selected = state.folders.selected.as_deref() == Some(&row.rel_path);
     let renaming = state.folders.renaming.as_ref().map(|(p, _)| p.as_str()) == Some(&row.rel_path);
+    let lang = &state.lang;
 
     let (_, dropped) = ui.dnd_drop_zone::<String, ()>(egui::Frame::new(), |ui| {
         ui.horizontal(|ui| {
             draw_indents(row.depth, ui);
 
             if row.is_folder {
-                draw_chevron(row, ui, out);
+                draw_chevron(lang, row, ui, out);
             } else {
                 ui.add_space(16.0);
             }
 
-            draw_badge(row, ui);
+            draw_badge(lang, row, ui);
 
             if renaming {
                 draw_rename_field(state, row, ui, out);
@@ -44,55 +49,6 @@ pub fn draw_row(state: &State, row: &VisibleRow, ui: &mut egui::Ui, out: &mut Ve
     }
 }
 
-/// Draws a vertical guide line for each level of depth before a row's label.
-fn draw_indents(depth: usize, ui: &mut egui::Ui) {
-    for _ in 0..depth {
-        let (rect, _) = ui.allocate_exact_size(egui::vec2(16.0, 20.0), egui::Sense::hover());
-        let x = rect.left() + 8.0;
-        let stroke = Stroke::new(1.0, ui.visuals().widgets.noninteractive.bg_stroke.color);
-        ui.painter().vline(x, rect.y_range(), stroke);
-    }
-}
-
-/// Draws the button that opens or closes a folder row and sends the toggle.
-fn draw_chevron(row: &VisibleRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let icon = if row.expanded { "v" } else { ">" };
-    let btn = ui
-        .small_button(icon)
-        .on_hover_text("Opens or closes this folder.");
-    btn.clone().widget_info(|| {
-        WidgetInfo::labeled(Role::Button, true, format!("Toggle {}", row.display_name))
-    });
-    if btn.clicked() {
-        out.push(Msg::Folders(FoldersMsg::ToggleExpand(row.rel_path.clone())));
-    }
-}
-
-/// Draws the small badge of a row: S or F for stacks and folders, and PDF, IMG or the extension for files.
-fn draw_badge(row: &VisibleRow, ui: &mut egui::Ui) {
-    let palette = palette_of(ui);
-    if row.is_folder {
-        if row.is_stack {
-            crate::view::kit::pill(ui, "[S]", palette.accent);
-        } else {
-            crate::view::kit::pill(ui, "[F]", palette.surface_hover);
-        }
-    } else {
-        match &row.kind {
-            EntryKind::Pdf => {
-                crate::view::kit::pill(ui, "[PDF]", palette.accent);
-            }
-            EntryKind::Image => {
-                crate::view::kit::pill(ui, "[IMG]", palette.warning);
-            }
-            EntryKind::Other(ext) => {
-                crate::view::kit::pill(ui, &format!("[{ext}]"), palette.text_weak);
-            }
-            EntryKind::Markdown | EntryKind::Folder => {}
-        }
-    }
-}
-
 /// Draws the text field that renames a row, sending edits, committing on Enter and cancelling on Escape.
 fn draw_rename_field(state: &State, row: &VisibleRow, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let mut text = state
@@ -102,11 +58,12 @@ fn draw_rename_field(state: &State, row: &VisibleRow, ui: &mut egui::Ui, out: &m
         .map_or(String::new(), |(_, t)| t.clone());
     let r = ui.add(TextEdit::singleline(&mut text));
     r.clone().widget_info(|| {
-        WidgetInfo::labeled(
-            Role::TextInput,
-            true,
-            format!("Rename {}", row.display_name),
-        )
+        let a11y = label_args(
+            &state.lang,
+            "folders-tree-rename-a11y",
+            &[("name", &row.display_name)],
+        );
+        WidgetInfo::labeled(Role::TextInput, true, a11y)
     });
     if r.changed() {
         out.push(Msg::Folders(FoldersMsg::EditRename(text)));

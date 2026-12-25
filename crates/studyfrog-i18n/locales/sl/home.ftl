@@ -5,3 +5,4 @@ home-tour-start-button = Začni ogled
 home-tour-start-hint = Zažene ogled ob prvem zagonu, korak za korakom.
 home-tour-decline-button = Ne zdaj
 home-tour-decline-hint = Skrije to kartico. Ogled ostane v Pomoči.
+home-load-failed = Začetnega zaslona ni bilo mogoče prebrati: { $error }

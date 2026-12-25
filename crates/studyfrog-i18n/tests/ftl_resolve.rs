@@ -9,7 +9,29 @@ use std::collections::HashMap;
 
 use fluent_bundle::{FluentArgs, FluentBundle, FluentResource};
 use studyfrog_i18n::bundle::build_bundle;
+use studyfrog_i18n::embedded::{SOURCES, load_embedded};
+use studyfrog_i18n::lookup::try_t;
+use studyfrog_i18n::registry::KEYS;
 use unic_langid::LanguageIdentifier;
+
+#[test]
+fn embedded_catalogues_resolve_all_keys_cleanly() {
+    for (tag, _) in SOURCES {
+        let catalogue =
+            load_embedded(tag).unwrap_or_else(|e| panic!("load_embedded({tag}) failed: {e}"));
+        for key in ["games-math-verdict-row", "games-mock-by-topic"]
+            .into_iter()
+            .chain(KEYS.iter().map(|entry| entry.key))
+        {
+            let text =
+                try_t(&catalogue, key).unwrap_or_else(|e| panic!("{tag} missing {key}: {e}"));
+            assert!(
+                !text.contains("# Draft translation"),
+                "{tag} {key} leaked comment: {text}"
+            );
+        }
+    }
+}
 
 #[test]
 fn english_messages_format_without_resolver_errors() {
@@ -26,7 +48,7 @@ fn english_messages_format_without_resolver_errors() {
 fn every_translation_uses_the_english_arguments() {
     let english: HashMap<String, String> = english_files()
         .into_iter()
-        .flat_map(|(_, text)| ftl_common::messages(&text))
+        .flat_map(|(_, text)| full_messages(&text))
         .collect();
     let failures: Vec<String> = ftl_common::locale_files()
         .iter()
@@ -52,7 +74,7 @@ fn english_files() -> Vec<(String, String)> {
 /// Format every message of one English source with its declared arguments; describe each resolver error.
 fn resolver_failures(text: &str) -> Vec<String> {
     let bundle = bundle_for("en", text);
-    ftl_common::messages(text)
+    full_messages(text)
         .into_iter()
         .filter_map(|(id, value)| resolver_error(&bundle, &id, &value))
         .collect()
@@ -62,7 +84,11 @@ fn resolver_failures(text: &str) -> Vec<String> {
 fn resolver_error(bundle: &FluentBundle<FluentResource>, id: &str, value: &str) -> Option<String> {
     let mut args = FluentArgs::new();
     for name in ftl_common::variables(value) {
-        args.set(name, "x");
+        if value.contains(&format!("${name} ->")) || value.contains(&format!("${name}->")) {
+            args.set(name, 1_i64);
+        } else {
+            args.set(name, "x");
+        }
     }
     let message = bundle.get_message(id)?;
     let pattern = message.value()?;
@@ -78,7 +104,7 @@ fn argument_failures(
     english: &HashMap<String, String>,
 ) -> Vec<String> {
     let text = std::fs::read_to_string(path).unwrap_or_else(|e| panic!("readable .ftl file: {e}"));
-    ftl_common::messages(&text)
+    full_messages(&text)
         .into_iter()
         .filter_map(|(id, value)| {
             let source = english.get(&id)?;
@@ -95,4 +121,25 @@ fn bundle_for(tag: &str, text: &str) -> FluentBundle<FluentResource> {
         .parse()
         .unwrap_or_else(|e| panic!("valid tag {tag}: {e}"));
     build_bundle(language, text).unwrap_or_else(|e| panic!("English source bundles: {e}"))
+}
+
+/// Extract `(id, full_value)` pairs including indented continuation lines for multi-line selectors.
+fn full_messages(source: &str) -> Vec<(String, String)> {
+    let (mut out, mut active): (Vec<(String, String)>, bool) = (Vec::new(), false);
+    for line in source.lines() {
+        if line.starts_with(|c: char| c.is_ascii_alphabetic()) {
+            if let Some((id, val)) = line.split_once('=') {
+                out.push((id.trim_end().to_owned(), val.trim().to_owned()));
+                active = true;
+            }
+        } else if active && (line.starts_with(' ') || line.starts_with('\t')) {
+            if let Some((_, val)) = out.last_mut() {
+                val.push('\n');
+                val.push_str(line);
+            }
+        } else if !line.trim().is_empty() {
+            active = false;
+        }
+    }
+    out
 }

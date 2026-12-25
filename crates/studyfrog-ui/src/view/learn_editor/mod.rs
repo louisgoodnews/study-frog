@@ -6,6 +6,7 @@ use eframe::egui;
 use crate::learn_editor::{LearnEditor, LearnMsg};
 use crate::modal::ModalMsg;
 use crate::msg::Msg;
+use crate::view::games::ui_text;
 
 pub mod canvas;
 mod modes;
@@ -38,18 +39,18 @@ pub fn draw(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 /// The heading, the stored modes, the name, the canvas, the steps and wires, the points and the save.
 fn body(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal(|ui| {
-        ui.heading("Learn modes");
+        ui.heading(ui_text("ui-editor-learn-heading"));
         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if ui
-                .button("Close")
-                .on_hover_text("Closes the learn-mode editor; a saved mode stays saved.")
+                .button(ui_text("ui-editor-learn-close"))
+                .on_hover_text(ui_text("ui-editor-learn-close-hint"))
                 .clicked()
             {
                 out.push(Msg::Modal(ModalMsg::Close));
             }
         });
     });
-    ui.weak("A learn mode is a graph of steps. A practice-only run follows it and keeps its own log; it changes no schedule.");
+    ui.weak(ui_text("ui-editor-learn-intro"));
     ui.add_space(6.0);
     stored(e, ui, out);
     ui.separator();
@@ -62,10 +63,11 @@ fn body(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     report::section(e, ui, out);
     ui.horizontal(|ui| {
         if ui
-            .add_enabled(e.reasons.is_empty(), egui::Button::new("Save mode"))
-            .on_hover_text(
-                "Saves the mode into the vault. Disabled while the points below are open.",
+            .add_enabled(
+                e.reasons.is_empty(),
+                egui::Button::new(ui_text("ui-editor-learn-save")),
             )
+            .on_hover_text(ui_text("ui-editor-learn-save-hint"))
             .clicked()
         {
             send(out, LearnMsg::Save);
@@ -73,11 +75,9 @@ fn body(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         if ui
             .add_enabled(
                 e.file.is_some() && e.reasons.is_empty(),
-                egui::Button::new("Start a run"),
+                egui::Button::new(ui_text("ui-editor-learn-start")),
             )
-            .on_hover_text(
-                "Runs the saved copy of this mode as a practice-only run: it changes no schedule.",
-            )
+            .on_hover_text(ui_text("ui-editor-learn-start-hint"))
             .clicked()
         {
             send(out, LearnMsg::Start);

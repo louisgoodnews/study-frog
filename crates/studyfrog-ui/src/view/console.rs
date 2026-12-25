@@ -14,13 +14,8 @@ use crate::console_ui::ConsoleMsg;
 use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
+use crate::view::help::tr_lang;
 use crate::view::{home_hero, kit};
-
-/// The placeholder text of the console command line, listing example commands.
-const HINT: &str = "Type a control command (e.g., `query type = card`, `state`, `logs`, `help`)";
-
-/// The one-line description of the console for its header.
-const DESCRIPTION: &str = "Execute control commands or develop automated FrogScript pipelines with reactive triggers and dedicated stdout/stderr streams.";
 
 /// Draws the console command line, emits edits and submits on Enter, and moves through the history with the arrow keys.
 fn singleline_input(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
@@ -29,11 +24,11 @@ fn singleline_input(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let field = egui::TextEdit::singleline(&mut text)
         .id_salt("console-input")
         .font(TextStyle::Monospace)
-        .hint_text(HINT)
+        .hint_text(tr_lang(&state.lang, "ui-misc-console-hint"))
         .desired_width(f32::INFINITY);
     let response = ui.add(field);
-    response
-        .widget_info(|| egui::WidgetInfo::labeled(egui::Role::TextInput, true, "Console command"));
+    let a11y = tr_lang(&state.lang, "ui-misc-console-input-a11y");
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::TextInput, true, a11y.as_ref()));
     if text != c.input {
         out.push(Msg::Console(ConsoleMsg::Edit(text)));
     }
@@ -53,6 +48,7 @@ fn singleline_input(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 /// Draws the FrogScript editor tab bar with its tabs, close and new-tab buttons, and the run and save buttons.
 fn studio_tab_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let studio = &state.console.studio;
+    let lang = &state.lang;
     ui.horizontal_wrapped(|ui| {
         for (i, tab) in studio.tabs.iter().enumerate() {
             let label = if tab.dirty {
@@ -64,24 +60,42 @@ fn studio_tab_bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             if ui.selectable_label(is_selected, label).clicked() {
                 out.push(Msg::Console(ConsoleMsg::StudioSelectTab(i)));
             }
-            if ui.small_button("×").on_hover_text("Closes this.").clicked() {
+            if ui
+                .small_button(tr_lang(lang, "ui-misc-close-glyph"))
+                .on_hover_text(tr_lang(lang, "ui-misc-close-hint"))
+                .clicked()
+            {
                 out.push(Msg::Console(ConsoleMsg::StudioCloseTab(i)));
             }
         }
-        if ui.button("+ Tab").on_hover_text("Opens a new tab.").clicked() {
+        if ui
+            .button(tr_lang(lang, "ui-misc-studio-new-tab"))
+            .on_hover_text(tr_lang(lang, "ui-misc-studio-new-tab-hint"))
+            .clicked()
+        {
             out.push(Msg::Console(ConsoleMsg::StudioNewTab));
         }
         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-            if kit::primary_button(ui, "Run FrogScript").on_hover_text("Runs the script in the active tab.").clicked() {
+            if kit::primary_button(ui, &tr_lang(lang, "ui-misc-studio-run"))
+                .on_hover_text(tr_lang(lang, "ui-misc-studio-run-hint"))
+                .clicked()
+            {
                 out.push(Msg::Console(ConsoleMsg::StudioRunScript));
             }
-            if kit::quiet_button(ui, "Save").on_hover_text("Saves the script in the active tab.").clicked() {
+            if kit::quiet_button(ui, &tr_lang(lang, "ui-misc-studio-save"))
+                .on_hover_text(tr_lang(lang, "ui-misc-studio-save-hint"))
+                .clicked()
+            {
                 out.push(Msg::Console(ConsoleMsg::StudioSaveScript(None)));
             }
             let open = state.console.studio.wiki.open;
-            let label = if open { "Hide reference" } else { "Reference" };
-            let tip = "The FrogScript reference: syntax, operators, control flow, built-in functions and vault objects";
-            if ui.button(label).on_hover_text(tip).clicked() {
+            let key = if open {
+                "ui-misc-studio-hide-ref"
+            } else {
+                "ui-misc-studio-show-ref"
+            };
+            let tip = tr_lang(lang, "ui-misc-studio-ref-hint");
+            if ui.button(tr_lang(lang, key)).on_hover_text(tip).clicked() {
                 out.push(Msg::Console(ConsoleMsg::Wiki(
                     crate::script_studio::wiki_panel::WikiMsg::Toggle,
                 )));
@@ -100,7 +114,8 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
     home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.label(RichText::new(DESCRIPTION).color(palette_of(ui).text_weak));
+        let desc = tr_lang(&state.lang, "ui-misc-console-desc");
+        ui.label(RichText::new(desc).color(palette_of(ui).text_weak));
         ui.add_space(6.0);
         singleline_input(state, ui, out);
     });

@@ -2,8 +2,9 @@
 id: EPIC-089
 type: epic
 title: "Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux"
-status: backlog
+status: in-progress
 resolution: null
+updated: 2026-12-24
 priority: medium
 milestone: null
 blocked_by: []
@@ -15,7 +16,6 @@ commits: []
 pull_requests: []
 labels: [platform, windows, m15]
 created: 2026-12-03
-updated: 2026-12-06
 ---
 
 ## Acceptance criteria
@@ -105,3 +105,8 @@ Criterion 2 gap review (AGT-265, branch `task/epic-089-cfg-fix`, code and grep o
   `tests/console_script.rs`, `tests/control_socket.rs`, `tests/script_runner/main.rs`.
 - Still open: none found by grep of `crates/` for `std::os::unix`, `UnixStream`, `UnixListener`, `PermissionsExt`,
   `MetadataExt`, `CommandExt`, `from_mode` and `libc`. The Windows compile itself is not verified (no build, DEC-0087).
+
+## Progress (2026-12-24, `LODEGO_PROPT-IT`, Windows 11, `rustc 1.99.1`)
+
+- Windows debug and release builds of `studyfrog-app` (plus `studyfrog-ui`, `studyfrog-service`, `studyfrog-speech`, `studyfrog-i18n`) compile cleanly on `x86_64-pc-windows-msvc` with zero errors.
+- Still open: running the full `scripts/check.sh` matrix on Windows Git Bash, macOS, and Linux CI.

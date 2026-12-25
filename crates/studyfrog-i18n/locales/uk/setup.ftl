@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Показується витрачений час.
 setup-pacing-countdown-note = Сеанс завершується сам, коли час спливе; елемент на екрані тоді вважається без відповіді.
 setup-pacing-minutes = { $minutes } хв
 setup-pacing-minutes-field = Хвилини зворотного відліку (1–180)
+setup-pacing-countdown-of = Зворотний відлік { $time }

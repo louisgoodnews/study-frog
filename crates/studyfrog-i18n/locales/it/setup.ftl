@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Viene mostrato il tempo impiegato. La sessione pros
 setup-pacing-countdown-note = La sessione termina da sola quando il tempo scade; l'elemento sullo schermo in quel momento risulta non risposto.
 setup-pacing-minutes = { $minutes } minuti
 setup-pacing-minutes-field = Minuti del conto alla rovescia (1-180)
+setup-pacing-countdown-of = Conto alla rovescia di { $time }

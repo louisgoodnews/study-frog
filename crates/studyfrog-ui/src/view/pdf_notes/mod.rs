@@ -3,6 +3,7 @@
 use eframe::egui::{self, Color32};
 use studyfrog_config::pdf_marks::{MARK_COLORS, mark_rgb};
 
+use crate::model::ui_language::{LangState, label};
 use crate::msg::Msg;
 use crate::pdf_mark_types::MarkMsg;
 use crate::pdf_types::{PdfMsg, PdfView};
@@ -29,9 +30,9 @@ pub fn color_of(name: &str) -> Color32 {
 pub const SWATCH_DESKTOP: f32 = 24.0;
 
 /// The row under the toolbar: colour, highlight the selection, place a note.
-pub fn bar(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub fn bar(view: &PdfView, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal_wrapped(|ui| {
-        ui.label("Mark with");
+        ui.label(label(lang, "ui-pdf-notes-mark-with"));
         for (name, _) in MARK_COLORS {
             if swatch(ui, name, view.color == name).clicked() {
                 send(out, MarkMsg::Color(name.to_owned()));
@@ -39,16 +40,19 @@ pub fn bar(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         }
         let can = !view.selection.is_empty();
         if ui
-            .add_enabled(can, egui::Button::new("Highlight selection"))
-            .on_hover_text("Highlights the selected text.")
+            .add_enabled(
+                can,
+                egui::Button::new(label(lang, "ui-pdf-notes-highlight")),
+            )
+            .on_hover_text(label(lang, "ui-pdf-notes-highlight-hint"))
             .clicked()
         {
             send(out, MarkMsg::Highlight);
         }
-        let place = egui::Button::selectable(view.placing_note, "Place note");
+        let place = egui::Button::selectable(view.placing_note, label(lang, "ui-pdf-notes-place"));
         if ui
             .add(place)
-            .on_hover_text("Then click the page where the note belongs")
+            .on_hover_text(label(lang, "ui-pdf-notes-place-hint"))
             .clicked()
         {
             send(out, MarkMsg::ToggleNoteMode);
@@ -57,14 +61,14 @@ pub fn bar(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 }
 
 /// Every mark of the file, in page order.
-pub fn list(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub fn list(view: &PdfView, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if view.marks.is_empty() {
-        ui.weak("No highlights or notes yet. Select text and press Highlight selection, or press Place note.");
+        ui.weak(label(lang, "ui-pdf-notes-empty"));
         return;
     }
     let mut order: Vec<usize> = (0..view.marks.len()).collect();
     order.sort_by_key(|i| (view.marks[*i].page, view.marks[*i].id));
     for at in order {
-        entry(view, at, &view.marks[at], ui, out);
+        entry(view, at, &view.marks[at], lang, ui, out);
     }
 }

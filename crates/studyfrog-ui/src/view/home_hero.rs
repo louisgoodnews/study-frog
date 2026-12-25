@@ -5,10 +5,10 @@ mod ring;
 mod width;
 
 use eframe::egui::{self, RichText, Stroke};
-use studyfrog_core::count::counted;
 use studyfrog_service::home::HomeSummary;
 
 use crate::home_ui::HomeMsg;
+use crate::model::ui_language::{LangState, label, label_args, label_count_args};
 use crate::msg::{Msg, MsgVault};
 use crate::state::Screen;
 use crate::theme::palette_of;
@@ -48,7 +48,13 @@ fn card_frame(ui: &egui::Ui) -> egui::Frame {
 }
 
 /// The headline (left) and the statistic ring (right), sharing one row.
-pub(super) fn draw(h: &HomeSummary, items: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(super) fn draw(
+    h: &HomeSummary,
+    lang: &LangState,
+    items: usize,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let total = ui.available_width();
     let gap = 12.0;
     let left = (total * 0.64 - gap / 2.0).max(200.0);
@@ -58,83 +64,84 @@ pub(super) fn draw(h: &HomeSummary, items: usize, ui: &mut egui::Ui, out: &mut V
             ui.spacing_mut().item_spacing.x = gap;
             ui.vertical(|ui| {
                 ui.set_width(left);
-                headline(h, ui, out);
+                headline(h, lang, ui, out);
             });
             ui.vertical(|ui| {
                 ui.set_width(right);
-                ring_card(h, right, ui);
+                ring_card(h, lang, right, ui);
             });
         });
         ui.add_space(gap);
-        figures_card(h, items, total, ui);
+        figures_card(h, lang, items, total, ui);
     });
 }
 
 /// Draws the home headline panel with the next due item, how many items are ready today, and its action.
-fn headline(h: &HomeSummary, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+fn headline(h: &HomeSummary, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let l = |k| label(lang, k);
     gradient_panel::panel(ui, HEADLINE_HEIGHT, |ui, s| {
-        ui.label(RichText::new("Up next").small().color(s.gradient_text));
-        let title = h
-            .due_items
-            .first()
-            .map_or("Nothing due right now".to_owned(), |i| i.title.clone());
+        let c = s.gradient_text;
         ui.label(
-            RichText::new(title)
-                .size(crate::typo::size(ui, crate::typo::Tier::Heading))
-                .strong()
-                .color(s.gradient_text),
+            RichText::new(l("ui-settings-home-up-next"))
+                .small()
+                .color(c),
         );
-        ui.label(
-            RichText::new(format!("{} items ready for today", h.ready_today))
-                .color(s.gradient_text),
-        );
+        let none_due = l("ui-settings-home-nothing-due");
+        let title = h.due_items.first().map_or(none_due.as_ref(), |i| &i.title);
+        let tier = crate::typo::size(ui, crate::typo::Tier::Heading);
+        ui.label(RichText::new(title).size(tier).strong().color(c));
+        let cnt = h.ready_today.to_string();
+        let ready = label_args(lang, "ui-settings-home-items-ready", &[("count", &cnt)]);
+        ui.label(RichText::new(ready).color(c));
         ui.add_space(10.0);
-        headline_action(h, s.gradient_text, s.gradient[0], ui, out);
+        headline_action(h.ready_today > 0, lang, (c, s.gradient[0]), ui, out);
     });
 }
 
 /// The one action of the headline, in the same words and with the same messages as before.
 fn headline_action(
-    h: &HomeSummary,
-    fill: egui::Color32,
-    text: egui::Color32,
+    has_ready: bool,
+    lang: &LangState,
+    colors: (egui::Color32, egui::Color32),
     ui: &mut egui::Ui,
     out: &mut Vec<Msg>,
 ) {
-    if h.ready_today > 0 {
-        let button = egui::Button::new(RichText::new("Start today's rehearsal").color(text))
-            .fill(fill)
-            .min_size(egui::vec2(0.0, crate::theme::MIN_TARGET));
-        if ui
-            .add(button)
-            .on_hover_text("Starts a rehearsal of what is due today.")
-            .clicked()
-        {
-            out.push(Msg::Home(HomeMsg::StartToday));
-        }
+    let (fill, text) = colors;
+    let (lk, hk, target) = if has_ready {
+        (
+            "ui-settings-home-start-today",
+            "ui-settings-home-start-today-hint",
+            Msg::Home(HomeMsg::StartToday),
+        )
     } else {
-        let button = egui::Button::new(RichText::new("Practice something else").color(text))
-            .fill(fill)
-            .min_size(egui::vec2(0.0, crate::theme::MIN_TARGET));
-        if ui
-            .add(button)
-            .on_hover_text("Starts a different drill.")
-            .clicked()
-        {
-            out.push(Msg::Vault(MsgVault::Navigate(Screen::Rehearse)));
-        }
+        (
+            "ui-settings-home-practice-other",
+            "ui-settings-home-practice-other-hint",
+            Msg::Vault(MsgVault::Navigate(Screen::Rehearse)),
+        )
+    };
+    let btn = egui::Button::new(RichText::new(label(lang, lk)).color(text))
+        .fill(fill)
+        .min_size(egui::vec2(0.0, crate::theme::MIN_TARGET));
+    if ui.add(btn).on_hover_text(label(lang, hk)).clicked() {
+        out.push(target);
     }
 }
 
 /// The three figures that are not the ring, in one row.
-fn figures_card(h: &HomeSummary, items: usize, width: f32, ui: &mut egui::Ui) {
+fn figures_card(h: &HomeSummary, lang: &LangState, items: usize, width: f32, ui: &mut egui::Ui) {
+    let l = |k| label(lang, k);
+    let ready = h.ready_today.to_string();
+    let items_s = items.to_string();
+    let days = h.streak_days as usize;
+    let streak = label_count_args(lang, "ui-settings-home-streak-days", "n", days, &[]);
     card(ui, |ui| {
         ui.set_width(width - 2.0 * rhythm_of(ui).card);
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 40.0;
-            kit::stat(ui, &h.ready_today.to_string(), "items ready for today");
-            kit::stat(ui, &counted(h.streak_days, "day", "days"), "Streak");
-            kit::stat(ui, &items.to_string(), "Items in your vault");
+            kit::stat(ui, &ready, &l("ui-settings-home-stat-ready"));
+            kit::stat(ui, &streak, &l("ui-settings-home-stat-streak"));
+            kit::stat(ui, &items_s, &l("ui-settings-home-stat-vault-items"));
         });
     });
 }

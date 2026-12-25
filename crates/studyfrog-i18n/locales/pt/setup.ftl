@@ -97,3 +97,4 @@ setup-pacing-count-up-note = O tempo usado é mostrado. A sessão continua até 
 setup-pacing-countdown-note = A sessão termina sozinha quando o tempo acabar; o item na tela então conta como não respondido.
 setup-pacing-minutes = { $minutes } minutos
 setup-pacing-minutes-field = Minutos da contagem regressiva (1-180)
+setup-pacing-countdown-of = Contagem decrescente de { $time }

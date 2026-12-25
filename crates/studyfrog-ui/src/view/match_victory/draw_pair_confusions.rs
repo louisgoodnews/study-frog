@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::games::{ui_text, ui_text_args};
 
 /// Draws a line for each confusion involving the pair, naming the other prompt and how often the two were mixed up.
 pub(in super::super) fn draw_pair_confusions(
@@ -8,6 +9,7 @@ pub(in super::super) fn draw_pair_confusions(
     p: &Palette,
     ui: &mut egui::Ui,
 ) {
+    let unknown = ui_text("games-match-unknown-pair");
     for c in &debrief.confusions {
         let other_id = if c.pair_a == pair_id {
             c.pair_b
@@ -16,9 +18,14 @@ pub(in super::super) fn draw_pair_confusions(
         } else {
             continue;
         };
-        let other_prompt = pair_labels(ms, other_id).map_or("unknown pair", |(prompt, _)| prompt);
+        let other_prompt = pair_labels(ms, other_id).map_or(unknown.as_str(), |(prompt, _)| prompt);
+        let cnt = c.count.to_string();
+        let line = ui_text_args(
+            "games-match-confused-with",
+            &[("prompt", other_prompt), ("count", &cnt)],
+        );
         ui.label(
-            RichText::new(format!("  Confused with: {other_prompt} ({}x)", c.count))
+            RichText::new(format!("  {line}"))
                 .size(crate::typo::size(ui, crate::typo::Tier::Caption))
                 .color(p.text_weak),
         );
@@ -26,10 +33,15 @@ pub(in super::super) fn draw_pair_confusions(
 }
 
 /// Draws the round review: the pairs missed on the first try with their confusions, or a note that all pairs matched.
-pub(in super::super) fn debrief_breakdown(ms: &MatchUiState, debrief: &MatchDebrief, p: &Palette, ui: &mut egui::Ui) {
-    kit::group(ui, "Round review", |ui| {
+pub(in super::super) fn debrief_breakdown(
+    ms: &MatchUiState,
+    debrief: &MatchDebrief,
+    p: &Palette,
+    ui: &mut egui::Ui,
+) {
+    kit::group(ui, &ui_text("games-match-round-review"), |ui| {
         if debrief.missed_pair_ids.is_empty() {
-            ui.label(RichText::new("All pairs matched on the first try.").color(p.success));
+            ui.label(RichText::new(ui_text("games-match-all-clean")).color(p.success));
             return;
         }
         for &pair_id in &debrief.missed_pair_ids {
@@ -45,40 +57,41 @@ pub(in super::super) fn debrief_breakdown(ms: &MatchUiState, debrief: &MatchDebr
 /// Draws the buttons under a finished match: drill the missed items when there are any, a new round, and play again.
 pub(in super::super) fn actions(ms: &MatchUiState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let missed_uids = missed_drill_uids(ms);
+    let new_round_lbl = ui_text("games-new-round");
+    let new_round_tip = ui_text("games-new-round-hint");
     ui.horizontal_wrapped(|ui| {
         if !missed_uids.is_empty() {
-            let label = format!("Drill missed items ({})", missed_uids.len());
+            let count = missed_uids.len().to_string();
+            let label = ui_text_args("games-drill-missed", &[("count", &count)]);
             if kit::primary_button(ui, &label)
-                .on_hover_text(
-                    "Starts a practice-only active recall drill on the items missed in this round.",
-                )
+                .on_hover_text(ui_text("games-match-drill-hint"))
                 .clicked()
             {
                 out.push(Msg::Match(MatchMsg::DrillMissed));
             }
             if ui
-                .button("New round")
-                .on_hover_text("Deals a fresh set of pairs from the selected scope.")
+                .button(&new_round_lbl)
+                .on_hover_text(&new_round_tip)
                 .clicked()
             {
                 out.push(Msg::Match(MatchMsg::NewRound));
             }
-        } else if kit::primary_button(ui, "New round")
-            .on_hover_text("Deals a fresh set of pairs from the selected scope.")
+        } else if kit::primary_button(ui, &new_round_lbl)
+            .on_hover_text(&new_round_tip)
             .clicked()
         {
             out.push(Msg::Match(MatchMsg::NewRound));
         }
         if ui
-            .button("Play Again")
-            .on_hover_text("Reshuffles and replays the same round.")
+            .button(ui_text("games-match-play-again"))
+            .on_hover_text(ui_text("games-match-play-again-hint"))
             .clicked()
         {
             out.push(Msg::Match(MatchMsg::Restart));
         }
         if ui
-            .button("Done")
-            .on_hover_text("Leaves Match mode.")
+            .button(ui_text("games-match-done"))
+            .on_hover_text(ui_text("games-match-exit-hint"))
             .clicked()
         {
             out.push(Msg::Match(MatchMsg::Leave));

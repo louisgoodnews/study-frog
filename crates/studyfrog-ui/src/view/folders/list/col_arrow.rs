@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{LangState, label, label_args};
 
 /// Returns the sort arrow for a column header: an up arrow when sorted ascending, a down arrow when descending, and nothing when the column is not the sort key.
 pub(in super::super) fn col_arrow(sort: SortOrder, col: SortColumn) -> &'static str {
@@ -26,13 +27,19 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let star_w = 34.0;
     let name_w = (avail - kind_w - size_w - mod_w - star_w - 40.0).max(140.0);
 
-    draw_header(state.folders.sort, [name_w, kind_w, size_w, mod_w], ui, out);
+    draw_header(
+        &state.lang,
+        state.folders.sort,
+        [name_w, kind_w, size_w, mod_w],
+        ui,
+        out,
+    );
     ui.separator();
 
     if items.is_empty() {
         ui.vertical_centered(|ui| {
             ui.add_space(40.0);
-            ui.weak("No entries to show in this folder.");
+            ui.weak(label(&state.lang, "folders-list-empty").into_owned());
         });
         return;
     }
@@ -47,26 +54,48 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 }
 
 /// Draws the list header with the Name, Type, Size and Modified sort buttons, each showing its sort arrow.
-pub(in super::super) fn draw_header(sort: SortOrder, widths: [f32; 4], ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn draw_header(
+    lang: &LangState,
+    sort: SortOrder,
+    widths: [f32; 4],
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let pal = palette_of(ui);
     ui.horizontal(|ui| {
-        for (idx, (title, col)) in [
-            ("Name", SortColumn::Name),
-            ("Type", SortColumn::Kind),
-            ("Size", SortColumn::Size),
-            ("Modified", SortColumn::Modified),
+        for (idx, (key, col)) in [
+            ("folders-col-name", SortColumn::Name),
+            ("folders-col-type", SortColumn::Kind),
+            ("folders-col-size", SortColumn::Size),
+            ("folders-col-modified", SortColumn::Modified),
         ]
         .into_iter()
         .enumerate()
         {
-            let label = format!("{title}{}", col_arrow(sort, col));
-            let header = egui::Button::new(RichText::new(label).small().color(pal.text_weak)) // hover: from the caller
-                .frame(false);
+            let title = label(lang, key);
+            let text = format!("{title}{}", col_arrow(sort, col));
+            let header = egui::Button::new(RichText::new(text).small().color(pal.text_weak))
+                .frame(false)
+                .min_size(Vec2::new(widths[idx], 24.0));
             let btn = ui
-                .add_sized(Vec2::new(widths[idx], 24.0), header)
-                .on_hover_text(format!("Sort by {title}."));
+                .allocate_ui_with_layout(
+                    Vec2::new(widths[idx], 24.0),
+                    egui::Layout::left_to_right(egui::Align::Center),
+                    |ui| {
+                        ui.add(header).on_hover_text(label_args(
+                            lang,
+                            "folders-sort-by-hint",
+                            &[("column", title.as_ref())],
+                        ))
+                    },
+                )
+                .inner;
             btn.clone().widget_info(|| {
-                WidgetInfo::labeled(Role::Button, true, format!("Sort by {title}"))
+                WidgetInfo::labeled(
+                    Role::Button,
+                    true,
+                    label_args(lang, "folders-sort-by-a11y", &[("column", title.as_ref())]),
+                )
             });
             if btn.clicked() {
                 out.push(Msg::Folders(FoldersMsg::Browse(

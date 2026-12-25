@@ -1,18 +1,23 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// Stores the user pages after a save, or records the problem the save reported.
-pub(in super::super) fn saved(state: &mut State, result: Result<Vec<UserPage>, String>) -> Vec<Effect> {
+pub(in super::super) fn saved(
+    state: &mut State,
+    result: Result<Vec<UserPage>, String>,
+) -> Vec<Effect> {
     let Some(edit) = state.help.edit.clone() else {
         return Vec::new();
     };
     match result {
         Ok(user) => {
-            let page = PageRef::User(edit.name.trim().to_owned());
+            let trimmed = edit.name.trim();
+            let page = PageRef::User(trimmed.to_owned());
             state.help.user = user;
             state.help.edit = None;
             state.notice = Some(Notice {
                 kind: NoticeKind::Info,
-                text: format!("Saved \"{}\".", edit.name.trim()),
+                text: label_args(&state.lang, "ui-misc-help-saved", &[("name", trimmed)]),
             });
             state.help = show(state.help.clone(), page, edit.original.is_none());
         }
@@ -33,7 +38,10 @@ pub(in super::super) fn delete(state: &mut State) -> Vec<Effect> {
 }
 
 /// Stores the user pages after a delete and moves to the first help page.
-pub(in super::super) fn deleted(state: &mut State, result: Result<Vec<UserPage>, String>) -> Vec<Effect> {
+pub(in super::super) fn deleted(
+    state: &mut State,
+    result: Result<Vec<UserPage>, String>,
+) -> Vec<Effect> {
     match result {
         Ok(user) => {
             let first = PageRef::Supplied(crate::help_ui::FIRST_PAGE.to_owned());
@@ -41,14 +49,14 @@ pub(in super::super) fn deleted(state: &mut State, result: Result<Vec<UserPage>,
             state.help.back = Vec::new();
             state.notice = Some(Notice {
                 kind: NoticeKind::Info,
-                text: "The page was deleted.".to_owned(),
+                text: label(&state.lang, "ui-misc-help-deleted").into_owned(),
             });
             state.help = show(state.help.clone(), first, false);
         }
         Err(e) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("The page could not be deleted: {e}"),
+                text: label_args(&state.lang, "ui-misc-help-delete-failed", &[("error", &e)]),
             });
         }
     }

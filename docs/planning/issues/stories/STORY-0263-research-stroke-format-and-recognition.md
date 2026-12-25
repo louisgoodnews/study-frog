@@ -17,7 +17,7 @@ pull_requests: []
 labels: [m14, docs, pdf, slm, in-review]
 estimate: 3
 created: 2026-12-01
-updated: 2026-12-21
+updated: 2026-12-24
 ---
 
 # STORY-0263: Research: stroke format and handwriting recognition options
@@ -98,3 +98,11 @@ precedent unless the research finds a reason not to.
 ## Resolution update (2026-12-21)
 
 Open Questions 2 and 3 are decided (DEC-0128, DEC-0129). Open Question 1 (touch hardware) stays open. Criterion 2 (no CPU or CER measurement exists) stays open, and it still blocks STORY-0267 criteria 1, 3, 4, 5 and 7.
+
+## Progress (2026-12-24, `LODEGO_PROPT-IT`)
+
+- Verified on Windows 11 (`LODEGO_PROPT-IT`):
+  - `studyfrog-candle/tests/trocr_gate.rs`: verifies single-read SHA-256 verification and the Windows `DEC-0103` rule (no change-time fingerprint on Windows, so every Convert re-hashes weights and refuses tampering).
+  - `studyfrog-service/tests/pdf_recognise_bench.rs` (`--release`): 200-stroke 20-line page collection and conversion with `FastRecogniser` measured `collect=272.7 us`, `convert=159.6 us`, `chars=159` against `DEC-0099`'s 60 s budget (`docs/hardware-profile-windows-ref.md`).
+  - `studyfrog-ui/tests/pdf_ink_selection.rs` and `studyfrog-ui/tests/pdf_ink_source_item.rs`: verify marquee selection, `Convert selection`, `recogniser` front-matter metadata, 200-stroke UI painting, and `Open source (<pdf>, page <N>)` navigation.
+- Criterion 2 stays **unchecked**: external TrOCR model weights (`%LOCALAPPDATA%\studyfrog\models` does not exist on this machine) and the 6-writer German/English handwriting scan set (`DEC-0099`) are absent, so real TrOCR CPU latency and CER/WER accuracy await owner weights and handwriting samples.

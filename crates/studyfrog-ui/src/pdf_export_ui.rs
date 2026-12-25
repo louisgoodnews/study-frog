@@ -3,6 +3,7 @@
 
 use crate::effect::Effect;
 use crate::modal::Modal;
+use crate::model::ui_language::{LangState, label};
 use crate::pdf_effect::PdfEffect;
 use crate::pdf_export_types::{
     PdfExportJob, PdfExportMsg, PdfExportState, default_destination, default_pdf_export_state,
@@ -22,11 +23,12 @@ fn request_preview(form: &mut PdfExportState) -> Vec<Effect> {
 /// Checks the destination name, resolves it against the vault, and starts the export, or reports that no name was given.
 fn handle_submit(
     vault: Option<&crate::state::VaultInfo>,
+    lang: &LangState,
     form: &mut PdfExportState,
 ) -> Vec<Effect> {
     let dest_str = form.destination.trim();
     if dest_str.is_empty() {
-        form.error = Some("Choose a destination file name.".to_string());
+        form.error = Some(label(lang, "ui-pdf-export-need-dest").into_owned());
         return Vec::new();
     }
     let dest = resolve_destination_path(vault, dest_str);
@@ -74,7 +76,7 @@ pub(crate) fn apply(state: &mut State, msg: PdfExportMsg) -> Vec<Effect> {
         }
         PdfExportMsg::Exported(result) => crate::pdf_export_result::exported(state, result),
         PdfExportMsg::Submit => match state.modal.as_mut() {
-            Some(Modal::PdfExport(form)) => handle_submit(state.vault.as_ref(), form),
+            Some(Modal::PdfExport(form)) => handle_submit(state.vault.as_ref(), &state.lang, form),
             _ => Vec::new(),
         },
         PdfExportMsg::SetPageSize(size) => set_option(state, |f| f.options.page_size = size),

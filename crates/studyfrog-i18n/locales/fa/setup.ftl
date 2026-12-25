@@ -97,3 +97,4 @@ setup-pacing-count-up-note = زمان مصرف‌شده نشان داده می�
 setup-pacing-countdown-note = وقتی زمان تمام شود، اجرا خودبه‌خود پایان می‌یابد؛ آیتمِ روی صفحه در آن لحظه «بی‌پاسخ» به حساب می‌آید.
 setup-pacing-minutes = { $minutes } دقیقه
 setup-pacing-minutes-field = دقیقه‌های شمارش معکوس (1 تا 180)
+setup-pacing-countdown-of = شمارش معکوس { $time }

@@ -1,4 +1,5 @@
 //! The Prompts tab: ready-made instructions for an AI, to copy or save, that make it produce files StudyFrog imports.
+use crate::model::ui_language::{LangState, label};
 use crate::msg::MsgVault;
 
 use eframe::egui::{self, RichText};
@@ -20,20 +21,21 @@ fn send(out: &mut Vec<Msg>, m: PromptsMsg) {
 }
 
 /// The category pills: all, then one per category.
-fn category_pills(view: &PromptsView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+fn category_pills(lang: &LangState, view: &PromptsView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.horizontal_wrapped(|ui| {
         if ui
-            .selectable_label(view.category.is_none(), "All")
-            .on_hover_text("Shows the prompts of every category.")
+            .selectable_label(view.category.is_none(), label(lang, "ui-agent-prompts-all"))
+            .on_hover_text(label(lang, "ui-agent-prompts-all-hint").into_owned())
             .clicked()
         {
             send(out, PromptsMsg::Category(None));
         }
+        let cat_hint = label(lang, "ui-agent-prompts-category-hint");
         for category in CATEGORIES {
             let here = view.category == Some(category);
             if ui
                 .selectable_label(here, category_name(category))
-                .on_hover_text("Shows the prompts of this category.")
+                .on_hover_text(cat_hint.as_ref())
                 .clicked()
             {
                 send(out, PromptsMsg::Category(Some(category)));
@@ -48,11 +50,11 @@ fn shown(source: &PromptSource, view: &PromptsView) -> Prompt {
 }
 
 /// What the Assistant's Prompts tab shows now that the prompts have a screen of their own.
-pub fn moved_link(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.label("The prompts have their own screen now: copy, save or run them there.");
+pub fn moved_link(lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    ui.label(label(lang, "ui-agent-prompts-moved"));
     if ui
-        .button("Open Prompts")
-        .on_hover_text("Opens the prompts screen.")
+        .button(label(lang, "ui-agent-prompts-open").into_owned())
+        .on_hover_text(label(lang, "ui-agent-prompts-open-hint").into_owned())
         .clicked()
     {
         out.push(Msg::Vault(MsgVault::Navigate(
@@ -63,25 +65,21 @@ pub fn moved_link(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// The tab.
 pub fn prompts_tab(state: &crate::state::State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let (weak, view) = (palette_of(ui).text_weak, &state.prompts_view);
+    let (weak, view, lang) = (palette_of(ui).text_weak, &state.prompts_view, &state.lang);
     kit::reading(ui, |ui| {
-        ui.label(RichText::new("Prompts for any AI chat. Copy one, attach your file (notes, code, data or text from a PDF) and paste the answer into a file ending in .csv; then import it. No connection to an assistant is needed.").color(weak));
+        ui.label(RichText::new(label(lang, "ui-agent-prompts-intro")).color(weak));
     });
     crate::view::home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
-        category_pills(view, ui, out);
-        if let Some(query) = text_field(
-            ui,
-            "Search prompts",
-            &view.query,
-            "Search by title, category or what it is for",
-            1,
-        ) {
+        category_pills(lang, view, ui, out);
+        let search_lbl = label(lang, "ui-agent-prompts-search");
+        let search_hint = label(lang, "ui-agent-prompts-search-hint");
+        if let Some(query) = text_field(ui, &search_lbl, &view.query, &search_hint, 1) {
             send(out, PromptsMsg::Query(query));
         }
         if ui
-            .button("Save all prompts to a folder…")
-            .on_hover_text("Saves every prompt as a file in a folder you choose.")
+            .button(label(lang, "ui-agent-prompts-save-all").into_owned())
+            .on_hover_text(label(lang, "ui-agent-prompts-save-all-hint").into_owned())
             .clicked()
         {
             send(out, PromptsMsg::SaveAll);
@@ -90,10 +88,10 @@ pub fn prompts_tab(state: &crate::state::State, ui: &mut egui::Ui, out: &mut Vec
     ui.add_space(8.0);
     let list = visible_prompts(view);
     if list.is_empty() {
-        ui.label(RichText::new("No prompt matches.").color(weak));
+        ui.label(RichText::new(label(lang, "ui-agent-prompts-empty")).color(weak));
     }
     for source in list {
-        entry(&shown(source, view), view, ui, out);
+        entry(lang, &shown(source, view), view, ui, out);
         ui.add_space(8.0);
     }
     crate::view::agent_prompt_run::run(state, ui, out);

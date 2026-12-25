@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label_args;
 
 /// Apply one message to the console.
 pub fn apply_console(c: &mut ConsoleState, m: ConsoleMsg, now: f64) {
@@ -62,13 +63,17 @@ pub fn update(state: &mut State, m: ConsoleMsg) -> Vec<Effect> {
         ConsoleMsg::Exported(Ok(path)) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Info,
-                text: format!("The console log was written to {path}."),
+                text: label_args(&state.lang, "ui-misc-console-exported", &[("path", &path)]),
             });
         }
         ConsoleMsg::Exported(Err(why)) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Could not write the console log: {why}"),
+                text: label_args(
+                    &state.lang,
+                    "ui-misc-console-export-failed",
+                    &[("error", &why)],
+                ),
             });
         }
         _ => apply_console(&mut state.console, m, now),

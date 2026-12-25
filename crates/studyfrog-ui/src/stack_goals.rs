@@ -2,6 +2,7 @@
 
 use crate::effect::Effect;
 use crate::library_bulk::LibraryEffect;
+use crate::model::ui_language::{label, label_args};
 use crate::stack_tabs::{StackTab, tab_of};
 use crate::stack_view_ui::open_folder;
 use crate::state::{Notice, NoticeKind, State, VaultInfo};
@@ -54,13 +55,13 @@ pub(crate) fn goals_saved(
             if let Some(g) = &mut state.library.stack_view.goals {
                 g.saved = g.draft.clone();
             }
-            notice(state, NoticeKind::Info, "Goals saved.".to_owned());
+            let text = label(&state.lang, "ui-items-goals-saved").into_owned();
+            notice(state, NoticeKind::Info, text);
         }
-        Err(e) => notice(
-            state,
-            NoticeKind::Error,
-            format!("Could not save the goals: {e}"),
-        ),
+        Err(e) => {
+            let text = label_args(&state.lang, "ui-items-goals-save-failed", &[("error", &e)]);
+            notice(state, NoticeKind::Error, text);
+        }
     }
     Vec::new()
 }

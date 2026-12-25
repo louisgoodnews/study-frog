@@ -3,11 +3,13 @@
 mod bio;
 mod companion;
 mod encode_gate;
+mod i18n;
 mod modes;
 mod quiz_grid;
 
 pub use bio::{draw_bio_checkin, draw_bio_report};
 pub use companion::{draw_companion_card, draw_unlock_reveal};
+pub(in crate::view) use i18n::{lang_text, lang_text_args, ui_text, ui_text_args};
 
 use eframe::egui;
 
@@ -43,34 +45,37 @@ pub fn draw_active(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) -> bool
 pub fn draw_setup_buttons(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(4.0);
     ui.horizontal_wrapped(|ui| {
-        for (kind, label, tip) in [
+        for (kind, label_key, tip_key) in [
             (
                 Phase2Kind::EncodeGate,
-                "Initial Learning (Encode)",
-                "Scaffolds unseen or low-familiarity items with worked cues, then checks recall at a gate (PracticeOnly).",
+                "games-setup-encode",
+                "games-setup-encode-hint",
             ),
             (
                 Phase2Kind::Survival,
-                "Survival (3 Hearts)",
-                "Due-prioritized streak run with 3 hearts and a targeted debrief for missed items.",
+                "games-survival-title",
+                "games-setup-survival-hint",
             ),
             (
                 Phase2Kind::Sequence,
-                "Sequence Order",
-                "Reorder shuffled due items into their canonical progression and drill any misses.",
+                "games-sequence-title",
+                "games-setup-sequence-hint",
             ),
             (
                 Phase2Kind::QuizGrid,
-                "Quiz Grid",
-                "Pick stack categories across 100-300 point tiers prioritized by due status.",
+                "games-quiz-title",
+                "games-setup-quiz-hint",
             ),
         ] {
-            if kit::quiet_button(ui, label).on_hover_text(tip).clicked() {
+            if kit::quiet_button(ui, &ui_text(label_key))
+                .on_hover_text(ui_text(tip_key))
+                .clicked()
+            {
                 send(out, Phase2Msg::Start(kind));
             }
         }
-        if kit::quiet_button(ui, "Check Blitz readiness")
-            .on_hover_text("Checks whether enough learned items exist for timed Blitz (Guardrail G2 excludes unseen items).")
+        if kit::quiet_button(ui, &ui_text("games-setup-blitz"))
+            .on_hover_text(ui_text("games-setup-blitz-hint"))
             .clicked()
         {
             send(out, Phase2Msg::CheckBlitz);

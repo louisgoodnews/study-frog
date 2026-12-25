@@ -69,3 +69,29 @@ fn the_search_card_spans_the_row_as_the_window_grows() {
         }
     }
 }
+
+/// The intro prose keeps the reading measure (not full row width) while the search card spans the row (TASK-0330,
+/// DEC-0063).
+#[test]
+fn the_intro_line_stays_within_the_reading_measure_at_wide_widths() {
+    let mut h = Harness::builder()
+        .allow_missing_glyphs()
+        .with_size(vec2(1600.0, 720.0))
+        .build_ui_state(
+            |ui, model: &mut Model| {
+                theme_apply::sync(ui.ctx(), &model.state.app.appearance);
+                let mut out: Vec<Msg> = Vec::new();
+                prompts_screen::draw(&model.state, ui, &mut out);
+            },
+            Model::default(),
+        );
+    h.run();
+    let intro = h
+        .query_by_label("Prompts for any AI chat. Copy one, attach your file (notes, code, data or text from a PDF) and paste the answer into a file ending in .csv; then import it. No connection to an assistant is needed.")
+        .expect("the intro line on the Prompts screen");
+    assert!(
+        intro.rect().width() <= OLD_COLUMN,
+        "intro prose should stay within the reading measure, got {} px",
+        intro.rect().width()
+    );
+}

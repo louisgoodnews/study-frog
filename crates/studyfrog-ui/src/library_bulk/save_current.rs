@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label_args;
 
 /// Saves the current library search as a named filter, or reports that the name is empty.
 pub(in super::super) fn save_current(state: &mut State) -> Vec<Effect> {
@@ -11,7 +12,12 @@ pub(in super::super) fn save_current(state: &mut State) -> Vec<Effect> {
         }
     };
     if let Some(why) = studyfrog_config::filters::name_problem(&name) {
-        notice(state, NoticeKind::Error, format!("Not saved: {why}."));
+        let text = label_args(
+            &state.lang,
+            "library-bulk-filter-not-saved",
+            &[("error", &why)],
+        );
+        notice(state, NoticeKind::Error, text);
         return Vec::new();
     }
     vec![Effect::Library(LibraryEffect::SaveFilter(SavedFilter {

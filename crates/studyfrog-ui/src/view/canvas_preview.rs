@@ -8,11 +8,12 @@ use studyfrog_md::ulid::parse_ulid;
 
 use crate::canvas_types::{CanvasMsg, CardPreviewState};
 use crate::msg::Msg;
+use crate::view::games::{ui_text, ui_text_args};
 
 /// Renders an expandable floating card preview popover for an active node.
 pub fn draw_preview(ctx: &egui::Context, preview: &CardPreviewState, out: &mut Vec<Msg>) {
     let mut is_open = true;
-    egui::Window::new("Card Preview")
+    egui::Window::new(ui_text("ui-editor-canvas-preview-title"))
         .open(&mut is_open)
         .resizable(true)
         .collapsible(false)
@@ -25,11 +26,9 @@ pub fn draw_preview(ctx: &egui::Context, preview: &CardPreviewState, out: &mut V
             });
             ui.add_space(2.0);
             ui.horizontal(|ui| {
-                ui.label(
-                    RichText::new(format!("ID: {}", preview.item_id))
-                        .small()
-                        .weak(),
-                );
+                let id_text =
+                    ui_text_args("ui-editor-canvas-preview-id", &[("id", &preview.item_id)]);
+                ui.label(RichText::new(id_text).small().weak());
             });
             ui.separator();
 
@@ -44,14 +43,18 @@ pub fn draw_preview(ctx: &egui::Context, preview: &CardPreviewState, out: &mut V
             ui.horizontal(|ui| {
                 if let Some(uid) = parse_ulid(&preview.item_id)
                     && ui
-                        .button("Open in Editor")
-                        .on_hover_text("Opens this in the Markdown editor.")
+                        .button(ui_text("ui-editor-canvas-preview-open"))
+                        .on_hover_text(ui_text("ui-editor-canvas-preview-open-hint"))
                         .clicked()
                 {
                     out.push(Msg::Browse(MsgBrowse::OpenItem(uid)));
                     out.push(Msg::Canvas(CanvasMsg::ClosePreview));
                 }
-                if ui.button("Close").on_hover_text("Closes this.").clicked() {
+                if ui
+                    .button(ui_text("ui-editor-canvas-preview-close"))
+                    .on_hover_text(ui_text("ui-editor-canvas-preview-close-hint"))
+                    .clicked()
+                {
                     out.push(Msg::Canvas(CanvasMsg::ClosePreview));
                 }
             });

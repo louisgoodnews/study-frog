@@ -98,3 +98,4 @@ setup-pacing-count-up-note = 使った時間を表示します。最後の項目
 setup-pacing-countdown-note = 制限時間になると自動的に終わります。その時点で画面に表示されている項目は未回答として扱われます。
 setup-pacing-minutes = { $minutes } 分
 setup-pacing-minutes-field = カウントダウンの分数（1〜180）
+setup-pacing-countdown-of = { $time } のカウントダウン

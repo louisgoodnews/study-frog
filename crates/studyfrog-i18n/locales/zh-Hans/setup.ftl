@@ -98,3 +98,4 @@ setup-pacing-count-up-note = 将显示已用时间。练习会持续到最后一
 setup-pacing-countdown-note = 时间到时，练习会自动结束；屏幕上的条目将计为未作答。
 setup-pacing-minutes = { $minutes } 分钟
 setup-pacing-minutes-field = 倒计时分钟数（1–180）
+setup-pacing-countdown-of = { $time } 倒计时

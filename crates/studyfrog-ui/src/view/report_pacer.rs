@@ -5,40 +5,91 @@ use eframe::egui;
 use studyfrog_core::civil::{date_from_days, format_date};
 use studyfrog_service::analytics_plan::StackPace;
 
+use crate::view::help::{tr_args, tr_count_args};
+
+/// Converts a signed day count into a non-negative `usize` for plural selection.
+fn day_count(days: i64) -> usize {
+    usize::try_from(days).unwrap_or(0)
+}
+
 /// The lines of one pacer, as plain sentences.
 pub fn lines(s: &StackPace) -> Vec<String> {
     let p = &s.pace;
-    let verdict = if p.on_track {
-        format!(
-            "On track: {:.0} % of the cards would be at 90 % recall on the day.",
-            p.ready_share * 100.0
-        )
+    let pct = format!("{:.0}", p.ready_share * 100.0);
+    let verdict = tr_args(
+        if p.on_track {
+            "reports-pacer-on-track"
+        } else {
+            "reports-pacer-behind"
+        },
+        &[("pct", &pct)],
+    );
+    let date = format_date(date_from_days(s.exam_day));
+    let exam_line = tr_count_args(
+        "reports-pacer-exam-line",
+        "n",
+        day_count(p.days_left),
+        &[("title", &s.title), ("date", &date)],
+    );
+    let new_cards = tr_count_args(
+        "reports-pacer-new-cards",
+        "n",
+        usize::try_from(p.required_new_per_day).unwrap_or(0),
+        &[],
+    );
+    let study_days = tr_count_args("reports-pacer-days", "n", day_count(p.study_days), &[]);
+    let rest_days = tr_count_args(
+        "reports-pacer-days",
+        "n",
+        day_count(p.days_left - p.study_days),
+        &[],
+    );
+    let unseen = p.unseen_items.to_string();
+    let study_line = tr_args(
+        "reports-pacer-study-line",
+        &[
+            ("new_cards", &new_cards),
+            ("study_days", &study_days),
+            ("unseen", &unseen),
+            ("rest_days", &rest_days),
+        ],
+    );
+    let reviews = tr_count_args(
+        "reports-pacer-reviews",
+        "n",
+        p.reviews_per_day.round().max(0.0) as usize,
+        &[],
+    );
+    let min_fmt = format!("{:.1}", p.minutes_per_day);
+    let min_n = if min_fmt == "1.0" {
+        1
     } else {
-        format!(
-            "Behind: only {:.0} % of the cards would be at 90 % recall on the day; study more each day or start earlier.",
-            p.ready_share * 100.0
-        )
+        let r = p.minutes_per_day.round().max(0.0) as usize;
+        if r == 1 { 2 } else { r }
     };
-    vec![
-        format!(
-            "{}: exam on {}, in {} day(s).",
-            s.title,
-            format_date(date_from_days(s.exam_day)),
-            p.days_left
-        ),
-        format!(
-            "Start {} new card(s) a day for {} day(s) ({} never seen), then keep the last {} day(s) for consolidation.",
-            p.required_new_per_day,
-            p.study_days,
-            p.unseen_items,
-            p.days_left - p.study_days
-        ),
-        format!(
-            "About {:.0} review(s) and {:.1} minute(s) a day; {} card(s) would fall under 90 % without another review, about {:.0} consolidation review(s) at the end.",
-            p.reviews_per_day, p.minutes_per_day, p.volatile_items, p.consolidation_reviews
-        ),
-        verdict,
-    ]
+    let minutes = tr_count_args(
+        "reports-pacer-minutes",
+        "n",
+        min_n,
+        &[("formatted", &min_fmt)],
+    );
+    let volatile_cards = tr_count_args("reports-pacer-cards", "n", p.volatile_items, &[]);
+    let consolidation_reviews = tr_count_args(
+        "reports-pacer-consolidation-reviews",
+        "n",
+        p.consolidation_reviews.round().max(0.0) as usize,
+        &[],
+    );
+    let workload_line = tr_args(
+        "reports-pacer-workload-line",
+        &[
+            ("reviews", &reviews),
+            ("minutes", &minutes),
+            ("volatile_cards", &volatile_cards),
+            ("consolidation_reviews", &consolidation_reviews),
+        ],
+    );
+    vec![exam_line, study_line, workload_line, verdict]
 }
 
 /// The card.

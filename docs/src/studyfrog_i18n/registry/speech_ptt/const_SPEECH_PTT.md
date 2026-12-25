@@ -1,0 +1,15 @@
+# `SPEECH_PTT`
+
+- **Kind:** const
+- **Crate:** `studyfrog_i18n`
+- **Source:** `src/registry/speech_ptt.rs:7`
+- **Visibility:** `pub`
+
+## Purpose
+
+Registry entries of push-to-talk, microphone faults, and answer controls.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

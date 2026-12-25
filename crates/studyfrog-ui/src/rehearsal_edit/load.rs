@@ -7,6 +7,7 @@ use studyfrog_service::document::LoadedDoc;
 use super::types::RehearsalEditEffect;
 use crate::effect::{Effect, EffectRehearsal};
 use crate::modal::Modal;
+use crate::model::ui_language::{label, label_args};
 use crate::rehearsal_edit_doc::from_loaded;
 use crate::state::{Notice, NoticeKind, State};
 
@@ -35,7 +36,7 @@ pub(super) fn doc_loaded(state: &mut State, uid: Uid, res: Result<LoadedDoc, Str
         Err(e) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Could not load card for editing: {e}"),
+                text: label_args(&state.lang, "ui-modals-edit-load-failed", &[("error", &e)]),
             });
         }
     }
@@ -48,7 +49,7 @@ pub(super) fn edit_saved(state: &mut State, res: Result<Uid, String>) -> Vec<Eff
             state.modal = None;
             state.notice = Some(Notice {
                 kind: NoticeKind::Info,
-                text: "Item updated".to_owned(),
+                text: label(&state.lang, "ui-modals-edit-updated").into_owned(),
             });
             vec![Effect::Rehearsal(EffectRehearsal::LoadItem(uid))]
         }

@@ -2,19 +2,22 @@
 //! alone. Built-in reports never include these runs.
 
 use eframe::egui::{self, RichText};
-use studyfrog_core::count::noun;
 
 use crate::learn_editor::{LearnEditor, LearnMsg};
 use crate::msg::Msg;
+use crate::view::games::{ui_text, ui_text_args};
 
 /// The "Show report" button, and the report once it has been read.
 pub fn section(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(4.0);
     ui.horizontal(|ui| {
-        ui.label(RichText::new("Custom report").strong());
+        ui.label(RichText::new(ui_text("ui-editor-learn-report-heading")).strong());
         if ui
-            .add_enabled(e.file.is_some(), egui::Button::new("Show report"))
-            .on_hover_text("Reads this mode's runs only. Built-in reports never include them; nothing is read until you press this.")
+            .add_enabled(
+                e.file.is_some(),
+                egui::Button::new(ui_text("ui-editor-learn-report-show")),
+            )
+            .on_hover_text(ui_text("ui-editor-learn-report-show-hint"))
             .clicked()
         {
             out.push(Msg::Learn(LearnMsg::ShowReport));
@@ -22,17 +25,33 @@ pub fn section(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     });
     let Some(r) = &e.report else { return };
     ui.label(summary_line(r.runs, r.finished, r.items));
-    list(ui, "Entries per step", &r.visits);
-    list(ui, "Ratings given", &r.ratings);
-    list(ui, "Branches taken", &r.branches);
+    list(ui, &ui_text("ui-editor-learn-report-visits"), &r.visits);
+    list(ui, &ui_text("ui-editor-learn-report-ratings"), &r.ratings);
+    list(ui, &ui_text("ui-editor-learn-report-branches"), &r.branches);
 }
 
 /// "N runs (M finished), K items reached." with each noun singular for 1.
 fn summary_line(runs: i64, finished: i64, items: i64) -> String {
-    format!(
-        "{runs} {} ({finished} finished), {items} {} reached.",
-        noun(runs, "run", "runs"),
-        noun(items, "item", "items"),
+    let run_noun = ui_text(if runs == 1 {
+        "ui-editor-learn-report-run-one"
+    } else {
+        "ui-editor-learn-report-run-other"
+    });
+    let item_noun = ui_text(if items == 1 {
+        "ui-editor-learn-report-item-one"
+    } else {
+        "ui-editor-learn-report-item-other"
+    });
+    let (runs_s, fin_s, items_s) = (runs.to_string(), finished.to_string(), items.to_string());
+    ui_text_args(
+        "ui-editor-learn-report-summary",
+        &[
+            ("runs", &runs_s),
+            ("run_noun", &run_noun),
+            ("finished", &fin_s),
+            ("items", &items_s),
+            ("item_noun", &item_noun),
+        ],
     )
 }
 

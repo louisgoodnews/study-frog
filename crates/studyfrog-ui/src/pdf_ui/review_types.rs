@@ -34,6 +34,8 @@ pub struct Review {
     pub busy: bool,
     /// Where the reading of the page stands.
     pub reading: Reading,
+    /// Name of the recogniser that produced `text`, if any.
+    pub recogniser: Option<String>,
 }
 
 /// Maps a failed reading to what the review shows for it.
@@ -57,6 +59,8 @@ pub struct ReviewJob {
     pub text: String,
     /// The stack folder.
     pub folder: String,
+    /// Name of the recogniser that produced the text, if any.
+    pub recogniser: Option<String>,
 }
 
 /// The vault as it is now and the new note's path, or why not.
@@ -67,6 +71,8 @@ pub type ReviewMade = Result<Box<(VaultInfo, String)>, String>;
 pub enum ReviewMsg {
     /// Open the review for the shown page's handwriting.
     Open,
+    /// Open the review for the selected strokes on the shown page.
+    OpenSelection,
     /// The text changed.
     Text(String),
     /// Write the note in the chosen stack.
@@ -75,6 +81,6 @@ pub enum ReviewMsg {
     Cancel,
     /// The note was written, or not.
     Saved(ReviewMade),
-    /// The model read the page, or could not.
-    Recognised(Result<String, RecogniseError>),
+    /// The model read the page or selection as `(text, recogniser_name)`, or could not.
+    Recognised(Result<(String, String), RecogniseError>),
 }

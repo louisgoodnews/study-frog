@@ -7,6 +7,7 @@ use studyfrog_service::match_pairs::MatchFilter;
 use super::round::apply_round_action;
 use super::{DEFAULT_PAIR_COUNT, MatchEffect, MatchMsg, MatchUiState, debrief, load, new_match_ui};
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::state::State;
 
 /// A fresh Match state with no pairs, for the given scope and filter, optionally still loading.
@@ -98,7 +99,11 @@ pub fn update(state: &mut State, msg: MatchMsg) -> Vec<Effect> {
         }
         MatchMsg::RoundRecorded(res) => {
             if let (Err(e), Some(ms)) = (res, state.match_state.as_deref_mut()) {
-                ms.error = Some(format!("The round was not saved: {e}"));
+                ms.error = Some(label_args(
+                    &state.lang,
+                    "games-match-save-failed",
+                    &[("error", &e)],
+                ));
             }
         }
     }

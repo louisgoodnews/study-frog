@@ -3,6 +3,7 @@ use eframe::egui;
 use studyfrog_md::doc::Doc;
 
 use crate::editor::Editor;
+use crate::model::ui_language::{label, label_args};
 use crate::msg::{EditAction, Msg, MsgEditor};
 use crate::state::State;
 
@@ -11,14 +12,16 @@ use super::chip::chip;
 /// A stack picks its subjects; an item shows the ones it takes from its stack, with their teachers.
 pub(super) fn subject_rows(state: &State, e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let book = &state.subjects.book;
+    let lang = &state.lang;
     if matches!(e.doc, Doc::Stack(_)) {
-        ui.label("Subjects");
+        ui.label(label(lang, "ui-items-props-subjects-label"));
         if book.subjects.is_empty() {
-            ui.weak("Add subjects in Settings.");
+            ui.weak(label(lang, "ui-items-props-subjects-empty"));
         }
+        let group = label(lang, "ui-items-props-subject-a11y");
         ui.horizontal_wrapped(|ui| {
             for s in &book.subjects {
-                if chip(ui, e.form.subjects.contains(&s.name), ("Subject", &s.name)) {
+                if chip(ui, e.form.subjects.contains(&s.name), (&group, &s.name)) {
                     let on = !e.form.subjects.contains(&s.name);
                     out.push(Msg::Editor(MsgEditor::Edit(EditAction::Subject(
                         s.name.clone(),
@@ -35,10 +38,14 @@ pub(super) fn subject_rows(state: &State, e: &Editor, ui: &mut egui::Ui, out: &m
     if names.is_empty() {
         return;
     }
-    ui.label("Subjects (from the stack)");
+    ui.label(label(lang, "ui-items-props-subjects-from-stack"));
     for (name, teacher) in studyfrog_service::subjects::subjects_with_teachers(book, &names) {
         match teacher {
-            Some(t) => ui.label(format!("{name}, taught by {t}")),
+            Some(t) => ui.label(label_args(
+                lang,
+                "ui-items-props-subject-taught-by",
+                &[("name", &name), ("teacher", &t)],
+            )),
             None => ui.label(name),
         };
     }

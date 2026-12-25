@@ -7,6 +7,7 @@ use studyfrog_md::blocks::parse_blocks;
 use crate::editor::notice;
 use crate::editor_save::token::token_done;
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::msg::EditAction;
 use crate::state::{NoticeKind, State};
 
@@ -21,19 +22,25 @@ pub(crate) fn curve(
     }
 }
 
+/// Reports a read or link lookup error as a notice.
+fn err_notice(state: &mut State, key: &str, why: &str) {
+    let text = label_args(&state.lang, key, &[("error", why)]);
+    notice(state, NoticeKind::Error, text);
+}
+
 /// Keep the format-fit rows of the open item (STORY-0329), or say why they could not be read.
-pub(crate) fn format_fit(state: &mut State, uid: Uid, result: Result<Vec<(String, String)>, String>) {
+pub(crate) fn format_fit(
+    state: &mut State,
+    uid: Uid,
+    result: Result<Vec<(String, String)>, String>,
+) {
     match result {
         Ok(rows) => {
             if let Some(e) = state.editor.as_mut().filter(|e| e.uid == uid) {
                 e.fit_lines = rows;
             }
         }
-        Err(why) => notice(
-            state,
-            NoticeKind::Error,
-            format!("Could not read the format fit: {why}"),
-        ),
+        Err(why) => err_notice(state, "ui-editor-format-fit-failed", &why),
     }
 }
 
@@ -49,11 +56,7 @@ pub(crate) fn backlinks(
                 e.backlinks = rows;
             }
         }
-        Err(why) => notice(
-            state,
-            NoticeKind::Error,
-            format!("Could not find links: {why}"),
-        ),
+        Err(why) => err_notice(state, "ui-editor-backlinks-failed", &why),
     }
     Vec::new()
 }
@@ -118,4 +121,25 @@ pub(crate) fn edit(state: &mut State, action: EditAction) -> Vec<Effect> {
         }
     }
     crate::editor_save::edited(state, finished)
+}
+
+/// Replaces `old_rel` with `new_rel` in any matching field of the open item, rebuilds previews, and saves.
+pub(crate) fn replace_picture_path(state: &mut State, old_rel: &str, new_rel: &str) -> Vec<Effect> {
+    let mut changed = false;
+    if let Some(e) = &mut state.editor {
+        for (i, f) in e.form.fields.iter_mut().enumerate() {
+            if f.text.contains(old_rel) {
+                f.text = f.text.replace(old_rel, new_rel);
+                if let Some(preview) = e.previews.get_mut(i) {
+                    *preview = parse_blocks(&f.text);
+                }
+                changed = true;
+            }
+        }
+    }
+    if changed {
+        crate::editor_save::edited(state, true)
+    } else {
+        Vec::new()
+    }
 }

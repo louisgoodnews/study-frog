@@ -73,6 +73,7 @@ pub mod home;
 pub mod homework;
 pub mod image_edit;
 pub mod image_edit_vault;
+pub mod image_marks;
 pub mod images;
 pub mod import;
 pub mod inline_sync;

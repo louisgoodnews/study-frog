@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Показва се използваното вре
 setup-pacing-countdown-note = Упражнението завършва само, когато времето изтече; елементът на екрана тогава се брои като без отговор.
 setup-pacing-minutes = { $minutes } мин
 setup-pacing-minutes-field = Минути за обратното броене (1–180)
+setup-pacing-countdown-of = Обратно броене на { $time }

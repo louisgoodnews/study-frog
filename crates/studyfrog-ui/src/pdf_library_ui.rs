@@ -1,6 +1,7 @@
 //! Adding, listing and renaming PDFs from the library. Pure; works on the state in place.
 
 use crate::effect::Effect;
+use crate::model::ui_language::{label, label_args, label_count_args};
 use crate::pdf_library_types::{LibraryJob, LibraryMsg};
 use crate::pdf_types::PdfEffect;
 use crate::state::{Notice, NoticeKind, State};
@@ -32,11 +33,14 @@ fn start_rename(state: &mut State, path: String) {
 
 /// Shows the new path and how many files that mentioned it were updated, then ends the rename.
 fn renamed(state: &mut State, path: String, n: usize) -> Vec<Effect> {
-    say(
-        state,
-        NoticeKind::Info,
-        format!("Renamed to {path}; {n} files that mentioned it were updated."),
+    let msg = label_count_args(
+        &state.lang,
+        "ui-pdf-library-renamed",
+        "n",
+        n,
+        &[("path", &path)],
     );
+    say(state, NoticeKind::Info, msg);
     state.pdf_library.rename = None;
     state.pdf = state
         .pdf
@@ -54,39 +58,27 @@ pub(crate) fn apply(state: &mut State, msg: LibraryMsg) -> Vec<Effect> {
             Vec::new()
         }
         LibraryMsg::Loaded(Err(e)) => {
-            say(
-                state,
-                NoticeKind::Error,
-                format!("Could not list the PDFs: {e}"),
-            );
+            let msg = label_args(&state.lang, "ui-pdf-library-list-failed", &[("error", &e)]);
+            say(state, NoticeKind::Error, msg);
             Vec::new()
         }
         LibraryMsg::AddTo(folder) if folder.is_empty() => {
-            say(
-                state,
-                NoticeKind::Error,
-                "Open a stack first, then add the PDF to it.".to_owned(),
-            );
+            let msg = label(&state.lang, "ui-pdf-library-need-stack").into_owned();
+            say(state, NoticeKind::Error, msg);
             Vec::new()
         }
         LibraryMsg::AddTo(folder) => {
             vec![Effect::Pdf(PdfEffect::Library(LibraryJob::Add { folder }))]
         }
         LibraryMsg::Added(Ok(Some(path))) => {
-            say(
-                state,
-                NoticeKind::Info,
-                format!("Added {path}. It is indexed in a moment."),
-            );
+            let msg = label_args(&state.lang, "ui-pdf-library-added", &[("path", &path)]);
+            say(state, NoticeKind::Info, msg);
             vec![load()]
         }
         LibraryMsg::Added(Ok(None)) => Vec::new(),
         LibraryMsg::Added(Err(e)) => {
-            say(
-                state,
-                NoticeKind::Error,
-                format!("Could not add the PDF: {e}"),
-            );
+            let msg = label_args(&state.lang, "ui-pdf-library-add-failed", &[("error", &e)]);
+            say(state, NoticeKind::Error, msg);
             Vec::new()
         }
         LibraryMsg::StartRename(path) => {
@@ -110,7 +102,12 @@ pub(crate) fn apply(state: &mut State, msg: LibraryMsg) -> Vec<Effect> {
         },
         LibraryMsg::Renamed(Ok((path, n))) => renamed(state, path, n),
         LibraryMsg::Renamed(Err(e)) => {
-            say(state, NoticeKind::Error, format!("Could not rename: {e}"));
+            let msg = label_args(
+                &state.lang,
+                "ui-pdf-library-rename-failed",
+                &[("error", &e)],
+            );
+            say(state, NoticeKind::Error, msg);
             Vec::new()
         }
     }

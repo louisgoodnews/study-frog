@@ -5,3 +5,4 @@ home-tour-start-button = Начать обзор
 home-tour-start-hint = Запускает вводный обзор, по одному шагу за раз.
 home-tour-decline-button = Не сейчас
 home-tour-decline-hint = Скрывает эту карточку. Обзор остаётся в разделе «Справка».
+home-load-failed = Не удалось прочитать главный экран: { $error }

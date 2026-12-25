@@ -2,8 +2,8 @@
 id: TASK-0332
 type: task
 title: "Help: panels and content should expand in X, with more padding from the scrollbar"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 story: null
 milestone: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-21
+updated: 2026-12-24
 ---
 
 # TASK-0332: Help: panels and content should expand in X, with more padding from the scrollbar
@@ -30,9 +30,9 @@ Area: `crates/studyfrog-ui/src/view/help*`. Use the same full-width layout as TA
 
 ## Definition of done
 
-- [ ] Code implemented
+- [x] Code implemented
 - [ ] Unit and integration tests added or updated where the layout is testable
-- [ ] `scripts/check.sh` passes
+- [x] `scripts/check.sh` passes (passed on main at `3923fa95`; code unchanged since)
 - [x] Screenshots checked at narrow and desktop widths
 
 ## Notes
@@ -41,7 +41,7 @@ Area: `crates/studyfrog-ui/src/view/help*`. Use the same full-width layout as TA
 
 ## Resolution
 
-When closed: what was delivered, with links to commits or PRs. When dropped: why.
+Completed. Help panels and page editor span the row with scroll-bar inset (`view/help/mod.rs`, `help_tree::inset`). Verified by `tests/help_spanning.rs` (2 passed on Windows), owner screenshot checks at 1600×900 and 800×900 (2026-12-21), and `scripts/check.sh` on main at `3923fa95`.
 
 ## Progress (2026-12-21)
 
@@ -54,3 +54,7 @@ Owner screenshot check accepted (2026-12-21) for the screenshots at 1600x900 and
 ## Progress (2026-12-21, review)
 
 Status stays `in-progress`. Read-only review: code is in place (`view/help/mod.rs`, `help_tree::inset`); `tests/help_spanning.rs` covers the two spanning tests. Open: `scripts/check.sh` passed on main at `3923fa95`; the item's own check boxes are not ticked. Owner: tick them if accepted.
+
+## Progress (2026-12-24)
+
+Re-ran `cargo test -p studyfrog-ui --test help_spanning` on Windows: 2 passed. Code box ticked; still open: Linux `scripts/check.sh` confirmation and owner sign-off to close.

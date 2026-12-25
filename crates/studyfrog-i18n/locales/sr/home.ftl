@@ -5,3 +5,4 @@ home-tour-start-button = Покрени обилазак
 home-tour-start-hint = Покреће обилазак за прво покретање, корак по корак.
 home-tour-decline-button = Не сада
 home-tour-decline-hint = Сакрива ову картицу. Обилазак остаје у Помоћи.
+home-load-failed = Није могуће учитати почетни екран: { $error }

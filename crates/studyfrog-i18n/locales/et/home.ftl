@@ -5,3 +5,4 @@ home-tour-start-button = Alusta tutvustust
 home-tour-start-hint = Alustab esmakäivituse tutvustust, ühe sammu kaupa.
 home-tour-decline-button = Mitte praegu
 home-tour-decline-hint = Peidab selle kaardi. Tutvustus jääb jaotisse Abi.
+home-load-failed = Avakuva ei saanud lugeda: { $error }

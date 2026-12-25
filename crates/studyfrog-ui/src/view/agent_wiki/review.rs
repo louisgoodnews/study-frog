@@ -1,9 +1,15 @@
 use super::*;
+use crate::model::ui_language::{LangState, label as tr, label_args as tr_args};
 
 /// Draws the review of an assistant proposal: its summary, the rejected notes, and each change with a checkbox to accept it.
-pub(in super::super) fn review(r: &crate::agent_types::Reviewing, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn review(
+    lang: &LangState,
+    r: &crate::agent_types::Reviewing,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let weak = palette_of(ui).text_weak;
-    kit::section(ui, "Proposal");
+    kit::section(ui, &tr(lang, "ui-agent-wiki-proposal"));
     if !r.proposal.summary.is_empty() {
         ui.label(&r.proposal.summary);
     }
@@ -15,10 +21,12 @@ pub(in super::super) fn review(r: &crate::agent_types::Reviewing, ui: &mut egui:
         crate::view::home_hero::card(ui, |ui| {
             ui.set_width(ui.available_width());
             let mut on = r.accepted.get(i).copied().unwrap_or(false);
-            if ui
-                .checkbox(&mut on, format!("Accept change {}: {title}", i + 1))
-                .changed()
-            {
+            let chk = tr_args(
+                lang,
+                "ui-agent-wiki-accept",
+                &[("n", &(i + 1).to_string()), ("title", &title)],
+            );
+            if ui.checkbox(&mut on, chk).changed() {
                 send(out, AgentMsg::Accept(i, on));
             }
             ui.add(
@@ -32,15 +40,15 @@ pub(in super::super) fn review(r: &crate::agent_types::Reviewing, ui: &mut egui:
         });
     }
     ui.horizontal(|ui| {
-        if kit::primary_button(ui, "Apply accepted changes")
-            .on_hover_text("Applies the changes you accepted.")
+        if kit::primary_button(ui, &tr(lang, "ui-agent-wiki-apply"))
+            .on_hover_text(tr(lang, "ui-agent-wiki-apply-hint").into_owned())
             .clicked()
         {
             send(out, AgentMsg::ApplyProposal);
         }
         if ui
-            .button("Discard proposal")
-            .on_hover_text("Throws away the proposed changes.")
+            .button(tr(lang, "ui-agent-wiki-discard").into_owned())
+            .on_hover_text(tr(lang, "ui-agent-wiki-discard-hint").into_owned())
             .clicked()
         {
             send(out, AgentMsg::Discard);
@@ -53,10 +61,34 @@ pub(in super::super) fn pdf_scope(state: &State, ui: &mut egui::Ui, out: &mut Ve
     let Some((path, first, last)) = &state.agent.pdf_pages else {
         return;
     };
+    let lang = &state.lang;
     ui.horizontal(|ui| {
-        let pages = if first == last { format!("page {}", first + 1) } else { format!("pages {} to {}", first + 1, last + 1) };
-        ui.label(format!("Also reading {path}, {pages}. The cards and questions it proposes keep a link to the page."));
-        if ui.small_button("Stop reading it").on_hover_text("Stops reading the text aloud.").clicked() {
+        let pages = if first == last {
+            tr_args(
+                lang,
+                "ui-agent-wiki-pdf-page",
+                &[("page", &(first + 1).to_string())],
+            )
+        } else {
+            tr_args(
+                lang,
+                "ui-agent-wiki-pdf-pages",
+                &[
+                    ("first", &(first + 1).to_string()),
+                    ("last", &(last + 1).to_string()),
+                ],
+            )
+        };
+        ui.label(tr_args(
+            lang,
+            "ui-agent-wiki-pdf-reading",
+            &[("path", path), ("pages", &pages)],
+        ));
+        if ui
+            .small_button(tr(lang, "ui-agent-wiki-pdf-stop").into_owned())
+            .on_hover_text(tr(lang, "ui-agent-wiki-pdf-stop-hint").into_owned())
+            .clicked()
+        {
             send(out, AgentMsg::ClearPdfPages);
         }
     });
@@ -64,16 +96,21 @@ pub(in super::super) fn pdf_scope(state: &State, ui: &mut egui::Ui, out: &mut Ve
 
 /// Whether the user's help pages are read too, and the way to the help screen.
 pub(in super::super) fn help_scope(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let lang = &state.lang;
     ui.horizontal_wrapped(|ui| {
         let n = state.help.user.len();
         let mut on = state.agent.help_pages;
-        let label = format!("Also read my help pages ({n})");
-        if ui.checkbox(&mut on, label).changed() {
+        let lbl = tr_args(
+            lang,
+            "ui-agent-wiki-help-read",
+            &[("count", &n.to_string())],
+        );
+        if ui.checkbox(&mut on, lbl).changed() {
             send(out, AgentMsg::UseHelpPages(on));
         }
         if ui
-            .link("Open help")
-            .on_hover_text("Opens the help page about this.")
+            .link(tr(lang, "ui-agent-wiki-help-open").into_owned())
+            .on_hover_text(tr(lang, "ui-agent-wiki-help-open-hint").into_owned())
             .clicked()
         {
             out.push(Msg::Vault(MsgVault::Navigate(crate::state::Screen::Help)));

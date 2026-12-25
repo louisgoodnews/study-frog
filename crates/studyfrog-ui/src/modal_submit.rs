@@ -5,6 +5,7 @@ use crate::browse::reload;
 use crate::effect::{Effect, EffectPlanner};
 use crate::modal_apply::with_form;
 use crate::modal_types::{CreateForm, CreateOutcome, Modal, problem};
+use crate::model::ui_language::{label, label_args};
 use crate::state::{Notice, NoticeKind, Screen, Selection, State};
 
 /// Checks the create form and starts its work, or shows why it cannot be made.
@@ -16,8 +17,19 @@ pub(crate) fn submit(state: &mut State) -> Vec<Effect> {
         return Vec::new();
     }
     if let Some(why) = problem(&form) {
+        let key = match why {
+            "The due date must look like 2026-12-31." => Some("ui-modals-create-bad-due-date"),
+            "Give it a title." => Some("ui-modals-create-need-title"),
+            "A card needs a front and a back." => Some("library-browse-card-needs-both"),
+            "A question needs a prompt and a reference answer." => {
+                Some("ui-modals-create-need-question")
+            }
+            "Choose the stack it goes into." => Some("ui-modals-create-need-stack"),
+            _ => None,
+        };
+        let text = key.map_or_else(|| why.to_owned(), |k| label(&state.lang, k).into_owned());
         return with_form(state, |f| CreateForm {
-            error: Some(why.to_owned()),
+            error: Some(text),
             ..f
         });
     }
@@ -66,11 +78,19 @@ pub(crate) fn created(
             let notice = Some(match warnings.first() {
                 Some(w) => Notice {
                     kind: NoticeKind::Error,
-                    text: format!("Created \"{}\", but {w}", created.title),
+                    text: label_args(
+                        &state.lang,
+                        "ui-modals-create-warn",
+                        &[("title", &created.title), ("warning", w)],
+                    ),
                 },
                 None => Notice {
                     kind: NoticeKind::Info,
-                    text: format!("Created \"{}\".", created.title),
+                    text: label_args(
+                        &state.lang,
+                        "ui-modals-create-ok",
+                        &[("title", &created.title)],
+                    ),
                 },
             });
             let text = notice.as_ref().map(|n| n.text.clone());

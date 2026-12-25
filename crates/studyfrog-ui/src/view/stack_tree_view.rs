@@ -6,6 +6,7 @@ use studyfrog_core::civil::{date_from_days, format_date};
 use studyfrog_core::status::status_label;
 use studyfrog_service::stack_summary::SubStack;
 
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::msg::Msg;
 use crate::state::{Selection, State};
 
@@ -15,23 +16,42 @@ fn fold_id(folder: &str) -> Id {
 }
 
 /// Summarises a sub-stack in one line: its status, how many items are done, its due date and its familiarity.
-fn line(sub: &SubStack) -> String {
-    let due = sub.due_day.map_or("no due date".to_owned(), |d| {
-        format!("due {}", format_date(date_from_days(d)))
-    });
-    let fam = sub
-        .percent
-        .map_or("no history".to_owned(), |p| format!("familiarity {p} %"));
-    format!(
-        "{} - {} of {} done - {due} - {fam}",
-        status_label(sub.status),
-        sub.done,
-        sub.total
+fn line(lang: &LangState, sub: &SubStack) -> String {
+    let due = sub.due_day.map_or_else(
+        || label(lang, "ui-items-tree-no-due").into_owned(),
+        |d| {
+            label_args(
+                lang,
+                "ui-items-tree-due",
+                &[("date", &format_date(date_from_days(d)))],
+            )
+        },
+    );
+    let fam = sub.percent.map_or_else(
+        || label(lang, "ui-items-summary-no-history").into_owned(),
+        |p| {
+            label_args(
+                lang,
+                "ui-items-summary-familiarity",
+                &[("percent", &p.to_string())],
+            )
+        },
+    );
+    label_args(
+        lang,
+        "ui-items-tree-line",
+        &[
+            ("status", status_label(sub.status)),
+            ("done", &sub.done.to_string()),
+            ("total", &sub.total.to_string()),
+            ("due", &due),
+            ("familiarity", &fam),
+        ],
     )
 }
 
 /// Draws one row of the stack tree with a fold button when it has children, a link to the sub-stack and its summary.
-fn row(tree: &[SubStack], i: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+fn row(lang: &LangState, tree: &[SubStack], i: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let sub = &tree[i];
     let has_children = tree.get(i + 1).is_some_and(|n| n.depth > sub.depth);
     ui.horizontal(|ui| {
@@ -39,10 +59,20 @@ fn row(tree: &[SubStack], i: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         if has_children {
             let id = fold_id(&sub.folder);
             let open = ui.data(|d| d.get_temp::<bool>(id)).unwrap_or(true);
-            let name = format!("{} {}", if open { "Fold" } else { "Unfold" }, sub.title);
+            let action_key = if open {
+                "ui-items-tree-fold"
+            } else {
+                "ui-items-tree-unfold"
+            };
+            let action = label(lang, action_key);
+            let name = label_args(
+                lang,
+                "ui-items-tree-toggle-a11y",
+                &[("action", &action), ("title", &sub.title)],
+            );
             if ui
                 .small_button(name)
-                .on_hover_text("Shows or hides the sub-stacks of this stack.")
+                .on_hover_text(label(lang, "ui-items-tree-toggle-hint"))
                 .clicked()
             {
                 ui.data_mut(|d| d.insert_temp(id, !open));
@@ -50,19 +80,20 @@ fn row(tree: &[SubStack], i: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         }
         if ui
             .link(&sub.title)
-            .on_hover_text("Opens this sub-stack.")
+            .on_hover_text(label(lang, "ui-items-open-substack-hint"))
             .clicked()
         {
             out.push(Msg::Browse(MsgBrowse::Select(Selection::Stack(
                 sub.folder.clone(),
             ))));
         }
-        ui.weak(line(sub));
+        ui.weak(line(lang, sub));
     });
 }
 
 /// The tab.
 pub fn draw(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let lang = &state.lang;
     let held = state
         .library
         .stack_view
@@ -70,11 +101,11 @@ pub fn draw(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
         .as_ref()
         .filter(|(f, _, _)| f == folder);
     let Some((_, _, s)) = held else {
-        ui.label("Reading the sub-stacks…");
+        ui.label(label(lang, "ui-items-tree-loading"));
         return;
     };
     if s.tree.is_empty() {
-        ui.weak("No stacks inside this one. Create one with New item and choose Stack.");
+        ui.weak(label(lang, "ui-items-tree-empty"));
         return;
     }
     let mut hidden_below: Option<usize> = None;
@@ -84,7 +115,7 @@ pub fn draw(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
             continue;
         }
         hidden_below = None;
-        row(&s.tree, i, ui, out);
+        row(lang, &s.tree, i, ui, out);
         let id = fold_id(&s.tree[i].folder);
         if !ui.data(|d| d.get_temp::<bool>(id)).unwrap_or(true) {
             hidden_below = Some(depth);

@@ -5,6 +5,7 @@ use studyfrog_service::library_rows::LibraryItem;
 
 use crate::library_bulk::BulkMsg;
 use crate::library_ui::LibraryMsg;
+use crate::model::ui_language::{label, label_args};
 use crate::msg::Msg;
 use crate::state::State;
 
@@ -22,7 +23,8 @@ fn tick(ui: &mut egui::Ui, on: bool, name: String) -> Option<bool> {
 pub(super) fn select_all_box(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let lib = &state.library;
     let all = !lib.shown.is_empty() && lib.selected.len() >= lib.shown.len();
-    if let Some(on) = tick(ui, all, "Select all rows".to_owned()) {
+    let name = label(&state.lang, "library-table-select-all-a11y").into_owned();
+    if let Some(on) = tick(ui, all, name) {
         send(out, LibraryMsg::Bulk(BulkMsg::SelectAll(on)));
     }
 }
@@ -30,7 +32,12 @@ pub(super) fn select_all_box(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg
 /// The check box of one row, which selects or clears that item.
 pub(super) fn row_box(state: &State, item: &LibraryItem, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let on = state.library.selected.contains(&item.uid);
-    if let Some(v) = tick(ui, on, format!("Select {}", item.row.title)) {
+    let name = label_args(
+        &state.lang,
+        "library-table-select-row-a11y",
+        &[("title", &item.row.title)],
+    );
+    if let Some(v) = tick(ui, on, name) {
         send(out, LibraryMsg::Bulk(BulkMsg::Select(item.uid, v)));
     }
 }

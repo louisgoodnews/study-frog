@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{LangState, label_args};
 
 /// Draws one day cell of the month grid with its sessions and planned reviews for the scope, and returns its rectangle and any reviews dropped onto it.
 pub(in super::super) fn day_cell(
@@ -58,7 +59,7 @@ pub(in super::super) fn day_cell(
         crate::typo::font(ui, crate::typo::Tier::Label),
         ink,
     );
-    let used = chips(&painter, rect, &entries, &pal);
+    let used = chips(&painter, rect, &entries, &pal, &state.lang);
     let reviews = calendar_reviews::day_chips(state, day, (rect, used), scope, (ui, out));
     let due = homework_marks::due_for(p, day, scope);
     let tip = match p.homework_now {
@@ -86,6 +87,7 @@ pub(in super::super) fn chips(
     rect: Rect,
     entries: &[(&Occurrence, &Session)],
     pal: &Palette,
+    lang: &LangState,
 ) -> usize {
     for (i, (_, s)) in entries.iter().take(CHIPS).enumerate() {
         let top = rect.top() + 24.0 + i as f32 * 17.0;
@@ -108,7 +110,8 @@ pub(in super::super) fn chips(
         );
     }
     if entries.len() > CHIPS {
-        let more = format!("+{} more", entries.len() - CHIPS);
+        let count = (entries.len() - CHIPS).to_string();
+        let more = label_args(lang, "calendar-grid-more", &[("count", &count)]);
         painter.text(
             rect.right_bottom() - vec2(6.0, 3.0),
             Align2::RIGHT_BOTTOM,

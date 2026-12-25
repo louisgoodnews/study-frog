@@ -10,8 +10,10 @@ use studyfrog_core::run::{RunMode, RunState};
 use studyfrog_core::uid::Uid;
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::run_state::RunView;
 use crate::state::{Notice, NoticeKind, State};
+use crate::view::help::{tr, tr_args};
 
 /// What the window knows about the exam on screen.
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -86,11 +88,18 @@ pub fn grade_when_ready(run: &mut RunView) -> Option<Effect> {
 
 /// The result as one line, for the diary note.
 pub fn result_line(r: &ExamResult) -> String {
-    let passed = if r.passed { "passed" } else { "not passed" };
-    format!(
-        "Exam: {:.1} % ({}), {passed}",
-        r.percent,
-        grade_badge(r.grade)
+    let passed = tr(if r.passed {
+        "reports-runs-passed"
+    } else {
+        "reports-runs-not-passed"
+    });
+    tr_args(
+        "games-exam-result-line",
+        &[
+            ("percent", &format!("{:.1}", r.percent)),
+            ("grade", &grade_badge(r.grade)),
+            ("passed", &passed),
+        ],
     )
 }
 
@@ -118,7 +127,7 @@ pub fn update(state: &mut State, msg: ExamMsg) -> Vec<Effect> {
             run.exam.error = Some(e.clone());
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Could not grade the exam: {e}"),
+                text: label_args(&state.lang, "games-exam-grade-failed", &[("error", &e)]),
             });
             Vec::new()
         }

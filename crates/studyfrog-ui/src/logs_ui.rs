@@ -2,6 +2,7 @@
 //! system's file manager, and say so, or why not. Pure.
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::notify::NotifyEffect;
 use crate::state::{Notice, NoticeKind, State};
 
@@ -20,10 +21,17 @@ pub fn update(state: &mut State, msg: LogsMsg) -> Vec<Effect> {
         LogsMsg::Open => vec![Effect::Notifications(NotifyEffect::OpenLogs)],
         LogsMsg::Opened(result) => {
             let (kind, text) = match result {
-                Ok(dir) => (NoticeKind::Info, format!("Opened the logs folder {dir}.")),
+                Ok(dir) => (
+                    NoticeKind::Info,
+                    label_args(&state.lang, "ui-settings-logs-opened", &[("dir", &dir)]),
+                ),
                 Err(e) => (
                     NoticeKind::Error,
-                    format!("Could not open the logs folder: {e}"),
+                    label_args(
+                        &state.lang,
+                        "ui-settings-logs-open-failed",
+                        &[("error", &e)],
+                    ),
                 ),
             };
             state.notice = Some(Notice { kind, text });

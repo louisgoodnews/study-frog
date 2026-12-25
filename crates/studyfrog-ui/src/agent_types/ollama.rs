@@ -17,6 +17,13 @@ use crate::state::State;
 /// The name of the connection the setup saves the local model under.
 pub const LOCAL_NAME: &str = "Local model (Ollama)";
 
+/// Localized display label for the local Ollama connection.
+pub fn local_display_name(
+    lang: &crate::model::ui_language::LangState,
+) -> std::borrow::Cow<'_, str> {
+    crate::model::ui_language::label(lang, "ui-agent-local-model-name")
+}
+
 /// What one check found: the audit, the service, the ranked suggestions and the guide.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Snapshot {

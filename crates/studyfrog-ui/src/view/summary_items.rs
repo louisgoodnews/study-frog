@@ -10,6 +10,7 @@ use crate::review::ReviewRow;
 use crate::run_state::RunView;
 use crate::theme::palette_of;
 use crate::view::kit;
+use crate::view::reports::i18n::{text, text_args};
 use crate::view::run_card::hint::{changed_note, saved_rating};
 use crate::view::summary::{mark_name, rating_name, rating_text, verdict_label};
 
@@ -27,19 +28,41 @@ pub fn card(
         ui.set_width(ui.available_width());
         ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
         ui.label(RichText::new(&row.title).strong());
-        if let Some(text) = super::run_card::hint::review_line(run, lang, row.item, row.rated) {
-            ui.label(RichText::new(text).strong());
+        if let Some(note) = super::run_card::hint::review_line(run, lang, row.item, row.rated) {
+            ui.label(RichText::new(note).strong());
         }
         ui.horizontal_wrapped(|ui| {
-            ui.label(format!("Previous rating: {}", rating_text(row.previous)));
-            ui.label(format!("Your mark: {}", mark_name(row.marked)));
-            ui.label(format!("Your rating: {}", rating_text(row.rated)));
+            ui.label(text_args(
+                lang,
+                "summary-item-prev-rating",
+                &[("rating", rating_text(row.previous))],
+            ));
+            let mark = mark_name(row.marked);
+            ui.label(text_args(
+                lang,
+                "summary-item-your-mark",
+                &[("mark", &mark)],
+            ));
+            ui.label(text_args(
+                lang,
+                "summary-item-your-rating",
+                &[("rating", rating_text(row.rated))],
+            ));
             if row.suggestion.is_none() {
-                ui.label(format!("Suggested rating: {}", rating_text(row.rated)));
+                ui.label(text_args(
+                    lang,
+                    "summary-item-suggested-rating",
+                    &[("rating", rating_text(row.rated))],
+                ));
                 if let Some((words, tenths)) = row.reading {
-                    ui.weak(format!(
-                        "{words} words in {:.1} s",
-                        f64::from(tenths) / 10.0
+                    let (w, sec) = (
+                        words.to_string(),
+                        format!("{:.1}", f64::from(tenths) / 10.0),
+                    );
+                    ui.weak(text_args(
+                        lang,
+                        "summary-item-reading",
+                        &[("words", &w), ("seconds", &sec)],
                     ));
                 }
             }
@@ -51,7 +74,12 @@ pub fn card(
         if let (Some(s), Some(rated)) = (row.suggestion, row.rated) {
             ui.add_space(4.0);
             ui.label(
-                RichText::new(format!("Suggested rating: {}", rating_name(s.rating))).strong(),
+                RichText::new(text_args(
+                    lang,
+                    "summary-item-suggested-rating",
+                    &[("rating", rating_name(s.rating))],
+                ))
+                .strong(),
             );
             suggestion(run, row, (s, rated, updates), lang, ui, out);
         }
@@ -70,33 +98,42 @@ fn suggestion(
     if let Some(note) = changed_note(run, lang, row.item) {
         ui.weak(note);
     }
-    ui.label(match s.reason {
-        Reason::KnownAndFast => "This item was rather easy for you.",
-        Reason::NewAndFast => "This new item went by very fast: it may be harder than it looked.",
-        Reason::Slow => "This took you a long time to read: it may be harder than you rated it.",
-        Reason::MarkedDifficult => {
-            "You marked this item difficult, so it may be harder than you rated it."
-        }
-        Reason::MarkedEasy => "You marked this item easy, and it was rather easy for you.",
-    });
+    let reason_key = match s.reason {
+        Reason::KnownAndFast => "summary-reason-known-fast",
+        Reason::NewAndFast => "summary-reason-new-fast",
+        Reason::Slow => "summary-reason-slow",
+        Reason::MarkedDifficult => "summary-reason-marked-difficult",
+        Reason::MarkedEasy => "summary-reason-marked-easy",
+    };
+    ui.label(text(lang, reason_key));
     if let Some((words, tenths)) = row.reading {
-        ui.weak(format!(
-            "{words} words in {:.1} s",
-            f64::from(tenths) / 10.0
+        let (w, sec) = (
+            words.to_string(),
+            format!("{:.1}", f64::from(tenths) / 10.0),
+        );
+        ui.weak(text_args(
+            lang,
+            "summary-item-reading",
+            &[("words", &w), ("seconds", &sec)],
         ));
     }
     if !updates {
         return;
     }
+    let rating = rating_name(s.rating);
     if run.applied.contains(&row.item) {
-        ui.label(format!("Changed to {}.", rating_name(s.rating)));
+        ui.label(text_args(
+            lang,
+            "summary-item-changed-to",
+            &[("rating", rating)],
+        ));
     } else if ui
-        .button(format!(
-            "Change the rating of {} to {}",
-            row.title,
-            rating_name(s.rating)
+        .button(text_args(
+            lang,
+            "summary-item-change-button",
+            &[("title", &row.title), ("rating", rating)],
         ))
-        .on_hover_text("Changes the rating of this item.")
+        .on_hover_text(text(lang, "summary-item-change-hint"))
         .clicked()
     {
         out.push(Msg::Rehearsal(MsgRehearsal::ApplySuggestion {

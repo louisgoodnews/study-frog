@@ -10,6 +10,7 @@ use studyfrog_calendar::homework::HomeworkItem;
 use studyfrog_calendar::homework_query::{planner_order, tab_filter};
 use studyfrog_core::civil::LocalTime;
 
+use crate::model::ui_language::label;
 use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
@@ -33,7 +34,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     homework_header::headline(state, clock, ui);
     ui.add_space(8.0);
     let Some(now) = clock else {
-        ui.label("Loading homework…");
+        ui.label(label(&state.lang, "calendar-homework-loading"));
         return;
     };
     let pal = palette_of(ui);
@@ -91,7 +92,7 @@ fn list(
     if items.is_empty() {
         home_hero::card_filling(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.label("Nothing here yet.");
+            ui.label(label(&state.lang, "calendar-homework-empty"));
         });
         return;
     }

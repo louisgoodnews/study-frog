@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Die benötigte Zeit wird angezeigt. Der Durchgang l
 setup-pacing-countdown-note = Der Durchgang endet von selbst, wenn die Zeit abläuft; das gerade angezeigte Element gilt dann als nicht beantwortet.
 setup-pacing-minutes = { $minutes } Minuten
 setup-pacing-minutes-field = Countdown-Minuten (1–180)
+setup-pacing-countdown-of = Countdown von { $time }

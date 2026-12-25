@@ -97,3 +97,4 @@ setup-pacing-count-up-note = ব্যবহৃত সময় দেখান�
 setup-pacing-countdown-note = সময় শেষ হলে পর্ব নিজে থেকেই শেষ হয়; তখন স্ক্রিনের আইটেমটি উত্তরহীন হিসেবে গণ্য হয়।
 setup-pacing-minutes = { $minutes } মিনিট
 setup-pacing-minutes-field = কাউন্টডাউনের মিনিট (1-180)
+setup-pacing-countdown-of = { $time } এর কাউন্টডাউন

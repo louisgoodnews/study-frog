@@ -7,6 +7,7 @@
 use crate::edit_form::apply_form;
 use crate::editor::is_dirty;
 use crate::effect::{Effect, EffectEditor};
+use crate::model::ui_language::label_args;
 use crate::state::{Notice, NoticeKind, State};
 use studyfrog_service::document::Saved;
 
@@ -123,7 +124,12 @@ pub fn saved(state: &mut State, result: Result<Saved, String>) -> Vec<Effect> {
             e.dirty_since = (!e.conflict).then_some(now);
             e.after = None;
             e.fail = Some(reason.clone());
-            notice_in_place(state, NoticeKind::Error, format!("Not saved: {reason}"));
+            let text = label_args(
+                &state.lang,
+                "ui-editor-status-not-saved",
+                &[("error", &reason)],
+            );
+            notice_in_place(state, NoticeKind::Error, text);
             Vec::new()
         }
     }

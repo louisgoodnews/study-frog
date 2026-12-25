@@ -1,4 +1,9 @@
 use super::*;
+use crate::model::ui_language::{label as lang_label, label_args as lang_label_args};
+
+#[path = "titles.rs"]
+mod titles;
+pub use titles::{localized_screen_title, screen_title, screen_title_key};
 
 /// Most places kept; the oldest go first.
 pub const MAX: usize = 50;
@@ -40,34 +45,6 @@ pub enum HistoryMsg {
     Go(usize),
 }
 
-/// The name of a screen as the sidebar and the history show it.
-pub fn screen_title(screen: Screen) -> &'static str {
-    match screen {
-        Screen::Welcome => "Vault chooser",
-        Screen::Home => "Home",
-        Screen::Folders => "Folders",
-        Screen::Agent => "Assistant",
-        Screen::Library => "Library",
-        Screen::Rehearse => "Rehearse",
-        Screen::Settings => "Settings",
-        Screen::Editor => "Item",
-        Screen::Graph => "Graph",
-        Screen::Calendar => "Calendar",
-        Screen::Board => "Board",
-        Screen::Achievements => "Achievements",
-        Screen::Reports => "Reports",
-        Screen::Diary => "Diary",
-        Screen::Homework => "Homework",
-        Screen::Prompts => "Prompts",
-        Screen::Console => "Console",
-        Screen::Pdf => "PDF",
-        Screen::Help => "Help",
-        Screen::Canvas => "Canvas",
-        Screen::Match => "Match",
-        Screen::Classroom => "Classroom",
-    }
-}
-
 /// Where the user is now, if it is somewhere that can be returned to.
 pub fn place_of(state: &State) -> Option<Place> {
     match state.screen {
@@ -83,19 +60,22 @@ pub fn place_of(state: &State) -> Option<Place> {
 
 /// The words for a place in the list.
 pub fn label(state: &State, place: &Place) -> String {
+    let lang = &state.lang;
     match place {
-        Place::Screen(s) => screen_title(*s).to_owned(),
+        Place::Screen(s) => localized_screen_title(lang, *s).into_owned(),
         Place::Stack(folder) => {
             let title = state
                 .vault
                 .as_ref()
                 .and_then(|v| v.overview.stacks.iter().find(|s| &s.folder == folder))
                 .map_or(folder.as_str(), |s| s.title.as_str());
-            format!("Stack: {title}")
+            lang_label_args(lang, "ui-agent-wiki-stack", &[("title", title)])
         }
         Place::Item(uid) => {
             let known = state.history.titles.iter().rev().find(|(u, _)| u == uid);
-            format!("Item: {}", known.map_or("(untitled)", |(_, t)| t.as_str()))
+            let untitled = lang_label(lang, "ui-misc-untitled");
+            let title = known.map_or(untitled.as_ref(), |(_, t)| t.as_str());
+            lang_label_args(lang, "ui-pdf-export-target-item", &[("title", title)])
         }
     }
 }

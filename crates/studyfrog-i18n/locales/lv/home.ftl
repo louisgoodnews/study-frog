@@ -5,3 +5,4 @@ home-tour-start-button = Sākt ekskursiju
 home-tour-start-hint = Sāk pirmās palaišanas ekskursiju pa vienam solim.
 home-tour-decline-button = Ne tagad
 home-tour-decline-hint = Paslēpj šo kartīti. Ekskursija paliek sadaļā Palīdzība.
+home-load-failed = Nevarēja nolasīt sākuma ekrānu: { $error }

@@ -5,3 +5,4 @@ home-tour-start-button = Rozpocznij oprowadzenie
 home-tour-start-hint = Uruchamia oprowadzenie dla pierwszego uruchomienia, krok po kroku.
 home-tour-decline-button = Nie teraz
 home-tour-decline-hint = Ukrywa tę kartę. Oprowadzenie pozostaje dostępne w Pomocy.
+home-load-failed = Nie udało się odczytać ekranu startowego: { $error }

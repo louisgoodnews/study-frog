@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label_args;
 
 /// Layout steps per drawn frame while the graph is still moving.
 pub const STEPS_PER_FRAME: u32 = 2;
@@ -42,7 +43,11 @@ pub struct GraphState {
 }
 
 /// Builds the graph view state from a link graph, seeding its layout and keeping the section and view of the previous state.
-pub(in super::super) fn graph_state(graph: LinkGraph, seed: u64, previous: Option<&GraphState>) -> GraphState {
+pub(in super::super) fn graph_state(
+    graph: LinkGraph,
+    seed: u64,
+    previous: Option<&GraphState>,
+) -> GraphState {
     let params = params_default();
     let n = graph.nodes.len();
     let mut layout = layout_new(n, seed, &params);
@@ -113,7 +118,8 @@ pub fn apply(state: &mut State, msg: MsgGraph) -> Vec<Effect> {
             }
         }
         MsgGraph::GraphLoaded(Err(e)) => {
-            error_notice(state, format!("Could not load the graph: {e}"))
+            let text = label_args(&state.lang, "ui-editor-graph-load-failed", &[("error", &e)]);
+            error_notice(state, text);
         }
         MsgGraph::GraphFrame { width, height } => frame(state, width, height),
         MsgGraph::GraphPan(dx, dy) => with_graph(state, |g| pan(g, dx, dy)),

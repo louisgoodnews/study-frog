@@ -6,6 +6,7 @@ use eframe::egui::{self, RichText};
 use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
+use crate::view::help::{tr_lang, tr_lang_args};
 use crate::view::popup::close;
 use crate::view::{gradient_panel, home_hero, kit};
 
@@ -47,16 +48,20 @@ pub fn vault_label(path: &str, recent: &[String]) -> String {
 /// Draw the overhauled vault switcher menu.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
+    let lang = &state.lang;
     gradient_panel::panel(ui, 38.0, |ui, s| {
         ui.horizontal(|ui| {
-            ui.label(RichText::new("Vaults").strong().color(s.gradient_text));
+            ui.label(
+                RichText::new(tr_lang(lang, "ui-misc-vault-title"))
+                    .strong()
+                    .color(s.gradient_text),
+            );
             let count = state.app.recent.len();
             if count > 0 {
-                ui.label(
-                    RichText::new(format!("{count} recent"))
-                        .small()
-                        .color(s.gradient_text),
-                );
+                let count_str = count.to_string();
+                let recent =
+                    tr_lang_args(lang, "ui-misc-vault-recent-count", &[("count", &count_str)]);
+                ui.label(RichText::new(recent).small().color(s.gradient_text));
             }
         });
     });
@@ -66,7 +71,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         home_hero::card(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.horizontal(|ui| {
-                kit::pill(ui, "Active", p.accent);
+                kit::pill(ui, &tr_lang(lang, "ui-misc-vault-active"), p.accent);
                 if let Some(&parent) = segments(&v.root).iter().rev().nth(1) {
                     ui.weak(parent);
                 }
@@ -87,7 +92,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .collect();
 
     if !others.is_empty() {
-        ui.weak("Recent vaults");
+        ui.weak(tr_lang(lang, "ui-misc-vault-recent"));
         ui.add_space(2.0);
         for path in others {
             let label = vault_label(path, &state.app.recent);
@@ -105,11 +110,11 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.add_space(4.0);
 
     let width = ui.available_width();
-    let open_other =
-        egui::Button::selectable(false, "Open another vault…").min_size(egui::vec2(width, 28.0));
+    let open_other = egui::Button::selectable(false, tr_lang(lang, "ui-misc-vault-open-other"))
+        .min_size(egui::vec2(width, 28.0));
     if ui
         .add(open_other)
-        .on_hover_text("Pick a vault folder to open it.")
+        .on_hover_text(tr_lang(lang, "ui-misc-vault-open-other-hint"))
         .clicked()
     {
         out.push(Msg::Vault(MsgVault::CloseVault));
@@ -118,10 +123,12 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
     if ui
         .add(
-            egui::Button::new(RichText::new("Choose folder…").color(p.accent))
-                .min_size(egui::vec2(width, 28.0)),
+            egui::Button::new(
+                RichText::new(tr_lang(lang, "ui-misc-vault-choose-folder")).color(p.accent),
+            )
+            .min_size(egui::vec2(width, 28.0)),
         )
-        .on_hover_text("Opens a dialog to pick a folder.")
+        .on_hover_text(tr_lang(lang, "ui-misc-vault-choose-folder-hint"))
         .clicked()
     {
         out.push(Msg::Vault(MsgVault::BrowseVaultClicked));

@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// How many days ahead the calendar sidebar lists upcoming occurrences.
 pub(in super::super) const UPCOMING_DAYS: i64 = 14;
@@ -20,10 +21,21 @@ pub(in super::super) fn stack_title(state: &State, uid: Option<Uid>) -> Option<S
 }
 
 /// The sessions of the chosen day, the add button, the planned reviews and the list of what is coming up.
-pub(in super::super) fn side(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn side(
+    state: &State,
+    scope: Option<Uid>,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let p = &state.planner;
+    let lang = &state.lang;
+    let sessions_on = label_args(
+        lang,
+        "calendar-side-sessions-on",
+        &[("date", &format_date(p.selected))],
+    );
     ui.label(
-        RichText::new(format!("Sessions on {}", format_date(p.selected)))
+        RichText::new(sessions_on)
             .size(crate::typo::size(ui, crate::typo::Tier::Heading))
             .strong(),
     );
@@ -41,7 +53,7 @@ pub(in super::super) fn side(state: &State, scope: Option<Uid>, ui: &mut egui::U
         })
         .collect();
     if day.is_empty() {
-        ui.weak("Nothing planned for this day.");
+        ui.weak(label(lang, "calendar-side-nothing-day"));
     }
     for o in day {
         if let Some(s) = p.sessions.iter().find(|s| s.id == o.session) {
@@ -49,20 +61,20 @@ pub(in super::super) fn side(state: &State, scope: Option<Uid>, ui: &mut egui::U
         }
     }
     ui.add_space(8.0);
-    if kit::primary_button(ui, "Add to calendar")
-        .on_hover_text("Adds this to the calendar.")
+    if kit::primary_button(ui, &label(lang, "calendar-side-add"))
+        .on_hover_text(label(lang, "calendar-side-add-hint"))
         .clicked()
     {
         plan(out, PlanMsg::New);
     }
     ui.add_space(14.0);
-    kit::section(ui, "Exam Scheduler");
+    kit::section(ui, &label(lang, "calendar-side-exam-scheduler"));
     super::super::exam_scheduler::side_section(state, ui, out);
     ui.add_space(14.0);
-    kit::section(ui, "Planned reviews");
+    kit::section(ui, &label(lang, "calendar-side-planned-reviews"));
     super::super::calendar_reviews::side_section(state, scope, ui, out);
     ui.add_space(14.0);
-    kit::section(ui, "Coming up");
+    kit::section(ui, &label(lang, "calendar-side-coming-up"));
     upcoming(state, scope, ui);
 }
 
@@ -82,7 +94,7 @@ pub(in super::super) fn upcoming(state: &State, scope: Option<Uid>, ui: &mut egu
         })
         .collect();
     if list.is_empty() {
-        ui.weak("Nothing in the next two weeks.");
+        ui.weak(label(&state.lang, "calendar-side-nothing-upcoming"));
     }
     for o in list.iter().take(12) {
         let Some(s) = p.sessions.iter().find(|s| s.id == o.session) else {

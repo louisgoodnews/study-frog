@@ -35,7 +35,7 @@ fn a_confirmed_crop_is_sent_as_a_picture_edit_and_ends_the_mode() {
             EditOp::Crop(rect())
         ))]
     );
-    assert!(m.state.crop.is_none());
+    assert!(m.state.picture_edit.crop.is_none());
 }
 
 #[test]
@@ -43,7 +43,7 @@ fn confirm_without_a_rectangle_sends_nothing_and_keeps_the_mode() {
     let mut m = started();
     let fx = apply(&mut m, Msg::Import(MsgImport::CropConfirm));
     assert!(fx.is_empty());
-    assert!(m.state.crop.is_some());
+    assert!(m.state.picture_edit.crop.is_some());
 }
 
 #[test]
@@ -60,5 +60,5 @@ fn cancel_ends_the_mode_and_sends_nothing() {
     apply(&mut m, Msg::Import(MsgImport::CropSet(Some(rect()))));
     let fx = apply(&mut m, Msg::Import(MsgImport::CropCancel));
     assert!(fx.is_empty());
-    assert!(m.state.crop.is_none());
+    assert!(m.state.picture_edit.crop.is_none());
 }

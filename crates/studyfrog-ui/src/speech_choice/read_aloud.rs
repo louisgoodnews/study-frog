@@ -5,9 +5,11 @@
 use std::cell::RefCell;
 
 use studyfrog_speech::playback::{self, Output};
-use studyfrog_speech::read_state::{ReadCommand, ReadEvent, ReadState, next};
+use studyfrog_speech::read_fault::ReadFault;
+use studyfrog_speech::read_state::{ReadCommand, ReadEvent, ReadFailure, ReadState, next};
 
 use crate::effect::Effect;
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::run_state::AnswerEffect;
 use crate::state::State;
 
@@ -22,6 +24,7 @@ pub fn update(state: &mut State, event: ReadEvent) -> Vec<Effect> {
     if matches!(event, ReadEvent::Start { .. }) && super::notice::needed(&state.app) {
         return Vec::new();
     }
+    let event = localise(&state.lang, event);
     let Some(run) = state.rehearse.run.as_mut() else {
         return Vec::new();
     };
@@ -33,7 +36,7 @@ pub fn update(state: &mut State, event: ReadEvent) -> Vec<Effect> {
             effects.push(Effect::Answer(AnswerEffect::ReadAloud(text)));
         }
         Some(ReadCommand::Play(clip)) => {
-            if let Err(message) = with_output(|out| playback::play(out, &clip)) {
+            if let Err(message) = with_output(&state.lang, |out| playback::play(out, &clip)) {
                 run.read = ReadState::Failed(message);
             }
         }
@@ -49,18 +52,39 @@ pub fn is_finished() -> bool {
     OUTPUT.with(|cell| cell.borrow().as_ref().is_some_and(playback::is_idle))
 }
 
+/// Turns a synthesis fault into its message in the interface language. Keeps the English fallback when no catalogue is built.
+fn localise(lang: &LangState, event: ReadEvent) -> ReadEvent {
+    match event {
+        ReadEvent::Synthesised(Err(ReadFailure::Fault(fault))) => {
+            ReadEvent::Synthesised(Err(ReadFailure::Other(fault_text(lang, fault))))
+        }
+        other => other,
+    }
+}
+
+/// Formats `fault` in the interface language, or returns its English text when no catalogue is built.
+fn fault_text(lang: &LangState, fault: ReadFault) -> String {
+    if lang.catalogue.is_none() {
+        return fault.english;
+    }
+    let pairs: Vec<(&str, &str)> = fault.args.iter().map(|(k, v)| (*k, v.as_str())).collect();
+    label_args(lang, fault.key, &pairs)
+}
+
 /// Runs `f` on the output, opening the default audio device the first time. Fails with a message when there is none.
-fn with_output<R>(f: impl FnOnce(&Output) -> R) -> Result<R, String> {
+fn with_output<R>(lang: &LangState, f: impl FnOnce(&Output) -> R) -> Result<R, String> {
     OUTPUT.with(|cell| {
         let mut slot = cell.borrow_mut();
         if slot.is_none() {
-            let opened = playback::open_default()
-                .map_err(|e| format!("No audio output is available ({e:?})."))?;
+            let opened = playback::open_default().map_err(|e| {
+                let err = format!("{e:?}");
+                label_args(lang, "speech-read-no-audio-error", &[("error", &err)])
+            })?;
             *slot = Some(opened);
         }
         slot.as_ref()
             .map(f)
-            .ok_or_else(|| "No audio output is available.".to_owned())
+            .ok_or_else(|| label(lang, "speech-read-no-audio").into_owned())
     })
 }
 

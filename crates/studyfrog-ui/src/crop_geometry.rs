@@ -12,6 +12,9 @@ mod tests;
 /// cropped to its full size on that side.
 pub const MIN_SIDE_PX: u32 = 8;
 
+/// Step size in picture pixels for keyboard arrow nudges and resizes.
+pub const NUDGE_STEP_PX: i32 = 8;
+
 /// A crop being made on a picture: its vault path and the rectangle the last drag gave. `rect` is `None`
 /// until a drag gives one large enough.
 #[derive(Debug, Clone, PartialEq)]
@@ -63,4 +66,41 @@ pub fn box_to_screen(rect: CropBox, shown: Rect, pixels: [u32; 2]) -> Option<Rec
         min,
         vec2(rect.w as f32 * sx, rect.h as f32 * sy),
     ))
+}
+
+/// Centered 50% crop box used when keyboard nudging begins without an existing rectangle.
+pub fn default_box(pixels: [u32; 2]) -> Option<CropBox> {
+    if pixels[0] == 0 || pixels[1] == 0 {
+        return None;
+    }
+    let min_w = MIN_SIDE_PX.min(pixels[0]).max(1);
+    let min_h = MIN_SIDE_PX.min(pixels[1]).max(1);
+    let w = (pixels[0] / 2).max(min_w).min(pixels[0]);
+    let h = (pixels[1] / 2).max(min_h).min(pixels[1]);
+    Some(CropBox {
+        x: (pixels[0] - w) / 2,
+        y: (pixels[1] - h) / 2,
+        w,
+        h,
+    })
+}
+
+/// Moves `rect` by `(dx, dy)` pixels while keeping it inside `pixels`.
+pub fn nudge_box(rect: CropBox, dx: i32, dy: i32, pixels: [u32; 2]) -> CropBox {
+    let max_x = pixels[0].saturating_sub(rect.w) as i64;
+    let max_y = pixels[1].saturating_sub(rect.h) as i64;
+    let x = (i64::from(rect.x) + i64::from(dx)).clamp(0, max_x) as u32;
+    let y = (i64::from(rect.y) + i64::from(dy)).clamp(0, max_y) as u32;
+    CropBox { x, y, ..rect }
+}
+
+/// Resizes the right/bottom edges of `rect` by `(dw, dh)` pixels while respecting minimum and picture bounds.
+pub fn resize_box(rect: CropBox, dw: i32, dh: i32, pixels: [u32; 2]) -> CropBox {
+    let min_w = MIN_SIDE_PX.min(pixels[0]).max(1) as i64;
+    let min_h = MIN_SIDE_PX.min(pixels[1]).max(1) as i64;
+    let max_w = pixels[0].saturating_sub(rect.x) as i64;
+    let max_h = pixels[1].saturating_sub(rect.y) as i64;
+    let w = (i64::from(rect.w) + i64::from(dw)).clamp(min_w, max_w.max(min_w)) as u32;
+    let h = (i64::from(rect.h) + i64::from(dh)).clamp(min_h, max_h.max(min_h)) as u32;
+    CropBox { w, h, ..rect }
 }

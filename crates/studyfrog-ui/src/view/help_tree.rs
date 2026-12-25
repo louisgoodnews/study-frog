@@ -6,10 +6,12 @@ use studyfrog_service::help::{PAGES, PageRef, SECTIONS, title_of, user_title};
 use crate::console_ui::ConsoleMsg;
 use crate::help_types::HelpMsg;
 use crate::help_ui::current;
+use crate::model::ui_language::LangState;
 use crate::msg::{Msg, MsgVault};
 use crate::script_studio::wiki_panel::WikiMsg;
 use crate::state::{Screen, State};
 use crate::theme_space::rhythm_of;
+use crate::view::help::tr_lang;
 use crate::view::{home_hero, kit};
 
 /// Pushes a help message onto the output.
@@ -18,12 +20,19 @@ fn send(out: &mut Vec<Msg>, m: HelpMsg) {
 }
 
 /// Draws a selectable button for a help page, highlighted when it is open, and sends the open message when clicked.
-fn entry(ui: &mut egui::Ui, open: bool, title: &str, page: PageRef, out: &mut Vec<Msg>) {
+fn entry(
+    lang: &LangState,
+    ui: &mut egui::Ui,
+    open: bool,
+    title: &str,
+    page: PageRef,
+    out: &mut Vec<Msg>,
+) {
     let width = ui.available_width();
     let button = egui::Button::selectable(open, title).min_size(egui::vec2(width, 24.0));
     if ui
         .add(button)
-        .on_hover_text("Opens this help page.")
+        .on_hover_text(tr_lang(lang, "ui-misc-help-open-hint"))
         .clicked()
     {
         send(out, HelpMsg::Open(page));
@@ -48,7 +57,14 @@ pub(super) fn tree(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             kit::caption(ui, name);
             for p in PAGES.iter().filter(|p| p.section == section) {
                 let page = PageRef::Supplied(p.id.to_owned());
-                entry(ui, shown == page, title_of(p.text, p.id), page, out);
+                entry(
+                    &state.lang,
+                    ui,
+                    shown == page,
+                    title_of(p.text, p.id),
+                    page,
+                    out,
+                );
             }
         });
         ui.add_space(6.0);
@@ -60,12 +76,13 @@ pub(super) fn tree(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// Draws the FrogScript section of the help tree: a link to its reference, or a note that a vault must be open first.
 fn frogscript(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    kit::caption(ui, "FrogScript");
+    let lang = &state.lang;
+    kit::caption(ui, &tr_lang(lang, "ui-misc-help-frogscript"));
     if state.vault.is_none() {
-        ui.weak("Open a vault to use the FrogScript reference.");
+        ui.weak(tr_lang(lang, "ui-misc-help-frogscript-need-vault"));
     } else if ui
-        .button("FrogScript reference")
-        .on_hover_text("Opens the reference of FrogScript in ScriptStudio.")
+        .button(tr_lang(lang, "ui-misc-help-frogscript-ref"))
+        .on_hover_text(tr_lang(lang, "ui-misc-help-frogscript-ref-hint"))
         .clicked()
     {
         out.push(Msg::Console(ConsoleMsg::Wiki(WikiMsg::Show)));
@@ -75,25 +92,26 @@ fn frogscript(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// Draws the list of the vault user pages with buttons to add a page and to ask the assistant about them.
 fn user_pages(state: &State, shown: &PageRef, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    kit::caption(ui, "Your pages");
+    let lang = &state.lang;
+    kit::caption(ui, &tr_lang(lang, "ui-misc-help-user-pages"));
     for u in &state.help.user {
         let page = PageRef::User(u.file.clone());
-        entry(ui, *shown == page, user_title(u), page, out);
+        entry(lang, ui, *shown == page, user_title(u), page, out);
     }
     if state.vault.is_none() {
-        ui.weak("Open a vault to keep your own pages.");
+        ui.weak(tr_lang(lang, "ui-misc-help-user-need-vault"));
         return;
     }
     if ui
-        .button("+ New page")
-        .on_hover_text("Adds a new page.")
+        .button(tr_lang(lang, "ui-misc-help-new-page"))
+        .on_hover_text(tr_lang(lang, "ui-misc-help-new-page-hint"))
         .clicked()
     {
         send(out, HelpMsg::New);
     }
     if ui
-        .button("Ask the assistant")
-        .on_hover_text("The assistant reads your pages (after you press Send) and proposes new pages or edits.")
+        .button(tr_lang(lang, "ui-misc-help-ask-assistant"))
+        .on_hover_text(tr_lang(lang, "ui-misc-help-ask-assistant-hint"))
         .clicked()
     {
         let on = crate::agent_types::AgentMsg::UseHelpPages(true);

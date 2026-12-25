@@ -5,3 +5,4 @@ home-tour-start-button = Körút indítása
 home-tour-start-hint = Elindítja a bemutatót, egyesével, lépésenként.
 home-tour-decline-button = Most nem
 home-tour-decline-hint = Elrejti ezt a kártyát. A körút a Súgóban marad.
+home-load-failed = Nem sikerült beolvasni a kezdőképernyőt: { $error }

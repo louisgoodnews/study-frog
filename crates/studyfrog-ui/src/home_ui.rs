@@ -4,6 +4,7 @@ use crate::msg::MsgRehearsal;
 use studyfrog_service::home::HomeSummary;
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::msg::Msg;
 use crate::nav::navigate_in_place;
 use crate::run_update;
@@ -28,7 +29,7 @@ fn loaded(state: &mut State, result: Result<Box<HomeSummary>, String>) -> Vec<Ef
         Err(e) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Could not read the home screen: {e}"),
+                text: label_args(&state.lang, "home-load-failed", &[("error", &e)]),
             });
         }
     }

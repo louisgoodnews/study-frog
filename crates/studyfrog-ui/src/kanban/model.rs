@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// What the board screen shows.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -75,7 +76,14 @@ pub(in super::super) fn add_to(state: &mut State, name: &str) -> Vec<Effect> {
     });
     match found {
         Some(column) => add_in(state, column),
-        None => fail(state, format!("No column named {}.", name.trim())),
+        None => {
+            let text = label_args(
+                &state.lang,
+                "calendar-board-no-column",
+                &[("name", name.trim())],
+            );
+            fail(state, text)
+        }
     }
 }
 
@@ -116,7 +124,8 @@ pub(in super::super) fn save_card(state: &mut State) -> Vec<Effect> {
         text => text.parse::<u32>().map(Some),
     };
     let Ok(points) = points else {
-        return fail(state, "The estimate must be a whole number.".to_owned());
+        let text = label(&state.lang, "calendar-board-bad-estimate").into_owned();
+        return fail(state, text);
     };
     state.kanban.edit = None;
     command(BoardOp::Update {
@@ -129,7 +138,10 @@ pub(in super::super) fn save_card(state: &mut State) -> Vec<Effect> {
 }
 
 /// Applies a change to the open card edit, when there is one.
-pub(in super::super) fn edit_field(state: &mut State, f: impl FnOnce(CardEdit) -> CardEdit) -> Vec<Effect> {
+pub(in super::super) fn edit_field(
+    state: &mut State,
+    f: impl FnOnce(CardEdit) -> CardEdit,
+) -> Vec<Effect> {
     state.kanban.edit = state.kanban.edit.take().map(f);
     Vec::new()
 }

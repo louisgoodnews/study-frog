@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label, label_args, label_count_args};
 
 /// Draws one row of the folder list with its columns, its selection and its rename field, and accepts drops onto folders.
 pub(in super::super) fn draw_row(
@@ -15,7 +16,7 @@ pub(in super::super) fn draw_row(
     let renaming =
         state.folders.renaming.as_ref().map(|(p, _)| p.as_str()) == Some(&entry.rel_path);
     let starred = state.folders.starred.contains(&entry.rel_path);
-    let label = display_name(entry);
+    let name_text = display_name(entry);
 
     let frame = egui::Frame::new()
         .fill(if selected {
@@ -28,45 +29,38 @@ pub(in super::super) fn draw_row(
 
     let (resp, dropped) = ui.dnd_drop_zone::<String, _>(frame, |ui| {
         ui.horizontal(|ui| {
-            // Name column
             ui.allocate_ui_with_layout(
                 Vec2::new(widths[0], 24.0),
                 egui::Layout::left_to_right(egui::Align::Center),
                 |ui| {
                     icons::paint_entry_icon(ui, entry, Vec2::new(20.0, 18.0));
                     if renaming {
-                        draw_rename_box(state, &label, ui, out);
+                        draw_rename_box(state, &name_text, ui, out);
                     } else {
-                        let name_resp = ui.selectable_label(selected, &label);
-                        name_resp
-                            .clone()
-                            .widget_info(|| WidgetInfo::labeled(Role::Button, true, label.clone()));
+                        let name_resp = ui.selectable_label(selected, &name_text);
+                        name_resp.clone().widget_info(|| {
+                            WidgetInfo::labeled(Role::Button, true, name_text.clone())
+                        });
                         if name_resp.clicked() {
                             out.push(Msg::Folders(FoldersMsg::Select(entry.rel_path.clone())));
                         }
                         if name_resp.double_clicked() {
                             open_or_enter(entry, out);
                         }
-                        let row = visible_row_for(entry, &label);
+                        let row = visible_row_for(entry, &name_text);
                         name_resp.context_menu(|ui| tree_menu::draw_menu(&row, ui, out));
                     }
                 },
             );
 
-            // Type column
             ui.add_sized(
                 Vec2::new(widths[1], 24.0),
                 egui::Label::new(RichText::new(kind_label(entry)).color(pal.text_weak)),
             );
 
-            // Size / Items column
             let size_text = if entry.is_folder {
                 let n = child_count(all, &entry.rel_path);
-                if n == 1 {
-                    "1 item".to_owned()
-                } else {
-                    format!("{n} items")
-                }
+                label_count_args(&state.lang, "folders-item-count", "n", n, &[])
             } else {
                 format_size(entry.size_bytes)
             };
@@ -75,7 +69,6 @@ pub(in super::super) fn draw_row(
                 egui::Label::new(RichText::new(size_text).color(pal.text_weak)),
             );
 
-            // Modified column
             ui.add_sized(
                 Vec2::new(widths[3], 24.0),
                 egui::Label::new(
@@ -83,18 +76,15 @@ pub(in super::super) fn draw_row(
                 ),
             );
 
-            // Star column
             let star_glyph = if starred { "*" } else { "-" };
+            let star_color = if starred { pal.warning } else { pal.text_weak };
             let star_btn = ui
-                .button(RichText::new(star_glyph).color(if starred {
-                    pal.warning
-                } else {
-                    pal.text_weak
-                }))
-                .on_hover_text("Star or unstar this item.");
-            star_btn
-                .clone()
-                .widget_info(|| WidgetInfo::labeled(Role::Button, true, format!("Star {label}")));
+                .button(RichText::new(star_glyph).color(star_color))
+                .on_hover_text(label(&state.lang, "folders-star-hint").into_owned());
+            star_btn.clone().widget_info(|| {
+                let a11y = label_args(&state.lang, "folders-star-a11y", &[("name", &name_text)]);
+                WidgetInfo::labeled(Role::Button, true, a11y)
+            });
             if star_btn.clicked() {
                 out.push(Msg::Folders(FoldersMsg::Browse(BrowseMsg::ToggleStar(
                     entry.rel_path.clone(),

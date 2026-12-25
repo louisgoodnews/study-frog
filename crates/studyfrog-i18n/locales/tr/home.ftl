@@ -5,3 +5,4 @@ home-tour-start-button = Turu başlat
 home-tour-start-hint = İlk kullanım turunu adım adım başlatır.
 home-tour-decline-button = Şimdi değil
 home-tour-decline-hint = Bu kartı gizler. Tur Yardım bölümünde kalır.
+home-load-failed = Ana ekran okunamadı: { $error }

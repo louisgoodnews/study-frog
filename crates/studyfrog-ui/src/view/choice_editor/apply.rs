@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::games::{ui_text, ui_text_args};
 
 /// Applies the list's changes; a change that breaks the answer type is refused, a text change always applies.
 pub(in super::super) fn apply(
@@ -32,8 +33,9 @@ pub(in super::super) fn apply(
             }
             Act::Add => {
                 // A placeholder, not an empty option: an option without text is not a choice the parser reads.
+                let num = (next.len() + 1).to_string();
                 next.push(Row {
-                    text: format!("Option {}", next.len() + 1),
+                    text: ui_text_args("ui-editor-choice-option-placeholder", &[("number", &num)]),
                     correct: false,
                 });
                 counts_changed = true;
@@ -73,16 +75,16 @@ pub fn panel(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
 
     ui.add_space(6.0);
-    ui.label(RichText::new("Options").color(p.text_weak));
+    ui.label(RichText::new(ui_text("ui-editor-choice-options-heading")).color(p.text_weak));
     type_switch(e, &rows, &first.text, ui, out);
     if stated != AnswerType::Open && !agrees(stated, &rows) {
         let hint = match stated {
-            AnswerType::Single => "exactly one option must be correct",
-            _ => "two or more options must be correct",
+            AnswerType::Single => ui_text("ui-editor-choice-hint-single"),
+            _ => ui_text("ui-editor-choice-hint-multiple"),
         };
         ui.colored_label(
             p.warning,
-            format!("The options do not match the answer type: {hint}."),
+            ui_text_args("ui-editor-choice-type-mismatch", &[("hint", &hint)]),
         );
     }
     if let Some(notice) = ui.data(|d| d.get_temp::<String>(key(e, "notice"))) {
@@ -94,8 +96,8 @@ pub fn panel(e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         option_row(ui, i, row, &mut acts);
     }
     if ui
-        .button("Add option")
-        .on_hover_text("Adds an empty wrong option at the end.")
+        .button(ui_text("ui-editor-choice-add-option"))
+        .on_hover_text(ui_text("ui-editor-choice-add-option-hint"))
         .clicked()
     {
         acts.push(Act::Add);

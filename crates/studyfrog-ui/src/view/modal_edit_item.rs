@@ -4,6 +4,7 @@ use crate::msg::MsgBrowse;
 use eframe::egui::{self, RichText};
 use studyfrog_service::create_more::NewKind;
 
+use crate::model::ui_language::{LangState, label};
 use crate::msg::Msg;
 use crate::rehearsal_edit::{EditCardModal, RehearsalEditMsg};
 use crate::state::State;
@@ -17,14 +18,15 @@ fn send(out: &mut Vec<Msg>, m: RehearsalEditMsg) {
 }
 
 /// Draws the edit dialog for a card, question, note or stack, and saves on Ctrl+Enter when the title is filled in.
-pub fn draw(_state: &State, f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub fn draw(state: &State, f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let l = |k| label(&state.lang, k);
     let save_pressed =
         ui.input(|i| (i.modifiers.command || i.modifiers.ctrl) && i.key_pressed(egui::Key::Enter));
     if save_pressed && !f.busy && !f.title.trim().is_empty() {
         send(out, RehearsalEditMsg::Save);
     }
 
-    header(f, ui, out);
+    header(f, &state.lang, ui, out);
     ui.add_space(8.0);
 
     if let Some(err) = &f.error {
@@ -32,62 +34,64 @@ pub fn draw(_state: &State, f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<
         ui.add_space(4.0);
     }
 
-    if let Some(t) = text_field(ui, "Title", &f.title, "give it a title", 1) {
+    let (lbl, hint) = (l("ui-modals-title"), l("ui-modals-edit-title-hint"));
+    if let Some(t) = text_field(ui, &lbl, &f.title, &hint, 1) {
         send(out, RehearsalEditMsg::EditTitle(t));
     }
     ui.add_space(6.0);
 
-    let prompt_label = match f.kind {
-        NewKind::Card => "Front",
-        NewKind::Question => "Prompt",
-        _ => "Body",
+    let prompt_key = match f.kind {
+        NewKind::Card => "ui-modals-front",
+        NewKind::Question => "ui-modals-prompt",
+        _ => "ui-modals-body",
     };
-    if let Some(t) = text_field(ui, prompt_label, &f.text, "prompt text", 6) {
+    let (lbl, hint) = (l(prompt_key), l("ui-modals-edit-prompt-hint"));
+    if let Some(t) = text_field(ui, &lbl, &f.text, &hint, 6) {
         send(out, RehearsalEditMsg::EditText(t));
     }
     ui.add_space(6.0);
 
     if f.kind == NewKind::Card || f.kind == NewKind::Question {
-        let answer_label = if f.kind == NewKind::Card {
-            "Back"
+        let answer_key = if f.kind == NewKind::Card {
+            "ui-modals-back"
         } else {
-            "Reference answer"
+            "ui-modals-reference-answer"
         };
-        if let Some(a) = text_field(ui, answer_label, &f.answer, "answer text", 6) {
+        let (lbl, hint) = (l(answer_key), l("ui-modals-edit-answer-hint"));
+        if let Some(a) = text_field(ui, &lbl, &f.answer, &hint, 6) {
             send(out, RehearsalEditMsg::EditAnswer(a));
         }
         ui.add_space(6.0);
     }
 
-    if let Some(t) = text_field(ui, "Tags", &f.tags, "comma, separated, tags", 1) {
+    let (lbl, hint) = (l("ui-modals-tags"), l("ui-modals-edit-tags-hint"));
+    if let Some(t) = text_field(ui, &lbl, &f.tags, &hint, 1) {
         send(out, RehearsalEditMsg::EditTags(t));
     }
     ui.add_space(12.0);
 
-    footer(f, ui, out);
+    footer(f, &state.lang, ui, out);
 }
 
 /// Draws the dialog heading for the item kind, with a close button and a button that opens the item in the full editor.
-fn header(f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let heading = match f.kind {
-        NewKind::Card => "Edit Card",
-        NewKind::Question => "Edit Question",
-        NewKind::Note => "Edit Note",
-        NewKind::Stack => "Edit Stack",
+fn header(f: &EditCardModal, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let l = |k| label(lang, k);
+    let heading_key = match f.kind {
+        NewKind::Card => "ui-modals-edit-card",
+        NewKind::Question => "ui-modals-edit-question",
+        NewKind::Note => "ui-modals-edit-note",
+        NewKind::Stack => "ui-modals-edit-stack",
     };
     ui.horizontal(|ui| {
-        ui.label(
-            RichText::new(heading)
-                .size(crate::typo::size(ui, crate::typo::Tier::Heading))
-                .strong(),
-        );
+        let sz = crate::typo::size(ui, crate::typo::Tier::Heading);
+        ui.label(RichText::new(l(heading_key)).size(sz).strong());
         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-            if icon_button(ui, Glyph::Close, "Close", false).clicked() {
+            if icon_button(ui, Glyph::Close, &l("ui-modals-close"), false).clicked() {
                 send(out, RehearsalEditMsg::Close);
             }
             if ui
-                .small_button("Open in full editor ↗")
-                .on_hover_text("Opens this in the full editor.")
+                .small_button(l("ui-modals-edit-open-full"))
+                .on_hover_text(l("ui-modals-edit-open-full-hint"))
                 .clicked()
             {
                 let uid = f.uid;
@@ -99,23 +103,26 @@ fn header(f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 }
 
 /// Draws the hint for the keys, and the Save changes and Cancel buttons.
-fn footer(f: &EditCardModal, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+fn footer(f: &EditCardModal, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let l = |k| label(lang, k);
     ui.horizontal(|ui| {
-        ui.weak("Ctrl+Enter to save · Esc to cancel");
+        ui.weak(l("ui-modals-edit-keys-hint"));
         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             let can_save = !f.busy && !f.title.trim().is_empty();
-            let label = if f.busy { "Saving…" } else { "Save changes" };
-            if ui
-                .add_enabled(can_save, |ui: &mut egui::Ui| {
-                    kit::primary_button(ui, label).on_hover_text("Saves the changes to this item.")
-                })
-                .clicked()
-            {
+            let key = if f.busy {
+                "ui-modals-edit-saving"
+            } else {
+                "ui-modals-edit-save"
+            };
+            let save_btn = |ui: &mut egui::Ui| {
+                kit::primary_button(ui, &l(key)).on_hover_text(l("ui-modals-edit-save-hint"))
+            };
+            if ui.add_enabled(can_save, save_btn).clicked() {
                 send(out, RehearsalEditMsg::Save);
             }
             if ui
-                .button("Cancel")
-                .on_hover_text("Closes this without making the change.")
+                .button(l("common-cancel"))
+                .on_hover_text(l("ui-modals-close-no-change-hint"))
                 .clicked()
             {
                 send(out, RehearsalEditMsg::Close);

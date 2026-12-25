@@ -5,3 +5,4 @@ home-tour-start-button = Pradėti apžvalgą
 home-tour-start-hint = Pradeda pirmojo paleidimo apžvalgą po vieną žingsnį.
 home-tour-decline-button = Ne dabar
 home-tour-decline-hint = Paslepia šią kortelę. Apžvalga lieka Pagalboje.
+home-load-failed = Nepavyko nuskaityti pradžios ekrano: { $error }

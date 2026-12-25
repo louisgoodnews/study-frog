@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label_args;
 
 /// The page opened when help has no page yet.
 pub const FIRST_PAGE: &str = "getting-started";
@@ -73,7 +74,11 @@ pub(in super::super) fn link(state: &mut State, target: String) -> Vec<Effect> {
         None => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("No help page is called \"{target}\"."),
+                text: label_args(
+                    &state.lang,
+                    "ui-misc-help-unknown-link",
+                    &[("target", &target)],
+                ),
             });
             Vec::new()
         }
@@ -108,7 +113,10 @@ pub(in super::super) fn searched(state: &mut State, text: String) {
 }
 
 /// Stores the loaded user pages, or reports the load error.
-pub(in super::super) fn loaded(state: &mut State, result: Result<Vec<studyfrog_service::help::UserPage>, String>) {
+pub(in super::super) fn loaded(
+    state: &mut State,
+    result: Result<Vec<studyfrog_service::help::UserPage>, String>,
+) {
     match result {
         Ok(user) => {
             let help = HelpState {
@@ -125,7 +133,7 @@ pub(in super::super) fn loaded(state: &mut State, result: Result<Vec<studyfrog_s
         Err(e) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Your help pages could not be read: {e}"),
+                text: label_args(&state.lang, "ui-misc-help-load-failed", &[("error", &e)]),
             });
         }
     }

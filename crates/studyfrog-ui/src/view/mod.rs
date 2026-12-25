@@ -47,7 +47,7 @@ modules! {
     mod home_ring; mod home_tour; pub(crate) mod homework; mod homework_form_view; mod homework_header;
 }
 modules! {
-    pub(crate) mod homework_marks; mod icons; pub(crate) mod image; pub(crate) mod crop_view; mod item_details; mod item_fam;
+    pub(crate) mod homework_marks; mod icons; pub(crate) mod image; pub(crate) mod crop_view; pub(crate) mod resize_view; pub(crate) mod image_marks_view; pub(crate) mod image_marks_paint; mod item_details; mod item_fam;
 }
 modules! {
     pub mod item_stacks; mod items; pub(crate) mod kit; pub mod kit_card; pub mod learn_editor; mod library;
@@ -120,6 +120,5 @@ modules! {
 }
 use crate::{appearance_ui::AppearanceMsg, msg::Msg, state::State};
 use eframe::egui;
-
 
 pub use draw::*;

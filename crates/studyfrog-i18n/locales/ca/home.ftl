@@ -5,3 +5,4 @@ home-tour-start-button = Comença la visita
 home-tour-start-hint = Comença la visita inicial, un pas a la vegada.
 home-tour-decline-button = Ara no
 home-tour-decline-hint = Amaga aquesta targeta. La visita es mantindrà a Ajuda.
+home-load-failed = No s'ha pogut llegir la pantalla d'inici: { $error }

@@ -1,5 +1,6 @@
 //! The global search: the query text, the items and PDFs it finds, and the answers that land in the state.
 use crate::effect::{Effect, EffectBrowse};
+use crate::model::ui_language::label_args;
 use crate::pdf_types::PdfEffect;
 use crate::state::{Notice, NoticeKind, State};
 use studyfrog_store::overview::ItemRow;
@@ -40,7 +41,7 @@ pub(super) fn search_results(
         Err(e) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Search failed: {e}"),
+                text: label_args(&state.lang, "ui-misc-search-failed", &[("error", &e)]),
             });
         }
     }

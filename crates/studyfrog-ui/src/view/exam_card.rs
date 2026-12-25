@@ -12,22 +12,16 @@ use crate::run_state::RunView;
 use crate::run_update::awaiting_reveal;
 use crate::setup::case::CaseMsg;
 use crate::setup::case::run::exam_choice::{case_of, submit_text};
+use crate::view::games::{ui_text, ui_text_args};
 use crate::view::kit;
 use crate::view::widgets::text_field;
-
-/// The label of the submit button.
-pub const SUBMIT: &str = "Submit and lock answer";
-
-/// The rules, as the exam states them under the card.
-pub const EXAM_HINTS: &str = "Exam: write an answer to go on  ·  a submitted answer is locked  ·  no skipping, \
-     no going back, no answers shown until the end  ·  P pause";
 
 /// The lines that show a case study's decision and options as text, then how to answer. The card draws the
 /// options as checkboxes (`case_question`); these lines are the plain-text form of the same case.
 pub fn case_lines(case: &CaseStudyItem) -> Vec<String> {
     let mut lines = vec![case.decision_prompt.trim().to_owned()];
     lines.extend(case.options.iter().map(|o| format!("- {}", o.trim())));
-    lines.push("Name your choice and justify it in your written answer.".to_owned());
+    lines.push(ui_text("games-exam-case-instruction"));
     lines
 }
 
@@ -56,11 +50,17 @@ pub fn controls(run: &RunView, choosing: bool, ui: &mut egui::Ui, out: &mut Vec<
         return;
     }
     let (label, hint) = if case_of(run).is_some() {
-        ("Your justification", "explain why this choice")
+        (
+            ui_text("games-your-justification"),
+            ui_text("games-exam-justification-hint"),
+        )
     } else {
-        ("Your answer", "write your answer")
+        (
+            ui_text("speech-answer-label"),
+            ui_text("games-exam-answer-hint"),
+        )
     };
-    if let Some(text) = text_field(ui, label, &run.answer, hint, 4) {
+    if let Some(text) = text_field(ui, &label, &run.answer, &hint, 4) {
         out.push(Msg::Rehearsal(MsgRehearsal::AnswerEdited(text)));
     }
     let locked = submit_text(run);
@@ -69,7 +69,8 @@ pub fn controls(run: &RunView, choosing: bool, ui: &mut egui::Ui, out: &mut Vec<
     ui.horizontal(|ui| {
         let submit = ui
             .add_enabled_ui(ready, |ui| {
-                kit::primary_button(ui, SUBMIT).on_hover_text("Submits your answer.")
+                kit::primary_button(ui, &ui_text("games-exam-submit"))
+                    .on_hover_text(ui_text("games-exam-submit-hint"))
             })
             .inner;
         if submit.clicked() {
@@ -80,14 +81,18 @@ pub fn controls(run: &RunView, choosing: bool, ui: &mut egui::Ui, out: &mut Vec<
         progress(run, ui);
     });
     if !ready {
-        ui.weak("Write an answer to submit it; you cannot skip an item.");
+        ui.weak(ui_text("games-exam-cannot-skip"));
     }
 }
 
 /// How many items are answered so far.
 fn progress(run: &RunView, ui: &mut egui::Ui) {
-    let done = answers(run).len();
-    ui.weak(format!("{done} of {} answered", run.session.queue.len()));
+    let done = answers(run).len().to_string();
+    let total = run.session.queue.len().to_string();
+    ui.weak(ui_text_args(
+        "games-exam-progress",
+        &[("done", &done), ("total", &total)],
+    ));
 }
 
 #[cfg(test)]

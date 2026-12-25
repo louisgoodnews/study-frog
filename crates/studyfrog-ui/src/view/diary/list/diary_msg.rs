@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// Pushes a diary message onto the output.
 pub(in super::super) fn diary_msg(out: &mut Vec<Msg>, m: DiaryMsg) {
@@ -8,6 +9,7 @@ pub(in super::super) fn diary_msg(out: &mut Vec<Msg>, m: DiaryMsg) {
 /// Draw the filtered list of diary entries.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
+    let lang = &state.lang;
 
     filter_controls(state, ui, out);
     ui.add_space(12.0);
@@ -24,12 +26,13 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         ui.add_space(20.0);
         home_hero::card(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.label(RichText::new("No diary entries match the filter.").color(p.text_weak));
+            ui.label(RichText::new(label(lang, "diary-list-empty")).color(p.text_weak));
             ui.add_space(8.0);
+            let clear_label = label(lang, "diary-clear-filters");
             let clear_btn = ui
-                .button("Clear filters")
-                .on_hover_text("Removes every filter.");
-            clear_btn.widget_info(|| WidgetInfo::labeled(Role::Button, true, "Clear filters"));
+                .button(clear_label.as_ref())
+                .on_hover_text(label(lang, "diary-clear-filters-hint"));
+            clear_btn.widget_info(|| WidgetInfo::labeled(Role::Button, true, clear_label.as_ref()));
             if clear_btn.clicked() {
                 diary_msg(out, DiaryMsg::SetSearch(String::new()));
                 diary_msg(out, DiaryMsg::SetFilterStack(None));
@@ -53,34 +56,38 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                                 .color(p.accent),
                         );
                         if let Some(mins) = entry.study_minutes {
-                            redesign_parts::badge(ui, &format!("{mins} min"));
+                            let mins_str = mins.to_string();
+                            redesign_parts::badge(
+                                ui,
+                                &label_args(lang, "diary-minutes-badge", &[("minutes", &mins_str)]),
+                            );
                         }
                         for s in &entry.stacks {
                             redesign_parts::badge(ui, s);
                         }
                         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                             let open_btn = ui
-                                .button("Open in Editor")
-                                .on_hover_text("Opens this in the Markdown editor.");
+                                .button(label(lang, "diary-open-in-editor"))
+                                .on_hover_text(label(lang, "diary-open-in-editor-hint"));
+                            let open_a11y = label_args(
+                                lang,
+                                "diary-list-open-a11y",
+                                &[("title", &entry.title)],
+                            );
                             open_btn.widget_info(|| {
-                                WidgetInfo::labeled(
-                                    Role::Button,
-                                    true,
-                                    format!("Open {} in Markdown editor", entry.title),
-                                )
+                                WidgetInfo::labeled(Role::Button, true, &open_a11y)
                             });
                             if open_btn.clicked() {
                                 out.push(Msg::Browse(MsgBrowse::OpenItem(entry.uid)));
                             }
 
-                            let edit_btn =
-                                ui.button("Edit").on_hover_text("Opens this for editing.");
+                            let edit_btn = ui
+                                .button(label(lang, "diary-edit"))
+                                .on_hover_text(label(lang, "diary-edit-hint"));
+                            let edit_a11y =
+                                label_args(lang, "diary-edit-a11y", &[("title", &entry.title)]);
                             edit_btn.widget_info(|| {
-                                WidgetInfo::labeled(
-                                    Role::Button,
-                                    true,
-                                    format!("Edit {}", entry.title),
-                                )
+                                WidgetInfo::labeled(Role::Button, true, &edit_a11y)
                             });
                             if edit_btn.clicked() {
                                 diary_msg(out, DiaryMsg::EditEntry(entry.uid));

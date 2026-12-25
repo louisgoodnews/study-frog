@@ -38,10 +38,24 @@ pub(super) fn ring(s: &StackSummary, ui: &mut egui::Ui) {
             pal.text,
         );
         ui.vertical(|ui| {
-            ui.label(format!("{total} item(s) in all"));
+            ui.label(crate::view::help::tr_count_args(
+                "ui-items-summary-total",
+                "n",
+                total,
+                &[],
+            ));
             for (st, n) in STATUSES.iter().zip(s.statuses) {
                 let share = (n * 100).checked_div(total).unwrap_or(0);
-                ui.label(format!("{}: {n} ({share} %)", status_label(*st)));
+                let count_s = n.to_string();
+                let share_s = share.to_string();
+                ui.label(crate::view::help::tr_args(
+                    "ui-items-summary-status-row",
+                    &[
+                        ("status", status_label(*st)),
+                        ("count", &count_s),
+                        ("share", &share_s),
+                    ],
+                ));
             }
         });
     });

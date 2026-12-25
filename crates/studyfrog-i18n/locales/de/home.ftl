@@ -5,3 +5,4 @@ home-tour-start-button = Tour starten
 home-tour-start-hint = Startet die Einführungstour, Schritt für Schritt.
 home-tour-decline-button = Nicht jetzt
 home-tour-decline-hint = Blendet diese Karte aus. Die Tour bleibt unter Hilfe verfügbar.
+home-load-failed = Startbildschirm konnte nicht geladen werden: { $error }

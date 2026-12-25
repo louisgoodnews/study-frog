@@ -14,10 +14,10 @@ pub fn draw(state: &State, e: &Editor, ui: &mut egui::Ui) {
     if has_curve {
         crate::view::item_fam::card(e, ui);
     } else {
-        kit::section(ui, "Familiarity");
+        kit::section(ui, &label(&state.lang, "ui-items-learning-familiarity"));
         super::item_card(e, ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.weak("No review history yet. Study this item to build a familiarity curve.");
+            ui.weak(label(&state.lang, "ui-items-learning-empty"));
         });
     }
     fit_section(state, e, ui);

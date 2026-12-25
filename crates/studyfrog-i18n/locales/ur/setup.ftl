@@ -98,3 +98,4 @@ setup-pacing-count-up-note = استعمال ہونے والا وقت دکھای�
 setup-pacing-countdown-note = وقت ختم ہونے پر سیشن خود ہی ختم ہو جاتا ہے؛ اسکرین پر موجود آئٹم پھر بغیر جواب کے شمار ہوتا ہے۔
 setup-pacing-minutes = { $minutes } منٹ
 setup-pacing-minutes-field = الٹی گنتی کے منٹ (1-180)
+setup-pacing-countdown-of = { $time } کی الٹی گنتی

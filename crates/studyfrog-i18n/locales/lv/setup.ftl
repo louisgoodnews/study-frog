@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Tiek rādīts izmantotais laiks. Sesija turpinās l
 setup-pacing-countdown-note = Sesija beidzas pati, kad laiks ir beidzies; ekrānā esošais vienums tad tiek uzskatīts par neatbildētu.
 setup-pacing-minutes = { $minutes } min.
 setup-pacing-minutes-field = Atpakaļskaitīšanas minūtes (1–180)
+setup-pacing-countdown-of = { $time } atskaite

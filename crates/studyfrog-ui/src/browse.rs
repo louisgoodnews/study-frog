@@ -1,18 +1,21 @@
 //! Update logic of the stack browser: selection, search and the create forms. Pure.
-use crate::effect::EffectBrowse;
-use crate::effect::EffectImport;
-use crate::msg::MsgBrowse;
-
-use crate::effect::Effect;
-use crate::msg::{DraftField, Msg};
+use crate::effect::{Effect, EffectBrowse, EffectImport};
+use crate::model::ui_language::{label, label_args};
+use crate::msg::{DraftField, Msg, MsgBrowse};
 use crate::state::{Browser, CardDraft, ItemRow, Notice, NoticeKind, Selection, State};
 
-/// Builds an error notice carrying the given text.
-fn error(text: impl Into<String>) -> Option<Notice> {
-    Some(Notice {
+/// Sets an error notice from catalogue `key` with optional arguments and returns no effects.
+fn fail(state: &mut State, key: &str, pairs: &[(&str, &str)]) -> Vec<Effect> {
+    let text = if pairs.is_empty() {
+        label(&state.lang, key).into_owned()
+    } else {
+        label_args(&state.lang, key, pairs)
+    };
+    state.notice = Some(Notice {
         kind: NoticeKind::Error,
-        text: text.into(),
-    })
+        text,
+    });
+    Vec::new()
 }
 
 /// Effects that refresh the items of `selection` (none when nothing is selected).
@@ -105,29 +108,28 @@ fn select(state: &mut State, sel: Selection) -> Vec<Effect> {
 fn items_loaded(state: &mut State, result: Result<Vec<ItemRow>, String>) {
     match result {
         Ok(items) => state.browser.items = items,
-        Err(e) => state.notice = error(format!("Could not list the items: {e}")),
+        Err(e) => {
+            fail(state, "library-browse-list-failed", &[("error", &e)]);
+        }
     }
 }
 
 /// Validates the card draft against the open stack and returns the effect that creates the card.
 fn add_card(state: &mut State) -> Vec<Effect> {
     let Selection::Stack(folder) = &state.browser.selection else {
-        state.notice = error("Open a stack first.");
-        return Vec::new();
+        return fail(state, "library-import-need-stack", &[]);
     };
     let d = &state.browser.draft;
     if d.front.trim().is_empty() || d.back.trim().is_empty() {
-        state.notice = error("A card needs a front and a back.");
-        return Vec::new();
+        return fail(state, "library-browse-card-needs-both", &[]);
     }
-    let effect = Effect::Import(EffectImport::CreateCard {
+    state.notice = None;
+    vec![Effect::Import(EffectImport::CreateCard {
         folder: folder.clone(),
         title: d.title.clone(),
         front: d.front.clone(),
         back: d.back.clone(),
-    });
-    state.notice = None;
-    vec![effect]
+    })]
 }
 
 /// Handles the outcome of creating a card: on success it clears the draft and reloads, on failure it shows the error.
@@ -138,13 +140,10 @@ fn created(state: &mut State, result: Result<crate::state::VaultInfo, String>) -
             state.vault = Some(info);
             state.notice = Some(Notice {
                 kind: NoticeKind::Info,
-                text: "Created.".to_owned(),
+                text: label(&state.lang, "library-browse-created").into_owned(),
             });
             reload(&state.browser.selection)
         }
-        Err(e) => {
-            state.notice = error(format!("Could not create it: {e}"));
-            Vec::new()
-        }
+        Err(e) => fail(state, "library-browse-create-failed", &[("error", &e)]),
     }
 }

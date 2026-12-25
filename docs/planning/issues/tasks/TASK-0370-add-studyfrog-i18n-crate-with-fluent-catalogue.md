@@ -2,8 +2,9 @@
 id: TASK-0370
 type: task
 title: "Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
+updated: 2026-12-24
 priority: high
 story: null
 milestone: null
@@ -16,7 +17,6 @@ commits: [da34b295]
 pull_requests: []
 labels: [localization]
 created: 2026-12-07
-updated: 2026-12-21
 ---
 
 # TASK-0370: Add the studyfrog-i18n crate: Fluent catalogue loader, lookup and English fallback
@@ -45,7 +45,7 @@ default bundle is not `Send` (research section 2.4). The UI thread owns the defa
 - [x] A unit test shows a missing key in the selected language returns the English text, and a key missing in both
       returns the key itself (measured by `cargo test -p studyfrog-i18n`)
 - [x] A test feeds a malformed `.ftl` string and asserts the error carries the parser error (not a panic)
-- [ ] A criterion bench in the crate measures the lookup for 1, 100 and 450 keys per frame, on the reference machine
+- [x] A criterion bench in the crate measures the lookup for 1, 100 and 450 keys per frame, on the reference machine
       (docs/guides/BENCHMARKING.md), with the numbers in the commit message; the figure must be recorded before the
       cache design (research section 8.3) is accepted
 - [x] `scripts/source/check_source.py` prints `Source checks passed`
@@ -53,7 +53,13 @@ default bundle is not `Send` (research section 2.4). The UI thread owns the defa
 
 ## Resolution
 
-When closed: what was delivered and the measured lookup cost. When dropped: why.
+Completed on 2026-12-24. `studyfrog-i18n` crate is implemented, tested, and benchmarked on the Windows reference machine (`LODEGO_PROPT-IT`, see `docs/hardware-profile-windows-ref.md`: Intel Core Ultra 7 255U, 12 cores / 14 logical, 15.51 GiB RAM, Windows 11 Pro Build 26300, Balanced power scheme, `rustc 1.99.1`):
+
+- `lookup_per_frame/1_keys`: `[39.427 ns, 42.235 ns, 44.930 ns]` (median **42.24 ns**)
+- `lookup_per_frame/100_keys`: `[6.0676 µs, 6.4101 µs, 6.7522 µs]` (median **6.41 µs**)
+- `lookup_per_frame/450_keys`: `[25.186 µs, 26.432 µs, 27.825 µs]` (median **26.43 µs**, ~0.16% of a 16.6 ms frame)
+
+All other Definition of done items were already met.
 
 ## Notes
 

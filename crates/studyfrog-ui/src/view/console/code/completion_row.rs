@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::help::tr;
 
 /// The names that can complete the word before the cursor, as buttons; the highlighted one is marked, and a click puts
 /// a name in place of the word.
@@ -11,11 +12,11 @@ pub(in super::super) fn completion_row(
     out: &mut Vec<Msg>,
 ) {
     ui.horizontal_wrapped(|ui| {
-        ui.weak("Complete (Tab accepts, Up/Down choose, Esc hides):");
+        ui.weak(tr("ui-misc-code-complete-label"));
         for (i, name) in names.iter().take(OFFERED).enumerate() {
             if ui
                 .selectable_label(popup.selected == i, name)
-                .on_hover_text("Puts this name in place of the word before the cursor.")
+                .on_hover_text(tr("ui-misc-code-complete-hint"))
                 .clicked()
             {
                 accept(ui, code, name, caret, out);

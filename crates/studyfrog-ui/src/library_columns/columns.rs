@@ -39,24 +39,40 @@ pub enum Column {
     Key,
 }
 
-/// Every column, with its stored word and its heading.
+/// Every column, with its stored word and its Fluent heading key.
 pub const COLUMNS: [(Column, &str, &str); 16] = [
-    (Column::Title, "title", "Title"),
-    (Column::Key, "key", "Key"),
-    (Column::Type, "type", "Type"),
-    (Column::Status, "status", "Status"),
-    (Column::Priority, "priority", "Priority"),
-    (Column::Difficulty, "difficulty", "Difficulty"),
-    (Column::Familiarity, "familiarity", "Familiarity"),
-    (Column::Stack, "stack", "Stack"),
-    (Column::AlsoIn, "also_in", "Also in"),
-    (Column::Subjects, "subjects", "Subjects"),
-    (Column::Tags, "tags", "Tags"),
-    (Column::Reviews, "reviews", "Reviews"),
-    (Column::Due, "due", "Due"),
-    (Column::Created, "created", "Created"),
-    (Column::Updated, "updated", "Updated"),
-    (Column::Path, "path", "Path"),
+    (Column::Title, "title", "ui-editor-title-label"),
+    (Column::Key, "key", "ui-items-props-key-label"),
+    (Column::Type, "type", "folders-col-type"),
+    (Column::Status, "status", "ui-items-props-status-label"),
+    (
+        Column::Priority,
+        "priority",
+        "ui-items-props-priority-label",
+    ),
+    (
+        Column::Difficulty,
+        "difficulty",
+        "ui-items-props-difficulty-label",
+    ),
+    (
+        Column::Familiarity,
+        "familiarity",
+        "ui-items-learning-familiarity",
+    ),
+    (Column::Stack, "stack", "ui-items-roadmap-kind-stack"),
+    (Column::AlsoIn, "also_in", "ui-modals-csv-col-also-in"),
+    (
+        Column::Subjects,
+        "subjects",
+        "ui-items-props-subjects-label",
+    ),
+    (Column::Tags, "tags", "ui-modals-tags"),
+    (Column::Reviews, "reviews", "reports-exp-tile-reviews"),
+    (Column::Due, "due", "calendar-homework-form-due"),
+    (Column::Created, "created", "library-col-created"),
+    (Column::Updated, "updated", "library-col-updated"),
+    (Column::Path, "path", "library-col-path"),
 ];
 
 /// The columns shown until the user chooses others.
@@ -69,7 +85,7 @@ pub const DEFAULT_COLUMNS: [Column; 6] = [
     Column::Due,
 ];
 
-/// The heading of a column.
+/// The Fluent heading key of a column.
 pub fn column_label(c: Column) -> &'static str {
     COLUMNS
         .iter()

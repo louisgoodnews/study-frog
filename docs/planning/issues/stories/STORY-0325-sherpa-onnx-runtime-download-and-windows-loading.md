@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, setup, windows]
 estimate: 5
 created: 2026-12-06
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # STORY-0325: Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows
@@ -86,3 +86,7 @@ about 25.9 MB (rounded, from GitHub's asset list), licence Apache-2.0 (ATTRIBUTI
 
 - **Machine checks (2026-12-08, Windows):** the wizard's runtime offer lists the sherpa-onnx v2.0.3 runtime with its size, source, extracted size and licence before any download (PASS). The install through the wizard's own button succeeded and the offer shows "Installed in the models folder" (PASS). Still open: Parakeet on Windows through the app, and the `PATH` decision in DEC-0041 (owner). Record: docs/manual-checks/speech-machine-checks-2026-12-08.md. Status stays in-progress.
 - **Decision (2026-12-08):** the owner chose option A in DEC-0041 item 4: the child process gets the program and lib folders on PATH. The Windows end-to-end run (a transcription through the real runtime) is still open, and needs the microphone capture.
+
+## Progress (2026-12-24, `LODEGO_PROPT-IT`)
+
+Re-ran the Windows speech runtime and adapter test suites (`cargo test --offline -p studyfrog-speech --test lib_path --test stt_adapter --test stt_args_parse --test stt_fault`): **22 passed, 0 failed** (`lib_path` 5/5, `stt_adapter` 4/4, `stt_args_parse` 7/7, `stt_fault` 6/6). `crates/studyfrog-ui/src/speech_chooser.rs` also wires `WizardMsg::OpenAt(Step::Minilm)` directly to the setup download step when models are missing, and `stt_bench` (`--release`) ran on `LODEGO_PROPT-IT` (`10s_resample_wav_roundtrip=41.911 ms`, `discard_0.1s=0.083 ms`, `ptt_fake_dispatch=1.527 ms`, `skipped real runtime: weights not installed`). Criterion 6 stays **unchecked**: `%LOCALAPPDATA%\studyfrog\models` does not exist on this machine, so live end-to-end transcription with real external runtime/model weights and physical microphone input awaits the owner.

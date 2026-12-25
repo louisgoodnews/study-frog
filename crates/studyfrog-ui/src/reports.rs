@@ -4,6 +4,7 @@ use crate::effect::EffectReports;
 use studyfrog_service::reports::ReportBundle;
 
 use crate::effect::Effect;
+use crate::model::ui_language::{label, label_args};
 use crate::state::{Notice, NoticeKind, State};
 
 /// Keep the reports; a failure is reported and the previous reports stay.
@@ -13,7 +14,7 @@ pub fn built(state: &mut State, result: Result<Box<ReportBundle>, String>) -> Ve
         Err(e) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Could not compute the reports: {e}"),
+                text: label_args(&state.lang, "reports-compute-failed", &[("error", &e)]),
             });
         }
     }
@@ -25,7 +26,7 @@ pub fn drill(state: &mut State, items: Vec<studyfrog_core::uid::Uid>) -> Vec<Eff
     if state.rehearse.run.is_some() || state.rehearse.starting {
         state.notice = Some(Notice {
             kind: NoticeKind::Error,
-            text: "Finish or stop the current run first.".to_owned(),
+            text: label(&state.lang, "reports-drill-busy").into_owned(),
         });
         return Vec::new();
     }
@@ -47,15 +48,18 @@ pub fn retention_applied(
             state.vault = Some(*info);
             state.notice = Some(Notice {
                 kind: NoticeKind::Info,
-                text: "The desired retention was changed; the reports are computed again."
-                    .to_owned(),
+                text: label(&state.lang, "reports-retention-updated").into_owned(),
             });
             vec![Effect::Reports(EffectReports::BuildReports)]
         }
         Err(e) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Could not change the desired retention: {e}"),
+                text: label_args(
+                    &state.lang,
+                    "reports-retention-update-failed",
+                    &[("error", &e)],
+                ),
             });
             Vec::new()
         }

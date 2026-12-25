@@ -1,6 +1,7 @@
 //! Writing a card or a question from a highlighted passage. Pure; works on the state in place.
 
 use crate::effect::Effect;
+use crate::model::ui_language::{label, label_args};
 use crate::pdf_draft_types::{Draft, DraftKind, DraftMsg, ItemJob, ItemMade};
 use crate::pdf_select::selected_text;
 use crate::pdf_types::{PdfEffect, PdfView, Side};
@@ -31,10 +32,8 @@ fn start(state: &mut State, kind: DraftKind, mark: Option<u32>) -> Vec<Effect> {
         return Vec::new();
     };
     let Some((front, back, page)) = passage(view, mark) else {
-        return fail(
-            state,
-            "Select some words or highlight a passage first.".to_owned(),
-        );
+        let msg = label(&state.lang, "ui-pdf-draft-need-passage").into_owned();
+        return fail(state, msg);
     };
     if let Some(v) = state.pdf.as_mut() {
         v.draft = Some(Draft {
@@ -67,7 +66,8 @@ fn create(state: &mut State) -> Vec<Effect> {
         return Vec::new();
     };
     if view.extract.folder.is_empty() {
-        return fail(state, "Choose the stack it goes into.".to_owned());
+        let msg = label(&state.lang, "ui-pdf-review-need-stack").into_owned();
+        return fail(state, msg);
     }
     let job = ItemJob {
         path: view.path.clone(),
@@ -98,7 +98,7 @@ fn made(state: &mut State, result: ItemMade) -> Vec<Effect> {
             state.vault = Some(info);
             state.notice = Some(Notice {
                 kind: NoticeKind::Info,
-                text: format!("Made {made}."),
+                text: label_args(&state.lang, "ui-pdf-made-item", &[("title", &made)]),
             });
             if let Some(v) = state.pdf.as_mut() {
                 v.mark_to_delete = None;
@@ -110,7 +110,8 @@ fn made(state: &mut State, result: ItemMade) -> Vec<Effect> {
             if let Some(d) = state.pdf.as_mut().and_then(|v| v.draft.as_mut()) {
                 d.busy = false;
             }
-            fail(state, format!("Could not make it: {e}"))
+            let msg = label_args(&state.lang, "ui-pdf-draft-make-failed", &[("error", &e)]);
+            fail(state, msg)
         }
     }
 }

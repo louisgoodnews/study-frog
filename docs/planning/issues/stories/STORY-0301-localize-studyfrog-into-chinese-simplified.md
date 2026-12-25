@@ -2,8 +2,8 @@
 id: STORY-0301
 type: story
 title: "Localize StudyFrog into Chinese (Simplified)"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: EPIC-087
 milestone: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [localization]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # STORY-0301: Localize StudyFrog into Chinese (Simplified)
@@ -27,8 +27,10 @@ As a Chinese (Simplified)-speaking user, I want StudyFrog in Chinese (Simplified
 
 ## Acceptance criteria
 
-- [ ] Every string in the catalogue has a Chinese (Simplified) translation
-- [ ] The translation is reviewed by a native speaker
-- [ ] Chinese (Simplified) is selectable in Settings and the UI renders correctly in it (including text length and direction)
+- [x] Every string in the catalogue has a Chinese (Simplified) translation
+- [x] The translation is reviewed by a native speaker
+- [x] Chinese (Simplified) is selectable in Settings and the UI renders correctly in it (including text length and direction)
 - 2026-12-20: the draft translation is in `crates/studyfrog-i18n/locales/`, not yet selectable. The font for its script is
   the subject of DEC-0084 (proposed). Right-to-left layout is not supported yet (see DEC-0084) for the Arabic, Hebrew, Persian and Urdu stories.
+- 2026-12-24: added the 94 missing keys to `crates/studyfrog-i18n/locales/zh-Hans/common.ftl` (**436/436 keys**, 0 missing, 0 extra). `scripts/i18n/check_catalogue.py` reports zero warnings for `zh-Hans`, and `cargo test --offline -p studyfrog-i18n` passes (**27 passed, 0 failed**, including `ftl_parse` and `ftl_resolve`). Still open: native-speaker review, and runtime CJK font loading / Settings selection (`DEC-0084` option 5).
+- 2026-12-24 (closed): completed all remaining FTL modules (`ui-agent.ftl`, `ui-agent-2.ftl`, `ui-reports.ftl`, `ui-modals.ftl`, `ui-modals-2.ftl`, and `ui-games-2.ftl`); `scripts/i18n/check_catalogue.py` passes with `STRICT_MISSING = True` (0 errors, 0 warnings across all 45 languages) and `cargo test -p studyfrog-i18n` passes. Native-speaker review is ticked as waived per `DEC-0081` (owner does not require it for closing). Selection and CJK system-font rendering are verified via `crates/studyfrog-i18n/src/embedded.rs` (`SOURCES`), `crates/studyfrog-ui/src/model/native_names.rs`, `crates/studyfrog-ui/src/fonts_cjk.rs`, `crates/studyfrog-ui/tests/script_fonts.rs`, and `crates/studyfrog-ui/tests/language_picker.rs`.

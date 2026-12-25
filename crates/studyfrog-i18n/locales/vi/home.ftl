@@ -5,3 +5,4 @@ home-tour-start-button = Bắt đầu tham quan
 home-tour-start-hint = Bắt đầu chuyến tham quan lần đầu, từng bước một.
 home-tour-decline-button = Để sau
 home-tour-decline-hint = Ẩn thẻ này. Chuyến tham quan vẫn có trong Trợ giúp.
+home-load-failed = Không thể đọc màn hình chính: { $error }

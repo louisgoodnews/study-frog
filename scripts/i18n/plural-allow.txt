@@ -5,20 +5,7 @@
 # False positives (5): the choice is a state or a fixed label, not a grammatical number.
 crates/studyfrog-achieve/src/defaults.rs	Metric::RunsFinished if n == 1 => "Finish a rehearsal run.".to_owned(),
 crates/studyfrog-service/src/xfer_discover/foundkind.rs	format!("{n} Markdown file{}", if n == 1 { "" } else { "s" })
-crates/studyfrog-ui/src/library_bulk/libraryeffect.rs	format!("{n} item{}", if n == 1 { "" } else { "s" })
-crates/studyfrog-ui/src/view/folders/grid/draw_tile.rs	let sub = if n == 1 {
-crates/studyfrog-ui/src/view/folders/list/draw_row.rs	if n == 1 {
-crates/studyfrog-ui/src/view/folders/status.rs	if n == 1 {
-crates/studyfrog-ui/src/view/folders/status.rs	if count == 1 {
-crates/studyfrog-ui/src/view/item_details/tab_schedule/status.rs	n if n > 1 => format!("Due in {n} days"),
-crates/studyfrog-ui/src/view/library_bulk/menus.rs	if n == 1 { "" } else { "s" }
-crates/studyfrog-ui/src/view/modal_pdf_preview.rs	if prev.total_pages == 1 { "" } else { "s" },
-crates/studyfrog-ui/src/view/modal_pdf_preview.rs	if prev.item_count == 1 { "" } else { "s" }
-crates/studyfrog-ui/src/view/pdf/mod.rs	if n == 1 { "page" } else { "pages" },
-crates/studyfrog-ui/src/view/pdf/mod.rs	if n == 1 { "holds" } else { "hold" },
-crates/studyfrog-ui/src/view/pdf/mod.rs	if n == 1 { "It" } else { "They" },
 crates/studyfrog-service/src/xfer_obsidian/media_dir.rs	if len == 0 || name.starts_with("http") {
 crates/studyfrog-ui/src/control_words/calendar.rs	Some("view") if words.len() == 1 => CalendarCmd::Show,
 crates/studyfrog-ui/src/control_words/calendar.rs	Some("period") if words.len() == 1 => CalendarCmd::Show,
 crates/studyfrog-ui/src/view/library_table/mod.rs	let text = if lib.scope_total == 0 {
-crates/studyfrog-ui/src/view/run_strip.rs	let comments_label = if comment_count > 0 {

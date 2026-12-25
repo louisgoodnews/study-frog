@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::help::tr;
 
 /// Which half of the dialog is shown.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -127,7 +128,7 @@ pub struct TransferState {
 /// `Some("")` the vault root, `Some(folder)` a stack (existing or new).
 pub fn import_target(t: &TransferState) -> Result<Option<String>, String> {
     match &t.new_stack {
-        Some(name) if name.trim().is_empty() => Err("Name the new stack first.".to_owned()),
+        Some(name) if name.trim().is_empty() => Err(tr("ui-modals-transfer-need-stack-name")),
         Some(name) => Ok(Some(name.trim().to_owned())),
         None => Ok(t.scope.clone()),
     }

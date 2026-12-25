@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::games::{ui_text, ui_text_args};
 
 /// Draws the prompt of a gap question with an input in place of each numbered gap.
 pub(in super::super) fn draw_gaps(
@@ -54,7 +55,9 @@ pub(in super::super) fn gap_input(
             .hint_text(placeholder)
             .desired_width(130.0),
     );
-    let label = format!("Question {} gap {}", q_idx + 1, g_idx + 1);
+    let q_s = (q_idx + 1).to_string();
+    let g_s = (g_idx + 1).to_string();
+    let label = ui_text_args("games-mock-gap-aria", &[("q", &q_s), ("g", &g_s)]);
     field.widget_info(|| WidgetInfo::labeled(Role::TextInput, true, &label));
     if field.changed() {
         out.push(Msg::MockExam(MockExamMsg::AnswerGap(q_idx, g_idx, val)));
@@ -74,10 +77,14 @@ pub(in super::super) fn draw_single(
         Some(ExamAnswer::Single(s)) => *s,
         _ => None,
     };
+    let q_s = (q_idx + 1).to_string();
     for (opt_idx, opt) in q.options.iter().enumerate() {
-        let tag = choice_tag(opt_idx);
+        let tag = choice_tag(opt_idx).to_string();
         let r = ui.radio(selected == Some(opt_idx), format!("{tag}. {opt}"));
-        let label = format!("Question {}: {tag}. {opt}", q_idx + 1);
+        let label = ui_text_args(
+            "games-mock-choice-aria",
+            &[("q", &q_s), ("tag", &tag), ("opt", opt)],
+        );
         r.widget_info(|| WidgetInfo::labeled(Role::RadioButton, true, &label));
         if r.clicked() {
             out.push(Msg::MockExam(MockExamMsg::AnswerSingle(q_idx, opt_idx)));
@@ -94,16 +101,20 @@ pub(in super::super) fn draw_multiple(
     out: &mut Vec<Msg>,
 ) {
     ui.label(&q.prompt);
-    ui.weak("Select all that apply.");
+    ui.weak(ui_text("games-mock-select-all"));
     let flags = match ans {
         Some(ExamAnswer::Multiple(v)) => v.as_slice(),
         _ => &[],
     };
+    let q_s = (q_idx + 1).to_string();
     for (opt_idx, opt) in q.options.iter().enumerate() {
-        let tag = choice_tag(opt_idx);
+        let tag = choice_tag(opt_idx).to_string();
         let mut on = flags.get(opt_idx).copied().unwrap_or(false);
         let r = ui.checkbox(&mut on, format!("{tag}. {opt}"));
-        let label = format!("Question {}: {tag}. {opt}", q_idx + 1);
+        let label = ui_text_args(
+            "games-mock-choice-aria",
+            &[("q", &q_s), ("tag", &tag), ("opt", opt)],
+        );
         r.widget_info(|| WidgetInfo::labeled(Role::CheckBox, true, &label));
         if r.changed() {
             out.push(Msg::MockExam(MockExamMsg::AnswerMultiple(

@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Zobrazí se spotřebovaný čas. Běh pokračuje do
 setup-pacing-countdown-note = Běh skončí sám, až vyprší čas; položka na obrazovce se pak počítá jako nezodpovězená.
 setup-pacing-minutes = { $minutes } min
 setup-pacing-minutes-field = Minuty odpočtu (1–180)
+setup-pacing-countdown-of = Odpočet { $time }

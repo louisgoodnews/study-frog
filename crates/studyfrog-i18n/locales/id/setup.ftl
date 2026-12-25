@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Waktu yang digunakan ditampilkan. Sesi berlanjut hi
 setup-pacing-countdown-note = Sesi berakhir dengan sendirinya saat waktu habis; item di layar kemudian dihitung sebagai tidak terjawab.
 setup-pacing-minutes = { $minutes } menit
 setup-pacing-minutes-field = Menit hitung mundur (1-180)
+setup-pacing-countdown-of = Hitung mundur { $time }

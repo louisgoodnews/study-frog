@@ -6,25 +6,19 @@ use studyfrog_core::civil::{Date, date_new, format_date, parse_date};
 use crate::planner::grid_of;
 use crate::state::State;
 use crate::theme::{palette_of, tint};
+use crate::view::image::placeholder;
 use crate::view::widgets::text_field;
 
-/// The English month names, from January to December.
-const MONTHS: [&str; 12] = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
+/// Catalogue keys for the weekday abbreviations, starting with Monday.
+const DAY_KEYS: [&str; 7] = [
+    "calendar-weekday-short-mon",
+    "calendar-weekday-short-tue",
+    "calendar-weekday-short-wed",
+    "calendar-weekday-short-thu",
+    "calendar-weekday-short-fri",
+    "calendar-weekday-short-sat",
+    "calendar-weekday-short-sun",
 ];
-/// The weekday abbreviations, starting with Monday.
-const DAY_NAMES: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 /// Moves a year and month by the given number of months, carrying over into neighbouring years.
 fn shifted((year, month): (i32, u8), by: i32) -> (i32, u8) {
@@ -52,14 +46,14 @@ pub fn date_field(ui: &mut egui::Ui, label: &str, value: &str, today: Date) -> O
     let mut changed = text_field(ui, label, value, "2026-12-31", 1);
     let id = ui.make_persistent_id(("date-picker", label));
     let open = ui.data(|d| d.get_temp::<bool>(id)).unwrap_or(false);
-    let toggle = if open {
-        "Close the date picker"
+    let toggle_key = if open {
+        "calendar-datepicker-close"
     } else {
-        "Pick date"
+        "calendar-datepicker-pick"
     };
     if ui
-        .small_button(toggle)
-        .on_hover_text("Opens the calendar to pick a day.")
+        .small_button(placeholder(toggle_key, &[]))
+        .on_hover_text(placeholder("calendar-datepicker-pick-hint", &[]))
         .clicked()
     {
         ui.data_mut(|d| d.insert_temp(id, !open));
@@ -90,16 +84,20 @@ fn month_grid(
     let pal = palette_of(ui);
     ui.horizontal(|ui| {
         if ui
-            .small_button("Earlier month")
-            .on_hover_text("Goes to an earlier month.")
+            .small_button(placeholder("calendar-datepicker-earlier", &[]))
+            .on_hover_text(placeholder("calendar-datepicker-earlier-hint", &[]))
             .clicked()
         {
             ui.data_mut(|d| d.insert_temp(month_id, shifted(month, -1)));
         }
-        ui.strong(format!("{} {}", MONTHS[usize::from(month.1) - 1], month.0));
+        let month_name = placeholder(&format!("calendar-month-{}", month.1), &[]);
+        ui.strong(placeholder(
+            "calendar-month-year",
+            &[("month", &month_name), ("year", &month.0.to_string())],
+        ));
         if ui
-            .small_button("Later month")
-            .on_hover_text("Goes to a later month.")
+            .small_button(placeholder("calendar-datepicker-later", &[]))
+            .on_hover_text(placeholder("calendar-datepicker-later-hint", &[]))
             .clicked()
         {
             ui.data_mut(|d| d.insert_temp(month_id, shifted(month, 1)));
@@ -109,8 +107,8 @@ fn month_grid(
     egui::Grid::new(month_id.with("grid"))
         .num_columns(7)
         .show(ui, |ui| {
-            for name in DAY_NAMES {
-                ui.weak(name);
+            for key in DAY_KEYS {
+                ui.weak(placeholder(key, &[]));
             }
             ui.end_row();
             for (i, day) in grid_of(month).into_iter().enumerate() {
@@ -124,7 +122,9 @@ fn month_grid(
                 } else if day == today {
                     button = button.stroke(egui::Stroke::new(1.0, pal.accent));
                 }
-                let response = ui.add(button).on_hover_text("Picks this day.");
+                let response = ui
+                    .add(button)
+                    .on_hover_text(placeholder("calendar-datepicker-pick-day-hint", &[]));
                 response.widget_info(|| WidgetInfo::labeled(Role::Button, true, format_date(day)));
                 if response.clicked() {
                     picked = Some(day);

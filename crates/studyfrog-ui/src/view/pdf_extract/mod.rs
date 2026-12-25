@@ -6,6 +6,7 @@ use eframe::egui;
 use studyfrog_store::overview::StackRow;
 
 use crate::agent_types::AgentMsg;
+use crate::model::ui_language::{LangState, label};
 use crate::pdf_extract_types::ExtractMsg;
 use crate::pdf_types::{PdfMsg, PdfView};
 use crate::state::Screen;
@@ -23,24 +24,29 @@ fn send(out: &mut Vec<Msg>, m: ExtractMsg) {
 }
 
 /// Draw the panel.
-pub fn draw(view: &PdfView, stacks: &[StackRow], ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.strong("Make a note from the text");
-    ui.weak("The note keeps a link back to the page.");
-    form::form(view, stacks, ui, out);
-    pictures(view, ui, out);
-    draft::draft(view, ui, out);
-    assistant(view, ui, out);
-    sourced::sourced(view, ui, out);
+pub fn draw(
+    view: &PdfView,
+    stacks: &[StackRow],
+    lang: &LangState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
+    ui.strong(label(lang, "ui-pdf-extract-heading"));
+    ui.weak(label(lang, "ui-pdf-extract-intro"));
+    form::form(view, stacks, lang, ui, out);
+    pictures(view, lang, ui, out);
+    draft::draft(view, lang, ui, out);
+    assistant(view, lang, ui, out);
+    sourced::sourced(view, lang, ui, out);
 }
 
 /// Hand the pages to the assistant as extra reading.
-fn assistant(view: &PdfView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+fn assistant(view: &PdfView, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.separator();
     let last = view.extract.last.unwrap_or(view.page).max(view.page);
-    let hint = "Opens the assistant with these pages as extra reading; nothing is sent until you press Send";
     if ui
-        .button("Ask the assistant about these pages")
-        .on_hover_text(hint)
+        .button(label(lang, "ui-pdf-extract-assistant"))
+        .on_hover_text(label(lang, "ui-pdf-extract-assistant-hint"))
         .clicked()
     {
         out.push(Msg::Agent(AgentMsg::UsePdfPages(

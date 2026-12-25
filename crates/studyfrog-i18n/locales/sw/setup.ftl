@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Muda uliotumika unaonyeshwa. Zoezi linaendelea hadi
 setup-pacing-countdown-note = Zoezi linaisha lenyewe muda utakapokwisha; kipengee kilicho kwenye skrini kinahesabiwa kuwa hakijajibiwa.
 setup-pacing-minutes = Dakika { $minutes }
 setup-pacing-minutes-field = Dakika za hesabu ya kurudi nyuma (1-180)
+setup-pacing-countdown-of = Kuhesabu chini kwa { $time }

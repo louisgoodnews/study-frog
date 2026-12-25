@@ -1,16 +1,18 @@
 use super::*;
+use crate::view::games::{ui_text, ui_text_args};
 
 /// Draws the keypad that types into the active working row.
 pub(in super::super) fn keypad(ui: &mut egui::Ui, d: &MathDrill, out: &mut Vec<Msg>) {
     ui.add_space(6.0);
-    ui.label(format!("Keypad types into: {}", STEP_LABELS[d.active]));
+    ui.label(ui_text_args(
+        "games-math-keypad-into",
+        &[("step", STEP_LABELS[d.active])],
+    ));
+    let tip = ui_text("games-math-keypad-hint");
     for r in KEYS {
         ui.horizontal(|ui| {
             for k in r.into_iter().filter(|k| !k.is_empty()) {
-                if kit::quiet_button(ui, k)
-                    .on_hover_text("Types this key into the row the keypad shows.")
-                    .clicked()
-                {
+                if kit::quiet_button(ui, k).on_hover_text(&tip).clicked() {
                     out.push(Msg::Math(MathMsg::Key(k.to_owned())));
                 }
             }
@@ -25,25 +27,22 @@ pub(in super::super) fn feedback(ui: &mut egui::Ui, d: &MathDrill, pal: &crate::
     };
     ui.add_space(8.0);
     let rows_right = f.diagnosis.deviates_at.is_none();
-    let (color, text) = match verdict(f.answer_correct, rows_right) {
-        Verdict::WellWorked => (pal.success, "Correct. Well worked."),
-        Verdict::AnswerRightRowWrong => (
-            pal.warning,
-            "The final answer is within tolerance, but a working row is wrong.",
-        ),
-        Verdict::AnswerOutside => (pal.warning, "Not yet: the answer is outside the tolerance."),
+    let (color, key) = match verdict(f.answer_correct, rows_right) {
+        Verdict::WellWorked => (pal.success, "games-math-verdict-ok"),
+        Verdict::AnswerRightRowWrong => (pal.warning, "games-math-verdict-row"),
+        Verdict::AnswerOutside => (pal.warning, "games-math-verdict-outside"),
     };
     let row = f
         .diagnosis
         .deviates_at
         .and_then(|i| STEP_LABELS.get(i))
-        .map(|label| format!("Check the row {label}."));
+        .map(|label| ui_text_args("games-math-check-row", &[("label", label)]));
     Frame::new()
         .stroke(Stroke::new(2.0, color))
         .corner_radius(10)
         .inner_margin(10)
         .show(ui, |ui| {
-            ui.colored_label(color, text);
+            ui.colored_label(color, ui_text(key));
             if let Some(row) = row {
                 ui.label(row);
             }
@@ -54,7 +53,7 @@ pub(in super::super) fn feedback(ui: &mut egui::Ui, d: &MathDrill, pal: &crate::
 /// Draws the full worked solution: the value of each step and the score.
 pub(in super::super) fn solution(ui: &mut egui::Ui, d: &MathDrill, trace: &[TraceStep]) {
     ui.add_space(8.0);
-    ui.label(egui::RichText::new("Full solution").strong());
+    ui.label(egui::RichText::new(ui_text("games-math-full-solution")).strong());
     for (label, step) in STEP_LABELS.iter().zip(trace) {
         ui.label(format!("{label} = {}", fmt(step.value)));
     }
@@ -68,17 +67,25 @@ pub(in super::super) fn score(ui: &mut egui::Ui, d: &MathDrill, trace: &[TraceSt
     let se = trace.last().map_or(0.0, |s| s.value);
     let r = score_report(e.raw, e.mean, e.s_x, se);
     ui.add_space(6.0);
-    ui.label(format!(
-        "A person scores {} on this test (mean {}, s_x {}).",
-        e.raw, e.mean, e.s_x
+    let raw = e.raw.to_string();
+    let mean = e.mean.to_string();
+    let sx = e.s_x.to_string();
+    ui.label(ui_text_args(
+        "games-math-person-score",
+        &[("raw", &raw), ("mean", &mean), ("sx", &sx)],
     ));
-    ui.label(format!(
-        "z = {:.2}, T score = {:.1}, IQ-scale score = {:.1}.",
-        r.z, r.t_score, r.iq_score
+    let z = format!("{:.2}", r.z);
+    let t = format!("{:.1}", r.t_score);
+    let iq = format!("{:.1}", r.iq_score);
+    ui.label(ui_text_args(
+        "games-math-z-t-iq",
+        &[("z", &z), ("t", &t), ("iq", &iq)],
     ));
-    ui.label(format!(
-        "95% confidence band for the true score: {:.1} to {:.1}.",
-        r.band.0, r.band.1
+    let low = format!("{:.1}", r.band.0);
+    let high = format!("{:.1}", r.band.1);
+    ui.label(ui_text_args(
+        "games-math-ci-band",
+        &[("low", &low), ("high", &high)],
     ));
 }
 

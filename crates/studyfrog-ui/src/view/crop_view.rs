@@ -1,15 +1,10 @@
-//! The crop mode on a shown picture (EPIC-094 slice 2): a drag over the picture draws the rectangle and
-//! reports it, and the confirm and cancel buttons under it send the crop as a picture edit does. The
-//! geometry is in `crop_geometry`; this file only draws and reads the pointer.
+//! The crop mode on a shown picture (EPIC-094 slice 2): drag or arrow keys adjust the rectangle,
+//! and Enter/Escape or confirm/cancel buttons finish or discard it.
 
-use std::path::Path;
-
-use eframe::egui::{self, Id, Pos2, Rect, Sense, vec2};
-use studyfrog_service::image_edit::CropBox;
+use eframe::egui::{self, Id, Key, Pos2, Rect, Sense, vec2};
 
 use crate::crop_geometry::{self, CropEdit};
 use crate::msg::{Msg, MsgImport};
-use crate::picture_load::{self, Picture};
 use crate::view::image::{self, placeholder};
 
 /// The id under which the crop being made is kept in the frame memory, for the picture drawing.
@@ -21,17 +16,12 @@ fn crop_key() -> Id {
 /// it is for.
 pub fn set_crop(ctx: &egui::Context, edit: Option<&CropEdit>) {
     ctx.data_mut(|d| match edit {
-        Some(e) => {
-            d.insert_temp(crop_key(), e.clone());
-        }
-        None => {
-            d.remove::<CropEdit>(crop_key());
-        }
+        Some(e) => _ = d.insert_temp(crop_key(), e.clone()),
+        None => d.remove::<CropEdit>(crop_key()),
     });
 }
 
-/// The crop mode of the shown picture at `path`, when that picture is the one being cropped and its
-/// pixels are known. `shown` is the picture's response, so its rectangle is the picture on screen.
+/// The crop mode of the shown picture at `path`, when that picture is the one being cropped.
 pub fn crop_on(ui: &mut egui::Ui, path: &str, shown: &egui::Response, out: &mut Vec<Msg>) {
     let Some(edit) = ui.ctx().data(|d| d.get_temp::<CropEdit>(crop_key())) else {
         return;
@@ -39,23 +29,50 @@ pub fn crop_on(ui: &mut egui::Ui, path: &str, shown: &egui::Response, out: &mut 
     if edit.path != path {
         return;
     }
-    let Some(pixels) = picture_pixels(ui, path) else {
+    let Some(pixels) = image::picture_pixels(ui, path) else {
+        if !ui.ctx().egui_wants_keyboard_input() && ui.input(|i| i.key_pressed(Key::Escape)) {
+            out.push(Msg::Import(MsgImport::CropCancel));
+        }
         return;
     };
+    handle_keys(ui, pixels, &edit, out);
     drag_area(ui, shown.rect, pixels, &edit, out);
     buttons(ui, shown.rect, &edit, out);
 }
 
-/// The size in pixels of the vault picture at `path`, when it is decoded and shown.
-fn picture_pixels(ui: &egui::Ui, path: &str) -> Option<[u32; 2]> {
-    let root = ui.ctx().data(|d| d.get_temp::<String>(image::root_key()))?;
-    let (root, uri) = image::root_and_uri(Some(root.as_str()), path)?;
-    match picture_load::load(ui.ctx(), &uri, &Path::new(&root).join(path)) {
-        Picture::Ready(texture) => {
-            let [w, h] = texture.size();
-            Some([u32::try_from(w).ok()?, u32::try_from(h).ok()?])
-        }
-        Picture::Loading | Picture::Failed => None,
+/// Handles Arrow nudge (`Shift+Arrow` resize), `Enter` confirm, `Escape` cancel, and `[`/`]` rotate.
+fn handle_keys(ui: &egui::Ui, pixels: [u32; 2], edit: &CropEdit, out: &mut Vec<Msg>) {
+    if ui.ctx().egui_wants_keyboard_input() {
+        return;
+    }
+    if ui.input(|i| i.key_pressed(Key::Escape)) {
+        out.push(Msg::Import(MsgImport::CropCancel));
+        return;
+    }
+    if edit.rect.is_some() && ui.input(|i| i.key_pressed(Key::Enter)) {
+        out.push(Msg::Import(MsgImport::CropConfirm));
+        return;
+    }
+    if image::rotate_keys(ui, &edit.path, out) {
+        return;
+    }
+    let s = crop_geometry::NUDGE_STEP_PX;
+    let (dx, dy, shift) = ui.input(|i| {
+        let dx = i32::from(i.key_pressed(Key::ArrowRight)) * s
+            - i32::from(i.key_pressed(Key::ArrowLeft)) * s;
+        let dy = i32::from(i.key_pressed(Key::ArrowDown)) * s
+            - i32::from(i.key_pressed(Key::ArrowUp)) * s;
+        (dx, dy, i.modifiers.shift)
+    });
+    if (dx != 0 || dy != 0)
+        && let Some(base) = edit.rect.or_else(|| crop_geometry::default_box(pixels))
+    {
+        let next = if shift {
+            crop_geometry::resize_box(base, dx, dy, pixels)
+        } else {
+            crop_geometry::nudge_box(base, dx, dy, pixels)
+        };
+        out.push(Msg::Import(MsgImport::CropSet(Some(next))));
     }
 }
 
@@ -78,26 +95,27 @@ pub fn drag_area(
     if response.dragged() {
         let start = ui.data(|d| d.get_temp::<Pos2>(id));
         if let (Some(start), Some(now)) = (start, response.interact_pointer_pos()) {
-            let rect = crop_geometry::drag_box(start, now, shown, pixels);
-            out.push(Msg::Import(MsgImport::CropSet(rect)));
+            out.push(Msg::Import(MsgImport::CropSet(crop_geometry::drag_box(
+                start, now, shown, pixels,
+            ))));
         }
     }
-    draw_rect(ui, shown, pixels, edit.rect);
-}
-
-/// Outlines the crop rectangle on the picture, when there is one.
-fn draw_rect(ui: &egui::Ui, shown: Rect, pixels: [u32; 2], rect: Option<CropBox>) {
-    let Some(screen) = rect.and_then(|r| crop_geometry::box_to_screen(r, shown, pixels)) else {
-        return;
-    };
-    let stroke = ui.visuals().selection.stroke;
-    ui.painter()
-        .rect_stroke(screen, 0.0, stroke, egui::StrokeKind::Outside);
+    if let Some(screen) = edit
+        .rect
+        .and_then(|r| crop_geometry::box_to_screen(r, shown, pixels))
+    {
+        ui.painter().rect_stroke(
+            screen,
+            0.0,
+            ui.visuals().selection.stroke,
+            egui::StrokeKind::Outside,
+        );
+    }
 }
 
 /// The hint, and the confirm and cancel buttons, placed under the picture. Confirm is off until a drag
-/// has given a rectangle.
-pub fn buttons(ui: &egui::Ui, shown: Rect, edit: &CropEdit, out: &mut Vec<Msg>) {
+/// or arrow key has given a rectangle.
+pub fn buttons(ui: &mut egui::Ui, shown: Rect, edit: &CropEdit, out: &mut Vec<Msg>) {
     let origin = shown.left_bottom() + vec2(0.0, 4.0);
     egui::Area::new(Id::unique("studyfrog-crop-bar"))
         .order(egui::Order::Foreground)
@@ -107,11 +125,19 @@ pub fn buttons(ui: &egui::Ui, shown: Rect, edit: &CropEdit, out: &mut Vec<Msg>) 
             ui.horizontal(|ui| {
                 let confirm = egui::Button::new(placeholder("picture-crop-confirm", &[]));
                 let hint = placeholder("picture-crop-confirm-hint", &[]);
-                if ui.add_enabled(edit.rect.is_some(), confirm).on_hover_text(hint).clicked() {
+                if ui
+                    .add_enabled(edit.rect.is_some(), confirm)
+                    .on_hover_text(hint)
+                    .clicked()
+                {
                     out.push(Msg::Import(MsgImport::CropConfirm));
                 }
                 let hint = placeholder("picture-crop-cancel-hint", &[]);
-                if ui.button(placeholder("picture-crop-cancel", &[])).on_hover_text(hint).clicked() {
+                if ui
+                    .button(placeholder("picture-crop-cancel", &[]))
+                    .on_hover_text(hint)
+                    .clicked()
+                {
                     out.push(Msg::Import(MsgImport::CropCancel));
                 }
             });

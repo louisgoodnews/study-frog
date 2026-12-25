@@ -5,6 +5,7 @@ use super::{
     put_session, with_notice,
 };
 use crate::effect::{Effect, EffectBrowse};
+use crate::model::ui_language::{label_args, label_count_args};
 use crate::state::{NoticeKind, State};
 use studyfrog_rehearsal::blitz_gate::BlitzEligibility;
 use studyfrog_rehearsal::encode_gate::{
@@ -61,13 +62,28 @@ pub(super) fn apply(state: &mut State, msg: Phase2Msg) -> Vec<Effect> {
                 Ok(BlitzEligibility::Allowed {
                     learned_count,
                     excluded_new_count,
-                }) => with_notice(
-                    state,
-                    format!(
-                        "Blitz ready: {learned_count} learned item(s) eligible ({excluded_new_count} unseen excluded by Guardrail G2)."
-                    ),
-                    NoticeKind::Info,
-                ),
+                }) => {
+                    let learned = label_count_args(
+                        &state.lang,
+                        "games-blitz-learned",
+                        "n",
+                        learned_count,
+                        &[],
+                    );
+                    let excluded = label_count_args(
+                        &state.lang,
+                        "games-blitz-excluded",
+                        "n",
+                        excluded_new_count,
+                        &[],
+                    );
+                    let text = label_args(
+                        &state.lang,
+                        "games-blitz-ready",
+                        &[("learned", &learned), ("excluded", &excluded)],
+                    );
+                    with_notice(state, text, NoticeKind::Info);
+                }
                 Ok(BlitzEligibility::Refused { reason }) => {
                     with_notice(state, reason, NoticeKind::Info)
                 }

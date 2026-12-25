@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::label;
 
 /// The page's heading: the stack's name, "Inbox" or "All items".
 pub(in super::super) fn heading(state: &State) -> String {
@@ -8,8 +9,8 @@ pub(in super::super) fn heading(state: &State) -> String {
             .as_ref()
             .and_then(|v| v.overview.stacks.iter().find(|s| s.folder == *folder))
             .map_or_else(|| folder.clone(), |s| s.title.clone()),
-        Selection::Inbox => "Inbox".to_owned(),
-        Selection::Nothing => "All items".to_owned(),
+        Selection::Inbox => label(&state.lang, "ui-items-inbox").into_owned(),
+        Selection::Nothing => label(&state.lang, "ui-items-heading-all").into_owned(),
     }
 }
 
@@ -34,12 +35,11 @@ pub(in super::super) fn list(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg
                 Selection::Stack(folder) => Some(folder.clone()),
                 _ => None,
             };
-            ui.menu_button("More…", |ui| {
+            let lang = &state.lang;
+            ui.menu_button(label(lang, "ui-items-list-more"), |ui| {
                 if ui
-                    .button("Export…")
-                    .on_hover_text(
-                        "Opens the export dialog: choose a format and where to write the file.",
-                    )
+                    .button(label(lang, "ui-items-export"))
+                    .on_hover_text(label(lang, "ui-items-export-hint"))
                     .clicked()
                 {
                     let open = crate::transfer_ui::TransferMsg::Open(
@@ -51,10 +51,8 @@ pub(in super::super) fn list(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg
                 }
                 if can_add_from_extension(state)
                     && ui
-                        .button("Add from extension…")
-                        .on_hover_text(
-                            "Adds cards from a card type or importer that an extension provides.",
-                        )
+                        .button(label(lang, "ui-items-add-extension"))
+                        .on_hover_text(label(lang, "ui-items-add-extension-hint"))
                         .clicked()
                 {
                     out.push(Msg::Modal(crate::modal::ModalMsg::OpenImport));
@@ -63,7 +61,7 @@ pub(in super::super) fn list(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg
                 crate::view::library_keys::button(state, ui, out);
             })
             .response
-            .on_hover_text("Shows more options.");
+            .on_hover_text(label(lang, "ui-items-more-options-hint"));
         });
     });
     ui.add_space(6.0);

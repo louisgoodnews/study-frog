@@ -46,20 +46,27 @@ pub fn stated_type(value: Option<&str>) -> AnswerType {
 }
 
 /// The label of an answer type in the Create dialog and the editor.
-pub fn answer_type_label(t: AnswerType) -> &'static str {
-    match t {
-        AnswerType::Open => "Open text",
-        AnswerType::Single => "Single choice",
-        AnswerType::Multiple => "Multiple select",
-    }
+pub fn answer_type_label(t: AnswerType) -> String {
+    let key = match t {
+        AnswerType::Open => "ui-editor-choice-type-open",
+        AnswerType::Single => "ui-editor-choice-type-single",
+        AnswerType::Multiple => "ui-editor-choice-type-multiple",
+    };
+    crate::view::help::tr(key)
 }
 
 /// The option lines a new choice item starts with: one correct for single choice, two correct for multiple select.
 /// Each option has placeholder text, because an option without text is not a choice the parser reads.
 pub(in super::super) fn template_rows(t: AnswerType) -> Vec<Row> {
-    let row = |n: u8, correct| Row {
-        text: format!("Option {n}"),
-        correct,
+    let row = |n: u8, correct| {
+        let num = n.to_string();
+        Row {
+            text: crate::view::help::tr_args(
+                "ui-editor-choice-option-placeholder",
+                &[("number", &num)],
+            ),
+            correct,
+        }
     };
     match t {
         AnswerType::Open => Vec::new(),

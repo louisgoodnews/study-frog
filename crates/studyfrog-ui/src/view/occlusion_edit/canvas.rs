@@ -58,6 +58,11 @@ pub(super) fn canvas(o: &Occlusion, id: Id, ui: &mut egui::Ui, out: &mut Vec<Msg
             None => d.remove::<usize>(id.with("selected")),
         });
     }
-    let name = format!("Picture with {} masks: drag to draw a mask", o.masks.len());
+    let name = crate::view::help::tr_count_args(
+        "ui-editor-occlusion-canvas-a11y",
+        "n",
+        o.masks.len(),
+        &[],
+    );
     r.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, name.clone()));
 }

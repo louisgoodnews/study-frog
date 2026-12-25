@@ -5,3 +5,4 @@ home-tour-start-button = परिचय शुरू करें
 home-tour-start-hint = पहली बार का परिचय एक-एक चरण में शुरू करता है।
 home-tour-decline-button = अभी नहीं
 home-tour-decline-hint = यह कार्ड छिपाता है। परिचय सहायता में उपलब्ध रहता है।
+home-load-failed = होम स्क्रीन पढ़ी नहीं जा सकी: { $error }

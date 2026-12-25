@@ -7,7 +7,7 @@ use studyfrog_speech::read_state::{
     next,
 };
 use studyfrog_speech::runner::SpeechError;
-use studyfrog_speech::wav::Clip;
+use studyfrog_speech::wav::{Clip, WavError};
 
 fn clip() -> Clip {
     Clip {
@@ -118,4 +118,25 @@ fn empty_text_starts_nothing() {
     let (state, cmd) = next(&ReadState::Idle, start("   "));
     assert_eq!(state, ReadState::Idle);
     assert_eq!(cmd, None);
+}
+
+#[test]
+fn failure_of_maps_each_error_to_its_fluent_key() {
+    let ReadFailure::Fault(bad_text) = failure_of(&SpeechError::BadText) else {
+        panic!("expected Fault");
+    };
+    assert_eq!(bad_text.key, "speech-read-bad-text");
+    assert!(bad_text.args.is_empty());
+
+    let ReadFailure::Fault(runtime) = failure_of(&SpeechError::Runtime("exit 2".into())) else {
+        panic!("expected Fault");
+    };
+    assert_eq!(runtime.key, "speech-read-failed");
+    assert_eq!(runtime.args, vec![("reason", "exit 2".to_owned())]);
+
+    let ReadFailure::Fault(wav) = failure_of(&SpeechError::Wav(WavError::NotRiff)) else {
+        panic!("expected Fault");
+    };
+    assert_eq!(wav.key, "speech-read-wav-unreadable");
+    assert!(wav.args.is_empty());
 }

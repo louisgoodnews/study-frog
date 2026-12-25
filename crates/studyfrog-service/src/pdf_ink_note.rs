@@ -3,7 +3,7 @@
 //! so the item page and the viewer find it.
 
 use crate::create::IdSource;
-use crate::create_more::{Created, NewItem, NewKind, create_item};
+use crate::create_more::{Created, NewItem, NewKind, create_item_with_extra};
 use crate::pdf_ink::load_ink;
 use crate::pdf_notes::source_of;
 use crate::session::{ServiceError, VaultInfo, VaultSession};
@@ -15,10 +15,12 @@ pub struct InkNoteRequest<'a> {
     pub pdf: &'a str,
     /// The page (0-based).
     pub page: usize,
-    /// The text the person typed for the handwriting.
+    /// The text the person typed or confirmed for the handwriting.
     pub text: &'a str,
     /// The stack (vault-relative folder) the note goes into.
     pub folder: &'a str,
+    /// Name of the recogniser that read the handwriting, if any (recorded in front matter).
+    pub recogniser: Option<&'a str>,
 }
 
 /// Whether the ink file of a PDF has a stroke on this page (0-based).
@@ -66,5 +68,12 @@ pub fn note_from_ink(
         difficulty: None,
         also_in: None,
     };
-    create_item(session, &item, ids)
+    let extra: Vec<(&str, &str)> = req
+        .recogniser
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(|name| ("recogniser", name))
+        .into_iter()
+        .collect();
+    create_item_with_extra(session, &item, ids, &extra)
 }

@@ -4,14 +4,15 @@ use studyfrog_service::bulk::Snapshot;
 
 use crate::effect::Effect;
 use crate::modal_types::{Modal, ModalMsg, Toast, ToastAction};
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::stack_mark_ui::StackMarkEffect;
 use crate::state::{Notice, NoticeKind, Selection, State};
 
 /// Builds a toast that offers to undo a mark, staying until the user clicks it.
-fn toast_undo(title: String, snap: Snapshot) -> Toast {
+fn toast_undo(lang: &LangState, title: String, snap: Snapshot) -> Toast {
     Toast {
         title,
-        detail: "Click to undo".to_owned(),
+        detail: label(lang, "ui-modals-toast-click-undo").into_owned(),
         action: ToastAction::UndoMark(snap),
         expires_ms: None,
     }
@@ -60,38 +61,44 @@ pub(crate) fn apply(state: &mut State, msg: ModalMsg) -> Vec<Effect> {
                     .clone()
                     .map_or(Selection::Nothing, Selection::Stack);
             }
-            state.toasts.push(toast_undo(
-                format!("Made \"{}\" a normal folder", plan.title),
-                snap,
-            ));
+            let title = label_args(
+                &state.lang,
+                "ui-modals-mark-unmarked-toast",
+                &[("title", &plan.title)],
+            );
+            state.toasts.push(toast_undo(&state.lang, title, snap));
             Vec::new()
         }
         ModalMsg::Unmarked(Err(e)) => error(state, e),
         ModalMsg::MarkAsStack(folder) => vec![Effect::StackMark(StackMarkEffect::Mark(folder))],
         ModalMsg::Marked(Ok((info, snap, created))) => {
             state.vault = Some(info);
-            state.toasts.push(toast_undo(
-                format!("Made \"{}\" a stack", created.title),
-                snap,
-            ));
+            let title = label_args(
+                &state.lang,
+                "ui-modals-mark-marked-toast",
+                &[("title", &created.title)],
+            );
+            state.toasts.push(toast_undo(&state.lang, title, snap));
             Vec::new()
         }
         ModalMsg::Marked(Err(e)) => error(state, e),
         ModalMsg::UndoMark(snap) => vec![Effect::StackMark(StackMarkEffect::Undo(snap))],
         ModalMsg::MarkUndone(Ok(info)) => {
             state.vault = Some(info);
-            state
-                .toasts
-                .push(toast_info("Reverted folder change".to_owned()));
+            state.toasts.push(toast_info(
+                label(&state.lang, "ui-modals-mark-undone-toast").into_owned(),
+            ));
             Vec::new()
         }
         ModalMsg::MarkUndone(Err(e)) => error(state, e),
         ModalMsg::CreatedFolder(Ok((info, name))) => {
             state.modal = None;
             state.vault = Some(info);
-            state
-                .toasts
-                .push(toast_info(format!("Created folder \"{name}\"")));
+            state.toasts.push(toast_info(label_args(
+                &state.lang,
+                "ui-modals-mark-folder-created-toast",
+                &[("name", &name)],
+            )));
             Vec::new()
         }
         ModalMsg::CreatedFolder(Err(e)) => error(state, e),

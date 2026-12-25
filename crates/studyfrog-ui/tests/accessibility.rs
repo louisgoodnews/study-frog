@@ -82,3 +82,64 @@ fn the_trash_section_names_each_row_and_empty_button() {
         "each row's buttons name the item they act on"
     );
 }
+
+#[test]
+fn the_rehearsal_hint_collapsible_and_review_note_have_accessible_names() {
+    use common::runs::finished_hinted_run;
+    use common::views::running_model;
+    use studyfrog_core::review::Rating;
+    use studyfrog_core::run::RunMode;
+    use studyfrog_core::uid::Uid;
+    use studyfrog_rehearsal::input::Action;
+    use studyfrog_service::content::ItemContent;
+    use studyfrog_ui::msg::MsgRehearsal;
+
+    let mut active = running_model(RunMode::Flip);
+    let content = ItemContent {
+        title: "Numbers".into(),
+        prompt: "Count".into(),
+        answer: "One, two, three".into(),
+        hint: "Start with 1.".into(),
+        ..Default::default()
+    };
+    apply(
+        &mut active,
+        Msg::Rehearsal(MsgRehearsal::ItemLoaded(Uid(1), Ok(content))),
+    );
+    let mut h = harness(active);
+    h.run();
+    assert_all_named(&h, "rehearsal with closed hint collapsible");
+    assert!(
+        h.query_by_label("Hint").is_some(),
+        "the hint collapsible is exposed in the AccessKit tree with label 'Hint'"
+    );
+
+    let mut opened = running_model(RunMode::Flip);
+    let content = ItemContent {
+        title: "Numbers".into(),
+        prompt: "Count".into(),
+        answer: "One, two, three".into(),
+        hint: "Start with 1.".into(),
+        ..Default::default()
+    };
+    apply(
+        &mut opened,
+        Msg::Rehearsal(MsgRehearsal::ItemLoaded(Uid(1), Ok(content))),
+    );
+    apply(
+        &mut opened,
+        Msg::Rehearsal(MsgRehearsal::RunAction(Action::OpenHint)),
+    );
+    apply(
+        &mut opened,
+        Msg::Rehearsal(MsgRehearsal::RunAction(Action::Flip)),
+    );
+    let mut h = harness(opened);
+    h.run();
+    assert_all_named(&h, "rehearsal with opened hint and lowered rating buttons");
+
+    let review = finished_hinted_run(12.0, Some(Rating::Good), Rating::Good);
+    let mut h = harness(review);
+    h.run();
+    assert_all_named(&h, "finished run review after opened hint");
+}

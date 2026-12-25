@@ -1,33 +1,35 @@
 use super::*;
+use crate::model::ui_language::label;
 
 /// The dialog's content.
 pub fn transfer(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let t = &state.transfer;
+    let lang = &state.lang;
 
     gradient_panel::band(ui);
     ui.add_space(6.0);
     ui.horizontal(|ui| {
         ui.strong(
-            RichText::new("Import and export")
+            RichText::new(label(lang, "ui-modals-transfer-title"))
                 .size(crate::typo::size(ui, crate::typo::Tier::Heading)),
         );
         ui.add_space(8.0);
         let tabs = [
             (
                 Tab::Export,
-                "Export",
-                "Writes the library or a stack to a file.",
+                "ui-modals-export-submit",
+                "ui-modals-transfer-export-hint",
             ),
             (
                 Tab::Import,
-                "Import",
-                "Reads cards, notes or stacks from a file or folder.",
+                "ui-modals-transfer-import-tab",
+                "ui-modals-transfer-import-hint",
             ),
         ];
-        for (tab, label, tip) in tabs {
+        for (tab, label_key, tip_key) in tabs {
             if ui
-                .selectable_label(t.tab == tab, label)
-                .on_hover_text(tip)
+                .selectable_label(t.tab == tab, label(lang, label_key))
+                .on_hover_text(label(lang, tip_key))
                 .clicked()
             {
                 send(out, TransferMsg::Tab(tab));
@@ -35,8 +37,8 @@ pub fn transfer(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         }
         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if ui
-                .button("Cancel")
-                .on_hover_text("Closes this without making the change.")
+                .button(label(lang, "common-cancel"))
+                .on_hover_text(label(lang, "ui-modals-close-no-change-hint"))
                 .clicked()
             {
                 out.push(Msg::Modal(ModalMsg::Close));

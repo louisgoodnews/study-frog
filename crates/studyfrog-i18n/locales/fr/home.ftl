@@ -5,3 +5,4 @@ home-tour-start-button = Commencer le parcours
 home-tour-start-hint = Lance le parcours de première utilisation, étape par étape.
 home-tour-decline-button = Pas maintenant
 home-tour-decline-hint = Masque cette carte. Le parcours reste accessible dans l'Aide.
+home-load-failed = Impossible de lire l'écran d'accueil : { $error }

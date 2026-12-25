@@ -18,5 +18,5 @@ pub mod visual;
 pub use catalogue::{Catalogue, is_selected_rtl, load_catalogue};
 pub use embedded::load_embedded;
 pub use error::I18nError;
-pub use lookup::{t, t_args, t_with, try_t};
+pub use lookup::{t, t_args, t_count_args, t_with, try_t};
 pub use resolve::{AUTO, normalise_locale, requested_tag};

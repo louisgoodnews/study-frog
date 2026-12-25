@@ -3,25 +3,36 @@
 
 use eframe::egui;
 use studyfrog_rehearsal::input::Action;
-use studyfrog_speech::choice_text::{in_use_message, no_model_message};
+use studyfrog_speech::choice_text::{in_use_key, name_key, no_model_key};
 use studyfrog_speech::ptt_state::{PttEvent, PttState};
 
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::msg::{Msg, MsgRehearsal};
 use crate::run_state::RunView;
 use crate::view::kit;
 use crate::view::widgets::text_field;
 
 /// The answer field, the push-to-talk button with what it last did, then the submit button.
-pub(super) fn draw(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    if let Some(text) = text_field(ui, "Your answer", &run.answer, "type your answer", 3) {
+pub(super) fn draw(
+    run: &RunView,
+    lang: &LangState,
+    ready: bool,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
+    let field_label = label(lang, "speech-answer-label");
+    let placeholder = label(lang, "speech-answer-placeholder");
+    if let Some(text) = text_field(ui, &field_label, &run.answer, &placeholder, 3) {
         out.push(Msg::Rehearsal(MsgRehearsal::AnswerEdited(text)));
     }
-    push_to_talk(run, ready, ui, out);
-    speech_line(&run.speech, ui);
+    push_to_talk(run, lang, ready, ui, out);
+    speech_line(&run.speech, lang, ui);
     let answered = !run.answer.trim().is_empty();
+    let submit = label(lang, "speech-answer-submit");
+    let submit_hint = label(lang, "speech-answer-submit-hint");
     if ui
         .add_enabled_ui(answered, |ui| {
-            kit::primary_button(ui, "Submit answer").on_hover_text("Checks your typed answer.")
+            kit::primary_button(ui, &submit).on_hover_text(submit_hint)
         })
         .inner
         .clicked()
@@ -33,13 +44,22 @@ pub(super) fn draw(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<
 
 /// The push-to-talk button. Held down it sends a press; let go, a release. It is disabled while the recording is
 /// transcribed, and when no speech model is present, which the line beside it says.
-fn push_to_talk(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+fn push_to_talk(
+    run: &RunView,
+    lang: &LangState,
+    ready: bool,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let enabled = ready && run.speech != PttState::Transcribing;
     let id = ui.scope_id().with("push-to-talk-held");
     let was_held = ui.data(|d| d.get_temp::<bool>(id)).unwrap_or(false);
     let response = ui
-        .add_enabled(enabled, egui::Button::new("Hold to speak"))
-        .on_hover_text("Hold the button and speak your answer; release it to transcribe.");
+        .add_enabled(
+            enabled,
+            egui::Button::new(label(lang, "speech-ptt-hold-button")),
+        )
+        .on_hover_text(label(lang, "speech-ptt-hold-hint"));
     let held = enabled && response.is_pointer_button_down_on();
     if held != was_held {
         let event = if held {
@@ -51,35 +71,38 @@ fn push_to_talk(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<Msg
     }
     ui.data_mut(|d| d.insert_temp(id, held));
     if !ready {
-        ui.weak(no_model_message());
+        ui.weak(label(lang, no_model_key()));
     }
 }
 
 /// What the button last did: the recording, the transcription, the model in use, or why it failed.
-fn speech_line(state: &PttState, ui: &mut egui::Ui) {
+fn speech_line(state: &PttState, lang: &LangState, ui: &mut egui::Ui) {
     match state {
         PttState::Idle => {}
         PttState::Recording => {
-            ui.label("Recording. Release the button to transcribe.");
+            ui.label(label(lang, "speech-ptt-recording"));
         }
         PttState::Transcribing => {
-            ui.weak("Transcribing your answer.");
+            ui.weak(label(lang, "speech-ptt-transcribing"));
         }
         PttState::Done {
             model, fallback, ..
         } => {
-            ui.weak(format!(
-                "Transcribed. {}",
-                in_use_message(*model, *fallback)
+            let name = label(lang, name_key(*model));
+            let status = label_args(lang, in_use_key(*fallback), &[("model", &name)]);
+            ui.weak(label_args(
+                lang,
+                "speech-ptt-transcribed",
+                &[("status", &status)],
             ));
         }
         PttState::TooShort => {
-            ui.weak("The recording was too short, so nothing was transcribed.");
+            ui.weak(label(lang, "speech-ptt-too-short"));
         }
         PttState::Failed(message) => {
             ui.colored_label(
                 ui.visuals().error_fg_color,
-                format!("Speech failed: {message}"),
+                label_args(lang, "speech-ptt-failed", &[("message", message)]),
             );
         }
     }

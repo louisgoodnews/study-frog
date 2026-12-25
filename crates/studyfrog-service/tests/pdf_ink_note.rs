@@ -52,3 +52,21 @@ fn a_page_without_ink_is_refused_and_nothing_is_written() {
     );
     assert_eq!(notes_in(&dir.0), before);
 }
+
+#[test]
+fn recogniser_name_is_written_when_present_and_omitted_when_none() {
+    let (dir, mut s) = session("recogniser-meta");
+    ink_on(&s, 1);
+    let mut with_rec = req(1, "Mitose");
+    with_rec.recogniser = Some("TrOCR German handwritten (fhswf/TrOCR_german_handwritten)");
+    let (_, made_rec) = note_from_ink(&mut s, &with_rec, ids(5)).unwrap();
+    let rec_text = fs::read_to_string(dir.0.join(&made_rec.path)).unwrap();
+    assert!(
+        rec_text.contains("recogniser: TrOCR German handwritten (fhswf/TrOCR_german_handwritten)"),
+        "{rec_text}"
+    );
+
+    let (_, made_manual) = note_from_ink(&mut s, &req(1, "Manuell"), ids(6)).unwrap();
+    let manual_text = fs::read_to_string(dir.0.join(&made_manual.path)).unwrap();
+    assert!(!manual_text.contains("recogniser:"), "{manual_text}");
+}

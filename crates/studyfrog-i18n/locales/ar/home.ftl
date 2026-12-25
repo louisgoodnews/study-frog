@@ -5,3 +5,4 @@ home-tour-start-button = بدء الجولة
 home-tour-start-hint = يبدأ جولة التشغيل الأول، خطوة واحدة في كل مرة.
 home-tour-decline-button = ليس الآن
 home-tour-decline-hint = يخفي هذه البطاقة. تبقى الجولة متاحة في المساعدة.
+home-load-failed = تعذّرت قراءة الشاشة الرئيسية: { $error }

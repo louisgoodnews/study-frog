@@ -26,7 +26,11 @@ pub(super) fn button(run: &RunView, lang: &LangState, ui: &mut egui::Ui, out: &m
         return;
     };
     let (key, hint, to) = match now {
-        FitFormat::Card => ("convert-to-question", "convert-to-question-hint", FitFormat::Question),
+        FitFormat::Card => (
+            "convert-to-question",
+            "convert-to-question-hint",
+            FitFormat::Question,
+        ),
         FitFormat::Question => ("convert-to-card", "convert-to-card-hint", FitFormat::Card),
     };
     let text = label(lang, key).into_owned();

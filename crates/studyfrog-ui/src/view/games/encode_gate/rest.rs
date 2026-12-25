@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::games::{ui_text, ui_text_args};
 
 /// Draws the debrief of an encode gate session: the items and how each was answered.
 pub(in crate::view::games::encode_gate) fn draw_debrief(
@@ -6,28 +7,35 @@ pub(in crate::view::games::encode_gate) fn draw_debrief(
     ui: &mut egui::Ui,
     out: &mut Vec<Msg>,
 ) {
-    let total = s.items.len();
+    let recalled = s.recalled_count.to_string();
+    let total = s.items.len().to_string();
+    let missed = s.missed_uids.len().to_string();
     kit::card(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.label(text(ui, "Initial Learning complete", Tier::Heading).strong());
+        ui.label(text(ui, ui_text("games-encode-complete"), Tier::Heading).strong());
         ui.add_space(4.0);
-        ui.label(format!(
-            "Passed retrieval gate: {} / {} ({} missed, zero FSRS pollution).",
-            s.recalled_count,
-            total,
-            s.missed_uids.len()
+        ui.label(ui_text_args(
+            "games-encode-debrief",
+            &[
+                ("recalled", &recalled),
+                ("total", &total),
+                ("missed", &missed),
+            ],
         ));
         ui.add_space(8.0);
         ui.horizontal(|ui| {
             if !s.missed_uids.is_empty()
-                && kit::primary_button(ui, &format!("Drill missed items ({})", s.missed_uids.len()))
-                    .on_hover_text("Starts a targeted PracticeOnly drill on missed items.")
-                    .clicked()
+                && kit::primary_button(
+                    ui,
+                    &ui_text_args("games-drill-missed", &[("count", &missed)]),
+                )
+                .on_hover_text(ui_text("games-encode-drill-hint"))
+                .clicked()
             {
                 send(out, Phase2Msg::DrillMissed(s.missed_uids.clone()));
             }
-            if kit::quiet_button(ui, "Back to setup")
-                .on_hover_text("Returns to rehearsal setup.")
+            if kit::quiet_button(ui, &ui_text("games-back-to-setup"))
+                .on_hover_text(ui_text("games-back-to-setup-hint"))
                 .clicked()
             {
                 send(out, Phase2Msg::Close);

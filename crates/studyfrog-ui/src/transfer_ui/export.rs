@@ -3,6 +3,7 @@
 use studyfrog_service::xfer_adapters::ADAPTERS;
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::state::{NoticeKind, State};
 use crate::transfer_types::{Tab, TransferJob, TransferState};
 
@@ -55,23 +56,43 @@ pub(super) fn save_example(state: &mut State, i: usize) -> Vec<Effect> {
 pub(super) fn exported(state: &mut State, result: Result<String, String>) {
     state.transfer.busy = false;
     match result {
-        Ok(path) => say(state, format!("Exported to {path}."), NoticeKind::Info),
-        Err(e) => say(state, format!("Could not export: {e}"), NoticeKind::Error),
+        Ok(path) => {
+            let msg = label_args(
+                &state.lang,
+                "ui-modals-transfer-exported",
+                &[("path", &path)],
+            );
+            say(state, msg, NoticeKind::Info);
+        }
+        Err(e) => {
+            let msg = label_args(
+                &state.lang,
+                "ui-modals-transfer-export-failed",
+                &[("error", &e)],
+            );
+            say(state, msg, NoticeKind::Error);
+        }
     }
 }
 
 /// Show the result of writing a sample file: its path, or why it failed.
 pub(super) fn example_saved(state: &mut State, result: Result<String, String>) {
     match result {
-        Ok(path) => say(
-            state,
-            format!("Saved the example to {path}."),
-            NoticeKind::Info,
-        ),
-        Err(e) => say(
-            state,
-            format!("Could not save the example: {e}"),
-            NoticeKind::Error,
-        ),
+        Ok(path) => {
+            let msg = label_args(
+                &state.lang,
+                "ui-modals-transfer-example-saved",
+                &[("path", &path)],
+            );
+            say(state, msg, NoticeKind::Info);
+        }
+        Err(e) => {
+            let msg = label_args(
+                &state.lang,
+                "ui-modals-transfer-example-failed",
+                &[("error", &e)],
+            );
+            say(state, msg, NoticeKind::Error);
+        }
     }
 }

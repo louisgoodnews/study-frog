@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::games::{ui_text, ui_text_args};
 
 /// Handles the pointer and wheel input on the canvas: zooms on scroll and finds the node under the pointer.
 pub(in super::super) fn handle_input(
@@ -76,23 +77,21 @@ pub(in super::super) fn draw_status(canvas: &CanvasState, ui: &mut egui::Ui, out
     match &canvas.status {
         CanvasStatus::Ready => {}
         CanvasStatus::Absent => home_hero::card(ui, |ui| {
-            ui.label(format!(
-                "{} has no canvas yet. Nothing is saved until you change the canvas.",
-                status_title(&canvas.stack_path)
+            let title = status_title(&canvas.stack_path);
+            ui.label(ui_text_args(
+                "ui-editor-canvas-absent",
+                &[("title", &title)],
             ));
             ui.add_space(6.0);
-            let create = ui.button("Create canvas").on_hover_text(
-                "Starts an empty canvas for this stack. Nothing is saved until you change it.",
-            );
+            let create = ui
+                .button(ui_text("ui-editor-canvas-create"))
+                .on_hover_text(ui_text("ui-editor-canvas-create-hint"));
             if create.clicked() {
                 out.push(Msg::Canvas(CanvasMsg::Create));
             }
         }),
         CanvasStatus::Unreadable(reason) => home_hero::card(ui, |ui| {
-            ui.label(
-                egui::RichText::new("This canvas cannot be read, so it is not shown or changed.")
-                    .color(p.danger),
-            );
+            ui.label(egui::RichText::new(ui_text("ui-editor-canvas-unreadable")).color(p.danger));
             ui.label(egui::RichText::new(reason).color(p.text_weak));
         }),
     }
@@ -101,7 +100,7 @@ pub(in super::super) fn draw_status(canvas: &CanvasState, ui: &mut egui::Ui, out
 /// Returns the title shown for a canvas stack, or This stack when the stack has no folder.
 pub(in super::super) fn status_title(stack: &str) -> String {
     if stack.is_empty() {
-        "This stack".to_owned()
+        ui_text("ui-editor-canvas-this-stack")
     } else {
         stack.to_owned()
     }

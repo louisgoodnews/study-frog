@@ -10,7 +10,9 @@ mod graph_run;
 mod graph_undo;
 mod hint;
 mod home;
+mod more;
 mod picture;
+mod picture_edit;
 mod prompt_file;
 mod prompt_graph;
 mod report_hint;
@@ -22,6 +24,8 @@ mod setup_5;
 mod setup_6;
 mod shell;
 mod speech;
+mod speech_choice;
+mod speech_ptt;
 mod trash;
 mod welcome;
 mod wizard;
@@ -80,13 +84,17 @@ const TOTAL: usize = COMMON.len()
     + hint::HINT.len()
     + report_hint::REPORT_HINT.len()
     + speech::SPEECH.len()
+    + speech_choice::SPEECH_CHOICE.len()
+    + speech_ptt::SPEECH_PTT.len()
     + picture::PICTURE.len()
+    + picture_edit::PICTURE_EDIT.len()
     + prompt_graph::PROMPT_GRAPH.len()
     + graph_run::GRAPH_RUN.len()
     + graph_canvas::GRAPH_CANVAS.len()
     + graph_edit::GRAPH_EDIT.len()
     + prompt_file::PROMPT_FILE.len()
-    + graph_undo::GRAPH_UNDO.len();
+    + graph_undo::GRAPH_UNDO.len()
+    + more::ENTRIES.len();
 
 /// Every key of the English catalogue.
 pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
@@ -110,17 +118,21 @@ pub const KEYS: &[KeyEntry] = &join::<TOTAL>(&[
     hint::HINT,
     report_hint::REPORT_HINT,
     speech::SPEECH,
+    speech_choice::SPEECH_CHOICE,
+    speech_ptt::SPEECH_PTT,
     graph_run::GRAPH_RUN,
     picture::PICTURE,
+    picture_edit::PICTURE_EDIT,
     prompt_graph::PROMPT_GRAPH,
     graph_canvas::GRAPH_CANVAS,
     graph_edit::GRAPH_EDIT,
     prompt_file::PROMPT_FILE,
     graph_undo::GRAPH_UNDO,
+    more::ENTRIES,
 ]);
 
 /// The parts one after another, in a table of `N` entries. Runs at compile time.
-const fn join<const N: usize>(parts: &[&[KeyEntry]]) -> [KeyEntry; N] {
+pub(crate) const fn join<const N: usize>(parts: &[&[KeyEntry]]) -> [KeyEntry; N] {
     let mut out = [entry("", "", ""); N];
     let mut at = 0;
     let mut part = 0;

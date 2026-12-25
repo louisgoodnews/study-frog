@@ -1,7 +1,8 @@
 use super::*;
+use crate::model::ui_language::{LangState, label};
 
 /// The guide: each step with its commands in copyable blocks; the next step is highlighted.
-pub fn guide(steps: &[Step], ui: &mut egui::Ui) {
+pub fn guide(lang: &LangState, steps: &[Step], ui: &mut egui::Ui) {
     let pal = palette_of(ui);
     for (n, step) in steps.iter().enumerate() {
         let title = format!("{}. {}", n + 1, step.title);
@@ -18,26 +19,26 @@ pub fn guide(steps: &[Step], ui: &mut egui::Ui) {
             ui.horizontal(|ui| {
                 ui.label(RichText::new(title).strong());
                 if step.done {
-                    kit::pill(ui, "done", pal.success);
+                    kit::pill(ui, &label(lang, "ui-agent-ollama-step-done"), pal.success);
                 } else if step.next {
-                    kit::pill(ui, "next", pal.accent);
+                    kit::pill(ui, &label(lang, "ui-agent-ollama-step-next"), pal.accent);
                 }
             });
             ui.label(RichText::new(&step.note).color(pal.text_weak));
             for cmd in &step.commands {
-                command_block(cmd, ui);
+                command_block(lang, cmd, ui);
             }
         });
     }
 }
 
 /// One command in a block with a Copy button.
-pub(in super::super) fn command_block(cmd: &str, ui: &mut egui::Ui) {
+pub(in super::super) fn command_block(lang: &LangState, cmd: &str, ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         ui.add(egui::Label::new(RichText::new(cmd).monospace()).wrap());
         if ui
-            .small_button("Copy")
-            .on_hover_text("Copies this command to the clipboard. Nothing runs until you run it.")
+            .small_button(label(lang, "ui-agent-ollama-copy").into_owned())
+            .on_hover_text(label(lang, "ui-agent-ollama-copy-hint").into_owned())
             .clicked()
         {
             ui.ctx().copy_text(cmd.to_owned());

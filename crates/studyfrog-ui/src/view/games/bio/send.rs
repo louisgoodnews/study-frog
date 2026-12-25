@@ -1,4 +1,6 @@
 use super::*;
+use crate::model::ui_language::LangState;
+use crate::view::games::{lang_text as lt, lang_text_args as lta};
 
 /// Pushes a bio message onto the output.
 pub(in super::super) fn send(out: &mut Vec<Msg>, m: BioMsg) {
@@ -20,6 +22,7 @@ pub fn draw_bio_checkin(state: &State, is_mid_run: bool, ui: &mut egui::Ui, out:
         return;
     }
     let p = palette_of(ui);
+    let lang = &state.lang;
     let now_ms = state.home.as_ref().map_or(0, |h| h.now_ms);
     let events = state
         .bio
@@ -39,31 +42,47 @@ pub fn draw_bio_checkin(state: &State, is_mid_run: bool, ui: &mut egui::Ui, out:
     crate::view::home_hero::card(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.horizontal(|ui| {
-            ui.label(text(ui, "Quick bio check-in", Tier::Heading).strong());
+            ui.label(text(ui, lt(lang, "games-bio-checkin-heading"), Tier::Heading).strong());
             ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-                if kit::quiet_button(ui, "Skip")
-                    .on_hover_text("Dismisses this bio check-in for the current session.")
+                if kit::quiet_button(ui, &lt(lang, "games-bio-skip"))
+                    .on_hover_text(lt(lang, "games-bio-skip-hint"))
                     .clicked()
                 {
                     send(out, BioMsg::DismissPrompt);
                 }
             });
         });
-        ui.label(
-            RichText::new(
-                "Optional: log when you last ate, drank, or slept so Reports can track patterns.",
-            )
-            .color(p.text_weak),
-        );
+        ui.label(RichText::new(lt(lang, "games-bio-checkin-note")).color(p.text_weak));
         ui.add_space(4.0);
         if need_drink {
-            quick_row("Drank", BioKind::Drink, None, ui, out);
+            quick_row(
+                lang,
+                &lt(lang, "games-bio-drank"),
+                BioKind::Drink,
+                None,
+                ui,
+                out,
+            );
         }
         if need_eat {
-            quick_row("Ate", BioKind::Eat, None, ui, out);
+            quick_row(
+                lang,
+                &lt(lang, "games-bio-ate"),
+                BioKind::Eat,
+                None,
+                ui,
+                out,
+            );
         }
         if need_sleep {
-            quick_row("Slept 7h", BioKind::Sleep, Some(420), ui, out);
+            quick_row(
+                lang,
+                &lt(lang, "games-bio-slept"),
+                BioKind::Sleep,
+                Some(420),
+                ui,
+                out,
+            );
         }
     });
     ui.add_space(6.0);
@@ -71,6 +90,7 @@ pub fn draw_bio_checkin(state: &State, is_mid_run: bool, ui: &mut egui::Ui, out:
 
 /// Draws a row of quick-log buttons for one kind of entry, each logging it as happening just now, 30 minutes, an hour or two hours ago.
 pub(in super::super) fn quick_row(
+    lang: &LangState,
     prefix: &str,
     kind: BioKind,
     duration_min: Option<u32>,
@@ -79,14 +99,20 @@ pub(in super::super) fn quick_row(
 ) {
     ui.horizontal_wrapped(|ui| {
         ui.label(prefix);
-        for (ago, chip) in [
-            (0, "Just now"),
-            (30, "30m ago"),
-            (60, "1h ago"),
-            (120, "2h+ ago"),
+        for (ago, chip_key) in [
+            (0, "games-bio-ago-now"),
+            (30, "games-bio-ago-30m"),
+            (60, "games-bio-ago-1h"),
+            (120, "games-bio-ago-2h"),
         ] {
+            let chip = lt(lang, chip_key);
+            let tip = lta(
+                lang,
+                "games-bio-quick-hint",
+                &[("prefix", prefix), ("chip", &chip)],
+            );
             if kit::quiet_button(ui, &format!("{prefix}: {chip}"))
-                .on_hover_text(format!("Logs {prefix} ({chip})."))
+                .on_hover_text(tip)
                 .clicked()
             {
                 send(

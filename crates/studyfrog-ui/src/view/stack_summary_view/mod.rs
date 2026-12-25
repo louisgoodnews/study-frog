@@ -5,7 +5,7 @@ use crate::msg::MsgBrowse;
 use std::f32::consts::TAU;
 
 use eframe::egui::{self, Stroke, vec2};
-use studyfrog_core::priority::{PRIORITIES, priority_name};
+use studyfrog_core::priority::PRIORITIES;
 use studyfrog_core::status::{STATUSES, status_label};
 use studyfrog_service::stack_summary::{Activity, Happened, StackSummary, SubStack, WINDOW_DAYS};
 

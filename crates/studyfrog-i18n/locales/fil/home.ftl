@@ -5,3 +5,4 @@ home-tour-start-button = Simulan ang paglilibot
 home-tour-start-hint = Sinisimulan ang paglilibot sa unang pagbubukas, isang hakbang sa bawat pagkakataon.
 home-tour-decline-button = Hindi muna
 home-tour-decline-hint = Itinatago ang card na ito. Nananatili ang paglilibot sa Tulong.
+home-load-failed = Hindi mabasa ang home screen: { $error }

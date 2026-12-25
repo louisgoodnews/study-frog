@@ -60,17 +60,33 @@ pub(super) fn cell(view: &PdfView, a: &Arrange, at: usize, ui: &mut egui::Ui, ou
             egui::StrokeKind::Inside,
         );
     }
-    let from = if step.source == 0 {
-        String::new()
-    } else {
-        format!(" (file {})", step.source + 1)
+    let pos = (at + 1).to_string();
+    let page = (step.page + 1).to_string();
+    let source = (step.source + 1).to_string();
+    let degrees = step.rotate.to_string();
+    let text = match (step.source == 0, step.rotate == 0) {
+        (true, true) => crate::view::help::tr_args(
+            "ui-pdf-arrange-cell-base",
+            &[("pos", &pos), ("page", &page)],
+        ),
+        (false, true) => crate::view::help::tr_args(
+            "ui-pdf-arrange-cell-file",
+            &[("pos", &pos), ("page", &page), ("source", &source)],
+        ),
+        (true, false) => crate::view::help::tr_args(
+            "ui-pdf-arrange-cell-turned",
+            &[("pos", &pos), ("page", &page), ("degrees", &degrees)],
+        ),
+        (false, false) => crate::view::help::tr_args(
+            "ui-pdf-arrange-cell-file-turned",
+            &[
+                ("pos", &pos),
+                ("page", &page),
+                ("source", &source),
+                ("degrees", &degrees),
+            ],
+        ),
     };
-    let turn = if step.rotate == 0 {
-        String::new()
-    } else {
-        format!(", turned {}", step.rotate)
-    };
-    let text = format!("{}: page {}{from}{turn}", at + 1, step.page + 1);
     ui.painter().text(
         rect.left_bottom() + Vec2::new(4.0, -2.0),
         egui::Align2::LEFT_BOTTOM,

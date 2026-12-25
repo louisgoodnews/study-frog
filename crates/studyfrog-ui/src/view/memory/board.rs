@@ -12,6 +12,7 @@ use crate::setup::memory::{MemoryMsg, MemoryUi};
 use crate::setup::memory_flip::{flip_secs, settled_progress, shows_face, width_fraction};
 use crate::setup::memory_layout::{GAP, grid_for, grid_height, grid_width};
 use crate::theme::palette_of;
+use crate::view::games::{ui_text, ui_text_args};
 use crate::view::kit;
 
 /// Upper bound on the board's height, so cards stay a sensible size on tall windows.
@@ -26,14 +27,14 @@ pub fn draw(ui: &mut egui::Ui, memory: &MemoryUi, out: &mut Vec<Msg>) {
             None if memory.loading => {
                 ui.label(crate::typo::text(
                     ui,
-                    "Reading the cards…",
+                    ui_text("games-memory-loading"),
                     crate::typo::Tier::Body,
                 ));
             }
             None => {}
         }
-        if kit::quiet_button(ui, "Close game")
-            .on_hover_text("Closes the memory game and returns to the setup.")
+        if kit::quiet_button(ui, &ui_text("games-memory-close"))
+            .on_hover_text(ui_text("games-memory-close-hint"))
             .clicked()
         {
             out.push(Msg::Memory(MemoryMsg::Close));
@@ -69,13 +70,14 @@ fn hud(ui: &mut egui::Ui, s: &MemorySession, memory: &MemoryUi) {
     let body = crate::typo::Tier::Body;
     ui.horizontal(|ui| {
         let shown = hud_clock_ms(memory.timer, s.elapsed_ms);
-        let time = format!("Time {}", clock_text(shown));
+        let time = ui_text_args("games-memory-time", &[("time", &clock_text(shown))]);
         ui.label(crate::typo::text(ui, time, body).color(time_color));
-        let rest = format!(
-            "·  Moves {}  ·  Pairs left {}  ·  Streak {}",
-            s.moves,
-            unmatched / 2,
-            s.streak
+        let moves = s.moves.to_string();
+        let left = (unmatched / 2).to_string();
+        let streak = s.streak.to_string();
+        let rest = ui_text_args(
+            "games-memory-hud-rest",
+            &[("moves", &moves), ("left", &left), ("streak", &streak)],
         );
         ui.label(crate::typo::text(ui, rest, body));
     });

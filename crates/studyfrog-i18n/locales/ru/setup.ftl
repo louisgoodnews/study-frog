@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Показывается затраченное в�
 setup-pacing-countdown-note = Сеанс завершается сам, когда время выйдет; элемент на экране при этом считается неотвеченным.
 setup-pacing-minutes = { $minutes } мин.
 setup-pacing-minutes-field = Минуты обратного отсчёта (1–180)
+setup-pacing-countdown-of = Обратный отсчёт { $time }

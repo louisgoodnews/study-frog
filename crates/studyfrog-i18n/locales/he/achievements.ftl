@@ -8,3 +8,7 @@ achievements-filter-vault = לכל הכספת
 achievements-filter-vault-hint = מציג את ההישגים של הכספת בכללותה.
 achievements-filter-stack-hint = מציג את ההישגים של { $stack }.
 achievements-filter-explain = «הכול» מציג כל הישג. «לכל הכספת» מציג הישגים שאינם שייכים לאף ערימה. לשונית של ערימה מציגה את ההישגים של אותה ערימה.
+achievements-cat-streaks = רצפים
+achievements-cat-ratings = דירוגים
+achievements-cat-mastery = שליטה
+achievements-check-failed = לא ניתן לבדוק הישגים: { $error }

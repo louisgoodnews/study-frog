@@ -2,8 +2,9 @@
 id: EPIC-092
 type: epic
 title: "Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball"
-status: backlog
+status: in-progress
 resolution: null
+updated: 2026-12-24
 priority: medium
 milestone: null
 blocked_by: []
@@ -15,7 +16,6 @@ commits: []
 pull_requests: []
 labels: [platform, windows, m15]
 created: 2026-12-03
-updated: 2026-12-06
 ---
 
 ## Acceptance criteria
@@ -63,3 +63,8 @@ available on Windows and macOS, so users are not blocked on the platform they ru
 ## Open Questions
 - Installer format on Windows (zip with an executable, or an MSI), and on macOS (zip, dmg, or a bundle).
 - Whether the owner has a signing certificate and an Apple developer account, which decides whether the first release is unsigned.
+
+## Progress (2026-12-24, `LODEGO_PROPT-IT`, Windows 11, `rustc 1.99.1`)
+
+- Windows release smoke checks passed: `target\release\studyfrog.exe --print-paths` and `target\release\studyfrog.exe logs --tail 5` both exit `0`.
+- Still open: CI release workflow artifact smoke checks on Windows and macOS, signing/notarisation decision, and final release notes/README install steps.

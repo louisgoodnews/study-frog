@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// The first hour shown in the day view.
 pub(in super::super) const START_HOUR: u16 = 6;
@@ -23,14 +24,19 @@ pub fn draw(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<
     let _pal = palette_of(ui);
 
     ui.horizontal(|ui| {
+        let agenda = label_args(
+            &state.lang,
+            "calendar-day-agenda-for",
+            &[("date", &format_date(p.selected))],
+        );
         ui.label(
-            RichText::new(format!("Agenda for {}", format_date(p.selected)))
+            RichText::new(agenda)
                 .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                 .strong(),
         );
         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-            if kit::primary_button(ui, "+ Add session")
-                .on_hover_text("Adds a study session to the calendar.")
+            if kit::primary_button(ui, &label(&state.lang, "calendar-day-add-session"))
+                .on_hover_text(label(&state.lang, "calendar-day-add-session-hint"))
                 .clicked()
             {
                 out.push(Msg::Plan(PlanMsg::New));
@@ -46,11 +52,15 @@ pub fn draw(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<
     if !day_reviews.is_empty() {
         home_hero::card(ui, |ui| {
             ui.horizontal(|ui| {
-                ui.label(RichText::new("Due Reviews:").strong());
+                ui.label(RichText::new(label(&state.lang, "calendar-day-due-reviews")).strong());
                 let total_due: usize = day_reviews.iter().map(|r| r.items.len()).sum();
-                ui.label(format!(
-                    "{total_due} items across {} stacks",
-                    day_reviews.len()
+                ui.label(label_args(
+                    &state.lang,
+                    "calendar-day-due-summary",
+                    &[
+                        ("items", &total_due.to_string()),
+                        ("stacks", &day_reviews.len().to_string()),
+                    ],
                 ));
             });
         });

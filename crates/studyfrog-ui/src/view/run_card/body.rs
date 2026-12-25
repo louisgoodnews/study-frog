@@ -76,7 +76,7 @@ pub(crate) fn item(
         current_item(&run.session).and_then(|uid| run.content.get(&uid).map(|c| (uid, c)))
     else {
         ui.add_space(24.0);
-        ui.label("Loading…");
+        ui.label(crate::view::help::tr_lang(lang, "ui-misc-run-loading"));
         return false;
     };
     ui.add_space(6.0);
@@ -114,13 +114,13 @@ pub(crate) fn item(
         crate::view::exam_card::controls(run, on_screen.is_some(), ui, out);
         return false;
     }
-    mark_row(run, ui, out);
+    mark_row(run, lang, ui, out);
     ui.add_space(12.0);
     if awaiting_reveal(run) {
         if let Some(case) = content.case.as_deref() {
             case_controls(run, case, ui, out);
         }
-        reveal_controls(run, ready, ui, out);
+        reveal_controls(run, lang, ready, ui, out);
     } else if awaiting_rating(run) {
         ui.separator();
         ui.add_space(6.0);

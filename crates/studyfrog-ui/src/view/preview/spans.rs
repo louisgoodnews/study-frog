@@ -7,6 +7,9 @@ use crate::msg::{Msg, MsgEditor};
 use crate::typo::{self, Tier};
 use crate::view::preview_rich as rich;
 
+#[path = "image_span.rs"]
+mod image_span;
+
 /// The size of a heading: levels 1 and 2 in the heading tier, the others in the body tier.
 /// Headings of levels 1 and 2 are in the heading tier, the others in the body tier (strong), so a document
 /// keeps to the four sizes of the type scale (`typo`).
@@ -82,7 +85,10 @@ pub(in crate::view) fn spans_line(
                 Some(Link::Wiki(target)) => {
                     if ui
                         .link(text)
-                        .on_hover_text(format!("Open \"{target}\""))
+                        .on_hover_text(crate::view::help::tr_args(
+                            "ui-editor-preview-open-wiki",
+                            &[("target", target)],
+                        ))
                         .clicked()
                     {
                         out.push(Msg::Editor(MsgEditor::OpenLink(target.clone())));
@@ -94,22 +100,7 @@ pub(in crate::view) fn spans_line(
                         ui.hyperlink_to(text, url);
                     }
                 },
-                Some(Link::Image(path)) => match crate::pdf_link::pdf_target(path) {
-                    Some((p, page)) => {
-                        let name = if span.text.is_empty() { &p } else { &span.text };
-                        pdf_link(
-                            ui,
-                            egui::RichText::new(format!("PDF: {name}, page {}", page + 1)),
-                            (p.clone(), page),
-                            out,
-                        );
-                    }
-                    None => {
-                        let shown = crate::view::image::draw_image(ui, &span.text, path);
-                        shown.context_menu(|ui| crate::view::image::picture_menu(ui, path, out));
-                        crate::view::crop_view::crop_on(ui, path, &shown, out);
-                    }
-                },
+                Some(Link::Image(path)) => image_span::draw(ui, span, path, out),
                 None => {
                     ui.label(text);
                 }
@@ -125,11 +116,12 @@ fn pdf_link(
     (path, page): (String, usize),
     out: &mut Vec<Msg>,
 ) {
-    if ui
-        .link(text)
-        .on_hover_text(format!("Open {path}, page {}", page + 1))
-        .clicked()
-    {
+    let page_s = (page + 1).to_string();
+    let tip = crate::view::help::tr_args(
+        "ui-editor-preview-open-pdf",
+        &[("path", &path), ("page", &page_s)],
+    );
+    if ui.link(text).on_hover_text(tip).clicked() {
         out.push(Msg::Pdf(crate::pdf_types::PdfMsg::Open(path, page)));
     }
 }

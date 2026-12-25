@@ -1,23 +1,32 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
-/// The English month names, from January to December.
-pub(in super::super) const MONTHS: [&str; 12] = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
+/// The catalogue keys for the months, from January to December.
+const MONTH_KEYS: [&str; 12] = [
+    "calendar-month-1",
+    "calendar-month-2",
+    "calendar-month-3",
+    "calendar-month-4",
+    "calendar-month-5",
+    "calendar-month-6",
+    "calendar-month-7",
+    "calendar-month-8",
+    "calendar-month-9",
+    "calendar-month-10",
+    "calendar-month-11",
+    "calendar-month-12",
 ];
 
-/// The weekday abbreviations, starting with Monday.
-pub(in super::super) const DAY_NAMES: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+/// The catalogue keys for the weekday abbreviations, starting with Monday.
+const DAY_KEYS: [&str; 7] = [
+    "calendar-weekday-short-mon",
+    "calendar-weekday-short-tue",
+    "calendar-weekday-short-wed",
+    "calendar-weekday-short-thu",
+    "calendar-weekday-short-fri",
+    "calendar-weekday-short-sat",
+    "calendar-weekday-short-sun",
+];
 
 /// The number of event chips shown in one day cell before the rest are left out.
 pub(in super::super) const CHIPS: usize = 3;
@@ -41,12 +50,18 @@ pub fn kind_color(p: &Palette, kind: EventKind) -> Color32 {
 /// The shown month as words, such as "November 2026".
 pub(in super::super) fn month_label(state: &State) -> String {
     let m = state.planner.month;
-    format!("{} {}", MONTHS[usize::from(m.1) - 1], m.0)
+    let month_name = label(&state.lang, MONTH_KEYS[usize::from(m.1) - 1]);
+    label_args(
+        &state.lang,
+        "calendar-month-year",
+        &[("month", &month_name), ("year", &m.0.to_string())],
+    )
 }
 
 /// Draws the month grid of the calendar with its navigation and day cells, for the whole calendar or for one stack.
 pub fn month(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = &state.planner;
+    let lang = &state.lang;
     ui.horizontal_wrapped(|ui| {
         // The whole calendar shows its period on the headline; a stack's calendar shows it here.
         if scope.is_some() {
@@ -54,20 +69,24 @@ pub fn month(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec
             ui.add_space(12.0);
         }
         if ui
-            .button("Previous month")
-            .on_hover_text("Goes to the month before this one.")
+            .button(label(lang, "calendar-grid-prev-month"))
+            .on_hover_text(label(lang, "calendar-grid-prev-month-hint"))
             .clicked()
         {
             plan(out, PlanMsg::Month(-1));
         }
         if ui
-            .button("Next month")
-            .on_hover_text("Goes to the month after this one.")
+            .button(label(lang, "calendar-grid-next-month"))
+            .on_hover_text(label(lang, "calendar-grid-next-month-hint"))
             .clicked()
         {
             plan(out, PlanMsg::Month(1));
         }
-        if ui.button("Today").on_hover_text("Goes to today.").clicked() {
+        if ui
+            .button(label(lang, "calendar-grid-today"))
+            .on_hover_text(label(lang, "calendar-grid-today-hint"))
+            .clicked()
+        {
             plan(out, PlanMsg::Today);
         }
     });
@@ -75,10 +94,10 @@ pub fn month(state: &State, scope: Option<Uid>, ui: &mut egui::Ui, out: &mut Vec
     let width = ((ui.available_width() - 6.0 * 4.0) / 7.0).max(44.0);
     let height = ((ui.available_height() - 24.0 - 6.0 * 4.0) / 6.0).clamp(64.0, 160.0);
     ui.horizontal(|ui| {
-        for name in DAY_NAMES {
+        for key in DAY_KEYS {
             ui.add_sized(
                 [width, 18.0],
-                egui::Label::new(RichText::new(name).strong()),
+                egui::Label::new(RichText::new(label(lang, key)).strong()),
             );
         }
     });

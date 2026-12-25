@@ -5,6 +5,7 @@ use crate::effect::Effect;
 use crate::effect::EffectVault;
 use crate::library_columns::{Column, column_field, columns_to_text};
 use crate::library_sort::{sorted_by, toggle};
+use crate::model::ui_language::label_args;
 use crate::state::State;
 
 /// Applies a library message to the state and returns its effects.
@@ -20,7 +21,7 @@ pub(super) fn apply(state: &mut State, msg: LibraryMsg) -> Vec<Effect> {
         LibraryMsg::Loaded(Err(e)) => {
             state.notice = Some(crate::state::Notice {
                 kind: crate::state::NoticeKind::Error,
-                text: format!("Could not read the library: {e}"),
+                text: label_args(&state.lang, "library-load-failed", &[("error", &e)]),
             });
             Vec::new()
         }

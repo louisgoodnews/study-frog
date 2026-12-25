@@ -1,0 +1,15 @@
+# `PART_6`
+
+- **Kind:** const
+- **Crate:** `studyfrog_i18n`
+- **Source:** `src/registry/ui_folders_6.rs:6`
+- **Visibility:** `pub`
+
+## Purpose
+
+Registry entries of the `ui-folders` area, part 6.
+
+## Notes
+
+Written from the `///` comment by `scripts/source/pages.py`. Add parameters, returns,
+errors and an example from [item-doc.md](/docs/templates/item-doc.md) as the item needs them.

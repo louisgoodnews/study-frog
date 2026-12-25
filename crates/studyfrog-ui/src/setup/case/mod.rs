@@ -15,6 +15,7 @@ pub mod run;
 
 use self::load::{loaded, open, pick};
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::state::State;
 
 /// Moving the case-study setup to its next step.
@@ -135,7 +136,11 @@ fn recorded(state: &mut State, result: Result<(), String>) {
     if let Err(e) = result {
         state.notice = Some(crate::state::Notice {
             kind: crate::state::NoticeKind::Error,
-            text: format!("The case's score was not saved: {e}"),
+            text: label_args(
+                &state.lang,
+                "games-case-score-save-failed",
+                &[("error", &e)],
+            ),
         });
     }
 }

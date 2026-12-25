@@ -3,6 +3,7 @@
 use super::{editor_new, notice, previews};
 use crate::effect::Effect;
 use crate::effect::EffectBrowse;
+use crate::model::ui_language::label_args;
 use crate::state::{NoticeKind, Screen, State};
 use studyfrog_core::uid::Uid;
 use studyfrog_service::document::LoadedDoc;
@@ -16,7 +17,8 @@ pub(super) fn loaded(
     let doc = match result {
         Ok(doc) => doc,
         Err(e) => {
-            notice(state, NoticeKind::Error, format!("Could not open it: {e}"));
+            let text = label_args(&state.lang, "ui-editor-open-failed", &[("error", &e)]);
+            notice(state, NoticeKind::Error, text);
             return Vec::new();
         }
     };

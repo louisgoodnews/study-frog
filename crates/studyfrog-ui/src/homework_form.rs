@@ -5,6 +5,8 @@ use studyfrog_calendar::homework::{ChecklistItem, HomeworkItem, HomeworkPriority
 use studyfrog_core::civil::{Date, format_date, parse_date, parse_minute};
 use studyfrog_core::uid::Uid;
 
+use crate::view::help::tr;
+
 /// The form's text and numbers, as the student has left them.
 #[derive(Debug, Clone, PartialEq)]
 pub struct HomeworkForm {
@@ -127,10 +129,10 @@ fn steps(form: &HomeworkForm) -> Vec<ChecklistItem> {
 
 /// The homework item the form describes, under `id`. A new item's id is assigned by the caller.
 pub fn to_item(form: &HomeworkForm, id: Uid) -> Result<HomeworkItem, String> {
-    let date = parse_date(form.due_date.trim())
-        .ok_or_else(|| "the due date must look like 2026-11-30".to_owned())?;
-    let minute = parse_minute(&form.due_time)
-        .ok_or_else(|| "the due time must look like 18:30".to_owned())?;
+    let date =
+        parse_date(form.due_date.trim()).ok_or_else(|| tr("calendar-homework-bad-due-date"))?;
+    let minute =
+        parse_minute(&form.due_time).ok_or_else(|| tr("calendar-homework-bad-due-time"))?;
     Ok(HomeworkItem {
         id,
         title: form.title.trim().to_owned(),

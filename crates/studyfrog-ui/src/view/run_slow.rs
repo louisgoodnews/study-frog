@@ -10,6 +10,7 @@ use crate::app_settings_ui::SettingsTabMsg;
 use crate::msg::Msg;
 use crate::run_state::RunView;
 use crate::state::State;
+use crate::view::help::{tr_lang, tr_lang_args};
 
 /// How many times slower than the run's usual the answer on screen was, when it is a spike.
 pub fn slow_factor(run: &RunView) -> Option<f32> {
@@ -38,11 +39,19 @@ pub fn notice(state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg
     let Some(factor) = slow_factor(run) else {
         return;
     };
+    let lang = &state.lang;
+    let factor = format!("{factor:.1}");
     ui.horizontal_wrapped(|ui| {
-        ui.weak(format!(
-            "That one took {factor:.1} times as long as your usual answer in this run. A short break can help."
+        ui.weak(tr_lang_args(
+            lang,
+            "ui-misc-slow-notice",
+            &[("factor", &factor)],
         ));
-        if ui.small_button("Don't show this").on_hover_text("Stops this message from showing again.").clicked() {
+        if ui
+            .small_button(tr_lang(lang, "ui-misc-slow-hide"))
+            .on_hover_text(tr_lang(lang, "ui-misc-slow-hide-hint"))
+            .clicked()
+        {
             out.push(Msg::SettingsTab(SettingsTabMsg::SlowAnswerNotice(false)));
         }
     });
@@ -50,19 +59,14 @@ pub fn notice(state: &State, run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg
 
 /// The setting on the Rehearsal tab of the settings.
 pub fn setting(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    crate::view::kit::section(ui, "Slow answers");
+    let lang = &state.lang;
+    crate::view::kit::section(ui, &tr_lang(lang, "ui-misc-slow-setting-title"));
     let mut on = !state.app.slow_answer_notice_off;
     if ui
-        .checkbox(
-            &mut on,
-            "Say when an answer takes far longer than usual during a run",
-        )
+        .checkbox(&mut on, tr_lang(lang, "ui-misc-slow-setting-toggle"))
         .changed()
     {
         out.push(Msg::SettingsTab(SettingsTabMsg::SlowAnswerNotice(on)));
     }
-    crate::view::home_hero::prose(
-        ui,
-        "At least twice the median of the run's earlier answers and five seconds more; a quiet line under the card.",
-    );
+    crate::view::home_hero::prose(ui, tr_lang(lang, "ui-misc-slow-setting-desc"));
 }

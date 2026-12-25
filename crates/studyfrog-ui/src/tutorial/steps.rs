@@ -6,26 +6,26 @@ use crate::state::Screen;
 /// The first-run tutorial.
 pub const FIRST_STEPS: [Step; 4] = [
     Step {
-        title: "Create a stack",
-        text: "A stack holds what you learn for one subject. Press \"+ Create\" in the top bar, choose Stack as the type, give it a name and create it.",
+        title: "ui-misc-tutorial-step-1-title",
+        text: "ui-misc-tutorial-step-1-text",
         screen: Screen::Library,
         goal: Goal::Stack,
     },
     Step {
-        title: "Create a card",
-        text: "Press \"+ Create\" again, keep Card as the type, choose your stack as the parent, and write a question on the front and the answer on the back.",
+        title: "ui-misc-tutorial-step-2-title",
+        text: "ui-misc-tutorial-step-2-text",
         screen: Screen::Library,
         goal: Goal::Item,
     },
     Step {
-        title: "Rehearse it",
-        text: "Pick your stack, start the rehearsal, press Space to see the answer and rate how well you knew it with 1 to 4.",
+        title: "ui-misc-tutorial-step-3-title",
+        text: "ui-misc-tutorial-step-3-text",
         screen: Screen::Rehearse,
         goal: Goal::Rating,
     },
     Step {
-        title: "Plan a session",
-        text: "Choose a day in the calendar and add a study session for your stack, so StudyFrog reminds you.",
+        title: "ui-misc-tutorial-step-4-title",
+        text: "ui-misc-tutorial-step-4-text",
         screen: Screen::Calendar,
         goal: Goal::Session,
     },

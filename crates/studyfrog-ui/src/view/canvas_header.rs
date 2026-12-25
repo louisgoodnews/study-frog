@@ -6,13 +6,17 @@ use eframe::egui::{self, RichText};
 use crate::canvas_types::{CanvasMsg, CanvasState, CanvasStatus};
 use crate::msg::Msg;
 use crate::theme::style::Style;
+use crate::view::games::{ui_text, ui_text_args};
 use crate::view::{gradient_panel, home_hero};
 
 /// The height of the headline panel, in points.
 const HEADLINE_HEIGHT: f32 = 64.0;
 
-/// The hint shown while no canvas is open (the text the screen always had).
-const EMPTY_HINT: &str = "FrogCanvas not initialized. Select a stack with a canvas to begin.";
+/// Symbol shown on the zoom-out button.
+const ZOOM_OUT_SYMBOL: &str = "-";
+
+/// Symbol shown on the zoom-in button.
+const ZOOM_IN_SYMBOL: &str = "+";
 
 /// The headline and the counts on the gradient panel, then the zoom controls in a card.
 pub(super) fn draw(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
@@ -27,7 +31,7 @@ pub(super) fn draw_empty(ui: &mut egui::Ui) {
     gradient_panel::panel(ui, HEADLINE_HEIGHT, |ui, s| headline("", ui, s));
     ui.add_space(8.0);
     home_hero::card(ui, |ui| {
-        ui.label(EMPTY_HINT);
+        ui.label(ui_text("ui-editor-canvas-empty-hint"));
     });
 }
 
@@ -35,7 +39,7 @@ pub(super) fn draw_empty(ui: &mut egui::Ui) {
 fn headline(counts: &str, ui: &mut egui::Ui, s: Style) {
     ui.horizontal(|ui| {
         ui.label(
-            RichText::new("FrogCanvas")
+            RichText::new(ui_text("ui-editor-canvas-title"))
                 .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                 .strong()
                 .color(s.gradient_text),
@@ -46,10 +50,13 @@ fn headline(counts: &str, ui: &mut egui::Ui, s: Style) {
 
 /// Returns the text counting the nodes, edges and frames of the canvas.
 fn counts_text(canvas: &CanvasState) -> String {
-    let n = canvas.doc.nodes.len();
-    let e = canvas.doc.edges.len();
-    let f = canvas.doc.frames.len();
-    format!("{n} nodes · {e} edges · {f} frames")
+    let n = canvas.doc.nodes.len().to_string();
+    let e = canvas.doc.edges.len().to_string();
+    let f = canvas.doc.frames.len().to_string();
+    ui_text_args(
+        "ui-editor-canvas-counts",
+        &[("nodes", &n), ("edges", &e), ("frames", &f)],
+    )
 }
 
 /// The zoom controls, aligned to the right of the card, with the zoom readout last.
@@ -66,19 +73,31 @@ fn zoom_buttons(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
         edit_buttons(canvas, ui, out);
         if ui
-            .button("Reset View")
-            .on_hover_text("Puts the view back the way it was at the start.")
+            .button(ui_text("ui-editor-canvas-reset-view"))
+            .on_hover_text(ui_text("ui-editor-canvas-reset-view-hint"))
             .clicked()
         {
             out.push(Msg::Canvas(CanvasMsg::ResetView));
         }
-        if ui.button("-").on_hover_text("Zooms out.").clicked() {
+        if ui
+            .button(ZOOM_OUT_SYMBOL)
+            .on_hover_text(ui_text("ui-editor-canvas-zoom-out-hint"))
+            .clicked()
+        {
             out.push(Msg::Canvas(CanvasMsg::Zoom(0.8)));
         }
-        if ui.button("+").on_hover_text("Zooms in.").clicked() {
+        if ui
+            .button(ZOOM_IN_SYMBOL)
+            .on_hover_text(ui_text("ui-editor-canvas-zoom-in-hint"))
+            .clicked()
+        {
             out.push(Msg::Canvas(CanvasMsg::Zoom(1.25)));
         }
-        ui.label(format!("{:.0}%", canvas.transform.zoom * 100.0));
+        let pct = format!("{:.0}", canvas.transform.zoom * 100.0);
+        ui.label(ui_text_args(
+            "ui-editor-canvas-zoom-percent",
+            &[("percent", &pct)],
+        ));
     });
 }
 
@@ -88,31 +107,38 @@ fn edit_buttons(canvas: &CanvasState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let selected = canvas.selected_node.is_some();
     if canvas.link_from.is_some() {
         if ui
-            .button("Cancel link")
-            .on_hover_text(
-                "Stops linking. Click another node to link to it, or empty canvas to cancel.",
-            )
+            .button(ui_text("ui-editor-canvas-cancel-link"))
+            .on_hover_text(ui_text("ui-editor-canvas-cancel-link-hint"))
             .clicked()
         {
             out.push(Msg::Canvas(CanvasMsg::LinkTo(None)));
         }
     } else if ui
-        .add_enabled(ready && selected, egui::Button::new("Link"))
-        .on_hover_text("Links the selected node to the next node you click.")
+        .add_enabled(
+            ready && selected,
+            egui::Button::new(ui_text("ui-editor-canvas-link")),
+        )
+        .on_hover_text(ui_text("ui-editor-canvas-link-hint"))
         .clicked()
     {
         out.push(Msg::Canvas(CanvasMsg::LinkStart));
     }
     if ui
-        .add_enabled(ready && selected, egui::Button::new("Delete"))
-        .on_hover_text("Deletes the selected node and the links to it.")
+        .add_enabled(
+            ready && selected,
+            egui::Button::new(ui_text("ui-editor-canvas-delete")),
+        )
+        .on_hover_text(ui_text("ui-editor-canvas-delete-hint"))
         .clicked()
     {
         out.push(Msg::Canvas(CanvasMsg::RemoveSelected));
     }
     if ui
-        .add_enabled(ready, egui::Button::new("Add note"))
-        .on_hover_text("Adds a note at the centre of the view.")
+        .add_enabled(
+            ready,
+            egui::Button::new(ui_text("ui-editor-canvas-add-note")),
+        )
+        .on_hover_text(ui_text("ui-editor-canvas-add-note-hint"))
         .clicked()
     {
         out.push(Msg::Canvas(CanvasMsg::AddNote));

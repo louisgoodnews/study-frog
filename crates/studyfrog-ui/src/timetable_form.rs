@@ -3,6 +3,8 @@
 use studyfrog_calendar::timetable::{TimetableEntry, validate_timetable_entry};
 use studyfrog_core::uid::Uid;
 
+use crate::view::help::tr;
+
 /// Form state for editing or creating a timetable entry.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TimetableForm {
@@ -60,7 +62,7 @@ pub fn timetable_form_from(e: &TimetableEntry) -> TimetableForm {
 pub fn timetable_from_form(f: &TimetableForm) -> Result<TimetableEntry, String> {
     let title = f.title.trim().to_owned();
     if title.is_empty() {
-        return Err("the course title cannot be empty".to_owned());
+        return Err(tr("calendar-timetable-empty-title"));
     }
     let start_minute = u16::from(f.start_hour) * 60 + u16::from(f.start_minute);
     let location = if f.location.trim().is_empty() {

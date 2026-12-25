@@ -13,11 +13,17 @@ use studyfrog_ui::state::Screen;
 const SOURCES: &[(&str, &str)] = &[
     (
         "en",
-        "settings-language-title = Language\nsettings-language-auto = Follow the system language\n",
+        "settings-language-title = Language\n\
+         settings-language-auto = Follow the system language\n\
+         ui-settings-app-language-a11y = Language: { $name }\n\
+         ui-settings-app-language-hint = Shows the interface in { $name }.\n",
     ),
     (
         "de",
-        "settings-language-title = Sprache\nsettings-language-auto = Systemsprache folgen\n",
+        "settings-language-title = Sprache\n\
+         settings-language-auto = Systemsprache folgen\n\
+         ui-settings-app-language-a11y = Language: { $name }\n\
+         ui-settings-app-language-hint = Shows the interface in { $name }.\n",
     ),
 ];
 
@@ -57,6 +63,25 @@ fn the_picker_lists_the_catalogue_languages_and_follows_the_system_by_default() 
     h.get_by_label("Language: English");
     // The picker lists every catalogue language by its own name (STORY-0332), not only English.
     h.get_by_label("Language: Deutsch");
+    h.get_by_label("Language: 简体中文");
+    h.get_by_label("Language: 繁體中文");
+    h.get_by_label("Language: 日本語");
+    h.get_by_label("Language: 한국어");
+}
+
+#[test]
+fn clicking_cjk_languages_in_the_picker_switches_to_japanese_and_simplified_chinese() {
+    let mut h = harness(settings_model());
+    h.run_steps(2);
+    h.get_by_label("Language: 日本語").click();
+    h.run_steps(2);
+    h.get_by_label("言語");
+    assert_eq!(h.state().0.state.app.language.as_deref(), Some("ja"));
+
+    h.get_by_label("言語：简体中文").click();
+    h.run_steps(2);
+    h.get_by_label("语言");
+    assert_eq!(h.state().0.state.app.language.as_deref(), Some("zh-Hans"));
 }
 
 #[test]

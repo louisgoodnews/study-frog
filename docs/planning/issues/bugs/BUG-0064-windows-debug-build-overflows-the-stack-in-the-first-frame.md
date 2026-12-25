@@ -20,7 +20,7 @@ pull_requests: []
 labels: [windows, ui, perf]
 estimate: 3
 created: 2026-12-04
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 # BUG-0064: Windows debug builds overflow the 1 MB main-thread stack in the first UI frame
@@ -52,7 +52,7 @@ Method: add markers around `view::draw`'s screen dispatch, rebuild the UI crate,
 
 ## Status
 
-In progress. Bisect not yet done.
+Fixed. Verified with measured peak stack depths on the default 1 MB Windows debug stack in `TASK-0343` (2026-12-24).
 
 ## Findings (2026-12-04)
 
@@ -266,10 +266,13 @@ but without a vault open they only draw the welcome screen, so those runs are no
 Not verified: the stack view and item page (above), PDF ink mode, the exam, focus and run screens reached only by
 screen name, and the windowed run for a long time (only about 20 seconds per screen). The 4 MB config is still in place.
 
-## Resolution (2026-12-05)
+## Resolution (2026-12-05, updated 2026-12-24 with `TASK-0343` measurements)
 
-The 4 MB main-thread stack setting in `.cargo/config.toml` is removed on the owner's decision. Screens
-checked on the 1 MB stack: Home, Library, Folders, Rehearse, Match, Classroom, Calendar, Homework, Board,
-Reports, Diary, Achievements, Graph, Canvas, Assistant, Prompts, Console, Settings, Help, the PDF viewer,
-the stack view, the stack menu and the item page. Not checked over time or after clicks: the PDF ink, exam,
-focus and run screens (reached by name only), and longer sessions.
+The 4 MB main-thread stack setting in `.cargo/config.toml` is removed (commit `249b31f8`). `State` was boxed down from 16,048 B to 8,096 B (`DEC-0050`, `EPIC-086`, 2026-12-14), and `TASK-0343` (2026-12-24) measured the debug binary (`target/debug/studyfrog.exe`, PE stack reserve `1,048,576` B = 1 MB) on Windows 11 (`LODEGO_PROPT-IT`, `rustc 1.99.1`):
+
+- First-frame smoke: **51,344 B** (`update::step`), `view::draw` 2,352 B, `view::draw_screen(Welcome)` 7,272 B.
+- Worst screen (`exam`): **90,016 B** (`update::step`), well under the 500,000-byte limit.
+- All other 20 open-vault screens (`home`, `library`, `folders`, `rehearse`, `run`, `settings`, `calendar`, `homework`, `board`, `achievements`, `agent`, `prompts`, `reports`, `diary`, `help`, `console`, `graph`, `canvas`, `match`, `classroom`): **72,176 B** (`update::step`).
+- Zero stack overflows across all 22 runs (all exited `code 0`).
+
+Earlier manual checks (2026-12-05) also covered the PDF viewer, stack view, stack menu, and item page. PDF ink mode and longer sessions remain unchecked.

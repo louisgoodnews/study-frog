@@ -2,8 +2,9 @@
 id: EPIC-091
 type: epic
 title: "Platform paths, secret files and permissions: the application home, keys and private files on each OS"
-status: backlog
+status: in-progress
 resolution: null
+updated: 2026-12-24
 priority: medium
 milestone: null
 blocked_by: []
@@ -15,7 +16,6 @@ commits: []
 pull_requests: []
 labels: [platform, windows, m15]
 created: 2026-12-03
-updated: 2026-12-06
 ---
 
 ## Acceptance criteria
@@ -55,3 +55,9 @@ skips it. On Windows that means provider keys are not private, and on macOS the 
 ## Open Questions
 - Whether the Windows ACL step needs a dependency for Win32 security calls, or can use the existing Windows crate already in the lock file.
 - Whether the macOS config location should be `~/Library/Application Support` or the XDG-style `~/.config` (owner's choice).
+
+## Progress (2026-12-24, `LODEGO_PROPT-IT`, Windows 11, `rustc 1.99.1`)
+
+- `target\release\studyfrog.exe --print-paths` confirms Windows resolves to `C:\Users\LouisGoodnews\AppData\Local\studyfrog` (with `config`, `profiles`, `models`, `run`, `scripts`, `logs`).
+- `cargo test --offline -p studyfrog-store --lib private_file`: **1 passed, 0 failed** (`0.00s`). `crates/studyfrog-store/src/private_file_windows.rs` intentionally relies on `%LOCALAPPDATA%`'s user-profile ACL because `unsafe_code = "forbid"` prohibits Win32 security calls.
+- Still open: owner decision on whether to keep the profile-folder ACL or add an explicit Windows ACL step, plus macOS path verification.

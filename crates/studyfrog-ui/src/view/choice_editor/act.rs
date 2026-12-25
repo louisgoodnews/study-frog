@@ -1,4 +1,5 @@
 use super::*;
+use crate::view::games::ui_text;
 
 /// One change the user made to the list this frame.
 pub(in super::super) enum Act {
@@ -19,18 +20,24 @@ pub(in super::super) fn key(e: &Editor, what: &str) -> egui::Id {
 }
 
 /// The answer type buttons: switching to open text asks first, because it removes the option lines.
-pub(in super::super) fn type_switch(e: &Editor, rows: &[Row], prompt: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn type_switch(
+    e: &Editor,
+    rows: &[Row],
+    prompt: &str,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let stated = e.form.answer_type;
     let confirm_id = key(e, "confirm-open");
     let asking = ui.data(|d| d.get_temp::<bool>(confirm_id)).unwrap_or(false);
     ui.horizontal_wrapped(|ui| {
         for kind in [AnswerType::Single, AnswerType::Multiple, AnswerType::Open] {
             let hover = if kind == AnswerType::Open {
-                "Removes the option lines and makes this an open-text question, after a confirmation."
+                ui_text("ui-editor-choice-type-open-hint")
             } else if agrees(kind, rows) {
-                "Changes the answer type. The options already agree with it."
+                ui_text("ui-editor-choice-type-valid-hint")
             } else {
-                "The options do not agree with this type yet; the change is refused until they do."
+                ui_text("ui-editor-choice-type-invalid-hint")
             };
             if ui
                 .selectable_label(stated == kind, answer_type_label(kind))
@@ -49,11 +56,11 @@ pub(in super::super) fn type_switch(e: &Editor, rows: &[Row], prompt: &str, ui: 
     });
     if asking {
         ui.add_space(4.0);
-        ui.label("Removing the option lines makes this an open-text question. Continue?");
+        ui.label(ui_text("ui-editor-choice-open-confirm-prompt"));
         ui.horizontal(|ui| {
             if ui
-                .button("Make open text")
-                .on_hover_text("Removes the option lines and keeps the prompt.")
+                .button(ui_text("ui-editor-choice-open-confirm"))
+                .on_hover_text(ui_text("ui-editor-choice-open-confirm-hint"))
                 .clicked()
             {
                 studyfrog_logging::info!("answer type changed to open text");
@@ -62,8 +69,8 @@ pub(in super::super) fn type_switch(e: &Editor, rows: &[Row], prompt: &str, ui: 
                 ui.data_mut(|d| d.insert_temp(confirm_id, false));
             }
             if ui
-                .button("Keep options")
-                .on_hover_text("Keeps the options as they are.")
+                .button(ui_text("ui-editor-choice-open-keep"))
+                .on_hover_text(ui_text("ui-editor-choice-open-keep-hint"))
                 .clicked()
             {
                 ui.data_mut(|d| d.insert_temp(confirm_id, false));
@@ -78,22 +85,22 @@ pub(in super::super) fn option_row(ui: &mut egui::Ui, i: usize, row: &Row, acts:
     ui.horizontal(|ui| {
         let mut text = row.text.clone();
         let field = TextEdit::singleline(&mut text)
-            .hint_text("Option text")
+            .hint_text(ui_text("ui-editor-choice-option-hint"))
             .desired_width(220.0);
         if ui.add(field).changed() {
             acts.push(Act::Text(i, text));
         }
         let (label, color, hover) = if row.correct {
             (
-                "Correct",
+                ui_text("ui-editor-choice-option-correct"),
                 p.success,
-                "Counts as a correct answer. Click to mark it wrong.",
+                ui_text("ui-editor-choice-option-correct-hint"),
             )
         } else {
             (
-                "Wrong",
+                ui_text("ui-editor-choice-option-wrong"),
                 p.text_weak,
-                "Counts as a wrong answer. Click to mark it correct.",
+                ui_text("ui-editor-choice-option-wrong-hint"),
             )
         };
         if ui
@@ -104,8 +111,8 @@ pub(in super::super) fn option_row(ui: &mut egui::Ui, i: usize, row: &Row, acts:
             acts.push(Act::Mark(i));
         }
         if ui
-            .small_button("Remove")
-            .on_hover_text("Removes this option from the item.")
+            .small_button(ui_text("ui-editor-choice-option-remove"))
+            .on_hover_text(ui_text("ui-editor-choice-option-remove-hint"))
             .clicked()
         {
             acts.push(Act::Remove(i));

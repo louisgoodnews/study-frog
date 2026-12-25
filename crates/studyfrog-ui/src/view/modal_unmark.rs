@@ -4,6 +4,7 @@ use eframe::egui::{self, RichText, Role, WidgetInfo};
 use studyfrog_service::stack_mark::UnmarkPlan;
 
 use crate::modal::ModalMsg;
+use crate::model::ui_language::{LangState, label, label_args};
 use crate::msg::Msg;
 use crate::theme::palette_of;
 use crate::view::icons::{Glyph, icon_button};
@@ -15,103 +16,113 @@ fn send(out: &mut Vec<Msg>, m: ModalMsg) {
 }
 
 /// Draw the confirmation dialog.
-pub fn draw(plan: &UnmarkPlan, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub fn draw(plan: &UnmarkPlan, lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
     egui::Frame::window(ui.style()).show(ui, |ui| {
         ui.set_width(460.0);
         ui.horizontal(|ui| {
             ui.label(
-                RichText::new(format!("Make \"{}\" a normal folder?", plan.title))
-                    .size(crate::typo::size(ui, crate::typo::Tier::Heading))
-                    .strong(),
+                RichText::new(label_args(
+                    lang,
+                    "ui-modals-unmark-title",
+                    &[("title", &plan.title)],
+                ))
+                .size(crate::typo::size(ui, crate::typo::Tier::Heading))
+                .strong(),
             );
             ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-                if icon_button(ui, Glyph::Close, "Close", false).clicked() {
+                if icon_button(ui, Glyph::Close, &label(lang, "ui-modals-close"), false).clicked() {
                     send(out, ModalMsg::Close);
                 }
             });
         });
 
         ui.add_space(8.0);
-        ui.label(RichText::new(
-            "Turning this stack into a normal folder removes the stack mark (_stack.md). All files inside the folder will remain.",
-        ).color(p.text_weak));
+        ui.label(RichText::new(label(lang, "ui-modals-unmark-intro")).color(p.text_weak));
 
         ui.add_space(10.0);
-        kit::section(ui, "What will change");
+        kit::section(ui, &label(lang, "ui-modals-unmark-changes"));
         kit::card(ui, |ui| {
             ui.set_width(ui.available_width());
 
-            // Settings
-            if plan.has_settings {
-                ui.label("• Stack settings in _stack.toml will be removed");
+            let settings_key = if plan.has_settings {
+                "ui-modals-unmark-settings-removed"
             } else {
-                ui.label("• Default vault settings will be applied to items");
-            }
+                "ui-modals-unmark-settings-default"
+            };
+            ui.label(label(lang, settings_key));
 
-            // Status
             if let Some(s) = plan.status {
-                ui.label(format!("• Stack status ({s:?}) will be removed"));
+                let status = format!("{s:?}");
+                ui.label(label_args(
+                    lang,
+                    "ui-modals-unmark-status",
+                    &[("status", &status)],
+                ));
             }
-
-            // Goals
             if plan.goals_count > 0 {
-                ui.label(format!(
-                    "• {} goal(s) defined in the stack file will be removed",
-                    plan.goals_count
+                let count = plan.goals_count.to_string();
+                ui.label(label_args(
+                    lang,
+                    "ui-modals-unmark-goals",
+                    &[("count", &count)],
                 ));
             }
-
-            // Subjects
             if !plan.subjects.is_empty() {
-                ui.label(format!(
-                    "• Subjects ({}) will be removed from the stack",
-                    plan.subjects.join(", ")
+                let subjects = plan.subjects.join(", ");
+                ui.label(label_args(
+                    lang,
+                    "ui-modals-unmark-subjects",
+                    &[("subjects", &subjects)],
                 ));
             }
-
-            // Sub-stacks
             if !plan.sub_stacks.is_empty() {
-                ui.label(format!(
-                    "• {} sub-stack(s) will remain as independent stacks",
-                    plan.sub_stacks.len()
+                let count = plan.sub_stacks.len().to_string();
+                ui.label(label_args(
+                    lang,
+                    "ui-modals-unmark-substacks",
+                    &[("count", &count)],
                 ));
             }
-
-            // Referencing items
             if !plan.referencing_items.is_empty() {
-                ui.label(format!(
-                    "• {} item(s) referencing this stack will have the reference removed",
-                    plan.referencing_items.len()
+                let count = plan.referencing_items.len().to_string();
+                ui.label(label_args(
+                    lang,
+                    "ui-modals-unmark-refs",
+                    &[("count", &count)],
                 ));
             }
-
-            // Items
-            ui.label(format!(
-                "• {} item(s) in this folder will belong to {}",
-                plan.items_count, plan.target_title
+            let items = plan.items_count.to_string();
+            ui.label(label_args(
+                lang,
+                "ui-modals-unmark-items",
+                &[("count", &items), ("target", &plan.target_title)],
             ));
         });
 
         ui.add_space(14.0);
         ui.horizontal(|ui| {
             ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-                let confirm = ui.button(
-                    RichText::new("Make normal folder").color(p.warning),
-                ).on_hover_text("Turns this stack back into a normal folder.");
-                confirm.widget_info(|| {
-                    WidgetInfo::labeled(
-                        Role::Button,
-                        true,
-                        format!("Confirm making {} a normal folder", plan.title),
-                    )
-                });
+                let confirm = ui
+                    .button(RichText::new(label(lang, "ui-modals-unmark-confirm")).color(p.warning))
+                    .on_hover_text(label(lang, "ui-modals-unmark-confirm-hint"));
+                let confirm_a11y = label_args(
+                    lang,
+                    "ui-modals-unmark-confirm-a11y",
+                    &[("title", &plan.title)],
+                );
+                confirm.widget_info(move || WidgetInfo::labeled(Role::Button, true, &confirm_a11y));
                 if confirm.clicked() {
                     send(out, ModalMsg::ConfirmUnmark(plan.folder.clone()));
                 }
 
-                let cancel = ui.button("Cancel").on_hover_text("Closes this without making the change.");
-                cancel.widget_info(|| WidgetInfo::labeled(Role::Button, true, "Cancel"));
+                let cancel_lbl = label(lang, "common-cancel");
+                let cancel = ui
+                    .button(cancel_lbl.as_ref())
+                    .on_hover_text(label(lang, "ui-modals-close-no-change-hint"));
+                cancel.widget_info(move || {
+                    WidgetInfo::labeled(Role::Button, true, cancel_lbl.as_ref())
+                });
                 if cancel.clicked() {
                     send(out, ModalMsg::Close);
                 }

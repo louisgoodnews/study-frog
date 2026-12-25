@@ -97,3 +97,4 @@ setup-pacing-count-up-note = A felhasznált idő látható. A futtatás az utols
 setup-pacing-countdown-note = A futtatás magától véget ér, amikor lejár az idő; a képernyőn lévő tétel ekkor megválaszolatlannak számít.
 setup-pacing-minutes = { $minutes } perc
 setup-pacing-minutes-field = Visszaszámlálási percek (1–180)
+setup-pacing-countdown-of = { $time } visszaszámlálás

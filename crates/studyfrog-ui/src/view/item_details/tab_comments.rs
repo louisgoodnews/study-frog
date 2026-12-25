@@ -5,30 +5,32 @@ use eframe::egui;
 use studyfrog_core::comment::{ItemComment, new_comment};
 
 use crate::editor::Editor;
+use crate::model::ui_language::{LangState, label};
 use crate::msg::{EditAction, Msg};
 use crate::state::State;
 use crate::view::kit;
 
 /// Draw the Comments tab.
-pub fn draw(_state: &State, e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    kit::section(ui, "Comments");
+pub fn draw(state: &State, e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let lang = &state.lang;
+    kit::section(ui, &label(lang, "ui-items-comments-heading"));
     ui.add_space(4.0);
 
     if e.form.comments.is_empty() {
-        ui.weak("No comments on this item yet.");
+        ui.weak(label(lang, "ui-items-comments-empty"));
     } else {
         for c in &e.form.comments {
-            comment_card(c, ui, out);
+            comment_card(lang, c, ui, out);
             ui.add_space(6.0);
         }
     }
 
     ui.add_space(10.0);
-    new_comment_input(ui, out);
+    new_comment_input(lang, ui, out);
 }
 
 /// Draws a card for one comment with its author, date, text and a button that deletes it.
-fn comment_card(c: &ItemComment, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+fn comment_card(lang: &LangState, c: &ItemComment, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     kit::card(ui, |ui| {
         ui.horizontal(|ui| {
             ui.label(
@@ -39,8 +41,8 @@ fn comment_card(c: &ItemComment, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             ui.weak(format_time(c.created));
             ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
                 if ui
-                    .small_button("Delete")
-                    .on_hover_text("Delete comment")
+                    .small_button(label(lang, "ui-items-comments-delete"))
+                    .on_hover_text(label(lang, "ui-items-comments-delete-hint"))
                     .clicked()
                 {
                     out.push(Msg::Editor(MsgEditor::Edit(EditAction::DeleteComment(
@@ -62,20 +64,23 @@ fn format_time(ts: i64) -> String {
 }
 
 /// Draws the field for a new comment with an Add button that stamps the comment with the current time.
-fn new_comment_input(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+fn new_comment_input(lang: &LangState, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let id = ui.make_persistent_id("new_comment_draft");
     let mut draft: String = ui.data(|d| d.get_temp(id).unwrap_or_default());
 
     ui.horizontal(|ui| {
         ui.add(
             egui::TextEdit::singleline(&mut draft)
-                .hint_text("Write a comment…")
+                .hint_text(label(lang, "ui-items-comments-input-hint"))
                 .desired_width(180.0),
         );
         let valid = !draft.trim().is_empty();
         if ui
-            .add_enabled(valid, egui::Button::new("Add"))
-            .on_hover_text("Adds this comment.")
+            .add_enabled(
+                valid,
+                egui::Button::new(label(lang, "ui-items-comments-add")),
+            )
+            .on_hover_text(label(lang, "ui-items-comments-add-hint"))
             .clicked()
         {
             let now = std::time::SystemTime::now()

@@ -8,6 +8,7 @@ use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
 use crate::typo::Tier;
+use crate::view::games::{lang_text as lt, lang_text_args as lta};
 use crate::view::{kit, navbar_logo};
 
 mod card;
@@ -21,6 +22,7 @@ pub fn draw_unlock_reveal(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
         return;
     };
     let p = palette_of(ui);
+    let lang = &state.lang;
     let static_mode = state.app.appearance.reduced_motion;
     let frame = egui::Frame::new()
         .fill(p.surface)
@@ -40,20 +42,24 @@ pub fn draw_unlock_reveal(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
             ui.add_space(8.0);
             ui.vertical(|ui| {
                 ui.label(
-                    RichText::new(format!("Achievement unlocked: {}", reveal.title))
-                        .size(crate::typo::size(ui, Tier::Heading))
-                        .color(p.accent)
-                        .strong(),
+                    RichText::new(lta(
+                        lang,
+                        "games-companion-unlocked",
+                        &[("title", &reveal.title)],
+                    ))
+                    .size(crate::typo::size(ui, Tier::Heading))
+                    .color(p.accent)
+                    .strong(),
                 );
                 ui.label(RichText::new(&reveal.detail).color(p.text_weak));
                 if let (Some(cid), Some(cname)) = (reveal.cosmetic_id, reveal.cosmetic_name) {
                     ui.horizontal(|ui| {
                         ui.label(
-                            RichText::new(format!("Unlocked companion reward: {cname}"))
+                            RichText::new(lta(lang, "games-companion-reward", &[("name", cname)]))
                                 .color(p.success),
                         );
-                        if kit::quiet_button(ui, "Equip")
-                            .on_hover_text("Equips this companion reward right away.")
+                        if kit::quiet_button(ui, &lt(lang, "games-companion-equip"))
+                            .on_hover_text(lt(lang, "games-companion-equip-hint"))
                             .clicked()
                         {
                             out.push(Msg::Achievements(AchievementsMsg::EquipSkin(Some(
@@ -64,10 +70,8 @@ pub fn draw_unlock_reveal(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) 
                 }
             });
             ui.with_layout(crate::view::mirror::end(ui, egui::Align::TOP), |ui| {
-                if kit::quiet_button(ui, "Dismiss")
-                    .on_hover_text(
-                        "Closes this reveal and shows the next unlocked achievement, if any.",
-                    )
+                if kit::quiet_button(ui, &lt(lang, "games-companion-dismiss"))
+                    .on_hover_text(lt(lang, "games-companion-dismiss-hint"))
                     .clicked()
                 {
                     out.push(Msg::Achievements(AchievementsMsg::DismissUnlock));

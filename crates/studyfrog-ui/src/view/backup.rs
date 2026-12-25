@@ -4,6 +4,7 @@ use eframe::egui::{self, RichText};
 use studyfrog_md::rfc3339::format_rfc3339;
 
 use crate::backup_ui::{BackupMsg, Chosen};
+use crate::model::ui_language::{label, label_args};
 use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
@@ -17,20 +18,15 @@ fn send(out: &mut Vec<Msg>, m: BackupMsg) {
 /// The section.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let b = &state.backup;
+    let lang = &state.lang;
     let weak = palette_of(ui).text_weak;
-    kit::section(ui, "Backup and restore");
+    kit::section(ui, &label(lang, "ui-modals-backup-heading"));
     kit::measured(ui, |ui| {
-        ui.label(
-            RichText::new("A backup is one .tar file with your notes, pictures, review history, board, calendar and settings.")
-                .color(weak),
-        );
+        ui.label(RichText::new(label(lang, "ui-modals-backup-intro")).color(weak));
     });
     let mut keys = b.include_keys;
     if ui
-        .checkbox(
-            &mut keys,
-            "Include API keys (they are not encrypted in the backup)",
-        )
+        .checkbox(&mut keys, label(lang, "ui-modals-backup-include-keys"))
         .changed()
     {
         send(out, BackupMsg::IncludeKeys(keys));
@@ -39,15 +35,18 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         let start = ui
             .add_enabled(
                 !b.busy && state.vault.is_some(),
-                egui::Button::new("Back up now…"),
+                egui::Button::new(label(lang, "ui-modals-backup-now")),
             )
-            .on_hover_text("Makes a backup of the vault now.");
+            .on_hover_text(label(lang, "ui-modals-backup-now-hint"));
         if start.clicked() {
             send(out, BackupMsg::Start);
         }
         if ui
-            .add_enabled(!b.busy, egui::Button::new("Restore from a backup…"))
-            .on_hover_text("Restores the vault from a backup file you choose.")
+            .add_enabled(
+                !b.busy,
+                egui::Button::new(label(lang, "ui-modals-backup-restore-btn")),
+            )
+            .on_hover_text(label(lang, "ui-modals-backup-restore-btn-hint"))
             .clicked()
         {
             send(out, BackupMsg::Choose);
@@ -67,46 +66,52 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 /// Draws the card for the chosen backup: its name, date, size, whether settings and keys are inside, and the option to replace the settings.
 pub(super) fn chosen(state: &State, c: &Chosen, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let m = &c.manifest;
+    let lang = &state.lang;
     let when = format_rfc3339(studyfrog_core::time::UnixMs(m.created_ms))
         .map_or(String::new(), |t| t[..10].to_owned());
     kit::card(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.label(RichText::new(format!("Backup of {} from {when}", m.vault_name)).strong());
-        ui.label(format!(
-            "{} files, {} KB, made by StudyFrog {}",
-            m.files,
-            m.bytes / 1024,
-            m.app_version
+        let title = label_args(
+            lang,
+            "ui-modals-backup-card-title",
+            &[("vault", &m.vault_name), ("when", &when)],
+        );
+        ui.label(RichText::new(title).strong());
+        let files = m.files.to_string();
+        let kb = (m.bytes / 1024).to_string();
+        ui.label(label_args(
+            lang,
+            "ui-modals-backup-card-meta",
+            &[("files", &files), ("kb", &kb), ("version", &m.app_version)],
         ));
-        let yes = |on: bool| if on { "yes" } else { "no" };
-        ui.label(format!(
-            "Settings inside: {}. API keys inside: {}.",
-            yes(m.has_settings),
-            yes(m.has_keys)
+        let yes = |on: bool| label(lang, if on { "ui-modals-yes" } else { "ui-modals-no" });
+        let settings = yes(m.has_settings);
+        let keys = yes(m.has_keys);
+        ui.label(label_args(
+            lang,
+            "ui-modals-backup-card-inside",
+            &[("settings", settings.as_ref()), ("keys", keys.as_ref())],
         ));
-        ui.label("It is restored into a new or empty folder; nothing existing is overwritten.");
+        ui.label(label(lang, "ui-modals-backup-restore-note"));
         if m.has_settings {
             let mut on = state.backup.restore_settings;
             if ui
-                .checkbox(
-                    &mut on,
-                    "Also replace my settings with the ones in the backup",
-                )
+                .checkbox(&mut on, label(lang, "ui-modals-backup-replace-settings"))
                 .changed()
             {
                 send(out, BackupMsg::RestoreSettings(on));
             }
         }
         ui.horizontal(|ui| {
-            if kit::primary_button(ui, "Restore into a new folder…")
-                .on_hover_text("Restores the backup into a new folder you choose.")
+            if kit::primary_button(ui, &label(lang, "ui-modals-backup-restore-new"))
+                .on_hover_text(label(lang, "ui-modals-backup-restore-new-hint"))
                 .clicked()
             {
                 send(out, BackupMsg::Restore);
             }
             if ui
-                .button("Cancel restore")
-                .on_hover_text("Cancels the restore.")
+                .button(label(lang, "ui-modals-backup-cancel-restore"))
+                .on_hover_text(label(lang, "ui-modals-backup-cancel-restore-hint"))
                 .clicked()
             {
                 send(out, BackupMsg::Dismiss);

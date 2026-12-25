@@ -9,20 +9,20 @@ use studyfrog_speech::ptt_mic::MicRecorder;
 use studyfrog_speech::ptt_perform::perform;
 use studyfrog_speech::ptt_state::{Finished, PttCommand, PttEvent, PttState, next};
 use studyfrog_speech::ptt_transcriber::SttTranscriber;
-use studyfrog_speech::stt_fault::SttFault;
+use studyfrog_speech::record_fault::fault_from_message;
 use studyfrog_speech::runtime_layout::stt_paths_at;
 use studyfrog_speech::stt_args::{Language, language_of};
 use studyfrog_speech::stt_model::SttPaths;
 
-use super::notice;
-use super::ptt_level::Measured;
-use super::ptt_timer;
-
+use super::{notice, ptt_level::Measured, ptt_timer};
 use crate::effect::Effect;
-use crate::model::ui_language::label_args;
+use crate::model::ui_language::{label, label_args};
 use crate::run_state::{AnswerEffect, RunView};
 use crate::speech_choice::{chosen_of, in_use};
 use crate::state::State;
+
+/// The English text kept for logs and when no catalogue is built.
+const NO_FOLDERS_ENGLISH: &str = "the application folders are not known";
 
 /// Whether the button can be used: a speech model is present, the chosen one or its fallback (DEC-0035).
 pub fn ready(state: &State) -> bool {
@@ -56,28 +56,42 @@ pub fn update(state: &mut State, event: PttEvent) -> Vec<Effect> {
         .collect()
 }
 
-/// Turns a transcription fault into its message in the interface language (STORY-0322). Without a catalogue the
-/// English text is kept. Other events pass through unchanged.
+/// Turns a transcription fault, recording fault, or missing-folders error into its message in the interface language
+/// (STORY-0322, EPIC-083). Without a catalogue the English text is kept. Other events pass through unchanged.
 fn localise(state: &State, event: PttEvent) -> PttEvent {
     match event {
-        PttEvent::Finished(Finished::Speech(fault)) => {
-            PttEvent::Finished(Finished::Failed(fault_text(state, fault)))
+        PttEvent::Started(Err(m)) => PttEvent::Started(Err(localise_message(state, m))),
+        PttEvent::Finished(Finished::Speech(f)) => PttEvent::Finished(Finished::Failed(
+            fault_text(state, f.key, &f.args, f.english),
+        )),
+        PttEvent::Finished(Finished::Failed(m)) => {
+            PttEvent::Finished(Finished::Failed(localise_message(state, m)))
         }
         other => other,
     }
 }
 
-/// The message of a fault in the interface language, or its English text when no catalogue is built.
-fn fault_text(state: &State, fault: SttFault) -> String {
+/// Translates a recorder or missing-folders message into the interface language when a catalogue is built.
+fn localise_message(state: &State, message: String) -> String {
     if state.lang.catalogue.is_none() {
-        return fault.english;
+        return message;
     }
-    let pairs: Vec<(&str, &str)> = fault
-        .args
-        .iter()
-        .map(|(name, value)| (*name, value.as_str()))
-        .collect();
-    label_args(&state.lang, fault.key, &pairs)
+    if message == NO_FOLDERS_ENGLISH {
+        return label(&state.lang, "speech-ptt-no-folders").into_owned();
+    }
+    match fault_from_message(&message) {
+        Some(f) => fault_text(state, f.key, &f.args, f.english),
+        None => message,
+    }
+}
+
+/// The message of a fault in the interface language, or its English text when no catalogue is built.
+fn fault_text(state: &State, key: &str, args: &[(&str, String)], english: String) -> String {
+    if state.lang.catalogue.is_none() {
+        return english;
+    }
+    let pairs: Vec<(&str, &str)> = args.iter().map(|(k, v)| (*k, v.as_str())).collect();
+    label_args(&state.lang, key, &pairs)
 }
 
 /// The dictation language of the card on screen, from its `language` front-matter value. English when unset.
@@ -89,7 +103,7 @@ fn card_language(run: &RunView) -> Language {
 /// Runs one push-to-talk command on the worker thread and returns the event it produced.
 pub fn run(command: PttCommand, language: Language) -> PttEvent {
     let Some(app) = crate::runtime::paths() else {
-        return unavailable(command, "the application folders are not known");
+        return unavailable(command, NO_FOLDERS_ENGLISH);
     };
     let chosen = match command {
         PttCommand::Finish(model) => model,

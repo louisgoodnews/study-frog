@@ -48,8 +48,10 @@ pub enum EffectImport {
     },
     /// Choose a picture, copy it into the vault and report where it went.
     AddImage(crate::image_ui::ImageTarget),
-    /// Make an edited copy (a turn or a crop, EPIC-094 slices 1 and 2) of a vault picture and report the new path.
+    /// Make an edited copy (turn, crop, or resize, EPIC-094) of a vault picture and report the new path.
     EditPicture(String, studyfrog_service::image_edit::EditOp),
+    /// Burn annotation marks into a vault picture copy (EPIC-094 slice 4) and report the new path.
+    AnnotatePicture(String, Vec<studyfrog_service::image_marks::Mark>),
     /// Create a card in the stack at `folder`.
     #[rustfmt::skip]
     CreateCard { #[doc = "Folder."] folder: String, #[doc = "Title."] title: String, #[doc = "Front."] front: String, #[doc = "Back."] back: String },

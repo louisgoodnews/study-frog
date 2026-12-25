@@ -13,7 +13,7 @@ pub(in super::super) const TILE_HEIGHT: f32 = 96.0;
 pub(in super::super) fn headline(ui: &mut egui::Ui) {
     gradient_panel::panel(ui, HEADER_HEIGHT, |ui, s| {
         ui.label(
-            RichText::new("Match")
+            RichText::new(crate::view::games::ui_text("setup-mode-match"))
                 .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                 .strong()
                 .color(s.gradient_text),
@@ -22,7 +22,11 @@ pub(in super::super) fn headline(ui: &mut egui::Ui) {
 }
 
 /// Returns the fill, stroke and text colour of a match tile for its status: idle, selected, mismatch or matched.
-pub(in super::super) fn tile_visuals(status: TileStatus, p: &Palette, s: &Style) -> (Color32, Stroke, Color32) {
+pub(in super::super) fn tile_visuals(
+    status: TileStatus,
+    p: &Palette,
+    s: &Style,
+) -> (Color32, Stroke, Color32) {
     match status {
         TileStatus::Idle => (s.card, Stroke::new(1.0, s.card_edge), p.text),
         TileStatus::Selected => (
@@ -85,10 +89,10 @@ pub(in super::super) fn draw_tile(
     ui.painter()
         .rect_stroke(rect, radius, stroke, egui::StrokeKind::Inside);
 
-    let badge = match tile.kind {
-        TileKind::Prompt => "Prompt",
-        TileKind::Answer => "Answer",
-    };
+    let badge = crate::view::games::ui_text(match tile.kind {
+        TileKind::Prompt => "games-match-badge-prompt",
+        TileKind::Answer => "games-match-badge-answer",
+    });
     let badge_font = crate::typo::font(ui, crate::typo::Tier::Caption);
     let badge_pos = egui::pos2(rect.left() + 10.0, rect.top() + 6.0);
     ui.painter().text(

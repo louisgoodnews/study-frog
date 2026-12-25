@@ -15,8 +15,8 @@ mod picture_edit;
 mod sources;
 
 pub use image::add_image;
-pub use picture_edit::edit_picture;
 pub use item::{create, create_item};
+pub use picture_edit::{annotate_picture, edit_picture};
 pub use sources::{from_card_type, import_file, pick_file};
 
 /// Fresh ids seeded from the time `now_ns`, in nanoseconds since the Unix epoch.

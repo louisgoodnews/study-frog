@@ -74,6 +74,9 @@ pub fn run(w: &mut Worker, effect: PdfEffect, now_ns: i64) -> Msg {
         }
         PdfEffect::LoadSourced(path) => sourced(w, &path),
         PdfEffect::Recognise { page, strokes } => recognise::recognise(w, page, &strokes),
+        PdfEffect::RecogniseSelection { strokes, ids } => {
+            recognise::recognise_selection(w, &strokes, &ids)
+        }
         PdfEffect::PickMerge => pick_merge(w),
         PdfEffect::SaveCopy(req) => Msg::Pdf(PdfMsg::Arrange(ArrangeMsg::Saved(
             w.session

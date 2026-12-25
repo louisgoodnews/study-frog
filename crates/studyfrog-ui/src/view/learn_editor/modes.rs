@@ -4,16 +4,17 @@ use eframe::egui::{self, RichText};
 
 use crate::learn_editor::{LearnEditor, LearnMsg};
 use crate::msg::Msg;
+use crate::view::games::ui_text;
 
 use super::send;
 
 /// The list of stored modes, with a button that starts a new one and a mark on the open mode.
 pub(super) fn stored(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    ui.label(RichText::new("Stored modes").strong());
+    ui.label(RichText::new(ui_text("ui-editor-learn-stored")).strong());
     ui.horizontal_wrapped(|ui| {
         if ui
-            .button("New mode")
-            .on_hover_text("Starts an empty mode. Save it to keep it.")
+            .button(ui_text("ui-editor-learn-new-mode"))
+            .on_hover_text(ui_text("ui-editor-learn-new-mode-hint"))
             .clicked()
         {
             send(out, LearnMsg::NewMode);
@@ -26,7 +27,7 @@ pub(super) fn stored(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         }
     });
     if e.modes.is_empty() {
-        ui.weak("None saved yet.");
+        ui.weak(ui_text("ui-editor-learn-none-saved"));
     }
 }
 
@@ -34,7 +35,7 @@ pub(super) fn stored(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 pub(super) fn name_row(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let mut name = e.graph.name.clone();
     ui.horizontal(|ui| {
-        ui.label("Name");
+        ui.label(ui_text("ui-editor-learn-name"));
         if ui
             .add(egui::TextEdit::singleline(&mut name).desired_width(260.0))
             .changed()

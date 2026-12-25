@@ -1,4 +1,4 @@
-# Draft translation (bn), not yet reviewed by a native speaker. Source: locales/en/wizard.ftl (Ollama and speech parts).
+# Draft translation (bn), not yet reviewed by a native speaker. Source: locales/en/wizard-pull.ftl.
 wizard-ollama-check-first = এই কম্পিউটারের যাচাই আগে চলে; প্রস্তাবিত মডেল তারপর জানা যায়।
 wizard-ollama-suggested = প্রস্তাবিত মডেল: { $name }
 wizard-ollama-source = আকার: { $size }। উৎস: এই কম্পিউটারে { $address }-এর Ollama সেবা, যা Ollama মডেল লাইব্রেরি ({ $host }) থেকে মডেলটি টেনে আনে।

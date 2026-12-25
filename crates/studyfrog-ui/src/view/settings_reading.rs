@@ -2,6 +2,7 @@
 
 use eframe::egui;
 
+use crate::model::ui_language::{label, label_args};
 use crate::msg::Msg;
 use crate::reading_test::{ReadingTestMsg, TEXT, TestPhase, current_wpm};
 use crate::state::State;
@@ -13,46 +14,54 @@ fn test_msg(out: &mut Vec<Msg>, m: ReadingTestMsg) {
 
 /// Where the reading-speed baseline comes from, and the test that measures it.
 pub fn reading_speed(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    crate::view::kit::section(ui, "Reading speed");
-    let source = if state.app.reading_wpm.is_some() {
-        "measured"
-    } else {
-        "default, not measured"
-    };
-    ui.label(format!(
-        "{} words per minute ({source})",
-        current_wpm(state)
-    ));
-    crate::view::home_hero::prose(
-        ui,
-        "Rehearsal compares how long you read an answer with this speed to suggest easier or harder ratings.",
+    let lang = &state.lang;
+    crate::view::kit::section(ui, &label(lang, "ui-settings-reading-title"));
+    let source = label(
+        lang,
+        if state.app.reading_wpm.is_some() {
+            "ui-settings-reading-source-measured"
+        } else {
+            "ui-settings-reading-source-default"
+        },
     );
+    let wpm = current_wpm(state).to_string();
+    ui.label(label_args(
+        lang,
+        "ui-settings-reading-wpm-summary",
+        &[("wpm", &wpm), ("source", &source)],
+    ));
+    crate::view::home_hero::prose(ui, label(lang, "ui-settings-reading-note"));
     match state.reading_test.phase {
         TestPhase::Idle => idle(state, ui, out),
         TestPhase::Reading(_) => {
             ui.group(|ui| ui.label(TEXT));
-            ui.label("Read at your normal pace, then press the button.");
+            ui.label(label(lang, "ui-settings-reading-prompt"));
             if ui
-                .button("I have finished reading")
-                .on_hover_text("Marks this text as read.")
+                .button(label(lang, "ui-settings-reading-finish"))
+                .on_hover_text(label(lang, "ui-settings-reading-finish-hint"))
                 .clicked()
             {
                 test_msg(out, ReadingTestMsg::Finish);
             }
         }
         TestPhase::Result(Some(wpm)) => {
-            ui.label(format!("You read {wpm} words per minute."));
+            let wpm_s = wpm.to_string();
+            ui.label(label_args(
+                lang,
+                "ui-settings-reading-result",
+                &[("wpm", &wpm_s)],
+            ));
             ui.horizontal(|ui| {
                 if ui
-                    .button("Use this speed")
-                    .on_hover_text("Keeps the speed you measured.")
+                    .button(label(lang, "ui-settings-reading-use"))
+                    .on_hover_text(label(lang, "ui-settings-reading-use-hint"))
                     .clicked()
                 {
                     test_msg(out, ReadingTestMsg::Save);
                 }
                 if ui
-                    .button("Discard")
-                    .on_hover_text("Throws away this reading test without saving it.")
+                    .button(label(lang, "ui-settings-reading-discard"))
+                    .on_hover_text(label(lang, "ui-settings-reading-discard-hint"))
                     .clicked()
                 {
                     test_msg(out, ReadingTestMsg::Discard);
@@ -60,10 +69,10 @@ pub fn reading_speed(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
             });
         }
         TestPhase::Result(None) => {
-            ui.label("That was too fast or too slow to be a reading test. Please try again.");
+            ui.label(label(lang, "ui-settings-reading-invalid"));
             if ui
-                .button("Try again")
-                .on_hover_text("Runs the check again.")
+                .button(label(lang, "ui-settings-reading-retry"))
+                .on_hover_text(label(lang, "ui-settings-reading-retry-hint"))
                 .clicked()
             {
                 test_msg(out, ReadingTestMsg::Start);
@@ -74,18 +83,19 @@ pub fn reading_speed(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// Draws the reading speed controls when no test runs: a button to measure the speed and, when one is set, a button to use the default speed.
 fn idle(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let lang = &state.lang;
     ui.horizontal(|ui| {
         if ui
-            .button("Measure my reading speed")
-            .on_hover_text("Measures how fast you read, to set the timing.")
+            .button(label(lang, "ui-settings-reading-measure"))
+            .on_hover_text(label(lang, "ui-settings-reading-measure-hint"))
             .clicked()
         {
             test_msg(out, ReadingTestMsg::Start);
         }
         if state.app.reading_wpm.is_some()
             && ui
-                .button("Use the default speed")
-                .on_hover_text("Uses the usual reading speed instead.")
+                .button(label(lang, "ui-settings-reading-reset"))
+                .on_hover_text(label(lang, "ui-settings-reading-reset-hint"))
                 .clicked()
         {
             test_msg(out, ReadingTestMsg::Reset);

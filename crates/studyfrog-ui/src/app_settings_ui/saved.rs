@@ -1,11 +1,16 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// The result of storing `app.toml`: a failure is reported, success changes nothing.
 pub fn saved(state: &mut State, result: Result<(), String>) -> Vec<Effect> {
     if let Err(e) = result {
         state.notice = Some(Notice {
             kind: NoticeKind::Error,
-            text: format!("Could not remember the vault: {e}"),
+            text: label_args(
+                &state.lang,
+                "ui-settings-remember-vault-failed",
+                &[("error", &e)],
+            ),
         });
     }
     Vec::new()
@@ -28,15 +33,18 @@ pub fn srs(state: &mut State, msg: SrsMsg) -> Vec<Effect> {
             state.vault = Some(*info);
             state.notice = Some(Notice {
                 kind: NoticeKind::Info,
-                text: "The starting difficulty setting was saved; new cards use it from their first answer."
-                    .to_owned(),
+                text: label(&state.lang, "ui-settings-calibrated-saved").into_owned(),
             });
             Vec::new()
         }
         SrsMsg::CalibratedStartApplied(Err(e)) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Could not save the starting difficulty setting: {e}"),
+                text: label_args(
+                    &state.lang,
+                    "ui-settings-calibrated-save-failed",
+                    &[("error", &e)],
+                ),
             });
             Vec::new()
         }

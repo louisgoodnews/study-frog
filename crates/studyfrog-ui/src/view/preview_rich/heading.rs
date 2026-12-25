@@ -5,6 +5,7 @@ use studyfrog_md::blocks::{Span, plain_text};
 use super::Heading;
 use crate::msg::Msg;
 use crate::theme::palette_of;
+use crate::view::games::ui_text;
 use crate::view::preview::spans_line;
 
 /// The heading the table of contents asked to scroll to. Temporary data is keyed by its type, so the null id will do.
@@ -32,10 +33,11 @@ pub fn heading(ui: &mut egui::Ui, (level, spans): (u8, &[Span]), out: &mut Vec<M
 pub fn toc(ui: &mut egui::Ui, headings: &[Heading]) {
     egui::Frame::group(ui.style()).show(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.label(RichText::new("Contents").strong());
+        ui.label(RichText::new(ui_text("ui-editor-preview-contents")).strong());
         if headings.is_empty() {
             ui.label(
-                RichText::new("This note has no headings yet.").color(palette_of(ui).text_weak),
+                RichText::new(ui_text("ui-editor-preview-no-headings"))
+                    .color(palette_of(ui).text_weak),
             );
         }
         let top = headings.iter().map(|(l, _)| *l).min().unwrap_or(1);
@@ -44,7 +46,7 @@ pub fn toc(ui: &mut egui::Ui, headings: &[Heading]) {
                 ui.add_space(f32::from(level - top) * 14.0);
                 if ui
                     .link(text)
-                    .on_hover_text("Scrolls to this heading.")
+                    .on_hover_text(ui_text("ui-editor-preview-scroll-hint"))
                     .clicked()
                 {
                     ui.data_mut(|d| d.insert_temp(Id::NULL, ScrollTo(text.clone())));

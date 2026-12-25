@@ -1,5 +1,6 @@
 //! Parts of the rehearsal card: the reveal and mark controls and the source link.
 use super::*;
+use crate::view::help::{tr, tr_args, tr_lang};
 
 mod answer;
 mod case;
@@ -9,13 +10,18 @@ use case::is_case_item;
 pub(super) use case::{case_controls, case_result};
 
 /// The row of marks (the three difficulties, one chosen), with an Edit button for the item on screen.
-pub(super) fn mark_row(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(super) fn mark_row(
+    run: &RunView,
+    lang: &crate::model::ui_language::LangState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let chosen = crate::review::current_mark(run);
     ui.horizontal(|ui| {
-        ui.weak("This item is:");
-        for (difficulty, label, _) in MARKS {
+        ui.weak(tr_lang(lang, "ui-misc-mark-row-label"));
+        for (difficulty, key, _) in MARKS {
             if ui
-                .selectable_label(chosen == Some(difficulty), label)
+                .selectable_label(chosen == Some(difficulty), tr_lang(lang, key))
                 .on_hover_text(crate::view::tips::mark(difficulty))
                 .clicked()
             {
@@ -25,8 +31,8 @@ pub(super) fn mark_row(run: &RunView, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if let Some(uid) = current_item(&run.session)
                 && ui
-                    .small_button("Edit")
-                    .on_hover_text("Opens this for editing.")
+                    .small_button(tr_lang(lang, "ui-misc-edit"))
+                    .on_hover_text(tr_lang(lang, "ui-misc-edit-hint"))
                     .clicked()
             {
                 out.push(Msg::RehearsalEdit(
@@ -45,10 +51,16 @@ pub(super) fn source_link(content: &ItemContent, ui: &mut egui::Ui, out: &mut Ve
 }
 
 /// Draws the answer field when the item is typed, and it is neither a case study nor a choice item.
-pub(super) fn reveal_controls(run: &RunView, ready: bool, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(super) fn reveal_controls(
+    run: &RunView,
+    lang: &crate::model::ui_language::LangState,
+    ready: bool,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let answering = is_item_typed(run) && !is_case_item(run) && !super::choice::pending(run);
     if answering {
-        answer::draw(run, ready, ui, out);
+        answer::draw(run, lang, ready, ui, out);
     }
 }
 
@@ -67,22 +79,23 @@ pub(super) fn reveal_buttons(
     ui.horizontal(|ui| {
         ui.add_space(offset);
         let row = ui.scope(|ui| {
-            let label = if answering {
-                "Show answer without answering (Space)"
+            let key = if answering {
+                "ui-misc-run-show-answer-skip"
             } else {
-                "Show answer (Space)"
+                "ui-misc-run-show-answer"
             };
+            let label = tr_lang(lang, key);
             let show = if answering {
                 ui.button(label)
                     .on_hover_text(crate::view::tips::show_answer())
             } else {
-                kit::primary_button(ui, label).on_hover_text(crate::view::tips::show_answer())
+                kit::primary_button(ui, &label).on_hover_text(crate::view::tips::show_answer())
             };
             if show.clicked() {
                 act(out, Action::Flip);
             }
             if ui
-                .button("Skip (S)")
+                .button(tr_lang(lang, "ui-misc-run-skip"))
                 .on_hover_text(crate::view::tips::skip())
                 .clicked()
             {
@@ -104,9 +117,10 @@ pub(super) fn last_time_line(
 ) -> Option<RichText> {
     match previous {
         Some(r) if r == rating => {
-            let (word, mark) = previous_mark(p, rating);
+            let (key, mark) = previous_mark(p, rating);
+            let word = tr(key);
             Some(
-                RichText::new(format!("Last: {word}"))
+                RichText::new(tr_args("ui-misc-run-last-mark", &[("mark", &word)]))
                     .size(size)
                     .color(mark)
                     .strong(),
@@ -116,12 +130,12 @@ pub(super) fn last_time_line(
     }
 }
 
-/// The difficulty word a previous rating stands for, and its colour: difficult in red, medium in orange,
+/// The difficulty word key a previous rating stands for, and its colour: difficult in red, medium in orange,
 /// easy (and good) in green. The word is shown with the colour, so colour is not the only cue (STORY-0196).
 fn previous_mark(p: &crate::theme::Palette, rating: Rating) -> (&'static str, Color32) {
     match rating {
-        Rating::Again => ("Difficult", p.danger),
-        Rating::Hard => ("Medium", p.warning),
-        Rating::Good | Rating::Easy => ("Easy", p.success),
+        Rating::Again => ("ui-misc-mark-word-difficult", p.danger),
+        Rating::Hard => ("ui-misc-mark-word-medium", p.warning),
+        Rating::Good | Rating::Easy => ("ui-misc-mark-word-easy", p.success),
     }
 }

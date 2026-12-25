@@ -15,7 +15,7 @@ commits: []
 pull_requests: []
 labels: [windows, ui, perf, architecture]
 created: 2026-12-04
-updated: 2026-12-14
+updated: 2026-12-24
 ---
 
 # EPIC-086: Make State cheaper to pass by value
@@ -33,10 +33,10 @@ changes, so the design needs a decision before work starts.
 
 ## Acceptance criteria
 
-- [ ] A decision record in `docs/decisions/` (DEC-NNNN) chooses the approach, with the measured trade-offs
-- [ ] `State` is small enough that the first frame of a debug build runs on the default 1 MB stack on Windows
-- [ ] The interim 4 MB stack in `.cargo/config.toml` is removed
-- [ ] BUG-0064 is closed with a resolution that cites the measurements
+- [x] A decision record in `docs/decisions/` (DEC-NNNN) chooses the approach, with the measured trade-offs
+- [x] `State` is small enough that the first frame of a debug build runs on the default 1 MB stack on Windows (`TASK-0343`, 2026-12-24: first-frame smoke 51,344 B, worst screen `exam` 90,016 B, zero overflows across 22 runs)
+- [x] The interim 4 MB stack in `.cargo/config.toml` is removed (`249b31f8`)
+- [x] BUG-0064 is closed with a resolution that cites the measurements (updated 2026-12-24 to cite `DEC-0050` boxing sizes and `TASK-0343` stack depths)
 - [ ] Hot paths (update, draw) are measured before and after, per the performance rules
 
 ## Progress (2026-12-07)
@@ -82,6 +82,10 @@ group functions that already take `&mut State`. Behaviour is unchanged. Not buil
 
 Left for later: `update(State, Msg)` moves the whole State once per message. Changing it to `&mut State` changes a
 signature used by the app and the tests, so it needs a build to check.
+
+## Progress (2026-12-24)
+
+Criteria 1 to 4 are now met: `TASK-0343` measured the default 1 MB Windows debug binary on `LODEGO_PROPT-IT` (PE stack reserve `1,048,576` B, `rustc 1.99.1`), recording 51,344 B on the first-frame smoke, 72,176 B on the other 20 open-vault screens, and 90,016 B on `exam` (zero overflows). `BUG-0064`'s resolution now cites those measurements and the `State` size reduction (`16,048 B -> 8,096 B`). Only criterion 5 (before/after hot-path timings for `update` and `draw`) remains open, so `EPIC-086` stays `in-progress`.
 
 ## Resolution
 

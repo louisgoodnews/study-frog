@@ -5,18 +5,22 @@ use eframe::egui::{self, CornerRadius, RichText, Stroke};
 use crate::folders_browse::{child_count, display_name, visible_dir_entries};
 use crate::folders_tree::entries_from_vault;
 use crate::folders_types::FolderEntry;
+use crate::model::ui_language::{label_args, label_count_args};
 use crate::state::State;
 use crate::theme::palette_of;
+use crate::view::help::{tr, tr_args};
 use crate::view::kit_card::spanning_frame;
 
 /// Human-readable file size (`"512 B"`, `"14.2 KB"`, `"2.4 MB"`).
 pub(super) fn format_size(bytes: u64) -> String {
     if bytes < 1024 {
-        format!("{bytes} B")
+        tr_args("folders-size-b", &[("n", &bytes.to_string())])
     } else if bytes < 1024 * 1024 {
-        format!("{:.1} KB", bytes as f64 / 1024.0)
+        let kb = format!("{:.1}", bytes as f64 / 1024.0);
+        tr_args("folders-size-kb", &[("n", &kb)])
     } else {
-        format!("{:.1} MB", bytes as f64 / (1024.0 * 1024.0))
+        let mb = format!("{:.1}", bytes as f64 / (1024.0 * 1024.0));
+        tr_args("folders-size-mb", &[("n", &mb)])
     }
 }
 
@@ -27,12 +31,12 @@ pub(super) fn format_modified(mtime_ns: i64, now_ms: i64) -> String {
     }
     let mtime_ms = mtime_ns / 1_000_000;
     if now_ms <= 0 {
-        return "Recorded".to_owned();
+        return tr("folders-modified-recorded");
     }
     match (now_ms - mtime_ms).div_euclid(86_400_000) {
-        i64::MIN..=0 => "Today".to_owned(),
-        1 => "Yesterday".to_owned(),
-        n => format!("{n} days ago"),
+        i64::MIN..=0 => tr("folders-modified-today"),
+        1 => tr("folders-modified-yesterday"),
+        n => tr_args("folders-modified-days-ago", &[("n", &n.to_string())]),
     }
 }
 
@@ -57,22 +61,18 @@ pub fn draw(state: &State, ui: &mut egui::Ui) {
         let name = display_name(entry);
         let detail = if entry.is_folder {
             let n = child_count(&all, &entry.rel_path);
-            if n == 1 {
-                "1 item".to_owned()
-            } else {
-                format!("{n} items")
-            }
+            label_count_args(&state.lang, "folders-item-count", "n", n, &[])
         } else {
             format_size(entry.size_bytes)
         };
-        format!("\"{name}\" selected ({detail})")
+        label_args(
+            &state.lang,
+            "folders-status-selected",
+            &[("name", &name), ("detail", &detail)],
+        )
     } else {
         let count = visible_dir_entries(&all, &state.folders).len();
-        if count == 1 {
-            "1 item in view".to_owned()
-        } else {
-            format!("{count} items in view")
-        }
+        label_count_args(&state.lang, "folders-status-in-view", "n", count, &[])
     };
 
     ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {

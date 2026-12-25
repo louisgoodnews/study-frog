@@ -1,6 +1,7 @@
 //! The rows of the forecast: the days each row covers, its label and its figures.
 
 use super::*;
+use crate::view::help::{tr, tr_args, tr_count_args};
 
 /// Days grouped into one row: one for the first week of 30 days, then weeks, then four weeks for a year.
 pub(super) fn rows_of(days: usize) -> Vec<(usize, usize)> {
@@ -20,10 +21,17 @@ pub(super) fn rows_of(days: usize) -> Vec<(usize, usize)> {
 /// The label of a row of days: Today, Tomorrow, In N days, or a range of days.
 fn label(from: usize, to: usize) -> String {
     match (from, to - from) {
-        (0, 1) => "Today".to_owned(),
-        (1, 1) => "Tomorrow".to_owned(),
-        (d, 1) => format!("In {d} days"),
-        (f, _) => format!("Days {f}-{}", to - 1),
+        (0, 1) => tr("reports-forecast-today"),
+        (1, 1) => tr("reports-forecast-tomorrow"),
+        (d, 1) => tr_count_args("reports-forecast-in-days", "n", d, &[]),
+        (f, _) => {
+            let from_s = f.to_string();
+            let to_s = (to - 1).to_string();
+            tr_args(
+                "reports-forecast-days-range",
+                &[("from", &from_s), ("to", &to_s)],
+            )
+        }
     }
 }
 
@@ -51,17 +59,38 @@ pub(super) fn row(days: &[DayLoad], from: usize, to: usize, minutes: bool, most:
             sum(d, |x| x.p90),
         )
     };
-    let unit = if minutes { "min" } else { "reviews" };
+    let unit = tr(if minutes {
+        "reports-habits-unit-min"
+    } else {
+        "reports-forecast-unit-reviews"
+    });
+    let value_s = format!("{value:.0}");
+    let new_s = format!("{:.0}", sum(d, |x| x.new));
+    let learning_s = format!("{:.0}", sum(d, |x| x.learning));
+    let young_s = format!("{:.0}", sum(d, |x| x.young));
+    let mature_s = format!("{:.0}", sum(d, |x| x.mature));
+    let typical_s = format!("{typical:.0}");
+    let low_s = format!("{low:.0}");
+    let high_s = format!("{high:.0}");
     DetailRow {
         label: label(from, to),
         fraction: if most > 0.0 { value / most } else { 0.0 },
-        value: format!("{value:.0} {unit}"),
-        detail: format!(
-            "new {:.0}, learning {:.0}, young {:.0}, mature {:.0}; typical {typical:.0}, {low:.0} to {high:.0} {unit} in a low or busy future",
-            sum(d, |x| x.new),
-            sum(d, |x| x.learning),
-            sum(d, |x| x.young),
-            sum(d, |x| x.mature)
+        value: tr_args(
+            "reports-forecast-value",
+            &[("value", &value_s), ("unit", &unit)],
+        ),
+        detail: tr_args(
+            "reports-forecast-detail",
+            &[
+                ("new", &new_s),
+                ("learning", &learning_s),
+                ("young", &young_s),
+                ("mature", &mature_s),
+                ("typical", &typical_s),
+                ("low", &low_s),
+                ("high", &high_s),
+                ("unit", &unit),
+            ],
         ),
     }
 }

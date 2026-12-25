@@ -1,8 +1,10 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// The preview section when a file or folder is analyzed.
 pub fn preview(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let t = &state.transfer;
+    let lang = &state.lang;
     let Some(p) = &t.preview else { return };
     let (create, dup, err) = p.counts;
 
@@ -10,10 +12,29 @@ pub fn preview(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.separator();
     ui.add_space(4.0);
 
-    ui.strong(format!("{} found {} item(s)", p.adapter, p.total));
-    ui.label(format!(
-        "{create} to create, {dup} already exist, {err} with errors, {} new stack(s), {} picture or PDF file(s)",
-        p.new_stacks, p.files
+    let total_s = p.total.to_string();
+    ui.strong(label_args(
+        lang,
+        "ui-modals-preview-found",
+        &[("adapter", &p.adapter), ("total", &total_s)],
+    ));
+    let (c_s, d_s, e_s, st_s, fl_s) = (
+        create.to_string(),
+        dup.to_string(),
+        err.to_string(),
+        p.new_stacks.to_string(),
+        p.files.to_string(),
+    );
+    ui.label(label_args(
+        lang,
+        "ui-modals-preview-counts",
+        &[
+            ("create", &c_s),
+            ("dup", &d_s),
+            ("err", &e_s),
+            ("stacks", &st_s),
+            ("files", &fl_s),
+        ],
     ));
 
     if create > 0 || dup > 0 || err > 0 {
@@ -21,26 +42,44 @@ pub fn preview(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         let pal = palette_of(ui);
         ui.horizontal_wrapped(|ui| {
             if create > 0 {
-                kit::pill(ui, &format!("{create} new"), pal.success);
+                kit::pill(
+                    ui,
+                    &label_args(lang, "ui-modals-preview-new-pill", &[("count", &c_s)]),
+                    pal.success,
+                );
             }
             if dup > 0 {
-                kit::pill(ui, &format!("{dup} duplicate(s)"), pal.warning);
+                kit::pill(
+                    ui,
+                    &label_args(lang, "ui-modals-preview-dup-pill", &[("count", &d_s)]),
+                    pal.warning,
+                );
             }
             if err > 0 {
-                kit::pill(ui, &format!("{err} error(s)"), pal.danger);
+                kit::pill(
+                    ui,
+                    &label_args(lang, "ui-modals-preview-err-pill", &[("count", &e_s)]),
+                    pal.danger,
+                );
             }
             if p.new_stacks > 0 {
-                kit::pill(ui, &format!("{} new stack(s)", p.new_stacks), pal.warning);
+                kit::pill(
+                    ui,
+                    &label_args(lang, "ui-modals-preview-stacks-pill", &[("count", &st_s)]),
+                    pal.warning,
+                );
             }
         });
         if p.new_stacks > 0 && t.scope.is_some() && p.csv.is_some() {
             let target = t.scope.as_deref().unwrap_or_default();
             ui.add_space(2.0);
             if ui
-                .button(format!("Put all items directly into '{target}'"))
-                .on_hover_text(
-                    "Ignore sub-stack paths in the file so items land directly in the chosen stack",
-                )
+                .button(label_args(
+                    lang,
+                    "ui-modals-preview-flatten",
+                    &[("target", target)],
+                ))
+                .on_hover_text(label(lang, "ui-modals-preview-flatten-hint"))
                 .clicked()
             {
                 send(
@@ -65,7 +104,7 @@ pub fn preview(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         .max_height(preview_height)
         .show(ui, |ui| {
             for l in &p.lines {
-                line_item(ui, &l.title, &l.folder, &l.verdict);
+                line_item(lang, ui, &l.title, &l.folder, &l.verdict);
             }
         });
 
@@ -75,13 +114,16 @@ pub fn preview(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
     if let Some(info) = &p.csv {
         ui.add_space(4.0);
-        super::super::modal_csv::settings(info, state.prompt_run.reply.is_some(), ui, out);
+        super::super::modal_csv::settings(info, state.prompt_run.reply.is_some(), lang, ui, out);
     }
 
     if p.scheduling {
         ui.add_space(2.0);
         let mut on = t.with_schedule;
-        if ui.checkbox(&mut on, "Import the review history").changed() {
+        if ui
+            .checkbox(&mut on, label(lang, "ui-modals-preview-with-schedule"))
+            .changed()
+        {
             send(out, TransferMsg::WithSchedule(on));
         }
     }
@@ -90,7 +132,7 @@ pub fn preview(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
     let can_import = !t.busy && create + dup > 0;
     let import_btn = egui::Button::new(
-        RichText::new("Import")
+        RichText::new(label(lang, "ui-modals-transfer-import-tab"))
             .strong()
             .size(crate::typo::size(ui, crate::typo::Tier::Body))
             .color(palette_of(ui).on_accent),
@@ -100,7 +142,7 @@ pub fn preview(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
     if ui
         .add_enabled(can_import, import_btn)
-        .on_hover_text("Imports the items shown, into the destination you chose.")
+        .on_hover_text(label(lang, "ui-modals-preview-import-hint"))
         .clicked()
     {
         send(out, TransferMsg::Import);

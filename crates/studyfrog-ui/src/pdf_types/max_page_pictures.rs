@@ -116,8 +116,12 @@ pub struct PdfView {
     pub arrange: Option<crate::pdf_arrange_types::Arrange>,
     /// Strokes written on the PDF, shared so that a drag does not copy them.
     pub ink: Arc<Vec<studyfrog_config::pdf_ink::Stroke>>,
-    /// Whether a drag writes, erases or selects words.
+    /// Whether a drag writes, erases or selects words or strokes.
     pub ink_mode: crate::pdf_ui::ink_types::InkMode,
     /// The stroke being drawn, in points from the top left of the page.
     pub ink_draft: Vec<studyfrog_config::pdf_ink::InkPoint>,
+    /// IDs of strokes selected on the shown page for partial conversion.
+    pub selected_strokes: Vec<u32>,
+    /// Active marquee rectangle `[x0, y0, x1, y1]` in page points while dragging in Select mode.
+    pub ink_select_rect: Option<[f32; 4]>,
 }

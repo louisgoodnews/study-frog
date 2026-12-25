@@ -8,6 +8,7 @@ use crate::msg::Msg;
 use crate::script_studio::ConsoleFilter;
 use crate::state::State;
 use crate::theme::palette_of;
+use crate::view::help::{tr_lang, tr_lang_args};
 use crate::view::kit;
 
 /// Tells whether a console entry passes the output filter: all entries, standard output, standard error or events.
@@ -31,17 +32,21 @@ pub fn visible(e: &Entry, c: &ConsoleState) -> bool {
 /// The stream filters, the search box, "Export log" and "Clear Output".
 pub fn bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let active = state.console.studio.filter;
+    let lang = &state.lang;
     // Wraps on a narrow window, so the export and clear buttons never leave the screen.
     ui.horizontal_wrapped(|ui| {
-        ui.label(RichText::new("Streams:").strong());
+        ui.label(RichText::new(tr_lang(lang, "ui-misc-console-streams")).strong());
         let filters = [
-            (ConsoleFilter::All, "All"),
-            (ConsoleFilter::Stdout, "Stdout"),
-            (ConsoleFilter::Stderr, "Stderr / Errors"),
-            (ConsoleFilter::Events, "Events"),
+            (ConsoleFilter::All, "ui-misc-console-filter-all"),
+            (ConsoleFilter::Stdout, "ui-misc-console-filter-stdout"),
+            (ConsoleFilter::Stderr, "ui-misc-console-filter-stderr"),
+            (ConsoleFilter::Events, "ui-misc-console-filter-events"),
         ];
-        for (f, name) in filters {
-            if ui.selectable_label(active == f, name).clicked() {
+        for (f, key) in filters {
+            if ui
+                .selectable_label(active == f, tr_lang(lang, key))
+                .clicked()
+            {
                 out.push(Msg::Console(ConsoleMsg::StudioSetFilter(f)));
             }
         }
@@ -49,27 +54,27 @@ pub fn bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         if ui
             .add(
                 egui::TextEdit::singleline(&mut query)
-                    .hint_text("Search output")
+                    .hint_text(tr_lang(lang, "ui-misc-console-search-hint"))
                     .desired_width(140.0),
             )
             .changed()
         {
             out.push(Msg::Console(ConsoleMsg::Search(query)));
         }
-        if kit::quiet_button(ui, "Export log")
-            .on_hover_text("Writes the whole transcript, with the time of each line, to logs/script_runs.log in the vault.")
+        if kit::quiet_button(ui, &tr_lang(lang, "ui-misc-console-export"))
+            .on_hover_text(tr_lang(lang, "ui-misc-console-export-hint"))
             .clicked()
         {
             out.push(Msg::Console(ConsoleMsg::ExportLog));
         }
-        if kit::quiet_button(ui, "Jobs")
-            .on_hover_text("The scheduled and event-bound jobs: their next runs, switching them on or off, and running one now.")
+        if kit::quiet_button(ui, &tr_lang(lang, "ui-misc-console-jobs"))
+            .on_hover_text(tr_lang(lang, "ui-misc-console-jobs-hint"))
             .clicked()
         {
             out.push(Msg::Console(ConsoleMsg::OpenJobs));
         }
-        if kit::quiet_button(ui, "Clear Output")
-            .on_hover_text("Clears the output of the script.")
+        if kit::quiet_button(ui, &tr_lang(lang, "ui-misc-console-clear"))
+            .on_hover_text(tr_lang(lang, "ui-misc-console-clear-hint"))
             .clicked()
         {
             out.push(Msg::Console(ConsoleMsg::Clear));
@@ -92,34 +97,32 @@ pub fn list(state: &State, ui: &mut egui::Ui) {
         .stick_to_bottom(true)
         .show(ui, |ui| {
             if visible_entries.is_empty() {
-                ui.label(
-                    RichText::new(
-                        "No entries for selected filter. Type a command or run FrogScript above.",
-                    )
-                    .color(pal.text_weak),
-                );
+                let empty = tr_lang(&state.lang, "ui-misc-console-empty");
+                ui.label(RichText::new(empty).color(pal.text_weak));
             }
             for e in visible_entries {
-                entry(ui, e);
+                entry(&state.lang, ui, e);
                 ui.add_space(2.0);
             }
         });
 }
 
 /// One line: its time, its stream's prefix, and its text, in the stream's colour.
-fn entry(ui: &mut egui::Ui, e: &Entry) {
+fn entry(lang: &crate::model::ui_language::LangState, ui: &mut egui::Ui, e: &Entry) {
     let p = palette_of(ui);
-    let (prefix, color) = match e.kind {
-        EntryKind::Command => ("› ", p.accent),
-        EntryKind::Answer => ("", p.text),
-        EntryKind::Error => ("error: ", p.danger),
-        EntryKind::Event => ("event ", p.text_weak),
-        EntryKind::Script => ("+ ", p.success),
-        EntryKind::Stdout => ("stdout: ", p.text),
-        EntryKind::Stderr => ("stderr: ", p.danger),
+    let (key, color) = match e.kind {
+        EntryKind::Command => ("ui-misc-console-line-command", p.accent),
+        EntryKind::Answer => ("ui-misc-console-line-plain", p.text),
+        EntryKind::Error => ("ui-misc-console-line-error", p.danger),
+        EntryKind::Event => ("ui-misc-console-line-event", p.text_weak),
+        EntryKind::Script => ("ui-misc-console-line-script", p.success),
+        EntryKind::Stdout => ("ui-misc-console-line-stdout", p.text),
+        EntryKind::Stderr => ("ui-misc-console-line-stderr", p.danger),
     };
     // Each line carries its time on the app's clock, so a failure can be placed among the other lines.
-    let text = RichText::new(format!("{:>8.1}s  {prefix}{}", e.at, e.text))
+    let time = format!("{:>8.1}", e.at);
+    let line = tr_lang_args(lang, key, &[("time", &time), ("text", &e.text)]);
+    let text = RichText::new(line)
         .text_style(TextStyle::Monospace)
         .color(color);
     ui.add(egui::Label::new(text).wrap().selectable(true));

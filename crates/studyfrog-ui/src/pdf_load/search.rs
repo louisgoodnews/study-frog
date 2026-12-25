@@ -1,6 +1,7 @@
 //! The viewer's search: the search text, the pages found and jumping between them.
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::pdf_types::{PdfEffect, PdfView};
 use crate::pdf_ui::{fail, go_to, set_view};
 use crate::state::State;
@@ -65,7 +66,10 @@ pub(crate) fn found(
             );
             jump.map_or_else(Vec::new, |p| go_to(state, p))
         }
-        Err(e) => fail(state, format!("Search failed: {e}")),
+        Err(e) => {
+            let msg = label_args(&state.lang, "ui-pdf-search-failed", &[("error", &e)]);
+            fail(state, msg)
+        }
     }
 }
 

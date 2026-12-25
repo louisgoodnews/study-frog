@@ -1,4 +1,4 @@
-# Draft translation (fa), not yet reviewed by a native speaker. Source: locales/en/wizard.ftl (Ollama and speech parts).
+# Draft translation (fa), not yet reviewed by a native speaker. Source: locales/en/wizard-pull.ftl.
 wizard-ollama-check-first = بررسی این رایانه ابتدا اجرا می‌شود؛ مدل پیشنهادی پس از آن مشخص می‌شود.
 wizard-ollama-suggested = مدل پیشنهادی: { $name }
 wizard-ollama-source = حجم: { $size }. منبع: سرویس Ollama در { $address } روی این رایانه که مدل را از کتابخانهٔ مدل Ollama ({ $host }) می‌گیرد.

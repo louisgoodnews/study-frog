@@ -8,3 +8,7 @@ achievements-filter-vault = پورے والٹ کی
 achievements-filter-vault-hint = والٹ مجموعی طور پر جو کامیابیاں رکھتا ہے وہ دکھاتا ہے۔
 achievements-filter-stack-hint = { $stack } کی کامیابیاں دکھاتا ہے۔
 achievements-filter-explain = "تمام" ہر کامیابی دکھاتا ہے۔ "پورے والٹ کی" وہ کامیابیاں دکھاتا ہے جو کسی اسٹیک سے باہر ہوں۔ اسٹیک کا ٹیب اس اسٹیک کی کامیابیاں دکھاتا ہے۔
+achievements-cat-streaks = تسلسل
+achievements-cat-ratings = درجہ بندیاں
+achievements-cat-mastery = مہارت
+achievements-check-failed = کامیابیاں چیک نہیں ہو سکیں: { $error }

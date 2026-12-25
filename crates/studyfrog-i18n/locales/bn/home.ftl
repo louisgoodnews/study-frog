@@ -5,3 +5,4 @@ home-tour-start-button = ভ্রমণ শুরু করুন
 home-tour-start-hint = প্রথমবারের ভ্রমণ শুরু করে, এক ধাপ করে।
 home-tour-decline-button = এখন না
 home-tour-decline-hint = এই কার্ডটি লুকায়। ভ্রমণটি সহায়তায় থাকে।
+home-load-failed = হোম স্ক্রিন পড়া যায়নি: { $error }

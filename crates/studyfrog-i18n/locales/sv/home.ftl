@@ -5,3 +5,4 @@ home-tour-start-button = Starta rundturen
 home-tour-start-hint = Startar rundturen för första gången, ett steg i taget.
 home-tour-decline-button = Inte nu
 home-tour-decline-hint = Döljer det här kortet. Rundturen finns kvar under Hjälp.
+home-load-failed = Kunde inte läsa startskärmen: { $error }

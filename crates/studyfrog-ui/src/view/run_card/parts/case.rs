@@ -1,6 +1,7 @@
 //! The case study's controls and check result, and whether the item on screen is a case study (STORY-0199).
 use super::super::*;
 use crate::msg::MsgRehearsal;
+use crate::view::help::tr;
 
 /// Whether the item on screen is a case study (its options replace the typed answer box).
 pub(super) fn is_case_item(run: &RunView) -> bool {
@@ -25,17 +26,17 @@ pub(crate) fn case_controls(
     }
     if let Some(text) = text_field(
         ui,
-        "Your justification",
+        &tr("ui-misc-case-justification"),
         &run.answer,
-        "explain why this choice",
+        &tr("ui-misc-case-justification-hint"),
         4,
     ) {
         out.push(Msg::Rehearsal(MsgRehearsal::AnswerEdited(text)));
     }
     let ready = !run.answer.trim().is_empty();
     let check = ui.add_enabled_ui(ready, |ui| {
-        kit::primary_button(ui, "Check my answer")
-            .on_hover_text("Checks the choice and the justification against the case's rubric, then shows the answer.")
+        kit::primary_button(ui, &tr("ui-misc-case-check"))
+            .on_hover_text(tr("ui-misc-case-check-hint"))
     });
     if check.inner.clicked() {
         out.push(Msg::Case(crate::setup::case::CaseMsg::RunCheck));
@@ -52,19 +53,19 @@ pub(crate) fn case_result(run: &RunView, ui: &mut egui::Ui) {
     let pal = palette_of(ui);
     ui.horizontal_wrapped(|ui| {
         if report.choice_valid {
-            kit::pill(ui, "Choice: the expected one", pal.success);
+            kit::pill(ui, &tr("ui-misc-case-choice-valid"), pal.success);
         } else {
-            kit::pill(ui, "Choice: not the expected one", pal.danger);
+            kit::pill(ui, &tr("ui-misc-case-choice-invalid"), pal.danger);
         }
     });
     for result in &report.criteria {
         ui.horizontal_wrapped(|ui| {
             if !result.checked {
-                kit::pill(ui, "Not checked by word overlap", pal.text_weak);
+                kit::pill(ui, &tr("ui-misc-case-not-checked"), pal.text_weak);
             } else if result.met {
-                kit::pill(ui, "Met", pal.success);
+                kit::pill(ui, &tr("ui-misc-case-met"), pal.success);
             } else {
-                kit::pill(ui, "Missing", pal.danger);
+                kit::pill(ui, &tr("ui-misc-case-missing"), pal.danger);
             }
             ui.label(&result.criterion);
         });

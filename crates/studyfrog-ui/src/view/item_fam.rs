@@ -5,6 +5,7 @@ use studyfrog_core::civil::{date_from_days, format_date};
 
 use crate::editor::Editor;
 use crate::theme::palette_of;
+use crate::view::image::placeholder;
 use crate::view::kit;
 use studyfrog_service::fam_refs::{overall, per_stack};
 
@@ -18,19 +19,28 @@ pub fn card(e: &Editor, ui: &mut egui::Ui) {
         || curve.points.last().map_or(0, |p| p.percent),
         |f| (f * 100.0).round() as u8,
     );
-    kit::section(ui, "Familiarity");
+    kit::section(ui, &placeholder("ui-items-fam-heading", &[]));
     kit::card(ui, |ui| {
         ui.set_width(ui.available_width());
         let several = curve.references.len() > 1;
-        let label = if several {
-            "Familiarity (average)"
+        let label_text = if several {
+            placeholder("ui-items-fam-average", &[])
         } else {
-            "Familiarity"
+            placeholder("ui-items-fam-single", &[])
         };
-        ui.label(egui::RichText::new(format!("{label} {now} %")).strong());
+        ui.label(
+            egui::RichText::new(placeholder(
+                "ui-items-fam-now",
+                &[("label", &label_text), ("percent", &now.to_string())],
+            ))
+            .strong(),
+        );
         if several {
             if let Some(d) = overall(&curve.references).1 {
-                ui.weak(format!("Average difficulty {d:.1}"));
+                ui.weak(placeholder(
+                    "ui-items-fam-avg-difficulty",
+                    &[("difficulty", &format!("{d:.1}"))],
+                ));
             }
             ui.weak(per_stack(&curve.references));
         }
@@ -65,7 +75,10 @@ pub fn card(e: &Editor, ui: &mut egui::Ui) {
             .rev()
             .map(|p| format!("{} {} %", format_date(date_from_days(p.day)), p.percent))
             .collect();
-        ui.weak(format!("Over time: {}", summary.join(", ")));
+        ui.weak(placeholder(
+            "ui-items-fam-over-time",
+            &[("summary", &summary.join(", "))],
+        ));
     });
     ui.add_space(10.0);
 }

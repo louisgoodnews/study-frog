@@ -5,19 +5,20 @@
 use std::time::Duration;
 
 use eframe::egui;
-use studyfrog_speech::read_language::read_aloud_reason;
+use studyfrog_speech::read_language::read_aloud_fault;
 use studyfrog_speech::read_state::{ReadEvent, ReadState};
 
 use crate::msg::{Msg, MsgRehearsal};
 use crate::run_state::{ItemContent, RunView};
 use crate::speech_choice::read_aloud::is_finished;
 use crate::speech_choice::read_exec::voice;
+use crate::view::help::tr;
 
 /// Draws the control for the item `content`: its prompt is read, and its front-matter language decides if it can be.
 pub fn draw(run: &RunView, content: &ItemContent, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let prompt = content.prompt.as_str();
     let voice = voice();
-    let reason = read_aloud_reason(content.language.as_deref(), &voice);
+    let reason = read_aloud_fault(content.language.as_deref(), &voice);
     if run.read == ReadState::Playing {
         ui.ctx().request_repaint_after(Duration::from_millis(200));
         if is_finished() {
@@ -26,15 +27,19 @@ pub fn draw(run: &RunView, content: &ItemContent, ui: &mut egui::Ui, out: &mut V
     }
     ui.horizontal(|ui| match run.read {
         ReadState::Reading | ReadState::Playing => {
-            let hover = "Stops the read-aloud voice now and drops any audio still queued.";
-            if ui.button("Stop reading").on_hover_text(hover).clicked() {
+            let hover = tr("ui-misc-read-stop-hint");
+            if ui
+                .button(tr("ui-misc-read-stop"))
+                .on_hover_text(hover)
+                .clicked()
+            {
                 out.push(event(ReadEvent::Stop));
             }
         }
         _ => {
             let enabled = reason.is_none() && !prompt.trim().is_empty();
-            let button = egui::Button::new("Read aloud");
-            let hover = "Reads the English text aloud on this computer. Nothing is sent or saved.";
+            let button = egui::Button::new(tr("ui-misc-read-start"));
+            let hover = tr("ui-misc-read-start-hint");
             if ui
                 .add_enabled(enabled, button)
                 .on_hover_text(hover)
@@ -48,8 +53,8 @@ pub fn draw(run: &RunView, content: &ItemContent, ui: &mut egui::Ui, out: &mut V
             }
         }
     });
-    if let Some(message) = reason {
-        ui.weak(message);
+    if let Some(fault) = reason {
+        ui.weak(tr(fault.key));
     }
     if let ReadState::Failed(message) = &run.read {
         ui.colored_label(ui.visuals().error_fg_color, message);

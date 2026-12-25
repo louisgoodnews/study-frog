@@ -2,14 +2,14 @@
 //! and the requests to turn in, grade and assign group work. Each request is one effect; the rules
 //! (who may write, what locks) are the service's, and the reducer only refuses what is obviously wrong.
 
-use studyfrog_core::classroom::Owner;
-use studyfrog_core::classroom_ops::is_blank;
-use studyfrog_core::classroom_status::{owner_of, submission_for};
 use studyfrog_core::uid::Uid;
 use studyfrog_service::classroom_task::Assignees;
 
+mod actions;
+
+use self::actions::{ask_grade, send_group, turn_in};
 use crate::classroom_types::{ClassroomEffect, ClassroomMsg};
-use crate::classroom_ui::{finish_request, turn, turn_effect, user_index};
+use crate::classroom_ui::turn;
 use crate::effect::Effect;
 use crate::state::State;
 
@@ -46,91 +46,6 @@ pub fn apply(state: &mut State, msg: ClassroomMsg) -> Vec<Effect> {
         }),
         _ => Vec::new(),
     }
-}
-
-/// Writes the group composer text as the user to the open group task's thread.
-fn send_group(state: &mut State) -> Vec<Effect> {
-    if state.classroom.busy {
-        return Vec::new();
-    }
-    let text = state.classroom.group_input.trim().to_owned();
-    if is_blank(&text) {
-        state.classroom.error = Some("Type a message to your group first.".to_owned());
-        return Vec::new();
-    }
-    let open = state.classroom.open_task;
-    let outcome = turn_effect(state, |s, provider| {
-        let assignment = open.ok_or("Open a group task first.")?;
-        let user = user_index(s).ok_or("This session has no user to speak for.")?;
-        let Some(Owner::Group(group)) = owner_of(s, assignment, user) else {
-            return Err("Only a member of a group task can write to its group.".to_owned());
-        };
-        Ok(ClassroomEffect::GroupMessage {
-            id: s.id,
-            provider,
-            assignment,
-            group,
-            text,
-        })
-    });
-    if outcome.is_ok() {
-        state.classroom.group_input.clear();
-    }
-    finish_request(state, outcome)
-}
-
-/// Turns in the drafted answer for the open task as the user. The draft must not be blank.
-fn turn_in(state: &mut State) -> Vec<Effect> {
-    if state.classroom.busy {
-        return Vec::new();
-    }
-    let open = state.classroom.open_task;
-    let draft = open
-        .map(|id| draft_of(&state.classroom.drafts, id).to_owned())
-        .unwrap_or_default();
-    let outcome = turn_effect(state, |s, provider| {
-        let assignment = open.ok_or("Open a task first.")?;
-        let user = user_index(s).ok_or("This session has no user to turn in for.")?;
-        let owner = owner_of(s, assignment, user).ok_or("This task is not yours to turn in.")?;
-        if submission_for(s, assignment, owner).is_some() {
-            return Err("This answer is already turned in.".to_owned());
-        }
-        if is_blank(&draft) {
-            return Err("Write your answer before you turn it in.".to_owned());
-        }
-        Ok(ClassroomEffect::TurnIn {
-            id: s.id,
-            provider,
-            assignment,
-            submitter: user,
-            text: draft.trim().to_owned(),
-        })
-    });
-    finish_request(state, outcome)
-}
-
-/// Asks the teacher to grade the user's turned-in answer to the open task.
-fn ask_grade(state: &mut State) -> Vec<Effect> {
-    if state.classroom.busy {
-        return Vec::new();
-    }
-    let open = state.classroom.open_task;
-    let outcome = turn_effect(state, |s, provider| {
-        let assignment = open.ok_or("Open a task first.")?;
-        let user = user_index(s).ok_or("This session has no user to grade.")?;
-        let owner = owner_of(s, assignment, user).ok_or("This task is not yours to grade.")?;
-        match submission_for(s, assignment, owner) {
-            None => Err("Turn in your answer before the teacher grades it.".to_owned()),
-            Some(sub) if sub.grade.is_some() => Err("This answer is already graded.".to_owned()),
-            Some(_) => Ok(ClassroomEffect::Grade {
-                id: s.id,
-                provider,
-                assignment,
-                owner,
-            }),
-        }
-    });
-    finish_request(state, outcome)
 }
 
 /// Sets the drafted answer for one assignment, adding its slot the first time.

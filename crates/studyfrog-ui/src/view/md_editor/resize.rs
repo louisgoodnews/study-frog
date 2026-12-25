@@ -23,7 +23,7 @@ pub(super) fn resize_grip(ui: &mut egui::Ui, (name, id): (&str, Id), height: f32
         crate::typo::painter_font(ui.painter(), crate::typo::Tier::Caption),
         color,
     );
-    let label = format!("Resize {name}");
+    let label = crate::view::help::tr_args("ui-editor-md-resize-a11y", &[("name", name)]);
     r.widget_info(|| WidgetInfo::labeled(Role::Button, true, label.clone()));
     let key = ui.input(|i| {
         i.key_pressed(egui::Key::ArrowDown) as i8 - i.key_pressed(egui::Key::ArrowUp) as i8

@@ -5,3 +5,4 @@ home-tour-start-button = شروع گشت
 home-tour-start-hint = گشت نخستین اجرا را گام به گام آغاز می‌کند.
 home-tour-decline-button = فعلاً نه
 home-tour-decline-hint = این کارت را پنهان می‌کند. گشت در بخش راهنما باقی می‌ماند.
+home-load-failed = خواندن صفحه اصلی ممکن نشد: { $error }

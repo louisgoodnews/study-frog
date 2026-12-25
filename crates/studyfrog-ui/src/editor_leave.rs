@@ -3,6 +3,7 @@
 use studyfrog_core::uid::Uid;
 
 use crate::modal_types::{Toast, ToastAction};
+use crate::model::ui_language::{label_args, label_count_args};
 use crate::state::{Screen, State};
 
 /// How long the toast stays, in milliseconds.
@@ -33,12 +34,18 @@ pub fn after(before: Option<Visit>, state: &mut State) {
         e.saves = 0;
     }
     state.toasts.push(Toast {
-        title: format!("Saved {title}"),
-        detail: if saves == 1 {
-            "Saved".to_owned()
-        } else {
-            format!("Saved {saves} times while you edited")
-        },
+        title: label_args(
+            &state.lang,
+            "ui-editor-leave-saved-title",
+            &[("title", &title)],
+        ),
+        detail: label_count_args(
+            &state.lang,
+            "ui-editor-leave-saved-detail",
+            "n",
+            saves as usize,
+            &[],
+        ),
         action: ToastAction::Dismiss,
         expires_ms: Some(state.wall_ms + TOAST_MS),
     });

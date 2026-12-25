@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label, label_args};
 
 /// Pushes a diary message onto the output.
 pub(in super::super) fn diary_msg(out: &mut Vec<Msg>, m: DiaryMsg) {
@@ -16,17 +17,14 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// Draws the Home screen reminder section of the diary settings.
 pub(in super::super) fn home_hint_section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    crate::view::kit::section(ui, "Home screen reminder");
+    let lang = &state.lang;
+    crate::view::kit::section(ui, label(lang, "diary-settings-home-heading").as_ref());
     crate::view::kit::card(ui, |ui| {
         ui.set_width(ui.available_width());
         let mut enabled = state.diary.settings.show_home_hint;
-        let cb = ui.checkbox(
-            &mut enabled,
-            "Show quiet 'No diary entry yet today' hint on Home screen",
-        );
-        cb.widget_info(|| {
-            WidgetInfo::labeled(Role::CheckBox, true, "Show quiet diary hint on Home screen")
-        });
+        let cb = ui.checkbox(&mut enabled, label(lang, "diary-settings-home-toggle"));
+        let cb_a11y = label(lang, "diary-settings-home-toggle-a11y");
+        cb.widget_info(|| WidgetInfo::labeled(Role::CheckBox, true, cb_a11y.as_ref()));
         if enabled != state.diary.settings.show_home_hint {
             diary_msg(out, DiaryMsg::SetShowHomeHint(enabled));
         }
@@ -34,9 +32,14 @@ pub(in super::super) fn home_hint_section(state: &State, ui: &mut egui::Ui, out:
 }
 
 /// Draws the section that lists the standard rating scales.
-pub(in super::super) fn standard_scales_section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    crate::view::kit::section(ui, "Standard rating scales");
-    ui.weak("Select which of the 13 standard self-assessment scales appear in the entry form.");
+pub(in super::super) fn standard_scales_section(
+    state: &State,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
+    let lang = &state.lang;
+    crate::view::kit::section(ui, label(lang, "diary-settings-standard-heading").as_ref());
+    ui.weak(label(lang, "diary-settings-standard-help"));
     ui.add_space(4.0);
     crate::view::kit::card(ui, |ui| {
         ui.set_width(ui.available_width());
@@ -50,15 +53,16 @@ pub(in super::super) fn standard_scales_section(state: &State, ui: &mut egui::Ui
                 .visible_scales
                 .iter()
                 .any(|s| s == scale_id);
-            let label = format!("{} — {}", info.name, info.question);
-            let cb = ui.checkbox(&mut is_on, label);
-            cb.widget_info(|| {
-                WidgetInfo::labeled(
-                    Role::CheckBox,
-                    true,
-                    format!("Toggle visibility for {}", info.name),
-                )
-            });
+            let scale_name = label(lang, info.name_key);
+            let scale_question = label(lang, info.question_key);
+            let scale_text = format!("{scale_name} — {scale_question}");
+            let cb = ui.checkbox(&mut is_on, scale_text);
+            let cb_a11y = label_args(
+                lang,
+                "diary-settings-standard-toggle-a11y",
+                &[("name", scale_name.as_ref())],
+            );
+            cb.widget_info(|| WidgetInfo::labeled(Role::CheckBox, true, &cb_a11y));
             if is_on
                 != state
                     .diary
@@ -77,31 +81,35 @@ pub(in super::super) fn standard_scales_section(state: &State, ui: &mut egui::Ui
 }
 
 /// Draws the section that lists the user-defined custom scales.
-pub(in super::super) fn custom_scales_section(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    crate::view::kit::section(ui, "User-defined custom scales");
-    ui.weak("Track personal factors like caffeine, environment, or physical posture.");
+pub(in super::super) fn custom_scales_section(
+    state: &State,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
+    let lang = &state.lang;
+    crate::view::kit::section(ui, label(lang, "diary-settings-custom-heading").as_ref());
+    ui.weak(label(lang, "diary-settings-custom-help"));
     ui.add_space(4.0);
 
     crate::view::kit::card(ui, |ui| {
         ui.set_width(ui.available_width());
         if state.diary.settings.custom_scales.is_empty() {
-            ui.weak("No custom scales defined.");
+            ui.weak(label(lang, "diary-settings-custom-empty"));
         } else {
             for scale in &state.diary.settings.custom_scales {
                 ui.horizontal(|ui| {
                     ui.strong(&scale.name);
                     ui.label(format!("({}..={}): {}", scale.min, scale.max, scale.prompt));
                     ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
-                        let del = ui.button("Remove").on_hover_text(
-                            "Removes this rating scale; past entries keep their ratings.",
+                        let del = ui
+                            .button(label(lang, "diary-settings-custom-remove"))
+                            .on_hover_text(label(lang, "diary-settings-custom-remove-hint"));
+                        let del_a11y = label_args(
+                            lang,
+                            "diary-settings-custom-remove-a11y",
+                            &[("name", &scale.name)],
                         );
-                        del.widget_info(|| {
-                            WidgetInfo::labeled(
-                                Role::Button,
-                                true,
-                                format!("Remove custom scale {}", scale.name),
-                            )
-                        });
+                        del.widget_info(|| WidgetInfo::labeled(Role::Button, true, &del_a11y));
                         if del.clicked() {
                             diary_msg(out, DiaryMsg::RemoveCustomScale(scale.id.clone()));
                         }

@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Se muestra el tiempo empleado. El repaso continúa 
 setup-pacing-countdown-note = El repaso termina solo cuando se acaba el tiempo; el elemento que está en pantalla cuenta entonces como no respondido.
 setup-pacing-minutes = { $minutes } minutos
 setup-pacing-minutes-field = Minutos de la cuenta atrás (1-180)
+setup-pacing-countdown-of = Cuenta atrás de { $time }

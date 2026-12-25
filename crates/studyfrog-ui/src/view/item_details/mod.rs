@@ -9,10 +9,13 @@ mod tab_properties;
 mod tab_relations;
 mod tab_schedule;
 
+use std::borrow::Cow;
+
 use eframe::egui::{self, Role, WidgetInfo};
 use studyfrog_md::doc::Doc;
 
 use crate::editor::Editor;
+use crate::model::ui_language::{LangState, label};
 use crate::msg::Msg;
 use crate::state::State;
 use crate::view::{gradient_panel, kit};
@@ -54,18 +57,19 @@ fn tabs_of(doc: &Doc) -> &'static [DetailsTab] {
 }
 
 /// Returns the label text of a details tab.
-fn tab_label(tab: DetailsTab) -> &'static str {
-    match tab {
-        DetailsTab::Properties => "Properties",
-        DetailsTab::Schedule => "Schedule",
-        DetailsTab::Relations => "Relations",
-        DetailsTab::Learning => "Learning",
-        DetailsTab::Comments => "Comments",
-    }
+fn tab_label(tab: DetailsTab, lang: &LangState) -> Cow<'_, str> {
+    let key = match tab {
+        DetailsTab::Properties => "ui-items-details-tab-properties",
+        DetailsTab::Schedule => "ui-items-details-tab-schedule",
+        DetailsTab::Relations => "ui-items-details-tab-relations",
+        DetailsTab::Learning => "ui-items-details-tab-learning",
+        DetailsTab::Comments => "ui-items-details-tab-comments",
+    };
+    label(lang, key)
 }
 
 /// Draws the details tab bar, remembers the chosen tab and returns it, falling back to the first tab when the stored one is not shown.
-fn tab_bar(e: &Editor, ui: &mut egui::Ui) -> DetailsTab {
+fn tab_bar(lang: &LangState, e: &Editor, ui: &mut egui::Ui) -> DetailsTab {
     let tabs = tabs_of(&e.doc);
     let id = ui.make_persistent_id("item_details_tab");
     let stored = ui
@@ -82,8 +86,9 @@ fn tab_bar(e: &Editor, ui: &mut egui::Ui) -> DetailsTab {
     ui.horizontal_wrapped(|ui| {
         for &tab in tabs {
             let selected = tab == current;
-            let resp = ui.selectable_label(selected, tab_label(tab));
-            resp.widget_info(|| WidgetInfo::labeled(Role::Tab, selected, tab_label(tab)));
+            let text = tab_label(tab, lang);
+            let resp = ui.selectable_label(selected, text.as_ref());
+            resp.widget_info(|| WidgetInfo::labeled(Role::Tab, selected, text.as_ref()));
             if resp.clicked() {
                 chosen = tab;
                 ui.data_mut(|d| d.insert_temp(id, tab));
@@ -109,9 +114,9 @@ pub(super) fn item_card<R>(
 pub fn details(state: &State, e: &Editor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     // The gradient band opens the details column (EPIC-073, STORY-0234); it is decoration only.
     gradient_panel::band(ui);
-    kit::section(ui, "Details");
+    kit::section(ui, &label(&state.lang, "ui-items-details-heading"));
     choice_view::draw(e, ui);
-    let current = tab_bar(e, ui);
+    let current = tab_bar(&state.lang, e, ui);
     ui.add_space(8.0);
     match current {
         DetailsTab::Properties => tab_properties::draw(state, e, ui, out),

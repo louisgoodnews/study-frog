@@ -2,6 +2,7 @@
 
 use super::save;
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::pdf_ui::fail;
 use crate::state::State;
 use std::mem;
@@ -20,20 +21,14 @@ pub(super) fn finish(state: &mut State, pointer: Option<PointerKind>) -> Vec<Eff
     let points = mem::take(&mut view.ink_draft);
     let on_page = view.ink.iter().filter(|s| s.page == view.page).count();
     if on_page >= MAX_STROKES_PER_PAGE {
-        return fail(
-            state,
-            format!(
-                "This page already holds {MAX_STROKES_PER_PAGE} strokes, the most one page can hold. Erase some to write more."
-            ),
-        );
+        let max = MAX_STROKES_PER_PAGE.to_string();
+        let msg = label_args(&state.lang, "ui-pdf-ink-page-full", &[("max", &max)]);
+        return fail(state, msg);
     }
     if view.ink.len() >= MAX_STROKES {
-        return fail(
-            state,
-            format!(
-                "This PDF already holds {MAX_STROKES} strokes, the most one file can hold. Erase some to write more."
-            ),
-        );
+        let max = MAX_STROKES.to_string();
+        let msg = label_args(&state.lang, "ui-pdf-ink-file-full", &[("max", &max)]);
+        return fail(state, msg);
     }
     let id = view.ink.iter().map(|s| s.id).max().map_or(1, |m| m + 1);
     Arc::make_mut(&mut view.ink).push(Stroke {

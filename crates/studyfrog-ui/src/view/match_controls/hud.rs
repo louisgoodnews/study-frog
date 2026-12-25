@@ -6,6 +6,7 @@ use studyfrog_rehearsal::match_mode::format_match_time;
 use crate::match_ui::{MatchMsg, MatchUiState};
 use crate::msg::Msg;
 use crate::theme::Palette;
+use crate::view::games::{ui_text, ui_text_args};
 
 /// Top HUD row: matched count, monotonic timer, streak, Restart, New round, and Exit.
 pub(in crate::view) fn draw_hud(
@@ -18,10 +19,15 @@ pub(in crate::view) fn draw_hud(
     ui.horizontal(|ui| {
         let total = session.tiles.len() / 2;
         let matched = total.saturating_sub(session.pairs_remaining);
+        let m_s = matched.to_string();
+        let t_s = total.to_string();
         ui.label(
-            RichText::new(format!("Pairs: {matched}/{total}"))
-                .size(crate::typo::size(ui, crate::typo::Tier::Label))
-                .strong(),
+            RichText::new(ui_text_args(
+                "games-match-pairs-hud",
+                &[("matched", &m_s), ("total", &t_s)],
+            ))
+            .size(crate::typo::size(ui, crate::typo::Tier::Label))
+            .strong(),
         );
 
         ui.with_layout(
@@ -37,22 +43,22 @@ pub(in crate::view) fn draw_hud(
 
         ui.with_layout(crate::view::mirror::end(ui, egui::Align::Center), |ui| {
             if ui
-                .button("Exit")
-                .on_hover_text("Leaves Match mode.")
+                .button(ui_text("games-match-exit"))
+                .on_hover_text(ui_text("games-match-exit-hint"))
                 .clicked()
             {
                 out.push(Msg::Match(MatchMsg::Leave));
             }
             if ui
-                .button("New round")
-                .on_hover_text("Deals a fresh set of pairs from the selected scope.")
+                .button(ui_text("games-new-round"))
+                .on_hover_text(ui_text("games-new-round-hint"))
                 .clicked()
             {
                 out.push(Msg::Match(MatchMsg::NewRound));
             }
             if ui
-                .button("Restart")
-                .on_hover_text("Reshuffles the current round.")
+                .button(ui_text("games-match-restart"))
+                .on_hover_text(ui_text("games-match-restart-hint"))
                 .clicked()
             {
                 out.push(Msg::Match(MatchMsg::Restart));
@@ -62,8 +68,9 @@ pub(in crate::view) fn draw_hud(
             } else {
                 p.text_weak
             };
+            let st = session.streak.to_string();
             ui.label(
-                RichText::new(format!("Streak: {}x", session.streak))
+                RichText::new(ui_text_args("games-match-streak", &[("streak", &st)]))
                     .size(crate::typo::size(ui, crate::typo::Tier::Label))
                     .color(streak_color)
                     .strong(),

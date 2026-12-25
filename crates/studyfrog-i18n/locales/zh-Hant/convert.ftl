@@ -15,3 +15,9 @@ convert-handwriting-blank = 模型在此頁面上沒有辨識出文字。請改�
 convert-handwriting-no-model = 手寫辨識模型未安裝。請改為手動輸入。
 convert-handwriting-not-approved = 手寫辨識模型未獲准使用。請改為手動輸入。
 convert-handwriting-failed = 模型無法辨識此頁面。請改為手動輸入。
+
+pdf-ink-select = 選取
+pdf-ink-select-hint = 在此頁面的筆跡上拖曳矩形以選取並用於轉換。
+pdf-ink-convert-selection = 轉換選取內容
+pdf-ink-convert-selection-hint = 為此頁面上選取的筆跡開啟校對視窗，按下「儲存」即可建立筆記。
+pdf-ink-no-selection = 請先選取一條或多條筆跡。

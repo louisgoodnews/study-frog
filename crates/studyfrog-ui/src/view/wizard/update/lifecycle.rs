@@ -17,15 +17,30 @@ pub fn first_boot(state: &mut State) -> Vec<Effect> {
 /// Open the wizard at its first optional step, in place. The checks start here (the MiniLM files, the Ollama
 /// service and the saved connections), so the steps show what is really set up.
 pub fn begin(state: &mut State) -> Vec<Effect> {
+    open_at(state, flow::Step::LocalModel)
+}
+
+/// Open the wizard directly at `step`, probe installed models/connections, and run that step's arrival work.
+pub fn open_at(state: &mut State, step: flow::Step) -> Vec<Effect> {
+    let start = flow::start();
+    let target = if step == flow::Step::Vault {
+        flow::current(&start)
+    } else {
+        step
+    };
     state.wizard.open = true;
-    state.wizard.flow = Some(flow::start());
-    studyfrog_logging::info!("setup wizard opened");
+    state.wizard.flow = Some(flow::goto(&start, target));
+    studyfrog_logging::info!("setup wizard opened at step {}", name_of(target));
     studyfrog_debugging::checkpoint("ui.wizard", "opened");
     let mut effects = vec![
         Effect::Wizard(WizardEffect::Probe),
         Effect::Assistant(EffectAssistant::LoadAgent),
     ];
-    effects.extend(entered(state, flow::Step::LocalModel));
+    for effect in entered(state, target) {
+        if !effects.contains(&effect) {
+            effects.push(effect);
+        }
+    }
     effects
 }
 

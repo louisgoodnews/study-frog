@@ -35,4 +35,21 @@ fn a_saved_handwriting_note_parses_as_a_note_with_its_source() {
             .any(|t| t.contains("Die Zelle teilt sich.")),
         "the typed text is in the body:\n{text}"
     );
+    assert_eq!(extra_value(&doc, "recogniser"), None);
+}
+
+#[test]
+fn recogniser_front_matter_round_trips_into_doc_extra() {
+    let (dir, mut s) = session("md-parse-rec");
+    ink_on(&s, 1);
+    let mut r = req(1, "Die Zelle teilt sich.");
+    r.recogniser = Some("TrOCR German handwritten (fhswf/TrOCR_german_handwritten)");
+    let (_, made) = note_from_ink(&mut s, &r, ids(4)).unwrap();
+    let text = fs::read_to_string(dir.0.join(&made.path)).unwrap();
+    let doc = parse_doc(&text).unwrap();
+    assert_eq!(
+        extra_value(&doc, "recogniser").as_deref(),
+        Some("TrOCR German handwritten (fhswf/TrOCR_german_handwritten)"),
+        "{text}"
+    );
 }

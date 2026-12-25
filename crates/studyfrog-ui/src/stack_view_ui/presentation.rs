@@ -4,6 +4,7 @@
 use studyfrog_core::presentation::Presentation;
 
 use crate::effect::{Effect, EffectVault};
+use crate::model::ui_language::label_args;
 use crate::state::{Notice, NoticeKind, State, VaultInfo};
 
 /// Messages of the presentation menu on a stack page.
@@ -30,7 +31,7 @@ pub fn update(state: &mut State, msg: PresentationMsg) -> Vec<Effect> {
         PresentationMsg::Applied(Err(e)) => {
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Could not set the presentation: {e}"),
+                text: label_args(&state.lang, "ui-items-pres-set-failed", &[("error", &e)]),
             });
             Vec::new()
         }

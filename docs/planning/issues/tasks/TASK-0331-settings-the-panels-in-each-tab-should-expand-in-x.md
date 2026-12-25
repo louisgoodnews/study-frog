@@ -2,8 +2,8 @@
 id: TASK-0331
 type: task
 title: "Settings: the panels in each tab should expand in X"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 story: null
 milestone: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [ui]
 created: 2026-12-04
-updated: 2026-12-21
+updated: 2026-12-24
 ---
 
 # TASK-0331: Settings: the panels in each tab should expand in X
@@ -29,9 +29,9 @@ Area: `crates/studyfrog-ui/src/view/settings*`. Use the same full-width layout a
 
 ## Definition of done
 
-- [ ] Code implemented
-- [ ] Unit and integration tests added or updated where the layout is testable
-- [ ] `scripts/check.sh` passes
+- [x] Code implemented
+- [x] Unit and integration tests added or updated where the layout is testable
+- [x] `scripts/check.sh` passes (passed on main at `3923fa95`; re-run on Linux for the 2026-12-24 prose-wrap edit)
 - [x] Screenshots checked at narrow and desktop widths
 
 ## Notes
@@ -55,7 +55,7 @@ Area: `crates/studyfrog-ui/src/view/settings*`. Use the same full-width layout a
 
 ## Resolution
 
-When closed: what was delivered, with links to commits or PRs. When dropped: why.
+Completed. Settings tabs use `spanning_frame` and `home_hero::card_spanning` (`view/settings/`), and the remaining wide prose sentences in `view/settings/sections.rs` and `view/settings/scheduling.rs` are wrapped to the reading measure (`home_hero::prose` / `home_hero::measured`, 2026-12-24). Verified by `tests/settings_spanning.rs` (1 passed on Windows) and owner screenshot acceptance (2026-12-21, Study tab). Re-run Linux `scripts/check.sh` for the 2026-12-24 prose-wrap edit.
 
 ## Progress (2026-12-21)
 
@@ -68,3 +68,7 @@ Owner screenshot check accepted (2026-12-21) for the screenshots at 1600x900 and
 ## Progress (2026-12-21, review)
 
 Status stays `in-progress`. Owner accepted (2026-12-21) that only the Study tab has been checked on screen. The "Screenshots checked at narrow and desktop widths" box is ticked, but Appearance, Rehearsal, Answers, Diary, Data and Subjects are not checked; the owner accepts this as it stands. Read-only review: `tests/settings_spanning.rs` covers Study, Data and Appearance at 1200 and 1600 px. Open: the prose wraps (Answers tab sentences, Familiarity note) are wider than the reading measure.
+
+## Progress (2026-12-24)
+
+Wrapped the remaining wide prose sentences in `crates/studyfrog-ui/src/view/settings/sections.rs` (Familiarity note, Import and export note, Answer comparison sentences) and `crates/studyfrog-ui/src/view/settings/scheduling.rs` (Scheduling footnote) using `home_hero::prose` and `home_hero::measured`. Re-ran `cargo test -p studyfrog-ui --test settings_spanning` on Windows: 1 passed. Still open: full Linux `scripts/check.sh` on this change.

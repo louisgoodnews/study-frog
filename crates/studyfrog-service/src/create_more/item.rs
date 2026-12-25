@@ -24,6 +24,16 @@ pub fn create_item(
     item: &NewItem<'_>,
     ids: IdSource,
 ) -> Result<(VaultInfo, Created), ServiceError> {
+    create_item_with_extra(session, item, ids, &[])
+}
+
+/// Create the item as a new file (or folder), attach extra front-matter keys, and reindex once.
+pub fn create_item_with_extra(
+    session: &mut VaultSession,
+    item: &NewItem<'_>,
+    ids: IdSource,
+    extra: &[(&str, &str)],
+) -> Result<(VaultInfo, Created), ServiceError> {
     let title = title_of(item)?;
     check_title(&title)?;
     answer_type_agrees(item)?;
@@ -47,6 +57,12 @@ pub fn create_item(
         "source",
         item.source.map(|s| format!("\"{s}\"")).as_deref(),
     );
+    let doc = extra.iter().try_fold(doc, |acc, &(key, value)| {
+        if value.contains(['\n', '\r']) {
+            return Err(invalid("extra metadata cannot contain line breaks"));
+        }
+        Ok(with_extra(&acc, key, Some(value)))
+    })?;
     let doc = if let Some(also) = item.also_in.filter(|s| !s.is_empty()) {
         let stacks = load_overview(&session.conn)
             .map_err(ServiceError::Store)?

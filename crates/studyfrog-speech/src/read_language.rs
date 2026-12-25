@@ -3,7 +3,8 @@
 //! words.
 
 use crate::model::ModelState;
-use crate::read_state::disabled_reason;
+use crate::read_fault::{ReadFault, english_only_fault};
+use crate::read_state::{disabled_fault, disabled_reason};
 
 /// Shown in place of the control when the item's language is not English (or is not set).
 pub const MESSAGE_ENGLISH_ONLY: &str = "Read aloud is English only for now";
@@ -24,4 +25,13 @@ pub fn read_aloud_reason(language: Option<&str>, voice: &ModelState) -> Option<&
         return Some(MESSAGE_ENGLISH_ONLY);
     }
     disabled_reason(voice)
+}
+
+/// The fault disabling the read-aloud control for an item, or `None` when it can be used. The language is checked
+/// first: a German or unset item gets `speech-read-english-only` whether or not the voice is installed.
+pub fn read_aloud_fault(language: Option<&str>, voice: &ModelState) -> Option<ReadFault> {
+    if !is_english(language) {
+        return Some(english_only_fault());
+    }
+    disabled_fault(voice)
 }

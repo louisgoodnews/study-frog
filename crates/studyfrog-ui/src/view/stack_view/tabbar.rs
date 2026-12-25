@@ -1,6 +1,7 @@
 //! The tab bar of a stack's page: which tabs show, the More menu, and the Left and Right keys.
 
 use super::*;
+use crate::model::ui_language::label;
 
 /// The width given to each tab in the tab bar, in points.
 const TAB_WIDTH: f32 = 84.0;
@@ -29,30 +30,28 @@ fn shown_tabs(width: f32, current: StackTab) -> Vec<StackTab> {
 
 /// The tab bar with a More menu for the tabs that do not fit, and the keys Left and Right.
 pub(super) fn tab_bar(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    let lang = &state.lang;
     let current = tab_of(&state.app, folder);
     let shown = shown_tabs(ui.available_width(), current);
     let s = style_of(&palette_of(ui));
     ui.horizontal(|ui| {
-        for (tab, _, label) in TABS.iter().filter(|(t, _, _)| shown.contains(t)) {
+        let show_hint = label(lang, "ui-items-tabbar-show-hint");
+        for (tab, _, tab_name) in TABS.iter().filter(|(t, _, _)| shown.contains(t)) {
             let selected = *tab == current;
             let p = palette_of(ui);
             let text = if selected { p.accent } else { p.text };
             let fill = if selected { s.rail_active } else { s.rail };
-            let button = egui::Button::new(RichText::new(*label).color(text)).fill(fill);
-            if ui
-                .add(button)
-                .on_hover_text("Shows this tab of the stack.")
-                .clicked()
-            {
+            let button = egui::Button::new(RichText::new(*tab_name).color(text)).fill(fill);
+            if ui.add(button).on_hover_text(show_hint.as_ref()).clicked() {
                 send(out, StackViewMsg::Select(*tab));
             }
         }
         if shown.len() < TABS.len() {
-            ui.menu_button("More", |ui| {
-                for (tab, _, label) in TABS.iter().filter(|(t, _, _)| !shown.contains(t)) {
+            ui.menu_button(label(lang, "ui-items-tabbar-more"), |ui| {
+                for (tab, _, tab_name) in TABS.iter().filter(|(t, _, _)| !shown.contains(t)) {
                     if ui
-                        .button(*label)
-                        .on_hover_text("Shows this tab of the stack.")
+                        .button(*tab_name)
+                        .on_hover_text(show_hint.as_ref())
                         .clicked()
                     {
                         send(out, StackViewMsg::Select(*tab));
@@ -61,7 +60,7 @@ pub(super) fn tab_bar(state: &State, folder: &str, ui: &mut egui::Ui, out: &mut 
                 }
             })
             .response
-            .on_hover_text("Shows more options.");
+            .on_hover_text(label(lang, "ui-items-more-options-hint"));
         }
     });
     if ui.ctx().egui_wants_keyboard_input() {

@@ -8,3 +8,7 @@ achievements-filter-vault = 보관함 전체
 achievements-filter-vault-hint = 보관함 전체의 업적을 보여 줍니다.
 achievements-filter-stack-hint = { $stack }의 업적을 보여 줍니다.
 achievements-filter-explain = 전체는 모든 업적을 보여 줍니다. 보관함 전체는 어떤 스택에도 속하지 않은 업적을 보여 줍니다. 스택 탭은 해당 스택의 업적을 보여 줍니다.
+achievements-cat-streaks = 연속 기록
+achievements-cat-ratings = 평가
+achievements-cat-mastery = 숙달
+achievements-check-failed = 업적을 확인할 수 없습니다: { $error }

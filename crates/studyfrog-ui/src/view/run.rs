@@ -8,6 +8,7 @@ use studyfrog_rehearsal::input::Action;
 
 mod shortcuts;
 use super::run_strip::top_strip;
+use crate::model::ui_language::label;
 use crate::msg::Msg;
 use crate::run_update::is_over;
 use crate::state::State;
@@ -70,18 +71,19 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                 ui.add_space(10.0);
                 crate::view::run_slow::notice(state, run, ui, out);
                 let exam = crate::exam_ui::is_exam(run);
-                ui.label(
-                    RichText::new(if exam {
-                        crate::view::exam_card::EXAM_HINTS
+                let hints = label(
+                    &state.lang,
+                    if exam {
+                        "ui-misc-run-hints-exam"
                     } else {
-                        HINTS
-                    })
-                    .color(palette_of(ui).text_weak)
-                    .size(crate::typo::size(ui, crate::typo::Tier::Caption)),
+                        "ui-misc-run-hints"
+                    },
+                );
+                ui.label(
+                    RichText::new(hints)
+                        .color(palette_of(ui).text_weak)
+                        .size(crate::typo::size(ui, crate::typo::Tier::Caption)),
                 );
             });
         });
 }
-
-/// The keyboard shortcuts shown during a rehearsal run.
-const HINTS: &str = "Space shows the answer  ·  1 2 3 4 rate  ·  E M D mark  ·  C comments  ·  Ctrl+E edit  ·  S skip  ·  P pause  ·  Esc stop";

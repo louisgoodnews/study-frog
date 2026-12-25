@@ -1,10 +1,10 @@
 //! The Folders headline (EPIC-073, STORY-0233): the title and the counts on the gradient panel.
 
 use eframe::egui::{self, RichText};
-use studyfrog_core::count::counted;
 
 use crate::folders_tree::entries_from_vault;
 use crate::folders_types::FolderEntry;
+use crate::model::ui_language::{label, label_args, label_count_args};
 use crate::state::State;
 use crate::view::gradient_panel;
 
@@ -17,15 +17,18 @@ pub fn draw(state: &State, ui: &mut egui::Ui) {
     gradient_panel::panel(ui, HEADLINE_HEIGHT, |ui, s| {
         ui.horizontal(|ui| {
             ui.label(
-                RichText::new("Folders")
+                RichText::new(label(&state.lang, "folders-headline-title").into_owned())
                     .size(crate::typo::size(ui, crate::typo::Tier::Heading))
                     .strong()
                     .color(s.gradient_text),
             );
-            let text = format!(
-                "{}, {}",
-                counted(folders, "folder", "folders"),
-                counted(files, "file", "files")
+            let folders_text =
+                label_count_args(&state.lang, "folders-count-folders", "n", folders, &[]);
+            let files_text = label_count_args(&state.lang, "folders-count-files", "n", files, &[]);
+            let text = label_args(
+                &state.lang,
+                "folders-headline-counts",
+                &[("folders", &folders_text), ("files", &files_text)],
             );
             ui.label(RichText::new(text).color(s.gradient_text));
         });

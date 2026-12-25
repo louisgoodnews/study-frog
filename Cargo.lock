@@ -5766,6 +5766,7 @@ dependencies = [
  "studyfrog-srs",
  "studyfrog-store",
  "toml",
+ "ttf-parser",
  "zip 9.2.0",
 ]
 

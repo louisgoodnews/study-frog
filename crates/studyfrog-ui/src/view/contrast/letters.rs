@@ -1,10 +1,17 @@
 use super::*;
+use crate::model::ui_language::{LangState, label, label_args};
 
 /// The answer letters shown in the contrast drill, in order.
 pub(in super::super) const LETTERS: [&str; 4] = ["A", "B", "C", "D"];
 
 /// Draws the prompt of one contrast item with the choice of its matching distinction.
-pub(in super::super) fn match_column(c: &Contrast, i: usize, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+pub(in super::super) fn match_column(
+    c: &Contrast,
+    lang: &LangState,
+    i: usize,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
     let item = &c.items[i];
     ui.label(
         RichText::new(&item.prompt)
@@ -12,10 +19,14 @@ pub(in super::super) fn match_column(c: &Contrast, i: usize, ui: &mut egui::Ui, 
             .size(crate::typo::size(ui, crate::typo::Tier::Heading)),
     );
     ui.horizontal_wrapped(|ui| {
-        ui.weak("Its answer:");
+        ui.weak(label(lang, "ui-settings-contrast-its-answer"));
         for (k, letter) in LETTERS.iter().enumerate().take(c.order.len()) {
             let r = ui.selectable_label(c.picks[i] == Some(k), *letter);
-            let name = format!("Answer {letter} for {}", item.prompt);
+            let name = label_args(
+                lang,
+                "ui-settings-contrast-answer-a11y",
+                &[("letter", *letter), ("prompt", &item.prompt)],
+            );
             r.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, name.clone()));
             if r.clicked() {
                 out.push(msg(ContrastMsg::Pick(i, k)));
@@ -25,12 +36,12 @@ pub(in super::super) fn match_column(c: &Contrast, i: usize, ui: &mut egui::Ui, 
     if c.checked {
         let ok = right(c)[i];
         let p = palette_of(ui);
-        let (word, color) = if ok {
-            ("Right", p.success)
+        let (word_key, color) = if ok {
+            ("ui-settings-contrast-right", p.success)
         } else {
-            ("Not this one", p.danger)
+            ("ui-settings-contrast-not-this", p.danger)
         };
-        ui.label(RichText::new(word).color(color).strong());
+        ui.label(RichText::new(label(lang, word_key)).color(color).strong());
     }
 }
 
@@ -45,7 +56,7 @@ pub(in super::super) fn answers(c: &Contrast, ui: &mut egui::Ui) {
 }
 
 /// Draws the reveal of one contrast item with the other items it is contrasted with.
-pub(in super::super) fn reveal_column(c: &Contrast, i: usize, ui: &mut egui::Ui) {
+pub(in super::super) fn reveal_column(c: &Contrast, lang: &LangState, i: usize, ui: &mut egui::Ui) {
     let item = &c.items[i];
     let others: Vec<&str> = c
         .items
@@ -59,15 +70,26 @@ pub(in super::super) fn reveal_column(c: &Contrast, i: usize, ui: &mut egui::Ui)
     ui.label(&item.answer);
     let own = own_words(&item.answer, &others);
     if !own.is_empty() {
+        let words = own.join(", ");
         ui.label(
-            RichText::new(format!("Only here: {}", own.join(", "))).color(palette_of(ui).accent),
+            RichText::new(label_args(
+                lang,
+                "ui-settings-contrast-only-here",
+                &[("words", &words)],
+            ))
+            .color(palette_of(ui).accent),
         );
     }
 }
 
 /// Draws the distinction text box and the button that keeps the distinction.
-pub(in super::super) fn keep(c: &Contrast, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let prompt = ui.label("What is the key difference that distinguishes them?");
+pub(in super::super) fn keep(
+    c: &Contrast,
+    lang: &LangState,
+    ui: &mut egui::Ui,
+    out: &mut Vec<Msg>,
+) {
+    let prompt = ui.label(label(lang, "ui-settings-contrast-distinction-prompt"));
     let mut text = c.distinction.clone();
     let edit = egui::TextEdit::multiline(&mut text)
         .desired_rows(2)
@@ -76,11 +98,11 @@ pub(in super::super) fn keep(c: &Contrast, ui: &mut egui::Ui, out: &mut Vec<Msg>
         out.push(msg(ContrastMsg::Distinction(text)));
     }
     ui.horizontal_wrapped(|ui| {
-        for (t, name) in [
-            (ContrastTarget::Hints, "Add it as a hint to each item"),
-            (ContrastTarget::Note, "Create or update a comparison note"),
+        for (t, key) in [
+            (ContrastTarget::Hints, "ui-settings-contrast-target-hints"),
+            (ContrastTarget::Note, "ui-settings-contrast-target-note"),
         ] {
-            if ui.radio(c.target == t, name).clicked() {
+            if ui.radio(c.target == t, label(lang, key)).clicked() {
                 out.push(msg(ContrastMsg::Target(t)));
             }
         }
@@ -88,8 +110,8 @@ pub(in super::super) fn keep(c: &Contrast, ui: &mut egui::Ui, out: &mut Vec<Msg>
     let ready = !c.busy && !c.distinction.trim().is_empty();
     if ui
         .add_enabled_ui(ready, |ui| {
-            kit::primary_button(ui, "Keep the distinction")
-                .on_hover_text("Keeps both, as separate items.")
+            kit::primary_button(ui, &label(lang, "ui-settings-contrast-keep"))
+                .on_hover_text(label(lang, "ui-settings-contrast-keep-hint"))
         })
         .inner
         .clicked()

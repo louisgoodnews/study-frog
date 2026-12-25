@@ -17,7 +17,7 @@ pull_requests: []
 labels: [speech, runtime]
 estimate: 8
 created: 2026-12-05
-updated: 2026-12-21
+updated: 2026-12-24
 ---
 
 # STORY-0322: Speech-to-text in the app: transcribe push-to-talk audio with the chosen model through sherpa-onnx
@@ -125,3 +125,11 @@ the runtime: sherpa-onnx as a child process. The chooser rules (`choice.rs`, STO
 ## Progress (2026-12-21)
 
 Progress (2026-12-21): criteria 1 to 6 are met by code and tests on the branch. Open: criterion 7 (10 s latency on the reference machine), the hardware checks, and a `scripts/check.sh` pass.
+
+## Progress (2026-12-24, `LODEGO_PROPT-IT`)
+
+- Measured `studyfrog-speech/tests/stt_bench.rs` in `--release` on Windows 11 (`LODEGO_PROPT-IT`, `docs/hardware-profile-windows-ref.md`):
+  - `10s_resample_wav_roundtrip=41.911 ms`, `discard_0.1s=0.083 ms`, `ptt_fake_dispatch=1.527 ms`.
+  - Real `sherpa-onnx` runtime reported `skipped real runtime: weights not installed` (`%LOCALAPPDATA%\studyfrog\models` does not exist on this machine).
+- Catalogue & UI wiring completed: `record_fault` (`crates/studyfrog-speech/src/record_fault.rs`), `WizardMsg::OpenAt(Step::Minilm)` (`crates/studyfrog-ui/src/speech_chooser.rs`), and `LangState` threading across `view/run_card/parts/answer.rs` and `speech_choice/ptt.rs`.
+- Criterion 7 remains **unchecked**: measuring a live 10-second spoken answer through the real `sherpa-onnx` runtime on `LODEGO_PROPT-IT` awaits external model weights in `%LOCALAPPDATA%\studyfrog\models` and physical microphone input from the owner.

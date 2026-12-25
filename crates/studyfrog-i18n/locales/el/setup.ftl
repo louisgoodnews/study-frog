@@ -98,3 +98,4 @@ setup-pacing-count-up-note = Εμφανίζεται ο χρόνος που χρ�
 setup-pacing-countdown-note = Η εξάσκηση τελειώνει μόνη της όταν λήξει ο χρόνος· το στοιχείο που είναι στην οθόνη μετράει τότε ως μη απαντημένο.
 setup-pacing-minutes = { $minutes } λεπτά
 setup-pacing-minutes-field = Λεπτά αντίστροφης μέτρησης (1-180)
+setup-pacing-countdown-of = Αντίστροφη μέτρηση { $time }

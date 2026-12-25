@@ -5,6 +5,7 @@ use studyfrog_service::focus::{FocusDone, FocusRecorded};
 
 use crate::effect::Effect;
 use crate::focus_timer::{self as ft, FocusLog, Phase, Preset};
+use crate::model::ui_language::{label, label_args, label_count_args};
 use crate::recall_types::{RecallEffect, RecallMsg};
 use crate::recall_ui::{effect, notice};
 use crate::state::{NoticeKind, Screen, State};
@@ -55,7 +56,11 @@ pub fn tick(state: &mut State) -> Vec<Effect> {
     let was = state.recall.focus.phase;
     let done = ft::tick(&mut state.recall.focus, now, wall);
     if was != Phase::Work && state.recall.focus.phase == Phase::Work {
-        notice(state, NoticeKind::Info, "The break is over.".to_owned());
+        notice(
+            state,
+            NoticeKind::Info,
+            label(&state.lang, "ui-misc-focus-break-over").into_owned(),
+        );
     }
     let open = state.vault.is_some();
     done.filter(|_| open).map(record).into_iter().collect()
@@ -89,20 +94,26 @@ pub fn update(state: &mut State, m: FocusMsg) -> Vec<Effect> {
 fn recorded(state: &mut State, r: Result<FocusRecorded, String>) {
     match r {
         Ok(rec) => {
-            let towards = rec.session.map_or(String::new(), |(_, title, _)| {
-                format!(" towards \"{title}\"")
-            });
-            let text = format!(
-                "Focus block of {} min recorded{towards}; {} min today.",
-                rec.minutes, rec.today
-            );
+            let (min, today) = (rec.minutes.to_string(), rec.today.to_string());
+            let text = match rec.session {
+                Some((_, title, _)) => label_args(
+                    &state.lang,
+                    "ui-misc-focus-recorded-towards",
+                    &[("minutes", &min), ("title", &title), ("today", &today)],
+                ),
+                None => label_args(
+                    &state.lang,
+                    "ui-misc-focus-recorded",
+                    &[("minutes", &min), ("today", &today)],
+                ),
+            };
             state.recall.focus.recorded = Some(text.clone());
             notice(state, NoticeKind::Info, text);
         }
         Err(e) => notice(
             state,
             NoticeKind::Error,
-            format!("Could not record the focus block: {e}"),
+            label_args(&state.lang, "ui-misc-focus-record-failed", &[("error", &e)]),
         ),
     }
 }
@@ -115,7 +126,14 @@ fn log_diary(state: &mut State) {
     let mut draft = crate::diary_types::new_draft(crate::view::date_picker::today_of(state));
     draft.study_minutes = Some(done.minutes);
     draft.stacks = done.stack.unwrap_or_default();
-    draft.content = format!("Focus session of {} minutes.\n\n", done.minutes);
+    let line = label_count_args(
+        &state.lang,
+        "ui-misc-focus-diary-draft",
+        "n",
+        done.minutes as usize,
+        &[],
+    );
+    draft.content = format!("{line}\n\n");
     draft.is_dirty = true;
     state.diary.active_entry = Some(draft);
     state.screen = Screen::Diary;

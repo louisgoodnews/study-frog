@@ -5,6 +5,7 @@
 use eframe::egui::{self, Align2, Button, Order, vec2};
 
 use crate::modal::ModalMsg;
+use crate::model::ui_language::label;
 use crate::msg::Msg;
 use crate::state::State;
 use crate::view::icons::{Glyph, icon_button};
@@ -19,6 +20,7 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     if state.toasts.is_empty() || state.modal.is_some() {
         return;
     }
+    let lang = &state.lang;
     egui::Area::new(egui::Id::unique("toasts"))
         .order(Order::Foreground)
         .anchor(Align2::RIGHT_BOTTOM, vec2(-16.0, -ABOVE_STATUS_BAR))
@@ -31,12 +33,19 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
                         let card = Button::new(text).min_size(vec2(300.0, 54.0)).wrap();
                         if ui
                             .add(card)
-                            .on_hover_text("Opens the notification it describes.")
+                            .on_hover_text(label(lang, "ui-modals-toast-open-hint"))
                             .clicked()
                         {
                             out.push(Msg::Modal(ModalMsg::ToastClicked(i)));
                         }
-                        if icon_button(ui, Glyph::Close, "Dismiss notification", false).clicked() {
+                        if icon_button(
+                            ui,
+                            Glyph::Close,
+                            &label(lang, "ui-modals-toast-dismiss-a11y"),
+                            false,
+                        )
+                        .clicked()
+                        {
                             out.push(Msg::Modal(ModalMsg::ToastDismissed(i)));
                         }
                     });

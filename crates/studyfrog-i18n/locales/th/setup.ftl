@@ -98,3 +98,4 @@ setup-pacing-count-up-note = แสดงเวลาที่ใช้ไป �
 setup-pacing-countdown-note = การฝึกจะจบเองเมื่อหมดเวลา รายการที่แสดงอยู่ตอนนั้นจะนับเป็นยังไม่ได้ตอบ
 setup-pacing-minutes = { $minutes } นาที
 setup-pacing-minutes-field = นาทีของการนับถอยหลัง (1-180)
+setup-pacing-countdown-of = นับถอยหลัง { $time }

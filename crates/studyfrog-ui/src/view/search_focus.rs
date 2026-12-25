@@ -56,7 +56,18 @@ pub fn top_bar_wanted(ctx: &egui::Context) -> bool {
 
 /// The accessible name of a search field: its name and the shortcut, so a screen reader says both.
 pub fn named(name: &str) -> String {
-    format!("{name} (Ctrl+F or /)")
+    crate::view::help::tr_args("ui-misc-search-named", &[("name", name)])
+}
+
+/// Returns the localized display/accessible label for one of the well-known search field IDs.
+pub fn localized_label(id: &str) -> String {
+    match id {
+        PDF_FIND => crate::view::help::tr("ui-pdf-find-hint"),
+        LIBRARY_TITLES => crate::view::help::tr("library-search-titles"),
+        LIBRARY_QUERY => crate::view::help::tr("library-search-query-label"),
+        TOP_BAR => crate::view::help::tr("ui-misc-search-top-bar"),
+        other => other.to_owned(),
+    }
 }
 
 /// Whether the shortcut was pressed this frame: Ctrl+F (Cmd+F on macOS), or `/` while no text field has

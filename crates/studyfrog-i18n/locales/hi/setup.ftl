@@ -97,3 +97,4 @@ setup-pacing-count-up-note = लिया गया समय दिखाया
 setup-pacing-countdown-note = समय पूरा होने पर सत्र अपने-आप समाप्त हो जाता है; स्क्रीन पर उस समय का आइटम "उत्तर नहीं दिया" गिना जाता है।
 setup-pacing-minutes = { $minutes } मिनट
 setup-pacing-minutes-field = उल्टी गिनती के मिनट (1-180)
+setup-pacing-countdown-of = { $time } की उलटी गिनती

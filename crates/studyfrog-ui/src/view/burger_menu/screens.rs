@@ -2,41 +2,81 @@
 
 use crate::state::Screen;
 
-/// The screens the quick-navigation menu lists, with their titles and descriptions.
+/// The screens the quick-navigation menu lists, with their title and description catalogue keys.
 pub(super) const SCREENS: &[(Screen, &str, &str)] = &[
-    (Screen::Home, "Home", "Overview & daily queues"),
-    (Screen::Library, "Library", "All cards, notes & questions"),
-    (Screen::Folders, "Folders", "Vault hierarchy & items"),
+    (
+        Screen::Home,
+        "shell-burger-home-title",
+        "shell-burger-home-desc",
+    ),
+    (
+        Screen::Library,
+        "shell-burger-library-title",
+        "shell-burger-library-desc",
+    ),
+    (
+        Screen::Folders,
+        "shell-burger-folders-title",
+        "shell-burger-folders-desc",
+    ),
     (
         Screen::Rehearse,
-        "Rehearse",
-        "Active spaced-repetition recall",
+        "shell-burger-rehearse-title",
+        "shell-burger-rehearse-desc",
     ),
     (
         Screen::Calendar,
-        "Calendar",
-        "Multi-view schedule & timetable",
+        "shell-burger-calendar-title",
+        "shell-burger-calendar-desc",
     ),
-    (Screen::Homework, "Homework", "Assignments with due dates"),
-    (Screen::Board, "Board", "Kanban study workflow"),
-    (Screen::Reports, "Reports", "Analytics & memory retention"),
+    (
+        Screen::Homework,
+        "shell-burger-homework-title",
+        "shell-burger-homework-desc",
+    ),
+    (
+        Screen::Board,
+        "shell-burger-board-title",
+        "shell-burger-board-desc",
+    ),
+    (
+        Screen::Reports,
+        "shell-burger-reports-title",
+        "shell-burger-reports-desc",
+    ),
     (
         Screen::Prompts,
-        "Prompts",
-        "Interactive AI content templates",
+        "shell-burger-prompts-title",
+        "shell-burger-prompts-desc",
     ),
-    (Screen::Diary, "Diary", "Metacognitive study journal"),
-    (Screen::Pdf, "PDF", "Document reader & extracts"),
+    (
+        Screen::Diary,
+        "shell-burger-diary-title",
+        "shell-burger-diary-desc",
+    ),
+    (
+        Screen::Pdf,
+        "shell-burger-pdf-title",
+        "shell-burger-pdf-desc",
+    ),
     (
         Screen::Console,
-        "Console",
-        "ScriptStudio & FrogScript workbench",
+        "shell-burger-console-title",
+        "shell-burger-console-desc",
     ),
     (
         Screen::Achievements,
-        "Achievements",
-        "Progression & milestones",
+        "shell-burger-achievements-title",
+        "shell-burger-achievements-desc",
     ),
-    (Screen::Settings, "Settings", "Preferences & appearance"),
-    (Screen::Help, "Help", "Documentation & guides"),
+    (
+        Screen::Settings,
+        "shell-burger-settings-title",
+        "shell-burger-settings-desc",
+    ),
+    (
+        Screen::Help,
+        "shell-burger-help-title",
+        "shell-burger-help-desc",
+    ),
 ];

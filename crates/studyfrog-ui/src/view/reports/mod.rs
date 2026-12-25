@@ -11,18 +11,22 @@ use crate::view::reports_header;
 
 mod forecast;
 mod hints;
+mod hints_most;
+pub(in crate::view) mod i18n;
 mod labels;
 mod latency;
 mod retention;
 
 use forecast::forecast;
-pub(super) use hints::most as hint_items;
 use hints::hints;
+pub(super) use hints_most::most as hint_items;
+use i18n::{set_lang, text};
 use latency::latency;
 use retention::retention;
 
 /// The headline, the tabs, then either the performance explorer or the three memory reports.
 pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
+    set_lang(&state.lang);
     reports_header::headline(state, ui, out);
     ui.add_space(4.0);
     reports_header::tabs(state, ui, out);
@@ -45,25 +49,24 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// All three memory reports.
 fn memory(state: &State, ui: &mut egui::Ui) {
+    let lang = &state.lang;
     let Some(r) = &state.reports else {
-        ui.label("Computing the reports…");
+        ui.label(text(lang, "reports-computing"));
         return;
     };
     if r.reviews == 0 {
-        kit::reading(ui, |ui| {
-            ui.label("There are no reviews yet. Rehearse a few items and come back.")
-        });
+        kit::reading(ui, |ui| ui.label(text(lang, "reports-memory-empty")));
     }
     egui::ScrollArea::vertical().show(ui, |ui| {
         crate::view::kit_card::spanning_frame(ui, egui::Frame::new(), |ui| {
-            retention(r, ui);
-            crate::view::reports_survival::draw(&r.analytics.survival, ui);
+            retention(r, lang, ui);
+            crate::view::reports_survival::draw(&r.analytics.survival, lang, ui);
             ui.add_space(16.0);
-            latency(r, ui);
+            latency(r, lang, ui);
             ui.add_space(16.0);
-            hints(r, &state.lang, ui);
+            hints(r, lang, ui);
             ui.add_space(16.0);
-            forecast(r, ui);
+            forecast(r, lang, ui);
         });
     });
 }

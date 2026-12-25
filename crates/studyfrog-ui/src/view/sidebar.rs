@@ -3,56 +3,65 @@ use crate::msg::MsgVault;
 
 use eframe::egui::{self, RichText};
 
+use crate::model::ui_language::label as lang_label;
 use crate::msg::Msg;
 use crate::state::{Screen, State};
 use crate::theme::palette_of;
 use crate::view::burger_menu;
 
-/// A group of sidebar entries: an optional caption and the screens it lists, each with its label.
+/// A group of sidebar entries: an optional caption key and `(screen, english_name, i18n_key)`.
 struct Group {
-    caption: Option<&'static str>,
-    screens: &'static [(Screen, &'static str)],
+    caption_key: Option<&'static str>,
+    screens: &'static [(Screen, &'static str, &'static str)],
 }
 
 /// The sidebar groups in order: Study, Plan and Insight, each listing its screens.
 const GROUPS: &[Group] = &[
     Group {
-        caption: Some("Study"),
+        caption_key: Some("shell-sidebar-group-study"),
         screens: &[
-            (Screen::Home, "Home"),
-            (Screen::Folders, "Folders"),
-            (Screen::Library, "Items"),
-            (Screen::Rehearse, "Rehearse"),
-            (Screen::Match, "Match"),
-            (Screen::Classroom, "Classroom"),
+            (Screen::Home, "Home", "shell-burger-home-title"),
+            (Screen::Folders, "Folders", "shell-burger-folders-title"),
+            (Screen::Library, "Items", "shell-sidebar-items"),
+            (Screen::Rehearse, "Rehearse", "shell-burger-rehearse-title"),
+            (Screen::Match, "Match", "setup-mode-match"),
+            (
+                Screen::Classroom,
+                "Classroom",
+                "ui-agent-classroom-headline",
+            ),
         ],
     },
     Group {
-        caption: Some("Plan"),
+        caption_key: Some("shell-sidebar-group-plan"),
         screens: &[
-            (Screen::Calendar, "Calendar"),
-            (Screen::Homework, "Homework"),
-            (Screen::Board, "Board"),
+            (Screen::Calendar, "Calendar", "shell-burger-calendar-title"),
+            (Screen::Homework, "Homework", "shell-burger-homework-title"),
+            (Screen::Board, "Board", "shell-burger-board-title"),
         ],
     },
     Group {
-        caption: Some("Insight"),
+        caption_key: Some("shell-sidebar-group-insight"),
         screens: &[
-            (Screen::Reports, "Reports"),
-            (Screen::Diary, "Diary"),
-            (Screen::Achievements, "Achievements"),
-            (Screen::Graph, "Graph"),
-            (Screen::Canvas, "Canvas"),
+            (Screen::Reports, "Reports", "shell-burger-reports-title"),
+            (Screen::Diary, "Diary", "shell-burger-diary-title"),
+            (
+                Screen::Achievements,
+                "Achievements",
+                "shell-burger-achievements-title",
+            ),
+            (Screen::Graph, "Graph", "shell-screen-graph"),
+            (Screen::Canvas, "Canvas", "ui-editor-learn-canvas-heading"),
         ],
     },
     Group {
-        caption: None,
+        caption_key: None,
         screens: &[
-            (Screen::Agent, "Assistant"),
-            (Screen::Prompts, "Prompts"),
-            (Screen::Console, "Console"),
-            (Screen::Settings, "Settings"),
-            (Screen::Help, "Help"),
+            (Screen::Agent, "Assistant", "ui-agent-headline"),
+            (Screen::Prompts, "Prompts", "shell-burger-prompts-title"),
+            (Screen::Console, "Console", "shell-burger-console-title"),
+            (Screen::Settings, "Settings", "shell-burger-settings-title"),
+            (Screen::Help, "Help", "shell-burger-help-title"),
         ],
     },
 ];
@@ -93,14 +102,15 @@ pub fn draw(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 /// The groups of screens; scrolls when the window is too low for all of them.
 fn groups(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
+    let lang = &state.lang;
     ui.add_space(4.0);
     for (i, group) in GROUPS.iter().enumerate() {
-        if let Some(caption) = group.caption {
+        if let Some(caption_key) = group.caption_key {
             if i > 0 {
                 ui.add_space(8.0);
             }
             ui.label(
-                RichText::new(caption)
+                RichText::new(lang_label(lang, caption_key))
                     .size(crate::typo::size(ui, crate::typo::Tier::Caption))
                     .strong()
                     .color(p.text_weak),
@@ -109,11 +119,12 @@ fn groups(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         } else {
             ui.add_space(10.0);
         }
-        for &(screen, label) in group.screens {
+        for &(screen, en_name, key) in group.screens {
             let width = ui.available_width();
-            let button = egui::Button::selectable(state.screen == screen, label)
+            let text = lang_label(lang, key);
+            let button = egui::Button::selectable(state.screen == screen, text.as_ref())
                 .min_size(egui::vec2(width, 26.0));
-            let hover = crate::view::tips::for_name(label);
+            let hover = crate::view::tips::for_name(en_name);
             if ui.add(button).on_hover_text(hover).clicked() {
                 out.push(Msg::Vault(MsgVault::Navigate(screen)));
             }

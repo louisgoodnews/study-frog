@@ -43,6 +43,18 @@ pub fn frame(model: &mut Model, ui: &mut egui::Ui) -> Vec<Effect> {
     crate::fonts::ensure(ui.ctx());
     crate::theme_apply::sync(ui.ctx(), &model.state.app.appearance);
     ui_language::sync(&mut model.state.lang, model.state.app.language.as_deref());
+    let active_tag = studyfrog_i18n::requested_tag(
+        model
+            .state
+            .app
+            .language
+            .as_deref()
+            .unwrap_or(studyfrog_i18n::AUTO),
+        model.state.lang.os_locale.as_deref(),
+    );
+    if crate::fonts::is_cjk_tag(&active_tag) {
+        crate::fonts::ensure_cjk(ui.ctx());
+    }
     model.state.now = now;
     model.state.wall_ms = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)

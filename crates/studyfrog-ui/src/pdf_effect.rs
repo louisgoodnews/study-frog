@@ -93,6 +93,13 @@ pub enum PdfEffect {
         /// The strokes of the PDF; the page's own are picked when the page is read.
         strokes: std::sync::Arc<Vec<studyfrog_config::pdf_ink::Stroke>>,
     },
+    /// Read only the selected handwriting strokes with the approved model, for the review to show.
+    RecogniseSelection {
+        /// The strokes of the PDF.
+        strokes: std::sync::Arc<Vec<studyfrog_config::pdf_ink::Stroke>>,
+        /// IDs of the selected strokes to read.
+        ids: Vec<u32>,
+    },
     /// Write a note from the handwriting of a page, with the text the person typed.
     SaveInkNote(crate::pdf_ui::review_types::ReviewJob),
     /// Write the strokes written on a PDF.

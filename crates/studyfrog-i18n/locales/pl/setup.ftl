@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Pokazywany jest zużyty czas. Sesja trwa do ostatni
 setup-pacing-countdown-note = Sesja kończy się sama, gdy czas minie; element na ekranie wtedy liczy się jako bez odpowiedzi.
 setup-pacing-minutes = { $minutes } min
 setup-pacing-minutes-field = Minuty odliczania (1-180)
+setup-pacing-countdown-of = Odliczanie: { $time }

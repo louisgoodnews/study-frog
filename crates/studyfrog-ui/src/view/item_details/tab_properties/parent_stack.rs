@@ -3,6 +3,7 @@ use eframe::egui::{self, Role, WidgetInfo};
 use studyfrog_md::doc::Doc;
 
 use crate::editor::Editor;
+use crate::model::ui_language::{label, label_args};
 use crate::msg::Msg;
 use crate::state::State;
 
@@ -16,17 +17,21 @@ pub(super) fn parent_stack_row(state: &State, e: &Editor, ui: &mut egui::Ui, out
     let Some(stack) = vault.overview.stacks.iter().find(|s| s.folder == folder) else {
         return;
     };
+    let lang = &state.lang;
     let current = stack
         .parent
         .as_deref()
         .and_then(|p| vault.overview.stacks.iter().find(|s| s.folder == p))
-        .map_or_else(|| "None (standalone)".to_owned(), |s| s.title.clone());
-    ui.label("Parent stack");
+        .map_or_else(
+            || label(lang, "ui-items-props-parent-none").into_owned(),
+            |s| s.title.clone(),
+        );
+    ui.label(label(lang, "ui-items-props-parent-label"));
     let r = ui.menu_button(&current, |ui| {
         if stack.parent.is_some()
             && ui
-                .button("None (standalone)")
-                .on_hover_text("Keeps this item without a stack.")
+                .button(label(lang, "ui-items-props-parent-none"))
+                .on_hover_text(label(lang, "ui-items-props-parent-none-hint"))
                 .clicked()
         {
             out.push(Msg::Library(crate::library_ui::LibraryMsg::Stack(
@@ -43,7 +48,7 @@ pub(super) fn parent_stack_row(state: &State, e: &Editor, ui: &mut egui::Ui, out
             }
             if ui
                 .button(&s.title)
-                .on_hover_text("Moves this item under this stack.")
+                .on_hover_text(label(lang, "ui-items-props-parent-move-hint"))
                 .clicked()
             {
                 out.push(Msg::Library(crate::library_ui::LibraryMsg::Stack(
@@ -56,7 +61,7 @@ pub(super) fn parent_stack_row(state: &State, e: &Editor, ui: &mut egui::Ui, out
             }
         }
     });
-    r.response.widget_info(|| {
-        WidgetInfo::labeled(Role::Button, true, format!("Parent stack: {current}"))
-    });
+    let a11y = label_args(lang, "ui-items-props-parent-a11y", &[("current", &current)]);
+    r.response
+        .widget_info(|| WidgetInfo::labeled(Role::Button, true, a11y.clone()));
 }

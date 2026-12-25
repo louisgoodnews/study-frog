@@ -10,12 +10,13 @@ use report::report_view;
 use crate::msg::Msg;
 use crate::setup::case::{CaseMsg, CaseUi};
 use crate::theme::palette_of;
+use crate::view::games::{ui_text, ui_text_args};
 use crate::view::kit;
 
 /// Draw the case-study view for the open case.
 pub fn draw(ui: &mut egui::Ui, cs: &CaseUi, out: &mut Vec<Msg>) {
     if cs.loading {
-        ui.label("Reading the case studies…");
+        ui.label(ui_text("games-case-loading"));
     }
     if let Some(error) = &cs.error {
         let pal = palette_of(ui);
@@ -25,7 +26,12 @@ pub fn draw(ui: &mut egui::Ui, cs: &CaseUi, out: &mut Vec<Msg>) {
         close(ui, out);
         return;
     };
-    ui.label(format!("Case {} of {}", cs.current + 1, cs.cases.len()));
+    let cur = (cs.current + 1).to_string();
+    let tot = cs.cases.len().to_string();
+    ui.label(ui_text_args(
+        "games-case-progress",
+        &[("current", &cur), ("total", &tot)],
+    ));
     vignette(ui, &case.vignette);
     ui.add_space(12.0);
     ui.label(egui::RichText::new(&case.decision_prompt).strong());
@@ -36,31 +42,30 @@ pub fn draw(ui: &mut egui::Ui, cs: &CaseUi, out: &mut Vec<Msg>) {
         }
     }
     ui.add_space(12.0);
-    ui.label("Your justification");
+    let justification = ui_text("games-your-justification");
+    ui.label(&justification);
     let mut text = cs.rationale.clone();
     let field = ui.add(
         TextEdit::multiline(&mut text)
             .desired_rows(6)
             .desired_width(f32::INFINITY)
-            .hint_text("Why this choice? Name the points the case turns on."),
+            .hint_text(ui_text("games-case-justification-hint")),
     );
-    field.widget_info(|| {
-        egui::WidgetInfo::labeled(egui::Role::TextInput, true, "Your justification")
-    });
+    field.widget_info(|| egui::WidgetInfo::labeled(egui::Role::TextInput, true, &justification));
     if field.changed() {
         out.push(Msg::Case(CaseMsg::Rationale(text)));
     }
     ui.add_space(8.0);
     ui.horizontal(|ui| {
-        if kit::primary_button(ui, "Check my answer")
-            .on_hover_text("Scores the choice and the justification against the case's rubric.")
+        if kit::primary_button(ui, &ui_text("games-case-check"))
+            .on_hover_text(ui_text("games-case-check-hint"))
             .clicked()
         {
             out.push(Msg::Case(CaseMsg::Submit));
         }
         if cs.cases.len() > 1
-            && kit::quiet_button(ui, "Next case")
-                .on_hover_text("Goes on to the next case of this stack.")
+            && kit::quiet_button(ui, &ui_text("games-case-next"))
+                .on_hover_text(ui_text("games-case-next-hint"))
                 .clicked()
         {
             out.push(Msg::Case(CaseMsg::Next));
@@ -69,7 +74,7 @@ pub fn draw(ui: &mut egui::Ui, cs: &CaseUi, out: &mut Vec<Msg>) {
     });
     if cs.pending {
         ui.add_space(8.0);
-        ui.label("The local model is checking the justification…");
+        ui.label(ui_text("games-case-checking"));
     }
     if let Some(note) = &cs.note {
         let pal = palette_of(ui);
@@ -83,8 +88,8 @@ pub fn draw(ui: &mut egui::Ui, cs: &CaseUi, out: &mut Vec<Msg>) {
 
 /// Draws the button that closes the case studies and returns to the setup.
 fn close(ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    if kit::quiet_button(ui, "Close case studies")
-        .on_hover_text("Closes the case studies and returns to the setup.")
+    if kit::quiet_button(ui, &ui_text("games-case-close"))
+        .on_hover_text(ui_text("games-case-close-hint"))
         .clicked()
     {
         out.push(Msg::Case(CaseMsg::Close));

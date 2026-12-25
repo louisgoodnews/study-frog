@@ -1,41 +1,47 @@
 //! The status pill and sentence of Ollama, and the version text.
 
 use super::*;
+use crate::view::help::{tr, tr_args};
 
 /// The status pill and sentence that say whether Ollama is missing, not running, has no models, or is ready.
 pub(in crate::view::agent) fn status_line(status: &OllamaStatus, ui: &mut egui::Ui) {
     let pal = palette_of(ui);
     let (pill, color, text) = match status.state {
         OllamaState::Missing => (
-            "missing",
+            tr("ui-agent-ollama-pill-missing"),
             pal.danger,
-            "Ollama is not installed on this computer.".to_owned(),
+            tr("ui-agent-ollama-msg-missing"),
         ),
         OllamaState::NotRunning => (
-            "not running",
+            tr("ui-agent-ollama-pill-not-running"),
             pal.danger,
-            format!("Ollama is installed but not running at {}.", status.address),
+            tr_args(
+                "ui-agent-ollama-msg-not-running",
+                &[("address", &status.address)],
+            ),
         ),
         OllamaState::NoModels => (
-            "no models",
+            tr("ui-agent-ollama-pill-no-models"),
             pal.text_weak,
-            format!(
-                "Ollama {} is running and has no models yet.",
-                version_of(status)
+            tr_args(
+                "ui-agent-ollama-msg-no-models",
+                &[("version", &version_of(status))],
             ),
         ),
         OllamaState::Ready => (
-            "ready",
+            tr("ui-agent-ollama-pill-ready"),
             pal.success,
-            format!(
-                "Ollama {} is ready with {} model(s).",
-                version_of(status),
-                status.installed.len()
+            tr_args(
+                "ui-agent-ollama-msg-ready",
+                &[
+                    ("version", &version_of(status)),
+                    ("count", &status.installed.len().to_string()),
+                ],
             ),
         ),
     };
     ui.horizontal_wrapped(|ui| {
-        kit::pill(ui, pill, color);
+        kit::pill(ui, &pill, color);
         ui.label(text);
     });
 }
@@ -45,5 +51,5 @@ fn version_of(status: &OllamaStatus) -> String {
     status
         .version
         .clone()
-        .unwrap_or_else(|| "(version unknown)".to_owned())
+        .unwrap_or_else(|| tr("ui-agent-ollama-version-unknown"))
 }

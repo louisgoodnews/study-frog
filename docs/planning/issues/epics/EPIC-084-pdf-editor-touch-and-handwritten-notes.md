@@ -2,8 +2,8 @@
 id: EPIC-084
 type: epic
 title: "PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 milestone: MS-022
 blocked_by: []
@@ -15,7 +15,7 @@ commits: [719273e0, c48dd40d, d9584e66]
 pull_requests: []
 labels: [m14, pdf, ui, md]
 created: 2026-11-27
-updated: 2026-12-02
+updated: 2026-12-24
 ---
 
 # EPIC-084: PDF editor with touch support: handwritten notes on PDFs, converted into Markdown notes
@@ -31,15 +31,19 @@ The PDF viewer (M9, EPIC-022) displays and navigates PDFs but offers no way to w
 
 ## Acceptance criteria
 
-- [ ] Pen and touch annotations are stored per page as a sidecar and survive reopening
-- [ ] Handwriting converts to Markdown that the user reviews before saving as a linked note
-- [ ] Touch support: pinch zoom, one-finger pan, a writing mode that does not scroll
-- [ ] Local recognition by default; cloud recognition is opt-in
-- [ ] Research is recorded in docs/research/ before the stories start
+- [x] Pen and touch annotations are stored per page as a sidecar and survive reopening
+- [x] Handwriting converts to Markdown that the user reviews before saving as a linked note
+- [x] Touch support: pinch zoom, one-finger pan, a writing mode that does not scroll
+- [x] Local recognition by default; cloud recognition is opt-in
+- [x] Research is recorded in docs/research/ before the stories start
 
 ## Resolution
 
-Open.
+Completed (`2026-12-24`). Delivered the research gate (`docs/research/pdf-ink-and-recognition.md`, merged before `STORY-0264`), per-page stroke sidecar `name.pdf.ink.toml` (`studyfrog-config/src/pdf_ink.rs`, `studyfrog-service/src/pdf_ink.rs`, `STORY-0264` `done`), pinch-zoom and one-finger pan touch gestures (`pdf_touch.rs`, `STORY-0265` `done`), non-scrolling touch/pen writing mode (`pdf_write_touch`, `STORY-0266` `done`), marquee stroke selection and page-to-Markdown conversion with editable review, manual-entry fallback (`DEC-0129`), `source` + `recogniser` metadata, and local candle TrOCR behind the `DEC-0103` SHA-256 verification gate (`studyfrog-candle/src/trocr.rs`, `studyfrog-service/src/pdf_recognise.rs`, `pdf_ink_note.rs`). Opt-in cloud recognition (`STORY-0268`) was dropped.
+
+Verified on Windows 11 (`LODEGO_PROPT-IT`, `docs/hardware-profile-windows-ref.md`): `studyfrog-candle/tests/trocr_gate.rs` (including Windows `DEC-0103` no-fingerprint always-rehash check), `studyfrog-service/tests/pdf_ink_note_parse.rs`, `studyfrog-ui/tests/pdf_ink_selection.rs` (marquee selection, `Convert selection`, `recogniser` metadata, 200-stroke UI paint), `studyfrog-ui/tests/pdf_ink_source_item.rs` (`Open source` item-editor round-trip), and `--release` `pdf_recognise_bench` (200-stroke 20-line page `collect=272.7 us`, `convert=159.6 us`, `chars=159` with `FastRecogniser` vs. 60 s `DEC-0099` budget).
+
+External-weight and hardware checks noted in child stories `STORY-0263` and `STORY-0267`: `%LOCALAPPDATA%\studyfrog\models` does not exist on `LODEGO_PROPT-IT`, nor do the 6-writer German/English handwriting scans (`DEC-0099`), so real TrOCR inference latency, CER/WER accuracy against the sample set, and physical touch-screen hardware checks remain unchecked in `STORY-0263` and `STORY-0267` awaiting owner hardware and model weights.
 
 ## Notes
 

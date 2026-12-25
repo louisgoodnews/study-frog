@@ -3,6 +3,7 @@
 use studyfrog_config::subjects::{Subject, SubjectBook, book_problem, without_unknown_teachers};
 
 use crate::effect::{Effect, EffectVault};
+use crate::model::ui_language::label;
 use crate::state::State;
 
 use super::{SubjectsMsg, failed};
@@ -17,7 +18,8 @@ fn save(book: SubjectBook) -> Vec<Effect> {
 fn add_teacher(state: &mut State) -> Vec<Effect> {
     let name = state.subjects.teacher_draft.trim().to_owned();
     if name.is_empty() {
-        return failed(state, "Type the teacher's name first.".to_owned());
+        let text = label(&state.lang, "ui-modals-subjects-need-teacher").into_owned();
+        return failed(state, text);
     }
     let mut book = state.subjects.book.clone();
     book.teachers.push(name);
@@ -35,7 +37,8 @@ fn add_teacher(state: &mut State) -> Vec<Effect> {
 fn add_subject(state: &mut State) -> Vec<Effect> {
     let name = state.subjects.subject_draft.trim().to_owned();
     if name.is_empty() {
-        return failed(state, "Type the subject's name first.".to_owned());
+        let text = label(&state.lang, "ui-modals-subjects-need-subject").into_owned();
+        return failed(state, text);
     }
     let mut book = state.subjects.book.clone();
     book.subjects.push(Subject {

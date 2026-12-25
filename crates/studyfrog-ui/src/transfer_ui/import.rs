@@ -1,6 +1,7 @@
 //! The import side of the transfer dialog: previewing and writing an import, and its result.
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::state::{NoticeKind, State};
 use crate::transfer_types::{
     Imported, Preview, TransferJob, TransferState, finish_import, import_target,
@@ -63,6 +64,13 @@ pub(super) fn imported(state: &mut State, result: Result<Box<Imported>, String>)
     state.transfer.busy = false;
     match result {
         Ok(done) => finish_import(state, *done),
-        Err(e) => say(state, format!("Could not import: {e}"), NoticeKind::Error),
+        Err(e) => {
+            let msg = label_args(
+                &state.lang,
+                "ui-modals-transfer-import-failed",
+                &[("error", &e)],
+            );
+            say(state, msg, NoticeKind::Error);
+        }
     }
 }

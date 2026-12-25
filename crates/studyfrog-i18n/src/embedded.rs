@@ -3,7 +3,7 @@
 use crate::catalogue::{Catalogue, load_catalogue};
 use crate::error::I18nError;
 
-/// One language's source as `(tag, Fluent text)`: the nine `.ftl` files under `locales/<tag>/`, joined in order.
+/// One language's source as `(tag, Fluent text)`: the `.ftl` files under `locales/<tag>/`, joined in order.
 /// Every language has the same file names, so a new language is one `language!` line in [`SOURCES`].
 macro_rules! language {
     ($tag:literal) => {
@@ -11,21 +11,75 @@ macro_rules! language {
             $tag,
             concat!(
                 include_str!(concat!("../locales/", $tag, "/common.ftl")),
+                "\n",
                 include_str!(concat!("../locales/", $tag, "/convert.ftl")),
+                "\n",
                 include_str!(concat!("../locales/", $tag, "/achievements.ftl")),
+                "\n",
                 include_str!(concat!("../locales/", $tag, "/home.ftl")),
+                "\n",
                 include_str!(concat!("../locales/", $tag, "/setup.ftl")),
+                "\n",
                 include_str!(concat!("../locales/", $tag, "/setup-review.ftl")),
+                "\n",
                 include_str!(concat!("../locales/", $tag, "/shell.ftl")),
+                "\n",
                 include_str!(concat!("../locales/", $tag, "/wizard.ftl")),
+                "\n",
                 include_str!(concat!("../locales/", $tag, "/wizard-pull.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-diary.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-diary-2.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-folders.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-folders-2.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-items.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-games.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-games-2.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-pdf.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-pdf-2.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-calendar.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-calendar-2.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-agent.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-agent-2.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-reports.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-reports-2.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-modals.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-modals-2.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-editor.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-editor-2.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-settings.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-misc.ftl")),
+                "\n",
+                include_str!(concat!("../locales/", $tag, "/ui-misc-2.ftl")),
+                "\n",
             ),
         )
     };
 }
 
 /// Every embedded source as `(language tag, Fluent text)`. English is the source and the fallback. The Latin, Cyrillic,
-/// Greek, Devanagari, Bengali, Thai, Arabic, Hebrew, Persian and Urdu drafts are not yet reviewed by a native speaker (see the language stories in `docs/planning/`).
+/// Greek, Devanagari, Bengali, Thai, Arabic, Hebrew, Persian, Urdu, Simplified Chinese, Traditional Chinese, Japanese and
+/// Korean drafts are not yet reviewed by a native speaker (see the language stories in `docs/planning/`).
 pub const SOURCES: &[(&str, &str)] = &[
     language!("en"),
     language!("el"),
@@ -36,6 +90,10 @@ pub const SOURCES: &[(&str, &str)] = &[
     language!("he"),
     language!("fa"),
     language!("ur"),
+    language!("zh-Hans"),
+    language!("zh-Hant"),
+    language!("ja"),
+    language!("ko"),
     language!("de"),
     language!("fr"),
     language!("es"),

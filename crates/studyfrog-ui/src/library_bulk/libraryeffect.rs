@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ui_language::{label_args, label_count_args};
 
 /// What the library asks the worker to do besides reading the rows.
 #[derive(Debug, Clone, PartialEq)]
@@ -84,11 +85,6 @@ pub(in super::super) fn selected(state: &State) -> Vec<Uid> {
     state.library.selected.iter().copied().collect()
 }
 
-/// Formats a count of items with the correct singular or plural noun.
-pub(in super::super) fn plural(n: usize) -> String {
-    format!("{n} item{}", if n == 1 { "" } else { "s" })
-}
-
 /// Stores the result of a bulk library action and reports what it changed.
 pub(in super::super) fn done(state: &mut State, result: Result<Box<BulkDone>, String>) -> Vec<Effect> {
     let lib = &mut state.library;
@@ -96,27 +92,32 @@ pub(in super::super) fn done(state: &mut State, result: Result<Box<BulkDone>, St
     lib.stale = true;
     match result {
         Ok(d) => {
-            let skipped = if d.skipped.is_empty() {
-                String::new()
+            let msg = if d.skipped.is_empty() {
+                label_count_args(&state.lang, "library-bulk-changed", "n", d.changed, &[])
             } else {
-                format!(" ({} left alone: {})", d.skipped.len(), d.skipped[0])
+                let count = d.skipped.len().to_string();
+                let skipped = label_args(
+                    &state.lang,
+                    "library-bulk-skipped",
+                    &[("count", &count), ("first", &d.skipped[0])],
+                );
+                label_count_args(
+                    &state.lang,
+                    "library-bulk-changed-skipped",
+                    "n",
+                    d.changed,
+                    &[("skipped", &skipped)],
+                )
             };
             lib.selected.clear();
             lib.undo = Some(d.undo);
             state.vault = Some(d.info);
-            notice(
-                state,
-                NoticeKind::Info,
-                format!("Changed {}{skipped}.", plural(d.changed)),
-            );
+            notice(state, NoticeKind::Info, msg);
             crate::browse::reload(&state.browser.selection)
         }
         Err(e) => {
-            notice(
-                state,
-                NoticeKind::Error,
-                format!("Could not change the items: {e}"),
-            );
+            let msg = label_args(&state.lang, "library-bulk-change-error", &[("error", &e)]);
+            notice(state, NoticeKind::Error, msg);
             Vec::new()
         }
     }

@@ -4,6 +4,7 @@
 use studyfrog_config::pdf_marks::MARK_COLORS;
 
 use crate::effect::Effect;
+use crate::model::ui_language::label_args;
 use crate::pdf_mark_types::{MarkMsg, MarkSet};
 use crate::pdf_marks_make::{highlight, place_note};
 use crate::pdf_types::PdfEffect;
@@ -119,7 +120,10 @@ pub(crate) fn apply(state: &mut State, msg: MarkMsg) -> Vec<Effect> {
     match msg {
         MarkMsg::Loaded(path, result) => loaded(state, path, result),
         MarkMsg::Saved(Ok(())) => Vec::new(),
-        MarkMsg::Saved(Err(e)) => fail(state, format!("Could not save the notes: {e}")),
+        MarkMsg::Saved(Err(e)) => {
+            let msg = label_args(&state.lang, "ui-pdf-marks-save-failed", &[("error", &e)]);
+            fail(state, msg)
+        }
         MarkMsg::Highlight => highlight(state),
         MarkMsg::Color(name) => recolor(state, name),
         MarkMsg::ToggleNoteMode => toggle_note_mode(state),

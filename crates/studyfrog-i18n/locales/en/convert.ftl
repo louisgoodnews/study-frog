@@ -13,3 +13,10 @@ convert-handwriting-blank = The model read no text on this page. Type the text i
 convert-handwriting-no-model = The handwriting model is not installed. Type the text instead.
 convert-handwriting-not-approved = The handwriting model is not approved for use. Type the text instead.
 convert-handwriting-failed = The model could not read this page. Type the text instead.
+
+# PDF ink stroke selection and conversion (EPIC-084).
+pdf-ink-select = Select
+pdf-ink-select-hint = Drag a rectangle over strokes on this page to select them for conversion.
+pdf-ink-convert-selection = Convert selection
+pdf-ink-convert-selection-hint = Opens a review for the selected strokes on this page, then Save makes a note.
+pdf-ink-no-selection = Select one or more strokes first.

@@ -97,3 +97,4 @@ setup-pacing-count-up-note = Hiển thị thời gian đã dùng. Phiên tiếp 
 setup-pacing-countdown-note = Phiên tự kết thúc khi hết giờ; mục đang hiển thị lúc đó được tính là chưa trả lời.
 setup-pacing-minutes = { $minutes } phút
 setup-pacing-minutes-field = Số phút đếm ngược (1-180)
+setup-pacing-countdown-of = Đếm ngược { $time }

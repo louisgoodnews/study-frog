@@ -1,67 +1,22 @@
 //! The bar above the table: the Filters menu, saving a filter, and the actions on the selected rows.
 
+mod filters;
 mod menus;
-use self::menus::{delete, menus, tags};
-use eframe::egui::{self, Role, WidgetInfo};
-use studyfrog_core::event::{Difficulty, difficulty_name};
-use studyfrog_core::priority::{PRIORITIES, priority_name};
-use studyfrog_core::status::{STATUSES, status_label};
+pub use self::filters::filters_menu;
+use self::menus::menus;
+use self::menus::{delete, tags};
+use eframe::egui;
 use studyfrog_service::bulk::BulkEdit;
 
 use crate::library_bulk::BulkMsg;
 use crate::library_ui::LibraryMsg;
+use crate::model::ui_language::{label, label_args};
 use crate::msg::Msg;
 use crate::state::State;
-use crate::view::widgets::text_field;
 
 /// Pushes a bulk library message onto the output.
 fn send(out: &mut Vec<Msg>, m: BulkMsg) {
     out.push(Msg::Library(LibraryMsg::Bulk(m)));
-}
-
-/// The Filters menu: the saved filters (open or remove) and a field to save the current one.
-pub fn filters_menu(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
-    let lib = &state.library;
-    ui.menu_button("Filters", |ui| {
-        if let Some(why) = &lib.filters_problem {
-            ui.label(why);
-        }
-        if lib.filters.is_empty() {
-            ui.weak("No saved filters yet.");
-        }
-        for f in &lib.filters {
-            ui.horizontal(|ui| {
-                if ui
-                    .button(&f.name)
-                    .on_hover_text("Opens this saved filter.")
-                    .clicked()
-                {
-                    send(out, BulkMsg::OpenFilter(f.name.clone()));
-                    ui.close();
-                }
-                if ui
-                    .small_button(format!("Remove {}", f.name))
-                    .on_hover_text("Removes this saved filter; the items are kept.")
-                    .clicked()
-                {
-                    send(out, BulkMsg::DeleteFilter(f.name.clone()));
-                }
-            });
-        }
-        ui.separator();
-        if let Some(text) = text_field(ui, "Name for this filter", &lib.filter_name, "", 1) {
-            send(out, BulkMsg::FilterName(text));
-        }
-        if ui
-            .button("Save current filter")
-            .on_hover_text("Saves the current filters under a name.")
-            .clicked()
-        {
-            send(out, BulkMsg::SaveFilter);
-        }
-    })
-    .response
-    .on_hover_text("Shows filters for the list.");
 }
 
 /// Sends a bulk edit to apply to the selected library items.
@@ -72,10 +27,11 @@ fn apply(out: &mut Vec<Msg>, edit: BulkEdit) {
 /// The actions on the selected rows, and Undo for the last change.
 pub fn bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let lib = &state.library;
+    let lang = &state.lang;
     if lib.undo.is_some()
         && ui
-            .button("Undo last change")
-            .on_hover_text("Undoes the last change to the reviews.")
+            .button(label(lang, "library-bulk-undo").as_ref())
+            .on_hover_text(label(lang, "library-bulk-undo-hint").into_owned())
             .clicked()
     {
         send(out, BulkMsg::Undo);
@@ -85,12 +41,17 @@ pub fn bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     }
     ui.horizontal_wrapped(|ui| {
         let n = lib.selected.len();
-        ui.label(format!("{n} selected"));
+        let count = n.to_string();
+        ui.label(label_args(
+            lang,
+            "library-bulk-selected",
+            &[("count", &count)],
+        ));
         menus(state, ui, out);
         tags(state, ui, out);
         if ui
-            .button("Export to PDF…")
-            .on_hover_text("Writes this as a PDF file you choose.")
+            .button(label(lang, "library-bulk-export-pdf").as_ref())
+            .on_hover_text(label(lang, "library-bulk-export-pdf-hint").into_owned())
             .clicked()
         {
             out.push(Msg::Pdf(crate::pdf_types::PdfMsg::Export(
@@ -103,8 +64,8 @@ pub fn bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         }
         if (2..=4).contains(&n)
             && ui
-                .button("Contrastive drill")
-                .on_hover_text("Starts a drill that compares two items.")
+                .button(label(lang, "library-bulk-contrast").as_ref())
+                .on_hover_text(label(lang, "library-bulk-contrast-hint").into_owned())
                 .clicked()
         {
             let picked = lib.selected.iter().copied().collect();
@@ -114,8 +75,8 @@ pub fn bar(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
         }
         delete(state, ui, out);
         if ui
-            .button("Clear selection")
-            .on_hover_text("Clears the selection.")
+            .button(label(lang, "library-bulk-clear").as_ref())
+            .on_hover_text(label(lang, "library-bulk-clear-hint").into_owned())
             .clicked()
         {
             send(out, BulkMsg::SelectAll(false));

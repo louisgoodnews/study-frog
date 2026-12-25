@@ -28,6 +28,22 @@ pub fn t_args(catalogue: &Catalogue, key: &str, pairs: &[(&str, &str)]) -> Strin
     t_with(catalogue, key, &args).into_owned()
 }
 
+/// Like [`t_args`], with a numeric count argument `count_name` for Fluent plural selectors plus extra string pairs.
+pub fn t_count_args(
+    catalogue: &Catalogue,
+    key: &str,
+    count_name: &str,
+    count: usize,
+    pairs: &[(&str, &str)],
+) -> String {
+    let mut args = FluentArgs::new();
+    args.set(count_name, count as i64);
+    for (name, value) in pairs {
+        args.set(*name, *value);
+    }
+    t_with(catalogue, key, &args).into_owned()
+}
+
 /// Like [`t`], but a key found in neither language is an error instead of the key itself.
 pub fn try_t<'a>(catalogue: &'a Catalogue, key: &'a str) -> Result<Cow<'a, str>, I18nError> {
     resolve(catalogue, key, None).ok_or_else(|| I18nError::MissingKey {

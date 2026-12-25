@@ -3,6 +3,7 @@
 
 use crate::effect::Effect;
 use crate::modal::{Modal, Toast, ToastAction};
+use crate::model::ui_language::{label, label_args, label_count_args};
 use crate::notify_types::NotifyTarget;
 use crate::pdf_export_types::PdfExportState;
 use crate::pdf_types::PdfView;
@@ -31,19 +32,28 @@ fn record(
     match result {
         Ok(outcome) => {
             let dest_str = outcome.destination.display().to_string();
-            let summary = format!(
-                "Exported {} pages ({} items) to {}.",
-                outcome.pages,
+            let pages =
+                label_count_args(&state.lang, "ui-pdf-preview-pages", "n", outcome.pages, &[]);
+            let items = label_count_args(
+                &state.lang,
+                "ui-pdf-preview-items",
+                "n",
                 outcome.item_count,
-                outcome.destination.display()
+                &[],
+            );
+            let summary = label_args(
+                &state.lang,
+                "ui-pdf-export-summary",
+                &[("pages", &pages), ("items", &items), ("path", &dest_str)],
             );
             form.status = Some(summary.clone());
             form.error = None;
+            let default_stem = label(&state.lang, "ui-pdf-export-default-stem");
             let stem = outcome
                 .destination
                 .file_stem()
                 .and_then(|s| s.to_str())
-                .unwrap_or("PDF Export")
+                .unwrap_or(default_stem.as_ref())
                 .to_string();
             state.pdf = Some(Box::new(PdfView {
                 mark_to_delete: None,
@@ -55,8 +65,12 @@ fn record(
             }));
             let expires_ms = Some(state.wall_ms + 10_000);
             state.toasts.push(Toast {
-                title: "PDF exported".to_string(),
-                detail: format!("Saved to {}", outcome.destination.display()),
+                title: label(&state.lang, "ui-pdf-export-toast-title").into_owned(),
+                detail: label_args(
+                    &state.lang,
+                    "ui-pdf-export-toast-detail",
+                    &[("path", &dest_str)],
+                ),
                 action: ToastAction::OpenPdf(dest_str),
                 expires_ms,
             });
@@ -67,10 +81,11 @@ fn record(
             )
         }
         Err(e) => {
-            form.error = Some(format!("Export failed: {e}"));
+            let msg = label_args(&state.lang, "ui-pdf-export-failed", &[("error", &e)]);
+            form.error = Some(msg.clone());
             state.notice = Some(Notice {
                 kind: NoticeKind::Error,
-                text: format!("Export failed: {e}"),
+                text: msg,
             });
             Vec::new()
         }

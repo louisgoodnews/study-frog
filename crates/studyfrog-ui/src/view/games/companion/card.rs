@@ -11,15 +11,17 @@ use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
 use crate::typo::{Tier, text};
+use crate::view::games::{lang_text as lt, lang_text_args as lta};
 use crate::view::{kit, navbar_logo};
 
 /// Render the calm companion frog card and cosmetic wardrobe (`EPIC-081`).
 pub fn draw_companion_card(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     let p = palette_of(ui);
+    let lang = &state.lang;
     let mut show_companion = !state.app.companion_off;
     if ui
-        .checkbox(&mut show_companion, "Show companion frog")
-        .on_hover_text("Shows or hides your non-punitive StudyFrog companion.")
+        .checkbox(&mut show_companion, lt(lang, "games-companion-show"))
+        .on_hover_text(lt(lang, "games-companion-show-hint"))
         .changed()
     {
         out.push(Msg::Achievements(AchievementsMsg::ToggleCompanion(
@@ -54,7 +56,11 @@ pub fn draw_companion_card(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>)
                 ui.label(
                     text(
                         ui,
-                        format!("StudyFrog Companion ({})", companion_mood_label(mood)),
+                        lta(
+                            lang,
+                            "games-companion-heading",
+                            &[("mood", companion_mood_label(mood))],
+                        ),
                         Tier::Heading,
                     )
                     .strong(),
@@ -69,16 +75,20 @@ pub fn draw_companion_card(state: &State, ui: &mut egui::Ui, out: &mut Vec<Msg>)
                 let equipped = state.app.companion_skin.as_deref() == Some(item.id)
                     || (state.app.companion_skin.is_none() && item.id == "classic-frog");
                 let label = if equipped {
-                    format!("{} (Equipped)", item.name)
+                    lta(lang, "games-companion-equipped", &[("name", item.name)])
                 } else if unlocked {
                     item.name.to_owned()
                 } else {
-                    format!("{} (Locked)", item.name)
+                    lta(lang, "games-companion-locked", &[("name", item.name)])
                 };
                 let tip = if unlocked {
-                    format!("Equip {}", item.name)
+                    lta(lang, "games-companion-equip-item", &[("name", item.name)])
                 } else {
-                    format!("Unlock: {}", item.unlock_hint)
+                    lta(
+                        lang,
+                        "games-companion-unlock-hint",
+                        &[("hint", item.unlock_hint)],
+                    )
                 };
                 if ui
                     .add_enabled(unlocked, egui::Button::new(label))
