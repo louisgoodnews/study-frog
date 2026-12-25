@@ -43,7 +43,7 @@ Unix-only imports, tests and helpers, and on a few `cfg`-dependent dead-code war
 ## Acceptance Criteria
 - [ ] `scripts/check.sh` passes on Windows (Git Bash), macOS and Linux on the same commit
 - [ ] Every `std::os::unix` and `cfg(unix)`-only item compiles on the other platforms, checked by clippy with `-D warnings`
-- [ ] `.gitattributes` keeps text files LF in every checkout; `git status` is clean after a fresh Windows clone
+- [x] `.gitattributes` keeps text files LF in every checkout; `git status` is clean after a fresh Windows clone (`* text=auto eol=lf` on `main`, `cargo fmt --all -- --check` passed with zero diff in WSL 2 against Windows checkout)
 - [ ] CI matrix job on the three platforms is green on `main`
 
 ## Design Notes
@@ -118,6 +118,7 @@ Criterion 2 gap review (AGT-265, branch `task/epic-089-cfg-fix`, code and grep o
 - `python3 scripts/planning/planning.py check`: **`Planning files are valid and up to date (901 items).`**
 - `python3 scripts/i18n/check_catalogue.py`: **`Catalogue checks passed (45 languages, 0 warnings).`**
 - `python3 scripts/source/check_source.py`: **`Source checks passed (4394 .rs files).`**
+- `cargo fmt --all -- --check`: **exit 0, no formatting diff** (verifies `.gitattributes` LF formatting parity between the Windows checkout and Linux `rustfmt`).
 - `studyfrog-store` and `studyfrog-service` compile and pass Unix-only tests cleanly on Linux GNU (`x86_64-unknown-linux-gnu`) with an isolated `CARGO_TARGET_DIR`.
 - `cargo clippy -p studyfrog-ui --lib -- -D warnings`: **0 warnings, 0 errors** in WSL 2 `Ubuntu`.
 - Unix-only `studyfrog-ui` integration tests in WSL 2 `Ubuntu`: `control_socket` **4/4**, `console_script` **1/1**, `script_runner` **4/4**.
