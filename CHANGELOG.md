@@ -14,6 +14,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: localized push-to-talk, microphone fault (`record_fault`), speech-to-text, and handwriting-recognition UI strings via `LangState` threading and Fluent catalogue keys, and wired `WizardMsg::OpenAt(Step::Minilm)` from the speech chooser (`EPIC-083`, `EPIC-084`).
 
 ### Added
+- Added: cross-platform control-protocol parity check `scripts/ci/control_parity.py` verifying identical `--control-stdio` JSON Lines `state` keys and `help` command classes on Windows and WSL Linux (`EPIC-090`).
 - Added: cross-platform local Python CI runner (`scripts/ci/local_ci.py`, `checks.py`, `policies.py`, `test_local_ci.py`) running the full gate natively on Windows/Linux/macOS, dispatching Linux from Windows via WSL, supporting `--os all`, `--fast`, `--smoke`, `--only`, `--skip`, `--jobs`, `--json`, and `--dry-run` (`EPIC-089`, `EPIC-092`).
 - Added: Delete (two-click confirm) and Export `.md` buttons to the Prompt Builder toolbar, with `prompt-file-delete*` and `prompt-file-export*` catalogue keys across all 45 locales (`studyfrog-ui` `prompt_file`, `exec_prompts/file`, `view/prompt_builder`; `EPIC-095`).
 - Added: draft translations for the 94 missing Fluent keys in `zh-Hans`, `zh-Hant`, `ja`, and `ko` `common.ftl`, bringing all four CJK catalogues to 436/436 keys (`STORY-0301`–`STORY-0304`).

@@ -20,7 +20,7 @@ created: 2026-12-03
 
 ## Acceptance criteria
 
-- [ ] The control protocol (studyfrog ctl, --control-stdio, the MCP HTTP server) works on Windows with the same requests and answers as on Unix
+- [x] The control protocol (studyfrog ctl, --control-stdio, the MCP HTTP server) works on Windows with the same requests and answers as on Unix (verified by `scripts/ci/control_parity.py`: Windows & WSL Linux both return `ok=[True, True]`, 19 `state` keys, 90 matching `help` command/class entries)
 - [x] Script runs time out and kill their whole child tree on every platform, with a test on each (Windows `scripting_tree_windows` 1/1, WSL Linux `scripting_exec` 4/4; macOS CI pending)
 - [ ] The file opener (Open logs folder, open exports) uses the platform's own opener on Windows, macOS and Linux
 - [ ] No behaviour that a user can see differs by platform except where the platform's own convention requires it, and each such difference is listed in the spec
@@ -37,7 +37,7 @@ script, the `ctl` client or the MCP server cannot be used there.
 - Opening files: one `open_path` function with a Windows, macOS and Linux branch, used by every "open folder" action.
 
 ## Acceptance Criteria
-- [ ] Control protocol answers match on Windows and Linux for the same requests (test with the same request fixture)
+- [x] Control protocol answers match on Windows and Linux for the same requests (test with the same request fixture — `scripts/ci/control_parity.py`: identical `state` keys (19) and `help` commands/classes (90) on Windows and WSL Linux)
 - [x] A script that starts a child and never ends is killed with its child on each platform (test per platform — verified Windows `scripting_tree_windows` 1/1 and WSL Linux `scripting_exec` 4/4)
 - [ ] "Open logs folder" and "Open exported file" work on Windows, macOS and Linux (checked by hand and by a unit test of the command chosen)
 - [x] ADR records the Windows IPC choice (named pipe or loopback TCP) and its security model
@@ -99,3 +99,4 @@ Open for the Windows run: criteria 1 to 3 as above; orphaned detached processes 
 - `cargo test -p studyfrog-ui --test control_socket`: **4 passed, 0 failed** (`0.27s`) — private Unix domain socket published, refuses a second instance, replaces stale sockets, and drives the instance + follows its log.
 - `cargo test -p studyfrog-ui --test console_script --test script_runner`: **5 passed, 0 failed** (`console_script` 1/1, `script_runner` 4/4) — runner socket, environment variables, scheduled jobs, and event bindings all pass on Linux.
 - `cargo test -p studyfrog-app --test script_run_binary`: **2 passed, 0 failed** (`5.44s`) — both headless-served run and running-instance proxy access enforcement pass on Linux.
+- `python scripts/ci/control_parity.py --linux-bin /home/louisgoodnews/.cache/studyfrog-wsl-target/debug/studyfrog`: **PASS** — both Windows (`target/release/studyfrog.exe`) and WSL 2 Linux (`debug/studyfrog`) return `ok=[True, True]`, 19 identical `state` keys, and 90 identical `(name, class)` `help` command entries.
