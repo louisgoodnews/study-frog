@@ -107,6 +107,9 @@ Machine identity: `LODEGO_PROPT-IT` ([hardware-profile-windows-ref.md](../hardwa
 | `report_latency` | < 50 ms | **1.28 ms** | `[1.28, 1.29]` ms | within |
 | `report_backtest` | < 50 ms | **6.47 ms** | `[6.43, 6.50]` ms | within |
 | `report_familiarity` (10k items × 25 events) | < 20 ms | **5.19 ms** | `[5.17, 5.22]` ms | within |
+| `vault_10k/scan_parse_only` (NTFS) | n/a | **34.04 s** | `[4.51, 76.75]` s | high variance |
+| `vault_10k/cold_reindex` (10k notes, NTFS) | < 3 s | **6.17 s** | `[5.88, 6.54]` s | over (NTFS) |
+| `vault_10k/warm_reindex_no_changes` (NTFS) | n/a | **319.82 ms** | `[306.76, 335.18]` ms | — |
 
 ## Reference run on the 1.0.0 reference machine, run 1 (2026-11-24, TASK-0278, STORY-0201, STORY-0203)
 Run 1 only, superseded for verdicts by the baseline above (runs 2 to 4). Kept as recorded.

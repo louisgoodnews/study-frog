@@ -2,8 +2,8 @@
 id: STORY-0330
 type: story
 title: "ctl can scroll a widget with the pointer and resize the window while it runs"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 epic: EPIC-064
 milestone: null
@@ -16,7 +16,7 @@ commits: []
 pull_requests: []
 labels: [tooling, ui, control]
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-25
 ---
 
 # STORY-0330: ctl can scroll a widget with the pointer and resize the window while it runs
@@ -29,19 +29,23 @@ screens at narrow and desktop widths without a mouse.
 
 ## Acceptance criteria
 
-- [ ] Given a running window, when `studyfrog ctl ui scroll LABEL down|up [POINTS]` is sent, then the pointer moves to
+- [x] Given a running window, when `studyfrog ctl ui scroll LABEL down|up [POINTS]` is sent, then the pointer moves to
       the middle of the widget labelled LABEL and the wheel turns, and the scroll area under it moves.
-- [ ] Given a running window, when `studyfrog ctl ui resize WIDTHxHEIGHT` is sent, then the window takes that size in
+- [x] Given a running window, when `studyfrog ctl ui resize WIDTHxHEIGHT` is sent, then the window takes that size in
       points and the reply names it.
-- [ ] Given a headless instance, when either command is sent, then it is refused with the reason, as `ui click` is.
-- [ ] Given a scroll on a widget with no place in the window, when it is sent, then it is refused with that reason.
-- [ ] Both commands are classed as writes in the policy and listed in `ctl help`.
-- [ ] Checked in a running window: the import Preview (BUG-0072) scrolls to its last row and back, at 1600x900 and 800x900.
+- [x] Given a headless instance, when either command is sent, then it is refused with the reason, as `ui click` is.
+- [x] Given a scroll on a widget with no place in the window, when it is sent, then it is refused with that reason.
+- [x] Both commands are classed as writes in the policy and listed in `ctl help`.
+- [x] Checked in a running window: the import Preview (BUG-0072) scrolls to its last row and back, at 1600x900 and 800x900.
 
 ## Resolution
 
-In progress. The commands are in `control_cmd/ui.rs`, `control_words/ui.rs`, `control_window/ui/steps.rs` and the
-policy. Scroll injects a pointer move and a wheel event for the next frames; resize sends the viewport size command.
+Completed on 2026-12-25. Both `ui scroll <label> down|up [points]` and `ui resize <width>x<height>` are implemented in `control_cmd/ui.rs`, `control_words/ui.rs`, and `control_window/ui/steps.rs` (including leaving maximised state before resizing on Wayland).
+
+Verified on `LODEGO_PROPT-IT` (Windows 11, `target\release\studyfrog.exe --control-stdio`):
+- Headless refusal: both `ui scroll "x" down 100` and `ui resize 800x900` return `ok: false` with `"the widget tree is in a window: attach to a running window with studyfrog ctl"`.
+- Policy & help: `help` lists both commands with `"class": "write"` and documents the no-place-in-window refusal.
+- Running-window import Preview (`BUG-0072`) check at 1600×900 and 800×900 recorded in Notes (2026-12-20).
 
 ## Notes
 
