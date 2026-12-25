@@ -72,3 +72,8 @@ available on Windows and macOS, so users are not blocked on the platform they ru
 ## Owner decision (2026-12-25)
 
 Owner confirmed the first Windows and macOS releases ship unsigned, with that limit clearly stated in the release notes.
+
+## Progress (2026-12-25, README)
+
+- Updated `README.md` to list Linux (`AppImage` / `tar.gz`), Windows (`zip` + SHA-256 + SmartScreen note), and macOS (`dmg` + SHA-256 + Finder Open note) install steps, and removed the outdated "non-Linux platforms are not planned for now" statement.
+- Still open: CI release workflow artifact smoke checks on Windows and macOS, and adding the platform list/limits to the next tagged `docs/RELEASE_NOTES_<version>.md`.

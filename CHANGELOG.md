@@ -8,6 +8,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 ## [Unreleased]
 
 ### Changed
+- Changed: updated `README.md` to document Linux, Windows (`zip`), and macOS (`dmg`) install steps and the unsigned first-release notices (`EPIC-092`).
 - Changed: wrapped the remaining Settings prose sentences (Familiarity note, Import and export note, Answer comparison sentences, and Scheduling footnote) to the reading measure (`TASK-0331`).
 - Changed: enabled `STRICT_MISSING = True` in `scripts/i18n/check_catalogue.py` and lowered `scripts/i18n/literal-baseline.txt` to 0 with all hard-coded UI strings migrated to Fluent keys (`EPIC-087`).
 - Changed: localized push-to-talk, microphone fault (`record_fault`), speech-to-text, and handwriting-recognition UI strings via `LangState` threading and Fluent catalogue keys, and wired `WizardMsg::OpenAt(Step::Minilm)` from the speech chooser (`EPIC-083`, `EPIC-084`).
