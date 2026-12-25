@@ -4,7 +4,7 @@ type: epic
 title: "Platform paths, secret files and permissions: the application home, keys and private files on each OS"
 status: in-progress
 resolution: null
-updated: 2026-12-24
+updated: 2026-12-25
 priority: medium
 milestone: null
 blocked_by: []
@@ -61,3 +61,7 @@ skips it. On Windows that means provider keys are not private, and on macOS the 
 - `target\release\studyfrog.exe --print-paths` confirms Windows resolves to `C:\Users\LouisGoodnews\AppData\Local\studyfrog` (with `config`, `profiles`, `models`, `run`, `scripts`, `logs`).
 - `cargo test --offline -p studyfrog-store --lib private_file`: **1 passed, 0 failed** (`0.00s`). `crates/studyfrog-store/src/private_file_windows.rs` intentionally relies on `%LOCALAPPDATA%`'s user-profile ACL because `unsafe_code = "forbid"` prohibits Win32 security calls.
 - Still open: owner decision on whether to keep the profile-folder ACL or add an explicit Windows ACL step, plus macOS path verification.
+
+## Progress (2026-12-25, WSL 2 Ubuntu, `6.18.33.2-microsoft-standard-WSL2`, `rustc 1.99.1`)
+
+- `cargo test -p studyfrog-store --lib private_file`: **2 passed, 0 failed** (`0.00s`) — Unix `0600` owner-only permissions verified (`secure_file_sets_owner_only_mode`, `secure_file_reports_a_missing_file`).

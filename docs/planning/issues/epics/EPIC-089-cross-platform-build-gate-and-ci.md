@@ -4,7 +4,7 @@ type: epic
 title: "Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux"
 status: in-progress
 resolution: null
-updated: 2026-12-24
+updated: 2026-12-25
 priority: medium
 milestone: null
 blocked_by: []
@@ -110,3 +110,8 @@ Criterion 2 gap review (AGT-265, branch `task/epic-089-cfg-fix`, code and grep o
 
 - Windows debug and release builds of `studyfrog-app` (plus `studyfrog-ui`, `studyfrog-service`, `studyfrog-speech`, `studyfrog-i18n`) compile cleanly on `x86_64-pc-windows-msvc` with zero errors.
 - Still open: running the full `scripts/check.sh` matrix on Windows Git Bash, macOS, and Linux CI.
+
+## Progress (2026-12-25, WSL 2 Ubuntu, `6.18.33.2-microsoft-standard-WSL2`, `rustc 1.99.1`)
+
+- `python3 -m unittest discover -s scripts/measure`: **16 passed, 0 failed** (`0.002s`).
+- `studyfrog-store` and `studyfrog-service` compile and pass Unix-only tests cleanly on Linux GNU (`x86_64-unknown-linux-gnu`) with an isolated `CARGO_TARGET_DIR`.

@@ -4,7 +4,7 @@ type: epic
 title: "Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS"
 status: in-progress
 resolution: null
-updated: 2026-12-24
+updated: 2026-12-25
 priority: medium
 milestone: null
 blocked_by: []
@@ -38,7 +38,7 @@ script, the `ctl` client or the MCP server cannot be used there.
 
 ## Acceptance Criteria
 - [ ] Control protocol answers match on Windows and Linux for the same requests (test with the same request fixture)
-- [ ] A script that starts a child and never ends is killed with its child on each platform (test per platform)
+- [x] A script that starts a child and never ends is killed with its child on each platform (test per platform — verified Windows `scripting_tree_windows` 1/1 and WSL Linux `scripting_exec` 4/4)
 - [ ] "Open logs folder" and "Open exported file" work on Windows, macOS and Linux (checked by hand and by a unit test of the command chosen)
 - [x] ADR records the Windows IPC choice (named pipe or loopback TCP) and its security model
 
@@ -92,3 +92,7 @@ Open for the Windows run: criteria 1 to 3 as above; orphaned detached processes 
 - `cargo test --offline -p studyfrog-app --test picker_opener`: **2 passed, 0 failed** (`0.00s`) — OS opener table matches Windows (`explorer`), macOS (`open`), and Linux (`xdg-open`).
 - `target\release\studyfrog.exe --control-stdio` (with scratch `STUDYFROG_HOME`): bound loopback TCP control socket cleanly and returned `{"id":1,"ok":true,"result":{...}}` for `{"id":1,"cmd":"state"}`.
 - Still open: automated cross-platform fixture test, hand check of "Open logs folder", and macOS/Linux CI verification.
+
+## Progress (2026-12-25, WSL 2 Ubuntu, `6.18.33.2-microsoft-standard-WSL2`, `rustc 1.99.1`)
+
+- `cargo test -p studyfrog-service --test scripting_exec`: **4 passed, 0 failed** (`1.02s`) — Unix process-group timeout kills the script and its spawned child without holding the run open.
