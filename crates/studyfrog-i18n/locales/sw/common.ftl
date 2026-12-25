@@ -246,3 +246,12 @@ speech-read-no-audio-error = Hakuna towe la sauti linalopatikana ({ $error }).
 speech-read-no-audio = Hakuna towe la sauti linalopatikana.
 speech-read-no-folders = Folda za programu hazijulikani.
 speech-read-models-folder = folda ya miundo
+
+prompt-file-delete = Delete
+prompt-file-delete-hint = Deletes the open saved prompt from the prompts folder.
+prompt-file-delete-confirm = Confirm delete
+prompt-file-deleted = Deleted { $name }.
+prompt-file-export = Export .md
+prompt-file-export-hint = Exports the compiled prompt as a Markdown file to a folder you choose.
+prompt-file-exported = Exported { $name }.md.
+prompt-file-export-cancelled = Export cancelled.

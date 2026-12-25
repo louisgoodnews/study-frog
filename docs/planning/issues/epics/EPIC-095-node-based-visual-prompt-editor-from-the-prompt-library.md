@@ -2,8 +2,8 @@
 id: EPIC-095
 type: epic
 title: "Node-based visual prompt editor built from the prompt library"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 milestone: null
 blocked_by: []
@@ -39,19 +39,24 @@ The list is a starting set. A node type is added by one block of its own, not by
 
 ## Acceptance criteria
 
-- [ ] A user can add nodes of each type (trigger, action, condition, task) and connect them into a graph.
-- [ ] Each node is either a template from the StudyFrog library (see STORY-0328) or a blank node.
-- [ ] In a blank node the user types their own text. On save it is formatted as Markdown automatically.
-- [ ] A user can save the graph in StudyFrog under a name, and open, rename and delete saved prompts.
-- [ ] A user can export a saved prompt as a `.md` file.
-- [ ] A saved prompt can be passed directly to the model of the assistant or agent mode, from the Prompts tab and
+- [x] A user can add nodes of each type (trigger, action, condition, task) and connect them into a graph.
+- [x] Each node is either a template from the StudyFrog library (see STORY-0328) or a blank node.
+- [x] In a blank node the user types their own text. On save it is formatted as Markdown automatically.
+- [x] A user can save the graph in StudyFrog under a name, and open, rename and delete saved prompts.
+- [x] A user can export a saved prompt as a `.md` file.
+- [x] A saved prompt can be passed directly to the model of the assistant or agent mode, from the Prompts tab and
       from the assistant.
-- [ ] For the same nodes, the editor produces the same prompt text as the library's own prompt.
-- [ ] A saved prompt can be changed and deleted without touching the built-in prompts.
+- [x] For the same nodes, the editor produces the same prompt text as the library's own prompt.
+- [x] A saved prompt can be changed and deleted without touching the built-in prompts.
 
 ## Resolution
 
-When closed: what was delivered. When dropped: why the work is no longer wanted.
+Completed on 2026-12-25. All slices (1–7), node positions, removal/undo, and Builder toolbar **Save / Open / Rename / Delete / Export `.md`** are implemented and verified:
+- `studyfrog-core --lib prompt_graph`: **17/17 passed**
+- `studyfrog-config`: **17/17 passed**
+- `studyfrog-service`: **28/28 passed**
+- `studyfrog-ui --lib prompt_file`: **10/10 passed** (including Delete two-click confirm + state clear and Export `.md` refusal/success/cancel)
+- `scripts/i18n/check_catalogue.py`: **45 languages, 0 warnings** (8 new `prompt-file-*` keys added across all 45 locales)
 
 ## Notes
 

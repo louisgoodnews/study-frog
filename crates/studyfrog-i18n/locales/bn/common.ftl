@@ -246,3 +246,12 @@ speech-read-no-audio-error = কোনো অডিও আউটপুট উপ
 speech-read-no-audio = কোনো অডিও আউটপুট উপলব্ধ নেই।
 speech-read-no-folders = অ্যাপ্লিকেশন ফোল্ডারগুলো জানা নেই।
 speech-read-models-folder = মডেল ফোল্ডার
+
+prompt-file-delete = Delete
+prompt-file-delete-hint = Deletes the open saved prompt from the prompts folder.
+prompt-file-delete-confirm = Confirm delete
+prompt-file-deleted = Deleted { $name }.
+prompt-file-export = Export .md
+prompt-file-export-hint = Exports the compiled prompt as a Markdown file to a folder you choose.
+prompt-file-exported = Exported { $name }.md.
+prompt-file-export-cancelled = Export cancelled.

@@ -246,3 +246,12 @@ speech-read-no-audio-error = Walang available na audio output ({ $error }).
 speech-read-no-audio = Walang available na audio output.
 speech-read-no-folders = Hindi alam ang mga folder ng application.
 speech-read-models-folder = ang folder ng mga modelo
+
+prompt-file-delete = Delete
+prompt-file-delete-hint = Deletes the open saved prompt from the prompts folder.
+prompt-file-delete-confirm = Confirm delete
+prompt-file-deleted = Deleted { $name }.
+prompt-file-export = Export .md
+prompt-file-export-hint = Exports the compiled prompt as a Markdown file to a folder you choose.
+prompt-file-exported = Exported { $name }.md.
+prompt-file-export-cancelled = Export cancelled.

@@ -246,3 +246,12 @@ speech-read-no-audio-error = Nijedan audioizlaz nije dostupan ({ $error }).
 speech-read-no-audio = Nijedan audioizlaz nije dostupan.
 speech-read-no-folders = Mape aplikacije nisu poznate.
 speech-read-models-folder = mapa modela
+
+prompt-file-delete = Delete
+prompt-file-delete-hint = Deletes the open saved prompt from the prompts folder.
+prompt-file-delete-confirm = Confirm delete
+prompt-file-deleted = Deleted { $name }.
+prompt-file-export = Export .md
+prompt-file-export-hint = Exports the compiled prompt as a Markdown file to a folder you choose.
+prompt-file-exported = Exported { $name }.md.
+prompt-file-export-cancelled = Export cancelled.

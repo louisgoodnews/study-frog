@@ -13,6 +13,7 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 - Changed: localized push-to-talk, microphone fault (`record_fault`), speech-to-text, and handwriting-recognition UI strings via `LangState` threading and Fluent catalogue keys, and wired `WizardMsg::OpenAt(Step::Minilm)` from the speech chooser (`EPIC-083`, `EPIC-084`).
 
 ### Added
+- Added: Delete (two-click confirm) and Export `.md` buttons to the Prompt Builder toolbar, with `prompt-file-delete*` and `prompt-file-export*` catalogue keys across all 45 locales (`studyfrog-ui` `prompt_file`, `exec_prompts/file`, `view/prompt_builder`; `EPIC-095`).
 - Added: draft translations for the 94 missing Fluent keys in `zh-Hans`, `zh-Hant`, `ja`, and `ko` `common.ftl`, bringing all four CJK catalogues to 436/436 keys (`STORY-0301`–`STORY-0304`).
 - Added: integration test `homework_filling.rs` checking the Homework screen's side-by-side panels render and align at desktop width (`TASK-0326`).
 - Added: hint-specific accessibility test `the_rehearsal_hint_collapsible_and_review_note_have_accessible_names` in `tests/accessibility.rs` (`STORY-0326`).

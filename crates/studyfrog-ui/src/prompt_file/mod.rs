@@ -3,6 +3,7 @@
 //! sends the results back as `FileMsg` values.
 
 mod checks;
+mod manage;
 mod save;
 mod steps;
 mod types;
@@ -15,6 +16,7 @@ pub use types::{FileEffect, FileFault, FileMsg, FileNotice, PromptFile, Refusal}
 use crate::effect::Effect;
 use crate::state::State;
 
+use manage::{delete, deleted, export, exported};
 use save::{save, saved};
 use steps::{open, opened, rename, renamed};
 
@@ -29,6 +31,8 @@ pub fn update(state: &mut State, msg: FileMsg) -> Vec<Effect> {
         FileMsg::Save => save(state),
         FileMsg::Open(name) => open(state, name),
         FileMsg::Rename => rename(state),
+        FileMsg::Delete => delete(state),
+        FileMsg::Export => export(state),
         FileMsg::Listed(Ok(list)) => {
             state.prompt_file.list = list;
             Vec::new()
@@ -40,6 +44,9 @@ pub fn update(state: &mut State, msg: FileMsg) -> Vec<Effect> {
         FileMsg::Opened(_, Err(e)) => failed(state, e),
         FileMsg::Renamed(Ok(new)) => renamed(state, new),
         FileMsg::Renamed(Err(e)) => failed(state, e),
+        FileMsg::Deleted(Ok(name)) => deleted(state, name),
+        FileMsg::Deleted(Err(e)) => failed(state, e),
+        FileMsg::Exported(result) => exported(state, result),
     }
 }
 

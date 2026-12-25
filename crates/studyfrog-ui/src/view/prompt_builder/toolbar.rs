@@ -33,6 +33,21 @@ pub fn show(ui: &mut egui::Ui, state: &State, out: &mut Vec<Msg>) {
         if ui.add_enabled(has_open, egui::Button::new(rename)).on_hover_text(rename_hint).clicked() {
             out.push(send(FileMsg::Rename));
         }
+        let export = label(lang, "prompt-file-export").into_owned();
+        let export_hint = label(lang, "prompt-file-export-hint").into_owned();
+        if ui.add_enabled(has_graph, egui::Button::new(export)).on_hover_text(export_hint).clicked() {
+            out.push(send(FileMsg::Export));
+        }
+        let delete_key = if file.confirm_delete {
+            "prompt-file-delete-confirm"
+        } else {
+            "prompt-file-delete"
+        };
+        let delete = label(lang, delete_key).into_owned();
+        let delete_hint = label(lang, "prompt-file-delete-hint").into_owned();
+        if ui.add_enabled(has_open, egui::Button::new(delete)).on_hover_text(delete_hint).clicked() {
+            out.push(send(FileMsg::Delete));
+        }
         if let Some(name) = &file.confirm {
             let discard = label(lang, "prompt-file-discard").into_owned();
             let hint = label(lang, "prompt-file-unsaved").into_owned();

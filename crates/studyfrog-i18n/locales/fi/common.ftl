@@ -246,3 +246,12 @@ speech-read-no-audio-error = Äänilähtöä ei ole käytettävissä ({ $error }
 speech-read-no-audio = Äänilähtöä ei ole käytettävissä.
 speech-read-no-folders = Sovelluksen kansioita ei tunneta.
 speech-read-models-folder = mallikansio
+
+prompt-file-delete = Delete
+prompt-file-delete-hint = Deletes the open saved prompt from the prompts folder.
+prompt-file-delete-confirm = Confirm delete
+prompt-file-deleted = Deleted { $name }.
+prompt-file-export = Export .md
+prompt-file-export-hint = Exports the compiled prompt as a Markdown file to a folder you choose.
+prompt-file-exported = Exported { $name }.md.
+prompt-file-export-cancelled = Export cancelled.

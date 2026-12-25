@@ -246,3 +246,12 @@ speech-read-no-audio-error = Ekkert hljóðúttak er tiltækt ({ $error }).
 speech-read-no-audio = Ekkert hljóðúttak er tiltækt.
 speech-read-no-folders = Möppur forritsins eru ekki þekktar.
 speech-read-models-folder = líkanamappan
+
+prompt-file-delete = Delete
+prompt-file-delete-hint = Deletes the open saved prompt from the prompts folder.
+prompt-file-delete-confirm = Confirm delete
+prompt-file-deleted = Deleted { $name }.
+prompt-file-export = Export .md
+prompt-file-export-hint = Exports the compiled prompt as a Markdown file to a folder you choose.
+prompt-file-exported = Exported { $name }.md.
+prompt-file-export-cancelled = Export cancelled.

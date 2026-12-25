@@ -10,6 +10,9 @@ pub fn notice_text(lang: &LangState, notice: &FileNotice) -> String {
         FileNotice::Saved(name) => label_args(lang, "prompt-file-saved", &[("name", name.as_str())]),
         FileNotice::Opened(name) => label_args(lang, "prompt-file-opened", &[("name", name.as_str())]),
         FileNotice::Renamed(name) => label_args(lang, "prompt-file-renamed", &[("name", name.as_str())]),
+        FileNotice::Deleted(name) => label_args(lang, "prompt-file-deleted", &[("name", name.as_str())]),
+        FileNotice::Exported(name) => label_args(lang, "prompt-file-exported", &[("name", name.as_str())]),
+        FileNotice::ExportCancelled => label(lang, "prompt-file-export-cancelled").into_owned(),
         FileNotice::Refused(why) => refusal_text(lang, why),
         FileNotice::Failed(fault) => fault_text(lang, fault),
     }

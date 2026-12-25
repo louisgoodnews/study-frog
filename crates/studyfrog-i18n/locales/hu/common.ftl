@@ -246,3 +246,12 @@ speech-read-no-audio-error = Nem érhető el hangkimenet ({ $error }).
 speech-read-no-audio = Nem érhető el hangkimenet.
 speech-read-no-folders = Az alkalmazás mappái nem ismertek.
 speech-read-models-folder = a modellek mappa
+
+prompt-file-delete = Delete
+prompt-file-delete-hint = Deletes the open saved prompt from the prompts folder.
+prompt-file-delete-confirm = Confirm delete
+prompt-file-deleted = Deleted { $name }.
+prompt-file-export = Export .md
+prompt-file-export-hint = Exports the compiled prompt as a Markdown file to a folder you choose.
+prompt-file-exported = Exported { $name }.md.
+prompt-file-export-cancelled = Export cancelled.

@@ -69,3 +69,56 @@ fn an_ordinary_name_is_accepted_and_trimmed_before_the_check() {
     assert_eq!(name_refusal("my-prompt"), None);
     assert_eq!(name_refusal("  my-prompt  "), None);
 }
+
+/// Delete refuses without an open prompt, arms confirmation on the first click, then emits Delete and clears state.
+#[test]
+fn delete_arms_confirmation_then_emits_effect_and_clears_state() {
+    use super::types::{FileEffect, FileMsg, FileNotice};
+    use super::update;
+    use crate::effect::Effect;
+    use crate::state::State;
+
+    let mut s = State::default();
+    let fx = update(&mut s, FileMsg::Delete);
+    assert!(fx.is_empty());
+    assert_eq!(s.prompt_file.notice, Some(FileNotice::Refused(Refusal::NoOpenPrompt)));
+
+    s.prompt_file.open = Some("my-prompt".to_owned());
+    s.prompt_file.name = "my-prompt".to_owned();
+    let fx = update(&mut s, FileMsg::Delete);
+    assert!(fx.is_empty());
+    assert!(s.prompt_file.confirm_delete);
+
+    let fx = update(&mut s, FileMsg::Delete);
+    assert_eq!(fx, vec![Effect::PromptFile(FileEffect::Delete("my-prompt".to_owned()))]);
+    assert!(!s.prompt_file.confirm_delete);
+
+    let fx = update(&mut s, FileMsg::Deleted(Ok("my-prompt".to_owned())));
+    assert_eq!(fx, vec![Effect::PromptFile(FileEffect::List)]);
+    assert_eq!(s.prompt_file.open, None);
+    assert!(s.prompt_file.name.is_empty());
+    assert_eq!(s.prompt_file.notice, Some(FileNotice::Deleted("my-prompt".to_owned())));
+}
+
+/// Export refuses without a loaded graph, emits Export when present, and records success or cancellation notices.
+#[test]
+fn export_refuses_without_graph_and_records_success_or_cancel() {
+    use super::types::{FileEffect, FileMsg, FileNotice};
+    use super::update;
+    use crate::effect::Effect;
+    use crate::state::State;
+
+    let mut s = State::default();
+    assert!(update(&mut s, FileMsg::Export).is_empty());
+    assert_eq!(s.prompt_file.notice, Some(FileNotice::Refused(Refusal::NoGraph)));
+
+    let g = named("draft");
+    s.prompt_run.graph = Some(g.clone());
+    assert_eq!(update(&mut s, FileMsg::Export), vec![Effect::PromptFile(FileEffect::Export(g))]);
+
+    update(&mut s, FileMsg::Exported(Ok(Some("draft".to_owned()))));
+    assert_eq!(s.prompt_file.notice, Some(FileNotice::Exported("draft".to_owned())));
+
+    update(&mut s, FileMsg::Exported(Ok(None)));
+    assert_eq!(s.prompt_file.notice, Some(FileNotice::ExportCancelled));
+}

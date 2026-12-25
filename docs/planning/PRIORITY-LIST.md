@@ -22,4 +22,3 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 14 | [STORY-0326](issues/stories/STORY-0326-hint-field-on-cards-and-questions.md) | Hint field on cards and questions, shown in a collapsible during rehearsal and recorded | story | medium | - | in-progress | - |
 | 15 | [STORY-0329](issues/stories/STORY-0329-convert-between-card-and-question-during-rehearsal.md) | Convert a card into a question and a question into a card during a rehearsal, and report on format fit | story | medium | - | in-progress | - |
 | 16 | [STORY-0331](issues/stories/STORY-0331-kawaii-breviceps-macrops-icon-and-favicon.md) | Redesign the StudyFrog icon and favicon as a kawaii desert rain frog | story | medium | - | in-progress | - |
-| 17 | [EPIC-095](issues/epics/EPIC-095-node-based-visual-prompt-editor-from-the-prompt-library.md) | Node-based visual prompt editor built from the prompt library | epic | low | - | in-progress | - |

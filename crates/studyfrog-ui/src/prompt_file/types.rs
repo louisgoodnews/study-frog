@@ -15,6 +15,8 @@ pub struct PromptFile {
     pub clean: Option<PromptGraph>,
     /// The saved prompt that the next Open of it discards the unsaved changes for, once asked.
     pub confirm: Option<String>,
+    /// True after the first Delete click, waiting for confirmation before removing the file.
+    pub confirm_delete: bool,
     /// The names of the saved prompts, from the last listing.
     pub list: Vec<String>,
     /// What the last step said.
@@ -34,6 +36,10 @@ pub enum FileMsg {
     Open(String),
     /// Rename the open saved prompt to the name in the box.
     Rename,
+    /// Delete the open saved prompt. Asks for confirmation on the first click.
+    Delete,
+    /// Export the current graph as a Markdown file to a chosen folder.
+    Export,
     /// The saved prompts were listed, or the folder could not be read.
     Listed(Result<Vec<String>, FileFault>),
     /// The graph was saved, as this graph; or the save failed.
@@ -42,6 +48,10 @@ pub enum FileMsg {
     Opened(String, Result<PromptGraph, FileFault>),
     /// The open saved prompt was renamed to this name, or could not be.
     Renamed(Result<String, FileFault>),
+    /// The open saved prompt was deleted, or could not be.
+    Deleted(Result<String, FileFault>),
+    /// The graph was exported as Markdown (`Some(name)`), cancelled (`None`), or failed.
+    Exported(Result<Option<String>, FileFault>),
 }
 
 /// A file job for the worker to do.
@@ -55,6 +65,10 @@ pub enum FileEffect {
     Open(String),
     /// Rename the saved prompt `old` to `new`.
     Rename(String, String),
+    /// Delete the saved prompt with this name.
+    Delete(String),
+    /// Export this graph as a Markdown file.
+    Export(PromptGraph),
 }
 
 /// What the Builder's toolbar says after a step.
@@ -66,6 +80,12 @@ pub enum FileNotice {
     Opened(String),
     /// The open saved prompt was renamed to this name.
     Renamed(String),
+    /// The open saved prompt was deleted.
+    Deleted(String),
+    /// The graph was exported as Markdown under this name.
+    Exported(String),
+    /// The user cancelled the export folder dialog.
+    ExportCancelled,
     /// The step was refused before any file was touched.
     Refused(Refusal),
     /// The service failed the step.

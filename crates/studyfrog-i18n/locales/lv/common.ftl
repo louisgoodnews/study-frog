@@ -246,3 +246,12 @@ speech-read-no-audio-error = Nav pieejama audio izvade ({ $error }).
 speech-read-no-audio = Nav pieejama audio izvade.
 speech-read-no-folders = Lietotnes mapes nav zināmas.
 speech-read-models-folder = modeļu mape
+
+prompt-file-delete = Delete
+prompt-file-delete-hint = Deletes the open saved prompt from the prompts folder.
+prompt-file-delete-confirm = Confirm delete
+prompt-file-deleted = Deleted { $name }.
+prompt-file-export = Export .md
+prompt-file-export-hint = Exports the compiled prompt as a Markdown file to a folder you choose.
+prompt-file-exported = Exported { $name }.md.
+prompt-file-export-cancelled = Export cancelled.
