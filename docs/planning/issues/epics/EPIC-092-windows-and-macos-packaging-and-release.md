@@ -4,7 +4,7 @@ type: epic
 title: "Windows and macOS packaging and release: installable builds beside the Linux AppImage and tarball"
 status: in-progress
 resolution: null
-updated: 2026-12-24
+updated: 2026-12-25
 priority: medium
 milestone: null
 blocked_by: []
@@ -22,7 +22,7 @@ created: 2026-12-03
 
 - [ ] A Windows build and a macOS build are produced by the release workflow for each tag, with the same version and changelog entry as the Linux artifacts
 - [ ] Each build starts the real application and passes the same smoke checks as Linux (the --print-paths and logs commands)
-- [ ] Signing and notarisation decisions are recorded by the owner before any signed artifact is published
+- [x] Signing and notarisation decisions are recorded by the owner before any signed artifact is published (confirmed 2026-12-25: unsigned first Windows/macOS release with release notes)
 - [ ] Release notes name the platforms and any platform limit that remains
 
 ## Context
@@ -39,7 +39,7 @@ available on Windows and macOS, so users are not blocked on the platform they ru
 ## Acceptance Criteria
 - [ ] Release workflow produces Windows and macOS artifacts for a tag, from the same commit as the Linux artifacts
 - [ ] Smoke checks pass on each platform in CI
-- [ ] Signing decision recorded by the owner (signed or unsigned first release)
+- [x] Signing decision recorded by the owner (signed or unsigned first release — confirmed 2026-12-25: unsigned first release with release notes)
 - [ ] Release notes and README name each platform and its install steps
 
 ## Design Notes
@@ -67,4 +67,8 @@ available on Windows and macOS, so users are not blocked on the platform they ru
 ## Progress (2026-12-24, `LODEGO_PROPT-IT`, Windows 11, `rustc 1.99.1`)
 
 - Windows release smoke checks passed: `target\release\studyfrog.exe --print-paths` and `target\release\studyfrog.exe logs --tail 5` both exit `0`.
-- Still open: CI release workflow artifact smoke checks on Windows and macOS, signing/notarisation decision, and final release notes/README install steps.
+- Still open: CI release workflow artifact smoke checks on Windows and macOS, and final release notes/README install steps.
+
+## Owner decision (2026-12-25)
+
+Owner confirmed the first Windows and macOS releases ship unsigned, with that limit clearly stated in the release notes.
