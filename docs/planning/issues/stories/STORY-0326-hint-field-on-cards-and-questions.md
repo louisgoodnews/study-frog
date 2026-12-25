@@ -2,8 +2,8 @@
 id: STORY-0326
 type: story
 title: "Hint field on cards and questions, shown in a collapsible during rehearsal and recorded"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: null
 milestone: null
@@ -69,7 +69,7 @@ needed one.
 
 ## Resolution
 
-When closed: what was delivered. When dropped: why the story is no longer wanted.
+Completed and closed on 2026-12-25 on owner acceptance of the `LODEGO_PROPT-IT` Windows reference benchmark run (`studyfrog-report`, recorded above) and the hint-specific accessibility test (`tests/accessibility.rs`: `the_rehearsal_hint_collapsible_and_review_note_have_accessible_names`, 3/3 passed). Criteria 1–13 were implemented and verified previously; `CHANGELOG.md` names `STORY-0326` under `## [Unreleased]`.
 
 ## Notes
 
