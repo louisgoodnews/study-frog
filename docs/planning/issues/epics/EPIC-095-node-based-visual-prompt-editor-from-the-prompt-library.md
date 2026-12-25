@@ -15,7 +15,7 @@ commits: []
 pull_requests: []
 labels: [prompts, ui, v2]
 created: 2026-12-15
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 # EPIC-095: Node-based visual prompt editor built from the prompt library
@@ -269,3 +269,12 @@ Built, not compiled or run (no-build rule; the gate and the tests are for the bu
   `studyfrog-config`, not unit tests in core, because core cannot depend on the config crate.
 - Not in this slice: save, open and rename (AGT-273), removal and undo (AGT-271). A move now changes the graph, so it
   clears any prepared outgoing prompt, as any graph change does.
+
+### Test verification (2026-12-25, `LODEGO_PROPT-IT`, Windows 11, `rustc 1.99.1`)
+
+All **62** `EPIC-095` tests across `studyfrog-core`, `studyfrog-config`, and `studyfrog-service` compiled and passed:
+- `studyfrog-core --lib prompt_graph`: **17 passed, 0 failed** (`prompt_graph`, `prompt_graph_refs`, `prompt_graph_rules`)
+- `studyfrog-config`: **17 passed, 0 failed** (`prompt_graph` 10/10, `prompt_graph_name` 3/3, `prompt_graph_position` 4/4)
+- `studyfrog-service`: **28 passed, 0 failed** (`prompt_compile` 6/6, `prompt_compile_branch` 3/3, `prompt_compile_run` 2/2, `prompt_normalise` 7/7, `prompt_store` 5/5, `prompt_store_manage` 5/5)
+
+Status stays `in-progress`: the Builder toolbar UI still needs delete and `.md` export buttons (the service functions exist and pass tests).
