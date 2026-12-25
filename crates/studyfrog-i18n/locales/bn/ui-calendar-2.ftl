@@ -9,3 +9,19 @@ calendar-mode-month = মাস
 calendar-mode-week = সপ্তাহ
 calendar-mode-day = দিন
 calendar-reviews-past-day = আজ অথবা পরবর্তী কোনো দিন নির্বাচন করুন।
+calendar-session-must-be-whole-number = { $what } একটি পূর্ণ সংখ্যা হতে হবে
+calendar-session-field-repeat-interval = পুনরাবৃত্তির ব্যবধান
+calendar-session-bad-end-date = শেষ হওয়ার তারিখটি 2026-12-31 এর মতো হতে হবে
+calendar-session-field-occurrences = পুনরাবৃত্তির সংখ্যা
+calendar-session-bad-date = তারিখটি 2026-12-31 এর মতো হতে হবে
+calendar-session-bad-time = সময়টি 09:30 এর মতো হতে হবে
+calendar-session-field-duration = সময়কাল
+calendar-reminder-lead-at-time = ঠিক সময়ে
+calendar-reminder-lead-15m = ১৫ মিনিট আগে
+calendar-reminder-lead-1h = ১ ঘণ্টা আগে
+calendar-reminder-lead-1d = ১ দিন আগে
+calendar-reminder-lead-1w = ১ সপ্তাহ আগে
+calendar-homework-summary = { $n ->
+    [one] { $tab }: ১টি আইটেম
+   *[other] { $tab }: { $n }টি আইটেম
+}

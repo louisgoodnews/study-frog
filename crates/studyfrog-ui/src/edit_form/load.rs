@@ -32,31 +32,31 @@ fn hint_field(doc: &Doc) -> EditField {
 /// The form for a document.
 pub fn form_from_doc(doc: &Doc) -> EditForm {
     let (meta, fields) = match doc {
-        Doc::Note(d) => (&d.meta, vec![field("Body", &d.body, 16)]),
+        Doc::Note(d) => (&d.meta, vec![field("ui-modals-body", &d.body, 16)]),
         Doc::Card(d) => (
             &d.meta,
             vec![
-                field("Front", &d.front, 6),
-                field("Back", &d.back, 6),
+                field("ui-modals-front", &d.front, 6),
+                field("ui-modals-back", &d.back, 6),
                 hint_field(doc),
             ],
         ),
         Doc::Question(d) => (
             &d.meta,
             vec![
-                field("Prompt", &d.prompt, 6),
-                field("Reference answer", &d.reference, 6),
+                field("ui-modals-prompt", &d.prompt, 6),
+                field("ui-modals-reference-answer", &d.reference, 6),
                 hint_field(doc),
             ],
         ),
         Doc::Stack(d) => (
             &d.meta,
             vec![
-                field("Description", &d.description, 2),
-                field("Body", &d.body, 10),
+                field("ui-modals-create-desc", &d.description, 2),
+                field("ui-modals-body", &d.body, 10),
             ],
         ),
-        Doc::Diary(d) => (&d.meta, vec![field("Body", &d.body, 16)]),
+        Doc::Diary(d) => (&d.meta, vec![field("ui-modals-body", &d.body, 16)]),
     };
     EditForm {
         title: meta.title.clone(),

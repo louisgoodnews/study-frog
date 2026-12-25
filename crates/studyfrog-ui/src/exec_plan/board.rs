@@ -3,7 +3,7 @@ use studyfrog_board::ops::BoardOp;
 use studyfrog_service::kanban::{apply_board_op, board_or_default};
 use studyfrog_service::session::{ServiceError, VaultSession};
 
-use super::{NO_VAULT, ids};
+use super::ids;
 use crate::exec::Worker;
 use crate::kanban::BoardMsg;
 use crate::msg::Msg;
@@ -15,7 +15,7 @@ fn board_msg(
 ) -> Msg {
     let result = match &mut w.session {
         Some(s) => f(s).map_err(|e| e.to_string()),
-        None => Err(NO_VAULT.to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Board(BoardMsg::Loaded(result))
 }

@@ -22,7 +22,7 @@ pub fn apply(w: &mut Worker, changes: &[Change], now_ns: i64) -> Msg {
             vault_info(&s.root, &s.conn).map(|info| Box::new((done, info)))
         }),
         None => Err(studyfrog_service::session::ServiceError::Invalid(
-            "no vault is open".to_owned(),
+            crate::view::help::tr("ui-exec-no-vault"),
         )),
     };
     agent(AgentMsg::ProposalApplied(result.map_err(|e| e.to_string())))
@@ -32,7 +32,7 @@ pub fn apply(w: &mut Worker, changes: &[Change], now_ns: i64) -> Msg {
 pub fn prepare_exam(w: &Worker, folders: &[String], count: usize) -> Msg {
     let result = match &w.session {
         Some(s) => exam_items(s, folders, count).map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     agent(AgentMsg::ExamPrepared(result))
 }
@@ -41,7 +41,7 @@ pub fn prepare_exam(w: &Worker, folders: &[String], count: usize) -> Msg {
 pub fn record(w: &mut Worker, results: &[ExamResult], now_ns: i64) -> Msg {
     let result = match &mut w.session {
         Some(s) => record_exam(s, results, UnixMs(now_ns / 1_000_000)).map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     agent(AgentMsg::ExamRecorded(result))
 }
@@ -52,7 +52,7 @@ pub fn progress(w: &Worker, now_ns: i64) -> Msg {
         Some(s) => progress_metrics(s, UnixMs(now_ns / 1_000_000))
             .map(|m| progress_prompt::prompt_of(&m))
             .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     agent(AgentMsg::ProgressBuilt(result))
 }

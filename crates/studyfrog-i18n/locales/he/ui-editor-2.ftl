@@ -51,3 +51,12 @@ ui-editor-val-field-tag = תגית
 ui-editor-conflict-flush = הקובץ השתנה מחוץ ל-StudyFrog. השתמשו תחילה בטעינה מחדש מהדיסק או בשמירת הגרסה שלי.
 ui-editor-learn-need-name = תנו למצב שם
 ui-editor-learn-need-start = לגרף אין צומת התחלה
+ui-editor-learn-report-runs = { $n ->
+    [one] ריצה { $n }
+   *[other] { $n } ריצות
+}
+ui-editor-learn-report-items = { $n ->
+    [one] פריט { $n }
+   *[other] { $n } פריטים
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } הסתיימו), { $items } הושגו.

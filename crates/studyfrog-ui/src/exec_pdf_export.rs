@@ -131,7 +131,7 @@ pub fn run(w: &mut Worker, job: PdfExportJob) -> Msg {
         PdfExportJob::Preview { target, options } => {
             let res = match &w.session {
                 Some(session) => generate_preview(session, &target, &options),
-                None => Err("no vault is open".to_string()),
+                None => Err(crate::view::help::tr("ui-exec-no-vault")),
             };
             Msg::Pdf(PdfMsg::Export(PdfExportMsg::PreviewReady(res)))
         }
@@ -142,7 +142,7 @@ pub fn run(w: &mut Worker, job: PdfExportJob) -> Msg {
         } => {
             let res = match &w.session {
                 Some(session) => run_export(session, &target, &options, &destination),
-                None => Err("no vault is open".to_string()),
+                None => Err(crate::view::help::tr("ui-exec-no-vault")),
             };
             Msg::Pdf(PdfMsg::Export(PdfExportMsg::Exported(res)))
         }

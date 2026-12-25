@@ -51,3 +51,12 @@ ui-editor-val-field-tag = una etiqueta
 ui-editor-conflict-flush = El archivo cambió fuera de StudyFrog. Usa primero Recargar desde el disco o Conservar el mío.
 ui-editor-learn-need-name = dale un nombre al modo
 ui-editor-learn-need-start = el grafo no tiene nodo inicial
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } sesión
+   *[other] { $n } sesiones
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } elemento
+   *[other] { $n } elementos
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } terminadas), { $items } alcanzados.

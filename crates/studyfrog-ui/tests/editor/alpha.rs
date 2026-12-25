@@ -44,7 +44,7 @@ pub(super) fn the_form_shows_the_editable_parts_and_validates_what_comes_back() 
         ("Alpha", "one", 1)
     );
     let Ok(card) = parse_doc(BETA) else { panic!() };
-    assert_eq!(form_from_doc(&card).fields[1].label, "Back");
+    assert_eq!(form_from_doc(&card).fields[1].label, "ui-modals-back");
     form.title = "  ".into();
     assert!(apply_form(&doc, &form).unwrap_err().contains("title"));
     form.title = "New\ntitle".into();

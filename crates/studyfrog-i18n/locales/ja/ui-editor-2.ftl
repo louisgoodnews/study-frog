@@ -51,3 +51,12 @@ ui-editor-val-field-tag = タグ
 ui-editor-conflict-flush = ファイルは StudyFrog の外部で変更されました。先に「ディスクから再読み込み」または「自分の変更を保持」を使用してください。
 ui-editor-learn-need-name = モードに名前を付けてください
 ui-editor-learn-need-start = グラフに開始ノードがありません
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } 回の実行
+   *[other] { $n } 回の実行
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } 個の項目
+   *[other] { $n } 個の項目
+}
+ui-editor-learn-report-counts = { $runs }（{ $finished } 回完了）、{ $items }に到達。

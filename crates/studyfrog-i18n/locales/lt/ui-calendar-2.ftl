@@ -9,3 +9,19 @@ calendar-mode-month = Mėnuo
 calendar-mode-week = Savaitė
 calendar-mode-day = Diena
 calendar-reviews-past-day = Pasirinkite šiandieną arba vėlesnę dieną.
+calendar-session-must-be-whole-number = Lauko „{ $what }“ reikšmė turi būti sveikasis skaičius
+calendar-session-field-repeat-interval = Kartojimo intervalas
+calendar-session-bad-end-date = Pabaigos data turi atrodyti kaip 2026-12-31
+calendar-session-field-occurrences = Kartojimų skaičius
+calendar-session-bad-date = Data turi atrodyti kaip 2026-12-31
+calendar-session-bad-time = Laikas turi atrodyti kaip 09:30
+calendar-session-field-duration = Trukmė
+calendar-reminder-lead-at-time = Tiksliu laiku
+calendar-reminder-lead-15m = likus 15 min.
+calendar-reminder-lead-1h = likus 1 val.
+calendar-reminder-lead-1d = likus 1 d.
+calendar-reminder-lead-1w = likus 1 sav.
+calendar-homework-summary = { $n ->
+    [one] { $tab }: 1 įrašas
+   *[other] { $tab }: { $n } įrašai
+}

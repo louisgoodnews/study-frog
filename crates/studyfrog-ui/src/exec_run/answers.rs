@@ -12,6 +12,7 @@ use studyfrog_slm::models::{Opened, open_runtime};
 use crate::exec::Worker;
 use crate::msg::{Msg, MsgRehearsal};
 use crate::run_state::{AnswerEffect, Scored};
+use crate::view::help::{tr, tr_args};
 
 use super::millis;
 
@@ -24,7 +25,7 @@ pub fn score(
     now_ns: i64,
 ) -> Msg {
     let (models, loader) = (w.models_dir.clone(), w.loader);
-    let chosen: Opened = (Box::new(Lexical), Some("chosen in the settings".to_owned()));
+    let chosen: Opened = (Box::new(Lexical), Some(tr("ui-exec-chosen-in-settings")));
     let (runtime, why) = if words_only {
         &chosen
     } else {
@@ -44,7 +45,7 @@ pub fn score(
                 .map(|s| remember(session, run, uid, s, now_ns))
                 .map_err(|e| e.to_string())
         }
-        None => Err("no vault is open".to_owned()),
+        None => Err(tr("ui-exec-no-vault")),
     };
     Msg::Rehearsal(MsgRehearsal::AnswerScored(uid, result))
 }
@@ -86,7 +87,7 @@ pub fn choice(
         Some(session) => grade_choice_answer(session, uid, picked, scheme)
             .map(|graded| remember(session, run, uid, graded.scored, now_ns))
             .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(tr("ui-exec-no-vault")),
     };
     Msg::Rehearsal(MsgRehearsal::AnswerScored(uid, result))
 }
@@ -96,7 +97,10 @@ fn remember(session: &VaultSession, run: Uid, item: Uid, s: Scored, now_ns: i64)
     match record_answer_score(session, run, item, &s, UnixMs(millis(now_ns))) {
         Ok(()) => s,
         Err(e) => Scored {
-            engine: format!("{} (not saved: {e})", s.engine),
+            engine: tr_args(
+                "ui-exec-engine-not-saved",
+                &[("engine", &s.engine), ("error", &e.to_string())],
+            ),
             ..s
         },
     }
@@ -111,7 +115,7 @@ pub fn record_case(
     now_ns: i64,
 ) -> Msg {
     let done = match w.session.as_ref() {
-        None => Err("no vault is open".to_owned()),
+        None => Err(tr("ui-exec-no-vault")),
         Some(s) => record_answer_score(s, run, item, scored, UnixMs(millis(now_ns)))
             .map_err(|e| e.to_string()),
     };

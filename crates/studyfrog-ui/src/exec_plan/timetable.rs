@@ -3,7 +3,7 @@ use studyfrog_calendar::timetable::TimetableEntry;
 use studyfrog_core::uid::Uid;
 use studyfrog_service::session::VaultSession;
 
-use super::{NO_VAULT, ids};
+use super::ids;
 use crate::exec::Worker;
 use crate::msg::Msg;
 use crate::planner::PlanMsg;
@@ -35,7 +35,7 @@ pub fn save_timetable(
             )
             .map_err(|e| e.to_string())
         }
-        None => Err(NO_VAULT.to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Plan(PlanMsg::TimetableChanged(result))
 }
@@ -45,7 +45,7 @@ pub fn delete_timetable(w: &mut Worker, id: Uid) -> Msg {
     let result = match &mut w.session {
         Some(s) => studyfrog_service::timetable::delete_timetable_entry_checked(s, id)
             .map_err(|e| e.to_string()),
-        None => Err(NO_VAULT.to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Plan(PlanMsg::TimetableChanged(result))
 }

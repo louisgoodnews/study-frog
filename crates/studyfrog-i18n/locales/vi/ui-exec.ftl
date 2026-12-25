@@ -20,3 +20,5 @@ ui-exec-no-model-transport = không thể truy cập mô hình từ bản dựng
 ui-exec-no-model-download = bản dựng này không thể tải xuống mô hình
 ui-exec-no-models-dir = không rõ thư mục dành cho mô hình
 ui-exec-csv-tsv-cards = Thẻ CSV hoặc TSV
+ui-exec-engine-not-saved = { $engine } (chưa lưu: { $error })
+ui-exec-chosen-in-settings = đã chọn trong cài đặt

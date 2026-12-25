@@ -32,8 +32,8 @@ pub(super) fn start(state: &mut State, source: StackSource) -> Vec<Effect> {
     let Some(folder) = folder else {
         state.rehearse.memory = Some(MemoryUi {
             error: Some(
-                "Tick a stack in the What step, or open one in the library, then start the memory game."
-                    .to_owned(),
+                crate::model::ui_language::label(&state.lang, "games-memory-need-stack")
+                    .into_owned(),
             ),
             ..base
         });

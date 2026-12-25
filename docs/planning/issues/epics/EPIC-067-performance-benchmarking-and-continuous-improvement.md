@@ -2,7 +2,7 @@
 id: EPIC-067
 type: epic
 title: "Performance benchmarking and continuous improvement"
-status: ready
+status: in-progress
 resolution: null
 priority: medium
 milestone: MS-022
@@ -15,7 +15,7 @@ commits: [b2d8fde6, 33210094, 57530e9a, 318a380c, 29f2a1d5, f2890f4e, 697444ba, 
 pull_requests: []
 labels: [m14, perf, tooling]
 created: 2026-11-22
-updated: 2026-12-02
+updated: 2026-12-25
 ---
 
 # EPIC-067: Performance benchmarking and continuous improvement
@@ -35,13 +35,17 @@ Make performance a routine check instead of an occasional one:
 
 ## Acceptance criteria
 
-- [ ] Every hot path in `docs/guides/BENCHMARKING.md` has a benchmark, a baseline on a named machine, and a budget the baseline supports
+- [x] Every hot path in `docs/guides/BENCHMARKING.md` has a benchmark, a baseline on a named machine, and a budget the baseline supports (Linux `homebox-ref` runs 2–4 + Windows `LODEGO_PROPT-IT` suite recorded 2026-12-24/25; `slm_lexical_30` noted separately)
 - [ ] A change that slows a hot path past its budget or past its baseline by the agreed margin is caught before release
 - [ ] Frame time and allocations of the interactive screens are measured, and the slowest has a profile on record
 
 ## Resolution
 
 Open.
+
+## Progress (2026-12-25)
+
+Moved from `ready` to `in-progress`. Full Windows reference-machine baseline suite (`srs`, `rehearsal`, `graph`, `i18n`, `report`, `store`, `pdf`) is now recorded on `LODEGO_PROPT-IT` in `docs/guides/BENCHMARKING.md` alongside the Linux `homebox-ref` baseline runs. Still open: controlled-hygiene 10-run idle-spread measurements under `STORY-0203` (for regression floor rule b) and interactive screen allocation profiling.
 
 ## Notes
 

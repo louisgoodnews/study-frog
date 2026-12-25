@@ -20,3 +20,5 @@ ui-exec-no-model-transport = modelis nav sasniedzams no šī būvējuma
 ui-exec-no-model-download = šis būvējums nevar lejupielādēt modeļus
 ui-exec-no-models-dir = nav zināma mape modeļiem
 ui-exec-csv-tsv-cards = CSV vai TSV kartītes
+ui-exec-engine-not-saved = { $engine } (nav saglabāts: { $error })
+ui-exec-chosen-in-settings = izvēlēts iestatījumos

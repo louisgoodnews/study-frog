@@ -51,3 +51,12 @@ ui-editor-val-field-tag = satu tag
 ui-editor-conflict-flush = Fail berubah di luar StudyFrog. Gunakan Muat semula dari cakera atau Simpan milik saya dahulu.
 ui-editor-learn-need-name = berikan nama kepada mod ini
 ui-editor-learn-need-start = graf tiada nod mula
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } larian
+   *[other] { $n } larian
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } item
+   *[other] { $n } item
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } selesai), { $items } dicapai.

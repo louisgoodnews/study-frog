@@ -51,3 +51,12 @@ ui-editor-val-field-tag = o etichetă
 ui-editor-conflict-flush = Fișierul s-a modificat în afara StudyFrog. Folosiți mai întâi Reîncarcă de pe disc sau Păstrează-l pe al meu.
 ui-editor-learn-need-name = dați un nume modului
 ui-editor-learn-need-start = graful nu are niciun nod de început
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } rulare
+   *[other] { $n } rulări
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } element
+   *[other] { $n } elemente
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } terminate), { $items } atinse.

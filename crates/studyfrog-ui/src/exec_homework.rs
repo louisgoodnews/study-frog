@@ -17,9 +17,6 @@ use crate::homework_msg::HomeworkMsg;
 use crate::homework_msg::{HomeworkEffect, HomeworkResult};
 use crate::msg::Msg;
 
-/// The error text used when a homework action runs while no vault is open.
-const NO_VAULT: &str = "no vault is open";
-
 /// Converts a nanosecond timestamp into the local civil time.
 fn clock(now_ns: i64) -> LocalTime {
     let now = UnixMs(now_ns / 1_000_000);
@@ -36,7 +33,7 @@ fn run(
         Some(s) => change(s)
             .map(|items| (items, clock))
             .map_err(|e| e.to_string()),
-        None => Err(NO_VAULT.to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     }
 }
 

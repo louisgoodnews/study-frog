@@ -23,7 +23,7 @@ pub fn run(w: &mut Worker, effect: ConsoleEffect, now_ns: i64) -> Msg {
 /// Write `text` to the vault's log file, replacing the last export.
 fn export(w: &Worker, text: &str) -> Result<String, String> {
     let Some(session) = &w.session else {
-        return Err("no vault is open".to_owned());
+        return Err(crate::view::help::tr("ui-exec-no-vault"));
     };
     let path = session.root.join(LOG_FILE);
     path.parent()

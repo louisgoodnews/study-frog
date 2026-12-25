@@ -9,3 +9,19 @@ calendar-mode-month = Mesiac
 calendar-mode-week = Týždeň
 calendar-mode-day = Deň
 calendar-reviews-past-day = Vyberte dnešný alebo neskorší deň.
+calendar-session-must-be-whole-number = Hodnota „{ $what }“ musí byť celé číslo
+calendar-session-field-repeat-interval = Interval opakovania
+calendar-session-bad-end-date = Dátum ukončenia musí vyzerať ako 2026-12-31
+calendar-session-field-occurrences = Počet opakovaní
+calendar-session-bad-date = Dátum musí vyzerať ako 2026-12-31
+calendar-session-bad-time = Čas musí vyzerať ako 09:30
+calendar-session-field-duration = Trvanie
+calendar-reminder-lead-at-time = V určený čas
+calendar-reminder-lead-15m = 15 minút vopred
+calendar-reminder-lead-1h = 1 hodinu vopred
+calendar-reminder-lead-1d = 1 deň vopred
+calendar-reminder-lead-1w = 1 týždeň vopred
+calendar-homework-summary = { $n ->
+    [one] { $tab }: 1 položka
+   *[other] { $tab }: { $n } položiek
+}

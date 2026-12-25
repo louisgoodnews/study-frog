@@ -16,7 +16,7 @@ fn localized_screen_name(lang: &LangState, screen: Screen) -> String {
         Screen::Welcome => tr_lang(lang, "ui-misc-help-screen-welcome").into_owned(),
         Screen::Editor => tr_lang(lang, "ui-misc-help-screen-editor").into_owned(),
         Screen::Pdf => tr_lang(lang, "ui-misc-help-screen-pdf").into_owned(),
-        other => crate::history::screen_title(other).to_owned(),
+        other => crate::history::localized_screen_title(lang, other).into_owned(),
     }
 }
 

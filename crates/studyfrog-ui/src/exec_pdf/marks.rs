@@ -15,7 +15,9 @@ pub(super) fn load_marks_msg(w: &Worker, rel: &str) -> Msg {
             let now = mark_pages_now(s, rel, &marks)?;
             Ok(Box::new((marks, now)))
         }),
-        None => Err(ServiceError::Invalid("no vault is open".to_owned())),
+        None => Err(ServiceError::Invalid(crate::view::help::tr(
+            "ui-exec-no-vault",
+        ))),
     };
     Msg::Pdf(PdfMsg::Marks(MarkMsg::Loaded(
         rel.to_owned(),
@@ -27,7 +29,7 @@ pub(super) fn load_marks_msg(w: &Worker, rel: &str) -> Msg {
 pub(super) fn save_marks_msg(w: &mut Worker, rel: &str, marks: &[PdfMark]) -> Msg {
     let result = match &mut w.session {
         Some(s) => save_marks(s, rel, marks).map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Pdf(PdfMsg::Marks(MarkMsg::Saved(result)))
 }

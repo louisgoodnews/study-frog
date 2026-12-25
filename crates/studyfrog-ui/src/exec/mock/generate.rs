@@ -14,7 +14,7 @@ use crate::setup::mock_exam::{ExamSource, MockExamMsg, SlideChoice};
 /// The slides of the vault's PDF library, indexed first, as choices. Each failure is a message.
 pub(super) fn list_slides(w: &mut Worker, now_ns: i64) -> Msg {
     let result = match w.session.as_mut() {
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
         Some(session) => index_pdfs_fully(session, now_ns)
             .and_then(|()| pdf_library(session))
             .map(|rows| {
@@ -41,7 +41,9 @@ pub(super) fn generate_exam(
     now_ns: i64,
 ) -> Msg {
     let Some(session) = w.session.as_ref() else {
-        return Msg::MockExam(MockExamMsg::Generated(Err("no vault is open".to_owned())));
+        return Msg::MockExam(MockExamMsg::Generated(Err(crate::view::help::tr(
+            "ui-exec-no-vault",
+        ))));
     };
     let read = match source {
         ExamSource::Notes(folder) => notes_chunks(session, folder.as_deref()),

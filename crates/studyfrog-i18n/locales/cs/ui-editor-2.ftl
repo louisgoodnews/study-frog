@@ -51,3 +51,12 @@ ui-editor-val-field-tag = štítek
 ui-editor-conflict-flush = Soubor se změnil mimo StudyFrog. Nejprve použijte Načíst znovu z disku nebo Ponechat moje.
 ui-editor-learn-need-name = dejte režimu název
 ui-editor-learn-need-start = graf nemá počáteční uzel
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } běh
+   *[other] { $n } běhů
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } položka
+   *[other] { $n } položek
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } dokončeno), dosaženo { $items }.

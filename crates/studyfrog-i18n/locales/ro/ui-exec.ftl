@@ -20,3 +20,5 @@ ui-exec-no-model-transport = modelul nu poate fi accesat din această versiune
 ui-exec-no-model-download = această versiune nu poate descărca modele
 ui-exec-no-models-dir = nu este cunoscut niciun dosar pentru modele
 ui-exec-csv-tsv-cards = Carduri CSV sau TSV
+ui-exec-engine-not-saved = { $engine } (nesalvat: { $error })
+ui-exec-chosen-in-settings = ales în setări

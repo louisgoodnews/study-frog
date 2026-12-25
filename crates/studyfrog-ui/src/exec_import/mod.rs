@@ -27,7 +27,9 @@ fn ids(now_ns: i64) -> Result<IdSource, ServiceError> {
 /// Write cards into a stack and report; `Msg::Import(MsgImport::Imported)` either way.
 fn write(w: &mut Worker, folder: &str, cards: &[ImportedCard], now_ns: i64) -> Msg {
     let Some(session) = &mut w.session else {
-        return Msg::Import(MsgImport::Imported(Err("no vault is open".to_owned())));
+        return Msg::Import(MsgImport::Imported(Err(crate::view::help::tr(
+            "ui-exec-no-vault",
+        ))));
     };
     let result = ids(now_ns)
         .and_then(|ids| {

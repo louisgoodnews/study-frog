@@ -20,3 +20,5 @@ ui-exec-no-model-transport = modelis nepasiekiamas iš šios versijos
 ui-exec-no-model-download = ši versija negali atsisiųsti modelių
 ui-exec-no-models-dir = modelių aplankas nežinomas
 ui-exec-csv-tsv-cards = CSV arba TSV kortelės
+ui-exec-engine-not-saved = { $engine } (neįrašyta: { $error })
+ui-exec-chosen-in-settings = pasirinkta nustatymuose

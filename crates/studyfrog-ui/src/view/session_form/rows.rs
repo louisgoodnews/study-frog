@@ -20,9 +20,9 @@ pub(super) fn kind_row(f: &SessionForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 pub(super) fn reminder_row(f: &SessionForm, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
     ui.label(placeholder("calendar-session-remind-me", &[]));
     ui.horizontal_wrapped(|ui| {
-        for (minutes, label) in REMINDER_CHOICES {
+        for (minutes, key) in REMINDER_CHOICES {
             if ui
-                .selectable_label(f.reminders.contains(&minutes), label)
+                .selectable_label(f.reminders.contains(&minutes), placeholder(key, &[]))
                 .clicked()
             {
                 edit(out, FormEdit::Reminder(minutes));

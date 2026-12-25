@@ -51,3 +51,12 @@ ui-editor-val-field-tag = et merke
 ui-editor-conflict-flush = Filen ble endret utenfor StudyFrog. Bruk Last inn på nytt fra disk eller Behold min først.
 ui-editor-learn-need-name = gi modusen et navn
 ui-editor-learn-need-start = grafen har ingen startnode
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } runde
+   *[other] { $n } runder
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } element
+   *[other] { $n } elementer
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } fullført), { $items } nådd.

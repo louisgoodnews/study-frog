@@ -11,9 +11,6 @@ use crate::exec::Worker;
 use crate::msg::Msg;
 use crate::trash_ui::{TrashEffect, TrashMsg, TrashRow};
 
-/// The error text used when a trash action runs while no vault is open.
-const NO_VAULT: &str = "no vault is open";
-
 /// The display row of one entry, with the days left counted at `now` (milliseconds).
 fn row(entry: &TrashEntry, now: u64) -> TrashRow {
     let paths: Vec<&str> = entry.parts.iter().map(|p| p.original.as_str()).collect();
@@ -39,7 +36,7 @@ fn listed(w: &Worker, now_ns: i64) -> Msg {
                     .collect::<Vec<TrashRow>>()
             })
             .map_err(|e| e.to_string()),
-        None => Err(NO_VAULT.to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Trash(TrashMsg::Listed(result))
 }
@@ -54,7 +51,7 @@ fn changed(
             .and_then(|()| vault_info(&s.root, &s.conn))
             .map(Box::new)
             .map_err(|e| e.to_string()),
-        None => Err(NO_VAULT.to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Trash(TrashMsg::Changed(result))
 }

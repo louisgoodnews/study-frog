@@ -9,3 +9,19 @@ calendar-mode-month = 月
 calendar-mode-week = 周
 calendar-mode-day = 日
 calendar-reviews-past-day = 请选择今天或之后的日期。
+calendar-session-must-be-whole-number = { $what }必须是整数
+calendar-session-field-repeat-interval = 重复间隔
+calendar-session-bad-end-date = 结束日期格式必须类似 2026-12-31
+calendar-session-field-occurrences = 重复次数
+calendar-session-bad-date = 日期格式必须类似 2026-12-31
+calendar-session-bad-time = 时间格式必须类似 09:30
+calendar-session-field-duration = 时长
+calendar-reminder-lead-at-time = 准时
+calendar-reminder-lead-15m = 提前 15 分钟
+calendar-reminder-lead-1h = 提前 1 小时
+calendar-reminder-lead-1d = 提前 1 天
+calendar-reminder-lead-1w = 提前 1 周
+calendar-homework-summary = { $n ->
+    [one] { $tab }：1 项
+   *[other] { $tab }：{ $n } 项
+}

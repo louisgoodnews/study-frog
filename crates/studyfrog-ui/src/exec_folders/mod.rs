@@ -20,9 +20,9 @@ use scan::scan_vault;
 /// Execute a folder effect.
 pub fn execute(w: &mut Worker, effect: FolderEffect, now_ns: i64) -> Vec<Msg> {
     let Some(session) = &mut w.session else {
-        return vec![Msg::Folders(FoldersMsg::OpDone(
-            Err("no vault open".into()),
-        ))];
+        return vec![Msg::Folders(FoldersMsg::OpDone(Err(
+            crate::view::help::tr("ui-exec-no-vault"),
+        )))];
     };
 
     match effect {
@@ -96,4 +96,3 @@ pub fn execute(w: &mut Worker, effect: FolderEffect, now_ns: i64) -> Vec<Msg> {
         }
     }
 }
-

@@ -15,7 +15,7 @@ pub fn load_phase2(w: &Worker, kind: Phase2Kind, stack: Option<String>, now_ns: 
     let now = UnixMs(now_ns / 1_000_000);
     let payload = match &w.session {
         None => {
-            let err = "no vault is open".to_owned();
+            let err = crate::view::help::tr("ui-exec-no-vault");
             match kind {
                 Phase2Kind::EncodeGate => Phase2Loaded::Encode(Err(err)),
                 Phase2Kind::Survival => Phase2Loaded::Survival(Err(err)),
@@ -47,7 +47,7 @@ pub fn load_phase2(w: &Worker, kind: Phase2Kind, stack: Option<String>, now_ns: 
 pub fn check_blitz(w: &Worker, stack: Option<String>, now_ns: i64) -> Msg {
     let now = UnixMs(now_ns / 1_000_000);
     let res = match &w.session {
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
         Some(s) => {
             check_scope_blitz_eligibility(s, stack.as_deref(), now).map_err(|e| e.to_string())
         }

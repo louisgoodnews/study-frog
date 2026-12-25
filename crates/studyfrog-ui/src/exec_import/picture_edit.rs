@@ -12,7 +12,7 @@ use crate::msg::{Msg, MsgImport};
 /// Writes the edited copy of the vault picture at `path` and reports `(path, result)`.
 pub fn edit_picture(w: &mut Worker, path: &str, op: EditOp) -> Msg {
     let result = match &w.session {
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
         Some(session) => save_edit(session, path, op).map_err(|e| e.to_string()),
     };
     Msg::Import(MsgImport::PictureEdited(path.to_owned(), result))
@@ -21,7 +21,7 @@ pub fn edit_picture(w: &mut Worker, path: &str, op: EditOp) -> Msg {
 /// Writes the annotated copy of the vault picture at `path` and reports `(path, result)`.
 pub fn annotate_picture(w: &mut Worker, path: &str, marks: &[Mark]) -> Msg {
     let result = match &w.session {
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
         Some(session) => save_annotations(session, path, marks).map_err(|e| e.to_string()),
     };
     Msg::Import(MsgImport::PictureEdited(path.to_owned(), result))

@@ -32,7 +32,9 @@ pub fn create_item(
     now_ns: i64,
 ) -> Msg {
     let Some(session) = &mut w.session else {
-        return Msg::Modal(ModalMsg::Created(Err("no vault is open".to_owned())));
+        return Msg::Modal(ModalMsg::Created(Err(crate::view::help::tr(
+            "ui-exec-no-vault",
+        ))));
     };
     let item = NewItem {
         answer_type: (answer_type != AnswerType::Open).then(|| answer_type_name(answer_type)),
@@ -68,7 +70,9 @@ pub fn create(
     f: impl FnOnce(&mut VaultSession, IdSource) -> Result<VaultInfo, ServiceError>,
 ) -> Msg {
     let Some(session) = &mut w.session else {
-        return Msg::Browse(MsgBrowse::Created(Err("no vault is open".to_owned())));
+        return Msg::Browse(MsgBrowse::Created(Err(crate::view::help::tr(
+            "ui-exec-no-vault",
+        ))));
     };
     let result = fresh_id_source(u64::try_from(now_ns / 1_000_000).unwrap_or(0))
         .and_then(|ids| f(session, ids));

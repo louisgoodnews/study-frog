@@ -2,7 +2,6 @@
 use studyfrog_core::time::UnixMs;
 use studyfrog_core::uid::Uid;
 
-use super::NO_VAULT;
 use crate::exec::Worker;
 use crate::msg::Msg;
 use crate::planner::PlanMsg;
@@ -17,7 +16,7 @@ pub fn review_plan(w: &Worker, days: (i64, i64)) -> Msg {
     use crate::planner_reviews::ReviewMsg;
     let result = match &w.session {
         Some(s) => studyfrog_service::review_plan::plan_reviews(s, days).map_err(|e| e.to_string()),
-        None => Err(NO_VAULT.to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     reviews(ReviewMsg::Loaded(result))
 }
@@ -35,7 +34,7 @@ pub fn move_reviews(
         Some(s) => studyfrog_service::review_plan::move_reviews(s, (stack, items), day, now)
             .map(Box::new)
             .map_err(|e| e.to_string()),
-        None => Err(NO_VAULT.to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     reviews(ReviewMsg::Moved(result))
 }
@@ -45,7 +44,7 @@ pub fn undo_move(w: &Worker, undo: &[studyfrog_service::review_plan::Prior]) -> 
     use crate::planner_reviews::ReviewMsg;
     let result = match &w.session {
         Some(s) => studyfrog_service::review_plan::undo_move(s, undo).map_err(|e| e.to_string()),
-        None => Err(NO_VAULT.to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     reviews(ReviewMsg::Undone(result))
 }

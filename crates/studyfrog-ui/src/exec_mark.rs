@@ -14,7 +14,7 @@ use crate::stack_mark_ui::StackMarkEffect;
 pub fn execute(w: &mut Worker, effect: StackMarkEffect, now_ns: i64) -> Vec<Msg> {
     let Some(session) = &mut w.session else {
         return vec![Msg::Modal(ModalMsg::UnmarkPlanLoaded(Err(
-            "no vault is open".to_owned(),
+            crate::view::help::tr("ui-exec-no-vault"),
         )))];
     };
 

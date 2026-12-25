@@ -22,7 +22,9 @@ fn change_connections(
     f: impl FnOnce(&Path, Vec<Provider>) -> Result<(), String>,
 ) -> Msg {
     let Some(d) = dir(w) else {
-        return agent(AgentMsg::Saved(Err("there is no config folder".to_owned())));
+        return agent(AgentMsg::Saved(Err(crate::view::help::tr(
+            "ui-exec-no-config-dir",
+        ))));
     };
     let current = load_connections(&d);
     let result = f(&d, current.providers).map(|()| load_connections(&d));

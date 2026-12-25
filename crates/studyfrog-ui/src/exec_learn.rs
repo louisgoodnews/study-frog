@@ -15,11 +15,10 @@ use crate::msg::Msg;
 /// Perform a learn-mode effect and answer with the editor's message.
 pub fn run(w: &mut Worker, effect: LearnEffect, now_ns: i64) -> Msg {
     let Some(session) = &w.session else {
+        let err = crate::view::help::tr("ui-exec-no-vault");
         return match effect {
-            LearnEffect::Start(_) => {
-                Msg::Learn(LearnMsg::Started(Err("no vault is open".to_owned())))
-            }
-            _ => Msg::Learn(LearnMsg::Listed(Err("no vault is open".to_owned()))),
+            LearnEffect::Start(_) => Msg::Learn(LearnMsg::Started(Err(err))),
+            _ => Msg::Learn(LearnMsg::Listed(Err(err))),
         };
     };
     let root = session.root.as_path();

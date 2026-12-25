@@ -35,7 +35,9 @@ fn millis(now_ns: i64) -> i64 {
 /// Create and store a run, and read the format of each item it compares.
 pub fn start(w: &Worker, plan: RunPlan, mode: RunMode, now_ns: i64) -> Msg {
     let Some(session) = &w.session else {
-        return Msg::Rehearsal(MsgRehearsal::RunReady(Err("no vault is open".to_owned())));
+        return Msg::Rehearsal(MsgRehearsal::RunReady(Err(crate::view::help::tr(
+            "ui-exec-no-vault",
+        ))));
     };
     let now_ms = millis(now_ns);
     let result = fresh_id_source(u64::try_from(now_ms).unwrap_or(0))
@@ -89,7 +91,7 @@ pub fn load_item(w: &Worker, uid: Uid) -> Msg {
         )),
         None => Msg::Rehearsal(MsgRehearsal::ItemLoaded(
             uid,
-            Err("no vault is open".to_owned()),
+            Err(crate::view::help::tr("ui-exec-no-vault")),
         )),
     }
 }
@@ -114,7 +116,7 @@ pub fn log_conversion(
         )
         .map(|_| ())
         .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Rehearsal(MsgRehearsal::StepRecorded(result))
 }
@@ -122,9 +124,9 @@ pub fn log_conversion(
 /// Save one engine step.
 pub fn record(w: &mut Worker, ctx: &StepContext, out: &StepOutput, now_ns: i64) -> Msg {
     let Some(session) = &mut w.session else {
-        return Msg::Rehearsal(MsgRehearsal::StepRecorded(Err(
-            "no vault is open".to_owned()
-        )));
+        return Msg::Rehearsal(MsgRehearsal::StepRecorded(Err(crate::view::help::tr(
+            "ui-exec-no-vault",
+        ))));
     };
     let vault = current_settings(session);
     let result = record_step(&mut session.conn, ctx, out, UnixMs(millis(now_ns)), &vault);
@@ -137,7 +139,7 @@ pub fn record(w: &mut Worker, ctx: &StepContext, out: &StepOutput, now_ns: i64) 
 pub fn rerate(w: &mut Worker, item: Uid, expected: Rating, to: Rating) -> Msg {
     let result = match &mut w.session {
         Some(session) => rerate_latest(session, item, expected, to).map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Rehearsal(MsgRehearsal::Rerated(item, result))
 }

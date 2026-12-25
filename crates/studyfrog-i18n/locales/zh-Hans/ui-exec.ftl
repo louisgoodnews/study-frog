@@ -20,3 +20,5 @@ ui-exec-no-model-transport = 无法从此构建访问模型
 ui-exec-no-model-download = 此构建无法下载模型
 ui-exec-no-models-dir = 未知模型文件夹
 ui-exec-csv-tsv-cards = CSV 或 TSV 卡片
+ui-exec-engine-not-saved = { $engine }（未保存：{ $error }）
+ui-exec-chosen-in-settings = 在设置中选择

@@ -94,7 +94,7 @@ fn clicking_a_wikilink_opens_the_target_or_says_there_is_none() {
         .form
         .fields
         .iter()
-        .filter(|f| f.label == "Front" || f.label == "Back")
+        .filter(|f| f.label == "ui-modals-front" || f.label == "ui-modals-back")
         .count();
     assert_eq!(
         (e.uid, sides),

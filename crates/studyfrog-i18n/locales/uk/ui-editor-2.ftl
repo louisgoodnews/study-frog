@@ -51,3 +51,12 @@ ui-editor-val-field-tag = тег
 ui-editor-conflict-flush = Файл змінено поза StudyFrog. Спочатку скористайтеся «Перезавантажити з диска» або «Залишити моє».
 ui-editor-learn-need-name = дайте режиму назву
 ui-editor-learn-need-start = граф не має початкового вузла
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } прохід
+   *[other] { $n } проходів
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } елемент
+   *[other] { $n } елементів
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } завершено), досягнуто { $items }.

@@ -7,7 +7,7 @@ use studyfrog_calendar::homework_query::{HOMEWORK_TABS, HomeworkTab, planner_ord
 use studyfrog_core::civil::LocalTime;
 
 use crate::homework_msg::HomeworkMsg;
-use crate::model::ui_language::{label, label_args};
+use crate::model::ui_language::{label, label_count_args};
 use crate::msg::Msg;
 use crate::state::State;
 use crate::theme::palette_of;
@@ -38,11 +38,13 @@ fn summary(state: &State, now: Option<LocalTime>) -> String {
     let filter = tab_filter(ui_state.tab, ui_state.subject);
     let count = planner_order(&state.planner.homework, &filter, now).len();
     let tab = label(lang, tab_key(ui_state.tab));
-    let key = match count {
-        1 => "calendar-homework-summary-one",
-        _ => "calendar-homework-summary-other",
-    };
-    label_args(lang, key, &[("tab", &tab), ("count", &count.to_string())])
+    label_count_args(
+        lang,
+        "calendar-homework-summary",
+        "n",
+        count,
+        &[("tab", &tab)],
+    )
 }
 
 /// The title and the summary of the tab in view, on the gradient panel.

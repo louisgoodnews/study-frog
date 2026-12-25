@@ -51,3 +51,12 @@ ui-editor-val-field-tag = μια ετικέτα
 ui-editor-conflict-flush = Το αρχείο άλλαξε εκτός StudyFrog. Χρησιμοποιήστε πρώτα Επαναφόρτωση από τον δίσκο ή Διατήρηση του δικού μου.
 ui-editor-learn-need-name = δώστε ένα όνομα στη λειτουργία
 ui-editor-learn-need-start = το γράφημα δεν έχει αρχικό κόμβο
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } εκτέλεση
+   *[other] { $n } εκτελέσεις
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } στοιχείο
+   *[other] { $n } στοιχεία
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } ολοκληρώθηκαν), προσεγγίστηκαν { $items }.

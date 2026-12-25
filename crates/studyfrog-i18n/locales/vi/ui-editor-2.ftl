@@ -51,3 +51,12 @@ ui-editor-val-field-tag = một thẻ gắn
 ui-editor-conflict-flush = Tệp đã bị thay đổi bên ngoài StudyFrog. Hãy dùng Tải lại từ đĩa hoặc Giữ bản của tôi trước.
 ui-editor-learn-need-name = hãy đặt tên cho chế độ
 ui-editor-learn-need-start = đồ thị không có nút bắt đầu
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } lần chạy
+   *[other] { $n } lần chạy
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } mục
+   *[other] { $n } mục
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } đã xong), đã đạt { $items }.

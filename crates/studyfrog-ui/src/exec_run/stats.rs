@@ -19,7 +19,7 @@ pub fn achievements(w: &mut Worker, now_ns: i64) -> Msg {
         Some(session) => {
             check_achievements(session, now, local_offset_minutes(now)).map_err(|e| e.to_string())
         }
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Reports(MsgReports::AchievementsChecked(result))
 }
@@ -29,7 +29,7 @@ pub fn format_suggestion(w: &Worker, run: studyfrog_core::uid::Uid) -> Msg {
     let result = match &w.session {
         Some(session) => studyfrog_service::format_suggest_run::run_suggestion(&session.conn, run)
             .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Reports(MsgReports::FormatSuggested(run, result))
 }
@@ -42,7 +42,7 @@ pub fn reports(w: &Worker, now_ns: i64) -> Msg {
         Some(session) => build_reports_local(session, now)
             .map(Box::new)
             .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     match &result {
         Ok(_) => studyfrog_logging::debug!("reports built"),
@@ -69,7 +69,7 @@ pub fn home(w: &Worker, now_ns: i64) -> Msg {
         )
         .map(Box::new)
         .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Home(HomeMsg::Loaded(result))
 }
@@ -93,7 +93,7 @@ pub fn explorer(
         )
         .map(Box::new)
         .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Explorer(crate::explorer_ui::ExplorerMsg::Loaded(result))
 }

@@ -20,3 +20,5 @@ ui-exec-no-model-transport = nie można połączyć się z modelem z tej kompila
 ui-exec-no-model-download = ta kompilacja nie może pobierać modeli
 ui-exec-no-models-dir = nieznany folder na modele
 ui-exec-csv-tsv-cards = Karty CSV lub TSV
+ui-exec-engine-not-saved = { $engine } (niezapisano: { $error })
+ui-exec-chosen-in-settings = wybrane w ustawieniach

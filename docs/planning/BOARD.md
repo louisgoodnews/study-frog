@@ -8,11 +8,11 @@
 
 _None._
 
-## Ready (1)
+## Ready (0)
 
-- [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
+_None._
 
-## In Progress (15)
+## In Progress (16)
 
 - [STORY-0203](issues/stories/STORY-0203-budgets-replaced-by-measured-baselines.md) Provisional budgets replaced by measured baselines on the owner's machine · story · high
 - [STORY-0263](issues/stories/STORY-0263-research-stroke-format-and-recognition.md) Research: stroke format and handwriting recognition options · story · high
@@ -22,6 +22,7 @@ _None._
 - [STORY-0324](issues/stories/STORY-0324-push-to-talk-button-and-transcript.md) Push-to-talk button: record while held, transcribe with the chosen model, show the transcript · story · high
 - [STORY-0325](issues/stories/STORY-0325-sherpa-onnx-runtime-download-and-windows-loading.md) Download the sherpa-onnx runtime in the setup wizard and load its libraries on Windows · story · high
 - [TASK-0373](issues/tasks/TASK-0373-migrate-the-setup-wizard-strings-to-the-catalogue.md) Migrate the first-run setup wizard and the window shell to catalogue keys, with English byte-identical · task · high · blocked by TASK-0370, TASK-0371, TASK-0372
+- [EPIC-067](issues/epics/EPIC-067-performance-benchmarking-and-continuous-improvement.md) Performance benchmarking and continuous improvement · epic · medium
 - [EPIC-089](issues/epics/EPIC-089-cross-platform-build-gate-and-ci.md) Cross-platform build gate and CI: the same checks pass on Windows, macOS and Linux · epic · medium
 - [EPIC-090](issues/epics/EPIC-090-platform-neutral-ipc-and-process-control.md) Platform-neutral control, IPC and process control: sockets, pipes, and child processes on each OS · epic · medium
 - [EPIC-091](issues/epics/EPIC-091-platform-paths-secrets-and-permissions.md) Platform paths, secret files and permissions: the application home, keys and private files on each OS · epic · medium

@@ -9,3 +9,19 @@ calendar-mode-month = Месец
 calendar-mode-week = Седмица
 calendar-mode-day = Ден
 calendar-reviews-past-day = Изберете днешния или по-късен ден.
+calendar-session-must-be-whole-number = Стойността за „{ $what }“ трябва да е цяло число
+calendar-session-field-repeat-interval = Интервал на повторение
+calendar-session-bad-end-date = Крайната дата трябва да изглежда като 2026-12-31
+calendar-session-field-occurrences = Брой повторения
+calendar-session-bad-date = Датата трябва да изглежда като 2026-12-31
+calendar-session-bad-time = Часът трябва да изглежда като 09:30
+calendar-session-field-duration = Продължителност
+calendar-reminder-lead-at-time = В уречения час
+calendar-reminder-lead-15m = 15 минути по-рано
+calendar-reminder-lead-1h = 1 час по-рано
+calendar-reminder-lead-1d = 1 ден по-рано
+calendar-reminder-lead-1w = 1 седмица по-рано
+calendar-homework-summary = { $n ->
+    [one] { $tab }: 1 елемент
+   *[other] { $tab }: { $n } елемента
+}

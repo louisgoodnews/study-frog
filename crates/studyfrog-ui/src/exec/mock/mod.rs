@@ -39,7 +39,7 @@ pub fn run(w: &mut Worker, effect: MockExamEffect, now_ns: i64) -> Msg {
                 w.session.as_mut(),
                 fresh_id_source((now_ns / 1_000_000) as u64),
             ) {
-                (None, _) => Err("no vault is open".to_owned()),
+                (None, _) => Err(crate::view::help::tr("ui-exec-no-vault")),
                 (_, Err(e)) => Err(studyfrog_service::session::describe_service_error(&e)),
                 (Some(s), Ok(_)) => save_exam(
                     s,

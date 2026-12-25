@@ -35,7 +35,14 @@ pub(in super::super) fn details(e: &JobsEditor, i: usize, ui: &mut egui::Ui, out
             }
         }
     });
-    let (secs, access) = (r.timeout_secs.to_string(), format!("{:?}", r.access));
+    let access = tr(match r.access {
+        studyfrog_service::scripting::config::Access::Read => "ui-misc-jobs-access-read",
+        studyfrog_service::scripting::config::Access::Write => "ui-misc-jobs-access-write",
+        studyfrog_service::scripting::config::Access::Destructive => {
+            "ui-misc-jobs-access-destructive"
+        }
+    });
+    let secs = r.timeout_secs.to_string();
     ui.weak(tr_args(
         "ui-misc-jobs-timeout-access",
         &[("secs", &secs), ("access", &access)],

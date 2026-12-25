@@ -51,3 +51,12 @@ ui-editor-val-field-tag = žymė
 ui-editor-conflict-flush = Failas pakeistas už StudyFrog ribų. Pirmiausia naudokite Įkelti iš disko arba Palikti mano.
 ui-editor-learn-need-name = suteikite režimui pavadinimą
 ui-editor-learn-need-start = grafas neturi pradžios mazgo
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } vykdymas
+   *[other] { $n } vykdymai
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } elementas
+   *[other] { $n } elementų
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } baigti), pasiekta { $items }.

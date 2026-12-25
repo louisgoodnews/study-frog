@@ -20,3 +20,5 @@ ui-exec-no-model-transport = इस बिल्ड से मॉडल तक �
 ui-exec-no-model-download = यह बिल्ड मॉडल डाउनलोड नहीं कर सकता
 ui-exec-no-models-dir = मॉडल के लिए कोई फ़ोल्डर ज्ञात नहीं है
 ui-exec-csv-tsv-cards = CSV या TSV कार्ड
+ui-exec-engine-not-saved = { $engine } (सहेजा नहीं गया: { $error })
+ui-exec-chosen-in-settings = सेटिंग्स में चुना गया

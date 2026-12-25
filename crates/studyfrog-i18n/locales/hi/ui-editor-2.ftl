@@ -51,3 +51,12 @@ ui-editor-val-field-tag = एक टैग
 ui-editor-conflict-flush = फ़ाइल StudyFrog के बाहर बदली गई। पहले डिस्क से पुनः लोड करें या मेरा रखें का उपयोग करें।
 ui-editor-learn-need-name = मोड को एक नाम दें
 ui-editor-learn-need-start = ग्राफ़ में कोई आरंभ नोड नहीं है
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } सत्र
+   *[other] { $n } सत्र
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } आइटम
+   *[other] { $n } आइटम
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } पूर्ण), { $items } तक पहुँचा।

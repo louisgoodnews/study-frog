@@ -20,3 +20,5 @@ ui-exec-no-model-transport = לא ניתן להגיע למודל מגרסה זו
 ui-exec-no-model-download = גרסה זו אינה יכולה להוריד מודלים
 ui-exec-no-models-dir = לא ידועה תיקייה למודלים
 ui-exec-csv-tsv-cards = כרטיסיות CSV או TSV
+ui-exec-engine-not-saved = { $engine } (לא נשמר: { $error })
+ui-exec-chosen-in-settings = נבחר בהגדרות

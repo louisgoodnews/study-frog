@@ -20,3 +20,5 @@ ui-exec-no-model-transport = mallia ei tavoiteta tästä käännösversiosta
 ui-exec-no-model-download = tämä käännösversio ei voi ladata malleja
 ui-exec-no-models-dir = mallien kansiota ei tunneta
 ui-exec-csv-tsv-cards = CSV- tai TSV-kortit
+ui-exec-engine-not-saved = { $engine } (ei tallennettu: { $error })
+ui-exec-chosen-in-settings = valittu asetuksissa

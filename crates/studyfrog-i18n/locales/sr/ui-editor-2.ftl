@@ -51,3 +51,12 @@ ui-editor-val-field-tag = ознака
 ui-editor-conflict-flush = Датотека је измењена ван StudyFrog-а. Прво користите Поново учитај са диска или Задржи моје.
 ui-editor-learn-need-name = дајте режиму назив
 ui-editor-learn-need-start = граф нема почетни чвор
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } пролаз
+   *[other] { $n } пролаза
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } ставка
+   *[other] { $n } ставки
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } завршено), достигнуто { $items }.

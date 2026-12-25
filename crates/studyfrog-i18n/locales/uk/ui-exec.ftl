@@ -20,3 +20,5 @@ ui-exec-no-model-transport = модель недоступна з цієї зб�
 ui-exec-no-model-download = ця збірка не може завантажувати моделі
 ui-exec-no-models-dir = тека для моделей невідома
 ui-exec-csv-tsv-cards = Картки CSV або TSV
+ui-exec-engine-not-saved = { $engine } (не збережено: { $error })
+ui-exec-chosen-in-settings = вибрано в налаштуваннях

@@ -22,9 +22,9 @@ pub(in super::super) fn due_fields(
     }
     ui.horizontal_wrapped(|ui| {
         ui.label(l("ui-modals-fields-remind-me"));
-        for (m, text) in REMINDER_CHOICES {
+        for (m, key) in REMINDER_CHOICES {
             let on = f.reminders.contains(&m);
-            if ui.selectable_label(on, text).clicked() {
+            if ui.selectable_label(on, l(key)).clicked() {
                 send(out, ModalMsg::ToggleReminder(m));
             }
         }

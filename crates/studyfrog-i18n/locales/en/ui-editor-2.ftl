@@ -51,3 +51,12 @@ ui-editor-val-field-tag = a tag
 ui-editor-conflict-flush = The file changed outside StudyFrog. Use Reload from disk or Keep mine first.
 ui-editor-learn-need-name = give the mode a name
 ui-editor-learn-need-start = the graph has no start node
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } run
+   *[other] { $n } runs
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } item
+   *[other] { $n } items
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } finished), { $items } reached.

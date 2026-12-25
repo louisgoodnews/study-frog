@@ -9,3 +9,19 @@ calendar-mode-month = Mjesec
 calendar-mode-week = Tjedan
 calendar-mode-day = Dan
 calendar-reviews-past-day = Odaberite današnji ili kasniji dan.
+calendar-session-must-be-whole-number = Vrijednost „{ $what }“ mora biti cijeli broj
+calendar-session-field-repeat-interval = Razmak ponavljanja
+calendar-session-bad-end-date = Datum završetka mora izgledati kao 2026-12-31
+calendar-session-field-occurrences = Broj ponavljanja
+calendar-session-bad-date = Datum mora izgledati kao 2026-12-31
+calendar-session-bad-time = Vrijeme mora izgledati kao 09:30
+calendar-session-field-duration = Trajanje
+calendar-reminder-lead-at-time = U točno vrijeme
+calendar-reminder-lead-15m = 15 minuta prije
+calendar-reminder-lead-1h = 1 sat prije
+calendar-reminder-lead-1d = 1 dan prije
+calendar-reminder-lead-1w = 1 tjedan prije
+calendar-homework-summary = { $n ->
+    [one] { $tab }: 1 stavka
+   *[other] { $tab }: { $n } stavki
+}

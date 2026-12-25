@@ -21,7 +21,10 @@ pub(super) fn import(
 ) -> Result<Box<Imported>, String> {
     let (path, target, policy, with_schedule, csv) = job;
     let (bundle, _, _) = read(path, csv)?;
-    let session = w.session.as_mut().ok_or("no vault is open")?;
+    let session = w
+        .session
+        .as_mut()
+        .ok_or_else(|| crate::view::help::tr("ui-exec-no-vault"))?;
     let ids = fresh_id_source(u64::try_from(now_ns / 1_000_000).unwrap_or(0))
         .map_err(|e| e.to_string())?;
     let done = apply_import(session, &bundle, target, (policy, with_schedule), ids)

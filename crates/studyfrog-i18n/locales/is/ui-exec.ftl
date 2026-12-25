@@ -20,3 +20,5 @@ ui-exec-no-model-transport = ekki næst í líkanið frá þessari útgáfu
 ui-exec-no-model-download = þessi útgáfa getur ekki sótt líkön
 ui-exec-no-models-dir = engin mappa fyrir líkön er þekkt
 ui-exec-csv-tsv-cards = CSV- eða TSV-spjöld
+ui-exec-engine-not-saved = { $engine } (ekki vistað: { $error })
+ui-exec-chosen-in-settings = valið í stillingunum

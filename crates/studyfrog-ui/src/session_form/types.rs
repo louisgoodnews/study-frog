@@ -4,13 +4,13 @@ use studyfrog_calendar::session::EventKind;
 use studyfrog_core::civil::Date;
 use studyfrog_core::uid::Uid;
 
-/// The reminder lead times the forms offer, in minutes before the start.
+/// The reminder lead times the forms offer, in minutes before the start, with their catalogue keys.
 pub const REMINDER_CHOICES: [(u32, &str); 5] = [
-    (0, "At the time"),
-    (15, "15 minutes before"),
-    (60, "1 hour before"),
-    (1440, "1 day before"),
-    (10080, "1 week before"),
+    (0, "calendar-reminder-lead-at-time"),
+    (15, "calendar-reminder-lead-15m"),
+    (60, "calendar-reminder-lead-1h"),
+    (1440, "calendar-reminder-lead-1d"),
+    (10080, "calendar-reminder-lead-1w"),
 ];
 
 /// How the session repeats, without the numbers.

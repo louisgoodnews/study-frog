@@ -51,3 +51,12 @@ ui-editor-val-field-tag = وسم
 ui-editor-conflict-flush = تغيّر الملف خارج StudyFrog. استخدم إعادة التحميل من القرص أو الاحتفاظ بنسختي أولاً.
 ui-editor-learn-need-name = أعطِ الوضع اسمًا
 ui-editor-learn-need-start = الرسم البياني ليس له عقدة بداية
+ui-editor-learn-report-runs = { $n ->
+    [one] جولة واحدة ({ $n })
+   *[other] { $n } جولات
+}
+ui-editor-learn-report-items = { $n ->
+    [one] عنصر واحد ({ $n })
+   *[other] { $n } عناصر
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } مكتملة)، تم الوصول إلى { $items }.

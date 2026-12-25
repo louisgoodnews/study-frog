@@ -9,3 +9,19 @@ calendar-mode-month = Måned
 calendar-mode-week = Uke
 calendar-mode-day = Dag
 calendar-reviews-past-day = Velg i dag eller en senere dag.
+calendar-session-must-be-whole-number = { $what } må være et heltall
+calendar-session-field-repeat-interval = Gjenta-intervall
+calendar-session-bad-end-date = Sluttdatoen må se ut som 2026-12-31
+calendar-session-field-occurrences = Antall forekomster
+calendar-session-bad-date = Datoen må se ut som 2026-12-31
+calendar-session-bad-time = Klokkeslettet må se ut som 09:30
+calendar-session-field-duration = Varigheten
+calendar-reminder-lead-at-time = På tidspunktet
+calendar-reminder-lead-15m = 15 minutter før
+calendar-reminder-lead-1h = 1 time før
+calendar-reminder-lead-1d = 1 dag før
+calendar-reminder-lead-1w = 1 uke før
+calendar-homework-summary = { $n ->
+    [one] { $tab }: 1 element
+   *[other] { $tab }: { $n } elementer
+}

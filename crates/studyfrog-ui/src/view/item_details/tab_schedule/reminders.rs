@@ -16,9 +16,9 @@ pub(super) fn reminders_section(
 ) {
     ui.label(placeholder("ui-items-schedule-remind-me", &[]));
     ui.horizontal_wrapped(|ui| {
-        for (mins, label) in REMINDER_CHOICES {
+        for (mins, key) in REMINDER_CHOICES {
             let active = session.reminders.contains(&mins);
-            if ui.selectable_label(active, label).clicked() {
+            if ui.selectable_label(active, placeholder(key, &[])).clicked() {
                 let mut reminders = session.reminders.clone();
                 if active {
                     reminders.retain(|m| *m != mins);

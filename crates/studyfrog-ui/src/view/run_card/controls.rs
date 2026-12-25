@@ -95,7 +95,12 @@ pub(super) fn score_line(scored: &crate::run_state::Scored, ui: &mut egui::Ui) {
     };
     let verdict = tr(verdict_key);
     let pct = format!("{:.0}", scored.score.value * 100.0);
-    let rating = format!("{:?}", scored.rating);
+    let rating = tr(match scored.rating {
+        Rating::Again => "rating-again",
+        Rating::Hard => "rating-hard",
+        Rating::Good => "rating-good",
+        Rating::Easy => "rating-easy",
+    });
     ui.label(tr_args(
         "ui-misc-score-line",
         &[("pct", &pct), ("verdict", &verdict), ("rating", &rating)],

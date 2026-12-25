@@ -42,7 +42,7 @@ pub(super) fn the_worker_backs_up_a_real_vault_and_restores_it_elsewhere() {
     let Msg::Backup(BackupMsg::Done(Ok(Some(text)))) = &done[0] else {
         panic!("{:?}", done[0])
     };
-    assert!(text.contains("1 files"), "{text}");
+    assert!(text.contains("1 file,"), "{text}");
     let chosen = execute(&mut w, Effect::Backup(EffectBackup::ChooseBackup), now);
     let Msg::Backup(BackupMsg::Chosen(Ok(Some(c)))) = &chosen[0] else {
         panic!("{:?}", chosen[0])

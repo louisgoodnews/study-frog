@@ -20,3 +20,5 @@ ui-exec-no-model-transport = 無法從此組建存取模型
 ui-exec-no-model-download = 此組建無法下載模型
 ui-exec-no-models-dir = 未知模型資料夾
 ui-exec-csv-tsv-cards = CSV 或 TSV 卡片
+ui-exec-engine-not-saved = { $engine }（未儲存：{ $error }）
+ui-exec-chosen-in-settings = 於設定中選擇

@@ -12,7 +12,7 @@ use crate::pdf_ui::ink_types::InkMsg;
 pub fn load(w: &Worker, rel: &str) -> Msg {
     let result = match &w.session {
         Some(s) => load_ink(s, rel).map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Pdf(PdfMsg::Ink(InkMsg::Loaded(rel.to_owned(), result)))
 }
@@ -52,7 +52,7 @@ pub fn save_review(
             })
             .map(|(info, made)| Box::new((info, made.path)))
             .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Pdf(PdfMsg::Review(
         crate::pdf_ui::review_types::ReviewMsg::Saved(result),
@@ -63,7 +63,7 @@ pub fn save_review(
 pub fn save(w: &Worker, rel: &str, strokes: &[Stroke], pages: usize) -> Msg {
     let result = match &w.session {
         Some(s) => save_ink(s, rel, strokes, pages).map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Pdf(PdfMsg::Ink(InkMsg::Saved(result)))
 }

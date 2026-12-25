@@ -42,7 +42,7 @@ pub(in crate::console_link) fn script(link: &ConsoleLink, words: &[String]) {
             match crate::script_runner::run_named(r, what, args) {
                 Ok(job) => say(
                     link,
-                    &format!("started {job}; its output follows when it ends"),
+                    &crate::view::help::tr_args("ui-misc-console-script-started", &[("job", &job)]),
                 ),
                 Err(e) => say(link, &json!({"ok": false, "error": e}).to_string()),
             }

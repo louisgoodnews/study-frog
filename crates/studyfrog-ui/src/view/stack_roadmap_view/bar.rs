@@ -1,7 +1,7 @@
 //! The zoom bar and row description helper for the stack roadmap tab.
 use eframe::egui;
 use studyfrog_core::civil::{date_from_days, format_date};
-use studyfrog_core::status::status_label;
+use studyfrog_core::status::Status;
 
 use crate::library_ui::LibraryMsg;
 use crate::model::ui_language::{LangState, label, label_args};
@@ -18,6 +18,14 @@ pub(super) fn describe(lang: &LangState, r: &RoadRow) -> String {
         "ui-items-roadmap-kind-item"
     };
     let kind = label(lang, kind_key);
+    let status_key = match r.status {
+        Status::New => "ui-items-status-new",
+        Status::Learning => "ui-items-status-learning",
+        Status::Reviewing => "ui-items-status-reviewing",
+        Status::Done => "ui-items-status-done",
+        Status::Paused => "ui-items-status-paused",
+    };
+    let status = label(lang, status_key);
     let (a, b) = (
         format_date(date_from_days(r.start)),
         format_date(date_from_days(r.end)),
@@ -28,7 +36,7 @@ pub(super) fn describe(lang: &LangState, r: &RoadRow) -> String {
         &[
             ("kind", &kind),
             ("title", &r.title),
-            ("status", status_label(r.status)),
+            ("status", &status),
             ("from", &a),
             ("to", &b),
         ],

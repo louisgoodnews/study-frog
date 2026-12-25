@@ -22,7 +22,10 @@ pub(super) fn perform(
     now_ms: i64,
 ) -> (Option<Uid>, Result<(), String>) {
     let Some(vault) = w.session.as_ref() else {
-        return (None, Err("Open a vault first.".to_owned()));
+        return (
+            None,
+            Err(crate::view::help::tr("ui-agent-classroom-saved-need-vault")),
+        );
     };
     match effect {
         ClassroomEffect::Saved(_) => (

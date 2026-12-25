@@ -114,7 +114,7 @@ const MAX_CANDIDATES: usize = 40;
 /// The cards of the stack (or the inbox) that a memory game can use.
 pub fn memory_deck(w: &Worker, folder: Option<String>) -> Msg {
     let result = match &w.session {
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
         Some(s) => read_cards(s, folder.as_deref()),
     };
     Msg::Memory(MemoryMsg::Loaded(result))

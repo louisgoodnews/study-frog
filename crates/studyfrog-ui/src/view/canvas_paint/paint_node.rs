@@ -30,12 +30,11 @@ pub fn paint_node(
         return;
     }
 
-    let kind_label = match node.kind {
-        CanvasNodeKind::Item => "CARD",
-        CanvasNodeKind::Card => "CARD",
-        CanvasNodeKind::Note => "NOTE",
-        CanvasNodeKind::Text => "TEXT",
-    };
+    let kind_label = crate::view::help::tr(match node.kind {
+        CanvasNodeKind::Item | CanvasNodeKind::Card => "ui-misc-canvas-badge-card",
+        CanvasNodeKind::Note => "ui-misc-canvas-badge-note",
+        CanvasNodeKind::Text => "ui-misc-canvas-badge-text",
+    });
     let kind_color = match node.kind {
         CanvasNodeKind::Item | CanvasNodeKind::Card => p.success,
         CanvasNodeKind::Note => p.alt,
@@ -48,7 +47,7 @@ pub fn paint_node(
         .unwrap_or_else(|| node.item_id.as_deref().unwrap_or(&node.id));
 
     let badge_font = FontId::proportional((9.0 * tx.zoom as f32).clamp(8.0, 11.0));
-    let badge_galley = painter.layout_no_wrap(kind_label.to_string(), badge_font, kind_color);
+    let badge_galley = painter.layout_no_wrap(kind_label, badge_font, kind_color);
     painter.galley(Pos2::new(sx + 8.0, sy + 6.0), badge_galley, kind_color);
 
     if sh > 35.0 {

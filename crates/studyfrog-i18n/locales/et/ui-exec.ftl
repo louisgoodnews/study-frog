@@ -20,3 +20,5 @@ ui-exec-no-model-transport = mudel pole sellest järgust kättesaadav
 ui-exec-no-model-download = see järk ei saa mudeleid alla laadida
 ui-exec-no-models-dir = mudelite kaust pole teada
 ui-exec-csv-tsv-cards = CSV- või TSV-kaardid
+ui-exec-engine-not-saved = { $engine } (salvestamata: { $error })
+ui-exec-chosen-in-settings = valitud seadetes

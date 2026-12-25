@@ -9,3 +9,19 @@ calendar-mode-month = ماه
 calendar-mode-week = هفته
 calendar-mode-day = روز
 calendar-reviews-past-day = امروز یا روزی پس از آن را انتخاب کنید.
+calendar-session-must-be-whole-number = { $what } باید یک عدد صحیح باشد
+calendar-session-field-repeat-interval = فاصله تکرار
+calendar-session-bad-end-date = تاریخ پایان باید شبیه 2026-12-31 باشد
+calendar-session-field-occurrences = تعداد دفعات تکرار
+calendar-session-bad-date = تاریخ باید شبیه 2026-12-31 باشد
+calendar-session-bad-time = زمان باید شبیه 09:30 باشد
+calendar-session-field-duration = مدت
+calendar-reminder-lead-at-time = در همان زمان
+calendar-reminder-lead-15m = 15 دقیقه پیش از آن
+calendar-reminder-lead-1h = 1 ساعت پیش از آن
+calendar-reminder-lead-1d = 1 روز پیش از آن
+calendar-reminder-lead-1w = 1 هفته پیش از آن
+calendar-homework-summary = { $n ->
+    [one] { $tab }: 1 مورد
+   *[other] { $tab }: { $n } مورد
+}

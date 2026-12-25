@@ -20,3 +20,5 @@ ui-exec-no-model-transport = لا يمكن الوصول إلى النموذج م
 ui-exec-no-model-download = لا يمكن لهذا الإصدار تنزيل النماذج
 ui-exec-no-models-dir = لا يوجد مجلد معروف للنماذج
 ui-exec-csv-tsv-cards = بطاقات CSV أو TSV
+ui-exec-engine-not-saved = { $engine } (لم يُحفظ: { $error })
+ui-exec-chosen-in-settings = مختار في الإعدادات

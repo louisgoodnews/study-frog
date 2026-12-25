@@ -9,3 +9,19 @@ calendar-mode-month = Kuukausi
 calendar-mode-week = Viikko
 calendar-mode-day = Päivä
 calendar-reviews-past-day = Valitse tämä päivä tai myöhempi päivä.
+calendar-session-must-be-whole-number = Kentän „{ $what }“ täytyy olla kokonaisluku
+calendar-session-field-repeat-interval = Toistoväli
+calendar-session-bad-end-date = Päättymispäivän täytyy näyttää tältä: 2026-12-31
+calendar-session-field-occurrences = Toistojen määrä
+calendar-session-bad-date = Päivämäärän täytyy näyttää tältä: 2026-12-31
+calendar-session-bad-time = Kellonajan täytyy näyttää tältä: 09:30
+calendar-session-field-duration = Kesto
+calendar-reminder-lead-at-time = Samaan aikaan
+calendar-reminder-lead-15m = 15 minuuttia ennen
+calendar-reminder-lead-1h = 1 tunti ennen
+calendar-reminder-lead-1d = 1 päivä ennen
+calendar-reminder-lead-1w = 1 viikko ennen
+calendar-homework-summary = { $n ->
+    [one] { $tab }: 1 kohde
+   *[other] { $tab }: { $n } kohdetta
+}

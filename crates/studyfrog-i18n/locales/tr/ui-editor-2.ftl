@@ -51,3 +51,12 @@ ui-editor-val-field-tag = bir etiket
 ui-editor-conflict-flush = Dosya StudyFrog dışında değiştirildi. Önce Diskten yeniden yükle veya Benimkini koru seçeneğini kullanın.
 ui-editor-learn-need-name = kipe bir ad verin
 ui-editor-learn-need-start = grafta başlangıç düğümü yok
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } çalıştırma
+   *[other] { $n } çalıştırma
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } öğe
+   *[other] { $n } öğe
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } tamamlandı), { $items } ulaşıldı.

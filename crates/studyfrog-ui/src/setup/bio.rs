@@ -93,7 +93,9 @@ pub fn apply(state: &mut State, msg: BioMsg) -> Vec<Effect> {
             label,
         })],
         BioMsg::Recorded(Ok(_)) => {
-            notice(state, "Bio event recorded.", NoticeKind::Info);
+            let msg =
+                crate::model::ui_language::label(&state.lang, "games-bio-recorded").into_owned();
+            notice(state, msg, NoticeKind::Info);
             vec![Effect::Browse(EffectBrowse::LoadBio)]
         }
         BioMsg::Recorded(Err(e)) => {
@@ -102,7 +104,9 @@ pub fn apply(state: &mut State, msg: BioMsg) -> Vec<Effect> {
         }
         BioMsg::Delete(uid) => vec![Effect::Browse(EffectBrowse::DeleteBio(uid))],
         BioMsg::Deleted(Ok(_)) => {
-            notice(state, "Bio event removed.", NoticeKind::Info);
+            let msg =
+                crate::model::ui_language::label(&state.lang, "games-bio-removed").into_owned();
+            notice(state, msg, NoticeKind::Info);
             vec![Effect::Browse(EffectBrowse::LoadBio)]
         }
         BioMsg::Deleted(Err(e)) => {

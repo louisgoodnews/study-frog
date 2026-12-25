@@ -19,3 +19,5 @@ ui-exec-no-model-transport = the model cannot be reached from this build
 ui-exec-no-model-download = this build cannot download models
 ui-exec-no-models-dir = no folder for models is known
 ui-exec-csv-tsv-cards = CSV or TSV cards
+ui-exec-engine-not-saved = { $engine } (not saved: { $error })
+ui-exec-chosen-in-settings = chosen in the settings

@@ -94,5 +94,9 @@ pub const PROMPT_FILE: &[KeyEntry] = &[
         "common",
     ),
     entry("prompt-file-exported", "Exported { $name }.md.", "common"),
-    entry("prompt-file-export-cancelled", "Export cancelled.", "common"),
+    entry(
+        "prompt-file-export-cancelled",
+        "Export cancelled.",
+        "common",
+    ),
 ];

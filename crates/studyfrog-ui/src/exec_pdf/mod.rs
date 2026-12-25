@@ -49,7 +49,7 @@ pub fn run(w: &mut Worker, effect: PdfEffect, now_ns: i64) -> Msg {
             Msg::Pdf(PdfMsg::Extract(ExtractMsg::PicturesSaved(
                 w.session
                     .as_ref()
-                    .ok_or("no vault is open".to_owned())
+                    .ok_or_else(|| crate::view::help::tr("ui-exec-no-vault"))
                     .and_then(|s| save_page_pictures(s, &path, page).map_err(|e| e.to_string())),
             )))
         }
@@ -57,7 +57,7 @@ pub fn run(w: &mut Worker, effect: PdfEffect, now_ns: i64) -> Msg {
             Msg::Pdf(PdfMsg::Extract(ExtractMsg::SnapshotSaved(
                 w.session
                     .as_ref()
-                    .ok_or("no vault is open".to_owned())
+                    .ok_or_else(|| crate::view::help::tr("ui-exec-no-vault"))
                     .and_then(|s| {
                         save_page_region(s, &path, page, rect).map_err(|e| e.to_string())
                     }),
@@ -81,13 +81,13 @@ pub fn run(w: &mut Worker, effect: PdfEffect, now_ns: i64) -> Msg {
         PdfEffect::SaveCopy(req) => Msg::Pdf(PdfMsg::Arrange(ArrangeMsg::Saved(
             w.session
                 .as_ref()
-                .ok_or("no vault is open".to_owned())
+                .ok_or_else(|| crate::view::help::tr("ui-exec-no-vault"))
                 .and_then(|s| save_pdf_copy(s, &req).map_err(|e| e.to_string())),
         ))),
         PdfEffect::Split { path, ranges } => Msg::Pdf(PdfMsg::Arrange(ArrangeMsg::Splitted(
             w.session
                 .as_ref()
-                .ok_or("no vault is open".to_owned())
+                .ok_or_else(|| crate::view::help::tr("ui-exec-no-vault"))
                 .and_then(|s| split_pdf(s, &path, &ranges).map_err(|e| e.to_string())),
         ))),
         PdfEffect::LoadMarks(path) => load_marks_msg(w, &path),

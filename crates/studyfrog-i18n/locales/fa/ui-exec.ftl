@@ -20,3 +20,5 @@ ui-exec-no-model-transport = از این ساخت نمی‌توان به مدل 
 ui-exec-no-model-download = این ساخت نمی‌تواند مدل‌ها را بارگیری کند
 ui-exec-no-models-dir = هیچ پوشه‌ای برای مدل‌ها شناخته‌شده نیست
 ui-exec-csv-tsv-cards = کارت‌های CSV یا TSV
+ui-exec-engine-not-saved = { $engine } (ذخیره نشد: { $error })
+ui-exec-chosen-in-settings = انتخاب‌شده در تنظیمات

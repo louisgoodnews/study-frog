@@ -20,3 +20,5 @@ ui-exec-no-model-transport = model iz te gradnje ni dosegljiv
 ui-exec-no-model-download = ta gradnja ne more prenašati modelov
 ui-exec-no-models-dir = nobena mapa za modele ni znana
 ui-exec-csv-tsv-cards = Kartice CSV ali TSV
+ui-exec-engine-not-saved = { $engine } (ni shranjeno: { $error })
+ui-exec-chosen-in-settings = izbrano v nastavitvah

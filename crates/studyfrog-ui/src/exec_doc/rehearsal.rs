@@ -12,7 +12,7 @@ use crate::msg::Msg;
 pub fn load_rehearsal_doc_msg(w: &Worker, uid: Uid) -> Msg {
     let res = match &w.session {
         Some(s) => load_document(s, uid).map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::RehearsalEdit(crate::rehearsal_edit::RehearsalEditMsg::Loaded(
         uid,
@@ -33,7 +33,7 @@ pub fn save_rehearsal_doc_msg(
         Some(s) => save_document(s, path, doc, hash, UnixMs(now_ns / 1_000_000))
             .map(|_| uid)
             .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::RehearsalEdit(crate::rehearsal_edit::RehearsalEditMsg::Saved(res))
 }
@@ -51,7 +51,7 @@ pub fn append_rehearsal_comment_msg(
                 .map(|_| uid)
                 .map_err(|e| e.to_string())
         }
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::RehearsalEdit(crate::rehearsal_edit::RehearsalEditMsg::Saved(res))
 }

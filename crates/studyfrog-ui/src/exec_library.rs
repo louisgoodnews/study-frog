@@ -19,7 +19,9 @@ fn msg(m: BulkMsg) -> Msg {
 pub fn run(w: &mut Worker, effect: LibraryEffect, now_ns: i64) -> Msg {
     let now = UnixMs(now_ns / 1_000_000);
     let Some(s) = w.session.as_mut() else {
-        return msg(BulkMsg::FiltersLoaded(Err("no vault is open".to_owned())));
+        return msg(BulkMsg::FiltersLoaded(Err(crate::view::help::tr(
+            "ui-exec-no-vault",
+        ))));
     };
     match effect {
         LibraryEffect::Recall(e) => crate::exec_recall::run(s, e, now_ns),
@@ -90,7 +92,7 @@ pub fn run(w: &mut Worker, effect: LibraryEffect, now_ns: i64) -> Msg {
 /// Write the calibrated-start switch into the vault's settings file and return the refreshed vault.
 pub fn set_calibrated_start(w: &mut Worker, on: bool) -> Msg {
     let done = match w.session.as_mut() {
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
         Some(s) => studyfrog_service::srs_setting::apply_calibrated_start(s, on)
             .map(Box::new)
             .map_err(|e| studyfrog_service::session::describe_service_error(&e)),
@@ -105,7 +107,7 @@ pub fn set_presentation(
     p: studyfrog_core::presentation::Presentation,
 ) -> Msg {
     let done = match w.session.as_mut() {
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
         Some(s) => studyfrog_service::stack_presentation::set_presentation(s, folder, p)
             .map(Box::new)
             .map_err(|e| studyfrog_service::session::describe_service_error(&e)),
@@ -118,7 +120,7 @@ pub fn set_presentation(
 /// Turn a deck's format comparison on or off in its `_stack.toml` and return the refreshed vault.
 pub fn set_format_comparison(w: &mut Worker, folder: &str, on: bool) -> Msg {
     let done = match w.session.as_mut() {
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
         Some(s) => studyfrog_service::format_compare::set_format_comparison(s, folder, on)
             .map(Box::new)
             .map_err(|e| studyfrog_service::session::describe_service_error(&e)),
@@ -131,7 +133,7 @@ pub fn set_format_comparison(w: &mut Worker, folder: &str, on: bool) -> Msg {
 /// Read the case studies of a stack for the case-study view.
 pub fn load_cases(w: &mut Worker, folder: Option<String>) -> Msg {
     let done = match w.session.as_ref() {
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
         Some(s) => studyfrog_service::case_items::load_case_studies(s, folder.as_deref())
             .map_err(|e| studyfrog_service::session::describe_service_error(&e)),
     };

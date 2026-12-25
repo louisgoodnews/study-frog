@@ -51,3 +51,12 @@ ui-editor-val-field-tag = oznaka
 ui-editor-conflict-flush = Datoteka je bila spremenjena zunaj programa StudyFrog. Najprej uporabite Znova naloži z diska ali Obdrži moje.
 ui-editor-learn-need-name = poimenujte način
 ui-editor-learn-need-start = graf nima začetnega vozlišča
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } zagon
+   *[other] { $n } zagonov
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } element
+   *[other] { $n } elementov
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } končanih), doseženih { $items }.

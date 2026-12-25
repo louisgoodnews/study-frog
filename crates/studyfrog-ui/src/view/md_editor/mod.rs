@@ -25,7 +25,7 @@ use toolbar::{set_selection, toolbar};
 /// Keep long-form note bodies to the reading measure (STORY-0114), while card/question editors fill
 /// their enclosing card width cleanly (BUG-0059).
 fn column_width(ui: &egui::Ui, name: &str) -> f32 {
-    if name == "Body" {
+    if name == "Body" || name == crate::view::help::tr("ui-modals-body") {
         typo::measure(ui).min(ui.available_width())
     } else {
         ui.available_width().max(120.0)

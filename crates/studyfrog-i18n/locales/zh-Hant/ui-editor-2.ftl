@@ -51,3 +51,12 @@ ui-editor-val-field-tag = 標籤
 ui-editor-conflict-flush = 檔案已在 StudyFrog 外部被修改。請先使用「從磁碟重新載入」或「保留我的版本」。
 ui-editor-learn-need-name = 請為模式命名
 ui-editor-learn-need-start = 圖譜沒有起始節點
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } 次執行
+   *[other] { $n } 次執行
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } 個項目
+   *[other] { $n } 個項目
+}
+ui-editor-learn-report-counts = { $runs }（{ $finished } 次完成），已觸及 { $items }。

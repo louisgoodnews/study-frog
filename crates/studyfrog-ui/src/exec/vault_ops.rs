@@ -35,9 +35,9 @@ pub(super) fn open(w: &mut Worker, path: &str) -> Msg {
 /// Count the items a run would contain. Daily limits count from the start of the local day.
 pub(super) fn preview(w: &Worker, plan: RunPlan, mode: RunMode, now_ns: i64) -> Msg {
     let Some(session) = &w.session else {
-        return Msg::Rehearsal(MsgRehearsal::PreviewReady(Err(
-            "no vault is open".to_owned()
-        )));
+        return Msg::Rehearsal(MsgRehearsal::PreviewReady(Err(crate::view::help::tr(
+            "ui-exec-no-vault",
+        ))));
     };
     let now_ms = now_ns / 1_000_000;
     let day = local_day_window(UnixMs(now_ms));

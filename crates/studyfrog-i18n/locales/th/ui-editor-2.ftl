@@ -51,3 +51,12 @@ ui-editor-val-field-tag = แท็ก
 ui-editor-conflict-flush = ไฟล์ถูกเปลี่ยนแปลงภายนอก StudyFrog ใช้โหลดใหม่จากดิสก์หรือเก็บของฉันไว้ก่อน
 ui-editor-learn-need-name = ตั้งชื่อให้โหมด
 ui-editor-learn-need-start = กราฟไม่มีโหนดเริ่มต้น
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } รอบ
+   *[other] { $n } รอบ
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } รายการ
+   *[other] { $n } รายการ
+}
+ui-editor-learn-report-counts = { $runs } (เสร็จ { $finished }), ถึง { $items }

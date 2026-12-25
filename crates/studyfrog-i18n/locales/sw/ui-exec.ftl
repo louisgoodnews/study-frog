@@ -20,3 +20,5 @@ ui-exec-no-model-transport = muundo hauwezi kufikiwa kutoka toleo hili
 ui-exec-no-model-download = toleo hili haliwezi kupakua miundo
 ui-exec-no-models-dir = hakuna folda ya miundo inayojulikana
 ui-exec-csv-tsv-cards = Kadi za CSV au TSV
+ui-exec-engine-not-saved = { $engine } (haijahifadhiwa: { $error })
+ui-exec-chosen-in-settings = imechaguliwa katika mipangilio

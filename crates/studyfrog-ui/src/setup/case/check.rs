@@ -39,9 +39,10 @@ pub(super) fn submit(state: &mut State) -> Vec<Effect> {
         }
         Some(p) if !is_local(&p) => {
             let note =
-                "Only a local model checks the justification, so the keyword check is shown.";
+                crate::model::ui_language::label(&state.lang, "games-case-only-local-checks")
+                    .into_owned();
             let cs = CaseUi {
-                note: Some(note.to_owned()),
+                note: Some(note),
                 ..base
             };
             with_case(state, Some(cs));
@@ -91,7 +92,7 @@ pub(super) fn model_replied(cs: CaseUi, result: Result<String, String>) -> CaseU
     };
     let rubric = case.rubric_criteria.clone();
     let outcome = result.and_then(|text| {
-        let json = json_span(&text).ok_or_else(|| "the reply had no JSON object".to_owned())?;
+        let json = json_span(&text).ok_or_else(|| crate::view::help::tr("games-case-no-json"))?;
         parse_model_report(json, &rubric)
     });
     match outcome {
@@ -104,8 +105,9 @@ pub(super) fn model_replied(cs: CaseUi, result: Result<String, String>) -> CaseU
         },
         Err(e) => CaseUi {
             pending: false,
-            note: Some(format!(
-                "The local model could not check it ({e}); the keyword check is shown."
+            note: Some(crate::view::help::tr_args(
+                "games-case-local-check-failed",
+                &[("error", &e)],
             )),
             ..cs
         },

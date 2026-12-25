@@ -20,3 +20,5 @@ ui-exec-no-model-transport = a modell nem érhető el ebből a fordításból
 ui-exec-no-model-download = ez a fordítás nem tud modelleket letölteni
 ui-exec-no-models-dir = nem ismert mappa a modellek számára
 ui-exec-csv-tsv-cards = CSV vagy TSV kártyák
+ui-exec-engine-not-saved = { $engine } (nincs mentve: { $error })
+ui-exec-chosen-in-settings = a beállításokban kiválasztva

@@ -20,3 +20,5 @@ ui-exec-no-model-transport = modele bu derlemeden ulaşılamıyor
 ui-exec-no-model-download = bu derleme modelleri indiremiyor
 ui-exec-no-models-dir = modeller için bilinen bir klasör yok
 ui-exec-csv-tsv-cards = CSV veya TSV kartları
+ui-exec-engine-not-saved = { $engine } (kaydedilmedi: { $error })
+ui-exec-chosen-in-settings = ayarlarda seçildi

@@ -20,3 +20,5 @@ ui-exec-no-model-transport = no es pot arribar al model des d'aquesta compilaci�
 ui-exec-no-model-download = aquesta compilació no pot baixar models
 ui-exec-no-models-dir = no es coneix cap carpeta per als models
 ui-exec-csv-tsv-cards = Targetes CSV o TSV
+ui-exec-engine-not-saved = { $engine } (no desat: { $error })
+ui-exec-chosen-in-settings = triat a la configuració

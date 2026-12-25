@@ -51,3 +51,12 @@ ui-editor-val-field-tag = birka
 ui-editor-conflict-flush = Fails tika mainīts ārpus StudyFrog. Vispirms izmantojiet Pārlādēt no diska vai Paturēt manu.
 ui-editor-learn-need-name = dodiet režīmam nosaukumu
 ui-editor-learn-need-start = grafam nav sākuma mezgla
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } palaišana
+   *[other] { $n } palaišanas
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } vienums
+   *[other] { $n } vienumi
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } pabeigtas), sasniegti { $items }.

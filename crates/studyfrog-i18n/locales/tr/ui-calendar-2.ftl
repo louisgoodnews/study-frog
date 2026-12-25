@@ -9,3 +9,19 @@ calendar-mode-month = Ay
 calendar-mode-week = Hafta
 calendar-mode-day = Gün
 calendar-reviews-past-day = Bugünü veya daha sonraki bir günü seçin.
+calendar-session-must-be-whole-number = { $what } bir tam sayı olmalıdır
+calendar-session-field-repeat-interval = Tekrar aralığı
+calendar-session-bad-end-date = Bitiş tarihi 2026-12-31 gibi görünmelidir
+calendar-session-field-occurrences = Tekrar sayısı
+calendar-session-bad-date = Tarih 2026-12-31 gibi görünmelidir
+calendar-session-bad-time = Saat 09:30 gibi görünmelidir
+calendar-session-field-duration = Süre
+calendar-reminder-lead-at-time = Tam zamanında
+calendar-reminder-lead-15m = 15 dakika önce
+calendar-reminder-lead-1h = 1 saat önce
+calendar-reminder-lead-1d = 1 gün önce
+calendar-reminder-lead-1w = 1 hafta önce
+calendar-homework-summary = { $n ->
+    [one] { $tab }: 1 öğe
+   *[other] { $tab }: { $n } öğe
+}

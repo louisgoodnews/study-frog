@@ -51,3 +51,12 @@ ui-editor-val-field-tag = merki
 ui-editor-conflict-flush = Skráin breyttist utan StudyFrog. Notaðu fyrst Endurhlaða af diski eða Halda mínu.
 ui-editor-learn-need-name = gefðu haminum nafn
 ui-editor-learn-need-start = grafið hefur engan upphafshnút
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } keyrsla
+   *[other] { $n } keyrslur
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } atriði
+   *[other] { $n } atriði
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } lokið), { $items } náð.

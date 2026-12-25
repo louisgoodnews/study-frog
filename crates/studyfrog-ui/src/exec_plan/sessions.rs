@@ -10,8 +10,8 @@ use studyfrog_service::planning::{
 use studyfrog_service::session::{ServiceError, VaultSession};
 use studyfrog_service::timezone::local_offset_minutes;
 
+use super::ids;
 use super::timetable::read_timetable;
-use super::{NO_VAULT, ids};
 use crate::exec::Worker;
 use crate::msg::Msg;
 use crate::planner::PlanMsg;
@@ -29,7 +29,7 @@ fn run_sessions(
 ) -> Msg {
     let result = match &mut w.session {
         Some(s) => f(s).map_err(|e| e.to_string()),
-        None => Err(NO_VAULT.to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Plan(PlanMsg::Changed(result))
 }
@@ -38,7 +38,9 @@ fn run_sessions(
 /// view here too, so its lectures show after a restart without a save (BUG-0044).
 pub fn load_sessions(w: &mut Worker, now_ns: i64) -> Vec<Msg> {
     let Some(s) = &w.session else {
-        return vec![Msg::Plan(PlanMsg::Loaded(Err(NO_VAULT.to_owned())))];
+        return vec![Msg::Plan(PlanMsg::Loaded(Err(crate::view::help::tr(
+            "ui-exec-no-vault",
+        ))))];
     };
     let d = today(now_ns);
     let timetable = read_timetable(s);

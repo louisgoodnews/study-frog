@@ -20,3 +20,5 @@ ui-exec-no-model-transport = modellen kan ikke nås fra dette bygget
 ui-exec-no-model-download = dette bygget kan ikke laste ned modeller
 ui-exec-no-models-dir = ingen mappe for modeller er kjent
 ui-exec-csv-tsv-cards = CSV- eller TSV-kort
+ui-exec-engine-not-saved = { $engine } (ikke lagret: { $error })
+ui-exec-chosen-in-settings = valgt i innstillingene

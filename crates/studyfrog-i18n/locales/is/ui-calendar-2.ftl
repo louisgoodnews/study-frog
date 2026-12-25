@@ -9,3 +9,19 @@ calendar-mode-month = Mánuður
 calendar-mode-week = Vika
 calendar-mode-day = Dagur
 calendar-reviews-past-day = Veldu daginn í dag eða síðari dag.
+calendar-session-must-be-whole-number = { $what } verður að vera heiltala
+calendar-session-field-repeat-interval = Endurtekningarbil
+calendar-session-bad-end-date = Lokadagsetningin verður að líta út eins og 2026-12-31
+calendar-session-field-occurrences = Fjöldi tilvika
+calendar-session-bad-date = Dagsetningin verður að líta út eins og 2026-12-31
+calendar-session-bad-time = Tíminn verður að líta út eins og 09:30
+calendar-session-field-duration = Lengdin
+calendar-reminder-lead-at-time = Á réttum tíma
+calendar-reminder-lead-15m = 15 mínútum áður
+calendar-reminder-lead-1h = 1 klukkustund áður
+calendar-reminder-lead-1d = 1 degi áður
+calendar-reminder-lead-1w = 1 viku áður
+calendar-homework-summary = { $n ->
+    [one] { $tab }: 1 atriði
+   *[other] { $tab }: { $n } atriði
+}

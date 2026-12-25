@@ -20,3 +20,5 @@ ui-exec-no-model-transport = модел није доступан из ове в
 ui-exec-no-model-download = ова верзија не може да преузима моделе
 ui-exec-no-models-dir = није позната ниједна фасцикла за моделе
 ui-exec-csv-tsv-cards = CSV или TSV картице
+ui-exec-engine-not-saved = { $engine } (није сачувано: { $error })
+ui-exec-chosen-in-settings = изабрано у подешавањима

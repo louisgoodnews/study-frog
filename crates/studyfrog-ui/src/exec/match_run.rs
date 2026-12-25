@@ -48,7 +48,7 @@ pub(super) fn run_match(w: &Worker, effect: crate::match_ui::MatchEffect, now_ns
         crate::match_ui::MatchEffect::RecordRound { round, started_ms } => {
             let res = match &w.session {
                 Some(session) => record_match_round(session, &round, started_ms, now),
-                None => Err("no vault is open".to_owned()),
+                None => Err(crate::view::help::tr("ui-exec-no-vault")),
             };
             Msg::Match(crate::match_ui::MatchMsg::RoundRecorded(res))
         }

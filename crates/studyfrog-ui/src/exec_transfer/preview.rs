@@ -15,7 +15,10 @@ pub(super) fn preview(
     path: &str,
     (target, csv): (Option<&str>, &CsvOptions),
 ) -> Result<Box<Preview>, String> {
-    let session = w.session.as_ref().ok_or("no vault is open")?;
+    let session = w
+        .session
+        .as_ref()
+        .ok_or_else(|| crate::view::help::tr("ui-exec-no-vault"))?;
     let (bundle, adapter, csv) = read(path, csv)?;
     let plan = plan_import(session, &bundle, target).map_err(|e| e.to_string())?;
     Ok(Box::new(Preview {

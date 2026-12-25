@@ -9,3 +9,19 @@ calendar-mode-month = חודש
 calendar-mode-week = שבוע
 calendar-mode-day = יום
 calendar-reviews-past-day = בחרו היום או יום מאוחר יותר.
+calendar-session-must-be-whole-number = הערך של { $what } חייב להיות מספר שלם
+calendar-session-field-repeat-interval = מרווח חזרה
+calendar-session-bad-end-date = תאריך הסיום חייב להיראות כמו 2026-12-31
+calendar-session-field-occurrences = מספר החזרות
+calendar-session-bad-date = התאריך חייב להיראות כמו 2026-12-31
+calendar-session-bad-time = השעה חייבת להיראות כמו 09:30
+calendar-session-field-duration = המשך
+calendar-reminder-lead-at-time = במועד עצמו
+calendar-reminder-lead-15m = 15 דקות לפני
+calendar-reminder-lead-1h = שעה אחת לפני
+calendar-reminder-lead-1d = יום אחד לפני
+calendar-reminder-lead-1w = שבוע אחד לפני
+calendar-homework-summary = { $n ->
+    [one] { $tab }: פריט אחד
+   *[other] { $tab }: { $n } פריטים
+}

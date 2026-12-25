@@ -51,3 +51,12 @@ ui-editor-val-field-tag = tag
 ui-editor-conflict-flush = Plik został zmieniony poza StudyFrog. Użyj najpierw Wczytaj ponownie z dysku lub Zachowaj moją wersję.
 ui-editor-learn-need-name = nadaj trybowi nazwę
 ui-editor-learn-need-start = graf nie ma węzła startowego
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } sesja
+   *[other] { $n } sesji
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } element
+   *[other] { $n } elementów
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } ukończonych), osiągnięto { $items }.

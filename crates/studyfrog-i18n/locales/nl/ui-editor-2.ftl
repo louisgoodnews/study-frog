@@ -51,3 +51,12 @@ ui-editor-val-field-tag = een label
 ui-editor-conflict-flush = Het bestand is buiten StudyFrog gewijzigd. Gebruik eerst Opnieuw laden vanaf schijf of Mijn versie behouden.
 ui-editor-learn-need-name = geef de modus een naam
 ui-editor-learn-need-start = de graaf heeft geen startknooppunt
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } ronde
+   *[other] { $n } rondes
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } item
+   *[other] { $n } items
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } voltooid), { $items } bereikt.

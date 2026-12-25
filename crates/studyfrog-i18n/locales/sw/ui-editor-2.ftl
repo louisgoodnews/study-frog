@@ -51,3 +51,12 @@ ui-editor-val-field-tag = lebo
 ui-editor-conflict-flush = Faili ilibadilika nje ya StudyFrog. Tumia Pakia tena kutoka diski au Weka changu kwanza.
 ui-editor-learn-need-name = ipa hali jina
 ui-editor-learn-need-start = grafu haina fundo la kuanzia
+ui-editor-learn-report-runs = { $n ->
+    [one] mzunguko { $n }
+   *[other] mizunguko { $n }
+}
+ui-editor-learn-report-items = { $n ->
+    [one] kipengele { $n }
+   *[other] vipengele { $n }
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } imekamilika), { $items } vimefikiwa.

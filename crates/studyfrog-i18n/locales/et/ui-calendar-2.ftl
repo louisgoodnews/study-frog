@@ -9,3 +9,19 @@ calendar-mode-month = Kuu
 calendar-mode-week = Nädal
 calendar-mode-day = Päev
 calendar-reviews-past-day = Valige tänane või hilisem päev.
+calendar-session-must-be-whole-number = { $what } peab olema täisarv
+calendar-session-field-repeat-interval = Kordusintervall
+calendar-session-bad-end-date = Lõppkuupäev peab välja nägema nagu 2026-12-31
+calendar-session-field-occurrences = Korduste arv
+calendar-session-bad-date = Kuupäev peab välja nägema nagu 2026-12-31
+calendar-session-bad-time = Kellaaeg peab välja nägema nagu 09:30
+calendar-session-field-duration = Kestus
+calendar-reminder-lead-at-time = Õigel ajal
+calendar-reminder-lead-15m = 15 minutit enne
+calendar-reminder-lead-1h = 1 tund enne
+calendar-reminder-lead-1d = 1 päev enne
+calendar-reminder-lead-1w = 1 nädal enne
+calendar-homework-summary = { $n ->
+    [one] { $tab }: 1 kirje
+   *[other] { $tab }: { $n } kirjet
+}

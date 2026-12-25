@@ -32,25 +32,25 @@ pub fn section(e: &LearnEditor, ui: &mut egui::Ui, out: &mut Vec<Msg>) {
 
 /// "N runs (M finished), K items reached." with each noun singular for 1.
 fn summary_line(runs: i64, finished: i64, items: i64) -> String {
-    let run_noun = ui_text(if runs == 1 {
-        "ui-editor-learn-report-run-one"
-    } else {
-        "ui-editor-learn-report-run-other"
-    });
-    let item_noun = ui_text(if items == 1 {
-        "ui-editor-learn-report-item-one"
-    } else {
-        "ui-editor-learn-report-item-other"
-    });
-    let (runs_s, fin_s, items_s) = (runs.to_string(), finished.to_string(), items.to_string());
+    let runs_text = crate::view::help::tr_count_args(
+        "ui-editor-learn-report-runs",
+        "n",
+        usize::try_from(runs.max(0)).unwrap_or(usize::MAX),
+        &[],
+    );
+    let items_text = crate::view::help::tr_count_args(
+        "ui-editor-learn-report-items",
+        "n",
+        usize::try_from(items.max(0)).unwrap_or(usize::MAX),
+        &[],
+    );
+    let fin_s = finished.to_string();
     ui_text_args(
-        "ui-editor-learn-report-summary",
+        "ui-editor-learn-report-counts",
         &[
-            ("runs", &runs_s),
-            ("run_noun", &run_noun),
+            ("runs", &runs_text),
             ("finished", &fin_s),
-            ("items", &items_s),
-            ("item_noun", &item_noun),
+            ("items", &items_text),
         ],
     )
 }

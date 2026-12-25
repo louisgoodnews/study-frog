@@ -51,3 +51,12 @@ ui-editor-val-field-tag = una etiqueta
 ui-editor-conflict-flush = El fitxer ha canviat fora de StudyFrog. Feu servir primer Torna a carregar del disc o Conserva el meu.
 ui-editor-learn-need-name = doneu un nom al mode
 ui-editor-learn-need-start = el graf no té node inicial
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } sessió
+   *[other] { $n } sessions
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } element
+   *[other] { $n } elements
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } acabades), { $items } assolits.

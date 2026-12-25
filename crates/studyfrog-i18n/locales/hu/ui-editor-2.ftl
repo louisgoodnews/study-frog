@@ -51,3 +51,12 @@ ui-editor-val-field-tag = egy címke
 ui-editor-conflict-flush = A fájl a StudyFrogon kívül módosult. Előbb használja az Újratöltés lemezről vagy a Saját megtartása gombot.
 ui-editor-learn-need-name = adjon nevet a módnak
 ui-editor-learn-need-start = a gráfnak nincs kezdő csomópontja
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } futtatás
+   *[other] { $n } futtatás
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } elem
+   *[other] { $n } elem
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } befejezve), { $items } elérve.

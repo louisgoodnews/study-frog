@@ -20,3 +20,5 @@ ui-exec-no-model-transport = model tidak dapat dicapai daripada binaan ini
 ui-exec-no-model-download = binaan ini tidak dapat memuat turun model
 ui-exec-no-models-dir = tiada folder untuk model diketahui
 ui-exec-csv-tsv-cards = Kad CSV atau TSV
+ui-exec-engine-not-saved = { $engine } (tidak disimpan: { $error })
+ui-exec-chosen-in-settings = dipilih dalam tetapan

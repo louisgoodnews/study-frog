@@ -9,3 +9,19 @@ calendar-mode-month = Monat
 calendar-mode-week = Woche
 calendar-mode-day = Tag
 calendar-reviews-past-day = Wählen Sie heute oder einen späteren Tag.
+calendar-session-must-be-whole-number = { $what } muss eine ganze Zahl sein
+calendar-session-field-repeat-interval = Das Wiederholungsintervall
+calendar-session-bad-end-date = Das Enddatum muss wie 2026-12-31 aussehen
+calendar-session-field-occurrences = Die Anzahl der Wiederholungen
+calendar-session-bad-date = Das Datum muss wie 2026-12-31 aussehen
+calendar-session-bad-time = Die Uhrzeit muss wie 09:30 aussehen
+calendar-session-field-duration = Die Dauer
+calendar-reminder-lead-at-time = Zum Zeitpunkt
+calendar-reminder-lead-15m = 15 Minuten vorher
+calendar-reminder-lead-1h = 1 Stunde vorher
+calendar-reminder-lead-1d = 1 Tag vorher
+calendar-reminder-lead-1w = 1 Woche vorher
+calendar-homework-summary = { $n ->
+    [one] { $tab }: 1 Eintrag
+   *[other] { $tab }: { $n } Einträge
+}

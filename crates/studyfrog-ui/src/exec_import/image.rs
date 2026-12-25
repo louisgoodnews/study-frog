@@ -9,7 +9,7 @@ pub fn add_image(w: &mut Worker, target: crate::image_ui::ImageTarget) -> Msg {
         .and_then(|pick| pick(&crate::images::IMAGE_EXTENSIONS));
     let result = match (&w.session, picked) {
         (_, None) => Ok(None),
-        (None, _) => Err("no vault is open".to_owned()),
+        (None, _) => Err(crate::view::help::tr("ui-exec-no-vault")),
         (Some(session), Some(path)) => studyfrog_service::images::add_image(session, &path)
             .map(Some)
             .map_err(|e| e.to_string()),

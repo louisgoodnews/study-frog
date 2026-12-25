@@ -51,3 +51,12 @@ ui-editor-val-field-tag = یک برچسب
 ui-editor-conflict-flush = فایل بیرون از StudyFrog تغییر کرده است. ابتدا بارگیری مجدد از دیسک یا نگه داشتن نسخه من را بزنید.
 ui-editor-learn-need-name = برای حالت یک نام بگذارید
 ui-editor-learn-need-start = گراف گره آغازین ندارد
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } اجرا
+   *[other] { $n } اجرا
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } مورد
+   *[other] { $n } مورد
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } پایان‌یافته)، { $items } رسیده‌شده.

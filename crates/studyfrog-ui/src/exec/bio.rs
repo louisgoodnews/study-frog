@@ -13,7 +13,7 @@ use crate::setup::bio::{BioMsg, BioSnapshotRef};
 pub fn load(w: &Worker, now_ns: i64) -> Msg {
     let now = UnixMs(now_ns / 1_000_000);
     let res = match &w.session {
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
         Some(s) => load_bio_snapshot(s, now)
             .map(BioSnapshotRef)
             .map_err(|e| e.to_string()),
@@ -34,7 +34,7 @@ pub fn log_quick(
     let at_ms = now_ms - i64::from(ago_minutes) * 60_000;
     let end_ms = duration_min.map(|d| UnixMs(at_ms + i64::from(d) * 60_000));
     let res = match &w.session {
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
         Some(s) => fresh_id_source(u64::try_from(now_ms).unwrap_or(0))
             .and_then(|ids| {
                 record_bio_event(
@@ -58,7 +58,7 @@ pub fn log_quick(
 /// Delete a bio event on the background worker.
 pub fn delete(w: &Worker, uid: String) -> Msg {
     let res = match &w.session {
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
         Some(s) => delete_bio_event(s, &uid)
             .map(|_| uid)
             .map_err(|e| e.to_string()),

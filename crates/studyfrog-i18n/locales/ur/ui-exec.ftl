@@ -20,3 +20,5 @@ ui-exec-no-model-transport = اس بلڈ سے ماڈل تک رسائی ممکن 
 ui-exec-no-model-download = یہ بلڈ ماڈلز ڈاؤن لوڈ نہیں کر سکتا
 ui-exec-no-models-dir = ماڈلز کے لیے کوئی فولڈر معلوم نہیں
 ui-exec-csv-tsv-cards = CSV یا TSV کارڈز
+ui-exec-engine-not-saved = { $engine } (محفوظ نہیں ہوا: { $error })
+ui-exec-chosen-in-settings = ترتیبات میں منتخب

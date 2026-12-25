@@ -13,7 +13,7 @@ pub fn execute(w: &Worker, e: ExamEffect, now_ns: i64) -> Msg {
     let result = match &w.session {
         Some(session) => grade_exam_run(&session.conn, run, UnixMs(now_ns / 1_000_000))
             .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Exam(ExamMsg::Graded(run, result))
 }

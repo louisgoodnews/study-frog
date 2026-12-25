@@ -20,3 +20,5 @@ ui-exec-no-model-transport = model není z tohoto sestavení dosažitelný
 ui-exec-no-model-download = toto sestavení nemůže stahovat modely
 ui-exec-no-models-dir = složka pro modely není známa
 ui-exec-csv-tsv-cards = Kartičky CSV nebo TSV
+ui-exec-engine-not-saved = { $engine } (neuloženo: { $error })
+ui-exec-chosen-in-settings = vybráno v nastavení

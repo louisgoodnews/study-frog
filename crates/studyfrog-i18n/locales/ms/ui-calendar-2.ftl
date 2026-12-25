@@ -9,3 +9,19 @@ calendar-mode-month = Bulan
 calendar-mode-week = Minggu
 calendar-mode-day = Hari
 calendar-reviews-past-day = Pilih hari ini atau hari yang lebih lewat.
+calendar-session-must-be-whole-number = { $what } mestilah nombor bulat
+calendar-session-field-repeat-interval = Selang ulangan
+calendar-session-bad-end-date = Tarikh tamat mesti kelihatan seperti 2026-12-31
+calendar-session-field-occurrences = Bilangan kejadian
+calendar-session-bad-date = Tarikh mesti kelihatan seperti 2026-12-31
+calendar-session-bad-time = Masa mesti kelihatan seperti 09:30
+calendar-session-field-duration = Tempoh
+calendar-reminder-lead-at-time = Pada waktunya
+calendar-reminder-lead-15m = 15 minit sebelum
+calendar-reminder-lead-1h = 1 jam sebelum
+calendar-reminder-lead-1d = 1 hari sebelum
+calendar-reminder-lead-1w = 1 minggu sebelum
+calendar-homework-summary = { $n ->
+    [one] { $tab }: 1 item
+   *[other] { $tab }: { $n } item
+}

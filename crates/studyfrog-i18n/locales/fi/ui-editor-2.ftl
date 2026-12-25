@@ -51,3 +51,12 @@ ui-editor-val-field-tag = tunniste
 ui-editor-conflict-flush = Tiedosto muuttui StudyFrogin ulkopuolella. Käytä ensin Lataa uudelleen levyltä tai Pidä omani.
 ui-editor-learn-need-name = anna tilalle nimi
 ui-editor-learn-need-start = graafissa ei ole aloitussolmua
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } ajo
+   *[other] { $n } ajoa
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } kohde
+   *[other] { $n } kohdetta
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } valmis), { $items } saavutettu.

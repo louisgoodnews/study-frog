@@ -51,3 +51,12 @@ ui-editor-val-field-tag = silt
 ui-editor-conflict-flush = Faili muudeti väljaspool StudyFrogi. Kasutage esmalt Laadi kettalt uuesti või Säilita minu.
 ui-editor-learn-need-name = andke režiimile nimi
 ui-editor-learn-need-start = graafil puudub algussõlm
+ui-editor-learn-report-runs = { $n ->
+    [one] { $n } läbimine
+   *[other] { $n } läbimist
+}
+ui-editor-learn-report-items = { $n ->
+    [one] { $n } üksus
+   *[other] { $n } üksust
+}
+ui-editor-learn-report-counts = { $runs } ({ $finished } lõpetatud), { $items } jõutud.

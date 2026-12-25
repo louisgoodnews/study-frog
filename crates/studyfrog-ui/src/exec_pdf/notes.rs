@@ -32,7 +32,7 @@ pub(super) fn make_note(
             })
             .map(|(info, made)| Box::new((info, made.path)))
             .map_err(|e| e.to_string()),
-        None => Err("no vault is open".to_owned()),
+        None => Err(crate::view::help::tr("ui-exec-no-vault")),
     };
     Msg::Pdf(PdfMsg::Extract(ExtractMsg::Made(result)))
 }
