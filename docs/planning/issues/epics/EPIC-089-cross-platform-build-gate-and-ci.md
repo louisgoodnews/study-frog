@@ -119,6 +119,10 @@ Criterion 2 gap review (AGT-265, branch `task/epic-089-cfg-fix`, code and grep o
 - `python3 scripts/i18n/check_catalogue.py`: **`Catalogue checks passed (45 languages, 0 warnings).`**
 - `python3 scripts/source/check_source.py`: **`Source checks passed (4394 .rs files).`**
 - `cargo fmt --all -- --check`: **exit 0, no formatting diff** (verifies `.gitattributes` LF formatting parity between the Windows checkout and Linux `rustfmt`).
+- Added local cross-platform Python CI runner `scripts/ci/` (`local_ci.py`, `checks.py`, `policies.py`, `test_local_ci.py`) for environments without hosted CI:
+  - `python scripts/ci/local_ci.py --os all --only deps,harness-glyphs,planning-check,ci-tests`: **PASS** on Windows and WSL 2 `Ubuntu` (`deps`, `harness-glyphs`, `planning-check`, `ci-tests` 6/6); macOS honestly reports `SKIP` (`aarch64-apple-darwin` target not installed).
+  - `python scripts/ci/local_ci.py --fast --skip fmt-workspace,repo-lint-fmt`: **13/14 passed** before the `policies.py` regex fix, then `deps` **PASS** on both Windows (`0.03s`) and WSL 2 `Ubuntu` (`0.43s`).
+  - `python scripts/ci/local_ci.py --smoke` (Windows release binary): `smoke-print-paths` **PASS** (`1.45s`), `smoke-logs` **PASS** (`0.12s`).
 - `studyfrog-store` and `studyfrog-service` compile and pass Unix-only tests cleanly on Linux GNU (`x86_64-unknown-linux-gnu`) with an isolated `CARGO_TARGET_DIR`.
 - `cargo clippy -p studyfrog-ui --lib -- -D warnings`: **0 warnings, 0 errors** in WSL 2 `Ubuntu`.
 - Unix-only `studyfrog-ui` integration tests in WSL 2 `Ubuntu`: `control_socket` **4/4**, `console_script` **1/1**, `script_runner` **4/4**.

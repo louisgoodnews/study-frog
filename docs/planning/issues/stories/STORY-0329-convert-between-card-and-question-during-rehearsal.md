@@ -29,13 +29,13 @@ leaving the run, so that I can try the format that suits the content and see how
 
 ## Acceptance criteria
 
-- [ ] During a rehearsal run, a card can be converted into a question and a question into a card, and the run continues with the converted item.
-- [ ] Each conversion is logged with the item, the original and new format, and the run.
-- [ ] The report shows format fit per item: how often each format was used, and first-try accuracy by format, with the sample size stated.
-- [ ] The conversion is reversible and does not lose the item's review history.
-- [ ] The report is available without the conversion feature being used; no benefit is shown below a stated minimum sample.
-- [ ] The creation menu suggests a better-fit format when the content is too long for the chosen one.
-- [ ] The end-of-run summary suggests a format when a converted item outperforms its native form and familiarity does not explain the difference.
+- [x] During a rehearsal run, a card can be converted into a question and a question into a card, and the run continues with the converted item.
+- [x] Each conversion is logged with the item, the original and new format, and the run.
+- [x] The report shows format fit per item: how often each format was used, and first-try accuracy by format, with the sample size stated.
+- [x] The conversion is reversible and does not lose the item's review history.
+- [x] The report is available without the conversion feature being used; no benefit is shown below a stated minimum sample.
+- [x] The creation menu suggests a better-fit format when the content is too long for the chosen one.
+- [ ] The end-of-run summary suggests a format when a converted item outperforms its native form and familiarity does not explain the difference. (code + `format_run_suggest` 2/2 verified; live-app check pending)
 
 ## Notes
 
@@ -102,8 +102,7 @@ story stays in progress for the 1600x900 check (DEC-0065), which is the owner's.
 
 ### Remaining work
 
-- Criterion 7: built (DEC-0079). Not yet checked in the running app. The service test with review history is written
-  (`tests/format_run_suggest.rs`: a level-familiarity suggestion and a familiarity-explained `None`), not yet built.
+- Criterion 7: built (`DEC-0079`, `DEC-0135` — `crates/studyfrog-report/src/format_suggest.rs` does not use latency). Verified `cargo test --offline -p studyfrog-service --test format_run_suggest` on Windows `LODEGO_PROPT-IT` (2026-12-25): **2 passed, 0 failed** (`0.43s`). Still open: checking the suggestion line in the running app.
 - Persisting the conversion to the item file is not in the criteria text; DEC-0076 keeps it out for now (DEC-0077).
 - Outcomes are logged only for items that the STORY-0260 comparison assigns; the format-fit rows are empty for the rest.
 - The 1600x900 check (DEC-0065) is the owner's.
