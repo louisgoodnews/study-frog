@@ -110,6 +110,16 @@ Machine identity: `LODEGO_PROPT-IT` ([hardware-profile-windows-ref.md](../hardwa
 | `vault_10k/scan_parse_only` (NTFS) | n/a | **34.04 s** | `[4.51, 76.75]` s | high variance |
 | `vault_10k/cold_reindex` (10k notes, NTFS) | < 3 s | **6.17 s** | `[5.88, 6.54]` s | over (NTFS) |
 | `vault_10k/warm_reindex_no_changes` (NTFS) | n/a | **319.82 ms** | `[306.76, 335.18]` ms | — |
+| `pdf_500_pages/info` | < 50 ms | **12.14 ms** | `[11.51, 12.79]` ms | within |
+| `pdf_500_pages/all_text` | < 2 s | **1.40 s** | `[1.28, 1.53]` s | within |
+| `pdf_500_pages/page_text_with_words` | < 100 ms | **301.95 ms** | `[251.73, 341.00]` ms | over (re-parse) |
+| `pdf_500_pages/render_one_page_at_1x` | < 50 ms | **31.73 ms** | `[29.42, 34.66]` ms | within |
+| `pdf_500_pages/render_one_page_at_2x` | n/a | **48.63 ms** | `[43.20, 53.82]` ms | — |
+| `pdf_500_pages/render_one_thumbnail` | n/a | **15.94 ms** | `[15.28, 17.01]` ms | — |
+| `pdf_500_pages/parse_document_only` | n/a | **3.90 ms** | `[3.59, 4.16]` ms | — |
+| `pdf_500_pages/reverse_all_pages` | n/a | **178.49 ms** | `[161.69, 214.99]` ms | — |
+| `render_20_pages/fresh_cache_per_page` | n/a | **523.95 ms** | `[505.82, 546.05]` ms | — |
+| `render_20_pages/shared_cache` | n/a | **519.20 ms** | `[488.80, 552.97]` ms | — |
 
 ## Reference run on the 1.0.0 reference machine, run 1 (2026-11-24, TASK-0278, STORY-0201, STORY-0203)
 Run 1 only, superseded for verdicts by the baseline above (runs 2 to 4). Kept as recorded.
