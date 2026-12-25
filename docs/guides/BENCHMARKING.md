@@ -121,6 +121,15 @@ Machine identity: `LODEGO_PROPT-IT` ([hardware-profile-windows-ref.md](../hardwa
 | `render_20_pages/fresh_cache_per_page` | n/a | **523.95 ms** | `[505.82, 546.05]` ms | — |
 | `render_20_pages/shared_cache` | n/a | **519.20 ms** | `[488.80, 552.97]` ms | — |
 
+### WSL 2 `Ubuntu` spread check (`6.18.33.2-microsoft-standard-WSL2`, 2026-12-25)
+
+Measured with `scripts/bench-spread.sh` (`no-cpufreq` — virtualized kernel without bare-metal governor/boost/SMT control, so recorded for reference and **not** used to replace bare-metal `homebox-ref` regression floors):
+
+| Case | Runs | Mean | CV | Spread |
+|---|---:|---:|---:|---:|
+| `fsrs_schedule_100k` | 10 | **6.9729 ms** | 8.59% | 29.29% |
+| `sm2_schedule_100k` | 10 | **1.7242 ms** | 11.72% | 41.39% |
+
 ## Reference run on the 1.0.0 reference machine, run 1 (2026-11-24, TASK-0278, STORY-0201, STORY-0203)
 Run 1 only, superseded for verdicts by the baseline above (runs 2 to 4). Kept as recorded.
 Machine (ADR 0014 names it the reference machine; identity in `docs/benchmarks/reference-1.0.0/machine.txt`): Intel Core
