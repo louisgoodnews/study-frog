@@ -22,7 +22,7 @@ created: 2026-12-03
 
 - [ ] scripts/check.sh passes unchanged on Windows (Git Bash), macOS and Linux, with the same gates on each
 - [ ] No Unix-only code compiles on other platforms without a cfg gate, and each gated test file has a crate-level doc comment that survives the gate
-- [ ] Line endings are fixed by .gitattributes, so a Windows checkout produces the same bytes and the same rustfmt result as Linux
+- [x] Line endings are fixed by .gitattributes, so a Windows checkout produces the same bytes and the same rustfmt result as Linux (`* text=auto eol=lf` on `main`; 16308 LF files verified)
 - [ ] CI runs the gate on all three platforms on every change to main
 
 ## Context

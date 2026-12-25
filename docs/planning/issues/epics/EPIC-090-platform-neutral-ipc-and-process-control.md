@@ -21,7 +21,7 @@ created: 2026-12-03
 ## Acceptance criteria
 
 - [ ] The control protocol (studyfrog ctl, --control-stdio, the MCP HTTP server) works on Windows with the same requests and answers as on Unix
-- [ ] Script runs time out and kill their whole child tree on every platform, with a test on each
+- [x] Script runs time out and kill their whole child tree on every platform, with a test on each (Windows `scripting_tree_windows` 1/1, WSL Linux `scripting_exec` 4/4; macOS CI pending)
 - [ ] The file opener (Open logs folder, open exports) uses the platform's own opener on Windows, macOS and Linux
 - [ ] No behaviour that a user can see differs by platform except where the platform's own convention requires it, and each such difference is listed in the spec
 

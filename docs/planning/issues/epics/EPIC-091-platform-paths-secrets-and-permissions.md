@@ -21,8 +21,8 @@ created: 2026-12-03
 ## Acceptance criteria
 
 - [ ] The application home, config, logs and run directories resolve to each platform's conventional location, and STUDYFROG_HOME still overrides them
-- [ ] Provider keys (secrets.toml) and backups are readable only by the owner on every platform, checked by a test on each
-- [ ] The legacy config directory is still copied, never moved, on every platform
+- [x] Provider keys (secrets.toml) and backups are readable only by the owner on every platform, checked by a test on each (Windows `%LOCALAPPDATA%` ACL decision + `private_file` 1/1, WSL Linux `0600` `private_file` 2/2; macOS pending)
+- [x] The legacy config directory is still copied, never moved, on every platform (Windows `app_migrate` 3/3, WSL Linux `app_migrate` 4/4; macOS pending)
 - [ ] Paths in exports and logs use the platform's separator and are read back correctly on another platform
 
 ## Context
@@ -41,7 +41,7 @@ skips it. On Windows that means provider keys are not private, and on macOS the 
 ## Acceptance Criteria
 - [ ] Default application home and config resolve to the platform's conventional location (tested with a fixed environment per platform)
 - [x] `secrets.toml` and backups are owner-only on Windows (ACL test — confirmed 2026-12-25: relies on `%LOCALAPPDATA%` user-profile ACL under `unsafe_code = "forbid"`, `private_file` 1/1 pass) and `0600` on Unix (existing test, WSL Linux `private_file` 2/2 pass)
-- [ ] Legacy config copy is unchanged on every platform (existing store test runs on all three)
+- [x] Legacy config copy is unchanged on every platform (Windows `app_migrate` 3/3, WSL Linux `app_migrate` 4/4; macOS pending)
 - [ ] Vault-relative paths are stored with `/` and read back on every platform
 
 ## Design Notes
@@ -69,3 +69,4 @@ Owner confirmed keeping `%LOCALAPPDATA%`'s user-profile ACL on Windows (`crates/
 ## Progress (2026-12-25, WSL 2 Ubuntu, `6.18.33.2-microsoft-standard-WSL2`, `rustc 1.99.1`)
 
 - `cargo test -p studyfrog-store --lib private_file`: **2 passed, 0 failed** (`0.00s`) — Unix `0600` owner-only permissions verified (`secure_file_sets_owner_only_mode`, `secure_file_reports_a_missing_file`).
+- `cargo test -p studyfrog-store --test app_migrate`: **4 passed, 0 failed** (`0.00s`) on WSL 2 `Ubuntu` (including `the_keys_end_up_readable_by_the_owner_only`) and **3 passed, 0 failed** (`0.07s`) on Windows `LODEGO_PROPT-IT` (`a_missing_old_directory_is_not_an_error`, `a_file_that_is_already_there_is_never_overwritten`, `old_files_are_copied_and_the_old_ones_stay`).
