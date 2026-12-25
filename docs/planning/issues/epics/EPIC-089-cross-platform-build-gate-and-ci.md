@@ -114,4 +114,8 @@ Criterion 2 gap review (AGT-265, branch `task/epic-089-cfg-fix`, code and grep o
 ## Progress (2026-12-25, WSL 2 Ubuntu, `6.18.33.2-microsoft-standard-WSL2`, `rustc 1.99.1`)
 
 - `python3 -m unittest discover -s scripts/measure`: **16 passed, 0 failed** (`0.002s`).
+- `bash scripts/check-deps.sh`: **`check-deps: ok`**.
+- `python3 scripts/planning/planning.py check`: **`Planning files are valid and up to date (901 items).`**
+- `python3 scripts/i18n/check_catalogue.py`: **`Catalogue checks passed (45 languages, 0 warnings).`**
+- `python3 scripts/source/check_source.py`: **`Source checks passed (4394 .rs files).`**
 - `studyfrog-store` and `studyfrog-service` compile and pass Unix-only tests cleanly on Linux GNU (`x86_64-unknown-linux-gnu`) with an isolated `CARGO_TARGET_DIR`.
