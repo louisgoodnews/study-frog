@@ -7,6 +7,8 @@ everything is under `Unreleased` until the first tagged version. Each entry name
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-26
+
 ### Fixed
 - Fixed: synced `ui_language::sync` in `vault_ui::started` before building the Welcome toast and startup settings error notice, so they render in the OS/configured locale instead of falling back to English (`BUG-0077`).
 - Fixed: lifted the floating burger menu button above the bottom status bar (`STATUS_BAR_CLEARANCE = 24.0`) so it no longer overlaps `Kein Tresor geöffnet` / `No vault open` on the Welcome screen (`BUG-0078`).
