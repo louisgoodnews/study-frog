@@ -118,6 +118,7 @@ Machine identity: `LODEGO_PROPT-IT` ([hardware-profile-windows-ref.md](../hardwa
 | `pdf_500_pages/render_one_thumbnail` | n/a | **15.94 ms** | `[15.28, 17.01]` ms | — |
 | `pdf_500_pages/parse_document_only` | n/a | **3.90 ms** | `[3.59, 4.16]` ms | — |
 | `pdf_500_pages/reverse_all_pages` | n/a | **178.49 ms** | `[161.69, 214.99]` ms | — |
+| `slm/score a 30-word answer, lexical` | p95 < 150 ms | **146.03 µs** | `[124.84, 170.24]` µs | within (>1,000× headroom) |
 | `render_20_pages/fresh_cache_per_page` | n/a | **523.95 ms** | `[505.82, 546.05]` ms | — |
 | `render_20_pages/shared_cache` | n/a | **519.20 ms** | `[488.80, 552.97]` ms | — |
 

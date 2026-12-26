@@ -45,7 +45,7 @@ Open.
 
 ## Progress (2026-12-25)
 
-Moved from `ready` to `in-progress`. Full Windows reference-machine baseline suite (`srs`, `rehearsal`, `graph`, `i18n`, `report`, `store`, `pdf`) is now recorded on `LODEGO_PROPT-IT` in `docs/guides/BENCHMARKING.md` alongside the Linux `homebox-ref` baseline runs. Still open: controlled-hygiene 10-run idle-spread measurements under `STORY-0203` (for regression floor rule b) and interactive screen allocation profiling.
+Moved from `ready` to `in-progress`. Full Windows reference-machine baseline suite (`srs`, `rehearsal`, `graph`, `i18n`, `report`, `store`, `pdf`, `slm`) is now recorded on `LODEGO_PROPT-IT` in `docs/guides/BENCHMARKING.md` alongside the Linux `homebox-ref` baseline runs. Fresh Windows release frame-time capture (`welcome`, 31 frames, 2026-12-26): `median = 185 µs`, `p95 = 994 µs`, `worst = 419,180 µs` (frame 0 cold start), `dropped = 0`. Still open: controlled-hygiene 10-run idle-spread measurements under `STORY-0203` (for regression floor rule b) and interactive screen allocation profiling.
 
 ## Notes
 

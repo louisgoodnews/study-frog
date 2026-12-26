@@ -81,3 +81,4 @@ Blocked on the owner's machine hygiene and decisions: `STORY-0201` (`TASK-0278`,
 ### Proposed resolution for open question (2026-12-25)
 
 - **Per-machine baselines:** Keep separate baseline tables per machine (`homebox-ref` Linux and `LODEGO_PROPT-IT` Windows in `docs/guides/BENCHMARKING.md`); never compare numbers across machines. Keep the 5% default floor for the 27 unmeasured cases until controlled-hygiene `homebox-ref` spread runs are added.
+- Measured 2026-12-26 on `LODEGO_PROPT-IT` (Balanced power scheme, `rustc 1.99.1`): `studyfrog-slm --bench compare` (`score a 30-word answer, lexical`) median **`146.03 µs`** (`[124.84, 170.24]` µs, >1,000× under `< 150 ms` budget), completing the Windows reference baseline table in `docs/guides/BENCHMARKING.md`.

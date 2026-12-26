@@ -64,6 +64,7 @@ Not closed: the frame-time box is the owner's (see Notes). Done so far:
   unchanged since `18c4adc4`.
 - Left open, owner only: the frame-time box (before and after on `homebox-ref`, the commands in Notes). Status stays
   `in-progress`.
+- Measured 2026-12-26 on Windows reference machine `LODEGO_PROPT-IT` (`target\release\studyfrog.exe --smoke-frames 30 --frame-times ...`, `welcome`, 31 frames): **`median = 185 µs`**, **`p95 = 994 µs`**, `worst = 419,180 µs` (frame 0 cold start), `dropped = 0`. (Distinct machine from `homebox-ref` `788a3486` vs `18c4adc4` before/after compare.)
 
 ## Notes
 
