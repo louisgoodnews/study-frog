@@ -125,6 +125,7 @@ Criterion 2 gap review (AGT-265, branch `task/epic-089-cfg-fix`, code and grep o
   - `python scripts/ci/local_ci.py --smoke` (Windows release binary): `smoke-print-paths` **PASS** (`1.45s`), `smoke-logs` **PASS** (`0.12s`).
   - `python scripts/ci/local_ci.py --os windows --only fmt-workspace,repo-lint-fmt`: `fmt-workspace` **PASS** (`19.16s`, no `os error 206`), `repo-lint-fmt` **PASS** (`0.22s`).
   - `python scripts/ci/local_ci.py --os windows --only repo-lint-clippy,repo-lint-test,impls`: `repo-lint-clippy` **PASS** (`5.04s`), `repo-lint-test` **PASS** (`3.85s`), `impls` **PASS** (`6.86s`).
+  - `python scripts/ci/local_ci.py --os linux --only repo-lint-clippy,repo-lint-test,impls` (WSL 2 `Ubuntu`): `repo-lint-clippy` **PASS** (`3.90s`), `repo-lint-test` **PASS** (`5.58s`), `impls` **PASS** (`41.03s`).
 
 ## Proposed resolution for open questions (2026-12-25)
 
