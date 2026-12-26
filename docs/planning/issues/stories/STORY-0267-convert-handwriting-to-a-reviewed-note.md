@@ -102,6 +102,11 @@ The recogniser pipeline is written, not built or run (DEC-0087: no cargo, no gat
 ## Proposed resolution for Open Question (2026-12-25)
 
 - **Text only in v1:** Keep the converted note as Markdown text with `source: "path.pdf#page=N"` pointing back to the PDF page and its strokes in `name.pdf.ink.toml`. This avoids duplicating raster images inside the vault and keeps backups small.
+
+## Progress (2026-12-26, WSL 2 Ubuntu)
+
+- `cargo test -p studyfrog-candle --test trocr_gate --test trocr_verify`: **7 passed, 0 failed** (`trocr_gate` 2/2 in `0.00s`, `trocr_verify` 5/5 in `0.05s`).
+- Verified `%LOCALAPPDATA%\studyfrog\models` does not exist on `LODEGO_PROPT-IT`; real TrOCR weights and 6-writer German/English samples remain external inputs.
   Owner to decide.
 - Decided: yes, for v1. The review dialog is the only entry point (DEC-0129, see STORY-0263).
 

@@ -90,3 +90,8 @@ about 25.9 MB (rounded, from GitHub's asset list), licence Apache-2.0 (ATTRIBUTI
 ## Progress (2026-12-24, `LODEGO_PROPT-IT`)
 
 Re-ran the Windows speech runtime and adapter test suites (`cargo test --offline -p studyfrog-speech --test lib_path --test stt_adapter --test stt_args_parse --test stt_fault`): **22 passed, 0 failed** (`lib_path` 5/5, `stt_adapter` 4/4, `stt_args_parse` 7/7, `stt_fault` 6/6). `crates/studyfrog-ui/src/speech_chooser.rs` also wires `WizardMsg::OpenAt(Step::Minilm)` directly to the setup download step when models are missing, and `stt_bench` (`--release`) ran on `LODEGO_PROPT-IT` (`10s_resample_wav_roundtrip=41.911 ms`, `discard_0.1s=0.083 ms`, `ptt_fake_dispatch=1.527 ms`, `skipped real runtime: weights not installed`). Criterion 6 stays **unchecked**: `%LOCALAPPDATA%\studyfrog\models` does not exist on this machine, so live end-to-end transcription with real external runtime/model weights and physical microphone input awaits the owner.
+
+## Progress (2026-12-26, WSL 2 Ubuntu)
+
+- `cargo test -p studyfrog-speech --tests`: **all test suites passed, 0 failed** (1 ignored bench `stt_bench`), verifying Linux `LD_LIBRARY_PATH`, `stt_adapter`, `stt_args_parse`, `stt_fault`, `ptt_flow`, `ptt_perform`, `speech_choice`, `speech_chooser`, `stt_wizard_folder`, `no_network`, `playback`, and `wav_format`.
+- Re-confirmed `C:\Users\LouisGoodnews\AppData\Local\studyfrog\models` does not exist on `LODEGO_PROPT-IT` (audio hardware present: `Intel® Smart Sound Technologie für Bluetooth® Audio`, `Senary Audio`, `Intel® Smart Sound Technologie für digitale Mikrofone`).
